@@ -97,6 +97,7 @@ export function HomeNewTabContent(
             onPaginationChange={onChangePaginationMode}
             isDialogMode={isDialogMode}
             onDialogModeChange={onChangeDialogMode}
+            ratingMode="normal"
           />
           {workView === "new" && (
             <Button

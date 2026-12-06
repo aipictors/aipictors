@@ -650,8 +650,11 @@ export default function SensitiveHomeIndexPage() {
                 />
               </div>
               <div className="flex shrink-0 items-center gap-1.5">
-                {/* 一覧の R18G をその場で出す・隠す（閲覧制限の設定で出せるときだけ押せる） */}
-                {!isRankingOpen && <ViewerRatingToggle mode="sensitive" />}
+                {/* 一覧の R18G をその場で出す・隠す（閲覧制限の設定で出せるときだけ押せる）。
+                    一覧のあるタブでは一覧の上の表示の切り替えと同じ行に置くので、ここはホームだけ */}
+                {!isRankingOpen && currentTab === "home" && (
+                  <ViewerRatingToggle mode="sensitive" />
+                )}
                 <SensitiveDisplaySettings isCompact />
               </div>
             </div>
@@ -791,6 +794,7 @@ export default function SensitiveHomeIndexPage() {
                     <HomeViewModeToggles
                       isDialogMode={isDialogMode}
                       onDialogModeChange={onChangeDialogMode}
+                      ratingMode="sensitive"
                     />
                   </div>
                   <RecommendedFeedContents
@@ -835,6 +839,7 @@ export default function SensitiveHomeIndexPage() {
                   onPaginationChange={handlePaginationChange}
                   isDialogMode={isDialogMode}
                   onDialogModeChange={onChangeDialogMode}
+                  ratingMode="sensitive"
                 />
               </div>
 
@@ -914,6 +919,7 @@ export default function SensitiveHomeIndexPage() {
                 onPaginationChange={handlePaginationChange}
                 isDialogMode={isDialogMode}
                 onDialogModeChange={onChangeDialogMode}
+                ratingMode="sensitive"
               />
               <Suspense fallback={<AppLoadingPage />}>
                 <FollowSensitiveUserFeedContents
@@ -938,6 +944,7 @@ export default function SensitiveHomeIndexPage() {
                 onPaginationChange={handlePaginationChange}
                 isDialogMode={isDialogMode}
                 onDialogModeChange={onChangeDialogMode}
+                ratingMode="sensitive"
               />
               <Suspense fallback={<AppLoadingPage />}>
                 <FollowSensitiveTagsFeedContents

@@ -42,6 +42,7 @@ export function HomeRecommendedTabContent(
           <HomeViewModeToggles
             isDialogMode={props.isDialogMode}
             onDialogModeChange={props.onChangeDialogMode}
+            ratingMode="normal"
           />
         </div>
       )}

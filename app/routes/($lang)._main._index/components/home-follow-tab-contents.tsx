@@ -76,6 +76,7 @@ export function HomeFollowUserTabContent(
         onPaginationChange={onChangePaginationMode}
         isDialogMode={isDialogMode}
         onDialogModeChange={onChangeDialogMode}
+        ratingMode="normal"
       />
 
       {/* コンテンツ */}
@@ -123,6 +124,7 @@ export function HomeFollowTagTabContent(
         onPaginationChange={onChangePaginationMode}
         isDialogMode={isDialogMode}
         onDialogModeChange={onChangeDialogMode}
+        ratingMode="normal"
       />
 
       <Suspense

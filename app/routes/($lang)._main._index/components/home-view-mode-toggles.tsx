@@ -7,6 +7,7 @@ import {
   Settings2Icon,
 } from "lucide-react"
 import { GridLayoutToggle } from "~/components/grid-layout-toggle"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import {
   Popover,
   PopoverContent,
@@ -24,6 +25,11 @@ type Props = {
   className?: string
   /** 「表示」の前に並べるボタン（フォロー新着の「管理」など） */
   leading?: React.ReactNode
+  /**
+   * 一覧の R-15（R18 の一覧では R18G）を出す・隠すボタンを並べる（undefined なら出さない）
+   * タブの横ではなく、一覧の上の絞り込みや表示の切り替えと同じ行に置く
+   */
+  ratingMode?: "normal" | "sensitive"
 }
 
 /**
@@ -103,6 +109,8 @@ export function HomeViewModeToggles(props: Props) {
   return (
     <div className={cn("flex items-center gap-1.5", props.className)}>
       {props.leading}
+      {/* スマホでも「表示」の中に隠さず、押してすぐ切り替えられるように外に出す */}
+      {props.ratingMode && <ViewerRatingToggle mode={props.ratingMode} />}
       <div className="hidden flex-wrap items-center gap-2 sm:flex">
         {controls}
       </div>
