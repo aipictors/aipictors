@@ -2217,6 +2217,7 @@ msgstr "发表评论"
 msgid "極光の星冠"
 msgstr "极光星冠"
 
+#: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.color/route.tsx
 msgid "作品一覧にいいね数を表示する"
 msgstr "在作品列表中显示赞数"
@@ -3879,6 +3880,11 @@ msgstr "官方"
 msgid "返信を非表示（{total}件）"
 msgstr "隐藏回复（{total}条）"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画面の表示・テーマ"
+msgstr "界面显示与主题"
+
 #: app/components/work/work-promotion.tsx
 msgid "あなたの作品も宣伝できます"
 msgstr "推广你的作品"
@@ -4099,6 +4105,7 @@ msgstr "即使关闭页面，重新选择相同文件即可恢复上传"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "表示"
 msgstr "显示"
 
@@ -4828,8 +4835,8 @@ msgstr "※ 也可以直接指定外部图片 URL"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "ユーザミュート"
-msgstr "屏蔽用户"
+#~ msgid "ユーザミュート"
+#~ msgstr "屏蔽用户"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "お金として記録された分は、コインの残高には入りません。対象外の推しは、今までどおりコインで受け取ります。"
@@ -7164,6 +7171,14 @@ msgstr "触发词: {trigger}"
 msgid "Push通知の設定"
 msgstr "推送通知设置"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
+msgid "ログイン・パスワード・退会"
+msgstr "登录、密码与账号注销"
+
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 msgid "{year}年{month}月"
 msgstr "{year}年{month}月"
@@ -8014,8 +8029,8 @@ msgid "実績に載せました"
 msgstr "已添加到约稿作品"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "見る作品の年齢制限と表示のしかた"
-msgstr "作品的年龄限制和显示方式"
+#~ msgid "見る作品の年齢制限と表示のしかた"
+#~ msgstr "作品的年龄限制和显示方式"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "日常のひとコマ"
@@ -8973,6 +8988,10 @@ msgstr "请告诉我关于官方消息（{sentAt}）的问题。\n"
 msgid "列を増やす"
 msgstr "增加列数"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "ライト・ダークと、ボタンなどの色です"
+msgstr "浅色/深色模式及按钮等颜色设置。"
+
 #: app/routes/($lang).albums._index/route.tsx
 msgid "フォロー中・お気に入りのシリーズを見るにはログインが必要です。"
 msgstr "登录后才能查看已关注或收藏的系列。"
@@ -9043,8 +9062,8 @@ msgid "1回で4枚まとめて作れます。画像から生成も使えます�
 msgstr "一次可生成 4 张，也能使用以图生成。"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
-msgid "表示・通知"
-msgstr "显示与通知"
+#~ msgid "表示・通知"
+#~ msgstr "显示与通知"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "前回のお問い合わせは解決済みです。新しく書くと新しい相談になります"
@@ -10239,8 +10258,8 @@ msgstr "全选本页"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "タグミュート"
-msgstr "屏蔽标签"
+#~ msgid "タグミュート"
+#~ msgstr "屏蔽标签"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "説明（できること・できないこと・使い方の範囲）"
@@ -10697,6 +10716,11 @@ msgstr "交流规则"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告をクリックした際の遷移先"
 msgstr "点击广告后的跳转链接"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定"
+msgstr "作品列表的点赞数显示，以及浅色/深色主题颜色设置"
 
 #: app/components/mosaic-editor.tsx
 msgid "なぞって囲んだ所にモザイク"
@@ -12773,6 +12797,10 @@ msgstr "使用用户制作的模型生成，并立即发布。"
 msgid "ライトで30ページまで"
 msgstr "Lite 方案最多支持30页"
 
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "R15・R18・R18G の作品を見るかどうかと、ヘッダーの「全年齢／R18」の切り替え"
+msgstr "是否查看 R15、R18、R18G 作品，以及切换标题栏的“全年龄/R18”显示"
+
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "R18 の募集"
 msgstr "R18 征稿"
@@ -13574,8 +13602,8 @@ msgid "リクエスト{title}にメッセージが届きました"
 msgstr "你的约稿 {title} 收到了新消息"
 
 #: app/routes/($lang).settings.muted.tags/route.tsx
-msgid "ミュートしているタグ"
-msgstr "已静音的标签"
+#~ msgid "ミュートしているタグ"
+#~ msgstr "已静音的标签"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
@@ -13837,8 +13865,8 @@ msgstr "回应失败"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/route.tsx
-msgid "通知・いいね"
-msgstr "通知、赞"
+#~ msgid "通知・いいね"
+#~ msgstr "通知、赞"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -14210,6 +14238,10 @@ msgctxt "meta"
 msgid "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
 msgstr "Aipictors 付费约稿条款"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "新着・お題・検索などの作品一覧の見え方です。この端末（ブラウザ）だけの設定です。"
+msgstr "针对新发布、今日主题、搜索等作品列表的显示设置。此设置仅适用于当前设备（浏览器）。"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "茶髪"
@@ -14266,6 +14298,11 @@ msgstr "请勾选确认项目并输入账号ID前6位字符"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠はどこから使えますか？"
 msgstr "在哪里使用推广位？"
+
+#: app/routes/($lang).settings.support-received/route.tsx
+msgctxt "Received support coins"
+msgid "応援コインの受け取り"
+msgstr "接收应援金币"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "話しかけてOK"
@@ -15707,6 +15744,7 @@ msgid "見本は、次のスタイルのタグと被写体で作っています�
 msgstr "范例是使用以下风格标签和主体创作的。你可以将主体部分替换为你想要绘制的内容。"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "一覧の表示"
 msgstr "列表显示"
 
@@ -16458,6 +16496,10 @@ msgstr "🏆 查看排行榜"
 msgctxt "server-error"
 msgid "変更された項目はありません"
 msgstr "没有已更改的项目"
+
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色"
+msgstr "作品列表的点赞数显示与浅色/深色主题颜色"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "くわしい条件・よくある質問"
@@ -17830,6 +17872,10 @@ msgstr "登录 Aipictors 后游玩，成绩会计入本周排行榜和总排行�
 msgid "人物が収まるように合わせる"
 msgstr "适配角色"
 
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "ユーザー ID・パスワード・メールアドレス・SNS の紐付け・退会"
+msgstr "用户 ID、密码、电子邮箱、SNS 绑定与账号注销"
+
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成した画像をそのまま投稿。保存期間も最大2年に"
 msgstr "生成的图片可直接发布，保存期限最长 2 年"
@@ -18896,6 +18942,10 @@ msgstr "使用 AI 生成图片"
 msgid "古い順"
 msgstr "最早"
 
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "受け取る通知（コメント・いいね・Push 通知）と、いいねを匿名にするか"
+msgstr "接收通知（评论、点赞、推送通知）以及是否开启匿名点赞"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "モデルを通報するにはログインしてください"
 msgstr "请登录后举报模型。"
@@ -19168,8 +19218,8 @@ msgid "タイトル逆順"
 msgstr "标题倒序"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "受け取る通知と、いいねしたときの名前の出し方"
-msgstr "接收的通知以及点赞时的名字显示方式"
+#~ msgid "受け取る通知と、いいねしたときの名前の出し方"
+#~ msgstr "接收的通知以及点赞时的名字显示方式"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgctxt "Anonymous"
@@ -20853,8 +20903,8 @@ msgid "塗りつぶします"
 msgstr "纯色填充"
 
 #: app/routes/($lang).settings.restriction/route.tsx
-msgid "表示するコンテンツ"
-msgstr "显示内容"
+#~ msgid "表示するコンテンツ"
+#~ msgstr "显示内容"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "・"
@@ -20912,9 +20962,9 @@ msgid "デジタルワールド"
 msgstr "数字世界"
 
 #: app/routes/($lang).settings.support-received/route.tsx
-msgctxt "Received support coins"
-msgid "応援コイン受け取り"
-msgstr "接收应援金币"
+#~ msgctxt "Received support coins"
+#~ msgid "応援コイン受け取り"
+#~ msgstr "接收应援金币"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しの枚数が多いほど、推しの色（ランキングなど）が目立つ色になります。作品のコメントはふつうのコメントとして書けます（推しは付けられません）。"
@@ -21317,8 +21367,8 @@ msgid "参照生成する"
 msgstr "参考此作品生成"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
-msgid "コイン・サポート"
-msgstr "金币与支持"
+#~ msgid "コイン・サポート"
+#~ msgstr "金币与支持"
 
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
@@ -25402,6 +25452,13 @@ msgctxt "Creators you might like"
 msgid "おすすめのクリエイター"
 msgstr "你可能喜欢的创作者"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.notification/route.tsx
+msgid "通知・匿名いいね"
+msgstr "通知与匿名点赞"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "紫髪"
@@ -25559,6 +25616,12 @@ msgstr "Aipictors 成就功能上线啦。你过去的创作和应援都已变�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "無料で遊べる 3D ゲーム「ぴくたーちゃんラン」"
 msgstr "玩免费 3D 游戏“Pictor-chan Run”"
+
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+msgid "応援コインの受け取り"
+msgstr "接收应援金币"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "実際の見え方の例です"
@@ -26754,8 +26817,8 @@ msgstr "复制高频词"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "応援コイン受け取り"
-msgstr "收取应援金币"
+#~ msgid "応援コイン受け取り"
+#~ msgstr "收取应援金币"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（領域として渡す）"
@@ -28200,6 +28263,10 @@ msgstr "请输入标题"
 #~ msgid "{durationSec}秒"
 #~ msgstr "{durationSec} 秒"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+msgid "コイン・収益"
+msgstr "金币与收益"
+
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
 #~ msgstr "图生图（img2img、局部修改）"
@@ -28613,8 +28680,8 @@ msgstr "填充"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
 #: app/utils/leave-survey.ts
-msgid "アカウント設定"
-msgstr "账号设置"
+#~ msgid "アカウント設定"
+#~ msgstr "账号设置"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "雪の村"
@@ -29399,9 +29466,9 @@ msgid "ライトを{TRIAL_DAYS}日間無料で"
 msgstr "免费试用 Lite {TRIAL_DAYS} 天"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "カラー設定"
-msgstr "颜色设置"
+#~ msgctxt "meta"
+#~ msgid "カラー設定"
+#~ msgstr "颜色设置"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
@@ -30441,8 +30508,8 @@ msgid "文字色"
 msgstr "文字颜色"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "ライト・ダークとテーマの色"
-msgstr "浅色、深色模式与主题颜色"
+#~ msgid "ライト・ダークとテーマの色"
+#~ msgstr "浅色、深色模式与主题颜色"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "2 人にできませんでした。人物の数が上限です"
@@ -32437,8 +32504,8 @@ msgstr "此系列（{sourceBaseModel}）在当前的生成服务器上可能无�
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.color/route.tsx
-msgid "カラーテーマ"
-msgstr "颜色主题"
+#~ msgid "カラーテーマ"
+#~ msgstr "颜色主题"
 
 #: app/components/requests/request-showcase.tsx
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -34289,6 +34356,13 @@ msgstr "白银"
 msgid "LITE以上"
 msgstr "LITE及以上"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.blocked.users/route.tsx
+msgid "ユーザーのブロック"
+msgstr "屏蔽用户"
+
 #: app/utils/leave-survey.ts
 msgid "画像が表示されない・保存できない"
 msgstr "图片无法显示或无法保存"
@@ -34369,9 +34443,9 @@ msgid "更新する"
 msgstr "更新"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgctxt "Content settings"
-msgid "表示するコンテンツ"
-msgstr "内容设置"
+#~ msgctxt "Content settings"
+#~ msgid "表示するコンテンツ"
+#~ msgstr "内容设置"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "イベント、イラスト本などの整備、フォローなど頂いております。"
@@ -37790,6 +37864,14 @@ msgstr "已完成取消手续。即使没有收到邮件，只要本页面显示
 msgid "{kindName} の上限 {maxSize} を超えています"
 msgstr "超过了 {kindName} 的上限 {maxSize}"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.restriction/route.tsx
+msgid "年齢制限（R15・R18）"
+msgstr "年龄限制（R15、R18）"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "指・手首・足首を細かく"
 msgstr "细调手指、手腕和脚踝"
@@ -37967,8 +38049,8 @@ msgid "スタンプのプレビュー"
 msgstr "贴纸预览"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
-msgstr "用户 ID、密码、SNS 绑定、注销账号"
+#~ msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
+#~ msgstr "用户 ID、密码、SNS 绑定、注销账号"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "無料の会員登録で、みんなのモデルを使って生成できます。"
@@ -38839,6 +38921,7 @@ msgstr "深祖母绿"
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "通知"
 msgstr "通知"
@@ -39026,8 +39109,8 @@ msgid "作品を投稿してみる"
 msgstr "尝试发布作品"
 
 #: app/routes/($lang).settings.blocked.users/route.tsx
-msgid "ブロックしているユーザ"
-msgstr "已屏蔽的用户"
+#~ msgid "ブロックしているユーザ"
+#~ msgstr "已屏蔽的用户"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
@@ -39625,6 +39708,7 @@ msgid "{0} 人が使いました"
 msgstr "{0} 人已使用"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "テーマ"
 msgstr "主题"
 
@@ -39639,13 +39723,13 @@ msgstr "被骑乘的一方"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "表示コンテンツ"
-msgstr "显示内容"
+#~ msgid "表示コンテンツ"
+#~ msgstr "显示内容"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "You can configure your color settings"
-msgstr "你可以配置你的颜色设置"
+#~ msgctxt "meta"
+#~ msgid "You can configure your color settings"
+#~ msgstr "你可以配置你的颜色设置"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "内・外向き"
@@ -39970,8 +40054,8 @@ msgid "R18 可"
 msgstr "支持 R18"
 
 #: app/routes/($lang).settings.muted.users/route.tsx
-msgid "ミュートしているユーザ"
-msgstr "已屏蔽的用户"
+#~ msgid "ミュートしているユーザ"
+#~ msgstr "已屏蔽的用户"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "デッサン人形（女性）"
@@ -40606,6 +40690,13 @@ msgstr "2 年"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "放置人偶并摆好姿势，转动相机决定构图。"
+
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.color/route.tsx
+msgid "画面の表示・テーマ"
+msgstr "界面显示与主题"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "同じプロンプトで動画を作る"
@@ -43746,8 +43837,8 @@ msgstr "正面"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "ユーザブロック"
-msgstr "屏蔽的用户"
+#~ msgid "ユーザブロック"
+#~ msgstr "屏蔽的用户"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "うーん、見つかりませんでした…。短い言葉でさがしてみませんか？"
@@ -44777,6 +44868,10 @@ msgid "いいえ（18歳未満）"
 msgstr "否（未满 18 岁）"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.muted.users/route.tsx
 msgid "ユーザーのミュート"
 msgstr "已屏蔽用户"
 
@@ -45180,6 +45275,10 @@ msgid "森"
 msgstr "森林"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.muted.tags/route.tsx
 msgid "タグのミュート"
 msgstr "屏蔽的标签"
 

@@ -2217,6 +2217,7 @@ msgstr "Añade un comentario"
 msgid "極光の星冠"
 msgstr "Diadema estelar aurora"
 
+#: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.color/route.tsx
 msgid "作品一覧にいいね数を表示する"
 msgstr "Mostrar número de me gusta en las listas"
@@ -3879,6 +3880,11 @@ msgstr "Oficial"
 msgid "返信を非表示（{total}件）"
 msgstr "Ocultar respuestas ({total})"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "画面の表示・テーマ"
+msgstr "Visualización de pantalla y tema"
+
 #: app/components/work/work-promotion.tsx
 msgid "あなたの作品も宣伝できます"
 msgstr "Promociona tu obra"
@@ -4099,6 +4105,7 @@ msgstr "Incluso si cierras la página, puedes reanudar la subida seleccionando e
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "表示"
 msgstr "Mostrar"
 
@@ -4828,8 +4835,8 @@ msgstr "※ También puedes especificar la URL de una imagen externa directament
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "ユーザミュート"
-msgstr "Usuarios silenciados"
+#~ msgid "ユーザミュート"
+#~ msgstr "Usuarios silenciados"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "お金として記録された分は、コインの残高には入りません。対象外の推しは、今までどおりコインで受け取ります。"
@@ -7164,6 +7171,14 @@ msgstr "Palabra de activación: {trigger}"
 msgid "Push通知の設定"
 msgstr "Ajustes de notificaciones push"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.account._index/route.tsx
+#: app/utils/leave-survey.ts
+msgid "ログイン・パスワード・退会"
+msgstr "Iniciar sesión, contraseña y eliminación de cuenta"
+
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 msgid "{year}年{month}月"
 msgstr "{year}/{month}"
@@ -8014,8 +8029,8 @@ msgid "実績に載せました"
 msgstr "Añadido a los logros"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "見る作品の年齢制限と表示のしかた"
-msgstr "Restricción de edad y cómo se muestran las obras"
+#~ msgid "見る作品の年齢制限と表示のしかた"
+#~ msgstr "Restricción de edad y cómo se muestran las obras"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "日常のひとコマ"
@@ -8973,6 +8988,10 @@ msgstr "¿Podrían explicarme el mensaje de la administración ({sentAt})?\n"
 msgid "列を増やす"
 msgstr "Más columnas"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "ライト・ダークと、ボタンなどの色です"
+msgstr "Configuración del modo claro/oscuro y del color de los botones."
+
 #: app/routes/($lang).albums._index/route.tsx
 msgid "フォロー中・お気に入りのシリーズを見るにはログインが必要です。"
 msgstr "Inicia sesión para ver las series seguidas o favoritas."
@@ -9043,8 +9062,8 @@ msgid "1回で4枚まとめて作れます。画像から生成も使えます�
 msgstr "Crea 4 imágenes a la vez y genera también a partir de imágenes."
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
-msgid "表示・通知"
-msgstr "Visualización y notificaciones"
+#~ msgid "表示・通知"
+#~ msgstr "Visualización y notificaciones"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "前回のお問い合わせは解決済みです。新しく書くと新しい相談になります"
@@ -10239,8 +10258,8 @@ msgstr "Seleccionar toda la página"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "タグミュート"
-msgstr "Etiquetas silenciadas"
+#~ msgid "タグミュート"
+#~ msgstr "Etiquetas silenciadas"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "説明（できること・できないこと・使い方の範囲）"
@@ -10697,6 +10716,11 @@ msgstr "Reglas de interacción"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告をクリックした際の遷移先"
 msgstr "Enlace de destino al hacer clic en el anuncio"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定"
+msgstr "Configuración para mostrar el número de me gusta en las listas de obras y para los colores del modo claro/oscuro."
 
 #: app/components/mosaic-editor.tsx
 msgid "なぞって囲んだ所にモザイク"
@@ -12773,6 +12797,10 @@ msgstr "Genera con un modelo creado por nuestros usuarios y publícalo de inmedi
 msgid "ライトで30ページまで"
 msgstr "Lite: hasta 30 páginas"
 
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "R15・R18・R18G の作品を見るかどうかと、ヘッダーの「全年齢／R18」の切り替え"
+msgstr "Controla si se ven obras R15, R18 y R18G, y cambia entre “Para todas las edades/R18” en el encabezado."
+
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "R18 の募集"
 msgstr "Encargo R18"
@@ -13574,8 +13602,8 @@ msgid "リクエスト{title}にメッセージが届きました"
 msgstr "Nuevo mensaje en el encargo {title}"
 
 #: app/routes/($lang).settings.muted.tags/route.tsx
-msgid "ミュートしているタグ"
-msgstr "Etiquetas silenciadas"
+#~ msgid "ミュートしているタグ"
+#~ msgstr "Etiquetas silenciadas"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "画風を読み込めませんでした"
@@ -13837,8 +13865,8 @@ msgstr "No se pudo reaccionar"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/route.tsx
-msgid "通知・いいね"
-msgstr "Notificaciones y me gusta"
+#~ msgid "通知・いいね"
+#~ msgstr "Notificaciones y me gusta"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -14210,6 +14238,10 @@ msgctxt "meta"
 msgid "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
 msgstr "Términos de los encargos de pago en Aipictors"
 
+#: app/routes/($lang).settings.color/route.tsx
+msgid "新着・お題・検索などの作品一覧の見え方です。この端末（ブラウザ）だけの設定です。"
+msgstr "Apariencia de las listas de obras como Novedades, Temas del día y Búsqueda. Esta configuración solo se aplica a este dispositivo o navegador."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "茶髪"
@@ -14266,6 +14298,11 @@ msgstr "Completa las confirmaciones e introduce los primeros 6 caracteres de tu 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠はどこから使えますか？"
 msgstr "¿Dónde uso un espacio de promoción?"
+
+#: app/routes/($lang).settings.support-received/route.tsx
+msgctxt "Received support coins"
+msgid "応援コインの受け取り"
+msgstr "Recepción de monedas de apoyo"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "話しかけてOK"
@@ -15707,6 +15744,7 @@ msgid "見本は、次のスタイルのタグと被写体で作っています�
 msgstr "Los ejemplos se han creado usando las siguientes etiquetas de estilo y sujetos. Puedes sustituir el sujeto por lo que quieras dibujar."
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "一覧の表示"
 msgstr "Vista de lista"
 
@@ -16458,6 +16496,10 @@ msgstr "🏆 Ver ranking"
 msgctxt "server-error"
 msgid "変更された項目はありません"
 msgstr "No hay elementos modificados"
+
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色"
+msgstr "Contador de me gusta en listas de obras y colores del modo claro/oscuro"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "くわしい条件・よくある質問"
@@ -17830,6 +17872,10 @@ msgstr "Inicia sesión en Aipictors y tus puntuaciones se sumarán a los ranking
 msgid "人物が収まるように合わせる"
 msgstr "Ajustar al personaje"
 
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "ユーザー ID・パスワード・メールアドレス・SNS の紐付け・退会"
+msgstr "ID de usuario, contraseña, correo electrónico, vinculación de redes sociales y eliminación de cuenta"
+
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成した画像をそのまま投稿。保存期間も最大2年に"
 msgstr "Publica directamente desde tus generaciones, guardadas hasta 2 años"
@@ -18896,6 +18942,10 @@ msgstr "Generar imágenes"
 msgid "古い順"
 msgstr "Más antiguas"
 
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "受け取る通知（コメント・いいね・Push 通知）と、いいねを匿名にするか"
+msgstr "Notificaciones (comentarios, me gusta, notificaciones push) y anonimato de los me gusta"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "モデルを通報するにはログインしてください"
 msgstr "Inicia sesión para denunciar un modelo."
@@ -19167,8 +19217,8 @@ msgid "タイトル逆順"
 msgstr "Título Z-A"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "受け取る通知と、いいねしたときの名前の出し方"
-msgstr "Qué notificaciones recibes y cómo aparecen tus me gusta"
+#~ msgid "受け取る通知と、いいねしたときの名前の出し方"
+#~ msgstr "Qué notificaciones recibes y cómo aparecen tus me gusta"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgctxt "Anonymous"
@@ -20852,8 +20902,8 @@ msgid "塗りつぶします"
 msgstr "Relleno sólido"
 
 #: app/routes/($lang).settings.restriction/route.tsx
-msgid "表示するコンテンツ"
-msgstr "Contenido a mostrar"
+#~ msgid "表示するコンテンツ"
+#~ msgstr "Contenido a mostrar"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "・"
@@ -20911,9 +20961,9 @@ msgid "デジタルワールド"
 msgstr "Mundo digital"
 
 #: app/routes/($lang).settings.support-received/route.tsx
-msgctxt "Received support coins"
-msgid "応援コイン受け取り"
-msgstr "Monedas de apoyo recibidas"
+#~ msgctxt "Received support coins"
+#~ msgid "応援コイン受け取り"
+#~ msgstr "Monedas de apoyo recibidas"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しの枚数が多いほど、推しの色（ランキングなど）が目立つ色になります。作品のコメントはふつうのコメントとして書けます（推しは付けられません）。"
@@ -21316,8 +21366,8 @@ msgid "参照生成する"
 msgstr "Generar a partir de esta obra"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
-msgid "コイン・サポート"
-msgstr "Monedas y apoyo"
+#~ msgid "コイン・サポート"
+#~ msgstr "Monedas y apoyo"
 
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
 msgid "ログインして Discord と連携すると、サーバーの名前の横にレベルや実績のバッジが表示されます。"
@@ -25401,6 +25451,13 @@ msgctxt "Creators you might like"
 msgid "おすすめのクリエイター"
 msgstr "Creadores que te podrían gustar"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.notification/route.tsx
+msgid "通知・匿名いいね"
+msgstr "Notificaciones y me gusta anónimos"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "紫髪"
@@ -25558,6 +25615,12 @@ msgstr "Llegaron los logros a Aipictors. Tus creaciones y tu apoyo de antes se c
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "無料で遊べる 3D ゲーム「ぴくたーちゃんラン」"
 msgstr "Juega gratis al juego 3D “Pictor-chan Run”"
+
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+msgid "応援コインの受け取り"
+msgstr "Recepción de monedas de apoyo"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "実際の見え方の例です"
@@ -26753,8 +26816,8 @@ msgstr "Copiar palabras principales"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "応援コイン受け取り"
-msgstr "Monedas de apoyo recibidas"
+#~ msgid "応援コイン受け取り"
+#~ msgstr "Monedas de apoyo recibidas"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（領域として渡す）"
@@ -28199,6 +28262,10 @@ msgstr "Ingresa un título"
 #~ msgid "{durationSec}秒"
 #~ msgstr "{durationSec} s"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+msgid "コイン・収益"
+msgstr "Monedas y ganancias"
+
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
 #~ msgstr "Imagen a imagen e inpainting"
@@ -28612,8 +28679,8 @@ msgstr "Rellenar"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.account._index/route.tsx
 #: app/utils/leave-survey.ts
-msgid "アカウント設定"
-msgstr "Cuenta"
+#~ msgid "アカウント設定"
+#~ msgstr "Cuenta"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "雪の村"
@@ -29398,9 +29465,9 @@ msgid "ライトを{TRIAL_DAYS}日間無料で"
 msgstr "Prueba Lite gratis por {TRIAL_DAYS} días"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "カラー設定"
-msgstr "Colores"
+#~ msgctxt "meta"
+#~ msgid "カラー設定"
+#~ msgstr "Colores"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
@@ -30440,8 +30507,8 @@ msgid "文字色"
 msgstr "Color del texto"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "ライト・ダークとテーマの色"
-msgstr "Modo claro u oscuro y color de tema"
+#~ msgid "ライト・ダークとテーマの色"
+#~ msgstr "Modo claro u oscuro y color de tema"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "2 人にできませんでした。人物の数が上限です"
@@ -32436,8 +32503,8 @@ msgstr "Es posible que esta familia de modelos ({sourceBaseModel}) no funcione e
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.color/route.tsx
-msgid "カラーテーマ"
-msgstr "Tema de color"
+#~ msgid "カラーテーマ"
+#~ msgstr "Tema de color"
 
 #: app/components/requests/request-showcase.tsx
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -34288,6 +34355,13 @@ msgstr "Plata"
 msgid "LITE以上"
 msgstr "LITE o superior"
 
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.blocked.users/route.tsx
+msgid "ユーザーのブロック"
+msgstr "Usuarios bloqueados"
+
 #: app/utils/leave-survey.ts
 msgid "画像が表示されない・保存できない"
 msgstr "Las imágenes no se muestran o no se pueden guardar"
@@ -34368,9 +34442,9 @@ msgid "更新する"
 msgstr "Actualizar"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgctxt "Content settings"
-msgid "表示するコンテンツ"
-msgstr "Contenido a mostrar"
+#~ msgctxt "Content settings"
+#~ msgid "表示するコンテンツ"
+#~ msgstr "Contenido a mostrar"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "イベント、イラスト本などの整備、フォローなど頂いております。"
@@ -37789,6 +37863,14 @@ msgstr "Tu plan está cancelado. Aunque no recibas un correo, la cancelación es
 msgid "{kindName} の上限 {maxSize} を超えています"
 msgstr "Supera el límite de {kindName} de {maxSize}"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.restriction/route.tsx
+msgid "年齢制限（R15・R18）"
+msgstr "Restricciones de edad (R15/R18)"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "指・手首・足首を細かく"
 msgstr "Ajustar dedos, muñecas y tobillos"
@@ -37966,8 +38048,8 @@ msgid "スタンプのプレビュー"
 msgstr "Vista previa del sticker"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
-msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
-msgstr "ID de usuario, contraseña, vinculación de redes sociales y eliminación de cuenta"
+#~ msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
+#~ msgstr "ID de usuario, contraseña, vinculación de redes sociales y eliminación de cuenta"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "無料の会員登録で、みんなのモデルを使って生成できます。"
@@ -38838,6 +38920,7 @@ msgstr "Esmeralda profundo"
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "通知"
 msgstr "Notificaciones"
@@ -39025,8 +39108,8 @@ msgid "作品を投稿してみる"
 msgstr "Publica tu obra"
 
 #: app/routes/($lang).settings.blocked.users/route.tsx
-msgid "ブロックしているユーザ"
-msgstr "Usuarios bloqueados"
+#~ msgid "ブロックしているユーザ"
+#~ msgstr "Usuarios bloqueados"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
@@ -39624,6 +39707,7 @@ msgid "{0} 人が使いました"
 msgstr "Usado por {0} personas"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/routes/($lang).settings.color/route.tsx
 msgid "テーマ"
 msgstr "Tema"
 
@@ -39638,13 +39722,13 @@ msgstr "Quien es sentado encima"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "表示コンテンツ"
-msgstr "Contenido a mostrar"
+#~ msgid "表示コンテンツ"
+#~ msgstr "Contenido a mostrar"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "You can configure your color settings"
-msgstr "Administra tus preferencias de color"
+#~ msgctxt "meta"
+#~ msgid "You can configure your color settings"
+#~ msgstr "Administra tus preferencias de color"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "内・外向き"
@@ -39969,8 +40053,8 @@ msgid "R18 可"
 msgstr "R18 permitido"
 
 #: app/routes/($lang).settings.muted.users/route.tsx
-msgid "ミュートしているユーザ"
-msgstr "Usuarios silenciados"
+#~ msgid "ミュートしているユーザ"
+#~ msgstr "Usuarios silenciados"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "デッサン人形（女性）"
@@ -40605,6 +40689,13 @@ msgstr "2 años"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "Coloca y pon en pose a las figuras, luego gira la cámara para encuadrar la toma."
+
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.color/route.tsx
+msgid "画面の表示・テーマ"
+msgstr "Visualización de pantalla y tema"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "同じプロンプトで動画を作る"
@@ -43745,8 +43836,8 @@ msgstr "Frente"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
-msgid "ユーザブロック"
-msgstr "Usuarios bloqueados"
+#~ msgid "ユーザブロック"
+#~ msgstr "Usuarios bloqueados"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "うーん、見つかりませんでした…。短い言葉でさがしてみませんか？"
@@ -44776,6 +44867,10 @@ msgid "いいえ（18歳未満）"
 msgstr "No (menor de 18)"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.muted.users/route.tsx
 msgid "ユーザーのミュート"
 msgstr "Usuarios silenciados"
 
@@ -45179,6 +45274,10 @@ msgid "森"
 msgstr "Bosque"
 
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.muted.tags/route.tsx
 msgid "タグのミュート"
 msgstr "Etiquetas silenciadas"
 
