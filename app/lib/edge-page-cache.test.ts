@@ -130,13 +130,15 @@ describe("isStaleTolerantBot", () => {
     ).toBe(true)
   })
 
-  test("リンクのカードを作るクローラー（LINE・Facebook・X・Discord）とブラウザは除く", () => {
+  test("リンクのカードを作るクローラー（LINE・Facebook・X・Discord）・PageSpeed Insights とブラウザは除く", () => {
     for (const ua of [
       "facebookexternalhit/1.1;line-poker/1.0",
       "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
       "Twitterbot/1.0",
       "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
       "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+      // PageSpeed Insights のモバイル
+      "Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Mobile Safari/537.36 Chrome-Lighthouse",
     ]) {
       expect(isStaleTolerantBot(ua)).toBe(false)
     }

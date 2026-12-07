@@ -155,9 +155,17 @@ const BOT_MAX_STALE_SECONDS = 60 * 60 * 24 * 14
 const LINK_PREVIEW_BOT_PATTERN =
   /line-poker|facebookexternalhit|facebot|twitterbot|discordbot|slackbot|telegrambot|whatsapp|skypeuripreview|bluesky|mastodon|misskey/i
 
-/** 古いページを長く返してよいクローラーか（リンクのカードを作るクローラーは除く） */
+/**
+ * 表示の速さを測るツール（PageSpeed Insights・Lighthouse）。クローラー扱いだと最大 14 日前の HTML を返し、
+ * 直したあとも古いページを測ってしまうので、ふつうの閲覧者と同じキャッシュ（数分で作り直す）を返す
+ */
+const PERFORMANCE_TOOL_PATTERN = /chrome-lighthouse/i
+
+/** 古いページを長く返してよいクローラーか（リンクのカードを作るクローラー・速さを測るツールは除く） */
 export const isStaleTolerantBot = (userAgent: string | null) =>
-  isbot(userAgent) && !LINK_PREVIEW_BOT_PATTERN.test(userAgent ?? "")
+  isbot(userAgent) &&
+  !LINK_PREVIEW_BOT_PATTERN.test(userAgent ?? "") &&
+  !PERFORMANCE_TOOL_PATTERN.test(userAgent ?? "")
 
 export const canServeStaleToBot = (ageSeconds: number) =>
   ageSeconds >= 0 && ageSeconds < BOT_MAX_STALE_SECONDS
