@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from "react"
+import { useEffect, useRef, useState, type RefObject } from "react"
 import { useHideFooterWhile } from "~/hooks/use-footer-hidden"
 
 type Opts = { hasNext: boolean; loading: boolean }
@@ -30,9 +30,21 @@ export function useInfiniteScroll(
   { hasNext, loading }: Opts,
 ): RefObject<HTMLDivElement> {
   const ref = useRef<HTMLDivElement>(null)
-  // 続きがある間・最初の分を読んでいる間はフッターを出さない（届いた分でフッターが押し下げられないように）。
-  // 最初の分が届くまでは一覧が空で hasNext も false なので、loading も見る
-  useHideFooterWhile(hasNext || loading)
+  // 続きがある間・読んでいる間はフッターを出さない（届いた分でフッターが押し下げられないように）。
+  // 一覧が終わってもすぐには出さず、終わった状態が 1 秒続いてから出す。hydration の直後や条件を変えた直後は、
+  // 読み始める前の 1 フレームだけ一覧が空で hasNext も loading も false になり、そこでフッターが見えたまま
+  // 上がってきてずれていた（スマホの /new-works?isPagination=false で 0.9）
+  const isListActive = hasNext || loading
+  const [isEndSettled, setIsEndSettled] = useState(false)
+  useEffect(() => {
+    if (isListActive) {
+      setIsEndSettled(false)
+      return
+    }
+    const timer = window.setTimeout(() => setIsEndSettled(true), 1000)
+    return () => window.clearTimeout(timer)
+  }, [isListActive])
+  useHideFooterWhile(isListActive || !isEndSettled)
   const lastRef = useRef<{ top: number | null; at: number }>({
     top: null,
     at: 0,
