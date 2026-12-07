@@ -30,8 +30,9 @@ export function useInfiniteScroll(
   { hasNext, loading }: Opts,
 ): RefObject<HTMLDivElement> {
   const ref = useRef<HTMLDivElement>(null)
-  // 続きがある間はフッターを出さない（届いた分でフッターが押し下げられないように）
-  useHideFooterWhile(hasNext)
+  // 続きがある間・最初の分を読んでいる間はフッターを出さない（届いた分でフッターが押し下げられないように）。
+  // 最初の分が届くまでは一覧が空で hasNext も false なので、loading も見る
+  useHideFooterWhile(hasNext || loading)
   const lastRef = useRef<{ top: number | null; at: number }>({
     top: null,
     at: 0,
