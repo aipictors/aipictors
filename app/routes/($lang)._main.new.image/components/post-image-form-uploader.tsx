@@ -630,6 +630,7 @@ export function PostImageFormUploader(props: Props) {
                   props.state.videoFile ? (props.state.videoFile as File) : null
                 }
                 currentPassType={props.currentPassType}
+                thumbnailBase64={props.state.thumbnailBase64}
                 setThumbnailBase64={(base64) => {
                   props.dispatch({
                     type: "SET_THUMBNAIL_BASE64",

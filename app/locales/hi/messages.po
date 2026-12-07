@@ -511,6 +511,10 @@ msgstr "सेव हो रहा है"
 msgid "画像ファイルを選んでください"
 msgstr "कृपया कोई इमेज फ़ाइल चुनें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "1 फ़्रेम पीछे जाएँ"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6112,6 +6116,10 @@ msgstr "कृपया शेड्यूल्ड पोस्ट का स�
 msgid "実績カードをシェア"
 msgstr "उपलब्धि कार्ड शेयर करें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "पहला फ़्रेम"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX मॉडल अब उपलब्ध नहीं हैं। कृपया दूसरा मॉडल चुनें।"
@@ -7255,6 +7263,10 @@ msgstr "जनरेशन के लिए आधिकारिक मॉड�
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "कमीशन {title} Aipictors द्वारा रद्द कर दिया गया था"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "लिस्ट में जो फ़्रेम दिखाना चाहते हैं, उसे चुनने के लिए नीचे दी गई पट्टी को अपनी उंगली से ट्रेस करें"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "अपने-आप पूरा होता है"
@@ -8085,6 +8097,10 @@ msgstr "कोई बदलाव बाकी नहीं है"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "AI से इमेज जनरेट करना"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "1 फ़्रेम आगे जाएँ"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12797,6 +12813,10 @@ msgstr "नेगेटिव:"
 msgid "押すとファイル名を変更できます"
 msgstr "नाम बदलने के लिए क्लिक करें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "वीडियो लोड हो रहा है…"
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "स्नैप (ग्रिड के अनुसार मूव करें)"
@@ -15804,6 +15824,10 @@ msgstr "रिवेंज पॉर्न या बिना अनुमत�
 msgid "コインがあと {0} 枚足りません"
 msgstr "{0} कॉइन कम हैं"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "थंबनेल के लिए फ़्रेम चुनें"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15939,6 +15963,10 @@ msgstr "एक साथ चुनें या चयन रद्द करे
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "शेयर करें और जुड़ें"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "यह फ़्रेम लोड नहीं हो सका। कृपया दूसरा फ़्रेम आज़माएँ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20916,6 +20944,7 @@ msgstr "पिछले इवेंट"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25720,6 +25749,7 @@ msgstr "{0} के स्टिकर"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28983,6 +29013,10 @@ msgstr "आपका निकनेम नहीं बदलेगा। ब�
 msgid "選んでいたモデルで生成する"
 msgstr "चुने हुए मॉडल से जनरेट करें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "फ़्रेम चुनने के लिए पट्टी को ट्रेस करें या क्लिक करें। ← → से एक-एक फ़्रेम आगे-पीछे करें, Shift दबाकर 1 सेकंड के हिसाब से मूव करें"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29371,6 +29405,7 @@ msgid "着けました"
 msgstr "लगा दिया गया"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "थंबनेल"
@@ -29577,6 +29612,10 @@ msgstr "आउटलाइन की चौड़ाई"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "उदा.: दूसरी साइट्स उसी कीमत पर अनलिमिटेड जनरेशन देती हैं। ¥500/महीना होता तो इस्तेमाल जारी रखते"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "यह इमेज लिस्ट में दिखाई देगी। आप ऐसा फ़्रेम चुन सकते हैं जिसमें स्पॉइलर न हो"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29801,6 +29840,10 @@ msgstr "{0} प्रीमियम कॉइन में खरीदें"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "ड्रॉप रेट और सूचनाएँ"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "फ़्रेम चुनें"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30247,6 +30290,10 @@ msgstr "हर श्रेणी का स्कोर छिपाएँ"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "पत्तियों और फूलों की रिंग पर चलती लेडीबग"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "थंबनेल के लिए फ़्रेम की स्थिति"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43299,6 +43346,10 @@ msgstr "सुविधा स्टोर पर आपके भुगता�
 msgid "モデルを登録"
 msgstr "मॉडल अपलोड करें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "अंतिम फ़्रेम"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "कृति का प्रकार"
@@ -43802,6 +43853,10 @@ msgstr "क्रिएटर रिवॉर्ड अभी रोके ग�
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "मिले हुए कॉइन"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "इस फ़्रेम को थंबनेल बनाएँ"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44852,6 +44907,11 @@ msgstr "योगदानकर्ता"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "आपके पास 3 दिल हैं। 15 स्टेज में हर 80 m पर नज़ारा बदलता है। स्कोर रैंकिंग में जाते हैं।"
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "{0} वाले फ़्रेम का उपयोग करें"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

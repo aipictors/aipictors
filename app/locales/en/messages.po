@@ -518,6 +518,10 @@ msgstr "Saving"
 msgid "画像ファイルを選んでください"
 msgstr "Please choose an image file"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "Back 1 frame"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6119,6 +6123,10 @@ msgstr "Please enter the scheduled post time"
 msgid "実績カードをシェア"
 msgstr "Share achievement card"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "First frame"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX models are no longer available. Please choose another model."
@@ -7262,6 +7270,10 @@ msgstr "Choose from official models, community models, and your own models to us
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "Request {title} was canceled by Aipictors"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "Trace the strip below with your finger to select the frame you want to display in the list"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "Auto-completes"
@@ -8092,6 +8104,10 @@ msgstr "No revisions left"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Generating images with AI"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "Forward 1 frame"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12804,6 +12820,10 @@ msgstr "Negative:"
 msgid "押すとファイル名を変更できます"
 msgstr "Click to rename"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "Loading video..."
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "Snap (move to grid)"
@@ -15811,6 +15831,10 @@ msgstr "Revenge porn or unauthorized photographs"
 msgid "コインがあと {0} 枚足りません"
 msgstr "Short by {0} coins"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "Select thumbnail frame"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15946,6 +15970,10 @@ msgstr "Bulk select or deselect"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "Share & connect"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "Could not load this frame. Please try another frame"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20924,6 +20952,7 @@ msgstr "Past events"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25728,6 +25757,7 @@ msgstr "Stickers by {0}"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28991,6 +29021,10 @@ msgstr "Your nickname stays as it is. Badges appear inside the Aipictors server.
 msgid "選んでいたモデルで生成する"
 msgstr "Generate with the model you chose"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "Trace or click the strip to select a frame. Use ← → to move frame by frame, or hold Shift to move by 1 second."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29379,6 +29413,7 @@ msgid "着けました"
 msgstr "Equipped"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "Thumbnail"
@@ -29585,6 +29620,10 @@ msgstr "Outline width"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "e.g. Others offer unlimited generation for the same price"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "This image will be displayed in the list. You can select a frame that does not contain spoilers"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29809,6 +29848,10 @@ msgstr "Buy for {0} premium coins"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "Drop rates & notices"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "Select frame"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30255,6 +30298,10 @@ msgstr "Hide scores"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "Ladybug walking on a ring of leaves and flowers"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "Thumbnail frame position"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43307,6 +43354,10 @@ msgstr "Waiting for your convenience store payment. Use the payment number shown
 msgid "モデルを登録"
 msgstr "Upload a model"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "Last frame"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "Work Type"
@@ -43810,6 +43861,10 @@ msgstr "Creator rewards are currently paused"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "Coins earned"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "Use this frame as thumbnail"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44860,6 +44915,11 @@ msgstr "Contributors"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "You have 3 hearts. The scenery changes every 80 m across 15 stages. Scores go on the ranking."
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "Use frame at {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

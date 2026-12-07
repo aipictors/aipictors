@@ -313,8 +313,13 @@ export default function EditImage() {
 
       uploadedImageUrls.push(largeThumbnailUrl)
 
+      // サムネイルのコマを選び直したときは、古い OGP（ネタバレのコマのことがある）を残さず、新しいサムネイルから作らせる
+      const isThumbnailChanged =
+        !formResult.output.thumbnailBase64.startsWith("https://")
       const ogpBase64Url =
-        state.ogpBase64 === "" || state.ogpBase64?.startsWith("https://")
+        state.ogpBase64 === "" && isThumbnailChanged
+          ? null
+          : state.ogpBase64 === "" || state.ogpBase64?.startsWith("https://")
           ? work.ogpThumbnailImageUrl
           : await uploadPublicImage(
               state.ogpBase64 ?? "",

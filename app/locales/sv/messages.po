@@ -511,6 +511,10 @@ msgstr "Sparar"
 msgid "画像ファイルを選んでください"
 msgstr "Välj en bildfil"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "Gå tillbaka 1 bildruta"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6113,6 +6117,10 @@ msgstr "Ange tid för schemalagt inlägg"
 msgid "実績カードをシェア"
 msgstr "Dela prestationskort"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "Första bildrutan"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX-modellerna är inte längre tillgängliga. Välj en annan modell."
@@ -7256,6 +7264,10 @@ msgstr "Välj bland officiella modeller, communitymodeller och dina egna modelle
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "Beställningen {title} avbröts av Aipictors"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "Dra med fingret över remsan nedan för att välja vilken bildruta som ska visas i listan"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "Slutförs automatiskt"
@@ -8086,6 +8098,10 @@ msgstr "Inga ändringar kvar"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Generera bilder med AI"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "Gå framåt 1 bildruta"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12798,6 +12814,10 @@ msgstr "Negativ:"
 msgid "押すとファイル名を変更できます"
 msgstr "Klicka för att byta namn"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "Laddar video…"
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "Snäpp (flytta till rutnät)"
@@ -15806,6 +15826,10 @@ msgstr "Hämndporr eller olovlig fotografering"
 msgid "コインがあと {0} 枚足りません"
 msgstr "Fattas {0} mynt"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "Välj bildruta för miniatyrbild"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15941,6 +15965,10 @@ msgstr "Välj eller avmarkera alla"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "Publicera och interagera"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "Kunde inte ladda denna bildruta. Vänligen prova en annan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20918,6 +20946,7 @@ msgstr "Tidigare evenemang"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25722,6 +25751,7 @@ msgstr "Klistermärken av {0}"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28985,6 +29015,10 @@ msgstr "Ditt smeknamn ändras inte. Märken visas inuti Aipictors-servern."
 msgid "選んでいたモデルで生成する"
 msgstr "Generera med valda modellen"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "Dra eller klicka på remsan för att välja en bildruta. Använd ← → för att flytta bildruta för bildruta, eller håll inne Shift för att flytta 1 sekund i taget."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29373,6 +29407,7 @@ msgid "着けました"
 msgstr "Utrustad"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "Miniatyrbild"
@@ -29579,6 +29614,10 @@ msgstr "Konturbredd"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "T.ex. Andra erbjuder obegränsad generering för samma pris"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "Detta är bilden som visas i listan. Du kan välja en bildruta som inte avslöjar något"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29803,6 +29842,10 @@ msgstr "Köp för {0} premiummynt"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "Sannolikheter & viktig information"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "Välj bildruta"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30249,6 +30292,10 @@ msgstr "Dölj poäng"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "Nyckelpiga som går på en ring av blad och blommor"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "Position för miniatyrbildens bildruta"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43301,6 +43348,10 @@ msgstr "Väntar på din betalning i närbutik. Betalningsnumret visas i kassan o
 msgid "モデルを登録"
 msgstr "Ladda upp en modell"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "Sista bildrutan"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "Verkstyp"
@@ -43804,6 +43855,10 @@ msgstr "Kreatörsbelöningar är för närvarande pausade"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "Mottagna mynt"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "Använd denna bildruta som miniatyrbild"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44854,6 +44909,11 @@ msgstr "Bidragsgivare"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "Du har 3 hjärtan. Landskapet ändras var 80:e meter över 15 nivåer. Poäng hamnar på topplistan."
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "Använder bildruta vid {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

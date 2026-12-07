@@ -41,6 +41,51 @@ export const captureVideoThumbnail = async (
   throw new Error("Failed to capture video frame")
 }
 
+/**
+ * 指定した時刻のコマを DataURL で切り出す（サムネイルのコマを選ぶ画面で使う）
+ * maxWidth を渡すと縮小して撮る（コマの帯の小さな見本用）。type を省くと PNG
+ */
+export const captureVideoFrameAt = async (
+  video: HTMLVideoElement,
+  time: number,
+  options: { maxWidth?: number; type?: string; quality?: number } = {},
+): Promise<string> => {
+  video.muted = true
+  video.playsInline = true
+  const duration = Number.isFinite(video.duration) ? video.duration : 0
+  const target = Math.min(Math.max(time, 0), Math.max(duration - 0.01, 0))
+  if (Math.abs(video.currentTime - target) > 0.001) {
+    await seekTo(video, target)
+  }
+  await waitForFrame(video)
+  return drawVideoFrame(video, options)
+}
+
+/**
+ * いま表示しているコマを DataURL にする（シークや絵の待ちはしない）
+ */
+export const drawVideoFrame = (
+  video: HTMLVideoElement,
+  options: { maxWidth?: number; type?: string; quality?: number } = {},
+): string => {
+  const width = video.videoWidth
+  const height = video.videoHeight
+  if (width === 0 || height === 0) {
+    throw new Error("Failed to capture video frame")
+  }
+  const scale =
+    options.maxWidth && width > options.maxWidth ? options.maxWidth / width : 1
+  const canvas = document.createElement("canvas")
+  canvas.width = Math.round(width * scale)
+  canvas.height = Math.round(height * scale)
+  const ctx = canvas.getContext("2d")
+  if (!ctx) throw new Error("Failed to capture video frame")
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+  return options.type
+    ? canvas.toDataURL(options.type, options.quality)
+    : canvas.toDataURL()
+}
+
 const seekTo = (video: HTMLVideoElement, time: number): Promise<void> => {
   return new Promise((resolve) => {
     const timer = window.setTimeout(done, 3000)

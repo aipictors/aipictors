@@ -511,6 +511,10 @@ msgstr "儲存中"
 msgid "画像ファイルを選んでください"
 msgstr "請選擇圖片檔案"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "往回 1 格"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6112,6 +6116,10 @@ msgstr "請輸入排程發布的時間"
 msgid "実績カードをシェア"
 msgstr "分享成就卡片"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "開頭格"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX 模型已停止提供，請選擇其他模型。"
@@ -7255,6 +7263,10 @@ msgstr "可從官方模型／社群模型／自己的模型中選擇並用於生
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "委託{title}已被營運團隊取消"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "請用手指拖曳下方的帶狀區域，選擇想要顯示在列表中的影格"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "自動完成"
@@ -8085,6 +8097,10 @@ msgstr "已沒有剩餘的修改次數"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "用 AI 生成圖片"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "前進 1 格"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12797,6 +12813,10 @@ msgstr "負面:"
 msgid "押すとファイル名を変更できます"
 msgstr "點擊即可重新命名"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "正在讀取影片…"
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "貼齊（對齊網格移動）"
@@ -15804,6 +15824,10 @@ msgstr "復仇式色情或未經同意拍攝的圖片"
 msgid "コインがあと {0} 枚足りません"
 msgstr "還缺少 {0} 枚金幣"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "選擇作為縮圖的影格"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15939,6 +15963,10 @@ msgstr "可批次選擇或取消"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "發布與交流"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "無法讀取此影格。請嘗試其他影格"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20917,6 +20945,7 @@ msgstr "已結束的活動／企劃"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25721,6 +25750,7 @@ msgstr "{0} 的貼圖"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28984,6 +29014,10 @@ msgstr "不會變更你的暱稱。徽章會顯示在 Aipictors 的伺服器中�
 msgid "選んでいたモデルで生成する"
 msgstr "用剛才選的模型生成"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "拖曳或點擊帶狀區域即可選擇影格。使用 ← → 可逐格移動，按住 Shift 鍵可每次移動 1 秒"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29372,6 +29406,7 @@ msgid "着けました"
 msgstr "已裝備"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "縮圖"
@@ -29578,6 +29613,10 @@ msgstr "邊框寬度"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "例：其他服務同樣價格可無限生成。每月 500 日圓的話願意繼續"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "這將會是列表中顯示的圖片。您可以選擇不會爆雷的影格"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29802,6 +29841,10 @@ msgstr "以 {0} 枚進階金幣購買"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "獲得機率 ／ 注意事項"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "選擇影格"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30248,6 +30291,10 @@ msgstr "收合各項分數"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "在花葉圓環上漫步的瓢蟲"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "縮圖影格的位置"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43300,6 +43347,10 @@ msgstr "正在等待超商付款。付款編號已顯示於結帳畫面並以電
 msgid "モデルを登録"
 msgstr "上傳模型"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "最後一格"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "依類型"
@@ -43803,6 +43854,10 @@ msgstr "目前暫停受理"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "獲得的金幣"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "將此影格設為縮圖"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44853,6 +44908,11 @@ msgstr "Contributors"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "共有 3 顆愛心。每 80 公尺會換一次景色，共 15 個關卡。成績會登上排行榜。"
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "使用 {0} 的影格"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

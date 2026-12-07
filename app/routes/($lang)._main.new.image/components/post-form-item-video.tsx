@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { toast } from "sonner"
 import { cn } from "~/lib/utils"
+import { PostFormItemVideoThumbnail } from "~/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail"
 import { VideoItem } from "~/routes/($lang)._main.new.image/components/video-item"
 import { captureVideoThumbnail } from "~/utils/capture-video-thumbnail"
 import {
@@ -30,6 +31,8 @@ type Props = {
   ): void
   isEnabledSelectVideo?: boolean
   previewVideoUrl?: string
+  /** いまのサムネイル（渡すと「コマを選ぶ」欄を出す） */
+  thumbnailBase64?: string | null
 }
 
 /**
@@ -49,6 +52,21 @@ export function PostFormItemVideo(props: Props) {
 
   // ドラッグ中して画像一覧にホバー中かどうか
   const [isHovered, setIsHovered] = useState(false)
+
+  // サムネイルのコマを選ぶ画面に渡す動画の URL（選んだファイルか、投稿済みの動画）
+  const [fileUrl, setFileUrl] = useState<string | null>(null)
+  useEffect(() => {
+    if (!props.videoFile) {
+      setFileUrl(null)
+      return
+    }
+    const url = URL.createObjectURL(props.videoFile)
+    setFileUrl(url)
+    return () => URL.revokeObjectURL(url)
+  }, [props.videoFile])
+  const pickerVideoSrc =
+    fileUrl ??
+    (props.previewVideoUrl && !isStreamPreview ? props.previewVideoUrl : null)
 
   /**
    * 作品サムネイルを更新する
@@ -235,6 +253,15 @@ export function PostFormItemVideo(props: Props) {
               />
             </video>
           ))}
+        {props.thumbnailBase64 !== undefined && pickerVideoSrc !== null && (
+          <PostFormItemVideoThumbnail
+            videoSrc={pickerVideoSrc}
+            thumbnailSrc={props.thumbnailBase64 || null}
+            onSelect={(dataUrl) => {
+              updateThumbnail(dataUrl)
+            }}
+          />
+        )}
       </div>
     </>
   )

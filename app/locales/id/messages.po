@@ -511,6 +511,10 @@ msgstr "Menyimpan"
 msgid "画像ファイルを選んでください"
 msgstr "Pilih file gambar"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "Mundur 1 frame"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6113,6 +6117,10 @@ msgstr "Silakan masukkan waktu posting terjadwal"
 msgid "実績カードをシェア"
 msgstr "Bagikan kartu pencapaian"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "Frame pertama"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "Model FLUX tidak lagi tersedia. Silakan pilih model lain."
@@ -7256,6 +7264,10 @@ msgstr "Pilih dari model resmi, model komunitas, dan model Anda sendiri untuk di
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "Komisi {title} dibatalkan oleh pihak Aipictors"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "Usap strip di bawah dengan jari Anda untuk memilih frame yang ingin ditampilkan di daftar"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "Selesai otomatis"
@@ -8086,6 +8098,10 @@ msgstr "Tidak ada sisa revisi"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Buat gambar dengan AI"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "Maju 1 frame"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12798,6 +12814,10 @@ msgstr "Negatif:"
 msgid "押すとファイル名を変更できます"
 msgstr "Klik untuk mengganti nama"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "Memuat video…"
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "Snap (pindahkan ke grid)"
@@ -15806,6 +15826,10 @@ msgstr "Pornografi balas dendam atau gambar yang diambil tanpa izin"
 msgid "コインがあと {0} 枚足りません"
 msgstr "Kurang {0} koin"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "Pilih frame untuk thumbnail"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15941,6 +15965,10 @@ msgstr "Pilih atau batalkan pilihan sekaligus"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "Postingan dan interaksi"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "Tidak dapat memuat frame ini. Silakan coba frame lain"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20918,6 +20946,7 @@ msgstr "Event sebelumnya"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25722,6 +25751,7 @@ msgstr "Stiker oleh {0}"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28985,6 +29015,10 @@ msgstr "Nama panggilan Anda tidak berubah. Lencana muncul di dalam server Aipict
 msgid "選んでいたモデルで生成する"
 msgstr "Buat dengan model yang dipilih"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "Usap atau klik strip untuk memilih frame. Gunakan ← → untuk bergerak per frame, atau tahan Shift untuk bergerak per 1 detik."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29373,6 +29407,7 @@ msgid "着けました"
 msgstr "Dipakai"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "Thumbnail"
@@ -29579,6 +29614,10 @@ msgstr "Lebar garis tepi"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "Cth: Platform lain menawarkan pembuatan tanpa batas dengan harga sama. Jika ¥500/bulan saya ingin lanjut."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "Gambar ini akan ditampilkan di daftar. Anda dapat memilih frame yang tidak mengandung spoiler"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29803,6 +29842,10 @@ msgstr "Beli dengan {0} koin premium"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "Peluang & catatan"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "Pilih frame"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30249,6 +30292,10 @@ msgstr "Sembunyikan skor"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "Kepik berjalan di atas cincin daun dan bunga"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "Posisi frame untuk thumbnail"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43301,6 +43348,10 @@ msgstr "Menunggu pembayaran minimarket Anda. Nomor pembayaran ada di layar check
 msgid "モデルを登録"
 msgstr "Unggah model"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "Frame terakhir"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "Jenis Karya"
@@ -43804,6 +43855,10 @@ msgstr "Hadiah kreator saat ini dihentikan"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "Koin didapat"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "Gunakan frame ini sebagai thumbnail"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44854,6 +44909,11 @@ msgstr "Kontributor"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "Anda memiliki 3 hati. Pemandangan berubah setiap 80m dalam 15 tahap. Rekor akan masuk ke peringkat."
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "Gunakan frame di {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

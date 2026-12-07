@@ -511,6 +511,10 @@ msgstr "저장 중"
 msgid "画像ファイルを選んでください"
 msgstr "이미지 파일을 선택해 주세요"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "1프레임 뒤로"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6112,6 +6116,10 @@ msgstr "예약 게시 시간을 입력해 주세요"
 msgid "実績カードをシェア"
 msgstr "업적 카드 공유하기"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "첫 프레임"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX 모델은 제공이 종료되었어요. 다른 모델을 선택해 주세요."
@@ -7255,6 +7263,10 @@ msgstr "공식 모델, 커뮤니티 모델, 내 모델 중에서 선택해 생�
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "의뢰 {title}이(가) 운영팀에 의해 취소되었어요"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "아래 띠를 손가락으로 드래그하여 목록에 표시할 프레임을 선택해 주세요"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "자동 완료"
@@ -8085,6 +8097,10 @@ msgstr "남은 수정 횟수가 없어요"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "AI로 이미지 생성하기"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "1프레임 앞으로"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12797,6 +12813,10 @@ msgstr "네거티브:"
 msgid "押すとファイル名を変更できます"
 msgstr "누르면 파일 이름을 바꿀 수 있어요"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "동영상을 불러오는 중입니다…"
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "스냅(그리드에 맞춰 이동)"
@@ -15804,6 +15824,10 @@ msgstr "리벤지 포르노 또는 무단 촬영 이미지"
 msgid "コインがあと {0} 枚足りません"
 msgstr "코인이 {0}개 부족해요"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "썸네일 프레임 선택"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15939,6 +15963,10 @@ msgstr "일괄 선택·해제할 수 있어요"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "게시 & 교류"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "이 프레임을 불러올 수 없습니다. 다른 프레임으로 시도해 주세요"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20916,6 +20944,7 @@ msgstr "종료된 이벤트/기획"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25720,6 +25749,7 @@ msgstr "{0} 님의 스티커"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28983,6 +29013,10 @@ msgstr "닉네임은 변경하지 않아요. 배지는 Aipictors 서버 안에�
 msgid "選んでいたモデルで生成する"
 msgstr "선택했던 모델로 생성하기"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "띠를 드래그하거나 클릭하여 프레임을 선택할 수 있습니다. ← → 키로 1프레임씩, Shift 키를 누른 채로 1초씩 이동할 수 있습니다"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29371,6 +29405,7 @@ msgid "着けました"
 msgstr "장착했어요"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "썸네일"
@@ -29577,6 +29612,10 @@ msgstr "테두리 너비"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "예: 다른 곳은 같은 가격에 무제한 생성. 월 500엔이라면 계속 쓰고 싶다"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "목록에 표시될 이미지입니다. 스포일러가 없는 프레임을 선택할 수 있습니다"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29801,6 +29840,10 @@ msgstr "프리미엄 코인 {0}개로 구매"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "제공 비율·주의사항"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "프레임 선택"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30247,6 +30290,10 @@ msgstr "항목별 점수 닫기"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "잎과 꽃 고리를 걷는 무당벌레"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "썸네일 프레임 위치"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43299,6 +43346,10 @@ msgstr "편의점 결제를 기다리고 있어요. 결제 번호는 결제 화�
 msgid "モデルを登録"
 msgstr "모델 등록"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "마지막 프레임"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "종류순"
@@ -43802,6 +43853,10 @@ msgstr "현재 접수를 중단했어요"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "받은 코인"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "이 프레임을 썸네일로 설정"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44852,6 +44907,11 @@ msgstr "Contributors"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "하트는 3개. 80m마다 풍경이 바뀌며 총 15개 스테이지. 기록은 랭킹에 올라가요."
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "{0} 프레임을 사용합니다"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

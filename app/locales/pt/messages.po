@@ -511,6 +511,10 @@ msgstr "Salvando"
 msgid "画像ファイルを選んでください"
 msgstr "Escolha um arquivo de imagem"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "Voltar 1 quadro"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6112,6 +6116,10 @@ msgstr "Informe o horário da publicação agendada"
 msgid "実績カードをシェア"
 msgstr "Compartilhar cartão de conquista"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "Primeiro quadro"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "Os modelos FLUX não estão mais disponíveis. Por favor, escolha outro modelo."
@@ -7255,6 +7263,10 @@ msgstr "Escolha entre modelos oficiais, modelos da comunidade e seus próprios m
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "A encomenda {title} foi cancelada pelo Aipictors"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "Arraste o dedo pela faixa abaixo para selecionar o quadro que deseja exibir na lista"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "Conclui automaticamente"
@@ -8085,6 +8097,10 @@ msgstr "Nenhuma revisão restante"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Gerar imagens com IA"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "Avançar 1 quadro"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12797,6 +12813,10 @@ msgstr "Negativo:"
 msgid "押すとファイル名を変更できます"
 msgstr "Clique para renomear"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "Carregando vídeo..."
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "Snap (mover para a grade)"
@@ -15804,6 +15824,10 @@ msgstr "Pornografia de vingança ou fotos não autorizadas"
 msgid "コインがあと {0} 枚足りません"
 msgstr "Faltam {0} moedas"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "Selecionar quadro para miniatura"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15939,6 +15963,10 @@ msgstr "Selecionar ou desmarcar todos"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "Publicar e interagir"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "Não foi possível carregar este quadro. Tente outro"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20917,6 +20945,7 @@ msgstr "Eventos passados"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25721,6 +25750,7 @@ msgstr "Figurinhas de {0}"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28984,6 +29014,10 @@ msgstr "Seu apelido não será alterado. O selo aparecerá dentro do servidor do
 msgid "選んでいたモデルで生成する"
 msgstr "Gerar com o modelo escolhido"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "Arraste ou clique na faixa para selecionar um quadro. Use ← → para mover quadro a quadro, ou mantenha pressionado Shift para mover 1 segundo por vez"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29372,6 +29406,7 @@ msgid "着けました"
 msgstr "Equipado"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "Miniatura"
@@ -29578,6 +29613,10 @@ msgstr "Largura do contorno"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "Ex.: outros serviços oferecem geração ilimitada pelo mesmo preço. Eu continuaria por ¥500/mês"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "Esta é a imagem exibida na lista. Você pode selecionar um quadro que não contenha spoilers"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29802,6 +29841,10 @@ msgstr "Comprar por {0} moedas premium"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "Taxas de obtenção e avisos"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "Selecionar quadro"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30248,6 +30291,10 @@ msgstr "Ocultar notas"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "Joaninha andando num anel de folhas e flores"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "Posição do quadro para miniatura"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43300,6 +43347,10 @@ msgstr "Aguardando o pagamento na loja de conveniência. Use o número de pagame
 msgid "モデルを登録"
 msgstr "Enviar modelo"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "Último quadro"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "Tipo de obra"
@@ -43803,6 +43854,10 @@ msgstr "As recompensas para criadores estão pausadas no momento"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "Moedas recebidas"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "Usar este quadro como miniatura"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44853,6 +44908,11 @@ msgstr "Contribuidores"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "Você tem 3 corações. O cenário muda a cada 80 m ao longo de 15 fases. As pontuações entram no ranking."
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "Usar o quadro em {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"

@@ -511,6 +511,10 @@ msgstr "Đang lưu"
 msgid "画像ファイルを選んでください"
 msgstr "Vui lòng chọn một tệp ảnh"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ戻す"
+msgstr "Lùi 1 khung hình"
+
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
@@ -6113,6 +6117,10 @@ msgstr "Vui lòng nhập thời gian lên lịch đăng"
 msgid "実績カードをシェア"
 msgstr "Chia sẻ thẻ thành tích"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "先頭のコマ"
+msgstr "Khung hình đầu"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "Mô hình FLUX đã ngừng cung cấp. Vui lòng chọn mô hình khác."
@@ -7256,6 +7264,10 @@ msgstr "Chọn từ mô hình chính thức, mô hình cộng đồng và mô h�
 msgid "リクエスト{title}は運営によりキャンセルされました"
 msgstr "Đặt hàng {title} đã bị ban quản trị hủy"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "下の帯を指でなぞって、一覧に出したいコマを選んでください"
+msgstr "Dùng ngón tay di chuyển trên thanh bên dưới để chọn khung hình bạn muốn hiển thị trong danh sách"
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "自動で完了"
 msgstr "Tự động hoàn thành"
@@ -8086,6 +8098,10 @@ msgstr "Không còn số lần chỉnh sửa"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Tạo hình ảnh bằng AI"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "1コマ進める"
+msgstr "Tiến 1 khung hình"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Noise"
@@ -12798,6 +12814,10 @@ msgstr "Negative:"
 msgid "押すとファイル名を変更できます"
 msgstr "Nhấn để đổi tên tệp"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "動画を読み込んでいます…"
+msgstr "Đang tải video…"
+
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
 msgstr "Khớp (di chuyển theo lưới)"
@@ -15806,6 +15826,10 @@ msgstr "Tranh ảnh khiêu dâm trả thù hoặc chụp lén"
 msgid "コインがあと {0} 枚足りません"
 msgstr "Còn thiếu {0} xu"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマを選ぶ"
+msgstr "Chọn khung hình làm ảnh thu nhỏ"
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgctxt "All periods"
 msgid "全期間"
@@ -15941,6 +15965,10 @@ msgstr "Có thể chọn hoặc bỏ chọn hàng loạt"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
 msgstr "Đăng bài & Giao lưu"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマを読み込めませんでした。別のコマでお試しください"
+msgstr "Không thể tải khung hình này. Vui lòng thử khung hình khác"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
@@ -20918,6 +20946,7 @@ msgstr "Sự kiện đã kết thúc"
 #: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -25722,6 +25751,7 @@ msgstr "Sticker của {0}"
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -28985,6 +29015,10 @@ msgstr "Biệt danh của bạn giữ nguyên. Huy hiệu sẽ hiển thị tron
 msgid "選んでいたモデルで生成する"
 msgstr "Tạo bằng mô hình đã chọn"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
+msgstr "Di chuyển hoặc nhấp vào thanh để chọn khung hình. Sử dụng ← → để di chuyển từng khung hình hoặc giữ phím Shift để di chuyển mỗi giây."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgctxt "Why are you reporting this?"
 msgid "通報の理由を書いてください"
@@ -29373,6 +29407,7 @@ msgid "着けました"
 msgstr "Đã trang bị"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "サムネイル"
 msgstr "Hình thu nhỏ"
@@ -29579,6 +29614,10 @@ msgstr "Độ dày viền"
 #: app/utils/leave-survey.ts
 msgid "例: 他社は同じ値段で生成し放題。月500円なら続けたい"
 msgstr "VD: Web khác cho tạo thoải mái với cùng mức giá. Nếu 500 Yên/tháng thì tôi mới tiếp tục"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "一覧に表示される画像です。ネタバレしないコマを選べます"
+msgstr "Đây là hình ảnh sẽ hiển thị trong danh sách. Bạn có thể chọn khung hình không chứa tiết lộ nội dung"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-memo-item-contents.tsx
@@ -29803,6 +29842,10 @@ msgstr "Mua với giá {0} xu premium"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "提供割合・ご注意"
 msgstr "Tỉ lệ rơi & lưu ý"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "コマを選ぶ"
+msgstr "Chọn khung hình"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルしました。コインを返却しました"
@@ -30249,6 +30292,10 @@ msgstr "Ẩn điểm từng mục"
 msgctxt "gacha-prize"
 msgid "葉と花の輪を歩くてんとう虫"
 msgstr "Bọ rùa đi dạo trên vòng lá và hoa"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "サムネイルにするコマの位置"
+msgstr "Vị trí khung hình làm ảnh thu nhỏ"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
@@ -43301,6 +43348,10 @@ msgstr "Đang chờ bạn thanh toán tại cửa hàng tiện lợi. Mã thanh 
 msgid "モデルを登録"
 msgstr "Đăng ký mô hình"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "最後のコマ"
+msgstr "Khung hình cuối"
+
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "種別順"
 msgstr "Theo loại"
@@ -43804,6 +43855,10 @@ msgstr "Hiện đang tạm ngừng tiếp nhận"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
 msgstr "Xu đã nhận"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "このコマをサムネイルにする"
+msgstr "Sử dụng khung hình này làm ảnh thu nhỏ"
 
 #: app/lib/model-genre-label.ts
 msgid "R18 リアル"
@@ -44854,6 +44909,11 @@ msgstr "Người đóng góp"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ハートは 3 つ。80m ごとに景色が変わり、全部で 15 ステージ。記録はランキングにのります。"
 msgstr "Bạn có 3 trái tim. Phong cảnh sẽ thay đổi mỗi 80m qua 15 màn chơi. Kỷ lục sẽ được đưa lên bảng xếp hạng."
+
+#. placeholder {0}: formatTime(selectedTime)
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+msgid "{0} のコマを使います"
+msgstr "Sử dụng khung hình tại {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "毎日のフリーコインで限定枠ガチャを1日{dailyGachaPulls}回引ける"
