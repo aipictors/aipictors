@@ -209,3 +209,24 @@ describe("toMainImageSrcSetOptions", () => {
     expect(toMainImageSrcSetOptions(undefined)).toEqual({ minWidth: 400 })
   })
 })
+
+const S = "https://www.aipictors.com/v2"
+
+test("作品ページのメイン画像はページと同じドメインの縮小版にできる", () => {
+  expect(
+    toResizedImageSrcSet(URL, { minWidth: 400, maxWidth: 900, sameOrigin: true }),
+  ).toBe(
+    `${S}/480/abc-123 480w, ${S}/640/abc-123 640w, ${S}/800/abc-123 800w, ${S}/1280/abc-123 900w`,
+  )
+  expect(nextResizedImageUrl(`${S}/640/abc-123`)).toBe(`${W}/640/abc-123`)
+})
+
+test("同じドメインの縮小版が無ければ srcset ごと縮小の Worker に切り替える", () => {
+  const srcset =
+    toResizedImageSrcSet(URL, { minWidth: 400, sameOrigin: true }) ?? ""
+  const img = element("IMG", { src: URL, srcset })
+  img.currentSrc = `${S}/640/abc-123`
+  expect(fireError(img)).toBe(true)
+  expect(img.getAttribute("srcset")).toBe(srcset.replaceAll(`${S}/`, `${W}/`))
+  expect(img.getAttribute("src")).toBe(URL)
+})

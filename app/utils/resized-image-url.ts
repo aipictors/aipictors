@@ -16,6 +16,14 @@ export const RESIZED_IMAGE_ORIGIN = "https://variants.aipictors.com"
 
 const VARIANT_PREFIX = `${RESIZED_IMAGE_ORIGIN}/v2/`
 
+/**
+ * 作品ページのメイン画像（LCP）の縮小版を、ページと同じドメインから配るときの場所。
+ * worker-entry.ts が variants.aipictors.com の同じキーを取って返し、拠点に 1 年置く（Worker は最初の 1 回だけ動く）。
+ * 別のドメインだと、HTML を読んだあとに DNS・TCP・TLS の接続を作り直す分だけ最初の画像が遅れていた
+ * （スマホの PageSpeed Insights の LCP で 0.5 秒ほど）。同じドメインなら HTML と同じ接続で読む
+ */
+export const SAME_ORIGIN_VARIANT_PREFIX = "https://www.aipictors.com/v2/"
+
 /** 縮小版を作る Worker のルート */
 const RESIZE_WORKER_PREFIX = `${RESIZABLE_ORIGIN}_w/`
 
@@ -71,8 +79,10 @@ export function toResizedImageUrl(
  * R2 に無い縮小版 → 縮小の Worker（作って返す）→ 元の画像。それ以外は null
  */
 export function nextResizedImageUrl(url: string): string | null {
-  if (url.startsWith(VARIANT_PREFIX)) {
-    return RESIZE_WORKER_PREFIX + url.slice(VARIANT_PREFIX.length)
+  for (const prefix of [VARIANT_PREFIX, SAME_ORIGIN_VARIANT_PREFIX]) {
+    if (url.startsWith(prefix)) {
+      return RESIZE_WORKER_PREFIX + url.slice(prefix.length)
+    }
   }
   if (url.startsWith(RESIZE_WORKER_PREFIX)) {
     const key = url
@@ -90,7 +100,7 @@ export function nextResizedImageUrl(url: string): string | null {
  * hydration 前の SSR の画像も扱えるように、React ではなく window の capture で受ける。
  * 差し替えたときはイベントを止める（各コンポーネントの onError は最後の元画像でも読めなかったときだけ動く）
  */
-export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)};function n(u){if(u.indexOf(V)===0)return W+u.slice(V.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=u.indexOf(V)===0;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0)el.setAttribute("srcset",s.split(V).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var p=t.parentNode;if(p&&p.tagName==="PICTURE")for(var i=0;i<p.children.length;i++)if(p.children[i].tagName==="SOURCE")f(p.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(a.indexOf(V)===0)t.setAttribute("src",n(a))},true)})()`
+export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},S=${JSON.stringify(SAME_ORIGIN_VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)};function p(u){return u.indexOf(V)===0?V:u.indexOf(S)===0?S:null}function n(u){var q=p(u);if(q)return W+u.slice(q.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=p(u)!==null;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0||s.indexOf(S)>=0)el.setAttribute("srcset",s.split(V).join(W).split(S).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var r=t.parentNode;if(r&&r.tagName==="PICTURE")for(var i=0;i<r.children.length;i++)if(r.children[i].tagName==="SOURCE")f(r.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(p(a))t.setAttribute("src",n(a))},true)})()`
 
 /**
  * object-cover で枠いっぱいに切り抜くときの sizes。
@@ -130,6 +140,8 @@ export function toResizedImageSrcSet(
     maxWidth?: number
     large?: boolean
     still?: boolean
+    /** ページと同じドメインの縮小版にする（作品ページのメイン画像だけ。SAME_ORIGIN_VARIANT_PREFIX） */
+    sameOrigin?: boolean
   } = {},
 ): string | undefined {
   if (!isResizable(url)) return undefined
@@ -140,8 +152,9 @@ export function toResizedImageSrcSet(
       ? [...RESIZED_IMAGE_WIDTHS, ...LARGE_RESIZED_IMAGE_WIDTHS]
       : RESIZED_IMAGE_WIDTHS
   const key = url.slice(RESIZABLE_ORIGIN.length)
+  const prefix = options.sameOrigin ? SAME_ORIGIN_VARIANT_PREFIX : VARIANT_PREFIX
   const toUrl = (w: number) =>
-    `${VARIANT_PREFIX}${pickWidth(w, allWidths)}/${key}${options.still ? STILL_QUERY : ""}`
+    `${prefix}${pickWidth(w, allWidths)}/${key}${options.still ? STILL_QUERY : ""}`
   const widths = allWidths.filter((w) => w >= minWidth && w < maxWidth)
   const entries = widths.map((w) => `${toUrl(w)} ${w}w`)
   // large で元画像が一番大きい幅より大きいときは、一番大きい縮小版（実際の幅で書いたもの）で終わりにする

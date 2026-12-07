@@ -640,7 +640,11 @@ export function ImagesPreview(props: Props): React.ReactNode {
 
   // 元の幅が分かれば、パソコンの大きな画面向けに 1920・2560px の縮小版も候補にする
   const toSrcSetOptions = toMainImageSrcSetOptions
-  const mainImageSrcSetOptions = toSrcSetOptions(props.imageSizeHint)
+  // メイン画像（LCP）の縮小版はページと同じドメインから読む（HTML と同じ接続。SAME_ORIGIN_VARIANT_PREFIX）
+  const mainImageSrcSetOptions = {
+    ...toSrcSetOptions(props.imageSizeHint),
+    sameOrigin: true,
+  }
   const mainAspectRatio = props.aspectRatio ?? props.imageSizeHint?.aspectRatio
 
   // 大きい画像が届くまで枠いっぱいに出す小さい版。一覧で押したサムネイルが無ければ、
@@ -1017,7 +1021,10 @@ export function ImagesPreview(props: Props): React.ReactNode {
                 srcSet={
                   isSrcSetDisabled(srcSetFailedUrls, url)
                     ? undefined
-                    : toResizedImageSrcSet(url, toSrcSetOptions(sizeHint))
+                    : toResizedImageSrcSet(url, {
+                        ...toSrcSetOptions(sizeHint),
+                        sameOrigin: true,
+                      })
                 }
                 // 縦横比が分からない 2 枚目以降は、横長でも粗くならないように幅いっぱいとみなす
                 sizes={toWorkImageSizes(sizeHint?.aspectRatio)}

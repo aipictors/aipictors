@@ -79,6 +79,46 @@ const answerWithoutApp = (request: Request): Response | null => {
   return null
 }
 
+/** 作品ページのメイン画像の縮小版（app/utils/resized-image-url.ts の SAME_ORIGIN_VARIANT_PREFIX） */
+const SAME_ORIGIN_VARIANT_PATH = /^\/v2\/(?:96|240|480|640|800|1280|1920|2560)\/[\w.-]+$/
+
+/**
+ * 作品ページのメイン画像（LCP）の縮小版を、ページと同じドメインで返す（/v2/<幅>/<キー>）。
+ * 中身は R2 の公開ドメイン variants.aipictors.com の同じキー。別のドメインだと HTML のあとに接続を作り直す分だけ
+ * 最初の画像が遅れていた。CDN-Cache-Control で拠点に置くので、Worker が動くのは拠点ごとの最初の 1 回だけ。
+ * 無い縮小版は 404 を短く返し、ブラウザが縮小の Worker に切り替える（RESIZED_IMAGE_FALLBACK_SCRIPT）
+ */
+const serveSameOriginVariant = async (
+  request: Request,
+): Promise<Response | null> => {
+  if (request.method !== "GET" && request.method !== "HEAD") return null
+  const url = new URL(request.url)
+  if (url.search !== "" || !SAME_ORIGIN_VARIANT_PATH.test(url.pathname)) {
+    return null
+  }
+  const upstream = await fetch(`https://variants.aipictors.com${url.pathname}`, {
+    method: request.method,
+  })
+  const isOk = upstream.status === 200
+  if (!isOk) await upstream.body?.cancel()
+  const cacheControl = isOk
+    ? "public, max-age=31536000, immutable"
+    : "public, max-age=60"
+  const headers = new Headers({
+    "Content-Type":
+      upstream.headers.get("Content-Type") ?? "application/octet-stream",
+    "Cache-Control": cacheControl,
+    "CDN-Cache-Control": cacheControl,
+    "Access-Control-Allow-Origin": "*",
+  })
+  const length = upstream.headers.get("Content-Length")
+  if (length) headers.set("Content-Length", length)
+  return new Response(isOk ? upstream.body : null, {
+    status: isOk ? 200 : 404,
+    headers,
+  })
+}
+
 /** Firebase のログイン画面（/__/auth/*）を置いている Firebase Hosting */
 const FIREBASE_AUTH_ORIGIN = "https://kwkjsui8ghyt93ai5feb.firebaseapp.com"
 
@@ -108,6 +148,9 @@ export default {
   async fetch(request: Request, env: Env, ctx: CacheContext) {
     const auth = proxyFirebaseAuth(request)
     if (auth) return auth
+    // 拡張子付きのキーもあるので、無いファイルの 404 より先に見る
+    const variant = await serveSameOriginVariant(request)
+    if (variant) return variant
     const quick = answerWithoutApp(request)
     if (quick) return quick
     if (
