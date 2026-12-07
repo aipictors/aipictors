@@ -34,7 +34,10 @@ import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { Link } from "~/lib/app/locale-router"
 import { isR18Genre, isR18OnlyModelName } from "~/lib/model-genre"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
-import { baseModelLabel } from "~/lib/user-models/constants"
+import {
+  baseModelLabel,
+  isSensitiveUserModelRating,
+} from "~/lib/user-models/constants"
 import { addQualityPrompt } from "~/lib/user-models/recommended-prompts"
 import { cn } from "~/lib/utils"
 import {
@@ -280,6 +283,11 @@ export function GenerationModelSection(props: Props) {
   const thumbnailUrl = userCheckpoint
     ? userCheckpoint.thumbnailUrl
     : (officialModel?.thumbnailImageURL ?? null)
+  // みんなのモデルの R-18 / R-18G のサムネイルは、R-18 表示のときだけそのまま出す
+  const isThumbnailBlurred =
+    userCheckpoint?.rating != null &&
+    isSensitiveUserModelRating(userCheckpoint.rating) &&
+    !isR18Allowed
   const officialBase = officialModel ? officialBaseModel(officialModel) : null
   const baseLabel = userCheckpoint
     ? baseModelLabel(userCheckpoint.baseModel)
@@ -370,7 +378,10 @@ export function GenerationModelSection(props: Props) {
               <img
                 src={toResizedImageUrl(thumbnailUrl, 96)}
                 alt=""
-                className="size-full object-cover"
+                className={cn(
+                  "size-full object-cover",
+                  isThumbnailBlurred && "scale-110 blur-md",
+                )}
                 draggable={false}
               />
             ) : (

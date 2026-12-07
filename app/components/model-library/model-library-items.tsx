@@ -28,7 +28,9 @@ import {
   UserModelPrivateBadge,
   UserModelStatusBadge,
 } from "~/components/user-models/user-model-badges"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { Link } from "~/lib/app/locale-router"
+import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
 import { formatBytes, formatCount } from "~/lib/user-models/generation"
 import { cn } from "~/lib/utils"
 import { Trans, useLingui } from "@lingui/react/macro"
@@ -168,6 +170,12 @@ function ModelKindLabel(props: {
 }
 
 function Thumbnail(props: { item: ModelLibraryItem; className?: string }) {
+  // みんなのモデルの R-18 / R-18G のサムネイルは、R-18 表示のときだけそのまま出す
+  const isR18Allowed = useR18Allowed()
+  const isBlurred =
+    props.item.userModel !== null &&
+    isSensitiveUserModelRating(props.item.userModel.rating) &&
+    !isR18Allowed
   return (
     <span
       className={cn(
@@ -181,7 +189,10 @@ function Thumbnail(props: { item: ModelLibraryItem; className?: string }) {
           alt=""
           loading="lazy"
           draggable={false}
-          className="size-full object-cover"
+          className={cn(
+            "size-full object-cover",
+            isBlurred && "scale-110 blur-lg",
+          )}
         />
       ) : (
         <span className="flex size-full items-center justify-center text-muted-foreground/60">

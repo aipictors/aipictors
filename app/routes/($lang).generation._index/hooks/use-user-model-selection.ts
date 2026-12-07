@@ -57,6 +57,7 @@ export function useUserModelSelection() {
       name: model.name,
       baseModel: model.baseModel,
       thumbnailUrl: model.thumbnailUrl,
+      rating: model.rating,
       officialModelId: context.config.modelId,
       recommendedSettings: model.recommendedSettings ?? null,
       anchorModelId,

@@ -123,6 +123,7 @@ export function UserModelEditDialog(props: Props) {
           <UserModelMetadataFields
             kind={props.model.kind}
             value={value}
+            minRating={props.model.minRating}
             onChange={setValue}
             onUploadingChange={setIsUploadingImage}
           />

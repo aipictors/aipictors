@@ -45,9 +45,11 @@ import { UserModelGenerateFlow } from "~/components/user-models/user-model-gener
 import { useUserModelPickup } from "~/components/user-models/user-model-pickup-banner"
 import { UserModelReportDialog } from "~/components/user-models/user-model-report-dialog"
 import { AuthContext } from "~/contexts/auth-context"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { describeRecommendedSettings } from "~/lib/generation-sampler"
 import {
+  isSensitiveUserModelRating,
   baseModelLabel,
   kindLabel,
   ratingLabel,
@@ -307,6 +309,7 @@ function StatItem(props: {
 export function UserModelDetail(props: Props) {
   const { t, i18n } = useLingui()
   const authContext = useContext(AuthContext)
+  const isR18Allowed = useR18Allowed()
   const { data: pickup } = useUserModelPickup()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
@@ -364,6 +367,9 @@ export function UserModelDetail(props: Props) {
   }
 
   const isOwner = authContext.isLoggedIn && authContext.userId === model.userId
+  // R-18 / R-18G のモデルの画像は、R-18 表示（ログイン中でヘッダーの切り替えが R18）のときだけそのまま出す。登録者本人には出す
+  const isImageBlurred =
+    isSensitiveUserModelRating(model.rating) && !isR18Allowed && !isOwner
   const images = dedupeModelImages(
     [model.thumbnailUrl, ...model.sampleImageUrls].filter(
       (url): url is string => typeof url === "string" && url.length > 0,
@@ -452,7 +458,24 @@ export function UserModelDetail(props: Props) {
         {/* 画像 */}
         <div className="flex min-w-0 flex-col gap-3">
           {/* 作品ページと同じ: 押すと拡大表示、左右キー（A / D）・左右のボタン・スワイプで前後の画像へ */}
-          {mainImage && images.length > 1 ? (
+          {mainImage && isImageBlurred ? (
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border bg-muted md:aspect-[4/3]">
+              <img
+                src={mainImage}
+                alt=""
+                className="size-full scale-110 object-cover blur-2xl"
+                draggable={false}
+              />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-black/30 p-4 text-center text-white">
+                <p className="font-semibold text-sm">
+                  {t`R-18 のモデルのため、画像をぼかしています`}
+                </p>
+                <p className="text-white/90 text-xs">
+                  {t`ログインして R-18 表示に切り替えると見られます`}
+                </p>
+              </div>
+            </div>
+          ) : mainImage && images.length > 1 ? (
             <ImagesPreview
               isFixedHeight
               thumbnailUrl={mainImage}
@@ -472,7 +495,7 @@ export function UserModelDetail(props: Props) {
               <ImageOffIcon className="size-10 text-muted-foreground" />
             </div>
           )}
-          {images.length > 1 && (
+          {images.length > 1 && !isImageBlurred && (
             <div
               ref={thumbnailListRef}
               className="flex gap-2 overflow-x-auto pb-1"
@@ -825,7 +848,7 @@ export function UserModelDetail(props: Props) {
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
             {props.relatedModels?.map((related) => (
-              <UserModelCard key={related.id} model={related} blurSensitive />
+              <UserModelCard key={related.id} model={related} />
             ))}
           </div>
         </section>

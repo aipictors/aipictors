@@ -761,6 +761,10 @@ msgstr "Advertisement Settings"
 msgid "{0}人"
 msgstr "{0}"
 
+#: app/components/model-library/model-library-import-dialog.tsx
+msgid "作例や内容が成人向けのモデルのため、これより下の年齢区分は選べません"
+msgstr "This model's samples or content are for adults, so a lower age rating can't be selected."
+
 #. placeholder {0}: group.frames.length
 #. placeholder {1}: spec.avatarFrames
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
@@ -5234,6 +5238,10 @@ msgstr "Enter keywords (e.g. 1girl, smile, cherry blossoms)"
 msgid "お知らせを閉じる"
 msgstr "Close announcement"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "ログインして R-18 表示に切り替えると見られます"
+msgstr "Log in and switch to R-18 view to see them."
+
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "おんぶ"
 msgstr "Piggyback"
@@ -7440,6 +7448,10 @@ msgstr " (individual)"
 #: app/components/home-international-hero.tsx
 #~ msgid "無料で生成を始める"
 #~ msgstr "Start generating for free"
+
+#: app/components/user-models/user-model-metadata-fields.tsx
+msgid "サムネイル・作例・内容の確認により、これより下の年齢区分は選べません。合っていないと思われるときはお問い合わせからご連絡ください"
+msgstr "Based on a review of the thumbnail, samples, and content, a lower age rating can't be selected. If you think this is wrong, please contact us through the inquiry form."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
@@ -11224,6 +11236,10 @@ msgstr "It is often used together with {relatedList}."
 #: app/components/support-button.tsx
 msgid "メッセージは200文字までです"
 msgstr "Messages can be up to 200 characters"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "R-18 のモデルのため、画像をぼかしています"
+msgstr "Images are blurred because this is an R-18 model."
 
 #: app/config.ts
 msgctxt "meta"

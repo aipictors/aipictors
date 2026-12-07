@@ -134,7 +134,10 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     {
       title: i18n._(msg`${modelName}（${modelKind}・${modelBaseModel}）`),
       description: toModelDescription(model, i18n),
-      url: model.thumbnailUrl ?? config.defaultOgpImageUrl,
+      // R-18 のモデルのサムネイルは SNS の共有画像に出さない
+      url: isSensitiveRating(model.rating)
+        ? config.defaultOgpImageUrl
+        : (model.thumbnailUrl ?? config.defaultOgpImageUrl),
     },
     props.params.lang,
   )
@@ -182,7 +185,7 @@ export default function UserModelPage() {
         ...model.tags,
         ...splitTriggerWords(model.triggerWords).slice(0, 10),
       ].join(", "),
-      image: images.slice(0, 5),
+      image: isSensitiveRating(model.rating) ? undefined : images.slice(0, 5),
       dateCreated: model.createdAt
         ? new Date(model.createdAt * 1000).toISOString()
         : undefined,

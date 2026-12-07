@@ -17,6 +17,7 @@ import { useModelImageUploader } from "~/components/user-models/use-image-upload
 import { UserModelRecommendedSettingsFields } from "~/components/user-models/user-model-recommended-settings-fields"
 import {
   USER_MODEL_RATINGS,
+  isBelowMinRating,
   userModelBaseModelsFor,
   userModelOptionLabel,
 } from "~/lib/user-models/constants"
@@ -36,6 +37,10 @@ type Props = {
   kind: UserModelKind
   value: UserModelEditableFields
   onChange(value: UserModelEditableFields): void
+  /**
+   * 選べるいちばん下の年齢区分（自動の判定・通報で決まったもの。編集のときだけ）
+   */
+  minRating?: UserModelRating | null
   /**
    * 画像アップロード中かどうかを親に伝える（送信ボタンの無効化用）
    */
@@ -349,8 +354,9 @@ export function UserModelMetadataFields(props: Props) {
                   update({ rating: item.value as UserModelRating })
                 }
                 aria-pressed={value.rating === item.value}
+                disabled={isBelowMinRating(item.value, props.minRating)}
                 className={cn(
-                  "h-8 rounded-md font-medium text-xs transition-colors",
+                  "h-8 rounded-md font-medium text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40",
                   value.rating === item.value
                     ? "bg-background text-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
@@ -360,6 +366,11 @@ export function UserModelMetadataFields(props: Props) {
               </button>
             ))}
           </div>
+          {props.minRating != null && props.minRating !== "G" && (
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              {t`サムネイル・作例・内容の確認により、これより下の年齢区分は選べません。合っていないと思われるときはお問い合わせからご連絡ください`}
+            </p>
+          )}
         </div>
       </div>
 

@@ -36,6 +36,10 @@ export type UserModel = {
   triggerWords: string
   recommendedWeight: number
   rating: UserModelRating
+  /**
+   * 登録者が選べるいちばん下の年齢区分（自動の判定・通報で決まる。無ければ null）
+   */
+  minRating?: UserModelRating | null
   tags: string[]
   thumbnailUrl: string | null
   sampleImageUrls: string[]
@@ -142,6 +146,10 @@ export type UserModelImportPreview = {
   triggerWords: string
   tags: string[]
   rating: UserModelRating
+  /**
+   * 選べるいちばん下の年齢区分（作例がすべて成人向けのモデルなど。無ければ null）
+   */
+  minRating?: UserModelRating | null
   nsfw: boolean
   thumbnailUrl: string | null
   sampleImageUrls: string[]

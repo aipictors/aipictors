@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro"
 import type {
   UserModel,
   UserModelBaseModel,
+  UserModelRating,
   UserModelRecommendedSettings,
 } from "~/lib/user-models/types"
 
@@ -60,6 +61,10 @@ export type SelectedUserCheckpoint = {
   name: string
   baseModel: UserModelBaseModel
   thumbnailUrl: string | null
+  /**
+   * 年齢区分（R-18 表示でないときはサムネイルをぼかす。古い保存データには無い）
+   */
+  rating?: UserModelRating
   /**
    * 選択前の公式モデル（解除時に戻す）
    */

@@ -7,6 +7,8 @@ import {
   UserModelKindBadge,
   UserModelRatingBadge,
 } from "~/components/user-models/user-model-badges"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
+import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
 import { formatCount } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
@@ -22,10 +24,6 @@ type Props = {
    */
   onSelect?(model: UserModel): void
   isSelected?: boolean
-  /**
-   * R-18 のサムネイルをぼかす
-   */
-  blurSensitive?: boolean
   className?: string
 }
 
@@ -35,7 +33,10 @@ type Props = {
 export function UserModelCard(props: Props) {
   const { t, i18n } = useLingui()
   const { model } = props
-  const isSensitive = model.rating === "R18" || model.rating === "R18G"
+  // R-18 / R-18G のサムネイルは、R-18 表示（ログイン中でヘッダーの切り替えが R18）のときだけそのまま出す。
+  // 一覧の絞り込みで R-18 を選んだだけ・未ログインのときはぼかす
+  const isR18Allowed = useR18Allowed()
+  const isBlurred = isSensitiveUserModelRating(model.rating) && !isR18Allowed
 
   const body = (
     <>
@@ -55,7 +56,7 @@ export function UserModelCard(props: Props) {
             draggable={false}
             className={cn(
               "size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]",
-              isSensitive && props.blurSensitive && "blur-xl",
+              isBlurred && "scale-110 blur-xl",
             )}
           />
         ) : (

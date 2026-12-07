@@ -11,6 +11,8 @@ import { useState } from "react"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { useUserModel } from "~/components/user-models/use-user-models"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
+import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
 import { parseUserLoraName } from "~/lib/user-models/generation"
 import { loraFamilyLabel } from "~/lib/user-models/lora-compat"
 import { cn } from "~/lib/utils"
@@ -34,6 +36,10 @@ import { toResizedImageUrl } from "~/utils/resized-image-url"
 type ItemProps = {
   name: string
   thumbnailUrl: string | null
+  /**
+   * サムネイルをぼかす（みんなのモデルの R-18 / R-18G で、R-18 表示でないとき）
+   */
+  isThumbnailBlurred?: boolean
   source: string
   compat?: SelectedLoraCompat
   value: number
@@ -57,7 +63,10 @@ function LoraItem(props: ItemProps) {
             <img
               src={toResizedImageUrl(props.thumbnailUrl, 96)}
               alt=""
-              className="size-full object-cover"
+              className={cn(
+                "size-full object-cover",
+                props.isThumbnailBlurred && "scale-110 blur-md",
+              )}
               draggable={false}
             />
           ) : (
@@ -144,11 +153,15 @@ function UserLoraItem(
 ) {
   const { t } = useLingui()
   const { data } = useUserModel(props.id)
+  const isR18Allowed = useR18Allowed()
   return (
     <LoraItem
       {...props}
       name={data?.name ?? props.name}
       thumbnailUrl={data?.thumbnailUrl ?? null}
+      isThumbnailBlurred={
+        data != null && isSensitiveUserModelRating(data.rating) && !isR18Allowed
+      }
       source={t`みんなのモデル`}
     />
   )

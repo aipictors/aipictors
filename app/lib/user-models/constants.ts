@@ -65,6 +65,24 @@ export const USER_MODEL_RATINGS: {
   { value: "R18G", label: "R-18G" },
 ]
 
+const RATING_ORDER: UserModelRating[] = ["G", "R15", "R18", "R18G"]
+
+/**
+ * 下限（自動の判定・通報で決まった区分）より緩い区分か。下限が無ければどれも選べる
+ */
+export const isBelowMinRating = (
+  rating: UserModelRating,
+  minRating: UserModelRating | null | undefined,
+) =>
+  minRating != null &&
+  RATING_ORDER.indexOf(rating) < RATING_ORDER.indexOf(minRating)
+
+/**
+ * R-18 / R-18G のモデルか（R-18 表示でないときはサムネイル・作例をぼかす）
+ */
+export const isSensitiveUserModelRating = (rating: string) =>
+  rating === "R18" || rating === "R18G"
+
 /**
  * 種類ごとのサイズ上限（バイト。無料プラン）
  */

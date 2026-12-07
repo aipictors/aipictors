@@ -754,6 +754,10 @@ msgstr "विज्ञापन सेटिंग्स"
 msgid "{0}人"
 msgstr "{0}"
 
+#: app/components/model-library/model-library-import-dialog.tsx
+msgid "作例や内容が成人向けのモデルのため、これより下の年齢区分は選べません"
+msgstr ""
+
 #. placeholder {0}: group.frames.length
 #. placeholder {1}: spec.avatarFrames
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
@@ -5227,6 +5231,10 @@ msgstr "कीवर्ड दर्ज करें (उदा. 1girl, smile, c
 msgid "お知らせを閉じる"
 msgstr "घोषणा बंद करें"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "ログインして R-18 表示に切り替えると見られます"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "おんぶ"
 msgstr "पिग्गीबैक"
@@ -7433,6 +7441,10 @@ msgstr "(व्यक्तिगत)"
 #: app/components/home-international-hero.tsx
 #~ msgid "無料で生成を始める"
 #~ msgstr "मुफ़्त में जनरेट करना शुरू करें"
+
+#: app/components/user-models/user-model-metadata-fields.tsx
+msgid "サムネイル・作例・内容の確認により、これより下の年齢区分は選べません。合っていないと思われるときはお問い合わせからご連絡ください"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
@@ -11217,6 +11229,10 @@ msgstr "इसे अक्सर {relatedList} के साथ उपयोग
 #: app/components/support-button.tsx
 msgid "メッセージは200文字までです"
 msgstr "संदेश अधिकतम 200 अक्षरों का हो सकता है"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "R-18 のモデルのため、画像をぼかしています"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

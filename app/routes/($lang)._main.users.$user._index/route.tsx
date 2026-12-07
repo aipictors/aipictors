@@ -206,7 +206,7 @@ export default function UserLayout() {
             </div>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
               {data.userModels.slice(0, 4).map((model) => (
-                <UserModelCard key={model.id} model={model} blurSensitive />
+                <UserModelCard key={model.id} model={model} />
               ))}
             </div>
           </section>

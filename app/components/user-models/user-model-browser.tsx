@@ -314,7 +314,6 @@ export function UserModelBrowser(props: Props) {
               model={model}
               onSelect={props.onSelect}
               isSelected={props.selectedIds?.includes(model.id)}
-              blurSensitive={!filters.ratings.includes("R18")}
             />
           ))}
         </div>

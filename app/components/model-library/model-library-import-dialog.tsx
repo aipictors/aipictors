@@ -34,6 +34,7 @@ import {
 } from "~/lib/user-models/client"
 import {
   baseModelLabel,
+  isBelowMinRating,
   kindLabel,
   USER_MODEL_RATINGS,
   userModelOptionLabel,
@@ -423,16 +424,26 @@ export function ModelLibraryImportDialog(props: Props) {
                 </SelectTrigger>
                 <SelectContent>
                   {USER_MODEL_RATINGS.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
+                    <SelectItem
+                      key={item.value}
+                      value={item.value}
+                      disabled={isBelowMinRating(item.value, preview.minRating)}
+                    >
                       {userModelOptionLabel(item.label, i18n)}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-              {preview.nsfw && (
+              {preview.minRating != null && preview.minRating !== "G" ? (
                 <p className="text-muted-foreground text-xs">
-                  {t`Civitai で成人向けとされているため R-18 にしています`}
+                  {t`作例や内容が成人向けのモデルのため、これより下の年齢区分は選べません`}
                 </p>
+              ) : (
+                preview.nsfw && (
+                  <p className="text-muted-foreground text-xs">
+                    {t`Civitai で成人向けとされているため R-18 にしています`}
+                  </p>
+                )
               )}
             </div>
             <p className="text-muted-foreground text-xs leading-relaxed">
