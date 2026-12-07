@@ -13,6 +13,15 @@ import type { WorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/ut
  * たどれるように。以前はブラウザで画面に近づいてから読み、HTML に入る作品へのリンクは 15 件ほどだった）
  */
 
+/**
+ * 作品の棚。画面の外にある間はスタイルの計算・レイアウト・描画を省く（content-visibility: auto。高さは描画するまでの仮の値）。
+ * 下の一覧は約 120 作品・3,600 要素あり（ページ全体の 7 割）、スマホの PageSpeed Insights でスタイルの計算・レイアウトに
+ * 0.4 秒、描画に 0.2 秒かかって、最初の画像の表示（LCP）と操作できるまでの時間（TBT）を遅らせていた。
+ * 仮の高さは 1 棚の実際の高さ（スマホ 2,100〜4,200px・パソコン 900〜1,700px）に近づける
+ */
+const WORK_SHELF_CLASS_NAME =
+  "space-y-3 border-t pt-6 [content-visibility:auto] [contain-intrinsic-height:auto_3000px] md:[contain-intrinsic-height:auto_1100px]"
+
 function SectionHeader(props: { title: string; to?: string }) {
   const { t } = useLingui()
   return (
@@ -70,7 +79,7 @@ export function WorkDiscoverySections(props: {
     <>
       {discovery.tagWorks.length > 0 && (
         <ShelfTracker name={shelf("tag")}>
-        <section className="space-y-3 border-t pt-6">
+        <section className={WORK_SHELF_CLASS_NAME}>
           <SectionHeader
             title={
               discovery.tagName
@@ -111,7 +120,7 @@ export function WorkDiscoverySections(props: {
       )}
       {discovery.awardWorks.length > 0 && discovery.awardDate && (
         <ShelfTracker name={shelf("award")}>
-        <section className="space-y-3 border-t pt-6">
+        <section className={WORK_SHELF_CLASS_NAME}>
           <SectionHeader
             title={tl`デイリーランキング（${discovery.awardDate.month}/${discovery.awardDate.day}）`}
             // R18 の日別ランキングのページはないので、全年齢のときだけ
@@ -140,7 +149,7 @@ export function WorkDiscoverySections(props: {
       )}
       {discovery.theme && discovery.themeWorks.length > 0 && (
         <ShelfTracker name={shelf("theme")}>
-        <section className="space-y-3 border-t pt-6">
+        <section className={WORK_SHELF_CLASS_NAME}>
           <SectionHeader
             title={
               themeLabel != null
@@ -160,7 +169,7 @@ export function WorkDiscoverySections(props: {
       )}
       {discovery.modelName && modelWorks.length > 0 && (
         <ShelfTracker name={shelf("model")}>
-        <section className="space-y-3 border-t pt-6">
+        <section className={WORK_SHELF_CLASS_NAME}>
           <SectionHeader
             title={tl`${discovery.modelName}のイラスト`}
             to={`${pathPrefix}/models/${encodeURIComponent(discovery.modelName)}`}
@@ -176,7 +185,7 @@ export function WorkDiscoverySections(props: {
       )}
       {newWorks.length > 0 && (
         <ShelfTracker name={shelf("new")}>
-        <section className="space-y-3 border-t pt-6">
+        <section className={WORK_SHELF_CLASS_NAME}>
           <SectionHeader
             title={tl`新着イラスト`}
             // R18 の新着だけの一覧はないので、R18 は R18 のトップへ
