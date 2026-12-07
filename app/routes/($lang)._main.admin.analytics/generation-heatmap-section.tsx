@@ -7,6 +7,7 @@ import {
   CardTitle,
 } from "~/components/ui/card"
 import { countryName, formatCount, formatPercent } from "./analytics-data"
+import { GenerationLoadChart } from "./generation-load-chart"
 
 const CARD =
   "rounded-2xl border-white/10 bg-white/5 text-slate-100 shadow-none sm:rounded-[28px]"
@@ -20,6 +21,16 @@ export type GenerationHeatmapResponse = {
   average: Record<HeatmapView, number[][]>
   totals: { all: number; jp: number; overseas: number; unknown: number }
   countries: { code: string; n: number }[]
+  /** 待ちの件数（5 分ごとの記録の曜日×時間の平均、記録の無い時は null。2026-12-07 から） */
+  queue?: {
+    waiting: (number | null)[][]
+    paid: (number | null)[][]
+    free: (number | null)[][]
+    oldestSec: (number | null)[][]
+    peak: (number | null)[][]
+    samples: number
+    from: string | null
+  } | null
 }
 
 type HeatmapView = "all" | "jp" | "overseas"
@@ -38,6 +49,23 @@ const HOURS = Array.from({ length: 24 }, (_, h) => h)
 const mean = (values: number[]) =>
   values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 0
 
+/** 記録のある曜日だけの平均（どれも無ければ null） */
+const meanOrNull = (values: (number | null)[]) => {
+  const known = values.filter((v): v is number => v !== null)
+  return known.length > 0 ? mean(known) : null
+}
+
+/** 折れ線で見る日: 平日・土日・各曜日 */
+const LINE_DAYS: { id: string; label: string; weekdays: number[] }[] = [
+  { id: "weekday", label: "平日", weekdays: [1, 2, 3, 4, 5] },
+  { id: "weekend", label: "土日", weekdays: [6, 0] },
+  ...ROW_ORDER.map((wd) => ({
+    id: `wd${wd}`,
+    label: WEEKDAYS[wd],
+    weekdays: [wd],
+  })),
+]
+
 const round = (value: number) =>
   value >= 10 ? Math.round(value).toString() : value.toFixed(1)
 
@@ -49,6 +77,7 @@ export function GenerationHeatmapSection(props: {
   data: GenerationHeatmapResponse | null | undefined
 }) {
   const [view, setView] = useState<HeatmapView>("all")
+  const [lineDay, setLineDay] = useState("weekday")
   const data = props.data
   if (!data) {
     return (
@@ -164,6 +193,13 @@ export function GenerationHeatmapSection(props: {
           </table>
         </div>
 
+        <LoadComparison
+          data={data}
+          view={view}
+          lineDay={lineDay}
+          onLineDay={setLineDay}
+        />
+
         <div className="grid gap-3 text-sm sm:grid-cols-2">
           <div className="space-y-1">
             <p className="text-slate-400 text-xs">1 日あたりの平均（曜日別）</p>
@@ -194,5 +230,77 @@ export function GenerationHeatmapSection(props: {
         </div>
       </CardContent>
     </Card>
+  )
+}
+
+/** 時間ごとのリクエスト数（左）と待ちの件数（右）の折れ線。平日・土日・曜日を選ぶ */
+function LoadComparison(props: {
+  data: GenerationHeatmapResponse
+  view: HeatmapView
+  lineDay: string
+  onLineDay: (id: string) => void
+}) {
+  const day = LINE_DAYS.find((d) => d.id === props.lineDay) ?? LINE_DAYS[0]
+  const requests = props.data.average[props.view]
+  const queue = props.data.queue
+  const at = (grid: (number | null)[][] | undefined, h: number) =>
+    grid ? meanOrNull(day.weekdays.map((wd) => grid[wd][h])) : null
+  const color = VIEWS.find((v) => v.id === props.view)?.color ?? VIEWS[0].color
+  const viewLabel = VIEWS.find((v) => v.id === props.view)?.label ?? "全体"
+  return (
+    <div className="space-y-3 rounded-2xl border border-white/10 bg-black/10 p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="font-semibold text-sm">
+          リクエスト数と待ちの件数（時間ごと）
+        </p>
+        <div className="flex flex-wrap gap-1">
+          {LINE_DAYS.map((d) => (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => props.onLineDay(d.id)}
+              className={`rounded-full border px-2.5 py-0.5 text-xs transition ${
+                d.id === day.id
+                  ? "border-white/40 bg-white/15 text-white"
+                  : "border-white/10 text-slate-300 hover:bg-white/10"
+              }`}
+            >
+              {d.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <GenerationLoadChart
+        lines={[
+          {
+            label: `リクエスト数/時（${viewLabel}）`,
+            color: `rgb(${color})`,
+            values: HOURS.map((h) =>
+              meanOrNull(day.weekdays.map((wd) => requests[wd][h])),
+            ),
+          },
+          {
+            label: "待ちの件数（平均）",
+            color: "#fb923c",
+            right: true,
+            values: HOURS.map((h) => at(queue?.waiting, h)),
+          },
+          {
+            label: "うち有料",
+            color: "#facc15",
+            right: true,
+            dashed: true,
+            values: HOURS.map((h) => at(queue?.paid, h)),
+          },
+        ]}
+      />
+      <p className="text-slate-400 text-xs">
+        待ちの件数は 5
+        分ごとに数えた「順番待ち」の件数の平均（生成中は含まない、日本・海外の区別なし）。
+        {queue?.from
+          ? `記録は ${queue.from} から（${formatCount(queue.samples)} 回分）。記録の無い時間は線が切れます。日がたつほど正確になります。`
+          : "記録を始めたばかりで、まだ数字がありません。"}
+      </p>
+    </div>
   )
 }
