@@ -45,7 +45,8 @@ export function WorkCommentJumpButton(props: Props) {
       type="button"
       onClick={onClick}
       className={cn(
-        "flex w-full items-center justify-center gap-2 rounded-xl border bg-card px-3 py-2.5 font-medium text-sm transition-colors hover:bg-muted",
+        // 前後の作品のカードと見分けやすいように、薄い青の地と太めの枠にする（Discord の要望）
+        "flex w-full items-center justify-center gap-2 rounded-xl border-2 border-sky-400 bg-sky-500/10 px-3 py-3 font-semibold text-sky-700 text-sm transition-colors hover:bg-sky-500/20 dark:border-sky-500 dark:text-sky-300",
         props.className,
       )}
     >
