@@ -34,13 +34,17 @@ import {
   WorkCommentJumpButton,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button"
 import { WorkDiscoverySections } from "~/routes/($lang)._main.posts.$post._index/components/work-discovery-sections"
+import { WorkDiscoverySlot } from "~/routes/($lang)._main.posts.$post._index/components/work-discovery-slot"
 import { WorkLazySection } from "~/routes/($lang)._main.posts.$post._index/components/work-lazy-section"
 import { WorkNextAndPrevious } from "~/routes/($lang)._main.posts.$post._index/components/work-next-and-previous"
 import { WorkAuthorWorksSection } from "~/routes/($lang)._main.posts.$post._index/components/work-related-list"
 import { WorkUser } from "~/routes/($lang)._main.posts.$post._index/components/work-user"
 import { workCommentsQuery } from "~/routes/($lang)._main.posts.$post._index/route"
 import { mergeWorkViewerState } from "~/routes/($lang)._main.posts.$post._index/utils/merge-work-viewer-state"
-import type { WorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
+import type {
+  WorkDiscovery,
+  WorkDiscoveryTarget,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 import { SensitiveWorkTagsWorks } from "~/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-tags-works"
 import { getJstDate } from "~/utils/jst-date"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -53,6 +57,8 @@ type Props = {
   work: FragmentOf<typeof workArticleFragment> | null
   /** 下の一覧（loader で取った分）。なければ従来どおりブラウザでタグのおすすめを読む */
   discovery?: WorkDiscovery
+  /** 下の一覧を選ぶための作品の情報（一覧はブラウザで取り直す。components/work-discovery-slot.tsx） */
+  discoveryTarget?: WorkDiscoveryTarget
 }
 
 /**
@@ -429,7 +435,14 @@ export function SensitiveWorkContainer(props: Props) {
           </div>
         </div>
       </div>
-      {props.discovery ? (
+      {props.discoveryTarget ? (
+        <WorkDiscoverySlot
+          post={props.post}
+          target={props.discoveryTarget}
+          isSensitive
+        />
+      ) : props.discovery ? (
+        // 一覧のデータをページに埋め込んでいたころの HTML（キャッシュに残っているもの）
         <div className="space-y-6">
           <WorkDiscoverySections discovery={props.discovery} isSensitive />
         </div>

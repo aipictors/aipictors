@@ -3,6 +3,7 @@ import { RemixServer } from "@remix-run/react"
 import { isbot } from "isbot"
 import { renderToReadableStream } from "react-dom/server"
 import { loadLinguiCatalog } from "~/lib/i18n/lingui"
+import { getSsrOnlyData, SsrOnlyDataContext } from "~/lib/ssr-only-data"
 import { getPathLocale } from "~/utils/locale-path"
 
 declare global {
@@ -138,7 +139,10 @@ export default async function handleRequest(
   await loadLinguiCatalog(getPathLocale(url.pathname))
 
   const body = await renderToReadableStream(
-    <RemixServer context={remixContext} url={request.url} />,
+    // ローダーが最初の HTML のためだけに置いたデータ（ページに埋め込まない。app/lib/ssr-only-data.tsx）
+    <SsrOnlyDataContext.Provider value={getSsrOnlyData(loadContext)}>
+      <RemixServer context={remixContext} url={request.url} />
+    </SsrOnlyDataContext.Provider>,
     {
       onError(error: unknown) {
         console.error(error)

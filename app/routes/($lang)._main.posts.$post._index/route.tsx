@@ -23,6 +23,7 @@ import { config, META } from "~/config"
 import { ParamsError } from "~/errors/params-error"
 import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
+import { setSsrOnlyData } from "~/lib/ssr-only-data"
 import { trimTitleTranslations } from "~/utils/trim-title-translations"
 import { homeAwardWorksQuery } from "~/routes/($lang)._main._index/components/home-award-works"
 import { HomeNewCommentsFragment } from "~/routes/($lang)._main._index/components/home-new-comments"
@@ -33,7 +34,11 @@ import {
   buildLocalizedWorkMetaDescription,
   buildWorkMetaDescription,
 } from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
-import { trimDiscoveryTranslations } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
+import {
+  toWorkDiscoveryTarget,
+  trimDiscoveryTranslations,
+  WORK_DISCOVERY_SSR_KEY,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
 import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
 import { createMeta } from "~/utils/create-meta"
@@ -159,20 +164,12 @@ export async function loader(props: LoaderFunctionArgs) {
   // 多言語の作品は、見る人の言語の画像・タイトル・説明にする（app/utils/work-localization.ts）。
   // ブラウザの言語で中身が変わるので、配信のキャッシュには置かない
   // 下の一覧（おすすめ・前日ランキング・同じお題）は多言語の画像の取得と並べて取る
+  const discoveryTarget = toWorkDiscoveryTarget(workResp.data.work)
   const [localization, discoveryResult] = await Promise.all([
     hasWorkLocalization(workResp.data.work)
       ? fetchWorkLocalization(workResp.data.work.id)
       : null,
-    fetchWorkDiscovery({
-      id: workResp.data.work.id,
-      rating: workResp.data.work.rating,
-      tagNames: workResp.data.work.tagNames ?? [],
-      enTagNames: workResp.data.work.enTagNames ?? [],
-      localizedTagNames: workResp.data.work.localizedTagNames,
-      dailyTheme: workResp.data.work.dailyTheme,
-      model: workResp.data.work.model ?? null,
-      authorUserId: workResp.data.work.user?.id ?? null,
-    }),
+    fetchWorkDiscovery(discoveryTarget),
   ])
   const { indexTitleTranslations, ...fetchedWork } = workResp.data.work
   const work = localization
@@ -212,11 +209,15 @@ export async function loader(props: LoaderFunctionArgs) {
       }
     : work
 
+  // 下の一覧は最初の HTML の描画にだけ渡し、ページに埋め込むデータには入れない（app/lib/ssr-only-data.tsx）。
+  // ブラウザは hydration で HTML をそのまま残し、discoveryTarget で一覧を取り直す
+  setSsrOnlyData(props.context, WORK_DISCOVERY_SSR_KEY, trimmedDiscovery)
+
   return json(
     {
       post: props.params.post,
       work: trimmedWork,
-      discovery: trimmedDiscovery,
+      discoveryTarget,
       indexedLocales,
     },
     {
@@ -526,7 +527,7 @@ export default function Work() {
         key={data.post}
         post={data.post}
         work={data.work}
-        discovery={data.discovery}
+        discoveryTarget={data.discoveryTarget}
       />
     </>
   )

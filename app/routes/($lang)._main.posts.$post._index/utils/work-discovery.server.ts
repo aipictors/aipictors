@@ -7,7 +7,7 @@ import {
 import { LOCALES } from "~/lib/i18n/locales"
 import { loaderClient } from "~/lib/loader-client"
 import {
-  type DiscoveryRating,
+  type WorkDiscoveryTarget,
   pickDiscoveryTag,
   toDiscoveryRatings,
   type WorkDiscovery,
@@ -108,24 +108,7 @@ const workDiscoveryStyleQuery = graphql(
 
 type DiscoveryWork = FragmentOf<typeof PhotoAlbumListWorkFragment>
 
-type DiscoveryTarget = {
-  id: string
-  rating: DiscoveryRating | null
-  tagNames: string[]
-  /** tagNames と同じ順の英語名 */
-  enTagNames?: (string | null)[]
-  /** tagNames と同じ順の画面の言語の名前（API の localizedTagNames） */
-  localizedTagNames?: (string | null)[]
-  dailyTheme: {
-    id: string
-    title: string
-    enTitle?: string | null
-    dateText: string
-  } | null
-  model: string | null
-  /** 作者のユーザー ID（この絵柄が好きなら に使う。分からなければ null） */
-  authorUserId?: string | null
-}
+type DiscoveryTarget = WorkDiscoveryTarget
 
 type SharedSection = {
   newWorks: DiscoveryWork[]

@@ -36,6 +36,155 @@ export type WorkDiscovery = {
   styleCreators?: StyleCreatorItem[]
 }
 
+/** 下の一覧を選ぶための作品の情報（fetchWorkDiscovery に渡す。ブラウザから /api/work-discovery にも送る） */
+export type WorkDiscoveryTarget = {
+  id: string
+  rating: DiscoveryRating | null
+  tagNames: string[]
+  /** tagNames と同じ順の英語名 */
+  enTagNames?: (string | null)[]
+  /** tagNames と同じ順の画面の言語の名前（API の localizedTagNames） */
+  localizedTagNames?: (string | null)[]
+  dailyTheme: {
+    id: string
+    title: string
+    enTitle?: string | null
+    dateText: string
+  } | null
+  model: string | null
+  /** 作者のユーザー ID（この絵柄が好きなら に使う。分からなければ null） */
+  authorUserId?: string | null
+}
+
+/** 最初の HTML の描画にだけ下の一覧を渡すキー（app/lib/ssr-only-data.tsx） */
+export const WORK_DISCOVERY_SSR_KEY = "work-discovery"
+
+/**
+ * 作品のデータから一覧を選ぶための情報だけを取り出す（ローダーのデータに入れて、ブラウザから一覧を取り直すときに使う）。
+ * お題は表示に使う項目だけにする
+ */
+export function toWorkDiscoveryTarget(work: {
+  id: string
+  rating?: string | null
+  tagNames?: string[] | null
+  enTagNames?: (string | null)[] | null
+  localizedTagNames?: (string | null)[] | null
+  dailyTheme?: {
+    id: string
+    title: string
+    enTitle?: string | null
+    dateText: string
+  } | null
+  model?: string | null
+  user?: { id: string } | null
+}): WorkDiscoveryTarget {
+  const rating = work.rating
+  return {
+    id: work.id,
+    rating:
+      rating === "G" || rating === "R15" || rating === "R18" || rating === "R18G"
+        ? rating
+        : null,
+    tagNames: work.tagNames ?? [],
+    enTagNames: work.enTagNames ?? [],
+    localizedTagNames: work.localizedTagNames ?? undefined,
+    dailyTheme: work.dailyTheme
+      ? {
+          id: work.dailyTheme.id,
+          title: work.dailyTheme.title,
+          enTitle: work.dailyTheme.enTitle ?? null,
+          dateText: work.dailyTheme.dateText,
+        }
+      : null,
+    model: work.model ?? null,
+    authorUserId: work.user?.id ?? null,
+  }
+}
+
+const isNullableStringArray = (value: unknown): value is (string | null)[] =>
+  Array.isArray(value) &&
+  value.length <= 64 &&
+  value.every(
+    (item) => item === null || (typeof item === "string" && item.length <= 100),
+  )
+
+const isShortString = (value: unknown, max = 100): value is string =>
+  typeof value === "string" && value.length > 0 && value.length <= max
+
+/**
+ * /api/work-discovery に届いた値を確かめる（ブラウザから来るので形と長さを見る。形が違えば null）
+ */
+export function parseWorkDiscoveryTarget(
+  value: unknown,
+): WorkDiscoveryTarget | null {
+  if (value === null || typeof value !== "object") return null
+  const v = value as Record<string, unknown>
+  if (!isShortString(v.id, 20) || !/^\d+$/.test(v.id)) return null
+  if (
+    v.rating !== null &&
+    v.rating !== "G" &&
+    v.rating !== "R15" &&
+    v.rating !== "R18" &&
+    v.rating !== "R18G"
+  ) {
+    return null
+  }
+  if (
+    !isNullableStringArray(v.tagNames) ||
+    v.tagNames.some((tag) => tag === null)
+  ) {
+    return null
+  }
+  if (v.enTagNames !== undefined && !isNullableStringArray(v.enTagNames)) {
+    return null
+  }
+  if (
+    v.localizedTagNames !== undefined &&
+    !isNullableStringArray(v.localizedTagNames)
+  ) {
+    return null
+  }
+  let dailyTheme: WorkDiscoveryTarget["dailyTheme"] = null
+  if (v.dailyTheme !== null && v.dailyTheme !== undefined) {
+    const theme = v.dailyTheme as Record<string, unknown>
+    if (
+      typeof theme !== "object" ||
+      !isShortString(theme.id, 20) ||
+      !isShortString(theme.title) ||
+      !isShortString(theme.dateText, 20) ||
+      (theme.enTitle != null && !isShortString(theme.enTitle))
+    ) {
+      return null
+    }
+    dailyTheme = {
+      id: theme.id,
+      title: theme.title,
+      enTitle: (theme.enTitle as string | null | undefined) ?? null,
+      dateText: theme.dateText,
+    }
+  }
+  if (v.model !== null && v.model !== undefined && !isShortString(v.model)) {
+    return null
+  }
+  if (
+    v.authorUserId !== null &&
+    v.authorUserId !== undefined &&
+    !isShortString(v.authorUserId, 40)
+  ) {
+    return null
+  }
+  return {
+    id: v.id,
+    rating: v.rating,
+    tagNames: v.tagNames as string[],
+    enTagNames: v.enTagNames,
+    localizedTagNames: v.localizedTagNames,
+    dailyTheme,
+    model: (v.model as string | null | undefined) ?? null,
+    authorUserId: (v.authorUserId as string | null | undefined) ?? null,
+  }
+}
+
 /**
  * おすすめに使うタグ。同じ作品ページは毎回同じタグにする（配信のキャッシュと HTML がずれないように）。
  * 作品の番号でタグを散らして、同じ作者の作品が全部同じタグの一覧にならないようにする

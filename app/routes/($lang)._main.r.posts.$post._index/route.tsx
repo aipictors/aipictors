@@ -4,6 +4,7 @@ import {
   type LoaderFunctionArgs,
   type MetaFunction,
 } from "@remix-run/cloudflare"
+import { setSsrOnlyData } from "~/lib/ssr-only-data"
 import {
   isRouteErrorResponse,
   useLoaderData,
@@ -27,7 +28,11 @@ import {
   sensitiveWorkArticleFragment,
   type workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
-import { trimDiscoveryTranslations } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
+import {
+  toWorkDiscoveryTarget,
+  trimDiscoveryTranslations,
+  WORK_DISCOVERY_SSR_KEY,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
 import { buildWorkMetaDescription } from "~/routes/($lang)._main.posts.$post._index/utils/work-meta-description"
 import { SensitiveWorkContainer } from "~/routes/($lang)._main.r.posts.$post._index/components/sensitive-work-container"
@@ -125,25 +130,24 @@ export async function loader(props: LoaderFunctionArgs) {
   }
 
   // 下の一覧（おすすめ・前日ランキング・同じお題）も最初の HTML に入れる（全年齢の作品ページと同じ）
-  const discoveryResult = await fetchWorkDiscovery({
-    id: workResp.data.work.id,
-    rating: workResp.data.work.rating,
-    tagNames: workResp.data.work.tagNames ?? [],
-    enTagNames: workResp.data.work.enTagNames ?? [],
-    localizedTagNames: workResp.data.work.localizedTagNames,
-    dailyTheme: workResp.data.work.dailyTheme,
-    model: workResp.data.work.model ?? null,
-    authorUserId: workResp.data.work.user?.id ?? null,
-  })
+  const discoveryTarget = toWorkDiscoveryTarget(workResp.data.work)
+  const discoveryResult = await fetchWorkDiscovery(discoveryTarget)
+
+  // 下の一覧は最初の HTML の描画にだけ渡し、ページに埋め込むデータには入れない（app/lib/ssr-only-data.tsx）
+  setSsrOnlyData(
+    props.context,
+    WORK_DISCOVERY_SSR_KEY,
+    trimDiscoveryTranslations(
+      discoveryResult.discovery,
+      toLocaleFromLang(props.params.lang),
+    ),
+  )
 
   return json(
     {
       post: props.params.post,
       work: workResp.data.work,
-      discovery: trimDiscoveryTranslations(
-        discoveryResult.discovery,
-        toLocaleFromLang(props.params.lang),
-      ),
+      discoveryTarget,
     },
     {
       headers: {
@@ -349,7 +353,7 @@ export default function Work() {
         key={data.post}
         post={data.post}
         work={data.work}
-        discovery={data.discovery}
+        discoveryTarget={data.discoveryTarget}
       />
     </>
   )
