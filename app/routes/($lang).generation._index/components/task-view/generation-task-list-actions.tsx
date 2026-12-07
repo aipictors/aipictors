@@ -240,11 +240,20 @@ export function GenerationTaskListActions(props: Props) {
             ? t`すべての履歴を表示する`
             : t`保護した画像だけを表示する（${protectedCount}/${maxProtectedCount}枚）`
         }
-        className="shrink-0 gap-1 px-2"
+        aria-label={t`保護済み`}
+        className="relative size-8 shrink-0 gap-1 px-0 md:w-auto md:px-2"
       >
         <LockKeyholeIcon className="size-4" />
         <span className="hidden md:inline">{t`保護済み`}</span>
-        <span className="text-xs tabular-nums opacity-80">{protectedCount}</span>
+        <span className="hidden text-xs tabular-nums opacity-80 md:inline">
+          {protectedCount}
+        </span>
+        {/* スマホは列数の切り替えと並ぶので幅を取らない。枚数は右上の小さな丸に */}
+        {protectedCount > 0 && (
+          <span className="absolute -top-1.5 -right-1.5 min-w-4 rounded-full bg-sky-600 px-1 text-[10px] text-white leading-4 tabular-nums md:hidden">
+            {protectedCount}
+          </span>
+        )}
       </Button>
       {props.showCountInput && props.viewCount && (
         <GenerationTaskCountSelect
