@@ -3,6 +3,12 @@ import { EditorContent, useEditor } from "@tiptap/react"
 import { BookOpenIcon, XIcon } from "lucide-react"
 import { lazy, Suspense, useEffect, useState } from "react"
 import { createWorkMarkdownExtensions } from "~/components/book-reader/work-markdown-extensions"
+import { useSsrOnlyData } from "~/lib/ssr-only-data"
+import {
+  toWorkMarkdownServerHtml,
+  WORK_MARKDOWN_PROSE_CLASS_NAME,
+  WORK_MARKDOWN_SSR_KEY,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-markdown-ssr"
 import { keepMarkdownIndent } from "~/utils/keep-markdown-indent"
 import { repairMarkdownHardBreaks } from "~/utils/repair-markdown-hard-breaks"
 import {
@@ -56,8 +62,7 @@ export function WorkMarkdownView(props: Props) {
     editable: false,
     editorProps: {
       attributes: {
-        class:
-          "prose dark:prose-invert max-w-full min-h-[150px] w-full border-none bg-transparent px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-hidden disabled:cursor-not-allowed disabled:opacity-50 overflow-auto",
+        class: WORK_MARKDOWN_PROSE_CLASS_NAME,
       },
     },
     immediatelyRender: false,
@@ -66,14 +71,32 @@ export function WorkMarkdownView(props: Props) {
     content: keepMarkdownIndent(repairMarkdownHardBreaks(props.md ?? "")),
   })
 
+  // 本文が入ったエディタを出してよいか（入るまではサーバーが描いた本文を残す）
+  const [isEditorFilled, setIsEditorFilled] = useState(false)
+
   // 同じタブで別の作品へ移動すると同じエディタのまま md だけ変わるので、毎回入れ直す
   useEffect(() => {
     if (editor) {
       editor.commands.setContent(
         keepMarkdownIndent(repairMarkdownHardBreaks(props.md || "")),
       )
+      if (props.md) setIsEditorFilled(true)
     }
   }, [props.md, editor])
+
+  // サーバーが最初の HTML に描いた本文（ページには埋め込まない。app/lib/ssr-only-data.tsx）。
+  // ブラウザでは本文を読んでエディタに入れ終わるまで、その HTML をそのまま残す。
+  // 入れ替えるまで本文の場所が空だったので、本文が届くと数百〜数千 px 下が押し下げられていた（表示のずれ）
+  const ssrHtml = useSsrOnlyData<string>(WORK_MARKDOWN_SSR_KEY)
+  const ssrMarker = `work-markdown:${props.workId ?? ""}`
+  const [hasServerHtml] = useState(
+    () =>
+      ssrHtml === undefined &&
+      typeof document !== "undefined" &&
+      document.querySelector(`[data-aip-ssr="${ssrMarker}"]`) !== null,
+  )
+  const isServerHtmlShown =
+    ssrHtml !== undefined || (hasServerHtml && !isEditorFilled)
 
   const { t } = useLingui()
 
@@ -166,7 +189,9 @@ export function WorkMarkdownView(props: Props) {
           </div>
         </div>
       )}
-      {canOpenReader && (
+      {/* サーバーが本文を描いたときは、本文が届く前からボタンの場所を出しておく（届いてから出すと本文が押し下げられる） */}
+      {(canOpenReader ||
+        (props.workId !== undefined && isServerHtmlShown)) && (
         <button
           type="button"
           onClick={openReader}
@@ -216,7 +241,19 @@ export function WorkMarkdownView(props: Props) {
         className="mt-4 rounded-lg bg-white p-4 dark:bg-zinc-900 [&_img]:h-auto [&_img]:max-h-[400px] [&_img]:w-auto [&_img]:max-w-[min(400px,100%)] [&_img]:cursor-zoom-in [&_img]:object-contain"
         onClick={onClickContent}
       >
-        <EditorContent editor={editor} />
+        {isServerHtmlShown ? (
+          <div
+            data-aip-ssr={ssrMarker}
+            suppressHydrationWarning
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: サーバーで markdown-it（html: false）が作った本文。ブラウザでは空にしてサーバーの HTML を残す
+            dangerouslySetInnerHTML={{
+              __html:
+                ssrHtml !== undefined ? toWorkMarkdownServerHtml(ssrHtml) : "",
+            }}
+          />
+        ) : (
+          <EditorContent editor={editor} />
+        )}
       </div>
       {props.html && (
         // biome-ignore lint/a11y/useKeyWithClickEvents: 画像のクリックだけを拾う

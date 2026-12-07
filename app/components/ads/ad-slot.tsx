@@ -189,6 +189,23 @@ function AdSlotInner(props: Props) {
     )
   }
 
+  // ログインの確認中も、広告と同じ高さの場所を取っておく（未ログインの人は確認が済むと広告が出るので、
+  // 何もない状態から 300px ほどの枠が差し込まれて下が押し下げられていた。作品ページのスマホの CLS）。
+  // 最近サブスクだった人は描画前に隠す（app/utils/ad-free-state.ts）
+  if (visibility === "unknown" && props.enabled) {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(props.className, "aip-ad-free-hide")}
+      >
+        <div className="invisible mb-1 flex items-center justify-between text-[10px]">
+          <span>{t`広告`}</span>
+        </div>
+        <div style={{ minHeight: props.minHeight }} />
+      </div>
+    )
+  }
+
   if (!isActive) return null
 
   if (isUnfilled && props.fallback === undefined) return null
@@ -205,11 +222,18 @@ function AdSlotInner(props: Props) {
           {t`広告を非表示にする`}
         </Link>
       </div>
-      <div
-        className="overflow-hidden rounded-md bg-muted/40"
-        style={{ minHeight: props.minHeight }}
-      >
-        {isUnfilled && props.fallback}
+      {/* 広告と同じ升に高さだけの空の要素を重ねて、枠の高さを保つ。AdSense は広告が付かないとき、
+          付かなかった印（data-ad-status）を付ける 1 秒ほど前に <ins> と親の高さの指定（min-height も）を
+          消して枠を 0 にするため、代わりの表示が出るまでのあいだ下が 250px 上がり、また下がっていた（CLS） */}
+      <div className="grid overflow-hidden rounded-md bg-muted/40">
+        <div
+          aria-hidden="true"
+          style={{
+            gridArea: "1 / 1",
+            height: props.fixedSize?.height ?? props.minHeight,
+          }}
+        />
+        {isUnfilled && <div style={{ gridArea: "1 / 1" }}>{props.fallback}</div>}
         {isNear && !isUnfilled && (
           <ins
             ref={insRef}
@@ -217,12 +241,17 @@ function AdSlotInner(props: Props) {
             style={
               props.fixedSize
                 ? {
+                    gridArea: "1 / 1",
                     display: "block",
                     margin: "0 auto",
                     width: props.fixedSize.width,
                     height: props.fixedSize.height,
                   }
-                : { display: "block", minHeight: props.minHeight }
+                : {
+                    gridArea: "1 / 1",
+                    display: "block",
+                    minHeight: props.minHeight,
+                  }
             }
             data-ad-client={config.googleAdsense.client}
             data-ad-slot={props.slot}

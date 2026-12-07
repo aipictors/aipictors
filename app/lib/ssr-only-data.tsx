@@ -1,4 +1,4 @@
-import { createContext, useContext } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 
 /**
  * サーバーの描画（最初の HTML）でだけ使うデータ。ローダーのデータ（window.__remixContext）としてページに埋め込まない。
@@ -41,4 +41,68 @@ export const SsrOnlyDataContext = createContext<ReadonlyMap<
 export function useSsrOnlyData<T>(key: string): T | undefined {
   const values = useContext(SsrOnlyDataContext)
   return values?.get(key) as T | undefined
+}
+
+/** 一度 hydration で使ったサーバーの HTML の枠（ページ内の移動のあとは使わない） */
+const consumedServerHtml = new Set<string>()
+
+/**
+ * サーバーの描画だけにある中身（useSsrOnlyData のデータで描いたもの）を、ブラウザで同じデータが届くまで残す枠。
+ *
+ * - サーバー: serverContent を描く（data-aip-ssr に name と slotKey を書く）
+ * - ブラウザの hydration: ready でなければ中身を dangerouslySetInnerHTML="" にして、サーバーの HTML をそのまま残す
+ *   （React は中身を突き合わせない）。データが届いて ready になったら children に差し替える
+ * - ページ内で別の作品へ移ったとき（サーバーの HTML がない）は、はじめから children を描く
+ *
+ * 表示のあとに届くデータ（コメントなど）で下の部分が押し下げられる表示のずれ（CLS）をなくすために使う
+ */
+export function ServerHtmlSlot(props: {
+  name: string
+  /** 作品の番号など。サーバーの HTML がこの値のときだけ残す */
+  slotKey: string
+  /** サーバーの描画のときだけ渡す（useSsrOnlyData の値があるとき）。それ以外は null */
+  serverContent: React.ReactNode | null
+  /** ブラウザで children を描いてよいか（データが届いたか） */
+  ready: boolean
+  children: React.ReactNode
+  className?: string
+}) {
+  const marker = `${props.name}:${props.slotKey}`
+  const [hasServerHtml] = useState(
+    () =>
+      props.serverContent === null &&
+      typeof document !== "undefined" &&
+      !consumedServerHtml.has(props.name) &&
+      document
+        // name と slotKey は英数字・記号（-）だけ
+        .querySelector(`[data-aip-ssr="${marker}"]`) !== null,
+  )
+  useEffect(() => {
+    consumedServerHtml.add(props.name)
+  }, [props.name])
+
+  if (props.serverContent !== null) {
+    return (
+      <div data-aip-ssr={marker} className={props.className}>
+        {props.serverContent}
+      </div>
+    )
+  }
+  if (hasServerHtml && !props.ready) {
+    return (
+      <div
+        key="static"
+        data-aip-ssr={marker}
+        className={props.className}
+        suppressHydrationWarning
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: 空の文字列で、サーバーの HTML を hydration で残すためだけに使う
+        dangerouslySetInnerHTML={{ __html: "" }}
+      />
+    )
+  }
+  return (
+    <div key="live" className={props.className}>
+      {props.children}
+    </div>
+  )
 }

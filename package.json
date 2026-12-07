@@ -97,6 +97,7 @@
     "jszip": "^3.10.1",
     "jwt-decode": "^4.0.0",
     "lucide-react": "^0.562.0",
+    "markdown-it": "^14.1.0",
     "marked": "^15.0.0",
     "microcms-js-sdk": "^3.1.2",
     "onnxruntime-web": "^1.19.0",

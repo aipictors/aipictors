@@ -5,6 +5,10 @@ import {
   type MetaFunction,
 } from "@remix-run/cloudflare"
 import { setSsrOnlyData } from "~/lib/ssr-only-data"
+import { WORK_COMMENTS_SSR_KEY } from "~/routes/($lang)._main.posts.$post._index/utils/work-comments-ssr"
+import { fetchSsrWorkComments } from "~/routes/($lang)._main.posts.$post._index/utils/work-comments-ssr.server"
+import { WORK_MARKDOWN_SSR_KEY } from "~/routes/($lang)._main.posts.$post._index/utils/work-markdown-ssr"
+import { fetchSsrWorkMarkdownHtml } from "~/routes/($lang)._main.posts.$post._index/utils/work-markdown-ssr.server"
 import {
   isRouteErrorResponse,
   useLoaderData,
@@ -131,7 +135,18 @@ export async function loader(props: LoaderFunctionArgs) {
 
   // 下の一覧（おすすめ・前日ランキング・同じお題）も最初の HTML に入れる（全年齢の作品ページと同じ）
   const discoveryTarget = toWorkDiscoveryTarget(workResp.data.work)
-  const discoveryResult = await fetchWorkDiscovery(discoveryTarget)
+  const [discoveryResult, ssrComments, ssrMarkdownHtml] = await Promise.all([
+    fetchWorkDiscovery(discoveryTarget),
+    fetchSsrWorkComments(workResp.data.work),
+    fetchSsrWorkMarkdownHtml(workResp.data.work),
+  ])
+  // コメントも最初の HTML にだけ描く（全年齢の作品ページと同じ）
+  if (ssrComments) {
+    setSsrOnlyData(props.context, WORK_COMMENTS_SSR_KEY, ssrComments)
+  }
+  if (ssrMarkdownHtml) {
+    setSsrOnlyData(props.context, WORK_MARKDOWN_SSR_KEY, ssrMarkdownHtml)
+  }
 
   // 下の一覧は最初の HTML の描画にだけ渡し、ページに埋め込むデータには入れない（app/lib/ssr-only-data.tsx）
   setSsrOnlyData(

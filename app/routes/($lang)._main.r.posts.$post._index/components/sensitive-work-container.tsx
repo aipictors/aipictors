@@ -1,4 +1,5 @@
 import { recordTasteView } from "~/utils/local-taste"
+import { ServerHtmlSlot, useSsrOnlyData } from "~/lib/ssr-only-data"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
@@ -29,6 +30,10 @@ import {
   type workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { WorkCommentList } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list"
+import {
+  WORK_COMMENTS_SSR_KEY,
+  type WorkCommentsData,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-comments-ssr"
 import {
   WORK_COMMENTS_ELEMENT_ID,
   WorkCommentJumpButton,
@@ -137,6 +142,8 @@ export function SensitiveWorkContainer(props: Props) {
     authContext.isLoading
 
   const comments = workCommentsRet?.work?.comments ?? []
+  // サーバーの描画だけにあるコメント（ローダーが置く。ページには埋め込まない）
+  const ssrComments = useSsrOnlyData<WorkCommentsData>(WORK_COMMENTS_SSR_KEY)
 
   const { data: newCommentsData } = useQuery(sensitiveNewCommentsQuery, {
     skip: !showDesktop,
@@ -327,15 +334,35 @@ export function SensitiveWorkContainer(props: Props) {
                 id={WORK_COMMENTS_ELEMENT_ID}
                 className="scroll-mt-20 border-t pt-6"
               >
-                <WorkCommentList
-                  workId={workForArticle.id}
-                  comments={comments}
-                  isLoadingComments={isLoadingComments}
-                  workOwnerId={workForArticle.user?.id}
-                  workOwnerIconImageURL={workForArticle.user?.iconUrl}
-                  workOwnerName={workForArticle.user?.name}
-                  isWorkOwnerBlocked={workForArticle.user?.isBlocked ?? false}
-                />
+                {/* コメントは最初の HTML に描き、ブラウザで届くまでそのまま残す（届いてから欄が伸びて下が押し下げられないように） */}
+                <ServerHtmlSlot
+                  name="work-comments"
+                  slotKey={props.post}
+                  serverContent={
+                    ssrComments ? (
+                      <WorkCommentList
+                        workId={workForArticle.id}
+                        comments={ssrComments ?? []}
+                        isLoadingComments={false}
+                        workOwnerId={workForArticle.user?.id}
+                        workOwnerIconImageURL={workForArticle.user?.iconUrl}
+                        workOwnerName={workForArticle.user?.name}
+                        isWorkOwnerBlocked={workForArticle.user?.isBlocked ?? false}
+                      />
+                    ) : null
+                  }
+                  ready={!isLoadingComments}
+                >
+                  <WorkCommentList
+                    workId={workForArticle.id}
+                    comments={comments}
+                    isLoadingComments={isLoadingComments}
+                    workOwnerId={workForArticle.user?.id}
+                    workOwnerIconImageURL={workForArticle.user?.iconUrl}
+                    workOwnerName={workForArticle.user?.name}
+                    isWorkOwnerBlocked={workForArticle.user?.isBlocked ?? false}
+                  />
+                </ServerHtmlSlot>
               </div>
             )}
             {workForArticle.user && authContext.isLoggedIn && (

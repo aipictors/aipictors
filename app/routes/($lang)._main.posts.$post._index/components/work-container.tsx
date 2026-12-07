@@ -1,4 +1,5 @@
 import { recordTasteView } from "~/utils/local-taste"
+import { ServerHtmlSlot, useSsrOnlyData } from "~/lib/ssr-only-data"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation } from "@remix-run/react"
@@ -27,6 +28,10 @@ import {
   workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { WorkCommentList } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list"
+import {
+  WORK_COMMENTS_SSR_KEY,
+  type WorkCommentsData,
+} from "~/routes/($lang)._main.posts.$post._index/utils/work-comments-ssr"
 import {
   WORK_COMMENTS_ELEMENT_ID,
   WorkCommentJumpButton,
@@ -168,6 +173,8 @@ export function WorkContainer(props: Props) {
   }, [locationKey])
 
   const comments = workCommentsRet?.work?.comments ?? []
+  // サーバーの描画だけにあるコメント（ローダーが置く。ページには埋め込まない）
+  const ssrComments = useSsrOnlyData<WorkCommentsData>(WORK_COMMENTS_SSR_KEY)
 
   const { data: newCommentsData } = useQuery(newCommentsQuery, {
     skip: !showDesktop,
@@ -331,22 +338,51 @@ export function WorkContainer(props: Props) {
                 id={WORK_COMMENTS_ELEMENT_ID}
                 className="scroll-mt-20 border-t pt-6"
               >
-                <WorkCommentList
-                  workId={work.id}
-                  comments={comments}
-                  isLoadingComments={isLoadingComments}
-                  workOwnerId={work.user?.id}
-                  workOwnerIconImageURL={work.user?.iconUrl}
-                  workOwnerName={work.user?.name}
-                  isWorkOwnerBlocked={work.user?.isBlocked ?? false}
-                />
+                {/* コメントは最初の HTML に描き、ブラウザで届くまでそのまま残す（届いてから欄が伸びて下が押し下げられないように） */}
+                <ServerHtmlSlot
+                  name="work-comments"
+                  slotKey={props.post}
+                  serverContent={
+                    ssrComments ? (
+                      <WorkCommentList
+                        workId={work.id}
+                        comments={ssrComments ?? []}
+                        isLoadingComments={false}
+                        workOwnerId={work.user?.id}
+                        workOwnerIconImageURL={work.user?.iconUrl}
+                        workOwnerName={work.user?.name}
+                        isWorkOwnerBlocked={work.user?.isBlocked ?? false}
+                      />
+                    ) : null
+                  }
+                  ready={!isLoadingComments}
+                >
+                  <WorkCommentList
+                    workId={work.id}
+                    comments={comments}
+                    isLoadingComments={isLoadingComments}
+                    workOwnerId={work.user?.id}
+                    workOwnerIconImageURL={work.user?.iconUrl}
+                    workOwnerName={work.user?.name}
+                    isWorkOwnerBlocked={work.user?.isBlocked ?? false}
+                  />
+                </ServerHtmlSlot>
               </div>
             )}
-            {/* スマホは右列が無いので、コメントの下に出す（コメントの上には出さない） */}
+            {/* スマホは右列が無いので、コメントの下に出す（コメントの上には出さない）。
+                大きさを固定し、付かなかったときはプランの案内を同じ高さで出す。大きさが自由な広告は 280px の枠より
+                130px ほど高く出たり、付かずに枠ごと消えたりして、下の一覧を見ている人の画面がずれていた（スマホの CLS） */}
             <AdSlot
               slot={config.googleAdsense.slots.workInline}
               enabled={isAdAllowed}
-              minHeight={280}
+              minHeight={250}
+              fixedSize={{ width: 300, height: 250 }}
+              fallback={
+                <PlusUpsellCard
+                  className="h-[250px] overflow-hidden"
+                  source="work_inline_unfilled"
+                />
+              }
               className="border-t pt-4 md:hidden"
             />
             {work.user && authContext.isLoggedIn && (

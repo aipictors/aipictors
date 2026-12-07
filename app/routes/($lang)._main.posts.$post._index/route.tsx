@@ -40,6 +40,10 @@ import {
   WORK_DISCOVERY_SSR_KEY,
 } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery"
 import { fetchWorkDiscovery } from "~/routes/($lang)._main.posts.$post._index/utils/work-discovery.server"
+import { WORK_COMMENTS_SSR_KEY } from "~/routes/($lang)._main.posts.$post._index/utils/work-comments-ssr"
+import { fetchSsrWorkComments } from "~/routes/($lang)._main.posts.$post._index/utils/work-comments-ssr.server"
+import { WORK_MARKDOWN_SSR_KEY } from "~/routes/($lang)._main.posts.$post._index/utils/work-markdown-ssr"
+import { fetchSsrWorkMarkdownHtml } from "~/routes/($lang)._main.posts.$post._index/utils/work-markdown-ssr.server"
 import { redirectToWorkRatingPath } from "~/utils/work-rating-redirect"
 import { createMeta } from "~/utils/create-meta"
 import { getIndexedWorkLocales } from "~/utils/content-locale-index"
@@ -165,11 +169,13 @@ export async function loader(props: LoaderFunctionArgs) {
   // ブラウザの言語で中身が変わるので、配信のキャッシュには置かない
   // 下の一覧（おすすめ・前日ランキング・同じお題）は多言語の画像の取得と並べて取る
   const discoveryTarget = toWorkDiscoveryTarget(workResp.data.work)
-  const [localization, discoveryResult] = await Promise.all([
+  const [localization, discoveryResult, ssrComments, ssrMarkdownHtml] = await Promise.all([
     hasWorkLocalization(workResp.data.work)
       ? fetchWorkLocalization(workResp.data.work.id)
       : null,
     fetchWorkDiscovery(discoveryTarget),
+    fetchSsrWorkComments(workResp.data.work),
+    fetchSsrWorkMarkdownHtml(workResp.data.work),
   ])
   const { indexTitleTranslations, ...fetchedWork } = workResp.data.work
   const work = localization
@@ -212,6 +218,12 @@ export async function loader(props: LoaderFunctionArgs) {
   // 下の一覧は最初の HTML の描画にだけ渡し、ページに埋め込むデータには入れない（app/lib/ssr-only-data.tsx）。
   // ブラウザは hydration で HTML をそのまま残し、discoveryTarget で一覧を取り直す
   setSsrOnlyData(props.context, WORK_DISCOVERY_SSR_KEY, trimmedDiscovery)
+  // コメントも最初の HTML にだけ描く（ブラウザで届くまで残す。components/work-container.tsx）
+  if (ssrComments) setSsrOnlyData(props.context, WORK_COMMENTS_SSR_KEY, ssrComments)
+  // 小説・コラムの本文も最初の HTML にだけ描く（components/work-markdown-view.tsx）
+  if (ssrMarkdownHtml) {
+    setSsrOnlyData(props.context, WORK_MARKDOWN_SSR_KEY, ssrMarkdownHtml)
+  }
 
   return json(
     {
