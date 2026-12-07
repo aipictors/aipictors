@@ -52,6 +52,7 @@ import {
   mergeOfficialAndCommunity,
   pushRecentEntry,
   readRecentEntries,
+  sortUsableLorasFirst,
   useModelLibraryViewMode,
 } from "~/components/model-library/model-library-utils"
 import { Button } from "~/components/ui/button"
@@ -331,12 +332,16 @@ export function ModelLibrary(props: ModelLibraryProps) {
     setIsLimitDialogOpen(true)
   }, [uploadJobs])
 
-  // 「公式」一覧にはみんなのチェックポイントも混ぜる（LoRA は混ぜない）
-  const isMerged = section === "official" && filters.kind !== "LORA"
+  // 「すべてのモデル」にはみんなのモデルも混ぜる（LoRA で絞り込んだらみんなの LoRA、それ以外はチェックポイント）
+  const isMerged = section === "official"
   const communityIncludeR18 = isMerged ? isR18Allowed : filters.includeR18
   const community = useUserModelsInfinite(
     {
-      kind: isMerged ? "CHECKPOINT" : filters.kind,
+      kind: isMerged
+        ? filters.kind === "LORA"
+          ? "LORA"
+          : "CHECKPOINT"
+        : filters.kind,
       q: filters.q,
       baseModel: filters.baseModel,
       sort: filters.sort === "new" ? "new" : "popular",
@@ -410,10 +415,9 @@ export function ModelLibrary(props: ModelLibraryProps) {
     viewerUserId,
   ])
 
-  const items: ModelLibraryItem[] = (() => {
+  const listItems = (): ModelLibraryItem[] => {
     if (section === "official") {
       const official = filterLibraryItems(officialItems, filters)
-      if (!isMerged) return official
       const communityItems = filterLibraryItems(
         (community.data?.pages ?? [])
           .flatMap((page) => page.models)
@@ -451,10 +455,17 @@ export function ModelLibrary(props: ModelLibraryProps) {
       )
     }
     return communityItems
-  })()
+  }
+
+  const items = sortUsableLorasFirst(
+    listItems(),
+    filters.sort === "popular" ? props.isUsableWithCurrentModel : undefined,
+  )
 
   const isLoading =
     (section === "community" && community.isLoading) ||
+    // 混ぜた一覧で公式に当てはまるものがないときは、みんなのモデルを読み終えるまで「見つからない」を出さない
+    (isMerged && community.isLoading && items.length === 0) ||
     (section === "mine" && authContext.isLoggedIn && mine.isLoading)
 
   // 無限スクロール（みんなのモデル）

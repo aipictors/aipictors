@@ -270,3 +270,24 @@ export const mergeOfficialAndCommunity = (
     .sort((a, b) => a.score - b.score || a.tie - b.tie)
     .map((entry) => entry.item)
 }
+
+/**
+ * 人気順では、今のモデルで効かない LoRA を下に回す（効くものの順番はそのまま）
+ * 効かない SD1.5 の公式 LoRA が先頭に並んで、押しても効かないことがあったため
+ */
+export const sortUsableLorasFirst = (
+  items: ModelLibraryItem[],
+  isUsable: ((item: ModelLibraryItem) => boolean | null) | undefined,
+): ModelLibraryItem[] => {
+  if (!isUsable) return items
+  const usable: ModelLibraryItem[] = []
+  const unusable: ModelLibraryItem[] = []
+  for (const item of items) {
+    if (item.kind === "LORA" && isUsable(item) === false) {
+      unusable.push(item)
+    } else {
+      usable.push(item)
+    }
+  }
+  return unusable.length === 0 ? items : [...usable, ...unusable]
+}
