@@ -1,7 +1,14 @@
 import { useMutation } from "@apollo/client/index"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
-import { createContext, lazy, Suspense, useContext, useState } from "react"
+import {
+  createContext,
+  lazy,
+  Suspense,
+  useContext,
+  useRef,
+  useState,
+} from "react"
 import { toast } from "sonner"
 import type {
   ModelLibraryItem,
@@ -10,7 +17,10 @@ import type {
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
-import { parseUserLoraName } from "~/lib/user-models/generation"
+import {
+  parseUserLoraName,
+  splitTriggerWords,
+} from "~/lib/user-models/generation"
 import {
   type CheckpointLoraFamily,
   isLoraUsableWith,
@@ -35,6 +45,7 @@ import {
   type RepresentativeGenre,
   settingsForRepresentative,
 } from "~/routes/($lang).generation._index/utils/representative-models"
+import { revealLoraSection } from "~/routes/($lang).generation._index/utils/reveal-lora-section"
 
 const ModelLibraryDialog = lazy(
   () => import("~/components/model-library/model-library-dialog"),
@@ -109,7 +120,13 @@ export function GenerationModelLibraryProvider(props: Props) {
     updateRatingImageGenerationModelMutation,
   )
 
+  // 開いたときの LoRA（閉じたときに変わっていたら LoRA 欄を見せる）
+  const lorasAtOpenRef = useRef("")
+
   const open = (next: OpenModelLibraryOptions = {}) => {
+    lorasAtOpenRef.current = context.promptLoraModels
+      .map((text) => text.split(":")[0])
+      .join("\n")
     setOptions(next)
     setOpenCount((count) => count + 1)
     setHasOpened(true)
@@ -261,30 +278,96 @@ export function GenerationModelLibraryProvider(props: Props) {
       return
     }
 
+    const isFull =
+      context.promptLoraModels.length >= context.availableLoraModelsCount
+
     if (item.userModel) {
+      const isSelected = userModelSelection.selectedLoraIds.includes(
+        item.userModel.id,
+      )
       userModelSelection.toggleLora(item.userModel)
+      if (isSelected || !isFull) {
+        notifyLoraChange(
+          item,
+          !isSelected,
+          splitTriggerWords(item.userModel.triggerWords),
+        )
+      }
       return
     }
     if (item.officialLora) {
       const isSelected = loraNames.includes(item.officialLora.name)
-      if (
-        !isSelected &&
-        context.promptLoraModels.length >= context.availableLoraModelsCount
-      ) {
+      if (!isSelected && isFull) {
         const maxLoraCount = context.availableLoraModelsCount
         toast(
           t`LoRA は ${maxLoraCount} 個まで使えます。どれかを外してから追加してください`,
         )
         return
       }
-      context.changeLoraModel(
-        item.officialLora.name,
+      const triggerWord =
         typeof item.officialLora.triggerWord === "string" &&
-          item.officialLora.triggerWord !== ""
+        item.officialLora.triggerWord !== ""
           ? item.officialLora.triggerWord
-          : undefined,
-      )
+          : undefined
+      context.changeLoraModel(item.officialLora.name, triggerWord)
+      notifyLoraChange(item, !isSelected, splitTriggerWords(triggerWord))
     }
+  }
+
+  /**
+   * LoRA を足した・外したことを知らせる（ダイアログの裏の LoRA 欄は見えないため）
+   * 「LoRA欄を見る」でダイアログを閉じて LoRA 欄までスクロールする
+   */
+  const notifyLoraChange = (
+    item: ModelLibraryItem,
+    isAdded: boolean,
+    triggerWords: string[],
+  ) => {
+    const itemName = item.name
+    const isUsable = isLoraUsableWith(
+      item.officialLora
+        ? officialLoraFamily(item.officialLora.name)
+        : userModelLoraFamily(item.userModel?.baseModel),
+      loraCompat.checkpointFamily,
+    )
+    const words = triggerWords.join(", ")
+    const description = !isAdded
+      ? undefined
+      : !isUsable
+        ? t`今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます`
+        : words !== ""
+          ? t`プロンプトに「${words}」を足しました`
+          : undefined
+    const showSection = {
+      label: t`LoRA欄を見る`,
+      onClick: () => {
+        setIsOpen(false)
+        revealLoraSection()
+      },
+    }
+    if (isAdded && !isUsable) {
+      toast.warning(t`LoRA「${itemName}」を追加しました`, {
+        description,
+        action: showSection,
+      })
+      return
+    }
+    toast(
+      isAdded
+        ? t`LoRA「${itemName}」を追加しました`
+        : t`LoRA「${itemName}」を外しました`,
+      { description, action: showSection },
+    )
+  }
+
+  const onOpenChange = (nextIsOpen: boolean) => {
+    setIsOpen(nextIsOpen)
+    if (nextIsOpen) return
+    // LoRA を変えて閉じたら、LoRA 欄までスクロールして変わったところを見せる
+    const loras = context.promptLoraModels
+      .map((text) => text.split(":")[0])
+      .join("\n")
+    if (loras !== lorasAtOpenRef.current) revealLoraSection()
   }
 
   const onToggleFavorite = async (modelId: string, isFavorite: boolean) => {
@@ -315,7 +398,7 @@ export function GenerationModelLibraryProvider(props: Props) {
           <ModelLibraryDialog
             key={openCount}
             isOpen={isOpen}
-            onOpenChange={setIsOpen}
+            onOpenChange={onOpenChange}
             initialSection={
               options.section ??
               (userModelSelection.checkpoint && options.kind === "CHECKPOINT"
@@ -354,7 +437,7 @@ export function GenerationModelLibraryProvider(props: Props) {
                     </Trans>
                   </p>
                   <Button
-                    onClick={() => setIsOpen(false)}
+                    onClick={() => onOpenChange(false)}
                     className="rounded-full px-6"
                   >
                     {t`完了`}

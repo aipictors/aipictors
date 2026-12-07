@@ -12,7 +12,6 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { GenerationStyleStrip } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
 import { CoinIcon } from "~/components/coin-icon"
 import { officialBaseModel } from "~/components/model-library/model-library-utils"
 import {
@@ -53,10 +52,12 @@ import {
   ConfigThumbTile,
   ConfigWideButton,
 } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import { GenerationSelectedLoraChips } from "~/routes/($lang).generation._index/components/config-view/generation-lora-section"
 import {
   preloadModelLibrary,
   useModelLibraryLauncher,
 } from "~/routes/($lang).generation._index/components/config-view/generation-model-library-provider"
+import { GenerationStyleStrip } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
@@ -458,6 +459,8 @@ export function GenerationModelSection(props: Props) {
           )
         )}
       </div>
+
+      <GenerationSelectedLoraChips />
 
       {isLiteOnly && (
         <p className="text-muted-foreground text-xs">

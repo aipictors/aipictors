@@ -31,6 +31,7 @@ import {
   type SelectedLoraCompat,
   useLoraCompatibility,
 } from "~/routes/($lang).generation._index/hooks/use-lora-compatibility"
+import { revealLoraSection } from "~/routes/($lang).generation._index/utils/reveal-lora-section"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type ItemProps = {
@@ -190,7 +191,10 @@ export function GenerationLoraSection() {
   }
 
   return (
-    <section className="space-y-2.5">
+    <section
+      className="-m-1 scroll-mt-20 space-y-2.5 rounded-lg p-1"
+      data-generation-lora-section
+    >
       <ConfigSectionHeader
         title="LoRA"
         tooltip={t`LoRA には SD1.5 用と SDXL 系（SDXL・Illustrious・NoobAI・Pony）用があり、同じ種類のモデルでだけ効きます。`}
@@ -371,6 +375,152 @@ function LoraCompatPanel(props: {
         </span>
       </button>
       {isExpanded && grid}
+    </div>
+  )
+}
+
+type ChipProps = {
+  name: string
+  thumbnailUrl: string | null
+  isThumbnailBlurred?: boolean
+  isUnusable: boolean
+  value: number
+  onDelete(): void
+}
+
+function LoraChip(props: ChipProps) {
+  const { t } = useLingui()
+  const weight = Number.isNaN(props.value) ? "" : props.value.toFixed(2)
+  return (
+    <li
+      className={cn(
+        "flex h-8 min-w-0 max-w-full items-center rounded-full border bg-background pr-0.5 pl-1",
+        props.isUnusable && "border-amber-500/60 bg-amber-500/5",
+      )}
+    >
+      <button
+        type="button"
+        onClick={revealLoraSection}
+        className="flex min-w-0 items-center gap-1.5 text-left"
+        title={
+          props.isUnusable
+            ? t`${props.name}（今のモデルでは効きません）`
+            : props.name
+        }
+      >
+        <span className="size-6 shrink-0 overflow-hidden rounded-full bg-muted">
+          {props.thumbnailUrl ? (
+            <img
+              src={toResizedImageUrl(props.thumbnailUrl, 48)}
+              alt=""
+              className={cn(
+                "size-full object-cover",
+                props.isThumbnailBlurred && "scale-110 blur-sm",
+              )}
+              draggable={false}
+            />
+          ) : (
+            <span className="flex size-full items-center justify-center text-muted-foreground">
+              <ImageOffIcon className="size-3" />
+            </span>
+          )}
+        </span>
+        {props.isUnusable && (
+          <TriangleAlertIcon className="size-3.5 shrink-0 text-amber-500" />
+        )}
+        <span className="min-w-0 max-w-[9rem] truncate font-medium text-xs">
+          {props.name}
+        </span>
+        <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
+          {weight}
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={props.onDelete}
+        className="ml-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+        aria-label={t`${props.name}を外す`}
+      >
+        <XIcon className="size-3.5" />
+      </button>
+    </li>
+  )
+}
+
+function UserLoraChip(
+  props: Omit<ChipProps, "thumbnailUrl" | "isThumbnailBlurred"> & {
+    id: string
+  },
+) {
+  const { data } = useUserModel(props.id)
+  const isR18Allowed = useR18Allowed()
+  return (
+    <LoraChip
+      {...props}
+      name={data?.name ?? props.name}
+      thumbnailUrl={data?.thumbnailUrl ?? null}
+      isThumbnailBlurred={
+        data != null && isSensitiveUserModelRating(data.rating) && !isR18Allowed
+      }
+    />
+  )
+}
+
+/**
+ * モデル欄に出す、使用中の LoRA の小さな一覧（押すと LoRA 欄までスクロールする）
+ * スマホでは LoRA 欄が下にあって、LoRA を選んでも変わったことが分からないため、モデルのすぐ下にも出す
+ */
+export function GenerationSelectedLoraChips() {
+  const context = useGenerationContext()
+  const compat = useLoraCompatibility()
+
+  const selected = context.promptLoraModels.map((text) => {
+    const [name, value] = text.split(":")
+    const parsed = Number.parseFloat(value)
+    return { name, value: Number.isNaN(parsed) ? 1 : parsed }
+  })
+
+  if (selected.length === 0) return null
+
+  return (
+    <div className="flex items-start gap-2">
+      <span className="mt-2 shrink-0 font-semibold text-[11px] text-muted-foreground leading-4">
+        LoRA
+      </span>
+      <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+        {selected.map((lora) => {
+          const userId = parseUserLoraName(lora.name)
+          const isUnusable =
+            compat.selected.find((item) => item.name === lora.name)
+              ?.isUsable === false
+          const onDelete = () => context.changeLoraModel(lora.name)
+          if (userId) {
+            return (
+              <UserLoraChip
+                key={lora.name}
+                id={userId}
+                name={lora.name}
+                isUnusable={isUnusable}
+                value={lora.value}
+                onDelete={onDelete}
+              />
+            )
+          }
+          const official = context.imageLoraModels.find(
+            (model) => model.name === lora.name,
+          )
+          return (
+            <LoraChip
+              key={lora.name}
+              name={lora.name}
+              thumbnailUrl={official?.thumbnailImageURL ?? null}
+              isUnusable={isUnusable}
+              value={lora.value}
+              onDelete={onDelete}
+            />
+          )
+        })}
+      </ul>
     </div>
   )
 }
