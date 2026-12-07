@@ -21541,6 +21541,10 @@ msgstr "매일 받는 무료 코인은 자정(일본 시간)에 소멸되며 이
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "이 사용자는 아직 공개 이벤트를 개최하지 않았어요."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} 외 {restCount}개"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

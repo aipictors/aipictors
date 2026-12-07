@@ -21542,6 +21542,10 @@ msgstr "Moedas grátis diárias expiram à meia-noite (horário do Japão) e nã
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "Este usuário ainda não organizou nenhum evento público."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} e mais {restCount}"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

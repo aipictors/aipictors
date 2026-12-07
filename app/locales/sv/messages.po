@@ -21543,6 +21543,10 @@ msgstr "Dagliga gratismynt löper ut kl. 24:00 (JST) samma dag och flyttas inte 
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "Denna användare har inte hållit några offentliga evenemang ännu."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} och {restCount} till"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

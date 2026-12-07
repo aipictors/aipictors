@@ -21541,6 +21541,10 @@ msgstr "दैनिक फ़्री कॉइन आधी रात JST क
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "इस यूज़र ने अभी तक कोई सार्वजनिक इवेंट आयोजित नहीं किया है।"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} और {restCount} अन्य"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

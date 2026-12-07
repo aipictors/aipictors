@@ -21543,6 +21543,10 @@ msgstr "Xu miễn phí hàng ngày sẽ hết hạn vào 24:00 (giờ Nhật B�
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "Người dùng này chưa tổ chức sự kiện công khai nào."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} và {restCount} từ khác"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

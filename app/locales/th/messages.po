@@ -21544,6 +21544,10 @@ msgstr "เหรียญฟรีรายวันจะหมดอายุ
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "ผู้ใช้นี้ยังไม่ได้จัดอีเวนต์สาธารณะใดๆ"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} และอีก {restCount} คำ"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

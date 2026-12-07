@@ -21544,6 +21544,10 @@ msgstr "Le monete gratuite giornaliere scadono a mezzanotte (JST) e non si accum
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "Questo utente non ha ancora ospitato eventi pubblici."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} e altri {restCount}"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

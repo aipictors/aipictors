@@ -21542,6 +21542,10 @@ msgstr "每日免费金币在日本时间午夜失效，不会累积到次日。
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "该用户尚未举办过公开活动。"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} 等{restCount}个词"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"

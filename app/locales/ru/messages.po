@@ -21541,6 +21541,10 @@ msgstr "Ежедневные бесплатные монеты сгорают в
 msgid "このユーザーはまだ公開イベントを開催していません。"
 msgstr "Этот пользователь ещё не проводил публичных событий."
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "{shownWords} ほか{restCount}語"
+msgstr "{shownWords} и ещё {restCount}"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "お題の提案とユーザー主催のお題の作成の停止を解除しました。"
