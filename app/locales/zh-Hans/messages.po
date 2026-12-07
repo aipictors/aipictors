@@ -4322,6 +4322,10 @@ msgstr "查看 AI 图片每日排行榜信息"
 msgid "生成しない人にも"
 msgstr "不生成的人也能用"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護 {protectedCount}/{maxProtectedCount}"
+msgstr "已保护 {protectedCount}/{maxProtectedCount}"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "改変しない"
 msgstr "不修改"
@@ -4578,6 +4582,10 @@ msgstr "该历史记录无法选择"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "无法对该用户执行此操作"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+msgstr "可保护生成图片 {favoriteHistories} 张（其他方案为 56 张）"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -5363,6 +5371,12 @@ msgctxt "server-error"
 msgid "指定されたキャラクターが見つかりません"
 msgstr "未找到指定的角色。"
 
+#. placeholder {0}: props.maxProtectedCount
+#. placeholder {1}: plan.skippedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました。上限（{0}枚）のため、{1}枚は保護していません"
+msgstr "已保护 {succeeded} 张图片。由于达到上限（{0} 张），未能保护 {1} 张图片"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
 msgstr "可以。不自动续费的 1 个月 / 1 年通行证和高级金币支持用 PayPay 购买（目前正在接受支付公司审核，审核通过后结账页面会出现 PayPay）。自动续费的按月 / 按年方案仅支持信用卡。通行证到期后自动结束，在到期前再次购买可延长期限。"
@@ -5953,6 +5967,11 @@ msgstr "边框类型"
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "無料で登録すると、AIイラストの生成に使えるコインが自動で届きます（{REFERRAL_COIN_TTL_DAYS}日間有効）。"
 msgstr "免费注册后，用于 AI 图片生成的金币会自动到账（{REFERRAL_COIN_TTL_DAYS} 天内有效）。"
+
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護済み"
+msgstr "已保护"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
@@ -6697,6 +6716,11 @@ msgstr "免费试用{TRIAL_DAYS}天并继续"
 #: app/components/model-library/model-library.tsx
 msgid "気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます"
 msgstr "对于感兴趣的模型，可以从“…”打开公开页面，查看示例图片和使用方法"
+
+#. placeholder {0}: protectedTaskIds.length
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "保護した画像だけを表示しています（{0}/{maxProtectedCount}枚）。保護した画像は保存期間を過ぎても消えません"
+msgstr "仅显示已保护的图片（{0}/{maxProtectedCount} 张）。已保护的图片在保存期过后也不会被删除"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
@@ -10516,6 +10540,7 @@ msgid "期間・タグを決めて、誰でもお題を立てられます。参�
 msgstr "任何人都可以设定时间与标签来发起主题。参与作品将按标签汇总，还可以生成按点赞数排序的排行榜。"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
 msgid "保護する"
 msgstr "保护"
 
@@ -12485,6 +12510,10 @@ msgstr "请遵守日本国内外的法律法规，合理使用本服务。"
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "シリーズをPart 2に分けずに、ひとつのシリーズへまとめて登録できます。"
 msgstr "无需将系列分拆为Part 2，可集中添加至一个系列中。"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "すべて表示"
+msgstr "显示全部"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "失敗した生成はコインを使わずにやり直せます。直らないときは、Discord でご相談ください。"
@@ -19165,6 +19194,10 @@ msgstr "{extraCoins} 金币，含会员赠送。剩余部分 3 个月内有效"
 msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
 msgstr "一次最多只能处理{CUTOUT_MAX_BATCH}张，因此我们将为你处理前{CUTOUT_MAX_BATCH}张。"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "保護した画像です。保存期間を過ぎても消えません"
+msgstr "这是已保护的图片。在保存期过后也不会被删除"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
 msgstr "适用对象为粉丝通过付费购买并向你（用户）应援的高级金币部分（应援仅限对用户的应援，不包含对作品的应援）。发布 R18、R18G 作品的创作者不在适用范围内，仍将如常以金币形式接收。已记录或待处理的奖励保持不变。"
@@ -24643,6 +24676,10 @@ msgctxt "server-error"
 msgid "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
 msgstr "正在确认推广位购买情况。若一段时间后仍未显示，请联系我们"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました"
+msgstr "已保护 {succeeded} 张图片"
+
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 #: app/routes/($lang).settings.followed.tags/route.tsx
@@ -25252,6 +25289,10 @@ msgstr "作者名<0>*</0>"
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "回复"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護している画像の数 / 保護できる数"
+msgstr "已保护图片数量 / 可保护上限"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立て"
@@ -30237,6 +30278,10 @@ msgstr "风格"
 msgid "出る場所"
 msgstr "显示位置"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護した画像だけを表示する（{protectedCount}/{maxProtectedCount}枚）"
+msgstr "仅显示已保护的图片（{protectedCount}/{maxProtectedCount} 张）"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "本月的模型空间"
@@ -30802,6 +30847,10 @@ msgstr "删除失败。"
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "阅读 AI 插画制作技巧、幕后故事和上手体验。"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{failed}枚は変更できませんでした。時間をおいてお試しください"
+msgstr "未能更改 {failed} 张图片的状态。请稍后再试"
 
 #: app/config.ts
 msgctxt "meta"
@@ -36108,6 +36157,10 @@ msgstr "经典的绘制方式"
 msgid "実績"
 msgstr "成就"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像の保護を外します（保存期間が来ると消えるようになります）"
+msgstr "取消选中图片的保护（保存期过后将自动删除）"
+
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "用于绘图的照片不会被分享"
@@ -36656,8 +36709,8 @@ msgid "Aipictorsの公式マスコットキャラクターです。AI画像生�
 msgstr "Aipictors 的官方吉祥物。作为一个带领大家探索 AI 图像生成世界的可爱角色而深受喜爱。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "お気に入り履歴"
-msgstr "收藏记录"
+#~ msgid "お気に入り履歴"
+#~ msgstr "收藏记录"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "いいねを匿名にする"
@@ -37110,6 +37163,10 @@ msgstr "已将“{trimmed}”保存到此浏览器"
 msgid "通報するにはログインしてください"
 msgstr "请登录后进行举报"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "すべての履歴を表示する"
+msgstr "显示所有历史记录"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "视频发布（每个 / 每天合计）"
@@ -37179,7 +37236,7 @@ msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
 #. placeholder {0}: spec.dailyImages
-#. placeholder {0}: spec.geminiWeeklyImages
+#. placeholder {0}: spec.favoriteHistories
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{0}枚"
@@ -41077,8 +41134,8 @@ msgid "限定アイコン枠 {avatarFrames}種"
 msgstr "限定头像框 {avatarFrames} 种"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "お気に入り履歴 {favoriteHistories}件"
-msgstr "收藏记录 {favoriteHistories} 条"
+#~ msgid "お気に入り履歴 {favoriteHistories}件"
+#~ msgstr "收藏记录 {favoriteHistories} 条"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Back to list"
@@ -42387,6 +42444,11 @@ msgstr "全球唯一的边框"
 msgid "動画生成（プレミアムコインで）"
 msgstr "视频生成（使用高级金币）"
 
+#. placeholder {0}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護できるのは{0}枚までです。保護を外してから選び直してください"
+msgstr "最多可保护 {0} 张图片。请先取消部分图片的保护后再重新选择"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -42804,6 +42866,10 @@ msgstr "是否打开此场景？"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "すべての年齢"
 msgstr "所有年龄"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護を外す"
+msgstr "取消保护"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価完了"
@@ -43526,6 +43592,7 @@ msgid "ランダム生成{seedLabel}"
 msgstr "随机生成{seedLabel}"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "保護できる生成画像"
 msgstr "受保护的图片"
 
@@ -44803,6 +44870,12 @@ msgstr "该作品的提示词为私密状态，因此根据标签生成了提示
 msgid "開発中"
 msgstr "开发中"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{0}/{1}"
+msgstr "{0}/{1}"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "作品を検索して参照生成できる！"
 msgstr "搜索作品并参考生成！"
@@ -45131,6 +45204,12 @@ msgstr "关闭相机控制"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "参考轮廓、姿势等，进行更精准的引导生成。"
+
+#. placeholder {0}: props.protectedCount
+#. placeholder {1}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像を保護します。保護した画像は保存期間を過ぎても消えません（{0}/{1}枚）"
+msgstr "保护选中的图片。已保护的图片在保存期过后也不会被删除（{0}/{1} 张）"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
@@ -46508,6 +46587,10 @@ msgstr "应援"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。"
 msgstr "可以。开启提示词栏的“使用日语输入”后，将根据日语文本生成提示词并生成图片。你也可以从关键字列表中选择并组合提示词。"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚の保護を外しました"
+msgstr "已取消保护 {succeeded} 张图片"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "S"

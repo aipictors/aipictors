@@ -1,5 +1,7 @@
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
+import { LockKeyholeIcon } from "lucide-react"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
@@ -100,6 +102,25 @@ export function GenerationTaskListView(props: Props) {
   )
 
   const queryData = useGenerationQuery()
+  const { t } = useLingui()
+
+  // 保護している履歴（数と、選んだものが保護済みか）。上限は最大 100 枚なので 1 回で取れる
+  const { data: protectedData, refetch: protectedRefetch } = useQuery(
+    viewerProtectedImageGenerationResultsQuery,
+    {
+      skip: authContext.isLoading || authContext.isNotLoggedIn,
+      fetchPolicy: "cache-and-network",
+    },
+  )
+  const protectedTaskIds =
+    (protectedData?.viewer?.imageGenerationResults
+      .map((result) => result.nanoid)
+      .filter((id) => typeof id === "string") as string[]) ?? []
+  // aipictors-system の Pass.maxProtectedImageGenerationsCount と同じ（どのプランも 1 ページ分 = 56、プレミアムは 100）
+  const maxProtectedCount =
+    queryData.currentPass?.type === "PREMIUM"
+      ? config.passFeature.imageGenerationHistoriesCount.premium
+      : config.passFeature.imageGenerationHistoriesCount.free
 
   const autoRefreshTimerRef = useRef<ReturnType<typeof setInterval> | null>(
     null,
@@ -235,7 +256,7 @@ export function GenerationTaskListView(props: Props) {
    * 履歴一覧を更新する
    */
   const onRefresh = async () => {
-    await Promise.all([taskRefetch(), resultRefetch()])
+    await Promise.all([taskRefetch(), resultRefetch(), protectedRefetch()])
   }
 
   const refreshAndMaybeStop = useCallback(async () => {
@@ -394,11 +415,31 @@ export function GenerationTaskListView(props: Props) {
           ...(results?.viewer?.imageGenerationResults ?? []),
           ...(tasks?.viewer?.imageGenerationTasks ?? []),
         ]}
+        protectedTaskIds={protectedTaskIds}
+        maxProtectedCount={maxProtectedCount}
+        onProtectedChange={() => {
+          void onRefresh()
+        }}
         onChangeViewCount={() => {}}
         onSelectAll={onSelectAllTasks}
         onCancelAll={onCancelAllTasks}
         onRefresh={onRefresh}
       />
+      {props.protect === 1 && (
+        <div className="mx-2 mb-2 flex items-center gap-2 rounded-md border border-sky-500/40 bg-sky-500/10 px-3 py-2 text-xs md:mx-4">
+          <LockKeyholeIcon className="size-4 shrink-0 text-sky-600 dark:text-sky-400" />
+          <p className="min-w-0 flex-1">
+            {t`保護した画像だけを表示しています（${protectedTaskIds.length}/${maxProtectedCount}枚）。保護した画像は保存期間を過ぎても消えません`}
+          </p>
+          <button
+            type="button"
+            onClick={() => onChangeProtect(-1)}
+            className="shrink-0 font-bold text-sky-700 underline-offset-2 hover:underline dark:text-sky-300"
+          >
+            {t`すべて表示`}
+          </button>
+        </div>
+      )}
       {tasks !== undefined && results !== undefined && (
         <GenerationTaskList
           currentPage={page}
@@ -446,4 +487,16 @@ export const viewerImageGenerationTasksQuery = graphql(
     }
   }`,
   [GenerationTaskListItemTaskFragment],
+)
+
+export const viewerProtectedImageGenerationResultsQuery = graphql(
+  `query ViewerProtectedImageGenerationResults {
+    viewer {
+      id
+      imageGenerationResults(offset: 0, limit: 120, where: { isProtected: true }) {
+        id
+        nanoid
+      }
+    }
+  }`,
 )

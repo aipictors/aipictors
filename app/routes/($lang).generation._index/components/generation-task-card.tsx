@@ -2,6 +2,7 @@ import { type FragmentOf, graphql } from "gql.tada"
 import { cn } from "~/lib/utils"
 import { GenerationInfoOnlyCard } from "~/routes/($lang).generation._index/components/generation-info-only-card"
 import { GenerationPostedBadge } from "~/routes/($lang).generation._index/components/generation-posted-badge"
+import { GenerationProtectedBadge } from "~/routes/($lang).generation._index/components/generation-protected-badge"
 import {
   GenerationRetentionExpiredOverlay,
   GenerationRetentionExpiringChip,
@@ -144,6 +145,9 @@ export function GenerationTaskCard(props: Props) {
           daysLeft={retention.daysLeft}
           isCompact={isCompact}
         />
+      )}
+      {props.task.isProtected && props.task.status === "DONE" && (
+        <GenerationProtectedBadge isCompact={props.sizeType < 6} />
       )}
       {props.postedWorkId && (
         <GenerationPostedBadge

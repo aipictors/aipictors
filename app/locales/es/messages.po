@@ -4322,6 +4322,10 @@ msgstr "Información del ranking diario de ilustraciones de IA"
 msgid "生成しない人にも"
 msgstr "Aunque no generes"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護 {protectedCount}/{maxProtectedCount}"
+msgstr "Protegido {protectedCount}/{maxProtectedCount}"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "改変しない"
 msgstr "No modificar"
@@ -4578,6 +4582,10 @@ msgstr "Este elemento del historial no se puede seleccionar"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "No puedes interactuar con este usuario"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+msgstr "Imágenes generadas protegibles: {favoriteHistories} (otros planes: 56)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -5363,6 +5371,12 @@ msgctxt "server-error"
 msgid "指定されたキャラクターが見つかりません"
 msgstr "Personaje no encontrado."
 
+#. placeholder {0}: props.maxProtectedCount
+#. placeholder {1}: plan.skippedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました。上限（{0}枚）のため、{1}枚は保護していません"
+msgstr "Se han protegido {succeeded} imágenes. {1} imágenes no se protegieron debido al límite ({0} imágenes)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
 msgstr "Sí. Los pases de 1 mes/1 año sin renovación automática y las monedas premium se pueden pagar con PayPay. Los planes con renovación automática requieren tarjeta."
@@ -5953,6 +5967,11 @@ msgstr "Tipo de marco"
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "無料で登録すると、AIイラストの生成に使えるコインが自動で届きます（{REFERRAL_COIN_TTL_DAYS}日間有効）。"
 msgstr "Regístrate gratis y las monedas para generar imágenes con IA llegarán automáticamente (válidas por {REFERRAL_COIN_TTL_DAYS} días)."
+
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護済み"
+msgstr "Protegido"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
@@ -6697,6 +6716,11 @@ msgstr "Sigue creando — {TRIAL_DAYS} días gratis"
 #: app/components/model-library/model-library.tsx
 msgid "気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます"
 msgstr "Para los modelos que te interesen, abre la página pública desde “...” para revisar las imágenes de muestra y su uso."
+
+#. placeholder {0}: protectedTaskIds.length
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "保護した画像だけを表示しています（{0}/{maxProtectedCount}枚）。保護した画像は保存期間を過ぎても消えません"
+msgstr "Mostrando solo imágenes protegidas ({0}/{maxProtectedCount}). Las imágenes protegidas no se borrarán tras finalizar el periodo de almacenamiento"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
@@ -10516,6 +10540,7 @@ msgid "期間・タグを決めて、誰でもお題を立てられます。参�
 msgstr "Cualquiera puede organizar un tema con su propio período y etiqueta. Las participaciones se agrupan por etiqueta, con un ranking de me gusta opcional."
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
 msgid "保護する"
 msgstr "Proteger"
 
@@ -12485,6 +12510,10 @@ msgstr "Cumple las leyes y normativas de Japón y del extranjero, y usa el servi
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "シリーズをPart 2に分けずに、ひとつのシリーズへまとめて登録できます。"
 msgstr "Mantén más obras juntas en una sola serie en lugar de dividirlas en varias partes."
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "すべて表示"
+msgstr "Mostrar todo"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "失敗した生成はコインを使わずにやり直せます。直らないときは、Discord でご相談ください。"
@@ -19165,6 +19194,10 @@ msgstr "{extraCoins} monedas, bonificación de miembro incluida. Lo que sobre du
 msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
 msgstr "Puedes pedir hasta {CUTOUT_MAX_BATCH} imágenes a la vez, por lo que procesaremos las primeras {CUTOUT_MAX_BATCH} imágenes."
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "保護した画像です。保存期間を過ぎても消えません"
+msgstr "Esta es una imagen protegida. No se borrará tras finalizar el periodo de almacenamiento"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
 msgstr "Cubre las monedas premium que los fans han comprado y te han enviado como apoyo (el apoyo es solo para usuarios; no hay apoyo para las obras). Los creadores que publican obras R18 / R18G no cumplen los requisitos y reciben monedas como de costumbre. Las recompensas ya registradas o en espera se mantienen como están."
@@ -24642,6 +24675,10 @@ msgctxt "server-error"
 msgid "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
 msgstr "Verificando la compra del espacio promocional. Si no aparece después de un tiempo, contáctanos."
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました"
+msgstr "{succeeded} imágenes protegidas"
+
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 #: app/routes/($lang).settings.followed.tags/route.tsx
@@ -25251,6 +25288,10 @@ msgstr "Nombre del autor<0>*</0>"
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "Responder"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護している画像の数 / 保護できる数"
+msgstr "Número de imágenes protegidas / Límite de protección"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立て"
@@ -30236,6 +30277,10 @@ msgstr "Estilo"
 msgid "出る場所"
 msgstr "Dónde aparece"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護した画像だけを表示する（{protectedCount}/{maxProtectedCount}枚）"
+msgstr "Mostrar solo imágenes protegidas ({protectedCount}/{maxProtectedCount})"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Almacenamiento de modelos este mes"
@@ -30801,6 +30846,10 @@ msgstr "No se pudo eliminar."
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "Lee consejos para crear arte IA, historias detrás de las obras e impresiones de primera mano."
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{failed}枚は変更できませんでした。時間をおいてお試しください"
+msgstr "No se pudieron cambiar {failed} imágenes. Inténtalo de nuevo más tarde"
 
 #: app/config.ts
 msgctxt "meta"
@@ -36107,6 +36156,10 @@ msgstr "Muestreador clásico"
 msgid "実績"
 msgstr "Logros"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像の保護を外します（保存期間が来ると消えるようになります）"
+msgstr "Quitar la protección de las imágenes seleccionadas (se borrarán una vez finalice el periodo de almacenamiento)"
+
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "Las fotos utilizadas para el dibujo no se comparten"
@@ -36655,8 +36708,8 @@ msgid "Aipictorsの公式マスコットキャラクターです。AI画像生�
 msgstr "La mascota oficial de Aipictors. Un personaje adorable que guía a los usuarios por el mundo de la generación de imágenes con IA."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "お気に入り履歴"
-msgstr "Favoritos guardados en el historial"
+#~ msgid "お気に入り履歴"
+#~ msgstr "Favoritos guardados en el historial"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "いいねを匿名にする"
@@ -37109,6 +37162,10 @@ msgstr "“{trimmed}” guardado en este navegador"
 msgid "通報するにはログインしてください"
 msgstr "Por favor, inicia sesión para reportar"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "すべての履歴を表示する"
+msgstr "Mostrar todo el historial"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "Subida de videos (por video / por día)"
@@ -37178,7 +37235,7 @@ msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
 #. placeholder {0}: spec.dailyImages
-#. placeholder {0}: spec.geminiWeeklyImages
+#. placeholder {0}: spec.favoriteHistories
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{0}枚"
@@ -41076,8 +41133,8 @@ msgid "限定アイコン枠 {avatarFrames}種"
 msgstr "{avatarFrames} marcos de avatar exclusivos"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "お気に入り履歴 {favoriteHistories}件"
-msgstr "{favoriteHistories} favoritos guardados en el historial"
+#~ msgid "お気に入り履歴 {favoriteHistories}件"
+#~ msgstr "{favoriteHistories} favoritos guardados en el historial"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Back to list"
@@ -42386,6 +42443,11 @@ msgstr "Marco único en el mundo"
 msgid "動画生成（プレミアムコインで）"
 msgstr "Generación de video (con monedas premium)"
 
+#. placeholder {0}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護できるのは{0}枚までです。保護を外してから選び直してください"
+msgstr "Solo puedes proteger hasta {0} imágenes. Por favor, quita la protección de algunas imágenes antes de seleccionar otras"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -42803,6 +42865,10 @@ msgstr "¿Quieres abrir esta escena?"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "すべての年齢"
 msgstr "Todas las edades"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護を外す"
+msgstr "Quitar protección"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価完了"
@@ -43525,6 +43591,7 @@ msgid "ランダム生成{seedLabel}"
 msgstr "Generación aleatoria {seedLabel}"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "保護できる生成画像"
 msgstr "Imágenes protegidas"
 
@@ -44802,6 +44869,12 @@ msgstr "El prompt de esta obra es privado, por lo que se creó un prompt a parti
 msgid "開発中"
 msgstr "En desarrollo"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{0}/{1}"
+msgstr "{0}/{1}"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "作品を検索して参照生成できる！"
 msgstr "¡Busca obras y genera tomándolas como referencia!"
@@ -45130,6 +45203,12 @@ msgstr "Cerrar controles de cámara"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "Guía la generación de forma más estricta usando contornos, poses y otras referencias."
+
+#. placeholder {0}: props.protectedCount
+#. placeholder {1}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像を保護します。保護した画像は保存期間を過ぎても消えません（{0}/{1}枚）"
+msgstr "Proteger las imágenes seleccionadas. Las imágenes protegidas no se borrarán tras finalizar el periodo de almacenamiento ({0}/{1})"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
@@ -46507,6 +46586,10 @@ msgstr "Apoyo"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。"
 msgstr "Sí. Si activas “Introducir en japonés” en el campo del prompt, se creará un prompt y se generará a partir de tu texto en japonés. También puedes construirlos eligiendo desde la lista de palabras clave."
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚の保護を外しました"
+msgstr "Se ha quitado la protección de {succeeded} imágenes"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "S"

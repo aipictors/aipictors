@@ -4322,6 +4322,10 @@ msgstr "AI इलस्ट्रेशन दैनिक रैंकिंग 
 msgid "生成しない人にも"
 msgstr "भले ही आप जनरेट न करें"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護 {protectedCount}/{maxProtectedCount}"
+msgstr "संरक्षित {protectedCount}/{maxProtectedCount}"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "改変しない"
 msgstr "संशोधित न करें"
@@ -4578,6 +4582,10 @@ msgstr "यह हिस्ट्री आइटम नहीं चुना �
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "आप इस यूज़र से इंटरैक्ट नहीं कर सकते"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+msgstr "सुरक्षित की जा सकने वाली जनरेट की गई इमेज: {favoriteHistories} (अन्य प्लान: 56)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -5363,6 +5371,12 @@ msgctxt "server-error"
 msgid "指定されたキャラクターが見つかりません"
 msgstr "निर्दिष्ट कैरेक्टर नहीं मिला।"
 
+#. placeholder {0}: props.maxProtectedCount
+#. placeholder {1}: plan.skippedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました。上限（{0}枚）のため、{1}枚は保護していません"
+msgstr "{succeeded} इमेज को सुरक्षित किया गया। सीमा ({0} इमेज) के कारण, {1} इमेज को सुरक्षित नहीं किया गया है"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
 msgstr "हाँ। बिना ऑटो-रिन्यूअल वाले 1-महीने/1-साल के पास और प्रीमियम कॉइन का भुगतान PayPay से किया जा सकता है। ऑटो-रिन्यूअल वाले प्लान के लिए कार्ड ज़रूरी है।"
@@ -5953,6 +5967,11 @@ msgstr "फ़्रेम का प्रकार"
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "無料で登録すると、AIイラストの生成に使えるコインが自動で届きます（{REFERRAL_COIN_TTL_DAYS}日間有効）。"
 msgstr "फ़्री साइन अप करें और AI इमेज जनरेशन के लिए कॉइन अपने-आप मिल जाएँगे ({REFERRAL_COIN_TTL_DAYS} दिनों के लिए मान्य)।"
+
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護済み"
+msgstr "सुरक्षित किया गया"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
@@ -6697,6 +6716,11 @@ msgstr "क्रिएट करना जारी रखें — {TRIAL_DAY
 #: app/components/model-library/model-library.tsx
 msgid "気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます"
 msgstr "जिन मॉडल में आपकी रुचि है, उनके सैंपल इमेज और उपयोग देखने के लिए \"...\" से सार्वजनिक पेज खोलें।"
+
+#. placeholder {0}: protectedTaskIds.length
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "保護した画像だけを表示しています（{0}/{maxProtectedCount}枚）。保護した画像は保存期間を過ぎても消えません"
+msgstr "केवल सुरक्षित की गई इमेज दिखाई जा रही हैं ({0}/{maxProtectedCount})। सुरक्षित की गई इमेज रिटेंशन अवधि समाप्त होने के बाद भी डिलीट नहीं होंगी"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
@@ -10516,6 +10540,7 @@ msgid "期間・タグを決めて、誰でもお題を立てられます。参�
 msgstr "कोई भी अपनी अवधि और टैग के साथ एक थीम होस्ट कर सकता है। एंट्रीज़ टैग के आधार पर जमा की जाती हैं, और इसमें लाइक के अनुसार वैकल्पिक रैंकिंग भी होती है।"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
 msgid "保護する"
 msgstr "इमेज सुरक्षित करें"
 
@@ -12485,6 +12510,10 @@ msgstr "जापान और दूसरे देशों के कान�
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "シリーズをPart 2に分けずに、ひとつのシリーズへまとめて登録できます。"
 msgstr "सीरीज़ को Part 2 में बांटे बिना, एक ही सीरीज़ में एक साथ रजिस्टर कर सकते हैं।"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "すべて表示"
+msgstr "सभी दिखाएँ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "失敗した生成はコインを使わずにやり直せます。直らないときは、Discord でご相談ください。"
@@ -19165,6 +19194,10 @@ msgstr "{extraCoins} कॉइन, सदस्य बोनस सहित। 
 msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
 msgstr "आप एक बार में केवल {CUTOUT_MAX_BATCH} इमेज के लिए रिक्वेस्ट कर सकते हैं, इसलिए हम पहले {CUTOUT_MAX_BATCH} इमेज प्रोसेस करेंगे।"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "保護した画像です。保存期間を過ぎても消えません"
+msgstr "यह एक सुरक्षित इमेज है। यह रिटेंशन अवधि समाप्त होने के बाद भी डिलीट नहीं होगी"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
 msgstr "इसमें वे प्रीमियम कॉइन शामिल हैं जो फ़ैन्स ने खरीदे हैं और सपोर्ट के तौर पर आपको भेजे हैं (सपोर्ट केवल यूज़र्स के लिए है; कृतियों पर कोई सपोर्ट नहीं है)। R18 / R18G कृतियाँ पब्लिश करने वाले क्रिएटर योग्य नहीं हैं और उन्हें पहले की तरह कॉइन मिलेंगे। पहले से दर्ज या होल्ड पर रखे गए रिवॉर्ड वैसे ही रहेंगे।"
@@ -24642,6 +24675,10 @@ msgctxt "server-error"
 msgid "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
 msgstr "प्रमोशन स्लॉट की खरीद की जांच की जा रही है। यदि कुछ समय बाद भी यह दिखाई न दे, तो कृपया हमसे संपर्क करें"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました"
+msgstr "{succeeded} इमेज सुरक्षित की गईं"
+
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 #: app/routes/($lang).settings.followed.tags/route.tsx
@@ -25251,6 +25288,10 @@ msgstr "क्रिएटर का नाम<0>*</0>"
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "जवाब दें"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護している画像の数 / 保護できる数"
+msgstr "सुरक्षित की गई इमेज की संख्या / सुरक्षित करने की सीमा"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立て"
@@ -30236,6 +30277,10 @@ msgstr "टेस्ट"
 msgid "出る場所"
 msgstr "कहाँ दिखाई देता है"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護した画像だけを表示する（{protectedCount}/{maxProtectedCount}枚）"
+msgstr "केवल सुरक्षित की गई इमेज दिखाएँ ({protectedCount}/{maxProtectedCount})"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "इस महीने मॉडल स्टोरेज"
@@ -30801,6 +30846,10 @@ msgstr "डिलीट नहीं किया जा सका।"
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "AI आर्ट बनाने के टिप्स, पर्दे के पीछे की कहानियाँ और इस्तेमाल के अनुभव पढ़ें।"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{failed}枚は変更できませんでした。時間をおいてお試しください"
+msgstr "{failed} इमेज को बदला नहीं जा सका। कृपया थोड़ी देर बाद फिर प्रयास करें"
 
 #: app/config.ts
 msgctxt "meta"
@@ -36107,6 +36156,10 @@ msgstr "क्लासिक सैंपलर"
 msgid "実績"
 msgstr "उपलब्धियाँ"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像の保護を外します（保存期間が来ると消えるようになります）"
+msgstr "चुनी गई इमेज को अनप्रोटेक्ट करें (रिटेंशन अवधि समाप्त होने पर वे डिलीट हो जाएँगी)"
+
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "ड्राइंग के लिए इस्तेमाल की गई इमेज शेयर नहीं की जाती हैं"
@@ -36655,8 +36708,8 @@ msgid "Aipictorsの公式マスコットキャラクターです。AI画像生�
 msgstr "Aipictors का आधिकारिक शुभंकर। एक प्यारा कैरेक्टर जो यूज़र्स को AI इमेज जनरेशन की दुनिया में मार्गदर्शन करता है।"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "お気に入り履歴"
-msgstr "हिस्ट्री में सेव किए गए फ़ेवरेट"
+#~ msgid "お気に入り履歴"
+#~ msgstr "हिस्ट्री में सेव किए गए फ़ेवरेट"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "いいねを匿名にする"
@@ -37109,6 +37162,10 @@ msgstr "\"{trimmed}\" को इस ब्राउज़र में सेव
 msgid "通報するにはログインしてください"
 msgstr "रिपोर्ट करने के लिए कृपया लॉग इन करें"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "すべての履歴を表示する"
+msgstr "सभी हिस्ट्री दिखाएँ"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "वीडियो अपलोड (प्रति वीडियो / प्रति दिन)"
@@ -37178,7 +37235,7 @@ msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
 #. placeholder {0}: spec.dailyImages
-#. placeholder {0}: spec.geminiWeeklyImages
+#. placeholder {0}: spec.favoriteHistories
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{0}枚"
@@ -41076,8 +41133,8 @@ msgid "限定アイコン枠 {avatarFrames}種"
 msgstr "{avatarFrames} एक्सक्लूसिव अवतार फ़्रेम"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "お気に入り履歴 {favoriteHistories}件"
-msgstr "हिस्ट्री में {favoriteHistories} सेव किए गए फ़ेवरेट"
+#~ msgid "お気に入り履歴 {favoriteHistories}件"
+#~ msgstr "हिस्ट्री में {favoriteHistories} सेव किए गए फ़ेवरेट"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Back to list"
@@ -42386,6 +42443,11 @@ msgstr "ग्लोबली यूनीक फ़्रेम"
 msgid "動画生成（プレミアムコインで）"
 msgstr "वीडियो जनरेशन (प्रीमियम कॉइन का उपयोग करके)"
 
+#. placeholder {0}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護できるのは{0}枚までです。保護を外してから選び直してください"
+msgstr "आप {0} इमेज तक ही सुरक्षित कर सकते हैं। नई इमेज चुनने से पहले कृपया कुछ इमेज को अनप्रोटेक्ट करें"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -42803,6 +42865,10 @@ msgstr "क्या आप यह सीन खोलना चाहते ह
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "すべての年齢"
 msgstr "सभी उम्र"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護を外す"
+msgstr "अनप्रोटेक्ट करें"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価完了"
@@ -43525,6 +43591,7 @@ msgid "ランダム生成{seedLabel}"
 msgstr "रैंडम जनरेशन {seedLabel}"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "保護できる生成画像"
 msgstr "सुरक्षित इमेज"
 
@@ -44802,6 +44869,12 @@ msgstr "इस पोस्ट का प्रॉम्प्ट प्रा�
 msgid "開発中"
 msgstr "जारी है"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{0}/{1}"
+msgstr "{0}/{1}"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "作品を検索して参照生成できる！"
 msgstr "कृतियाँ खोजें और उन्हें रेफ़रेंस बनाकर जनरेट करें!"
@@ -45130,6 +45203,12 @@ msgstr "कैमरा कंट्रोल्स बंद करें"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "किनारों/पोज़ आदि का उपयोग करके जनरेशन को और अधिक सख्ती से गाइड करें।"
+
+#. placeholder {0}: props.protectedCount
+#. placeholder {1}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像を保護します。保護した画像は保存期間を過ぎても消えません（{0}/{1}枚）"
+msgstr "चुनी गई इमेज को सुरक्षित करें। सुरक्षित की गई इमेज रिटेंशन अवधि समाप्त होने के बाद भी डिलीट नहीं होंगी ({0}/{1})"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
@@ -46507,6 +46586,10 @@ msgstr "सपोर्ट"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。"
 msgstr "हाँ। जापानी इनपुट चालू करने पर आपके जापानी वाक्य को प्रॉम्प्ट में बदल कर जनरेट किया जाता है। आप कीवर्ड चुनकर भी प्रॉम्प्ट बना सकते हैं।"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚の保護を外しました"
+msgstr "{succeeded} इमेज को अनप्रोटेक्ट किया गया"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "S"

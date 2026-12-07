@@ -149,9 +149,9 @@ export function PlusComparisonTable() {
       value: (spec) => tl`${spec.loraModels}個`,
     },
     {
-      label: tl`お気に入り履歴`,
+      label: tl`保護できる生成画像`,
       value: (spec) =>
-        spec.favoriteHistories === 0 ? false : tl`${spec.favoriteHistories}件`,
+        spec.favoriteHistories === 0 ? false : tl`${spec.favoriteHistories}枚`,
     },
     {
       label: tl`モデル登録（みんなのモデル）`,

@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
+  LockKeyholeIcon,
   MaximizeIcon,
   MinimizeIcon,
   RefreshCwIcon,
@@ -20,6 +21,7 @@ import {
 import { GenerationTaskActionDropdownMenu } from "~/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu"
 import { GenerationTaskCountSelect } from "~/routes/($lang).generation._index/components/task-view/generation-task-count-select"
 import { GenerationTaskRatingSelect } from "~/routes/($lang).generation._index/components/task-view/generation-task-rating-select"
+import { GenerationTasksProtectButton } from "~/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button"
 import { GenerationThumbnailColumnsButtons } from "~/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import type { TaskListThumbnailType } from "~/routes/($lang).generation._index/types/task-list-thumbnail-type"
@@ -49,6 +51,12 @@ type Props = {
   onRefresh?(): void
   /** 保存期限切れでプランの案内中の履歴（まとめてダウンロード・投稿から外す） */
   retentionLockedTaskIds?: string[]
+  /** いま保護している履歴の nanoid（まとめて保護・保護済みの絞り込みに使う） */
+  protectedTaskIds?: string[]
+  /** 保護できる枚数（どのプランも 56、プレミアムは 100） */
+  maxProtectedCount?: number
+  /** まとめて保護・保護を外したあと */
+  onProtectedChange?(): void
   /** 生成情報のダウンロードに使う、表示中の履歴 */
   generationInfoItems?: (GenerationInfoSource & { nanoid?: string | null })[]
 }
@@ -120,6 +128,10 @@ export function GenerationTaskListActions(props: Props) {
   const lockedIds = new Set(props.retentionLockedTaskIds ?? [])
   const usableTaskIds = props.selectedTaskIds.filter((id) => !lockedIds.has(id))
   const lockedCount = selectedCount - usableTaskIds.length
+  const protectedTaskIds = props.protectedTaskIds ?? []
+  const protectedCount = protectedTaskIds.length
+  const maxProtectedCount = props.maxProtectedCount ?? 56
+  const isProtectFilter = props.protect === 1
 
   // 選択中は「選んだものへの操作」だけ、ふだんは「絞り込みと表示」だけを出す（1 列に収める）
   if (props.isEditMode) {
@@ -140,6 +152,25 @@ export function GenerationTaskListActions(props: Props) {
           {lockedCount > 0 &&
             t`（保存期限切れ${lockedCount}件はダウンロード・投稿できません）`}
         </span>
+        {/* 保護（選んで保護・すべて選択で 1 ページまとめて保護）。保護の残り枚数も見せる */}
+        <div className="flex items-center gap-1.5">
+          <GenerationTasksProtectButton
+            selectedTaskIds={props.selectedTaskIds}
+            protectedTaskIds={protectedTaskIds}
+            protectedCount={protectedCount}
+            maxProtectedCount={maxProtectedCount}
+            onDone={() => {
+              props.setSelectedTaskIds([])
+              props.onProtectedChange?.()
+            }}
+          />
+          <span
+            className="text-[11px] text-muted-foreground tabular-nums"
+            title={t`保護している画像の数 / 保護できる数`}
+          >
+            {t`保護 ${protectedCount}/${maxProtectedCount}`}
+          </span>
+        </div>
         <div className="ml-auto flex items-center gap-1">
           {/* ダウンロード */}
           <GenerationImageDownloadButton
@@ -197,6 +228,24 @@ export function GenerationTaskListActions(props: Props) {
         defaultValue={props.rating}
         onChange={props.onChangeRating}
       />
+      {/* 保護した画像だけを見る（押すたびに切り替え）。スマホはアイコンと枚数だけ */}
+      <Button
+        type="button"
+        onClick={() => props.onChangeProtect(isProtectFilter ? -1 : 1)}
+        variant={isProtectFilter ? "default" : "outline"}
+        size="sm"
+        aria-pressed={isProtectFilter}
+        title={
+          isProtectFilter
+            ? t`すべての履歴を表示する`
+            : t`保護した画像だけを表示する（${protectedCount}/${maxProtectedCount}枚）`
+        }
+        className="shrink-0 gap-1 px-2"
+      >
+        <LockKeyholeIcon className="size-4" />
+        <span className="hidden md:inline">{t`保護済み`}</span>
+        <span className="text-xs tabular-nums opacity-80">{protectedCount}</span>
+      </Button>
       {props.showCountInput && props.viewCount && (
         <GenerationTaskCountSelect
           value={props.viewCount}

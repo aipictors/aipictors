@@ -4322,6 +4322,10 @@ msgstr "Xem thông tin bảng xếp hạng hình ảnh AI hàng ngày"
 msgid "生成しない人にも"
 msgstr "Ngay cả khi bạn không tạo ảnh"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護 {protectedCount}/{maxProtectedCount}"
+msgstr "Đã bảo vệ {protectedCount}/{maxProtectedCount}"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "改変しない"
 msgstr "Không thay đổi"
@@ -4578,6 +4582,10 @@ msgstr "Lịch sử này không thể chọn"
 #: app/lib/open-requests-api.ts
 msgid "このユーザーには操作できません"
 msgstr "Bạn không thể thao tác với người dùng này"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+msgstr "Số ảnh tạo có thể bảo vệ: {favoriteHistories} (các gói khác: 56)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -5363,6 +5371,12 @@ msgctxt "server-error"
 msgid "指定されたキャラクターが見つかりません"
 msgstr "Không tìm thấy nhân vật đã chỉ định."
 
+#. placeholder {0}: props.maxProtectedCount
+#. placeholder {1}: plan.skippedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました。上限（{0}枚）のため、{1}枚は保護していません"
+msgstr "Đã bảo vệ {succeeded} ảnh. {1} ảnh không được bảo vệ do đã đạt giới hạn ({0} ảnh)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
 msgstr "Các vé 1 tháng/1 năm không tự động gia hạn và xu premium có thể được thanh toán bằng PayPay (hiện đang trong quá trình xét duyệt của công ty thanh toán, khi xét duyệt xong PayPay sẽ xuất hiện trên màn hình thanh toán). Gói thanh toán theo tháng/năm tự động gia hạn chỉ chấp nhận thẻ tín dụng. Vé sẽ tự động kết thúc khi hết hạn, nếu bạn mua lại trước khi hết hạn, thời hạn sẽ được kéo dài."
@@ -5953,6 +5967,11 @@ msgstr "Loại khung"
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "無料で登録すると、AIイラストの生成に使えるコインが自動で届きます（{REFERRAL_COIN_TTL_DAYS}日間有効）。"
 msgstr "Đăng ký miễn phí và nhận ngay xu tự động để tạo ảnh AI (có giá trị trong {REFERRAL_COIN_TTL_DAYS} ngày)."
+
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護済み"
+msgstr "Đã bảo vệ"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
@@ -6698,6 +6717,11 @@ msgstr "Tiếp tục miễn phí trong {TRIAL_DAYS} ngày"
 #: app/components/model-library/model-library.tsx
 msgid "気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます"
 msgstr "Đối với các mô hình bạn quan tâm, hãy mở trang công khai từ “…” để xem hình ảnh mẫu và cách sử dụng."
+
+#. placeholder {0}: protectedTaskIds.length
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "保護した画像だけを表示しています（{0}/{maxProtectedCount}枚）。保護した画像は保存期間を過ぎても消えません"
+msgstr "Đang hiển thị các ảnh đã bảo vệ ({0}/{maxProtectedCount}). Ảnh đã bảo vệ sẽ không bị xóa sau thời gian lưu trữ"
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 msgid "スタンプをさがす"
@@ -10517,6 +10541,7 @@ msgid "期間・タグを決めて、誰でもお題を立てられます。参�
 msgstr "Bất kỳ ai cũng có thể tạo chủ đề bằng cách chọn thời gian và thẻ. Các tác phẩm tham gia sẽ được gom theo thẻ, bạn cũng có thể tạo bảng xếp hạng theo lượt thích."
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
 msgid "保護する"
 msgstr "Bảo vệ"
 
@@ -12486,6 +12511,10 @@ msgstr "Vui lòng tuân thủ luật pháp và quy định trong cũng như ngo�
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "シリーズをPart 2に分けずに、ひとつのシリーズへまとめて登録できます。"
 msgstr "Bạn có thể gom chung các tác phẩm vào một series duy nhất thay vì chia thành nhiều phần."
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "すべて表示"
+msgstr "Hiển thị tất cả"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "失敗した生成はコインを使わずにやり直せます。直らないときは、Discord でご相談ください。"
@@ -19167,6 +19196,10 @@ msgstr "{extraCoins} xu, bao gồm phần thưởng dành cho hội viên. Số 
 msgid "一度に頼めるのは{CUTOUT_MAX_BATCH}枚までなので、先頭の{CUTOUT_MAX_BATCH}枚を処理します"
 msgstr "Bạn chỉ có thể yêu cầu tối đa {CUTOUT_MAX_BATCH} ảnh mỗi lần, nên chúng tôi sẽ xử lý {CUTOUT_MAX_BATCH} ảnh đầu tiên."
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "保護した画像です。保存期間を過ぎても消えません"
+msgstr "Đây là ảnh đã bảo vệ. Nó sẽ không bị xóa sau thời gian lưu trữ"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "対象は、あなた（ユーザー）への推しのうち、ファンがお金を払って買ったプレミアムコインの分です（推しはユーザーへの推しだけで、作品への推しはありません）。R18・R18G の作品を公開している方は対象外で、今までどおりコインで受け取ります。すでに記録された報酬・保留中の報酬はそのままです。"
 msgstr "Phạm vi áp dụng là số xu premium do người hâm mộ mua và dùng để ủng hộ bạn (chỉ áp dụng ủng hộ người dùng, không áp dụng ủng hộ tác phẩm). Những người sáng tạo đăng tác phẩm R18 / R18G không đủ điều kiện và vẫn sẽ nhận xu như trước đây. Các phần thưởng đã ghi nhận hoặc đang tạm giữ sẽ được giữ nguyên."
@@ -24644,6 +24677,10 @@ msgctxt "server-error"
 msgid "宣伝枠の購入を確認しています。しばらくしても出ないときはお問い合わせください"
 msgstr "Đang kiểm tra giao dịch mua vị trí quảng bá. Nếu không thấy hiển thị sau một lúc, vui lòng liên hệ với chúng tôi"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚を保護しました"
+msgstr "Đã bảo vệ {succeeded} ảnh"
+
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 #: app/routes/($lang).settings.followed.tags/route.tsx
@@ -25253,6 +25290,10 @@ msgstr "Tên tác giả<0>*</0>"
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "返信する"
 msgstr "Trả lời"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護している画像の数 / 保護できる数"
+msgstr "Số ảnh đã bảo vệ / Giới hạn số ảnh có thể bảo vệ"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立て"
@@ -30238,6 +30279,10 @@ msgstr "Phong cách"
 msgid "出る場所"
 msgstr "Nơi xuất hiện"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "保護した画像だけを表示する（{protectedCount}/{maxProtectedCount}枚）"
+msgstr "Chỉ hiển thị ảnh đã bảo vệ ({protectedCount}/{maxProtectedCount})"
+
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
 msgstr "Chỗ trống mô hình tháng này"
@@ -30803,6 +30848,10 @@ msgstr "Không thể xóa."
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "Đọc các mẹo tạo ảnh AI, câu chuyện hậu trường và cảm nhận khi sử dụng."
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{failed}枚は変更できませんでした。時間をおいてお試しください"
+msgstr "Không thể thay đổi {failed} ảnh. Vui lòng thử lại sau"
 
 #: app/config.ts
 msgctxt "meta"
@@ -36109,6 +36158,10 @@ msgstr "Sampler cổ điển"
 msgid "実績"
 msgstr "Thành tích"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像の保護を外します（保存期間が来ると消えるようになります）"
+msgstr "Bỏ bảo vệ các ảnh đã chọn (ảnh sẽ bị xóa sau thời gian lưu trữ)"
+
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
 msgstr "Ảnh dùng để vẽ sẽ không được chia sẻ"
@@ -36657,8 +36710,8 @@ msgid "Aipictorsの公式マスコットキャラクターです。AI画像生�
 msgstr "Đây là linh vật chính thức của Aipictors. Một nhân vật đáng yêu được yêu mến, sẽ hướng dẫn bạn khám phá thế giới tạo ảnh AI."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "お気に入り履歴"
-msgstr "Lịch sử yêu thích"
+#~ msgid "お気に入り履歴"
+#~ msgstr "Lịch sử yêu thích"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "いいねを匿名にする"
@@ -37111,6 +37164,10 @@ msgstr "Đã lưu \"{trimmed}\" vào trình duyệt này"
 msgid "通報するにはログインしてください"
 msgstr "Vui lòng đăng nhập để báo cáo"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "すべての履歴を表示する"
+msgstr "Hiển thị tất cả lịch sử"
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "Đăng video (mỗi video / tổng mỗi ngày)"
@@ -37180,7 +37237,7 @@ msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
 #. placeholder {0}: spec.dailyImages
-#. placeholder {0}: spec.geminiWeeklyImages
+#. placeholder {0}: spec.favoriteHistories
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{0}枚"
@@ -41078,8 +41135,8 @@ msgid "限定アイコン枠 {avatarFrames}種"
 msgstr "{avatarFrames} khung ảnh đại diện độc quyền"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "お気に入り履歴 {favoriteHistories}件"
-msgstr "{favoriteHistories} mục yêu thích trong lịch sử"
+#~ msgid "お気に入り履歴 {favoriteHistories}件"
+#~ msgstr "{favoriteHistories} mục yêu thích trong lịch sử"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Back to list"
@@ -42388,6 +42445,11 @@ msgstr "Khung duy nhất trên thế giới"
 msgid "動画生成（プレミアムコインで）"
 msgstr "Tạo video (bằng xu premium)"
 
+#. placeholder {0}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護できるのは{0}枚までです。保護を外してから選び直してください"
+msgstr "Bạn chỉ có thể bảo vệ tối đa {0} ảnh. Vui lòng bỏ bảo vệ một số ảnh trước khi chọn ảnh mới"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -42805,6 +42867,10 @@ msgstr "Bạn có muốn mở cảnh này không?"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "すべての年齢"
 msgstr "Mọi lứa tuổi"
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "保護を外す"
+msgstr "Bỏ bảo vệ"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価完了"
@@ -43527,6 +43593,7 @@ msgid "ランダム生成{seedLabel}"
 msgstr "Tạo ngẫu nhiên {seedLabel}"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "保護できる生成画像"
 msgstr "Hình ảnh tạo được bảo vệ"
 
@@ -44804,6 +44871,12 @@ msgstr "Tác phẩm này có prompt bị ẩn nên một prompt đã được t�
 msgid "開発中"
 msgstr "Đang phát triển"
 
+#. placeholder {0}: progress.done
+#. placeholder {1}: progress.total
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{0}/{1}"
+msgstr "{0}/{1}"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "作品を検索して参照生成できる！"
 msgstr "Tìm kiếm tác phẩm và tạo ảnh dựa trên tác phẩm đó!"
@@ -45132,6 +45205,12 @@ msgstr "Đóng điều khiển camera"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "輪郭・ポーズなどを参考に、より厳密に誘導して生成します。"
 msgstr "Hướng dẫn tạo ảnh chặt chẽ hơn dựa trên đường nét, tư thế, v.v."
+
+#. placeholder {0}: props.protectedCount
+#. placeholder {1}: props.maxProtectedCount
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "選んだ画像を保護します。保護した画像は保存期間を過ぎても消えません（{0}/{1}枚）"
+msgstr "Bảo vệ các ảnh đã chọn. Ảnh đã bảo vệ sẽ không bị xóa sau thời gian lưu trữ ({0}/{1})"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
@@ -46509,6 +46588,10 @@ msgstr "Ủng hộ"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "できます。プロンプト欄の「日本語で入力」をオンにすると、日本語の文章からプロンプトを作って生成します。キーワード一覧から選んで組み立てることもできます。"
 msgstr "Được chứ. Nếu bạn bật tính năng “Nhập bằng tiếng Nhật” trong trường prompt, câu tiếng Nhật của bạn sẽ được chuyển thành prompt để tạo ảnh. Bạn cũng có thể xây dựng prompt bằng cách chọn từ danh sách từ khóa."
+
+#: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
+msgid "{succeeded}枚の保護を外しました"
+msgstr "Đã bỏ bảo vệ {succeeded} ảnh"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgctxt "S"

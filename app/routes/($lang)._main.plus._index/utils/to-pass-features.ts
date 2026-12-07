@@ -41,7 +41,6 @@ export function toPassFeatures(
     const {
       geminiWeeklyImages,
       loraModels,
-      favoriteHistories,
       modelSlots,
       avatarFrames,
       loraTrainingFreePerMonth,
@@ -57,7 +56,6 @@ export function toPassFeatures(
       i18n._(msg`動画生成 毎月${videoFreePerMonth}本無料`),
       i18n._(msg`LoRA の学習 毎月${loraTrainingFreePerMonth}回無料`),
       i18n._(msg`LoRA ${loraModels}個まで`),
-      i18n._(msg`お気に入り履歴 ${favoriteHistories}件`),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
       i18n._(msg`限定アイコン枠 ${avatarFrames}種`),
       i18n._(msg`動くアイコン・ヘッダー（GIF・アニメーション WebP）`),
@@ -89,7 +87,9 @@ export function toPassFeatures(
       i18n._(msg`動画生成 毎月${videoFreePerMonth}本無料`),
       i18n._(msg`LoRA の学習 毎月${loraTrainingFreePerMonth}回無料`),
       i18n._(msg`LoRA ${loraModels}個まで`),
-      i18n._(msg`お気に入り履歴 ${favoriteHistories}件`),
+      ...(passType === "PREMIUM"
+        ? [i18n._(msg`保護できる生成画像 ${favoriteHistories}枚（ほかのプランは56枚）`)]
+        : []),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
       passType === "PREMIUM"
         ? i18n._(
