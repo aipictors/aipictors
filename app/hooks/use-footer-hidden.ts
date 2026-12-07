@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react"
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react"
 
 /**
  * 読み足す一覧（無限スクロール）が続きを持っている間は、ページ下のフッターを出さない。
@@ -20,9 +20,16 @@ const notify = () => {
   for (const listener of listeners) listener()
 }
 
-/** active の間フッターを隠す */
+/** サーバーでは useLayoutEffect が警告を出すので、ブラウザだけ useLayoutEffect にする */
+const useIsomorphicLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect
+
+/**
+ * active の間フッターを隠す。描画の前（layout effect）に隠す。useEffect だと、hydration で一覧が
+ * サーバーの HTML より短くなった 1 フレームのあいだフッターが見えたまま上がってきて、それがずれになっていた
+ */
 export function useHideFooterWhile(active: boolean) {
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!active) return
     blockers += 1
     notify()
