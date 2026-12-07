@@ -1,8 +1,9 @@
-import { useLingui } from "@lingui/react/macro"
 import { gql, useLazyQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useNavigation } from "@remix-run/react"
 import { ChevronDownIcon, ChevronUpIcon, Loader2Icon } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
+import { LocaleSwitcherButton } from "~/components/locale-switcher"
 import { SnsIconLink } from "~/components/sns-icon"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
@@ -10,7 +11,6 @@ import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { HomeHeaderNotLoggedInMenu } from "~/routes/($lang)._main._index/components/home-header-not-logged-in-menu"
-import { LocaleSwitcherButton } from "~/components/locale-switcher"
 import { HomeMenuNavigationButton } from "~/routes/($lang)._main._index/components/home-menu-navigation-button"
 import { getHomeNavigationSections } from "~/routes/($lang)._main._index/components/home-navigation-sections"
 import {
@@ -57,7 +57,8 @@ export function HomeMenuRouteList({
   const navigate = useNavigate()
 
   const { t: tl, i18n } = useLingui()
-  const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false)
+  // 「その他」（お知らせ・使い方ガイドなど）は最初から開いておく（閉じていると使い方ガイドが見つからない）
+  const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(true)
   const plusStatus = usePlusStatus()
   const liteOffer = useLiteOffer().offer
   const isPlusNavVisible = plusStatus === "guest" || plusStatus === "free"
@@ -222,7 +223,7 @@ export function HomeMenuRouteList({
                 {tl`お問い合わせ`}
               </Link>
               <Link className="hover:text-foreground" to="/terms">
-                {tl({ message: `利用規約`, context: "Terms" })}
+                {tl({ message: "利用規約", context: "Terms" })}
               </Link>
               <Link className="hover:text-foreground" to="/privacy">
                 {tl`プライバシーポリシー`}

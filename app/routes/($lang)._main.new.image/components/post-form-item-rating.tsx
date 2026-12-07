@@ -16,7 +16,7 @@ type Props = {
 const ratingOptions = [
   {
     value: "G",
-    label: msg({ message: `全年齢`, context: "All Ages" }),
+    label: msg({ message: "全年齢", context: "All Ages" }),
     description: msg`すべての年齢層が安全に閲覧できる内容`,
   },
   {
@@ -48,7 +48,16 @@ export function PostFormItemRating(props: Props) {
   return (
     <Card>
       <CardContent className="space-y-2 p-4">
-        <p className="font-bold text-sm">{tl`年齢制限（必須）`}</p>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <p className="font-bold text-sm">{tl`年齢制限（必須）`}</p>
+          <Link
+            target="_blank"
+            to="/help/ratings"
+            className="text-blue-500 text-xs underline"
+          >
+            {tl`区分の決め方・気をつけること`}
+          </Link>
+        </div>
         {props.note && (
           <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-amber-900 text-xs dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100">
             {props.note}
@@ -89,7 +98,7 @@ export function PostFormItemRating(props: Props) {
                         {" "}
                         <Link
                           target="_blank"
-                          to="/terms"
+                          to="/help/ratings#rating-R15"
                           className="text-blue-500 underline"
                         >
                           {tl`詳細`}

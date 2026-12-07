@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { ArrowDown, ArrowUp } from "lucide-react"
 import { type ReactNode, useContext, useMemo } from "react"
@@ -143,11 +143,11 @@ export function EventWorkList(props: Props) {
   }[] = props.chipSortTypes ?? [
     {
       orderBy: "DATE_CREATED",
-      label: t({ message: `新着`, context: "Newest" }),
+      label: t({ message: "新着", context: "Newest" }),
     },
     {
       orderBy: "LIKES_COUNT",
-      label: t({ message: `いいね`, context: "Likes" }),
+      label: t({ message: "いいね", context: "Likes" }),
     },
     { orderBy: "BOOKMARKS_COUNT", label: t`ブックマーク` },
     { orderBy: "VIEWS_COUNT", label: t`閲覧数` },
@@ -189,6 +189,7 @@ export function EventWorkList(props: Props) {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <ViewerRatingToggle
               mode={props.isSensitivePage ? "sensitive" : "normal"}
+              divider={props.toolbarEnd ? "end" : undefined}
             />
             {props.toolbarEnd}
           </div>

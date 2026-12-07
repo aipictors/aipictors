@@ -1,13 +1,12 @@
+import { useApolloClient } from "@apollo/client/index"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
-import { useApolloClient } from "@apollo/client/index"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { useLoaderData, useSearchParams } from "@remix-run/react"
-import { useNavigate } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
 import { Bookmark, Search, Users, X } from "lucide-react"
 import { useContext, useEffect, useMemo, useState } from "react"
@@ -30,6 +29,7 @@ import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
+import { useNavigate } from "~/lib/app/locale-router"
 import { loaderClient } from "~/lib/loader-client"
 import { SERVER_ALBUMS_RATINGS } from "~/routes/($lang).albums._index/albums-rating"
 import { createMeta } from "~/utils/create-meta"
@@ -427,7 +427,7 @@ export default function AlbumsIndex() {
           })}
           {renderViewerFilterButton({
             active: data.favoritesOnly,
-            label: tl({ message: `お気に入り`, context: "Favorites" }),
+            label: tl({ message: "お気に入り", context: "Favorites" }),
             description: tl`お気に入りシリーズの一覧を見るにはログインが必要です。`,
             icon: <Bookmark className="size-4" />,
             paramKey: "favorites",
@@ -444,10 +444,10 @@ export default function AlbumsIndex() {
             >
               <SelectTrigger
                 className="h-9 w-36 rounded-full bg-background"
-                aria-label={tl({ message: `並び順`, context: "Sort order" })}
+                aria-label={tl({ message: "並び順", context: "Sort order" })}
               >
                 <SelectValue
-                  placeholder={tl({ message: `並び順`, context: "Sort order" })}
+                  placeholder={tl({ message: "並び順", context: "Sort order" })}
                 />
               </SelectTrigger>
               <SelectContent>
@@ -460,7 +460,7 @@ export default function AlbumsIndex() {
               </SelectContent>
             </Select>
             {/* 作品の一覧と同じ、R-15 をその場で出す・隠すボタン（以前の年齢制限の選択の代わり） */}
-            <ViewerRatingToggle mode="normal" />
+            <ViewerRatingToggle mode="normal" divider="start" />
           </div>
         </div>
       </header>
@@ -473,7 +473,7 @@ export default function AlbumsIndex() {
             </>
           ) : null}
           <span className="font-bold">{albumsCount.toLocaleString()}</span>
-          {tl({ message: `件`, context: " series" })}
+          {tl({ message: "件", context: " series" })}
           {isClientRefreshing && (
             <span className="ml-2 text-muted-foreground">
               {tl`読み込み中…`}
@@ -492,7 +492,7 @@ export default function AlbumsIndex() {
             }}
           >
             <X className="size-4" />
-            {tl({ message: `条件をクリア`, context: "Clear filters" })}
+            {tl({ message: "条件をクリア", context: "Clear filters" })}
           </Button>
         )}
       </div>

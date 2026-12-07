@@ -7,12 +7,12 @@ import {
   Settings2Icon,
 } from "lucide-react"
 import { GridLayoutToggle } from "~/components/grid-layout-toggle"
-import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "~/components/ui/popover"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -73,7 +73,7 @@ export function HomeViewModeToggles(props: Props) {
           >
             <LayoutList className="size-3.5" />
             <span className="hidden sm:inline">
-              {t({ message: `ページ`, context: "Pages" })}
+              {t({ message: "ページ", context: "Pages" })}
             </span>
           </button>
         </fieldset>
@@ -108,9 +108,15 @@ export function HomeViewModeToggles(props: Props) {
 
   return (
     <div className={cn("flex items-center gap-1.5", props.className)}>
+      {/* スマホでも「表示」の中に隠さず外に出す。ほかのボタンと押し間違えないよう先頭に置いて区切り線で離す */}
+      {props.ratingMode && (
+        <ViewerRatingToggle
+          mode={props.ratingMode}
+          divider="end"
+          className="mr-0.5"
+        />
+      )}
       {props.leading}
-      {/* スマホでも「表示」の中に隠さず、押してすぐ切り替えられるように外に出す */}
-      {props.ratingMode && <ViewerRatingToggle mode={props.ratingMode} />}
       <div className="hidden flex-wrap items-center gap-2 sm:flex">
         {controls}
       </div>
@@ -121,7 +127,7 @@ export function HomeViewModeToggles(props: Props) {
             className="flex h-8 items-center gap-1 rounded-full border bg-muted/40 px-3 font-medium text-xs sm:hidden"
           >
             <Settings2Icon className="size-3.5" />
-            {t({ message: `表示`, context: "Display" })}
+            {t({ message: "表示", context: "Display" })}
           </button>
         </PopoverTrigger>
         <PopoverContent

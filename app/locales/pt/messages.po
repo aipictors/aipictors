@@ -82,6 +82,7 @@ msgstr "Copia as cores e a atmosfera em vez das formas"
 msgid "浮かせる高さ"
 msgstr "Altura de flutuação"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "Termos de uso de conteúdo R18"
@@ -546,6 +547,10 @@ msgstr "Recurso"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
 msgstr "Cancelar plano"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
+msgstr "Guia de classificação etária (Livre para todos os públicos, R-15, R-18, R-18G)"
 
 #. placeholder {0}: dailyGrant[1]
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -1026,6 +1031,10 @@ msgstr "4 imagens por vez"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "提案あり"
 msgstr "Tem propostas"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "風景・動物・食べ物・背景"
+msgstr "Paisagens, animais, comida, planos de fundo"
 
 #: app/utils/leave-survey.ts
 msgid "見つけてもらう方法が分からない"
@@ -2459,6 +2468,7 @@ msgstr "Regras (Termos de recompensas para criadores)"
 
 #: app/components/button/follow-button.tsx
 #: app/components/hide-coin-support-button.tsx
+#: app/components/viewer-rating-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
@@ -2727,6 +2737,10 @@ msgstr "Muitas compras"
 msgid "生成して選ぶ"
 msgstr "Gere e escolha"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "新着・おすすめなどの一覧の上の「R-15」（R18の表示では「R18G」）スイッチで、その場で出したり隠したりもできます。スイッチが要らなければ、同じ設定画面で消せます。"
+msgstr "Você pode exibir ou ocultar R-15 instantaneamente usando a chave \"R-15\" acima da lista de obras novas ou recomendadas (ou \"R18G\" ao exibir obras R18). Se não precisar da chave, você pode escondê-la na mesma tela de configurações."
+
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "Recomendações para você"
@@ -2937,6 +2951,10 @@ msgstr "Obras-primas do passado (R18)"
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "残り{0}日"
 msgstr "Faltam {0} d"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "投稿するときに気をつけること"
+msgstr "Cuidados ao publicar"
 
 #: app/lib/achievements/achievement-level-tier.ts
 #: app/lib/achievements/achievement-ui.ts
@@ -3376,6 +3394,10 @@ msgstr "Cancelar composição"
 msgid "次回から確認しない"
 msgstr "Não perguntar novamente"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "一覧に出す作品"
+msgstr "Obras exibidas nas listas"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ユーザーをブロックしました"
 msgstr "Usuário bloqueado"
@@ -3395,6 +3417,10 @@ msgstr "Depois disso, você perde a geração de {0} imagens por vez, {1} imagen
 msgctxt "prompt-keyword"
 msgid "ちびキャラ"
 msgstr "Chibi"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "水着・下着姿"
+msgstr "Trajes de banho, lingerie"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "18歳以上対象の成人向け内容"
@@ -3476,6 +3502,10 @@ msgstr "Novas obras"
 #: app/components/work/work-auto-moderation.tsx
 msgid "自動判定について運営が確認しました（区分: {0}）"
 msgstr "A equipe revisou a verificação automática (classificação: {0})"
+
+#: app/components/rating-illustrations.tsx
+msgid "ふだんの表示（全年齢）"
+msgstr "Exibição padrão (Livre para todos os públicos)"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日にする"
@@ -3856,6 +3886,10 @@ msgstr "Também aceitar encomendas R18"
 msgid "虹の向こうへ"
 msgstr "Além do Arco-íris"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "実在の人物の性的な画像や、本人の同意がない性的なディープフェイク"
+msgstr "Imagens sexuais de pessoas reais ou deepfakes sexuais sem consentimento"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgctxt "About"
 msgid "生成機能について"
@@ -4041,6 +4075,10 @@ msgctxt "meta"
 msgid "This service is a platform for communication and creative activities centered on AI-generated illustrations"
 msgstr "Esta é uma plataforma para comunicação e atividades criativas centradas em ilustrações geradas por IA"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "年齢区分について詳しく"
+msgstr "Mais sobre classificações etárias"
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていた方へ"
 msgstr "Já tem uma conta no Aipictors?"
@@ -4149,6 +4187,10 @@ msgstr "Céu noturno"
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "動きの指示"
 msgstr "Instruções de movimento"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "4 つの年齢区分"
+msgstr "As 4 classificações etárias"
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -4325,6 +4367,10 @@ msgstr "Ângulo da sobrancelha esquerda (Bravo - Preocupado)"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
 msgstr "Gerar grátis!"
+
+#: app/components/rating-illustrations.tsx
+msgid "ヘッダーで「R18」に切り替えたとき"
+msgstr "Ao alternar para \"R18\" no cabeçalho"
 
 #: app/components/book-reader/reader-storage.ts
 msgctxt "Font"
@@ -4968,6 +5014,10 @@ msgstr "Vermelho"
 msgid "お気に入りタグの管理"
 msgstr "Gerenciar tags favoritas"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "ふだんの表示（全年齢）で、水着・下着などの軽い性的表現があるR-15の作品も一覧に出します。オフにすると全年齢の作品だけになります。"
+msgstr "Na exibição padrão (Livre para todos os públicos), obras R-15 com conteúdo sexual leve, como trajes de banho ou lingerie, também são mostradas na lista. Se desativado, apenas obras livres para todos os públicos serão exibidas."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "トップの「おすすめ作品」では一覧の先頭に PR の印付きで並びます（宣伝が少ないときは、残りのマスに宣伝ではないおすすめ作品が PR の印なしで並びます）。作品ページに宣伝の帯、一覧のサムネイルに PR のしるしが付きます。"
 msgstr "Em “Obras recomendadas” na página inicial, as obras promovidas aparecem primeiro com uma marca PR (as vagas restantes são preenchidas com obras recomendadas regulares sem a marca). A página da sua obra ganha uma faixa de divulgação e as miniaturas recebem a marca PR."
@@ -5066,6 +5116,7 @@ msgid "横座り"
 msgstr "Sentado de lado"
 
 #: app/components/achievements/achievement-settings-card.tsx
+#: app/components/rating-illustrations.tsx
 msgid "出さない"
 msgstr "Nenhum"
 
@@ -5187,6 +5238,10 @@ msgstr "Ao continuar, você concorda com os "
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "依頼は取り下げ・キャンセルされました。"
 msgstr "A encomenda foi retirada ou cancelada."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "プロフィール画像・ヘッダー画像には、性的な表現を入れられません（全年齢のページにも出るため）。"
+msgstr "Não é permitido conteúdo sexual em imagens de perfil ou de capa (já que aparecem em páginas livres para todos os públicos)."
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "Discord やチャットサポートで多い質問と答えを、章ごとにまとめました。"
@@ -5329,6 +5384,10 @@ msgstr "Configurações de notificações"
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録すると、画像生成に使えるコインを受け取れます"
 msgstr "Cadastre-se grátis e receba moedas para geração de imagens por IA"
+
+#: app/components/rating-illustrations.tsx
+msgid "流血・損壊など、強いグロテスク表現"
+msgstr "Expressões grotescas fortes, como derramamento de sangue ou mutilação"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.models/route.tsx
@@ -5613,6 +5672,10 @@ msgstr "Se você tiver alguma dúvida ou solicitação, não hesite em entrar em
 msgid "ブラウザだけで AI 画像を生成できます。毎日もらえるフリーコインで無料で試せて、できた画像はそのまま投稿できます。"
 msgstr "Gere imagens por IA direto no seu navegador. Experimente grátis com moedas grátis diárias e publique os resultados diretamente."
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "作品一覧に「R-15」「R18G」ボタンを表示する"
+msgstr "Exibir botões \"R-15\" e \"R18G\" na lista de obras"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Discord の名前の横に実績やレベルを表示できます"
@@ -5830,6 +5893,11 @@ msgstr "Compartilhar minha página"
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
 msgid "作品検索"
 msgstr "Buscar obras"
+
+#: app/routes/($lang)._main.help._index/components/help-article.tsx
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "年齢区分ガイド（全年齢・R-15・R-18・R-18G）"
+msgstr "Guia de classificação etária (Livre para todos os públicos, R-15, R-18, R-18G)"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "👗 きせかえをひらく"
@@ -6100,6 +6168,10 @@ msgstr "Intensidade de redesenho"
 msgid "投稿サイトと連動！"
 msgstr "Vinculado com o site de publicações!"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-18・R-18Gの作品は、18歳以上の方だけが投稿できます。"
+msgstr "Apenas usuários com 18 anos ou mais podem publicar obras R-18 e R-18G."
+
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 msgid "{0}枚目を拡大して確認"
@@ -6302,6 +6374,10 @@ msgstr "Linhas retas"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "運営会社について"
 msgstr "Sobre a empresa operadora"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "幼児体型の人物で肌の露出が多いもの（水着などで性器が見えていないものを含む）"
+msgstr "Personagens com corpos infantis que estão com pouca roupa (incluindo aqueles em que a genitália não é visível, como em trajes de banho)"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "納期 {planDeliveryDays} 日・{planImageCount, plural, other {{planImageCount} 枚}}・{planRevisionCount, plural, other {修正 {planRevisionCount} 回}}"
@@ -6791,6 +6867,10 @@ msgstr "Quando, com qual modelo e quanto tempo você esperou?"
 msgid "プロフィールを設定"
 msgstr "Configurar perfil"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "見つけた場合は削除し、アカウントの利用を止めることがあります。該当する作品を見かけたら、保存せずに作品ページの通報からお知らせください。"
+msgstr "Se encontrarmos, podemos excluir a obra e suspender a conta. Se você encontrar tal obra, por favor, denuncie pelo botão de denúncia na página da obra em vez de salvá-la."
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます"
 msgstr "Cole a URL de uma página de modelo do Civitai para importá-lo sem precisar fornecer o arquivo você mesmo."
@@ -7084,6 +7164,10 @@ msgstr "Deltamon (não SDXL)"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "いつのお題？"
 msgstr "Tema de qual dia?"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "大量の流血・身体の損壊"
+msgstr "Grandes quantidades de sangue ou mutilação corporal"
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -8197,6 +8281,10 @@ msgstr "Eventos"
 msgid "全年齢の作品に加えて表示するもの"
 msgstr "Mostrar também"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ふだんの表示（全年齢）の一覧。ただし設定でR-15をオフにしている人や、一覧の「R-15」スイッチで隠している人には出ません"
+msgstr "Lista de exibição padrão (Livre para todos os públicos). No entanto, não aparecerá para pessoas que desativaram R-15 nas configurações ou ocultaram usando a chave \"R-15\" na lista."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "他のアクセス状態から下書きには変更できません。"
@@ -8756,8 +8844,8 @@ msgid "メールアドレスで続ける（パスワードは不要です）"
 msgstr "Continuar com e-mail (sem senha)"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
-msgid "R18作品を見られるようにする（18歳以上）"
-msgstr "Permitir obras R18 (18+)"
+#~ msgid "R18作品を見られるようにする（18歳以上）"
+#~ msgstr "Permitir obras R18 (18+)"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成ボタンを押す"
@@ -8934,6 +9022,10 @@ msgstr "Baixar na App Store"
 msgid "成人体型の人形に切り替えました"
 msgstr "Mudado para um boneco com corpo adulto"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
+msgstr "Por favor, não use palavras explícitas demais em títulos, descrições ou tags, e adicione tags que não distorçam o conteúdo."
+
 #: app/components/popular-works/popular-works-page.tsx
 #: app/lib/user-models/constants.ts
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -9013,6 +9105,10 @@ msgstr "Seus convites"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "ブラウザで Aipictors にログインします。"
 msgstr "Entre no Aipictors pelo seu navegador."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為や、胸・陰部などの露出を含む作品"
+msgstr "Obras que envolvem atos sexuais ou exposição de seios, genitália, etc."
 
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "今週の人気作品"
@@ -9319,6 +9415,10 @@ msgstr "Total de obras publicadas"
 msgid "プレミアムコインの購入"
 msgstr "Comprar moedas premium"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "共有の端末では、使い終わったらヘッダーの切り替えを「全年齢」に戻してください。"
+msgstr "Em dispositivos compartilhados, volte a chave do cabeçalho para \"Livre para todos os públicos\" após o uso."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
@@ -9562,8 +9662,8 @@ msgid "通報を受け付けました。確認します"
 msgstr "Denúncia recebida. Nós a analisaremos"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
-msgid "(センシティブモード時)R18G作品を表示する"
-msgstr "(No modo sensível) Exibir conteúdo R18G"
+#~ msgid "(センシティブモード時)R18G作品を表示する"
+#~ msgstr "(No modo sensível) Exibir conteúdo R18G"
 
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -10041,6 +10141,10 @@ msgstr "+{0} desde o ano passado"
 msgid "最大いいね数"
 msgstr "Média de curtidas"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-18を見られるようにしているあいだは、R-15もいつも表示します。"
+msgstr "Enquanto a visualização de R-18 estiver ativada, obras R-15 sempre serão exibidas."
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴の絞り込み"
@@ -10180,6 +10284,10 @@ msgstr "Floresta de Cogumelos"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "好きなクリエイターに、コインでイラストを依頼できます。コインは取引が終わるまで Aipictors が預かるので、依頼する側も受ける側も安心です。"
 msgstr "Encomende ilustrações dos seus criadores favoritos com moedas. O Aipictors retém as moedas até a conclusão, para garantir a segurança de ambas as partes."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-15を出すかどうか、R-18・R-18Gを見られるようにするかは、設定の「年齢制限（R15・R18）」で選べます。"
+msgstr "É possível escolher se deseja exibir R-15 ou permitir a visualização de obras R-18 e R-18G em \"Restrições de idade (R15/R18)\" nas configurações."
 
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 msgid "生成情報を読み込む"
@@ -10453,6 +10561,10 @@ msgstr "Removido"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プラン「{0}」を削除しますか？（進行中の依頼はそのまま続きます）"
 msgstr "Excluir o plano “{0}”? (Encomendas em andamento continuarão)"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18Gの作品を表示します"
+msgstr "Exibir obras R18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
@@ -12316,6 +12428,10 @@ msgstr "Como jogar"
 msgid "本格生成のための多様な設定が標準装備！"
 msgstr "Várias configurações para geração avançada já incluídas!"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "水着・下着・露出の多い衣装・きわどいポーズがある？"
+msgstr "Inclui trajes de banho, lingerie, trajes reveladores ou poses sugestivas?"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "一部のサーバーが再起動中か調整中のため、いつもより時間がかかることがあります。"
 msgstr "Alguns servidores estão reiniciando ou em manutenção, então a geração pode demorar mais do que o normal."
@@ -12542,6 +12658,10 @@ msgstr "Artigos adultos para pessoas com 18 anos ou mais, organizados por curtid
 msgid "まずは無料で生成してみる"
 msgstr "Experimente grátis primeiro"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ふつうの服装の人物・キャラクター"
+msgstr "Personagens ou pessoas com roupas normais"
+
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "いま反応が集まっている作品"
@@ -12731,7 +12851,10 @@ msgid "プリセットから設定を復元できます"
 msgstr "Você pode restaurar as configurações de uma predefinição"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/rating-illustrations.tsx
 #: app/components/work/work-auto-moderation.tsx
+#: app/routes/($lang)._main.help._index/components/help-article.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 #: app/routes/($lang)._main.themes.new/route.tsx
@@ -12849,6 +12972,10 @@ msgstr "estilo/composição"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "箱"
 msgstr "Caixa"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "「R18」に切り替えたときの一覧で、設定でR-18Gもオンにしている人にだけ"
+msgstr "Apenas para aqueles que ativaram R-18G nas configurações, na lista exibida ao mudar para \"R18\""
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で成人向けとされているため R-18 にしています"
@@ -13279,6 +13406,10 @@ msgstr "Padrão"
 msgid "募集の流れ"
 msgstr "Como funciona"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+msgid "区分の決め方・気をつけること"
+msgstr "Como decidir a classificação e precauções"
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールを見る"
@@ -13703,6 +13834,10 @@ msgstr "Coleção Completa"
 msgid "使い方ガイドの目次へ"
 msgstr "Voltar para o guia"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "画面の上の検索欄の横に出るボタンです。オフにすると出さず、いつも全年齢で表示します（R18のページを開いているときだけは、戻れるように出します）。"
+msgstr "Este botão aparece ao lado da barra de pesquisa no topo da tela. Se desativado, não será mostrado e o sistema sempre exibirá o conteúdo como livre para todos os públicos (exceto ao abrir a página R18, onde aparecerá para que você possa retornar)."
+
 #: app/routes/($lang)._main.new.image/route.tsx
 msgid "AIでテイスト、年齢種別を判定中"
 msgstr "Analisando o estilo e a classificação etária da imagem com IA"
@@ -14021,6 +14156,10 @@ msgstr "Não selecionado"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "コインとアイテムを集める"
 msgstr "Colete moedas e itens"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "軽い性的表現を含む作品"
+msgstr "Obras contendo conteúdo sexual leve"
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "センシティブ作品のいいねを匿名にする"
@@ -14654,6 +14793,10 @@ msgstr "Planos pagos"
 msgid "電話番号"
 msgstr "Número de telefone"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為を強く連想させる描写"
+msgstr "Depictações fortemente sugestivas de atos sexuais"
+
 #: app/components/password-login-form.tsx
 msgid "ユーザーID"
 msgstr "ID de usuário"
@@ -15274,6 +15417,10 @@ msgstr "Por favor, especifique o ID de usuário alvo."
 msgid "今すぐ作るなら1枚プレミアムコイン{0}枚（約{yenPerImage}円。残り{1}枚）"
 msgstr "Para criar agora, cada imagem custa {0} moedas premium (cerca de {yenPerImage} ienes; você tem {1})"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "作品を投稿する（使い方ガイド）"
+msgstr "Como publicar uma obra (guia de uso)"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -15299,6 +15446,10 @@ msgstr "Aguardando seu pagamento"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "このモデルには全年齢の作例がありません。サムネイルにする画像を選んでください。"
 msgstr "Este modelo não possui exemplos livres para todos os públicos. Selecione uma imagem para a miniatura."
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-18Gの作品も表示する"
+msgstr "Exibir também obras R-18G"
 
 #. placeholder {0}: progress.queuePosition
 #. placeholder {0}: props.imageGenerationWaitCount
@@ -15556,6 +15707,10 @@ msgstr "Publique como “Semirrealista”"
 msgctxt "meta"
 msgid "AI画像投稿サイト・生成サイト「Aipictors」で作品を公開してみよう！AIイラスト、AIフォト、AIグラビアなどプロンプトが数多く投稿されています！数十万作品の中からお気に入りの作品を見つけよう！"
 msgstr "Publique suas obras no Aipictors, o site de geração e publicação de imagens de IA! Explore ilustrações, fotos e ensaios de IA com vários prompts publicados! Encontre suas obras favoritas entre centenas de milhares de publicações!"
+
+#: app/components/rating-illustrations.tsx
+msgid "性的・暴力的な表現がない作品"
+msgstr "Obras sem conteúdo sexual ou violento"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
@@ -15876,6 +16031,10 @@ msgstr "Uma imagem de capa foi definida."
 msgid "まだ募集がありません"
 msgstr "Nenhuma encomenda ainda"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為の描写"
+msgstr "Depictação de atos sexuais"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "かけらが足りません"
@@ -16088,6 +16247,10 @@ msgstr "No ranking"
 msgid "反らす"
 msgstr "Arquear costas"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的・暴力的な表現を含まない作品"
+msgstr "Obras que não contêm conteúdo sexual ou violento"
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "地域"
 msgstr "Região"
@@ -16250,6 +16413,10 @@ msgstr "Planos de geração de imagem"
 msgid "作者さんが FANZA で販売している作品です"
 msgstr "Obras que o criador vende no FANZA"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "年齢区分は投稿画面の「年齢制限（必須）」で選びます（R-15 は「全年齢（性的描写あり）」と表示されています）。投稿したあとも、作品の編集から変えられます。"
+msgstr "A classificação etária é selecionada em \"Restrição de idade (obrigatório)\" na tela de publicação (R-15 é exibido como \"Livre para todos os públicos (com conteúdo sexual)\"). Você também pode alterar isso após publicar editando a obra."
+
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "届いたコメントにはすべて返信しています"
 msgstr "Você respondeu a todos os comentários recebidos"
@@ -16264,6 +16431,10 @@ msgstr "{1} de {0} imagens carregadas (você pode adicionar o restante depois)"
 msgctxt "prompt-keyword"
 msgid "学校屋上"
 msgstr "Terraço da escola"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-18の作品を見られるようにする（18歳以上）"
+msgstr "Ativar visualização de obras R-18 (18+)"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "のこり"
@@ -17806,6 +17977,10 @@ msgstr "Seed"
 msgid "アイコン・ヘッダー・枠と、ユーザーページに出す紹介を編集します"
 msgstr "Edite o ícone, cabeçalho, moldura e a apresentação da sua página de usuário"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "迷ったときの決め方"
+msgstr "Como decidir se estiver em dúvida"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推しランキングを見る"
 msgstr "Ver o ranking de apoio"
@@ -18342,6 +18517,10 @@ msgstr "Seu cartão precisa de verificação adicional. Levando você para a pá
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "例: 黒髪のロング、青い目、やさしい笑顔（日本語でOK）"
 msgstr "Ex: cabelos longos pretos, olhos azuis, sorriso gentil (português é permitido)"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "区分が内容に合っていない作品は、運営が区分を変えたり、非公開にしたりすることがあります（変えたときは通知でお知らせします）。"
+msgstr "Obras com classificações inadequadas podem ter a classificação alterada ou ser ocultadas pela administração (você será notificado caso isso ocorra)."
 
 #: app/components/like-button.tsx
 #: app/components/work/dialog-like-button.tsx
@@ -19337,6 +19516,10 @@ msgstr "A posição da administração do Aipictors sobre a publicação de fana
 msgid "イベント概要"
 msgstr "Sobre o evento"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-18で修正（モザイクなど）をしていないもの"
+msgstr "Obras R-18 que não foram modificadas (ex: sem mosaico)"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "ショートヘア"
@@ -19412,6 +19595,10 @@ msgstr "Puxando uma mala"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌の長さ"
 msgstr "Comprimento da língua"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "Aipictors の作品は、すべて 4 つの年齢区分のどれかに分かれています。区分は投稿するときに必ず選ぶもので、どれを選ぶかで「作品を見られる人」と「作品が出る場所」が変わります。"
+msgstr "Todas as obras do Aipictors são divididas em uma das quatro classificações etárias. A classificação é obrigatória ao publicar, e sua escolha determina quem pode ver a obra e onde ela aparece."
 
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "1枚"
@@ -21295,6 +21482,7 @@ msgstr "Novos usuários"
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "使い方ガイド"
 msgstr "Guia do usuário"
 
@@ -22604,6 +22792,10 @@ msgstr "Nome em inglês (opcional)"
 msgid "お問い合わせページへ"
 msgstr "Ir para a página de contato"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "残虐な暴力の描写"
+msgstr "Depictação de violência cruel"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "もっと作りたい方に"
 msgstr "Quer gerar mais?"
@@ -22649,6 +22841,10 @@ msgstr "Taxa"
 msgid "テスト通知を送る"
 msgstr "Enviar uma notificação de teste"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "たとえば"
+msgstr "Por exemplo"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "マージなどの派生モデル"
 #~ msgstr "Modelos derivados, como mesclagens"
@@ -22677,6 +22873,10 @@ msgstr "Não foi possível curtir"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "購入する枚数"
 msgstr "Quantidade"
+
+#: app/components/rating-illustrations.tsx
+msgid "成人向け（18歳以上）の性的な作品"
+msgstr "Obras sexuais para adultos (18+)"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag.tsx
 msgctxt "Remove"
@@ -22862,6 +23062,10 @@ msgstr "Pagamento"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ライト（月額480円）に変えるのはいかがですか？"
 msgstr "Que tal mudar para o Lite (¥480/mês)?"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-15の作品も表示する"
+msgstr "Exibir também obras R-15"
 
 #: app/utils/leave-survey.ts
 msgid "データの扱いが心配"
@@ -23700,6 +23904,10 @@ msgctxt "AI rated"
 msgid "AI評価"
 msgstr "Avaliado pela IA"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性器に見える形のものが描かれた作品は、全年齢・R-15では投稿できません。"
+msgstr "Obras que contenham formas que se assemelham a genitália não podem ser publicadas como \"Livre para todos os públicos\" ou \"R-15\"."
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "退会（アカウント削除）したい"
 msgstr "Quero excluir minha conta"
@@ -23776,6 +23984,10 @@ msgstr "Criar com ferramenta"
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgid "{shownMonthText}月まで"
 msgstr "Até {shownMonthText}"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "Aipictors の作品は 4 つの年齢区分に分かれています。どの区分の作品を一覧に出すかを選べます。"
+msgstr "As obras do Aipictors são divididas em 4 classificações etárias. Você pode escolher quais classificações exibir na lista."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -24419,6 +24631,10 @@ msgstr "As obras mais curtidas de todos os tempos"
 msgid "正方形で並べる"
 msgstr "Grade quadrada"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ふだんの表示（全年齢）のすべての一覧"
+msgstr "A lista completa de exibição padrão (Livre para todos os públicos)"
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -24625,6 +24841,10 @@ msgstr "Gerações (total)"
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "「{0}」を選択"
 msgstr "Selecionar “{0}”"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "ヘッダーの「全年齢／R18」で「R18」に切り替えて、成人向けの作品を見られるようになります。R-18の作品がふだんの表示に混ざることはありません。"
+msgstr "Alterne para \"R18\" usando \"Livre para todos os públicos / R18\" no cabeçalho para ver obras voltadas ao público adulto. Obras R-18 nunca serão misturadas à exibição padrão."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込予定"
@@ -24955,6 +25175,10 @@ msgstr "Até 4 no plano Lite ou superior"
 msgid "吹き出しを消す"
 msgstr "Remover balão de fala"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "アイコンやデフォルメのイラスト"
+msgstr "Ícones ou ilustrações estilizadas"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "Ainda não há ranking"
@@ -24996,6 +25220,10 @@ msgstr "Você não tem moedas grátis suficientes, então esta geração usará 
 msgctxt "pieces"
 msgid "枚"
 msgstr "imagens"
+
+#: app/routes/($lang)._main.help._index/components/help-article.tsx
+msgid "区分ごとの中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
+msgstr "Diretrizes para cada classificação, como decidir se estiver em dúvida e cuidados ao publicar"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "ログインする"
@@ -25367,6 +25595,10 @@ msgstr "Você não tem permissão para acessar esta página."
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "条件に一致する企画は見つかりませんでした。別のキーワードや状態でお試しください。"
 msgstr "Nenhum evento correspondeu aos filtros. Tente uma palavra-chave ou status diferente."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "18歳以上で、設定でR-18を見られるようにした人"
+msgstr "Usuários com 18 anos ou mais que ativaram a visualização de R-18 nas configurações"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "この設定で生成する"
@@ -25797,6 +26029,10 @@ msgstr "Modelos listados nas obras publicadas"
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランに加入すると、1回の生成で{imagesPerRequest}枚（無料は1枚）。毎日のフリーコインも最大{dailyFreeCoins}コインに増えて、1日最大{dailyImages}枚まで生成できます。広告なしで、もっと気軽に創作を楽しめます。"
 msgstr "Ao assinar um plano, uma geração renderá {imagesPerRequest} imagens (no grátis, 1). As moedas grátis diárias aumentam para até {dailyFreeCoins} moedas, permitindo gerar até {dailyImages} imagens por dia. Sem anúncios, para você curtir a criação com mais liberdade."
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "切り替えボタン（この端末）"
+msgstr "Botão de alternância (neste dispositivo)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "今日もっと作りたい日は、コインを足して続けられます。"
@@ -26230,6 +26466,7 @@ msgid "無料と比べるプラン"
 msgstr "Plano para comparar com o Grátis"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "コミュニティガイドライン"
 msgstr "Diretrizes da Comunidade"
 
@@ -27134,6 +27371,10 @@ msgstr "Como preservar a composição"
 msgid "リクエスト中..."
 msgstr "Solicitando..."
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "どれにも当てはまらない →"
+msgstr "Não se encaixa em nenhuma categoria →"
+
 #: app/components/image-filter-panel.tsx
 msgid "高度な画像フィルター"
 msgstr "Filtros avançados de imagem"
@@ -27288,6 +27529,10 @@ msgstr "Som"
 msgid "AIイラストを、"
 msgstr "Veja, crie e"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15の作品を隠しました"
+msgstr "Obras R-15 ocultadas"
+
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "吹き出しを隠す"
 msgstr "Ocultar balão de fala"
@@ -27314,6 +27559,10 @@ msgstr "Arraste e solte aqui"
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回のクリックで{0}枚まとめて生成。1日最大{1}枚まで生成できます。"
 msgstr "Gere {0} imagens por clique, até {1} por dia."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "肌の露出が多い衣装"
+msgstr "Trajes reveladores"
 
 #: app/config.ts
 msgctxt "meta"
@@ -27389,6 +27638,10 @@ msgstr "Obras de IA para adultos, destinado a maiores de 18 anos. Explore novas 
 msgctxt "gacha-prize"
 msgid "虹色のふちと紙吹雪、右下にふたりのぴくたーちゃん"
 msgstr "Borda de arco-íris com confete, duas Pictor-chans no canto inferior direito"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "見る区分を選ぶには"
+msgstr "Como escolher a classificação"
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "{remainingCount, plural, other {・ほかに {remainingCount} 件}}"
@@ -27665,8 +27918,8 @@ msgid "カラーフィルター"
 msgstr "Filtros de cor"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
-msgid "(通常モード時)R15作品を表示する"
-msgstr "Exibir obras R15 (no modo normal)"
+#~ msgid "(通常モード時)R15作品を表示する"
+#~ msgstr "Exibir obras R15 (no modo normal)"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定。いちばん豪華な枠です"
@@ -28537,6 +28790,10 @@ msgstr "Acariciar cabeça"
 msgid "絵柄・テイストでさがす（R18）"
 msgstr "Buscar por estilo (R18)"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "児童ポルノと誤認されるおそれのあるもの。特に、リアルな作風で18歳未満に見える人物の性的な表現"
+msgstr "Conteúdo que pode ser confundido com pornografia infantil. Especificamente, representações realistas de natureza sexual envolvendo personagens que parecem ter menos de 18 anos."
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "フロアライト"
 msgstr "Luminária de chão"
@@ -28544,6 +28801,10 @@ msgstr "Luminária de chão"
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
 msgstr "Mostrar comentários de usuários silenciados"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "だれでも（ログインしていない人も）"
+msgstr "Qualquer pessoa (incluindo quem não está logado)"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -28762,6 +29023,10 @@ msgstr "Não foi possível carregar a imagem. Tente novamente"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "まだ登録していません。上から好きなタグを追加してみましょう"
 msgstr "Nenhuma tag ainda. Adicione uma que você goste acima."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "リアルな作風の性的な表現で、制服・ランドセルなど学生の服装や持ち物、学校の背景などを含むもの"
+msgstr "Representações sexuais em estilo realista que incluam vestuário escolar ou itens como uniformes, mochilas, cenários escolares, etc."
 
 #: app/routes/($lang)._main._index/components/reference-generation-button.tsx
 msgid "参照生成"
@@ -29725,6 +29990,10 @@ msgstr "Vamos começar♪"
 msgid "推しで受け取ったフリーコイン"
 msgstr "Moedas grátis recebidas como apoio"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "関連するページ"
+msgstr "Páginas relacionadas"
+
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "R-15"
 msgstr "R15"
@@ -29810,6 +30079,10 @@ msgstr "Escreva o seu (16 caracteres)"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "テイスト"
 msgstr "Estilo"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "出る場所"
+msgstr "Onde aparece"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
@@ -30399,6 +30672,10 @@ msgctxt "meta"
 msgid "AI小説の一覧"
 msgstr "Histórias de IA"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "流血・損壊・残虐など、強いグロテスク表現がある？"
+msgstr "Inclui conteúdo grotesco forte como gore, danos ou crueldade?"
+
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "アイコンはそのお題を提案した人です。7日後までのお題が見られます。"
 msgstr "Os ícones mostram quem propôs o tema. Os temas ficam visíveis com até 7 dias de antecedência."
@@ -30849,6 +31126,10 @@ msgstr "Não foi possível analisar a imagem"
 msgid "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
 msgstr "Esta informação é obtida por serviços externos de informações de endereços IP. Ela não contém informações de identificação pessoal e não é armazenada fora desta tela."
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "迷ったら、より厳しい区分を選んでください（全年齢かR-15かで迷ったらR-15、R-18かR-18Gかで迷ったらR-18G）。"
+msgstr "Em caso de dúvida, escolha a categoria mais restrita (se estiver entre Livre e R-15, escolha R-15; se estiver entre R-18 e R-18G, escolha R-18G)."
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "房を足す"
 msgstr "Adicionar franja lateral"
@@ -30880,6 +31161,10 @@ msgstr "Use os LoRAs e checkpoints enviados pela comunidade diretamente na gera�
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
 msgstr "Modelos usados"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "流血・損壊・残虐など、強いグロテスク表現を含む作品"
+msgstr "Obras que contêm expressões grotescas fortes como gore, danos ou crueldade."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -31925,6 +32210,10 @@ msgstr "Nos títulos {textCount}"
 msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
 msgstr "Ex.: um gato caminhando na praia ao pôr do sol, estilo anime"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "年齢区分ガイド"
+msgstr "Guia de classificação etária"
+
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "<0>有料リクエスト規約</0>に同意します"
@@ -32114,6 +32403,10 @@ msgstr "Curtir, comentar e publicar obras"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 msgstr "As moedas grátis que seu plano envia todo dia também servem para apoio, gacha, molduras de avatar e encomendas. Elas zeram à meia-noite, então use-as a cada dia."
+
+#: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
+msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
+msgstr "Guia de classificação etária adicionado. Diretrizes para Livre, R-15, R-18 e R-18G, como decidir em caso de dúvida e o que ter em mente ao publicar."
 
 #: app/routes/($lang).events.posts._index/route.tsx
 msgid "条件に一致するイベントは見つかりませんでした。別のキーワードや状態でお試しください。"
@@ -32489,6 +32782,7 @@ msgstr "Selecionar Obras"
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 #: app/routes/($lang)._main.generation.terms/route.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.terms/route.tsx
 #: app/routes/($lang).app._index/components/app-footer.tsx
 #: app/routes/($lang).generation._index/components/generation-form-footer.tsx
@@ -32791,6 +33085,10 @@ msgstr "Escolher um modelo"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てられませんでした"
 msgstr "Não foi possível criar o tema"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ヘッダーで「R18」に切り替えたときの一覧だけ。全年齢のページには出ません"
+msgstr "Apenas para listas quando a opção \"R-18\" está ativada no cabeçalho. Não aparece em páginas de classificação Livre."
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"
@@ -33101,6 +33399,10 @@ msgstr "Remover curtida"
 msgid "検索する言葉"
 msgstr "Buscar"
 
+#: app/components/rating-illustrations.tsx
+msgid "R18 には切り替えられません"
+msgstr "Não é possível alternar para R-18"
+
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "参加タグを入力してください"
 msgstr "Digite uma tag de participação"
@@ -33276,6 +33578,10 @@ msgstr "Comentários que você fez e comentários em suas obras"
 msgid "プラン限定"
 msgstr "Exclusivo do plano"
 
+#: app/components/rating-illustrations.tsx
+msgid "水着・下着・露出の多い衣装など、軽い性的表現"
+msgstr "Expressões sexuais leves, como trajes de banho, roupas íntimas ou trajes reveladores."
+
 #: app/components/home-footer.tsx
 msgid "タグをさがす"
 msgstr "Explorar tags"
@@ -33369,6 +33675,10 @@ msgstr "Comemorar conquistas no servidor"
 #: app/utils/pictor-chan-lines.ts
 msgid "公開をやめた作品や、移動したページかもしれません。検索で探してみましょう！"
 msgstr "Pode ser uma obra que foi removida ou uma página que foi movida. Vamos tentar pesquisar!"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "設定を開く"
+msgstr "Abrir configurações"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
@@ -33479,6 +33789,10 @@ msgstr "Ocultar"
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
 msgstr "Este criador não aceita apoio com moedas premium. Você pode apoiar com moedas grátis"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為や、胸・陰部などの露出がある？"
+msgstr "Existem atos sexuais ou exposição do peito ou genitais?"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
 msgid "利用可能なシリーズがありません"
@@ -34576,6 +34890,10 @@ msgstr "Palavras de gatilho<0>Opcional, separadas por vírgula</0>"
 msgid "削除に失敗しました"
 msgstr "Não foi possível excluir"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "見られる人"
+msgstr "Quem pode ver"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "対象年齢"
@@ -34852,6 +35170,10 @@ msgstr "Obrigado! Enviamos {0} moedas premium para você"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを読み込めませんでした"
 msgstr "Não foi possível ler o arquivo"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "この端末のこのブラウザだけの設定です。切り替えるとすぐに反映されます（保存は要りません）。"
+msgstr "Esta configuração aplica-se apenas a este navegador neste dispositivo. As alterações têm efeito imediato (não é necessário salvar)."
 
 #: app/components/paint-canvas.tsx
 msgid "ブラシの色を選択"
@@ -36237,6 +36559,10 @@ msgstr "Saldo de moedas premium: {0}"
 msgid "時間をおいて開き直してください"
 msgstr "Por favor, tente recarregar após alguns instantes"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "排泄などの過激な描写"
+msgstr "Representações extremas, como excreção"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "活動期間: 指定なし"
 msgstr "Atividade: qualquer"
@@ -36718,6 +37044,10 @@ msgstr "Aproveite o Aipictors! 🎊"
 msgid "じゃがいもを落としてしまいました！拾っているあいだ、少しだけ待ってくださいね。"
 msgstr "Derrubei minhas batatas! Por favor, espere um pouco enquanto eu as pego."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15の作品を表示します"
+msgstr "Mostrar obras R-15"
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取りの設定（拒否）"
 msgstr "Configurações de recebimento"
@@ -36815,6 +37145,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Ver e gerenciar suas obras curtidas"
 
+#: app/components/rating-illustrations.tsx
+msgctxt "New"
+msgid "新着"
+msgstr "Novo"
+
 #: app/components/coin-help-content.tsx
 msgid "詳しい画面"
 msgstr "Páginas úteis"
@@ -36876,6 +37211,7 @@ msgstr "Comemorar com sua obra"
 
 #: app/components/requests/request-showcase.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "Não"
@@ -37427,6 +37763,10 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0} obras"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "18歳以上で、設定でR-18Gを表示するようにした人"
+msgstr "Usuários maiores de 18 anos que habilitaram a visualização de R-18G nas configurações"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このイベントを編集する権限がありません"
@@ -37684,6 +38024,10 @@ msgstr "Falha ao atualizar a publicação"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "今月、特典の対象になった紹介: {0} / {1} 人"
 msgstr "Convites contabilizados para recompensas neste mês: {0} / {1}"
+
+#: app/components/rating-illustrations.tsx
+msgid "いまの設定だと、一覧にはこう出ます"
+msgstr "Com suas configurações atuais, a lista aparece assim"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインの期限と、使われる順番は？"
@@ -39364,6 +39708,10 @@ msgstr "Conquistas de {name} Nv.{level} ({unlockedCount}/{totalCount})"
 msgid "過去のお題"
 msgstr "Tema anterior"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "上から順に確かめて、最初に「はい」になった区分を選んでください。"
+msgstr "Verifique a lista de cima para baixo e escolha a primeira categoria que se aplique como \"Sim\"."
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "このメッセージについて AI に聞く"
 msgstr "Perguntar à IA sobre esta mensagem"
@@ -39560,6 +39908,10 @@ msgstr "Virar horizontalmente"
 msgid "Gemini をフリーコインで作れる枚数（週）"
 msgstr "Imagens do Gemini com moedas grátis, por semana"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "胸・陰部の露出（性器などは修正が必須）"
+msgstr "Exposição de peito/genitais (genitais, etc., devem ser editados)"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "全画面を閉じる"
 msgstr "Sair da tela cheia"
@@ -39721,6 +40073,7 @@ msgstr "Como cancelo o meu plano e onde posso ver se foi cancelado?"
 msgid "ログインして提案する"
 msgstr "Entrar para enviar"
 
+#: app/components/rating-illustrations.tsx
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgctxt "Display"
 msgid "表示"
@@ -40609,6 +40962,10 @@ msgstr "Suas tags"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推された"
 msgstr "Total de apoios recebidos"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18Gの作品を隠しました"
+msgstr "Obras R-18G ocultadas"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライをリクエストしました"
@@ -41631,6 +41988,10 @@ msgstr "Geração de imagem (Gemini Nano Banana 2)"
 msgid "18歳以上の方向けの、成人向けのAI小説を読めます。"
 msgstr "Leia histórias de IA para adultos, destinado a maiores de 18 anos."
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "迷ったら、より厳しい区分を選んでください。"
+msgstr "Em caso de dúvida, escolha a categoria mais restrita."
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "Você pode verificar com Google ou LINE. Se tiver problemas, entre em contato com o suporte."
@@ -42181,6 +42542,7 @@ msgstr "Uso de armazenamento de modelos deste mês"
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.guides._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
@@ -42475,6 +42837,10 @@ msgstr "Tamanho"
 msgid "リクエストとプラン"
 msgstr "Encomendas e planos"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "どの区分でも投稿できないもの"
+msgstr "Conteúdo que não pode ser publicado em nenhuma categoria"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "開催期間は1か月以内に設定してください"
@@ -42525,6 +42891,14 @@ msgstr "30 dias após o recebimento (até 300 por dia)"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "全年齢の作品が見つからないため、R18作品を表示しています。"
 msgstr "Nenhuma obra livre foi encontrada, então as obras R18 estão sendo exibidas."
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "新着・おすすめなどの一覧の上に出るボタンです。押すとその場でR-15（R18の表示ではR-18G）の作品を出したり隠したりできます。オフにするとボタンを出さず、いつも上の「一覧に出す作品」の設定どおりに表示します。"
+msgstr "Este botão aparece no topo de listas como Novas e Recomendadas. Clicar nele permite alternar obras R-15 (ou R-18G quando na visualização R-18) na hora. Se desativado, o botão será ocultado e o conteúdo seguirá suas configurações de \"Obras a mostrar na lista\"."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-18では、性器・性器を連想させる部位・結合部位を、拡大しても形が分からないように修正（モザイク・黒塗りなど）してください。薄いぼかし・半透明・小さすぎる修正や、AIが自動で入れた不十分な修正は、修正と認められないことがあります。"
+msgstr "Para R-18, edite genitais, partes sugestivas ou áreas de penetração (usando mosaicos, barras pretas, etc.) para que a forma não seja reconhecível mesmo com zoom. Desfoques leves, semitransparência, edições mínimas ou edições insuficientes geradas por IA podem não ser aceitas como edições válidas."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42671,6 +43045,11 @@ msgstr "Gótico Arredondado"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "この種類の履歴はありません"
 msgstr "Nenhum histórico desse tipo"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsの年齢区分（全年齢・R-15・R-18・R-18G）ごとの内容の目安、作品が出る場所と見られる人、迷ったときの決め方、投稿するときに気をつけることをまとめました。"
+msgstr "Guia do sistema de classificação do Aipictors (Livre, R-15, R-18, R-18G). Inclui diretrizes de conteúdo, onde as obras aparecem, quem pode vê-las, como decidir em caso de dúvida e dicas para publicar."
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
@@ -43288,6 +43667,10 @@ msgctxt "prompt-keyword"
 msgid "男の子"
 msgstr "Menino"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "きわどい・セクシーなポーズ"
+msgstr "Poses sugestivas/sensuais"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "FANZA の販売ページは https:// から始まる URL で入力してください。"
@@ -43579,6 +43962,10 @@ msgstr "Obras por tag"
 msgid "PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります"
 msgstr "As informações do PNG foram obtidas"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "はい →"
+msgstr "Sim →"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像ファイルではありません"
@@ -43761,6 +44148,10 @@ msgstr "Tags de anime, jogos e outros nomes de obras e personagens (contagens do
 msgid "通常は閉じています。参加したい企画があるときだけ表示してください。"
 msgstr "Oculto por padrão. Abra apenas quando quiser participar de um evento criado por usuários."
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "「R18」に切り替えたときに、流血・損壊などの強いグロテスク表現があるR-18Gの作品も一覧に出します。"
+msgstr "Ao alternar para \"R-18\", isso também incluirá obras R-18G contendo conteúdo grotesco forte, como gore ou danos, na lista."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "レモンソーダ"
@@ -43852,6 +44243,11 @@ msgstr "Seu plano fica pausado por um mês a partir de {pausedFrom} e volta auto
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "透明にする色との近さ（色の差）の許容範囲です。0は完全一致のみ、上げるほど近い色も透明になります。"
 msgstr "É a tolerância de proximidade (diferença de cor) com a cor a ser tornada transparente. 0 significa apenas correspondência exata; ao aumentar, cores semelhantes também ficam transparentes."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
+msgstr "Guia de classificação (Livre, R-15, R-18, R-18G)"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "{year}年の{seasonName}"
@@ -44120,6 +44516,10 @@ msgstr "O serviço de geração é oferecido na base do melhor esforço. Pode le
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "いいねを取り消す"
 msgstr "Descurtir"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "上の「R-18の作品を見られるようにする」をオンにすると選べます。"
+msgstr "Disponível após ativar \"Permitir visualização de obras R-18\" acima."
 
 #: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
@@ -44449,6 +44849,10 @@ msgstr "Excluído"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいね・フォロー・コメント・通知と、閲覧数の数え方"
 msgstr "Curtidas, seguidores, comentários, notificações e como as visualizações são contadas"
+
+#: app/components/rating-illustrations.tsx
+msgid "出ない"
+msgstr "Ocultar"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "{imagesPerRequest, plural, other {1回の生成で{imagesPerRequest}枚}}"

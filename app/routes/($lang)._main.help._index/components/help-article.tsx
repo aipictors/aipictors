@@ -1,4 +1,5 @@
 import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   ChevronRightIcon,
@@ -9,8 +10,10 @@ import {
 import { useEffect, useMemo, useState } from "react"
 import { AppBreadcrumbScript } from "~/components/app/app-breadcrumb-script"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { RATING_BADGE_COLORS } from "~/components/rating-illustrations"
 import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
 import { HELP_RECENT_CHANGES } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
 import {
   createHelpBreadcrumb,
@@ -70,6 +73,13 @@ export function HelpArticle() {
         matchesHelpSearch(tokens, sectionSearchTexts(i18n, section)),
       )
     : []
+  // 年齢区分ガイドは章ではない別のページなので、検索で当たったときは先頭に出す
+  const isRatingsGuideMatched =
+    tokens.length > 0 &&
+    matchesHelpSearch(tokens, [
+      ...toHelpSearchTexts(i18n, [RATINGS_GUIDE_TITLE, RATINGS_GUIDE_SUMMARY]),
+      "R15 R18 R18G R-15 R-18 R-18G 年齢 区分 制限 レーティング rating age",
+    ])
   const matchedFaqs = tokens.length
     ? HELP_SECTIONS.flatMap((section) =>
         section.faqs.map((faq) => ({ faq, section })),
@@ -108,11 +118,14 @@ export function HelpArticle() {
               context: "Results for “{0}”",
             })}
           </h2>
-          {matchedSections.length === 0 && matchedFaqs.length === 0 && (
-            <p className="rounded-2xl border bg-card p-4 text-sm leading-6">
-              {tl`見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。`}
-            </p>
-          )}
+          {isRatingsGuideMatched && <HelpRatingsGuideCard />}
+          {!isRatingsGuideMatched &&
+            matchedSections.length === 0 &&
+            matchedFaqs.length === 0 && (
+              <p className="rounded-2xl border bg-card p-4 text-sm leading-6">
+                {tl`見つかりませんでした。言葉を短くするか、下の「困ったときは」から聞いてください。`}
+              </p>
+            )}
           {matchedSections.length > 0 && (
             <ul className="grid gap-2 sm:grid-cols-2">
               {matchedSections.map((section) => (
@@ -140,6 +153,9 @@ export function HelpArticle() {
         </section>
       ) : (
         <>
+          {/* 投稿の前に読んでほしいので、章のカードより上に置く */}
+          <HelpRatingsGuideCard />
+
           {/* 章のカード */}
           <nav aria-label={tl`目次`} className="space-y-5">
             {HELP_GROUPS.map((group) => (
@@ -171,7 +187,7 @@ export function HelpArticle() {
                   aria-hidden
                   className="size-6 text-orange-500"
                 />
-                {tl({ message: `よくある質問`, context: "Top questions" })}
+                {tl({ message: "よくある質問", context: "Top questions" })}
               </h2>
               <Link
                 to="/help/faq"
@@ -265,6 +281,56 @@ export function HelpArticle() {
         </Link>
       </p>
     </div>
+  )
+}
+
+const RATINGS_GUIDE_TITLE = msg`年齢区分ガイド（全年齢・R-15・R-18・R-18G）`
+const RATINGS_GUIDE_SUMMARY = msg`区分ごとの中身の目安と、迷ったときの決め方、投稿するときに気をつけること`
+
+/**
+ * 年齢区分ガイド（/help/ratings）への入口。区分の色の印を並べて目に付くようにする
+ */
+function HelpRatingsGuideCard() {
+  const { i18n, t } = useLingui()
+  return (
+    <Link
+      to="/help/ratings"
+      className="flex items-center gap-3 rounded-2xl border-2 border-amber-400/60 bg-amber-50 p-4 hover:bg-amber-100 dark:bg-amber-950/40 dark:hover:bg-amber-950/70"
+    >
+      <span className="min-w-0 flex-1 space-y-1.5">
+        <span className="flex flex-wrap gap-1">
+          {[
+            {
+              label: t({ message: "全年齢", context: "All Ages" }),
+              rating: "G" as const,
+            },
+            { label: "R-15", rating: "R15" as const },
+            { label: "R-18", rating: "R18" as const },
+            { label: "R-18G", rating: "R18G" as const },
+          ].map((item) => (
+            <span
+              key={item.rating}
+              className={cn(
+                "rounded px-1.5 font-bold text-[11px] text-white leading-5",
+                RATING_BADGE_COLORS[item.rating],
+              )}
+            >
+              {item.label}
+            </span>
+          ))}
+        </span>
+        <span className="block font-bold text-base">
+          {toHelpText(i18n, RATINGS_GUIDE_TITLE)}
+        </span>
+        <span className="block text-muted-foreground text-sm leading-6">
+          {toHelpText(i18n, RATINGS_GUIDE_SUMMARY)}
+        </span>
+      </span>
+      <ChevronRightIcon
+        aria-hidden
+        className="size-5 shrink-0 text-muted-foreground"
+      />
+    </Link>
   )
 }
 

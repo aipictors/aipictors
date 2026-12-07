@@ -1,14 +1,14 @@
+import { useQuery } from "@apollo/client/index"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
-import { useQuery } from "@apollo/client/index"
 import { Form, useLocation } from "@remix-run/react"
-import { Link } from "~/lib/app/locale-router"
 import { ArrowRightIcon, SearchIcon } from "lucide-react"
 import type { BreadcrumbList, CollectionPage, WithContext } from "schema-dts"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
+import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { PictorChanHint } from "~/components/works-index/pictor-chan-hint"
 import { ReadingWorkCard } from "~/components/works-index/reading-work-card"
 import {
@@ -30,22 +30,22 @@ import {
   WORKS_INDEX_PER_PAGE,
 } from "~/components/works-index/works-index-params"
 import { WorksIndexSortTabs } from "~/components/works-index/works-index-sort-tabs"
-import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { config as siteConfig } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
 import { useViewerRatings } from "~/hooks/use-viewer-ratings"
+import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
-import { isSameRatings } from "~/utils/viewer-ratings"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
+import { isSameRatings } from "~/utils/viewer-ratings"
 
 type Props = {
   data: ReadingWorksData
 }
 
 const SORT_LABELS: Record<ReadingSort, MessageDescriptor> = {
-  new: msg({ message: `新着順`, context: "Latest" }),
-  popular: msg({ message: `人気順`, context: "Most liked" }),
+  new: msg({ message: "新着順", context: "Latest" }),
+  popular: msg({ message: "人気順", context: "Most liked" }),
 }
 
 /**
@@ -226,10 +226,11 @@ export function ReadingWorksPage(props: Props) {
             <SearchIcon className="size-4" />
           </Button>
         </Form>
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-2.5">
           {/* 作品の一覧と同じ、R-15（R18 の一覧では R18G）をその場で出す・隠すボタン */}
           <ViewerRatingToggle
             mode={data.isSensitive ? "sensitive" : "normal"}
+            divider="end"
           />
           <WorksIndexSortTabs
             label={tl`並び順`}

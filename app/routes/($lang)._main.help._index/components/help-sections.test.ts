@@ -69,9 +69,9 @@ test("以前のタブの URL はすべて今の章かよくある質問のペー
   }
 })
 
-test("章の id は faq・withdrawal（別のページ）と重ならない", () => {
+test("章の id は faq・withdrawal・ratings（別のページ）と重ならない", () => {
   for (const section of HELP_SECTIONS) {
-    expect(["faq", "withdrawal"]).not.toContain(section.id)
+    expect(["faq", "withdrawal", "ratings"]).not.toContain(section.id)
   }
 })
 

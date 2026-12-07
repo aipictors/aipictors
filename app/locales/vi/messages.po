@@ -82,6 +82,7 @@ msgstr "Sao chép màu sắc và bầu không khí thay vì hình dáng"
 msgid "浮かせる高さ"
 msgstr "Độ cao lơ lửng"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.terms_.r18/route.tsx
 msgid "R18コンテンツ利用規約"
 msgstr "Điều khoản sử dụng nội dung R18"
@@ -546,6 +547,10 @@ msgstr "Tính năng"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
 msgstr "Hủy gói đăng ký"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
+msgstr ""
 
 #. placeholder {0}: dailyGrant[1]
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -1026,6 +1031,10 @@ msgstr "4 ảnh cùng lúc cho 1 lần"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "提案あり"
 msgstr "Có đề xuất"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "風景・動物・食べ物・背景"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "見つけてもらう方法が分からない"
@@ -2459,6 +2468,7 @@ msgstr "Quy định (Điều khoản phần thưởng nhà sáng tạo)"
 
 #: app/components/button/follow-button.tsx
 #: app/components/hide-coin-support-button.tsx
+#: app/components/viewer-rating-toggle.tsx
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
@@ -2727,6 +2737,10 @@ msgstr "Quá nhiều giao dịch mua"
 msgid "生成して選ぶ"
 msgstr "Tạo và chọn"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "新着・おすすめなどの一覧の上の「R-15」（R18の表示では「R18G」）スイッチで、その場で出したり隠したりもできます。スイッチが要らなければ、同じ設定画面で消せます。"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好みに合わせたおすすめ"
 msgstr "Đề xuất dành riêng cho bạn"
@@ -2937,6 +2951,10 @@ msgstr "Kiệt tác trong quá khứ (R18)"
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "残り{0}日"
 msgstr "Còn lại {0} ngày"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "投稿するときに気をつけること"
+msgstr ""
 
 #: app/lib/achievements/achievement-level-tier.ts
 #: app/lib/achievements/achievement-ui.ts
@@ -3376,6 +3394,10 @@ msgstr "Hủy ghép ảnh"
 msgid "次回から確認しない"
 msgstr "Không hỏi lại vào lần sau"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "一覧に出す作品"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ユーザーをブロックしました"
 msgstr "Đã chặn người dùng"
@@ -3395,6 +3417,10 @@ msgstr "Sau khi kết thúc, bạn sẽ không thể tạo {0} ảnh/lần, {1} 
 msgctxt "prompt-keyword"
 msgid "ちびキャラ"
 msgstr "Chibi"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "水着・下着姿"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "18歳以上対象の成人向け内容"
@@ -3476,6 +3502,10 @@ msgstr "Tác phẩm mới"
 #: app/components/work/work-auto-moderation.tsx
 msgid "自動判定について運営が確認しました（区分: {0}）"
 msgstr "Đội ngũ quản trị đã kiểm tra đánh giá tự động (phân loại: {0})"
+
+#: app/components/rating-illustrations.tsx
+msgid "ふだんの表示（全年齢）"
+msgstr ""
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日にする"
@@ -3856,6 +3886,10 @@ msgstr "Nhận đặt hàng R18"
 msgid "虹の向こうへ"
 msgstr "Vượt qua cầu vồng"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "実在の人物の性的な画像や、本人の同意がない性的なディープフェイク"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgctxt "About"
 msgid "生成機能について"
@@ -4041,6 +4075,10 @@ msgctxt "meta"
 msgid "This service is a platform for communication and creative activities centered on AI-generated illustrations"
 msgstr "Dịch vụ này là nền tảng giao tiếp và hoạt động sáng tạo xoay quanh hình ảnh AI"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "年齢区分について詳しく"
+msgstr ""
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていた方へ"
 msgstr "Dành cho những bạn đã dùng Aipictors trước đây"
@@ -4149,6 +4187,10 @@ msgstr "Bầu trời đêm"
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "動きの指示"
 msgstr "Chỉ dẫn chuyển động"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "4 つの年齢区分"
+msgstr ""
 
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "有料リクエストのプランで作られ、依頼者が公開を許可した作品です（透かし入り）。"
@@ -4325,6 +4367,10 @@ msgstr "Góc lông mày trái (Giận dữ - Lo lắng)"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "無料生成してみる！"
 msgstr "Thử tạo miễn phí!"
+
+#: app/components/rating-illustrations.tsx
+msgid "ヘッダーで「R18」に切り替えたとき"
+msgstr ""
 
 #: app/components/book-reader/reader-storage.ts
 msgctxt "Font"
@@ -4968,6 +5014,10 @@ msgstr "Đỏ"
 msgid "お気に入りタグの管理"
 msgstr "Quản lý thẻ yêu thích"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "ふだんの表示（全年齢）で、水着・下着などの軽い性的表現があるR-15の作品も一覧に出します。オフにすると全年齢の作品だけになります。"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "トップの「おすすめ作品」では一覧の先頭に PR の印付きで並びます（宣伝が少ないときは、残りのマスに宣伝ではないおすすめ作品が PR の印なしで並びます）。作品ページに宣伝の帯、一覧のサムネイルに PR のしるしが付きます。"
 msgstr "Trong phần “Tác phẩm đề xuất” ở trang chủ, các tác phẩm quảng bá sẽ đứng đầu danh sách với dấu PR (nếu có ít quảng bá, các vị trí còn lại sẽ hiển thị tác phẩm đề xuất thông thường không có dấu PR). Trang tác phẩm sẽ có dải quảng bá, còn hình thu nhỏ trong danh sách sẽ có dấu PR."
@@ -5066,6 +5116,7 @@ msgid "横座り"
 msgstr "Ngồi nghiêng"
 
 #: app/components/achievements/achievement-settings-card.tsx
+#: app/components/rating-illustrations.tsx
 msgid "出さない"
 msgstr "Không hiển thị"
 
@@ -5187,6 +5238,10 @@ msgstr "Bằng việc tiếp tục, bạn đồng ý với"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "依頼は取り下げ・キャンセルされました。"
 msgstr "Yêu cầu đặt hàng đã được rút lại hoặc bị hủy."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "プロフィール画像・ヘッダー画像には、性的な表現を入れられません（全年齢のページにも出るため）。"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "Discord やチャットサポートで多い質問と答えを、章ごとにまとめました。"
@@ -5329,6 +5384,10 @@ msgstr "Cài đặt thông báo"
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録すると、画像生成に使えるコインを受け取れます"
 msgstr "Đăng ký miễn phí và nhận xu để tạo ảnh"
+
+#: app/components/rating-illustrations.tsx
+msgid "流血・損壊など、強いグロテスク表現"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.models/route.tsx
@@ -5613,6 +5672,10 @@ msgstr "Nếu bạn có bất kỳ câu hỏi hoặc yêu cầu nào, xin vui l�
 msgid "ブラウザだけで AI 画像を生成できます。毎日もらえるフリーコインで無料で試せて、できた画像はそのまま投稿できます。"
 msgstr "Bạn có thể tạo ảnh AI trực tiếp trên trình duyệt. Có thể dùng thử miễn phí bằng xu miễn phí được nhận mỗi ngày và trực tiếp đăng bức ảnh đã tạo."
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "作品一覧に「R-15」「R18G」ボタンを表示する"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Discord の名前の横に実績やレベルを表示できます"
@@ -5830,6 +5893,11 @@ msgstr "Chia sẻ trang của tôi"
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
 msgid "作品検索"
 msgstr "Tìm kiếm tác phẩm"
+
+#: app/routes/($lang)._main.help._index/components/help-article.tsx
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "年齢区分ガイド（全年齢・R-15・R-18・R-18G）"
+msgstr ""
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "👗 きせかえをひらく"
@@ -6101,6 +6169,10 @@ msgstr "Độ mạnh vẽ lại"
 msgid "投稿サイトと連動！"
 msgstr "Liên kết với trang đăng bài!"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-18・R-18Gの作品は、18歳以上の方だけが投稿できます。"
+msgstr ""
+
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 msgid "{0}枚目を拡大して確認"
@@ -6303,6 +6375,10 @@ msgstr "Đường thẳng"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "運営会社について"
 msgstr "Về công ty quản lý"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "幼児体型の人物で肌の露出が多いもの（水着などで性器が見えていないものを含む）"
+msgstr ""
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "納期 {planDeliveryDays} 日・{planImageCount, plural, other {{planImageCount} 枚}}・{planRevisionCount, plural, other {修正 {planRevisionCount} 回}}"
@@ -6792,6 +6868,10 @@ msgstr "Khi nào, với mô hình nào và bạn đã chờ bao lâu?"
 msgid "プロフィールを設定"
 msgstr "Cài đặt hồ sơ"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "見つけた場合は削除し、アカウントの利用を止めることがあります。該当する作品を見かけたら、保存せずに作品ページの通報からお知らせください。"
+msgstr ""
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai のモデルページの URL を貼り付けると、ファイルを自分で用意しなくても取り込めます"
 msgstr "Dán URL của trang mô hình Civitai để nhập mà không cần tự chuẩn bị tệp."
@@ -7085,6 +7165,10 @@ msgstr "Deltamon (không phải SDXL)"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "いつのお題？"
 msgstr "Chủ đề của ngày nào?"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "大量の流血・身体の損壊"
+msgstr ""
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -8198,6 +8282,10 @@ msgstr "Danh sách sự kiện"
 msgid "全年齢の作品に加えて表示するもの"
 msgstr "Cũng hiển thị"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ふだんの表示（全年齢）の一覧。ただし設定でR-15をオフにしている人や、一覧の「R-15」スイッチで隠している人には出ません"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "他のアクセス状態から下書きには変更できません。"
@@ -8757,8 +8845,8 @@ msgid "メールアドレスで続ける（パスワードは不要です）"
 msgstr "Tiếp tục bằng email (không cần mật khẩu)"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
-msgid "R18作品を見られるようにする（18歳以上）"
-msgstr "Cho phép xem tác phẩm R18 (18+)"
+#~ msgid "R18作品を見られるようにする（18歳以上）"
+#~ msgstr "Cho phép xem tác phẩm R18 (18+)"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成ボタンを押す"
@@ -8935,6 +9023,10 @@ msgstr "Tải về trên App Store"
 msgid "成人体型の人形に切り替えました"
 msgstr "Đã chuyển sang búp bê kích thước người lớn"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
+msgstr ""
+
 #: app/components/popular-works/popular-works-page.tsx
 #: app/lib/user-models/constants.ts
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -9014,6 +9106,10 @@ msgstr "Số người bạn đã mời"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "ブラウザで Aipictors にログインします。"
 msgstr "Đăng nhập vào Aipictors bằng trình duyệt."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為や、胸・陰部などの露出を含む作品"
+msgstr ""
 
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "今週の人気作品"
@@ -9320,6 +9416,10 @@ msgstr "Tổng số tác phẩm đã đăng"
 msgid "プレミアムコインの購入"
 msgstr "Mua xu premium"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "共有の端末では、使い終わったらヘッダーの切り替えを「全年齢」に戻してください。"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
@@ -9563,8 +9663,8 @@ msgid "通報を受け付けました。確認します"
 msgstr "Đã nhận được báo cáo. Chúng tôi sẽ kiểm tra"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
-msgid "(センシティブモード時)R18G作品を表示する"
-msgstr "(Khi bật chế độ nhạy cảm) Hiển thị tác phẩm R18G"
+#~ msgid "(センシティブモード時)R18G作品を表示する"
+#~ msgstr "(Khi bật chế độ nhạy cảm) Hiển thị tác phẩm R18G"
 
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -10042,6 +10142,10 @@ msgstr "+{0} từ năm ngoái"
 msgid "最大いいね数"
 msgstr "Lượt thích tối đa"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-18を見られるようにしているあいだは、R-15もいつも表示します。"
+msgstr ""
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴の絞り込み"
@@ -10181,6 +10285,10 @@ msgstr "Rừng nấm"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "好きなクリエイターに、コインでイラストを依頼できます。コインは取引が終わるまで Aipictors が預かるので、依頼する側も受ける側も安心です。"
 msgstr "Bạn có thể dùng xu để đặt hàng hình minh họa từ nhà sáng tạo yêu thích. Aipictors sẽ giữ xu cho đến khi giao dịch hoàn tất, đảm bảo an toàn cho cả hai bên."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-15を出すかどうか、R-18・R-18Gを見られるようにするかは、設定の「年齢制限（R15・R18）」で選べます。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/task-view/generation-info-file-buttons.tsx
 msgid "生成情報を読み込む"
@@ -10454,6 +10562,10 @@ msgstr "Đã gỡ"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プラン「{0}」を削除しますか？（進行中の依頼はそのまま続きます）"
 msgstr "Xóa gói “{0}”? (Các đơn đặt hàng đang tiến hành vẫn sẽ tiếp tục)"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18Gの作品を表示します"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
@@ -12317,6 +12429,10 @@ msgstr "Cách chơi"
 msgid "本格生成のための多様な設定が標準装備！"
 msgstr "Trang bị sẵn nhiều cài đặt đa dạng để tạo ảnh chuyên nghiệp!"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "水着・下着・露出の多い衣装・きわどいポーズがある？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "一部のサーバーが再起動中か調整中のため、いつもより時間がかかることがあります。"
 msgstr "Một số máy chủ đang khởi động lại hoặc bảo trì, do đó quá trình tạo có thể mất nhiều thời gian hơn bình thường."
@@ -12543,6 +12659,10 @@ msgstr "Danh sách các chuyên mục người lớn dành cho người trên 18
 msgid "まずは無料で生成してみる"
 msgstr "Thử tạo miễn phí trước"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ふつうの服装の人物・キャラクター"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "いま反応が集まっている作品"
@@ -12732,7 +12852,10 @@ msgid "プリセットから設定を復元できます"
 msgstr "Bạn có thể khôi phục cài đặt từ preset"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/rating-illustrations.tsx
 #: app/components/work/work-auto-moderation.tsx
+#: app/routes/($lang)._main.help._index/components/help-article.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 #: app/routes/($lang)._main.themes.new/route.tsx
@@ -12850,6 +12973,10 @@ msgstr "Phong cách/Bố cục"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "箱"
 msgstr "Hộp"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "「R18」に切り替えたときの一覧で、設定でR-18Gもオンにしている人にだけ"
+msgstr ""
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で成人向けとされているため R-18 にしています"
@@ -13280,6 +13407,10 @@ msgstr "Mô tả tiêu chuẩn"
 msgid "募集の流れ"
 msgstr "Quy trình tuyển"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
+msgid "区分の決め方・気をつけること"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィールを見る"
@@ -13704,6 +13835,10 @@ msgstr "Bộ sưu tập hoàn chỉnh"
 msgid "使い方ガイドの目次へ"
 msgstr "Quay lại mục lục hướng dẫn"
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "画面の上の検索欄の横に出るボタンです。オフにすると出さず、いつも全年齢で表示します（R18のページを開いているときだけは、戻れるように出します）。"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/route.tsx
 msgid "AIでテイスト、年齢種別を判定中"
 msgstr "Đang dùng AI để đánh giá phong cách và giới hạn độ tuổi"
@@ -14022,6 +14157,10 @@ msgstr "Chưa chọn"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "コインとアイテムを集める"
 msgstr "Thu thập xu và vật phẩm"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "軽い性的表現を含む作品"
+msgstr ""
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "センシティブ作品のいいねを匿名にする"
@@ -14655,6 +14794,10 @@ msgstr "Về gói trả phí"
 msgid "電話番号"
 msgstr "Số điện thoại"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為を強く連想させる描写"
+msgstr ""
+
 #: app/components/password-login-form.tsx
 msgid "ユーザーID"
 msgstr "ID người dùng"
@@ -15275,6 +15418,10 @@ msgstr "Vui lòng chỉ định ID người dùng mục tiêu."
 msgid "今すぐ作るなら1枚プレミアムコイン{0}枚（約{yenPerImage}円。残り{1}枚）"
 msgstr "Để tạo ngay, mỗi ảnh tốn {0} xu premium (khoảng {yenPerImage} Yên. Còn lại: {1} xu)"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "作品を投稿する（使い方ガイド）"
+msgstr ""
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -15300,6 +15447,10 @@ msgstr "Đang chờ thanh toán"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "このモデルには全年齢の作例がありません。サムネイルにする画像を選んでください。"
 msgstr "Mô hình này không có tác phẩm mẫu cho mọi lứa tuổi. Vui lòng chọn một hình ảnh làm hình thu nhỏ."
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-18Gの作品も表示する"
+msgstr ""
 
 #. placeholder {0}: progress.queuePosition
 #. placeholder {0}: props.imageGenerationWaitCount
@@ -15558,6 +15709,10 @@ msgstr "Đăng với phong cách “Bán tả thực”"
 msgctxt "meta"
 msgid "AI画像投稿サイト・生成サイト「Aipictors」で作品を公開してみよう！AIイラスト、AIフォト、AIグラビアなどプロンプトが数多く投稿されています！数十万作品の中からお気に入りの作品を見つけよう！"
 msgstr "Hãy chia sẻ tác phẩm của bạn trên Aipictors, trang web đăng và tạo ảnh AI! Khám phá vô số prompt, ảnh minh họa AI, ảnh AI và ảnh idol AI. Tìm kiếm tác phẩm yêu thích từ hàng trăm ngàn bài đăng!"
+
+#: app/components/rating-illustrations.tsx
+msgid "性的・暴力的な表現がない作品"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
@@ -15878,6 +16033,10 @@ msgstr "Ảnh bìa đã được cài đặt."
 msgid "まだ募集がありません"
 msgstr "Chưa có yêu cầu nào"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為の描写"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "かけらが足りません"
@@ -16090,6 +16249,10 @@ msgstr "Đã xếp hạng"
 msgid "反らす"
 msgstr "Ưỡn lưng"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的・暴力的な表現を含まない作品"
+msgstr ""
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "地域"
 msgstr "Khu vực"
@@ -16252,6 +16415,10 @@ msgstr "Gói tạo hình ảnh"
 msgid "作者さんが FANZA で販売している作品です"
 msgstr "Tác phẩm tác giả này đang bán trên FANZA"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "年齢区分は投稿画面の「年齢制限（必須）」で選びます（R-15 は「全年齢（性的描写あり）」と表示されています）。投稿したあとも、作品の編集から変えられます。"
+msgstr ""
+
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "届いたコメントにはすべて返信しています"
 msgstr "Bạn đã trả lời tất cả các bình luận nhận được"
@@ -16266,6 +16433,10 @@ msgstr "Đã tải {1}/{0} hình ảnh (bạn có thể thêm các hình ảnh c
 msgctxt "prompt-keyword"
 msgid "学校屋上"
 msgstr "Sân thượng trường học"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-18の作品を見られるようにする（18歳以上）"
+msgstr ""
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "のこり"
@@ -17808,6 +17979,10 @@ msgstr "Seed"
 msgid "アイコン・ヘッダー・枠と、ユーザーページに出す紹介を編集します"
 msgstr "Chỉnh sửa ảnh đại diện, ảnh bìa, khung và lời giới thiệu trên trang người dùng của bạn"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "迷ったときの決め方"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推しランキングを見る"
 msgstr "Xem bảng xếp hạng ủng hộ"
@@ -18344,6 +18519,10 @@ msgstr "Thẻ của bạn cần xác thực bổ sung. Đang chuyển đến tra
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "例: 黒髪のロング、青い目、やさしい笑顔（日本語でOK）"
 msgstr "Ví dụ: tóc đen dài, mắt xanh, nụ cười dịu dàng (tiếng Nhật cũng được)"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "区分が内容に合っていない作品は、運営が区分を変えたり、非公開にしたりすることがあります（変えたときは通知でお知らせします）。"
+msgstr ""
 
 #: app/components/like-button.tsx
 #: app/components/work/dialog-like-button.tsx
@@ -19338,6 +19517,10 @@ msgstr "Quan điểm của ban quản lý Aipictors về việc đăng tác ph�
 msgid "イベント概要"
 msgstr "Tổng quan sự kiện"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-18で修正（モザイクなど）をしていないもの"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "ショートヘア"
@@ -19413,6 +19596,10 @@ msgstr "Đang kéo vali"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌の長さ"
 msgstr "Độ dài lưỡi"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "Aipictors の作品は、すべて 4 つの年齢区分のどれかに分かれています。区分は投稿するときに必ず選ぶもので、どれを選ぶかで「作品を見られる人」と「作品が出る場所」が変わります。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "1枚"
@@ -21296,6 +21483,7 @@ msgstr "Người dùng mới"
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "使い方ガイド"
 msgstr "Hướng dẫn sử dụng"
 
@@ -22605,6 +22793,10 @@ msgstr "Tên tiếng Anh (không bắt buộc)"
 msgid "お問い合わせページへ"
 msgstr "Đến trang liên hệ"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "残虐な暴力の描写"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "もっと作りたい方に"
 msgstr "Dành cho bạn muốn tạo thêm"
@@ -22650,6 +22842,10 @@ msgstr "Phí chuyển khoản"
 msgid "テスト通知を送る"
 msgstr "Gửi thông báo thử nghiệm"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "たとえば"
+msgstr ""
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "マージなどの派生モデル"
 #~ msgstr "Mô hình phái sinh như mô hình gộp"
@@ -22678,6 +22874,10 @@ msgstr "Không thể thích"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "購入する枚数"
 msgstr "Số lượng mua"
+
+#: app/components/rating-illustrations.tsx
+msgid "成人向け（18歳以上）の性的な作品"
+msgstr ""
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag.tsx
 msgctxt "Remove"
@@ -22863,6 +23063,10 @@ msgstr "Thanh toán"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ライト（月額480円）に変えるのはいかがですか？"
 msgstr "Bạn thấy sao về việc chuyển sang gói Lite (480 yên/tháng)?"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "R-15の作品も表示する"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "データの扱いが心配"
@@ -23701,6 +23905,10 @@ msgctxt "AI rated"
 msgid "AI評価"
 msgstr "Đánh giá AI"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性器に見える形のものが描かれた作品は、全年齢・R-15では投稿できません。"
+msgstr ""
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "退会（アカウント削除）したい"
 msgstr "Tôi muốn xóa tài khoản"
@@ -23777,6 +23985,10 @@ msgstr "Tạo bằng công cụ"
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgid "{shownMonthText}月まで"
 msgstr "Đến tháng {shownMonthText}"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "Aipictors の作品は 4 つの年齢区分に分かれています。どの区分の作品を一覧に出すかを選べます。"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -24420,6 +24632,10 @@ msgstr "Các tác phẩm có nhiều lượt thích nhất mọi thời đại"
 msgid "正方形で並べる"
 msgstr "Lưới vuông"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ふだんの表示（全年齢）のすべての一覧"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -24626,6 +24842,10 @@ msgstr "Tạo (tổng số)"
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "「{0}」を選択"
 msgstr "Chọn “{0}”"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "ヘッダーの「全年齢／R18」で「R18」に切り替えて、成人向けの作品を見られるようになります。R-18の作品がふだんの表示に混ざることはありません。"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込予定"
@@ -24956,6 +25176,10 @@ msgstr "Tối đa 4 ảnh với gói Lite trở lên"
 msgid "吹き出しを消す"
 msgstr "Xóa khung thoại"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "アイコンやデフォルメのイラスト"
+msgstr ""
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "まだ集計がありません"
 msgstr "Chưa có bảng xếp hạng"
@@ -24997,6 +25221,10 @@ msgstr "Vì không đủ xu miễn phí, lần tạo này sẽ dùng {0} xu prem
 msgctxt "pieces"
 msgid "枚"
 msgstr "ảnh"
+
+#: app/routes/($lang)._main.help._index/components/help-article.tsx
+msgid "区分ごとの中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
+msgstr ""
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "ログインする"
@@ -25368,6 +25596,10 @@ msgstr "Bạn không có quyền truy cập trang này."
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "条件に一致する企画は見つかりませんでした。別のキーワードや状態でお試しください。"
 msgstr "Không tìm thấy sự kiện nào phù hợp với bộ lọc. Hãy thử một từ khóa hoặc trạng thái khác."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "18歳以上で、設定でR-18を見られるようにした人"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "この設定で生成する"
@@ -25798,6 +26030,10 @@ msgstr "Mô hình được ghi trên các tác phẩm đã đăng"
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランに加入すると、1回の生成で{imagesPerRequest}枚（無料は1枚）。毎日のフリーコインも最大{dailyFreeCoins}コインに増えて、1日最大{dailyImages}枚まで生成できます。広告なしで、もっと気軽に創作を楽しめます。"
 msgstr "Khi tham gia gói, mỗi lần tạo được {imagesPerRequest} ảnh (miễn phí chỉ 1 ảnh). Xu miễn phí mỗi ngày sẽ tăng lên tối đa {dailyFreeCoins} xu, giúp bạn tạo tối đa {dailyImages} ảnh một ngày. Không quảng cáo, tận hưởng việc sáng tạo thoải mái hơn."
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "切り替えボタン（この端末）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "今日もっと作りたい日は、コインを足して続けられます。"
@@ -26231,6 +26467,7 @@ msgid "無料と比べるプラン"
 msgstr "So sánh các gói với Gói miễn phí"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "コミュニティガイドライン"
 msgstr "Hướng dẫn cộng đồng"
 
@@ -27135,6 +27372,10 @@ msgstr "Cách giữ bố cục"
 msgid "リクエスト中..."
 msgstr "Đang yêu cầu..."
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "どれにも当てはまらない →"
+msgstr ""
+
 #: app/components/image-filter-panel.tsx
 msgid "高度な画像フィルター"
 msgstr "Bộ lọc hình ảnh nâng cao"
@@ -27289,6 +27530,10 @@ msgstr "Âm thanh"
 msgid "AIイラストを、"
 msgstr "Cùng ảnh AI,"
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15の作品を隠しました"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "吹き出しを隠す"
 msgstr "Ẩn khung thoại"
@@ -27315,6 +27560,10 @@ msgstr "Kéo thả vào đây"
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回のクリックで{0}枚まとめて生成。1日最大{1}枚まで生成できます。"
 msgstr "Tạo cùng lúc {0} ảnh chỉ với một cú nhấp chuột. Có thể tạo tối đa {1} ảnh mỗi ngày."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "肌の露出が多い衣装"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -27390,6 +27639,10 @@ msgstr "Góc đăng ảnh AI và hình ảnh AI gợi cảm dành cho người t
 msgctxt "gacha-prize"
 msgid "虹色のふちと紙吹雪、右下にふたりのぴくたーちゃん"
 msgstr "Viền cầu vồng với pháo giấy, hai Pictor-chan ở góc dưới bên phải"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "見る区分を選ぶには"
+msgstr ""
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "{remainingCount, plural, other {・ほかに {remainingCount} 件}}"
@@ -27666,8 +27919,8 @@ msgid "カラーフィルター"
 msgstr "Bộ lọc màu"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
-msgid "(通常モード時)R15作品を表示する"
-msgstr "Hiển thị tác phẩm R15 (ở chế độ thường)"
+#~ msgid "(通常モード時)R15作品を表示する"
+#~ msgstr "Hiển thị tác phẩm R15 (ở chế độ thường)"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定。いちばん豪華な枠です"
@@ -28538,6 +28791,10 @@ msgstr "Xoa đầu"
 msgid "絵柄・テイストでさがす（R18）"
 msgstr "Tìm kiếm theo phong cách nghệ thuật (R18)"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "児童ポルノと誤認されるおそれのあるもの。特に、リアルな作風で18歳未満に見える人物の性的な表現"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "フロアライト"
 msgstr "Đèn sàn"
@@ -28545,6 +28802,10 @@ msgstr "Đèn sàn"
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートしたユーザのコメントを表示する"
 msgstr "Hiển thị bình luận của người dùng đã tắt tiếng"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "だれでも（ログインしていない人も）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -28763,6 +29024,10 @@ msgstr "Không thể tải hình ảnh. Vui lòng thử lại"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "まだ登録していません。上から好きなタグを追加してみましょう"
 msgstr "Chưa có thẻ nào. Hãy thử thêm thẻ bạn thích ở phía trên."
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "リアルな作風の性的な表現で、制服・ランドセルなど学生の服装や持ち物、学校の背景などを含むもの"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/reference-generation-button.tsx
 msgid "参照生成"
@@ -29726,6 +29991,10 @@ msgstr "Bắt đầu ngay thôi♪"
 msgid "推しで受け取ったフリーコイン"
 msgstr "Xu miễn phí nhận được từ ủng hộ"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "関連するページ"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "R-15"
 msgstr "R-15"
@@ -29811,6 +30080,10 @@ msgstr "Tự viết (tối đa 16 ký tự)"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "テイスト"
 msgstr "Phong cách"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "出る場所"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "今月のモデル枠"
@@ -30400,6 +30673,10 @@ msgctxt "meta"
 msgid "AI小説の一覧"
 msgstr "Danh sách truyện AI"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "流血・損壊・残虐など、強いグロテスク表現がある？"
+msgstr ""
+
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "アイコンはそのお題を提案した人です。7日後までのお題が見られます。"
 msgstr "Biểu tượng hiển thị người đề xuất chủ đề. Bạn có thể xem chủ đề của 7 ngày tới."
@@ -30850,6 +31127,10 @@ msgstr "Không thể phân tích hình ảnh"
 msgid "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
 msgstr "Thông tin này được lấy từ dịch vụ cung cấp thông tin địa chỉ IP bên ngoài. Thông tin không chứa dữ liệu nhận dạng cá nhân và sẽ không được lưu bên ngoài màn hình này."
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "迷ったら、より厳しい区分を選んでください（全年齢かR-15かで迷ったらR-15、R-18かR-18Gかで迷ったらR-18G）。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "房を足す"
 msgstr "Thêm tóc mái"
@@ -30881,6 +31162,10 @@ msgstr "Bạn có thể sử dụng trực tiếp LoRA và checkpoint do mọi n
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
 msgstr "Mô hình đã sử dụng"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "流血・損壊・残虐など、強いグロテスク表現を含む作品"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -31926,6 +32211,10 @@ msgstr "{textCount} mục từ tiêu đề và mô tả"
 msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
 msgstr "Ví dụ: chú mèo đi dạo trên bãi biển lúc hoàng hôn, phong cách anime"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "年齢区分ガイド"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "<0>有料リクエスト規約</0>に同意します"
@@ -32115,6 +32404,10 @@ msgstr "Thích, bình luận và đăng tác phẩm"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 msgstr "Xu miễn phí bạn nhận mỗi ngày từ gói có thể dùng để ủng hộ, gacha, khung ảnh đại diện và đặt hàng. Hãy dùng hết trong ngày để không bị lãng phí."
+
+#: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
+msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
+msgstr ""
 
 #: app/routes/($lang).events.posts._index/route.tsx
 msgid "条件に一致するイベントは見つかりませんでした。別のキーワードや状態でお試しください。"
@@ -32490,6 +32783,7 @@ msgstr "Chọn tác phẩm"
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 #: app/routes/($lang)._main.generation.terms/route.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.terms/route.tsx
 #: app/routes/($lang).app._index/components/app-footer.tsx
 #: app/routes/($lang).generation._index/components/generation-form-footer.tsx
@@ -32792,6 +33086,10 @@ msgstr "Chọn mô hình"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てられませんでした"
 msgstr "Không thể tạo chủ đề"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "ヘッダーで「R18」に切り替えたときの一覧だけ。全年齢のページには出ません"
+msgstr ""
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"
@@ -33102,6 +33400,10 @@ msgstr "Bỏ thích"
 msgid "検索する言葉"
 msgstr "Từ khóa tìm kiếm"
 
+#: app/components/rating-illustrations.tsx
+msgid "R18 には切り替えられません"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "参加タグを入力してください"
 msgstr "Nhập thẻ tham gia"
@@ -33277,6 +33579,10 @@ msgstr "Các bình luận bạn đã đăng và các bình luận về tác ph�
 msgid "プラン限定"
 msgstr "Độc quyền cho gói"
 
+#: app/components/rating-illustrations.tsx
+msgid "水着・下着・露出の多い衣装など、軽い性的表現"
+msgstr ""
+
 #: app/components/home-footer.tsx
 msgid "タグをさがす"
 msgstr "Duyệt thẻ"
@@ -33370,6 +33676,10 @@ msgstr "Ăn mừng mở khóa trên server"
 #: app/utils/pictor-chan-lines.ts
 msgid "公開をやめた作品や、移動したページかもしれません。検索で探してみましょう！"
 msgstr "Có thể là tác phẩm đã bị gỡ hoặc trang đã chuyển đi. Hãy thử tìm kiếm!"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "設定を開く"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "カメラの写真が通らない、登録の画面に進めないなどで、どうしても登録できない場合は、運営が個別に振り込みます。換金したいときに、お問い合わせからご連絡ください。"
@@ -33480,6 +33790,10 @@ msgstr "Ẩn"
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
 msgstr "Nhà sáng tạo này không nhận ủng hộ bằng xu premium. Bạn có thể ủng hộ bằng xu miễn phí"
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "性的な行為や、胸・陰部などの露出がある？"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
 msgid "利用可能なシリーズがありません"
@@ -34577,6 +34891,10 @@ msgstr "Từ kích hoạt<0>Tùy chọn, cách nhau bằng dấu phẩy</0>"
 msgid "削除に失敗しました"
 msgstr "Xóa thất bại"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "見られる人"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "対象年齢"
@@ -34853,6 +35171,10 @@ msgstr "Cảm ơn bạn luôn đồng hành! Chúng tôi đã gửi tặng bạn
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを読み込めませんでした"
 msgstr "Không thể đọc tệp"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "この端末のこのブラウザだけの設定です。切り替えるとすぐに反映されます（保存は要りません）。"
+msgstr ""
 
 #: app/components/paint-canvas.tsx
 msgid "ブラシの色を選択"
@@ -36238,6 +36560,10 @@ msgstr "Số dư xu premium: {0}"
 msgid "時間をおいて開き直してください"
 msgstr "Vui lòng đợi một lát rồi tải lại trang"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "排泄などの過激な描写"
+msgstr ""
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "活動期間: 指定なし"
 msgstr "Thời gian hoạt động: Bất kỳ"
@@ -36719,6 +37045,10 @@ msgstr "Hãy tiếp tục tận hưởng Aipictors nhé! 🎊"
 msgid "じゃがいもを落としてしまいました！拾っているあいだ、少しだけ待ってくださいね。"
 msgstr "Tôi làm rơi khoai tây rồi! Vui lòng đợi một chút trong khi tôi nhặt chúng lên nhé."
 
+#: app/components/viewer-rating-toggle.tsx
+msgid "R-15の作品を表示します"
+msgstr ""
+
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "受け取りの設定（拒否）"
 msgstr "Cài đặt nhận (từ chối)"
@@ -36816,6 +37146,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Xem và quản lý các tác phẩm bạn đã thích"
 
+#: app/components/rating-illustrations.tsx
+msgctxt "New"
+msgid "新着"
+msgstr ""
+
 #: app/components/coin-help-content.tsx
 msgid "詳しい画面"
 msgstr "Trang chi tiết"
@@ -36877,6 +37212,7 @@ msgstr "Ăn mừng bằng tác phẩm kỷ niệm"
 
 #: app/components/requests/request-showcase.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "Không"
@@ -37428,6 +37764,10 @@ msgctxt "{0} works"
 msgid "{0}件"
 msgstr "{0} tác phẩm"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "18歳以上で、設定でR-18Gを表示するようにした人"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このイベントを編集する権限がありません"
@@ -37685,6 +38025,10 @@ msgstr "Cập nhật bài đăng thất bại"
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "今月、特典の対象になった紹介: {0} / {1} 人"
 msgstr "Lượt giới thiệu nhận thưởng trong tháng này: {0} / {1} người"
+
+#: app/components/rating-illustrations.tsx
+msgid "いまの設定だと、一覧にはこう出ます"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインの期限と、使われる順番は？"
@@ -39365,6 +39709,10 @@ msgstr "Thành tích của {name} Lv.{level} ({unlockedCount}/{totalCount})"
 msgid "過去のお題"
 msgstr "Chủ đề trước đây"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "上から順に確かめて、最初に「はい」になった区分を選んでください。"
+msgstr ""
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "このメッセージについて AI に聞く"
 msgstr "Hỏi AI về tin nhắn này"
@@ -39561,6 +39909,10 @@ msgstr "Lật ngang"
 msgid "Gemini をフリーコインで作れる枚数（週）"
 msgstr "Số ảnh Gemini tạo bằng xu miễn phí mỗi tuần"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "胸・陰部の露出（性器などは修正が必須）"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "全画面を閉じる"
 msgstr "Thoát toàn màn hình"
@@ -39722,6 +40074,7 @@ msgstr "Làm thế nào để hủy gói và làm sao biết đã hủy thành c
 msgid "ログインして提案する"
 msgstr "Đăng nhập để đề xuất"
 
+#: app/components/rating-illustrations.tsx
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgctxt "Display"
 msgid "表示"
@@ -40610,6 +40963,10 @@ msgstr "Thẻ của bạn"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推された"
 msgstr "Tổng ủng hộ đã nhận"
+
+#: app/components/viewer-rating-toggle.tsx
+msgid "R18Gの作品を隠しました"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライをリクエストしました"
@@ -41632,6 +41989,10 @@ msgstr "Tạo hình ảnh (Gemini Nano Banana 2)"
 msgid "18歳以上の方向けの、成人向けのAI小説を読めます。"
 msgstr "Đọc truyện AI dành cho người lớn (từ 18 tuổi trở lên)."
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "迷ったら、より厳しい区分を選んでください。"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "Bạn có thể xác minh bằng Google hoặc LINE. Nếu gặp sự cố, vui lòng liên hệ bộ phận hỗ trợ."
@@ -42182,6 +42543,7 @@ msgstr "Dung lượng đăng ký mô hình tháng này"
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.guides._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
+#: app/routes/($lang)._main.help.ratings/route.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
@@ -42476,6 +42838,10 @@ msgstr "Kích thước"
 msgid "リクエストとプラン"
 msgstr "Đặt hàng & Gói"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "どの区分でも投稿できないもの"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "開催期間は1か月以内に設定してください"
@@ -42526,6 +42892,14 @@ msgstr "30 ngày kể từ ngày nhận (lên đến 300 ảnh một ngày)"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "全年齢の作品が見つからないため、R18作品を表示しています。"
 msgstr "Không tìm thấy tác phẩm dành cho mọi lứa tuổi nên các tác phẩm R18 đang được hiển thị."
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "新着・おすすめなどの一覧の上に出るボタンです。押すとその場でR-15（R18の表示ではR-18G）の作品を出したり隠したりできます。オフにするとボタンを出さず、いつも上の「一覧に出す作品」の設定どおりに表示します。"
+msgstr ""
+
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "R-18では、性器・性器を連想させる部位・結合部位を、拡大しても形が分からないように修正（モザイク・黒塗りなど）してください。薄いぼかし・半透明・小さすぎる修正や、AIが自動で入れた不十分な修正は、修正と認められないことがあります。"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42672,6 +43046,11 @@ msgstr "Gothic bo tròn"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "この種類の履歴はありません"
 msgstr "Không có lịch sử loại này"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsの年齢区分（全年齢・R-15・R-18・R-18G）ごとの内容の目安、作品が出る場所と見られる人、迷ったときの決め方、投稿するときに気をつけることをまとめました。"
+msgstr ""
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
@@ -43289,6 +43668,10 @@ msgctxt "prompt-keyword"
 msgid "男の子"
 msgstr "Bé trai"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "きわどい・セクシーなポーズ"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "FANZA の販売ページは https:// から始まる URL で入力してください。"
@@ -43580,6 +43963,10 @@ msgstr "Tác phẩm theo thẻ"
 msgid "PNG情報の取得と反映処理をいたしました、画像の種類によっては取得できていない場合があります"
 msgstr "Đã lấy và áp dụng thông tin PNG, tùy thuộc vào loại hình ảnh mà có thể không lấy được"
 
+#: app/routes/($lang)._main.help.ratings/route.tsx
+msgid "はい →"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "画像ファイルではありません"
@@ -43762,6 +44149,10 @@ msgstr "Thẻ tên nhân vật và tác phẩm anime, game (số lượng trong 
 msgid "通常は閉じています。参加したい企画があるときだけ表示してください。"
 msgstr "Mặc định bị ẩn. Chỉ mở khi bạn muốn tham gia sự kiện do người dùng tạo."
 
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "「R18」に切り替えたときに、流血・損壊などの強いグロテスク表現があるR-18Gの作品も一覧に出します。"
+msgstr ""
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "レモンソーダ"
@@ -43853,6 +44244,11 @@ msgstr "Gói của bạn sẽ tạm dừng 1 tháng kể từ {pausedFrom}. Tự
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "透明にする色との近さ（色の差）の許容範囲です。0は完全一致のみ、上げるほど近い色も透明になります。"
 msgstr "Phạm vi cho phép về độ gần (độ lệch màu) so với màu cần làm trong suốt. 0 là khớp hoàn toàn, mức càng cao thì các màu gần giống cũng sẽ trở nên trong suốt."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
+msgstr ""
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "{year}年の{seasonName}"
@@ -44121,6 +44517,10 @@ msgstr "Dịch vụ tạo ảnh hoạt động theo nguyên tắc nỗ lực t�
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "いいねを取り消す"
 msgstr "Bỏ thích"
+
+#: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
+msgid "上の「R-18の作品を見られるようにする」をオンにすると選べます。"
+msgstr ""
 
 #: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
@@ -44450,6 +44850,10 @@ msgstr "Đã xoá"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいね・フォロー・コメント・通知と、閲覧数の数え方"
 msgstr "Lượt thích, theo dõi, bình luận, thông báo và cách tính lượt xem"
+
+#: app/components/rating-illustrations.tsx
+msgid "出ない"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "{imagesPerRequest, plural, other {1回の生成で{imagesPerRequest}枚}}"

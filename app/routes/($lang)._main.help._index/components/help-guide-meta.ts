@@ -5,7 +5,7 @@ import type { HelpText } from "~/routes/($lang)._main.help._index/components/hel
  * ヘルプの中身を最後に変えた日。サイトマップの lastmod に使う
  * （ビルド日時にすると毎デプロイで変わり、検索や AI Search が全ページを読み直すので、文を変えたときだけ手で上げる）
  */
-export const HELP_UPDATED_AT = "2026-11-28"
+export const HELP_UPDATED_AT = "2026-12-07"
 
 /** Discord（ヘルプ・お問い合わせで案内している招待） */
 export const HELP_DISCORD_URL = "https://discord.gg/7jA2MmtvtR"
@@ -29,6 +29,11 @@ export const HELP_RECENT_CHANGES: Array<{
   text: HelpText
   to?: string
 }> = [
+  {
+    date: "2026-12-07",
+    text: msg`年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること`,
+    to: "/help/ratings",
+  },
   {
     date: "2026-11-28",
     text: msg`トップの「クリエイターの宣伝」を「おすすめ作品」の一覧に。宣伝した作品は一覧の先頭に PR の印付きで表示し、残りは宣伝ではないおすすめ作品（PR の印なし）で埋めて空きマスを出さない`,

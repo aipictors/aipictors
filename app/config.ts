@@ -860,6 +860,18 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: true,
   },
+  HELP_RATINGS: {
+    title: msg({
+      message: "年齢区分（全年齢・R-15・R-18・R-18G）ガイド",
+      context: "meta",
+    }),
+    description: msg({
+      message:
+        "Aipictorsの年齢区分（全年齢・R-15・R-18・R-18G）ごとの内容の目安、作品が出る場所と見られる人、迷ったときの決め方、投稿するときに気をつけることをまとめました。",
+      context: "meta",
+    }),
+    isIndex: true,
+  },
   HELP: {
     title: msg({
       message:
@@ -1224,7 +1236,10 @@ export const META: { [key: string]: MetaData } = {
     isIndex: true,
   },
   VIDEO_GENERATION: {
-    title: msg({ message: "AI動画生成（画像から・文章から）", context: "meta" }),
+    title: msg({
+      message: "AI動画生成（画像から・文章から）",
+      context: "meta",
+    }),
     description: msg({
       message:
         "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。",

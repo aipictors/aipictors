@@ -1,35 +1,35 @@
-import { useLingui } from "@lingui/react/macro"
-import { getJstDate } from "~/utils/jst-date"
-import { getRenderNow } from "~/utils/render-now"
-import { useContext, useEffect, useMemo, useState } from "react"
-import { useSearchParams } from "@remix-run/react"
-import { Link, useNavigate } from "~/lib/app/locale-router"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
+import { useSearchParams } from "@remix-run/react"
 import type { FragmentOf } from "gql.tada"
 import { CalendarDaysIcon, ImagePlusIcon, LayoutGridIcon } from "lucide-react"
+import { useContext, useEffect, useMemo, useState } from "react"
 import { ResponsivePagination } from "~/components/responsive-pagination"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
-import { Tabs, TabsList, TabsTrigger, TabsContent } from "~/components/ui/tabs"
-import { AuthContext } from "~/contexts/auth-context"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "~/components/ui/tabs"
 import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
-import { useViewerRatings } from "~/hooks/use-viewer-ratings"
-import { filterWorksByRatings } from "~/utils/viewer-ratings"
-import {
-  type ThemeListItemFragment,
-  ThemeList,
-} from "~/routes/($lang)._main.themes._index/components/theme-list"
-import {
-  themeWorksQuery,
-  type ThemeWorkFragment,
-} from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
+import { AuthContext } from "~/contexts/auth-context"
 import { useUpdateQueryParams } from "~/hooks/use-update-query-params"
+import { useViewerRatings } from "~/hooks/use-viewer-ratings"
+import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { ThemeHero } from "~/routes/($lang)._main.themes._index/components/theme-hero"
-import { ThemeWeekStrip } from "~/routes/($lang)._main.themes._index/components/theme-week-strip"
+import {
+  ThemeList,
+  type ThemeListItemFragment,
+} from "~/routes/($lang)._main.themes._index/components/theme-list"
 import { ThemeProposalCta } from "~/routes/($lang)._main.themes._index/components/theme-proposal-cta"
+import { ThemeWeekStrip } from "~/routes/($lang)._main.themes._index/components/theme-week-strip"
 import { UserHostedThemesSection } from "~/routes/($lang)._main.themes._index/components/user-hosted-themes-section"
+import {
+  type ThemeWorkFragment,
+  themeWorksQuery,
+} from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
+import { getJstDate } from "~/utils/jst-date"
+import { getRenderNow } from "~/utils/render-now"
+import { filterWorksByRatings } from "~/utils/viewer-ratings"
 
 type RecentThemeProposal = {
   id: string
@@ -200,7 +200,7 @@ export function ThemeContainer(props: Props) {
           <h1 className="font-bold text-2xl">{t`お題`}</h1>
           <div
             role="group"
-            aria-label={t({ message: `年齢区分`, context: "Rating" })}
+            aria-label={t({ message: "年齢区分", context: "Rating" })}
             className="inline-flex shrink-0 rounded-full border bg-muted/50 p-1"
           >
             <Link
@@ -288,11 +288,14 @@ export function ThemeContainer(props: Props) {
           </TabsList>
           <div className="flex flex-wrap items-center gap-2">
             {tab === "list" && (
-              <ViewerRatingToggle mode={isSensitive ? "sensitive" : "normal"} />
+              <ViewerRatingToggle
+                mode={isSensitive ? "sensitive" : "normal"}
+                divider="end"
+              />
             )}
             <Input
               type="date"
-              aria-label={t({ message: `日付を選ぶ`, context: "Pick a date" })}
+              aria-label={t({ message: "日付を選ぶ", context: "Pick a date" })}
               value={date}
               max={toInputDate(lastDay)}
               onChange={handleDateChange}

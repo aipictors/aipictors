@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { gql, useLazyQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useNavigation } from "@remix-run/react"
 import {
   ChevronDownIcon,
@@ -9,6 +9,7 @@ import {
   MenuIcon,
 } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
+import { LocaleSwitcherButton } from "~/components/locale-switcher"
 import { PlanLogoBadge } from "~/components/plan-logo-badge"
 import {
   SidebarNavigationButton,
@@ -21,7 +22,6 @@ import { useSidebar } from "~/contexts/sidebar-context"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link } from "~/lib/app/locale-router"
-import { LocaleSwitcherButton } from "~/components/locale-switcher"
 import { cn } from "~/lib/utils"
 import { getHomeNavigationSections } from "~/routes/($lang)._main._index/components/home-navigation-sections"
 import {
@@ -48,7 +48,8 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
   const location = useLocation()
   const { t: tl, i18n } = useLingui()
   const { sidebarState, toggleSidebar, minimizeSidebar } = useSidebar()
-  const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false)
+  // 「その他」（お知らせ・使い方ガイドなど）は最初から開いておく（閉じていると使い方ガイドが見つからない）
+  const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(true)
   const plusStatus = usePlusStatus()
   const liteOffer = useLiteOffer().offer
   const isPlusNavVisible =
@@ -262,7 +263,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
                   {tl`お問い合わせ`}
                 </Link>
                 <Link className="hover:text-foreground" to="/terms">
-                  {tl({ message: `利用規約`, context: "Terms" })}
+                  {tl({ message: "利用規約", context: "Terms" })}
                 </Link>
                 <Link className="hover:text-foreground" to="/privacy">
                   {tl`プライバシーポリシー`}

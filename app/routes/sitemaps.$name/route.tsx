@@ -30,10 +30,10 @@ import {
   withEdgeCache,
   xmlResponse,
 } from "~/lib/server/sitemap.server"
+import { STYLE_PRESETS } from "~/lib/style-presets/style-presets"
 import { HELP_UPDATED_AT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
 import { HELP_SECTIONS } from "~/routes/($lang)._main.help._index/components/help-sections"
 import { getIndexedWorkLocales } from "~/utils/content-locale-index"
-import { STYLE_PRESETS } from "~/lib/style-presets/style-presets"
 import { isIndexableSensitiveWork } from "~/utils/sensitive-tag-filter"
 
 /** よく見られる固定ページ */
@@ -110,6 +110,7 @@ const AGENT_SEARCH_PAGES: { path: string; lastmod: string }[] = [
     path: `/help/${section.id}`,
     lastmod: HELP_UPDATED_AT,
   })),
+  { path: "/help/ratings", lastmod: HELP_UPDATED_AT },
   { path: "/help/withdrawal", lastmod: HELP_UPDATED_AT },
   ...LEGAL_PAGES.map((page) => ({ path: page.path, lastmod: page.updatedAt })),
   // 次の 3 ページはそのページの中身を変えたら日付を上げる

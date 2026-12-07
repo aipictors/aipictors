@@ -139,7 +139,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       {
         to: "/posts",
-        label: msg({ message: `作品を見る`, context: "Browse works" }),
+        label: msg({ message: "作品を見る", context: "Browse works" }),
       },
       {
         to: "/settings/profile",
@@ -170,7 +170,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     id: "posting",
     group: "share",
     emoji: "🖼️",
-    title: msg({ message: `作品を投稿する`, context: "Posting your work" }),
+    title: msg({ message: "作品を投稿する", context: "Posting your work" }),
     summary: msg`画像・小説・動画の投稿、年齢区分、予約投稿、編集とシリーズ`,
     mangaTitle: msg`はじめての投稿`,
     lead: msg`画像のほか、小説・コラム・動画も投稿できます。タグと年齢区分を正しく付けると、見てほしい人に届きやすくなります。`,
@@ -225,6 +225,10 @@ export const HELP_SECTIONS: HelpSection[] = [
       msg`見てほしい作品は「宣伝枠」でトップの「おすすめ作品」の先頭に出せます（下の「宣伝枠」を見てください）。`,
     ],
     links: [
+      {
+        to: "/help/ratings",
+        label: msg`年齢区分ガイド（全年齢・R-15・R-18・R-18G）`,
+      },
       { to: "/new/image", label: msg`画像を投稿` },
       {
         to: "/new/text",
@@ -232,7 +236,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         to: "/promotion",
-        label: msg({ message: `宣伝枠について`, context: "About promotion" }),
+        label: msg({ message: "宣伝枠について", context: "About promotion" }),
       },
       { to: "/guideline", label: msg`ガイドライン` },
     ],
@@ -317,7 +321,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         to: "/promotion",
-        label: msg({ message: `宣伝枠について`, context: "About promotion" }),
+        label: msg({ message: "宣伝枠について", context: "About promotion" }),
       },
     ],
     faqs: [
@@ -385,7 +389,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       { to: "/search", label: msg`検索` },
       { to: "/rankings", label: msg`ランキング` },
-      { to: "/tags", label: msg({ message: `タグ一覧`, context: "Tags" }) },
+      { to: "/tags", label: msg({ message: "タグ一覧", context: "Tags" }) },
     ],
     faqs: [],
   },
@@ -446,11 +450,11 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       {
         to: "/generation",
-        label: msg({ message: `生成してみる`, context: "Start generating" }),
+        label: msg({ message: "生成してみる", context: "Start generating" }),
       },
       {
         to: "/guides",
-        label: msg({ message: `作り方ガイド`, context: "How-to guides" }),
+        label: msg({ message: "作り方ガイド", context: "How-to guides" }),
       },
       {
         to: "/generation/terms",
@@ -542,12 +546,12 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         to: "/coin-rankings",
-        label: msg({ message: `推しランキング`, context: "Support rankings" }),
+        label: msg({ message: "推しランキング", context: "Support rankings" }),
       },
       {
         to: "/premium-coins/policy",
         label: msg({
-          message: `プレミアムコイン規約`,
+          message: "プレミアムコイン規約",
           context: "Premium coin terms",
         }),
       },
@@ -557,7 +561,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         to: "/settings/oshi-display",
-        label: msg({ message: `推しの表示`, context: "Support display" }),
+        label: msg({ message: "推しの表示", context: "Support display" }),
       },
     ],
     faqs: [
@@ -635,7 +639,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       {
         to: "/settings/creator-rewards",
-        label: msg({ message: `収益の受け取り`, context: "Creator rewards" }),
+        label: msg({ message: "収益の受け取り", context: "Creator rewards" }),
       },
       {
         to: "/creator-rewards/terms",
@@ -653,7 +657,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         q: msg({
-          message: `口座の情報は安全ですか？`,
+          message: "口座の情報は安全ですか？",
           context: "Is my bank information safe?",
         }),
         a: msg`口座や本人確認の情報は、送金サービスの Stripe が管理します。Aipictors は口座番号を保存しません。`,
@@ -669,7 +673,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     group: "support",
     emoji: "✉️",
     isNew: true,
-    title: msg({ message: `有料リクエスト`, context: "Paid requests" }),
+    title: msg({ message: "有料リクエスト", context: "Paid requests" }),
     summary: msg`コインでイラストを依頼する・受ける流れと期限`,
     mangaTitle: msg`描いてほしいを頼もう`,
     lead: msg`好きなクリエイターに、コインでイラストを依頼できます。コインは取引が終わるまで Aipictors が預かるので、依頼する側も受ける側も安心です。`,
@@ -720,7 +724,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       {
         to: "/requests",
-        label: msg({ message: `プランを探す`, context: "Browse plans" }),
+        label: msg({ message: "プランを探す", context: "Browse plans" }),
       },
       {
         to: "/requests/my-plans",
@@ -728,7 +732,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       },
       {
         to: "/requests/terms",
-        label: msg({ message: `有料リクエスト規約`, context: "Request terms" }),
+        label: msg({ message: "有料リクエスト規約", context: "Request terms" }),
       },
     ],
     faqs: [
@@ -743,7 +747,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     group: "support",
     emoji: "📣",
     isNew: true,
-    title: msg({ message: `宣伝枠`, context: "Promotion slots" }),
+    title: msg({ message: "宣伝枠", context: "Promotion slots" }),
     summary: msg`作品をホームに 7 日間大きく出す方法（プラン特典 / コイン）`,
     mangaTitle: msg`作品をホームで宣伝！`,
     lead: msg`宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。`,
@@ -875,7 +879,7 @@ export const HELP_SECTIONS: HelpSection[] = [
       {
         to: "/premium-coins/policy",
         label: msg({
-          message: `プレミアムコイン規約`,
+          message: "プレミアムコイン規約",
           context: "Premium coin terms",
         }),
       },
@@ -940,7 +944,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       {
         to: "/events",
-        label: msg({ message: `イベント一覧`, context: "Events" }),
+        label: msg({ message: "イベント一覧", context: "Events" }),
       },
       {
         to: "/events/new",
@@ -960,7 +964,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     group: "more",
     emoji: "💬",
     isNew: true,
-    title: msg({ message: `スタンプ`, context: "Stickers" }),
+    title: msg({ message: "スタンプ", context: "Stickers" }),
     summary: msg`自分の絵からスタンプを作る・保存する・固定する`,
     mangaTitle: msg`スタンプで伝えよう`,
     lead: msg`コメントに送れるスタンプは、自分の絵から作ったり、ほかの人のスタンプを保存したりできます。最初から使えるスタンプも新しくなりました。`,
@@ -1003,7 +1007,7 @@ export const HELP_SECTIONS: HelpSection[] = [
     links: [
       {
         to: "/stickers",
-        label: msg({ message: `スタンプ広場`, context: "Sticker gallery" }),
+        label: msg({ message: "スタンプ広場", context: "Sticker gallery" }),
       },
       {
         to: "/settings/sticker",

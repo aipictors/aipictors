@@ -18,6 +18,7 @@ import {
   InfoIcon,
   LibraryBigIcon,
   LightbulbIcon,
+  type LucideIcon,
   NewspaperIcon,
   PaletteIcon,
   RocketIcon,
@@ -29,7 +30,6 @@ import {
   TagIcon,
   UsersIcon,
   WandSparklesIcon,
-  type LucideIcon,
 } from "lucide-react"
 import type { LiteOffer } from "~/hooks/use-lite-offer"
 import type { PlusStatus } from "~/hooks/use-plus-status"
@@ -55,7 +55,7 @@ type HomeNavigationSection = {
   /** 見出し（なければ見出しなし） */
   title?: MessageDescriptor
   items: HomeNavigationItem[]
-  /** 「もっと見る」で開く */
+  /** 見出しを押して閉じられる（最初は開いている） */
   isCollapsible?: boolean
 }
 

@@ -38,6 +38,10 @@ type Result = {
    * 一覧の上のボタンで R18G を一時的に隠しているか（この端末に記憶）
    */
   isR18gHidden: boolean
+  /**
+   * 一覧の上の「R-15」「R18G」ボタンを出すか（設定 > 年齢制限。この端末に記憶）
+   */
+  isRatingToggleVisible: boolean
 }
 
 const ANONYMOUS_R18G_KEY = "showR18G"
@@ -119,6 +123,18 @@ export function setR18gHidden(isHidden: boolean): void {
   writeFlag(HIDE_R18G_KEY, isHidden)
 }
 
+const HIDE_RATING_TOGGLE_KEY = "aipictors:hide-rating-toggle"
+
+const readRatingToggleVisible = () => !readFlag(HIDE_RATING_TOGGLE_KEY)
+
+/**
+ * 設定 > 年齢制限の「作品一覧に R-15・R18G ボタンを表示する」（この端末に記憶）
+ * 出さないときは、ボタンで隠していた区分も設定どおりに戻す（ボタンがないと戻せなくなるため）
+ */
+export function setRatingToggleVisible(isVisible: boolean): void {
+  writeFlag(HIDE_RATING_TOGGLE_KEY, !isVisible)
+}
+
 const PREFERENCE_RATING_KEY = "aipictors:preference-rating"
 
 type CachedPreference = {
@@ -155,17 +171,27 @@ export function useViewerRatings(): Result {
     () => false,
   )
 
-  const isR15Hidden = useSyncExternalStore(
+  const isRatingToggleVisible = useSyncExternalStore(
+    subscribeHiddenRatings,
+    readRatingToggleVisible,
+    () => true,
+  )
+
+  const isR15HiddenByButton = useSyncExternalStore(
     subscribeHiddenRatings,
     readHideR15,
     () => false,
   )
 
-  const isR18gHidden = useSyncExternalStore(
+  const isR18gHiddenByButton = useSyncExternalStore(
     subscribeHiddenRatings,
     readHideR18g,
     () => false,
   )
+
+  // ボタンを出さない設定のときは、ボタンで隠した区分も設定どおりに出す
+  const isR15Hidden = isRatingToggleVisible && isR15HiddenByButton
+  const isR18gHidden = isRatingToggleVisible && isR18gHiddenByButton
 
   const isLoggedIn = authContext.isLoggedIn
 
@@ -237,6 +263,7 @@ export function useViewerRatings(): Result {
     canShowR18g: allowedSensitiveRatings.includes("R18G"),
     isR15Hidden,
     isR18gHidden,
+    isRatingToggleVisible,
   }
 }
 
