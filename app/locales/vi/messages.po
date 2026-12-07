@@ -14321,6 +14321,10 @@ msgstr "Nhảy múa"
 msgid "順番待ち {queueLength}本"
 msgstr "Đang chờ: {queueLength}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "プロンプトから「{words}」も外しました"
+msgstr "Đã loại bỏ cả \"{words}\" khỏi prompt"
+
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "作品がありません。"
