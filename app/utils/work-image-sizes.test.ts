@@ -6,16 +6,23 @@ import {
 
 test("パソコンでは左のメニューを除いた幅と、高さから決まる幅の小さい方にする", () => {
   expect(toWorkImageSizes(1.5)).toBe(
-    "(min-width: 1600px) min(80vw, 108vh), (min-width: 768px) min(70vw, 108vh), min(100vw, 96vh)",
+    "(min-width: 1600px) min(80vw, 108vh), (min-width: 768px) min(70vw, 108vh), min(88vw, 96vh)",
   )
+})
+
+test("スマホは画素密度 1.75 の端末で 640px 版が選ばれる幅にする（縦長の作品）", () => {
+  const sizes = toWorkImageSizes(0.778)
+  expect(sizes.endsWith("min(88vw, 50vh)")).toBe(true)
+  // 412px の画面で 88vw = 362.56px、× 1.75 = 634px なので 640w が選ばれる
+  expect(Math.ceil(412 * 0.88 * 1.75)).toBeLessThanOrEqual(640)
 })
 
 test("縦横比が分からなければ幅いっぱいとみなす", () => {
   expect(toWorkImageSizes(undefined)).toBe(
-    "(min-width: 1600px) 80vw, (min-width: 768px) 70vw, 100vw",
+    "(min-width: 1600px) 80vw, (min-width: 768px) 70vw, 88vw",
   )
   expect(toWorkImageSizes(0)).toBe(
-    "(min-width: 1600px) 80vw, (min-width: 768px) 70vw, 100vw",
+    "(min-width: 1600px) 80vw, (min-width: 768px) 70vw, 88vw",
   )
 })
 

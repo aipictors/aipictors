@@ -10,17 +10,23 @@
  * Cloudflare の Early Hints（103）が Link ヘッダーの imagesizes を写すとき、
  * 計算の入った値は最初のカンマで切ってしまい、壊れた sizes（画面幅いっぱいとみなされる）になっていた。
  * 画面幅 − 424px は、1600px 以上は 80vw、それより狭いパソコンは 70vw で近づける（どちらも少し大きめ）
+ *
+ * スマホの幅は 88vw とする（実際は左右の余白を除いた 100vw − 16px ほど）。100vw だと画素密度 1.75 の端末
+ * （PageSpeed Insights のモバイルの Moto G Power も）で 412 × 1.75 = 721px となり 800px 版（縦長で約 100KB）が選ばれ、
+ * 640px 版（約 45KB）の倍を読んで LCP が 1 秒ほど遅れていた（必要な幅は 396 × 1.75 = 693px で 640px 版は 92%）。
+ * 画素密度 2 以上の端末は 88vw でも今までどおり 800px・1280px 版になる
  */
+const MOBILE_WIDTH = "88vw"
 const PC_WIDE = "(min-width: 1600px)"
 const PC = "(min-width: 768px)"
 
 export const toWorkImageSizes = (aspectRatio: number | undefined): string => {
   if (!aspectRatio || !Number.isFinite(aspectRatio) || aspectRatio <= 0) {
-    return `${PC_WIDE} 80vw, ${PC} 70vw, 100vw`
+    return `${PC_WIDE} 80vw, ${PC} 70vw, ${MOBILE_WIDTH}`
   }
   const pcHeight = `${Math.round(72 * aspectRatio)}vh`
   const mobileHeight = `${Math.round(64 * aspectRatio)}vh`
-  return `${PC_WIDE} min(80vw, ${pcHeight}), ${PC} min(70vw, ${pcHeight}), min(100vw, ${mobileHeight})`
+  return `${PC_WIDE} min(80vw, ${pcHeight}), ${PC} min(70vw, ${pcHeight}), min(${MOBILE_WIDTH}, ${mobileHeight})`
 }
 
 /**
