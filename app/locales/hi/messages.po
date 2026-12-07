@@ -8212,6 +8212,7 @@ msgctxt "meta"
 msgid "今日のR18人気作品"
 msgstr "आज की लोकप्रिय R18 कृतियाँ"
 
+#: app/components/style-creators/style-names.ts
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "イラスト・アニメ調"
 msgstr "इलस्ट्रेशन और एनिमे"
