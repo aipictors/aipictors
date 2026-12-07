@@ -75,6 +75,7 @@ import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { useNavigate } from "~/lib/app/locale-router"
 import { isR18Genre, isR18OnlyModelName, MODEL_GENRES } from "~/lib/model-genre"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
+import { sortOfficialModels } from "~/lib/official-model-order"
 import {
   USER_MODEL_BASE_MODELS,
   userModelOptionLabel,
@@ -352,7 +353,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
   const officialItems = useMemo(
     () => [
-      ...props.officialCheckpoints
+      ...sortOfficialModels(props.officialCheckpoints)
         .filter(
           (model) =>
             isR18Allowed ||

@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { BoxIcon, PaletteIcon, SlidersHorizontalIcon } from "lucide-react"
+import { sortOfficialModels } from "~/lib/official-model-order"
 import { ConfigThumbTile } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationPanelTab } from "~/routes/($lang).generation._index/hooks/use-generation-panel-tab"
@@ -7,7 +8,7 @@ import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/
 
 /**
  * 中央の見出しとおすすめ（生成する前の入り口）
- * おすすめのモデルは公式モデルの先頭から（選ぶと既存のモデル切り替えを使う）
+ * おすすめのモデルは公式モデルの人気順の先頭から（選ぶと既存のモデル切り替えを使う）
  */
 export function GenerationCanvasIntro() {
   const { t } = useLingui()
@@ -18,7 +19,7 @@ export function GenerationCanvasIntro() {
 
   const userModelSelection = useUserModelSelection()
 
-  const models = context.imageModels.slice(0, 6)
+  const models = sortOfficialModels(context.imageModels).slice(0, 6)
 
   const chipClassName =
     "flex h-9 items-center gap-1.5 rounded-full border bg-background px-3.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
