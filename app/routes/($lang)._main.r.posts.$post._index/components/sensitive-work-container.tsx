@@ -29,6 +29,10 @@ import {
   type workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { WorkCommentList } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list"
+import {
+  WORK_COMMENTS_ELEMENT_ID,
+  WorkCommentJumpButton,
+} from "~/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button"
 import { WorkDiscoverySections } from "~/routes/($lang)._main.posts.$post._index/components/work-discovery-sections"
 import { WorkLazySection } from "~/routes/($lang)._main.posts.$post._index/components/work-lazy-section"
 import { WorkNextAndPrevious } from "~/routes/($lang)._main.posts.$post._index/components/work-next-and-previous"
@@ -290,6 +294,11 @@ export function SensitiveWorkContainer(props: Props) {
                 ) : undefined
               }
             />
+            {workForArticle.isCommentsEditable && (
+              <WorkCommentJumpButton
+                commentCount={isLoadingComments ? null : comments.length}
+              />
+            )}
             {workForArticle.user && (
               <div className="border-t pt-6">
                 <WorkAuthorWorksSection
@@ -308,7 +317,10 @@ export function SensitiveWorkContainer(props: Props) {
               </div>
             )}
             {workForArticle.isCommentsEditable && (
-              <div className="border-t pt-6">
+              <div
+                id={WORK_COMMENTS_ELEMENT_ID}
+                className="scroll-mt-20 border-t pt-6"
+              >
                 <WorkCommentList
                   workId={workForArticle.id}
                   comments={comments}

@@ -11880,6 +11880,7 @@ msgstr "Hapus logo atau teks"
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
@@ -23093,6 +23094,7 @@ msgid "イベントを作る"
 msgstr "Buat event"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメントを書く"
 msgstr "Tulis komentar"
 
@@ -28235,6 +28237,11 @@ msgstr "Anda belum menambahkan stiker apa pun"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "陰影が深く、しっとりドラマチック"
 msgstr "Bayangan dalam, muram dan dramatis"
+
+#. placeholder {0}: props.commentCount
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
+msgid "コメント（{0}件）を見る・書く"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"

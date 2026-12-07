@@ -27,6 +27,10 @@ import {
   workArticleFragment,
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { WorkCommentList } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list"
+import {
+  WORK_COMMENTS_ELEMENT_ID,
+  WorkCommentJumpButton,
+} from "~/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button"
 import { WorkDiscoverySections } from "~/routes/($lang)._main.posts.$post._index/components/work-discovery-sections"
 import { WorkLazySection } from "~/routes/($lang)._main.posts.$post._index/components/work-lazy-section"
 import { WorkPrevNextBar } from "~/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar"
@@ -301,6 +305,11 @@ export function WorkContainer(props: Props) {
             {/* 前後の作品（← → キーでも移れる）→ AI 評価（WorkArticle の中）→ 作者の他の作品（一覧）→ アルバム → コメントの順。
                 その下（左右の列の下）に、おすすめ → 前日ランキング → 同じお題の作品 */}
             <WorkPrevNextBar work={work} />
+            {work.isCommentsEditable && (
+              <WorkCommentJumpButton
+                commentCount={isLoadingComments ? null : comments.length}
+              />
+            )}
             {work.user && (
               <div className="border-t pt-6">
                 <WorkAuthorWorksSection
@@ -312,7 +321,10 @@ export function WorkContainer(props: Props) {
             )}
             {work.album && <WorkAlbumCard album={work.album} />}
             {work.isCommentsEditable && (
-              <div className="border-t pt-6">
+              <div
+                id={WORK_COMMENTS_ELEMENT_ID}
+                className="scroll-mt-20 border-t pt-6"
+              >
                 <WorkCommentList
                   workId={work.id}
                   comments={comments}

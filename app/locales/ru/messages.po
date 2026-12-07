@@ -11879,6 +11879,7 @@ msgstr "Удалить логотипы или текст"
 #: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
@@ -23091,6 +23092,7 @@ msgid "イベントを作る"
 msgstr "Создать событие"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメントを書く"
 msgstr "Написать комментарий"
 
@@ -28233,6 +28235,11 @@ msgstr "Вы еще не добавили ни одного стикера"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "陰影が深く、しっとりドラマチック"
 msgstr "Глубокие тени, атмосферно и драматично"
+
+#. placeholder {0}: props.commentCount
+#: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
+msgid "コメント（{0}件）を見る・書く"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
