@@ -289,12 +289,13 @@ export function GenerationTaskListActions(props: Props) {
             )}
           </Button>
         )}
-        {/* 更新ボタン */}
+        {/* 更新ボタン（スマホは一覧を引っぱって更新できるので、列数の切り替えと「保護済み」の場所を空けるため出さない） */}
         {props.onRefresh && (
           <Button
             onClick={handleRefresh}
             variant="ghost"
             size="icon"
+            className="hidden md:inline-flex"
             disabled={isRefreshDisabled}
             title={t`履歴一覧を更新`}
           >
