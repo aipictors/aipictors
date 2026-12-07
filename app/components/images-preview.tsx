@@ -20,6 +20,7 @@ import {
   toSettledImageState,
 } from "~/utils/image-src-set-fallback"
 import {
+  toMainImageSrcSetOptions,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "~/utils/resized-image-url"
@@ -638,10 +639,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
     (shownStageUrl === props.thumbnailUrl && !isMainImageLoaded)
 
   // 元の幅が分かれば、パソコンの大きな画面向けに 1920・2560px の縮小版も候補にする
-  const toSrcSetOptions = (hint: Props["imageSizeHint"]) =>
-    hint && hint.width > 0
-      ? { minWidth: 400, maxWidth: hint.width, large: true }
-      : { minWidth: 400 }
+  const toSrcSetOptions = toMainImageSrcSetOptions
   const mainImageSrcSetOptions = toSrcSetOptions(props.imageSizeHint)
   const mainAspectRatio = props.aspectRatio ?? props.imageSizeHint?.aspectRatio
 

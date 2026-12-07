@@ -152,3 +152,17 @@ export function toResizedImageSrcSet(
   }
   return entries.length > 0 ? entries.join(", ") : undefined
 }
+
+/**
+ * 作品ページの大きい画像用の srcset の指定。
+ * 元の幅（DB の値）が 400px に満たないときは、記録の誤りとみなして上限に使わない
+ * （実際は 1024px の画像で幅が 192 と記録されていると、240px の縮小版 1 枚だけが候補になり、ぼけて表示された）
+ */
+export function toMainImageSrcSetOptions(
+  hint: { width: number } | null | undefined,
+): { minWidth: number; maxWidth?: number; large?: boolean } {
+  const minWidth = 400
+  return hint && hint.width >= minWidth
+    ? { minWidth, maxWidth: hint.width, large: true }
+    : { minWidth }
+}

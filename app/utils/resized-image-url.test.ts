@@ -2,6 +2,7 @@ import {
   nextResizedImageUrl,
   RESIZED_IMAGE_FALLBACK_SCRIPT,
   toCoverImageSizes,
+  toMainImageSrcSetOptions,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "./resized-image-url"
@@ -185,4 +186,26 @@ test("still を付けた縮小版は縮小の Worker に切り替わっても付
   expect(nextResizedImageUrl(`${W}/240/abc-123?still=1`)).toBe(URL)
   expect(toResizedImageSrcSet(URL, { minWidth: 96, maxWidth: 240, still: true }))
     .toContain("/96/abc-123?still=1 96w")
+})
+
+describe("toMainImageSrcSetOptions", () => {
+  test("元の幅が十分あれば、その幅を上限にして大きい縮小版も候補にする", () => {
+    expect(toMainImageSrcSetOptions({ width: 1024 })).toEqual({
+      minWidth: 400,
+      maxWidth: 1024,
+      large: true,
+    })
+  })
+
+  test("幅が 400px に満たない記録（誤り）は上限に使わず、240px の 1 枚だけにならない", () => {
+    const options = toMainImageSrcSetOptions({ width: 192 })
+    expect(options).toEqual({ minWidth: 400 })
+    const srcSet = toResizedImageSrcSet(URL, options)
+    expect(srcSet).toContain("/480/")
+    expect(srcSet).not.toContain("192w")
+  })
+
+  test("ヒントが無いときも同じ", () => {
+    expect(toMainImageSrcSetOptions(undefined)).toEqual({ minWidth: 400 })
+  })
 })
