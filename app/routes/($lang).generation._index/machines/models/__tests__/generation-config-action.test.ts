@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { GenerationConfigAction } from "~/routes/($lang).generation._index/machines/models/generation-config-action"
+import {
+  GenerationConfigAction,
+  removeTriggerWordsPart,
+} from "~/routes/($lang).generation._index/machines/models/generation-config-action"
 import { GenerationConfigState } from "~/routes/($lang).generation._index/machines/models/generation-config-state"
 
 const config = new GenerationConfigState({
@@ -190,7 +193,11 @@ describe("ImageGenerationAction", () => {
 
     test("「最近」は増え続けない", () => {
       const action = new GenerationConfigAction(
-        { ...config, modelId: "1", modelIds: ["1", "2", "3", "4", "5", "6", "7", "8"] },
+        {
+          ...config,
+          modelId: "1",
+          modelIds: ["1", "2", "3", "4", "5", "6", "7", "8"],
+        },
         { maxTasksCount: 0, availableLoraModelsCount: 0 },
       )
       expect(action.updateModelId("9", "SD1").getState().modelIds).toEqual([
@@ -342,6 +349,64 @@ describe("getNegativePromptTextFromSd", () => {
       expect(state.i2iImageBase64).toBe("data:image/webp;base64,AAAA")
       expect(state.controlNetImageBase64).toBeNull()
       expect(state.controlNetEnabled).toBeNull()
+    })
+  })
+
+  describe("LoRA のトリガーワード", () => {
+    const action = (promptText: string) =>
+      new GenerationConfigAction(
+        new GenerationConfigState({ ...config, promptText }),
+        { maxTasksCount: 0, availableLoraModelsCount: 2 },
+      )
+
+    test("外すと、足したときに入れたトリガーワードも消える", () => {
+      const added = action("hot spring").changeLoraModel(
+        "user_abc",
+        "hetanyan, cat ears, maid",
+        0.6,
+      )
+      expect(added.getState().promptText).toBe(
+        "hot spring hetanyan, cat ears, maid <lora:user_abc:0.6>,",
+      )
+      const removed = added.changeLoraModel(
+        "user_abc",
+        "hetanyan, cat ears, maid",
+      )
+      expect(removed.getState().promptText).toBe("hot spring")
+    })
+
+    test("公式 LoRA の空白区切りのトリガーワードも消える・ほかの LoRA は残る", () => {
+      const added = action("1girl <lora:other:1>")
+        .changeLoraModel("flat2", "flat color", 1)
+        .getState().promptText
+      expect(added).toBe("1girl flat, color <lora:other:1> <lora:flat2:1>,")
+      const removed = action(added).changeLoraModel("flat2", "flat color")
+      expect(removed.getState().promptText).toBe("1girl <lora:other:1>")
+    })
+
+    test("トリガーワードを渡さなければプロンプトの言葉はそのまま", () => {
+      const removed = action("1girl, cat ears <lora:a:1>").changeLoraModel("a")
+      expect(removed.getState().promptText).toBe("1girl, cat ears")
+    })
+  })
+
+  describe("removeTriggerWordsPart", () => {
+    test("言葉の途中は消さない", () => {
+      expect(removeTriggerWordsPart("cattle, field", "cat")).toBe(
+        "cattle, field",
+      )
+    })
+
+    test("並びが変わっていたら消さない", () => {
+      expect(removeTriggerWordsPart("maid, cat ears", "cat ears, maid")).toBe(
+        "maid, cat ears",
+      )
+    })
+
+    test("間に入っていたら前後のカンマをまとめる", () => {
+      expect(removeTriggerWordsPart("1girl, cat, smile", "cat")).toBe(
+        "1girl, smile",
+      )
     })
   })
 })

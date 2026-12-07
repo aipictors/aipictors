@@ -41,6 +41,10 @@ import {
 } from "~/routes/($lang).generation._index/hooks/use-lora-compatibility"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import {
+  removeTriggerWordsPart,
+  toTriggerWordsPart,
+} from "~/routes/($lang).generation._index/machines/models/generation-config-action"
+import {
   findRepresentativeModel,
   type RepresentativeGenre,
   settingsForRepresentative,
@@ -285,14 +289,11 @@ export function GenerationModelLibraryProvider(props: Props) {
       const isSelected = userModelSelection.selectedLoraIds.includes(
         item.userModel.id,
       )
-      userModelSelection.toggleLora(item.userModel)
+      const triggerWords = splitTriggerWords(item.userModel.triggerWords)
       if (isSelected || !isFull) {
-        notifyLoraChange(
-          item,
-          !isSelected,
-          splitTriggerWords(item.userModel.triggerWords),
-        )
+        notifyLoraChange(item, !isSelected, triggerWords.join(", "))
       }
+      userModelSelection.toggleLora(item.userModel)
       return
     }
     if (item.officialLora) {
@@ -309,8 +310,8 @@ export function GenerationModelLibraryProvider(props: Props) {
         item.officialLora.triggerWord !== ""
           ? item.officialLora.triggerWord
           : undefined
+      notifyLoraChange(item, !isSelected, triggerWord)
       context.changeLoraModel(item.officialLora.name, triggerWord)
-      notifyLoraChange(item, !isSelected, splitTriggerWords(triggerWord))
     }
   }
 
@@ -321,8 +322,10 @@ export function GenerationModelLibraryProvider(props: Props) {
   const notifyLoraChange = (
     item: ModelLibraryItem,
     isAdded: boolean,
-    triggerWords: string[],
+    triggerWord: string | undefined,
   ) => {
+    const triggerWordsPart = toTriggerWordsPart(triggerWord)
+    const triggerWords = splitTriggerWords(triggerWordsPart)
     const itemName = item.name
     const isUsable = isLoraUsableWith(
       item.officialLora
@@ -335,8 +338,19 @@ export function GenerationModelLibraryProvider(props: Props) {
     const restCount = triggerWords.length - 3
     const words =
       restCount > 0 ? t`${shownWords} ほか${restCount}語` : shownWords
+    // 外すときは、足したときのトリガーワードがプロンプトに残っていれば一緒に消える（変更の前に調べる）
+    const promptWithoutLora = context.config.promptText
+      .replace(/<lora:[^>]*>/g, "")
+      .trim()
+    const isTriggerRemoved =
+      !isAdded &&
+      triggerWordsPart !== undefined &&
+      removeTriggerWordsPart(promptWithoutLora, triggerWordsPart) !==
+        promptWithoutLora
     const description = !isAdded
-      ? undefined
+      ? isTriggerRemoved
+        ? t`プロンプトから「${words}」も外しました`
+        : undefined
       : !isUsable
         ? t`今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます`
         : words !== ""

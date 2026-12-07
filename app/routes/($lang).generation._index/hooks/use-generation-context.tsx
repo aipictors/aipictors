@@ -1,5 +1,12 @@
+import { useQueryClient } from "@tanstack/react-query"
 import { useContext } from "react"
+import { userModelsQueryKeys } from "~/components/user-models/use-user-models"
 import { config } from "~/config"
+import {
+  parseUserLoraName,
+  splitTriggerWords,
+} from "~/lib/user-models/generation"
+import type { UserModel } from "~/lib/user-models/types"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { GenerationQueryContext } from "~/routes/($lang).generation._index/contexts/generation-query-context"
 import { GenerationConfigAction } from "~/routes/($lang).generation._index/machines/models/generation-config-action"
@@ -41,6 +48,8 @@ export function useGenerationContext() {
   })
 
   const actor = GenerationConfigContext.useActorRef()
+
+  const queryClient = useQueryClient()
 
   /**
    * 生成可能な枚数
@@ -642,6 +651,27 @@ export function useGenerationContext() {
   }
 
   /**
+   * LoRA のトリガーワード（公式は一覧から、みんなのモデルは読み込み済みのモデル情報から）
+   */
+  const findLoraTriggerWord = (modelName: string): string | undefined => {
+    const userId = parseUserLoraName(modelName)
+    if (userId) {
+      const model = queryClient.getQueryData<UserModel>(
+        userModelsQueryKeys.detail(userId),
+      )
+      const words = splitTriggerWords(model?.triggerWords).join(", ")
+      return words || undefined
+    }
+    const official = dataContext.imageLoraModels.find(
+      (model) => model.name === modelName,
+    )
+    return typeof official?.triggerWord === "string" &&
+      official.triggerWord !== ""
+      ? official.triggerWord
+      : undefined
+  }
+
+  /**
    * LoRAモデルを追加する
    * @param modelName
    */
@@ -650,8 +680,17 @@ export function useGenerationContext() {
     triggerWord?: string,
     weight?: number,
   ) => {
-    const value = getConfigAction()
-      .changeLoraModel(modelName, triggerWord, weight)
+    const action = getConfigAction()
+    const isSelected = action
+      .getPromptLoraModelNames()
+      .some((text) => text.split(":")[0] === modelName)
+    // 外すときは、足したときに入れたトリガーワードも消す（呼び出し側が渡さなければここで調べる）
+    const removingTriggerWord =
+      isSelected && triggerWord === undefined
+        ? findLoraTriggerWord(modelName)
+        : triggerWord
+    const value = action
+      .changeLoraModel(modelName, removingTriggerWord, weight)
       .getState()
     sendConfig(value)
   }

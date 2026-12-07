@@ -515,7 +515,7 @@ export class GenerationConfigAction {
       return this.addLoraModel(name, triggerWord, weight)
     }
 
-    return this.removeLoraModel(name)
+    return this.removeLoraModel(name, triggerWord)
   }
 
   /**
@@ -843,17 +843,7 @@ export class GenerationConfigAction {
       return this
     }
 
-    /** triggerWord があれば空白区切り ⇒ “,” 区切りに変換しておく
-     *   例: "cat girl" → "cat, girl"
-     *   単語が 1 つだけならそのまま (“cat” → “cat”)
-     */
-    // すでにカンマ区切りの場合（みんなのモデル）はそのまま使う
-    const triggerWordsPart =
-      typeof triggerWord === "string" && triggerWord.trim() !== ""
-        ? triggerWord.includes(",")
-          ? triggerWord.trim()
-          : triggerWord.trim().split(/\s+/).join(", ")
-        : undefined
+    const triggerWordsPart = toTriggerWordsPart(triggerWord)
 
     // 既に入っている LoRA タグと今回追加するタグをまとめる
     const loraModels = [
@@ -882,13 +872,19 @@ export class GenerationConfigAction {
    * @param name
    * @returns
    */
-  removeLoraModel(name: string) {
+  removeLoraModel(name: string, triggerWord?: string) {
     const loraModels = this.getPromptLoraModelNames().filter((model) => {
-      return !model.includes(name)
+      return model.split(":")[0] !== name
     })
 
+    // 追加したときに入れたトリガーワードも消す（そのままの並びで残っているときだけ）
+    const triggerWordsPart = toTriggerWordsPart(triggerWord)
+    const basePrompt = triggerWordsPart
+      ? removeTriggerWordsPart(this.promptTextWithoutLora, triggerWordsPart)
+      : this.promptTextWithoutLora
+
     const promptText = [
-      this.promptTextWithoutLora,
+      basePrompt,
       ...loraModels.map((text) => `<lora:${text}>`),
     ]
       .join(" ")
@@ -1112,4 +1108,48 @@ export class GenerationConfigAction {
       return (text as string).replace(/<lora:|>/g, "")
     }) as string[]
   }
+}
+
+/**
+ * LoRA のトリガーワードをプロンプトに入れる形にする
+ * 空白区切りは “,” 区切りに変換する（例: "cat girl" → "cat, girl"、1 語ならそのまま）。
+ * すでにカンマ区切りの場合（みんなのモデル）はそのまま使う
+ */
+export const toTriggerWordsPart = (
+  triggerWord: string | undefined,
+): string | undefined => {
+  if (typeof triggerWord !== "string" || triggerWord.trim() === "") {
+    return undefined
+  }
+  const text = triggerWord.trim()
+  return text.includes(",") ? text : text.split(/\s+/).join(", ")
+}
+
+const isPromptBoundary = (char: string | undefined) =>
+  char === undefined || /[\s,]/.test(char)
+
+/**
+ * LoRA を足したときに入れたトリガーワードをプロンプトから消す。
+ * 入れたときの並びのまま残っている最後の 1 か所だけ消し、言葉の途中（cat と cattle など）は消さない。
+ * 手で書き換えて並びが変わっていたら、ユーザーの言葉を消さないようにそのままにする
+ */
+export const removeTriggerWordsPart = (
+  prompt: string,
+  triggerWordsPart: string,
+): string => {
+  let index = prompt.lastIndexOf(triggerWordsPart)
+  while (index !== -1) {
+    const before = index === 0 ? undefined : prompt[index - 1]
+    const after = prompt[index + triggerWordsPart.length]
+    if (isPromptBoundary(before) && isPromptBoundary(after)) {
+      const removed =
+        prompt.slice(0, index) + prompt.slice(index + triggerWordsPart.length)
+      return removed
+        .replace(/\s*,(\s*,)+/g, ",")
+        .replace(/[ \t]{2,}/g, " ")
+        .replace(/^[\s,]+|[\s,]+$/g, "")
+    }
+    index = index === 0 ? -1 : prompt.lastIndexOf(triggerWordsPart, index - 1)
+  }
+  return prompt
 }

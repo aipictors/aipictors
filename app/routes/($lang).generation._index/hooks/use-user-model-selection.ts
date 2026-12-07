@@ -113,7 +113,8 @@ export function useUserModelSelection() {
     const triggerWords = splitTriggerWords(model.triggerWords).join(", ")
     context.changeLoraModel(
       name,
-      isSelected ? undefined : triggerWords || undefined,
+      // 外すときも渡す（足したときに入れたトリガーワードを消す）
+      triggerWords || undefined,
       normalizeLoraWeight(model.recommendedWeight),
     )
   }
