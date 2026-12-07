@@ -28239,7 +28239,7 @@ msgstr "깊은 음영으로 차분하고 드라마틱하게 만들어요."
 #. placeholder {0}: props.commentCount
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメント（{0}件）を見る・書く"
-msgstr ""
+msgstr "댓글({0}개) 보기·쓰기"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"

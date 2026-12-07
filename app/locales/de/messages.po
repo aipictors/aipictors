@@ -28240,7 +28240,7 @@ msgstr "Tiefe Schattierungen, stimmungsvoll und dramatisch"
 #. placeholder {0}: props.commentCount
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメント（{0}件）を見る・書く"
-msgstr ""
+msgstr "Kommentare ({0}) ansehen und schreiben"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"

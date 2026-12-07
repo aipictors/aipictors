@@ -28239,7 +28239,7 @@ msgstr "Sombras profundas, ambiente melancólico y dramático"
 #. placeholder {0}: props.commentCount
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメント（{0}件）を見る・書く"
-msgstr ""
+msgstr "Ver y escribir comentarios ({0})"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"

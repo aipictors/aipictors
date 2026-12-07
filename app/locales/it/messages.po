@@ -28242,7 +28242,7 @@ msgstr "Ombreggiatura profonda, malinconica e drammatica"
 #. placeholder {0}: props.commentCount
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメント（{0}件）を見る・書く"
-msgstr ""
+msgstr "Vedi e scrivi commenti ({0})"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"

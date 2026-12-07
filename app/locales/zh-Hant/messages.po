@@ -28240,7 +28240,7 @@ msgstr "加深陰影，呈現細膩戲劇感"
 #. placeholder {0}: props.commentCount
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメント（{0}件）を見る・書く"
-msgstr ""
+msgstr "查看・發表留言（{0}則）"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
