@@ -6,6 +6,8 @@ import { msg } from "@lingui/core/macro"
  * 並びは /styles のテイストの選択肢の順
  */
 export const STYLE_NAMES: { id: string; name: MessageDescriptor }[] = [
+  // 作品の 8 割以上がイラストの作家（リアル寄りの作家を出さない）。カードのテイストには出ない
+  { id: "illust", name: msg`イラスト・アニメ調` },
   { id: "painterly", name: msg`水彩・厚塗り・絵画調` },
   { id: "real", name: msg`リアル・実写調` },
   { id: "chibi", name: msg`ちびキャラ・デフォルメ` },
