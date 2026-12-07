@@ -36,6 +36,8 @@ export const toReadingWorksVariables = (props: {
   page: number
   sort: ReadingSort
   q: string
+  /** タグで絞る（空なら絞らない） */
+  tag?: string
   ratings: ViewerRating[]
 }) => ({
   offset: props.page * WORKS_INDEX_PER_PAGE,
@@ -49,6 +51,7 @@ export const toReadingWorksVariables = (props: {
         ? ("LIKES_COUNT" as const)
         : ("DATE_CREATED" as const),
     ...(props.q === "" ? {} : { search: props.q }),
+    ...(props.tag ? { tagNames: [props.tag] } : {}),
   },
 })
 

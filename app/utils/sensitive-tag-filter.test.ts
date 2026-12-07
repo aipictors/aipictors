@@ -5,6 +5,7 @@ import {
   isIndexableSensitiveTag,
   isIndexableSensitiveWork,
   isListableSearchTag,
+  isFeaturableSensitiveText,
   isMinorLeaningTag,
   isMinorRelatedTag,
   isR18gRelatedTag,
@@ -149,5 +150,20 @@ describe("isMinorLeaningTag", () => {
       expect(isMinorLeaningTag(tag)).toBe(true)
     }
     expect(isMinorLeaningTag("風景")).toBe(false)
+  })
+})
+
+describe("isFeaturableSensitiveText", () => {
+  test("未成年を連想させる題名はおすすめの棚に出さない", () => {
+    for (const title of ["ＪＳちゃん", "少年1", "ロリっ子集", "貧乳まとめ"]) {
+      expect(isFeaturableSensitiveText(title)).toBe(false)
+    }
+    for (const title of [
+      "エッチイラスト集",
+      "メイドさんの日常",
+      "カロリー計算",
+    ]) {
+      expect(isFeaturableSensitiveText(title)).toBe(true)
+    }
   })
 })

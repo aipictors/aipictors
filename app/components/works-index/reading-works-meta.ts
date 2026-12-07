@@ -28,6 +28,7 @@ export const toReadingMeta = (
   const page = data?.page ?? 0
   const isDefaultList =
     !data?.q &&
+    !data?.tag &&
     (data === undefined || data.sort === READING_CONFIGS[kind].defaultSort)
 
   return {

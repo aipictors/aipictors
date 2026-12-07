@@ -391,11 +391,17 @@ enum AlbumOrderBy {
   """更新日時"""
   DATE_UPDATED
 
+  """いいね数"""
+  LIKES_COUNT
+
   """手動"""
   MANUAL
 
   """名前"""
   NAME
+
+  """閲覧数"""
+  VIEWS_COUNT
 }
 
 """アルバムの年齢制限"""
@@ -470,6 +476,12 @@ input AlbumsWhereInput {
 
   """昇順/降順"""
   sort: Sort
+
+  """シリーズのタグか中の作品のタグに、どれかを含むシリーズのみ（最大 10 個）"""
+  tagNames: [String!]
+
+  """この種類の作品（小説・コラムなど）を含むシリーズのみ"""
+  workType: WorkType
 }
 
 """投稿（アニメーション）"""
@@ -853,6 +865,10 @@ input CancelImageGenerationTaskInput {
   nanoid: String!
 }
 
+input CancelVideoGenerationTaskInput {
+  nanoid: String!
+}
+
 """カテゴリ"""
 type CategoryNode implements Node {
   id: ID!
@@ -1039,6 +1055,9 @@ type CommentNode implements Node {
   """いいね数"""
   likesCount: Int!
 
+  """返信先のコメント（返信のときだけ。作品へのコメントは null）。消えたコメントは本文とスタンプを空にして返す"""
+  parentComment: CommentNode
+
   """返信への返信のとき、返した先の返信の ID（最初のコメントへの返信・最初のコメントは null）"""
   replyToCommentId: ID
 
@@ -1062,9 +1081,6 @@ type CommentNode implements Node {
   """作品"""
   work: WorkNode
   workId: ID
-
-  """返信先のコメント（返信のときだけ。作品へのコメントは null）。消えたコメントは本文とスタンプを空にして返す"""
-  parentComment: CommentNode
 }
 
 """コメントに添付された推し情報"""
@@ -1403,6 +1419,11 @@ input CreateImageGenerationTaskInput {
   """画像のサイズ（画像タイプを上書き）"""
   height: Int
 
+  """
+  INPAINTING の細かい指定（JSON。{"maskBlur":0-64,"padding":0-256,"onlyMasked":true}）。未指定なら今の固定値
+  """
+  inpaintOptionsJson: String
+
   """IPアドレス（任意）"""
   ipaddress: String
 
@@ -1599,11 +1620,11 @@ input CreateResponseCommentInput {
 
   """センシティブなコメントかどうか"""
   isSensitive: Boolean
-  stickerId: ID
-  text: String!
 
   """返信への返信のとき、返した先の返信（同じスレッドの返信だけ。省略すると最初のコメントへの返信）"""
   replyToCommentId: ID
+  stickerId: ID
+  text: String!
 }
 
 input CreateStickerInput {
@@ -1662,6 +1683,36 @@ input CreateUserEventInput {
 
 input CreateUserStickerInput {
   stickerId: ID!
+}
+
+"""動画生成の依頼"""
+input CreateVideoGenerationTaskInput {
+  """縦横"""
+  aspect: VideoGenerationAspect!
+
+  """長さ（秒。videoGenerationConfig.durations のどれか。高画質は maxSecPro まで）"""
+  durationSec: Int!
+
+  """画像から / 文章から"""
+  mode: VideoGenerationMode!
+
+  """ネガティブプロンプト"""
+  negativePrompt: String
+
+  """プロンプト（文章からのときは必須）"""
+  prompt: String!
+
+  """画質（標準 720p / 高画質 1080p）"""
+  quality: VideoGenerationQuality!
+
+  """シード"""
+  seed: Int
+
+  """画像から作るときの画像（公開の https の URL。data: は不可）"""
+  startImageUrl: String
+
+  """毎月の無料枠を使うか（省略すると、対象の条件なら使う。false で使わずコインで払う）"""
+  useFreeSlot: Boolean
 }
 
 input CreateWorkCommentInput {
@@ -2036,6 +2087,10 @@ input DeleteStickerInput {
 
 input DeleteUserStickerInput {
   stickerId: ID!
+}
+
+input DeleteVideoGenerationTaskInput {
+  nanoid: String!
 }
 
 input DeleteWorkInput {
@@ -2730,6 +2785,9 @@ type ImageGenerationResultNode implements Node {
   controlNetThresholdB: Int
   controlNetWeight: Float
 
+  """背景を透過した画像のとき、元の履歴の nanoid（元の画像と並べて比べる）"""
+  cutoutSourceNanoid: String
+
   """予想生成秒数"""
   estimatedSeconds: Int
 
@@ -2742,14 +2800,11 @@ type ImageGenerationResultNode implements Node {
   imageFileName: String
   imageUrl: String
 
-  """背景を透過した画像のとき、元の履歴の nanoid（元の画像と並べて比べる）"""
-  cutoutSourceNanoid: String
+  """保護済みかどうか"""
+  isProtected: Boolean
 
   """背景を透過して生成した画像（履歴で市松模様の背景に重ねて見せる）"""
   isTransparentBackground: Boolean!
-
-  """保護済みかどうか"""
-  isProtected: Boolean
   model: ImageGeneratorNode!
   modelHash: String
   nanoid: String
@@ -2783,11 +2838,13 @@ type ImageGenerationResultNode implements Node {
   thumbnailUrl: String
   token: String
 
-  """みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID（user/<id>.safetensors の <id>。構成の URL で同じモデルを選ぶのに使う）"""
-  userCheckpointModelId: String
-
   """アップスケールサイズ(x2, x4, x8)"""
   upscaleSize: Float
+
+  """
+  みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID（user/<id>.safetensors の <id>。構成の URL で同じモデルを選ぶのに使う）
+  """
+  userCheckpointModelId: String
   vae: String
   width: Int!
 }
@@ -2951,6 +3008,9 @@ type ImageGenerationTaskNode implements Node {
   controlNetWeight: Float
   count: Int!
 
+  """背景を透過した画像のとき、元の履歴の nanoid（元の画像と並べて比べる）"""
+  cutoutSourceNanoid: String
+
   """予想生成秒数"""
   estimatedSeconds: Int
 
@@ -2968,14 +3028,11 @@ type ImageGenerationTaskNode implements Node {
 
   """保護済みかどうか"""
   isProtected: Boolean
-  model: ImageGeneratorNode!
-  nanoid: String
+
   """背景を透過して生成した画像（履歴で市松模様の背景に重ねて見せる）"""
   isTransparentBackground: Boolean!
-
-  """背景を透過した画像のとき、元の履歴の nanoid（元の画像と並べて比べる）"""
-  cutoutSourceNanoid: String
-
+  model: ImageGeneratorNode!
+  nanoid: String
   negativePrompt: String!
   prompt: String!
   promptsText: String
@@ -3003,11 +3060,13 @@ type ImageGenerationTaskNode implements Node {
   thumbnailUrl: String
   token: String
 
-  """みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID（user/<id>.safetensors の <id>。構成の URL で同じモデルを選ぶのに使う）"""
-  userCheckpointModelId: String
-
   """アップスケールサイズ(x2, x4, x8)"""
   upscaleSize: Float
+
+  """
+  みんなのモデル（チェックポイント）で生成したとき、そのモデルの ID（user/<id>.safetensors の <id>。構成の URL で同じモデルを選ぶのに使う）
+  """
+  userCheckpointModelId: String
   vae: String
   width: Int!
 }
@@ -3732,10 +3791,6 @@ type ModerationStrikeNode {
 }
 
 type Mutation {
-  createVideoGenerationTask(input: CreateVideoGenerationTaskInput!): VideoGenerationTask!
-  cancelVideoGenerationTask(input: CancelVideoGenerationTaskInput!): VideoGenerationTask!
-  deleteVideoGenerationTask(input: DeleteVideoGenerationTaskInput!): Boolean!
-
   """モデレータ向けの一括コイン操作"""
   adminAdjustCoins(expiresAt: Int, freeDelta: Int, planType: String, premiumDelta: Int, targetScope: String!, userIds: [ID!]): AdminCoinOperationResult!
 
@@ -3751,6 +3806,13 @@ type Mutation {
   """投稿者が画像の自動判定は違うと運営に知らせる"""
   appealWorkAutoModeration(message: String, workId: ID!): Boolean!
 
+  """お題の提案・ユーザー主催のお題の作成を止める（運営）。本人に運営からのメッセージで理由を伝える"""
+  banThemePostByModerator(
+    """本人に伝える理由（このまま本人へのメッセージに入る）"""
+    reason: String!
+    userId: ID!
+  ): Boolean!
+
   """ユーザをブロックする"""
   blockUser(input: BlockUserInput!): UserNode!
 
@@ -3762,6 +3824,9 @@ type Mutation {
 
   """お題提案を取り消す"""
   cancelThemeProposal(proposalId: ID!): ThemeProposalNode!
+
+  """動画生成をキャンセルする（待ちのときだけ。コインは戻る）"""
+  cancelVideoGenerationTask(input: CancelVideoGenerationTaskInput!): VideoGenerationTask!
 
   """管理者権限で作品の設定を変更する"""
   changeWorkSettingsWithAdmin(input: WorkSettingsWithAdminInput!): Boolean
@@ -3837,9 +3902,6 @@ type Mutation {
   """Gemini画像生成のタスクを作成・実行する"""
   createGeminiImageGenerationTask(input: CreateGeminiImageGenerationTaskInput!): ImageGenerationResultNode!
 
-  """画像生成のメモを作成する"""
-  createImageGenerationMemo(input: CreateImageGenerationMemoInput!): ImageGenerationMemoNode!
-
   """
   生成履歴の画像の背景を切り抜く（BEN3。新しい生成はしない。コインは取らない。1 日 30 枚・同時 10 枚まで）。元の履歴は残り、背景が透明な PNG の新しい履歴ができる
   """
@@ -3847,6 +3909,9 @@ type Mutation {
     """元の履歴（生成結果）の nanoid"""
     sourceNanoid: String!
   ): ImageGenerationTaskNode!
+
+  """画像生成のメモを作成する"""
+  createImageGenerationMemo(input: CreateImageGenerationMemoInput!): ImageGenerationMemoNode!
 
   """画像生成のタスクを作成する"""
   createImageGenerationTask(input: CreateImageGenerationTaskInput!): ImageGenerationTaskNode!
@@ -3892,6 +3957,9 @@ type Mutation {
 
   """マイスタンプを追加する"""
   createUserSticker(input: CreateUserStickerInput!): StickerNode!
+
+  """動画生成を依頼する（プレミアムコインか毎月の無料枠を使う）"""
+  createVideoGenerationTask(input: CreateVideoGenerationTaskInput!): VideoGenerationTask!
 
   """作品を作成する"""
   createWork(input: CreateWorkInput!): WorkNode!
@@ -3974,6 +4042,9 @@ type Mutation {
   """ユーザースタンプを削除する"""
   deleteUserSticker(input: DeleteUserStickerInput!): StickerNode!
 
+  """動画生成の履歴を削除する（待ち・生成中は不可）"""
+  deleteVideoGenerationTask(input: DeleteVideoGenerationTaskInput!): Boolean!
+
   """作品を削除する"""
   deleteWork(input: DeleteWorkInput!): WorkNode!
 
@@ -4006,6 +4077,9 @@ type Mutation {
 
   """停止を解除する（運営）"""
   liftModerationRestriction(id: ID!): Boolean!
+
+  """お題の提案・作成の停止を解除する（運営）"""
+  liftThemePostBanByModerator(userId: ID!): Boolean!
 
   """3Dスタジオのシーン・素材にいいねする（すでにしていれば false）"""
   likeStudioScene(nanoid: String!): Boolean!
@@ -5047,9 +5121,6 @@ input PurchaseWorkPromotionInput {
 }
 
 type Query {
-  videoGenerationConfig: VideoGenerationConfig!
-  videoGenerationTasks(limit: Int, offset: Int): [VideoGenerationTask!]!
-
   """自分の実績の表示設定"""
   achievementSettings: AchievementSettingsNode
 
@@ -5343,9 +5414,6 @@ type Query {
   """ログインユーザーの作品が受け取ったコメント"""
   receivedWorkComments(limit: Int!, offset: Int!, onlySupportAttached: Boolean): [CommentNode!]!
 
-  """ログインユーザーが付けたコメント（作品へのコメントと返信、新しい順）。返信は parentComment で返信先が分かる"""
-  viewerCreatedComments(isResponse: Boolean, limit: Int!, offset: Int!): [CommentNode!]!
-
   """ホームの「おすすめ」。直近 3 日の作品を、ログイン中ならフォロー・いいねの傾向に合わせて並べる（ログインしていなければ反応の勢いと新しさ）"""
   recommendedFeedWorks(
     limit: Int!
@@ -5422,6 +5490,7 @@ type Query {
 
   """studioScenes の件数"""
   studioScenesCount(where: StudioScenesWhereInput): Int!
+
   """絵柄・テイストでさがすの、タグで絞るときの候補（作家の数の多い順。先頭は「二次創作」）"""
   styleCreatorTags(
     """true なら R18 の作品から集計した作家"""
@@ -5483,7 +5552,9 @@ type Query {
   """全てのタグ"""
   tags(limit: Int!, offset: Int!, where: TagsWhereInput): [TagNode!]!
 
-  """名前が語を含むタグの数（最大 1001。1001 なら 1,000 件より多い）。数えられない語は null"""
+  """
+  名前が語を含むタグの数（空白でつないだ昔の長いタグは除く。最大 1001。1001 なら 1,000 件より多い）。数えられない語は null
+  """
   tagsSearchCount(search: String!): Int
 
   """お題提案の重複候補"""
@@ -5525,11 +5596,27 @@ type Query {
   """名前・ユーザー ID が語を含むユーザーの数（最大 300。300 なら 300 人以上）。まだ数えていない語は null"""
   usersSearchCount(search: String!): Int
 
+  """動画生成の設定（機能のスイッチ・コイン・プランごとの上限・自分の今日の本数）"""
+  videoGenerationConfig: VideoGenerationConfig!
+
+  """自分の動画生成の履歴（新しい順）"""
+  videoGenerationTasks(limit: Int, offset: Int): [VideoGenerationTask!]!
+
   """ログイン中のユーザ"""
   viewer: Viewer
 
   """いま出ている自分の宣伝（全年齢・R18 の枠ごと）"""
   viewerActiveWorkPromotions: [ActiveWorkPromotionNode!]!
+
+  """ログインユーザーが付けたコメント（作品へのコメントと返信、新しい順）。返信は parentComment で返信先が分かる"""
+  viewerCreatedComments(isResponse: Boolean, limit: Int!, offset: Int!): [CommentNode!]!
+
+  """ログイン中の人がよくいいねする作品のタグ（多い順。ミュートしたタグと一般的なタグは除く。ログインしていなければ空）"""
+  viewerFavoriteTags(
+    """true なら R18 の作品のいいねから集計する"""
+    isSensitive: Boolean
+    limit: Int!
+  ): [String!]!
 
   """ガチャの自分の状態（未ログインは null）"""
   viewerGacha: GachaViewerState
@@ -5566,6 +5653,14 @@ type Query {
 
   """コインで買う宣伝枠の値段と日数"""
   workPromotionPlan: WorkPromotionPlanNode!
+
+  """その種類（小説・コラムなど）の新しい作品 1000 件でよく使われるタグ（多い順。一般的なタグは除く）"""
+  workTypeTags(
+    """true なら R18 の作品から集計する"""
+    isSensitive: Boolean
+    limit: Int!
+    workType: WorkType!
+  ): [String!]!
 
   """
   作品
@@ -5804,6 +5899,25 @@ enum Sort {
   DESC
 }
 
+"""推移グラフの 1 点（日別は YYYY-MM-DD、月別は YYYY-MM。日付は日本時間）"""
+type StatsTimelinePointNode {
+  """受け取ったコメントと返信"""
+  comments: Int!
+  date: String!
+
+  """受け取ったいいね"""
+  likes: Int!
+
+  """受け取った支援の回数"""
+  supportCount: Int!
+
+  """受け取った支援のコイン"""
+  supportPt: Int!
+
+  """作品が見られた数（記録を始めた日より前は 0）"""
+  views: Int!
+}
+
 enum StickerAccessType {
   """非公開"""
   PRIVATE
@@ -5828,25 +5942,6 @@ enum StickerGenre {
 
   """物"""
   OBJECT
-}
-
-"""推移グラフの 1 点（日別は YYYY-MM-DD、月別は YYYY-MM。日付は日本時間）"""
-type StatsTimelinePointNode {
-  """受け取ったコメントと返信"""
-  comments: Int!
-  date: String!
-
-  """受け取ったいいね"""
-  likes: Int!
-
-  """受け取った支援の回数"""
-  supportCount: Int!
-
-  """受け取った支援のコイン"""
-  supportPt: Int!
-
-  """作品が見られた数（記録を始めた日より前は 0）"""
-  views: Int!
 }
 
 """スタンプ"""
@@ -6280,6 +6375,13 @@ enum ThemeOrderBy {
 
   """名前でソート"""
   NAME
+}
+
+"""お題の提案・作成の停止"""
+type ThemePostBanNode {
+  """止めた日時（ISO 8601）"""
+  createdAt: String
+  reason: String
 }
 
 """お題提案"""
@@ -7009,6 +7111,9 @@ type UserModerationStatusNode {
   postStrikeCount: Int
   restrictions: [ModerationRestrictionNode!]
   strikes: [ModerationStrikeNode!]
+
+  """今かかっているお題の提案・作成の停止"""
+  themePostBan: ThemePostBanNode
   userId: ID
 }
 
@@ -7562,6 +7667,195 @@ input UsersWhereInput {
 
   """orderBy の向き（既定は DESC）"""
   sort: Sort
+}
+
+"""動画の縦横"""
+enum VideoGenerationAspect {
+  """横 16:9"""
+  LANDSCAPE
+
+  """横 3:2"""
+  LANDSCAPE_3_2
+
+  """横 4:3"""
+  LANDSCAPE_4_3
+
+  """縦 9:16"""
+  PORTRAIT
+
+  """縦 2:3"""
+  PORTRAIT_2_3
+
+  """縦 3:4"""
+  PORTRAIT_3_4
+
+  """正方形 1:1"""
+  SQUARE
+}
+
+"""動画生成の設定（フロントの表示用。ログインしていれば本人の分も入る）"""
+type VideoGenerationConfig {
+  """自分のプランで使えるか"""
+  canUse: Boolean!
+
+  """自分のプランで高画質が使えるか"""
+  canUsePro: Boolean!
+
+  """コイン"""
+  costs: [VideoGenerationCost!]!
+
+  """選べる長さ（秒）"""
+  durations: [Int!]!
+
+  """false なら「準備中」"""
+  enabled: Boolean!
+
+  """自分の今月の無料枠の残り"""
+  freeLeftThisMonth: Int!
+
+  """自分の毎月の無料枠（本）"""
+  freePerMonth: Int!
+
+  """無料枠で作れる最大秒数（標準画質のみ）"""
+  freeSlotMaxSec: Int!
+
+  """自分が今月（JST）使った無料枠"""
+  freeUsedThisMonth: Int!
+
+  """プランごとの上限"""
+  limits: [VideoGenerationPlanLimit!]!
+
+  """同時に待てる本数"""
+  maxPending: Int!
+
+  """自分の最大秒数（使えないとき 0）"""
+  maxSec: Int!
+
+  """高画質で選べる最大秒数"""
+  maxSecPro: Int!
+
+  """自分の 1 日の上限（無料・未契約・未ログインは 0）"""
+  perDay: Int!
+
+  """払いはプレミアムコインだけか（日次のフリーコインは使えない）"""
+  premiumOnly: Boolean!
+
+  """いま順番を待っている本数（サイト全体）"""
+  queueLength: Int!
+
+  """内容の審査で続けて止められたため使えない期限（unix 秒）。使えるなら null"""
+  suspendedUntil: Int
+
+  """自分の今日（JST）の本数"""
+  usedToday: Int!
+}
+
+"""画質と長さごとのコイン"""
+type VideoGenerationCost {
+  coins: Int!
+  durationSec: Int!
+  quality: VideoGenerationQuality!
+}
+
+"""動画生成の方式"""
+enum VideoGenerationMode {
+  """画像から（startImageUrl 必須）"""
+  I2V
+
+  """文章から"""
+  T2V
+}
+
+"""プランごとの上限"""
+type VideoGenerationPlanLimit {
+  """毎月の無料枠（本。標準画質・freeSlotMaxSec 秒まで）"""
+  freePerMonth: Int!
+
+  """最大秒数"""
+  maxSec: Int!
+
+  """1 日（JST）の本数"""
+  perDay: Int!
+
+  """LITE | STANDARD | PREMIUM"""
+  plan: String!
+
+  """高画質が使えるか"""
+  pro: Boolean!
+}
+
+"""動画生成の画質"""
+enum VideoGenerationQuality {
+  """標準（720p）"""
+  NORMAL
+
+  """高画質（1080p）"""
+  PRO
+}
+
+"""動画生成の状態"""
+enum VideoGenerationStatus {
+  """キャンセル済み"""
+  CANCELED
+
+  """完了"""
+  DONE
+
+  """エラー"""
+  ERROR
+
+  """生成中"""
+  GENERATING
+
+  """待ち"""
+  WAIT
+}
+
+"""動画生成の依頼・結果"""
+type VideoGenerationTask {
+  """縦横"""
+  aspect: VideoGenerationAspect!
+
+  """使ったコイン"""
+  costCoins: Int!
+
+  """依頼した時刻（unix 秒）"""
+  createdAt: Int!
+
+  """長さ（秒）"""
+  durationSec: Int!
+  error: String
+  height: Int!
+
+  """nanoid と同じ値"""
+  id: ID!
+
+  """毎月の無料枠で作ったか"""
+  isFree: Boolean!
+
+  """画像から / 文章から"""
+  mode: VideoGenerationMode!
+  nanoid: String!
+
+  """進み具合（0〜1。生成中のみ。分からなければ null）"""
+  progress: Float
+  prompt: String!
+
+  """画質"""
+  quality: VideoGenerationQuality!
+
+  """完了したときの mp4"""
+  resultUrl: String
+
+  """画像から作ったときの元画像（同じ画像からもう一度作るのに使う）"""
+  startImageUrl: String
+
+  """状態"""
+  status: VideoGenerationStatus!
+
+  """完了したときのサムネイル"""
+  thumbUrl: String
+  width: Int!
 }
 
 """ログイン中のユーザ"""
@@ -8745,189 +9039,3 @@ input WorksWhereInput {
   """作品形式"""
   workTypes: [WorkType!]
 }
-
-
-enum VideoGenerationMode {
-  I2V # 画像から（startImageUrl 必須）
-  T2V # 文章から
-}
-
-enum VideoGenerationQuality {
-  NORMAL # 標準 704x400
-  PRO # 高画質 832x480（スタンダード以上）
-}
-
-enum VideoGenerationAspect {
-  LANDSCAPE
-  LANDSCAPE_3_2
-  LANDSCAPE_4_3
-  PORTRAIT
-  PORTRAIT_2_3
-  PORTRAIT_3_4
-  SQUARE
-}
-
-enum VideoGenerationStatus {
-  WAIT
-  GENERATING
-  DONE
-  ERROR
-  CANCELED
-}
-
-"""動画生成の依頼・結果"""
-type VideoGenerationTask {
-  """縦横"""
-  aspect: VideoGenerationAspect!
-
-  """使ったコイン"""
-  costCoins: Int!
-
-  """依頼した時刻（unix 秒）"""
-  createdAt: Int!
-
-  """長さ（秒）"""
-  durationSec: Int!
-  error: String
-  height: Int!
-
-  """nanoid と同じ値"""
-  id: ID!
-
-  """毎月の無料枠で作ったか"""
-  isFree: Boolean!
-
-  """画像から / 文章から"""
-  mode: VideoGenerationMode!
-  nanoid: String!
-
-  """進み具合（0〜1。生成中のみ。分からなければ null）"""
-  progress: Float
-  prompt: String!
-
-  """画質"""
-  quality: VideoGenerationQuality!
-
-  """完了したときの mp4"""
-  resultUrl: String
-
-  """画像から作ったときの元画像（同じ画像からもう一度作るのに使う）"""
-  startImageUrl: String
-
-  """状態"""
-  status: VideoGenerationStatus!
-
-  """完了したときのサムネイル"""
-  thumbUrl: String
-  width: Int!
-}
-
-"""動画生成の依頼"""
-input CreateVideoGenerationTaskInput {
-  """縦横"""
-  aspect: VideoGenerationAspect!
-
-  """長さ（秒。videoGenerationConfig.durations のどれか。高画質は maxSecPro まで）"""
-  durationSec: Int!
-
-  """画像から / 文章から"""
-  mode: VideoGenerationMode!
-
-  """ネガティブプロンプト"""
-  negativePrompt: String
-
-  """プロンプト（文章からのときは必須）"""
-  prompt: String!
-
-  """画質（標準 720p / 高画質 1080p）"""
-  quality: VideoGenerationQuality!
-
-  """シード"""
-  seed: Int
-
-  """画像から作るときの画像（公開の https の URL。data: は不可）"""
-  startImageUrl: String
-
-  """毎月の無料枠を使うか（省略すると、対象の条件なら使う。false で使わずコインで払う）"""
-  useFreeSlot: Boolean
-}
-
-input CancelVideoGenerationTaskInput {
-  nanoid: String!
-}
-
-input DeleteVideoGenerationTaskInput {
-  nanoid: String!
-}
-
-type VideoGenerationPlanLimit {
-  plan: String! # LITE | STANDARD | PREMIUM
-  perDay: Int! # 1 日（JST）の本数
-  pro: Boolean! # 高画質が使えるか
-  maxSec: Int! # 最大秒数
-}
-
-type VideoGenerationCost {
-  quality: VideoGenerationQuality!
-  durationSec: Int!
-  coins: Int!
-}
-
-"""動画生成の設定（フロントの表示用。ログインしていれば本人の分も入る）"""
-type VideoGenerationConfig {
-  """自分のプランで使えるか"""
-  canUse: Boolean!
-
-  """自分のプランで高画質が使えるか"""
-  canUsePro: Boolean!
-
-  """コイン"""
-  costs: [VideoGenerationCost!]!
-
-  """選べる長さ（秒）"""
-  durations: [Int!]!
-
-  """false なら「準備中」"""
-  enabled: Boolean!
-
-  """自分の今月の無料枠の残り"""
-  freeLeftThisMonth: Int!
-
-  """自分の毎月の無料枠（本）"""
-  freePerMonth: Int!
-
-  """無料枠で作れる最大秒数（標準画質のみ）"""
-  freeSlotMaxSec: Int!
-
-  """自分が今月（JST）使った無料枠"""
-  freeUsedThisMonth: Int!
-
-  """プランごとの上限"""
-  limits: [VideoGenerationPlanLimit!]!
-
-  """同時に待てる本数"""
-  maxPending: Int!
-
-  """自分の最大秒数（使えないとき 0）"""
-  maxSec: Int!
-
-  """高画質で選べる最大秒数"""
-  maxSecPro: Int!
-
-  """自分の 1 日の上限（無料・未契約・未ログインは 0）"""
-  perDay: Int!
-
-  """払いはプレミアムコインだけか（日次のフリーコインは使えない）"""
-  premiumOnly: Boolean!
-
-  """いま順番を待っている本数（サイト全体）"""
-  queueLength: Int!
-
-  """内容の審査で続けて止められたため使えない期限（unix 秒）。使えるなら null"""
-  suspendedUntil: Int
-
-  """自分の今日（JST）の本数"""
-  usedToday: Int!
-}
-
-

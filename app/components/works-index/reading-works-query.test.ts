@@ -44,6 +44,20 @@ describe("toReadingWorksVariables", () => {
     expect("isSensitive" in variables.where).toBe(false)
     expect(variables.where.orderBy).toBe("LIKES_COUNT")
     expect(variables.offset).toBe(48)
+    expect("tagNames" in variables.where).toBe(false)
+  })
+
+  test("タグを指定したらそのタグで絞る", () => {
+    const variables = toReadingWorksVariables({
+      kind: "column",
+      page: 0,
+      sort: "new",
+      q: "",
+      tag: "プロンプト",
+      ratings: ["G", "R15"],
+    })
+    expect(variables.where.tagNames).toEqual(["プロンプト"])
+    expect(variables.where.workType).toBe("COLUMN")
   })
 })
 

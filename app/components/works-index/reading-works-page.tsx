@@ -10,6 +10,7 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { ViewerRatingToggle } from "~/components/viewer-rating-toggle"
 import { PictorChanHint } from "~/components/works-index/pictor-chan-hint"
+import { ReadingRecommendShelves } from "~/components/works-index/reading-recommend-shelves"
 import { ReadingWorkCard } from "~/components/works-index/reading-work-card"
 import {
   READING_CONFIGS,
@@ -78,6 +79,7 @@ export function ReadingWorksPage(props: Props) {
         page: data.page,
         sort: data.sort,
         q: data.q,
+        tag: data.tag,
         ratings: listRatings,
       }),
     },
@@ -118,7 +120,7 @@ export function ReadingWorksPage(props: Props) {
 
   const sortParam = data.sort === reading.defaultSort ? null : data.sort
   const toHref = (page: number) =>
-    `${toPath(reading.path)}${toWorksIndexSearch({ q: data.q, sort: sortParam, page })}`
+    `${toPath(reading.path)}${toWorksIndexSearch({ q: data.q, tag: data.tag, sort: sortParam, page })}`
 
   // 既定の並びを左に置く
   const sorts: ReadingSort[] =
@@ -190,7 +192,7 @@ export function ReadingWorksPage(props: Props) {
         <p className="text-muted-foreground text-sm leading-relaxed">
           {text(lead)}
         </p>
-        {data.q === "" && data.page === 0 && (
+        {data.q === "" && data.tag === "" && data.page === 0 && (
           <PictorChanHint lines={reading.hints} seed={data.seed} />
         )}
       </header>
@@ -203,6 +205,9 @@ export function ReadingWorksPage(props: Props) {
         >
           {sortParam !== null && (
             <input type="hidden" name="sort" value={sortParam} />
+          )}
+          {data.tag !== "" && (
+            <input type="hidden" name="tag" value={data.tag} />
           )}
           <Input
             // 検索語が変わったら入力欄も合わせる
@@ -240,6 +245,7 @@ export function ReadingWorksPage(props: Props) {
               label: SORT_LABELS[value],
               href: `${toPath(reading.path)}${toWorksIndexSearch({
                 q: data.q,
+                tag: data.tag,
                 sort: value === reading.defaultSort ? null : value,
               })}`,
             }))}
@@ -247,17 +253,41 @@ export function ReadingWorksPage(props: Props) {
         </div>
       </div>
 
+      {/* 1 ページ目で検索・タグの絞り込みをしていないときだけ、おすすめの棚を出す */}
+      {data.q === "" && data.tag === "" && data.page === 0 && (
+        <ReadingRecommendShelves
+          kind={data.kind}
+          isSensitive={data.isSensitive}
+          ratings={listRatings}
+          toPath={toPath}
+        />
+      )}
+
       <h2 className="flex flex-wrap items-baseline gap-x-2 font-bold text-base md:text-lg">
-        {data.q === "" ? text(reading.allTitle) : tl`「${query}」の${name}`}
+        {data.tag !== ""
+          ? data.q === ""
+            ? tl`#${data.tag} の${name}`
+            : tl`#${data.tag} の「${query}」の${name}`
+          : data.q === ""
+            ? text(reading.allTitle)
+            : tl`「${query}」の${name}`}
         <span className="font-normal text-muted-foreground text-xs">
           {tl`${countText}作品`}
         </span>
         {data.q !== "" && (
           <Link
-            to={`${toPath(reading.path)}${toWorksIndexSearch({ sort: sortParam })}`}
+            to={`${toPath(reading.path)}${toWorksIndexSearch({ tag: data.tag, sort: sortParam })}`}
             className="font-normal text-muted-foreground text-xs underline underline-offset-2"
           >
             {tl`検索をやめる`}
+          </Link>
+        )}
+        {data.tag !== "" && (
+          <Link
+            to={`${toPath(reading.path)}${toWorksIndexSearch({ q: data.q, sort: sortParam })}`}
+            className="font-normal text-muted-foreground text-xs underline underline-offset-2"
+          >
+            {tl`タグの絞り込みをやめる`}
           </Link>
         )}
       </h2>

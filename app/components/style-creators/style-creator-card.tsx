@@ -127,7 +127,8 @@ export function StyleCreatorCard(props: Props) {
           : days < 365
             ? t`${months}か月前に投稿`
             : t`${years}年前に投稿`
-  // 2 列で並べるので、4 枚・2 枚・1 枚のどれかにそろえる
+  // 見本の枠はいつも正方形（作品が 1・2 枚の作家だけカードが低くなり、横に並べたとき下に余白が出ないように）。
+  // 4 枚は 2×2、2 枚は縦長 2 枚、1 枚は全面
   const shownWorkCount =
     creator.works.length >= 4 ? 4 : creator.works.length >= 2 ? 2 : 1
 
@@ -139,26 +140,25 @@ export function StyleCreatorCard(props: Props) {
         props.className,
       )}
     >
-      <div className="grid grid-cols-2 gap-0.5 overflow-hidden rounded-lg">
+      <div
+        className={cn(
+          "grid aspect-square gap-0.5 overflow-hidden rounded-lg",
+          shownWorkCount === 1 ? "grid-cols-1" : "grid-cols-2",
+          shownWorkCount === 4 ? "grid-rows-2" : "grid-rows-1",
+        )}
+      >
         {creator.works.slice(0, shownWorkCount).map((work) => (
           <Link
             key={work.id}
             to={`${prefix}/posts/${work.id}`}
-            className={cn(
-              "block bg-muted",
-              // 1 枚だけのときは大きく
-              shownWorkCount === 1 && "col-span-2",
-            )}
+            className="block min-h-0 bg-muted"
           >
             <img
               src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
               alt={text.workTitle(work.title, work.enTitle, work)}
               loading="lazy"
               decoding="async"
-              className={cn(
-                "aspect-square w-full object-cover",
-                shownWorkCount === 1 && "aspect-[2/1]",
-              )}
+              className="size-full object-cover"
             />
           </Link>
         ))}

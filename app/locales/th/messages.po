@@ -639,7 +639,7 @@ msgctxt "prompt-keyword"
 msgid "魔女"
 msgstr "แม่มด"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "「{searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。"
 msgstr "ไม่พบซีรีส์ที่ตรงกับ “{searchWord}” ลองใช้คำอื่น"
 
@@ -1890,6 +1890,7 @@ msgstr "ซีนที่บันทึกไว้"
 msgid "理由"
 msgstr "เหตุผล"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Most liked"
@@ -4018,7 +4019,7 @@ msgctxt "prompt-keyword"
 msgid "シスター"
 msgstr "ซิสเตอร์"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "シリーズ名・説明・タグで検索（空白で複数語）"
 msgstr "ค้นหาด้วยชื่อซีรีส์ คำอธิบาย หรือแท็ก (เว้นวรรคสำหรับค้นหาหลายคำ)"
 
@@ -4340,6 +4341,11 @@ msgstr "ดันกำแพง (Wall pin)"
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
 msgstr "นี่คือหน้ารายชื่อผู้มีส่วนร่วมของ Aipictors!"
+
+#: app/components/album/albums-recommend-shelves.tsx
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "いいねした作品によく付いているタグから選びました"
+msgstr ""
 
 #: app/components/support-button.tsx
 msgid "1枚 = 10pt"
@@ -5424,7 +5430,7 @@ msgstr "ใช้งานได้ในแพ็กเกจ Standard ขึ�
 msgid "メールアドレス"
 msgstr "อีเมล"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "検索語を消す"
 msgstr "ล้างคำค้นหา"
 
@@ -7643,6 +7649,10 @@ msgstr "แต้มแลกเปลี่ยน {0} / ชิ้นส่ว�
 msgid "全部"
 msgstr "สูงสุด"
 
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "新着の{typeLabel}"
+msgstr ""
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "カテゴリ"
@@ -9096,7 +9106,7 @@ msgstr "เพิ่มคอลัมน์"
 msgid "ライト・ダークと、ボタンなどの色です"
 msgstr "การตั้งค่าโหมดสว่าง/มืด และสีของปุ่ม"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "フォロー中・お気に入りのシリーズを見るにはログインが必要です。"
 msgstr "ต้องเข้าสู่ระบบเพื่อดูซีรีส์ที่ติดตามหรือที่ชื่นชอบ"
 
@@ -9360,6 +9370,10 @@ msgstr "Simple"
 msgid "全部生成なら"
 msgstr "หากใช้สร้างรูปทั้งหมด"
 
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "あなたにおすすめの{typeLabel}"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-share.tsx
 msgid "AIイラスト投稿サイトAipictors {userName}のマイページ"
 msgstr "หน้าส่วนตัวของ {userName} บน Aipictors เว็บไซต์โพสต์ภาพวาด AI"
@@ -9608,6 +9622,10 @@ msgstr "ไม่สามารถใช้ ControlNet (กำหนดโพ�
 #: app/utils/leave-survey.ts
 msgid "高解像度・特定のモデルのとき"
 msgstr "ความละเอียดสูงหรือโมเดลเฉพาะ"
+
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "小説のシリーズを見る"
+msgstr ""
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsの使い方について詳しく"
@@ -9972,6 +9990,10 @@ msgstr "ถูกใจที่ได้รับ"
 #: app/components/user/follow-relation-view.tsx
 msgid "相互のみ"
 msgstr "เฉพาะคนที่ติดตามกันและกัน"
+
+#: app/components/works-index/reading-works-page.tsx
+msgid "タグの絞り込みをやめる"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10457,6 +10479,11 @@ msgstr "Scale"
 msgid "新しい順"
 msgstr "ใหม่ล่าสุด"
 
+#: app/components/album/albums-index-page.tsx
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "コラムのシリーズ"
+msgstr ""
+
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "期間・タグを決めて、誰でもお題を立てられます。参加作品はタグで集まり、いいね順のランキングも作れます。"
 msgstr "ใครๆ ก็สามารถตั้งหัวข้อโดยกำหนดระยะเวลาและแท็กได้ ผลงานที่เข้าร่วมจะถูกรวบรวมด้วยแท็ก และสามารถสร้างอันดับตามยอดถูกใจได้"
@@ -10909,7 +10936,7 @@ msgstr "ความสำเร็จจากแพ็กเกจนี้ ({
 msgid "これまでに人気の R18 イラスト"
 msgstr "ภาพประกอบ R18 ยอดนิยมตลอดกาล"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "フォローしているユーザのシリーズを見るにはログインが必要です。"
 msgstr "กรุณาเข้าสู่ระบบเพื่อดูซีรีส์ของผู้ใช้ที่ติดตาม"
 
@@ -11398,6 +11425,11 @@ msgstr "ยืนยันตัวตนไม่สำเร็จ"
 msgctxt "meta"
 msgid "フォロワー"
 msgstr "ผู้ติดตาม"
+
+#: app/components/album/albums-index-page.tsx
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "小説のシリーズ"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -12502,7 +12534,7 @@ msgstr "ไปที่หน้า"
 msgid "R18コンテンツをご利用の方へ"
 msgstr "สำหรับผู้ใช้เนื้อหา R18"
 
-#: app/routes/($lang).r.albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "R18 のシリーズ"
 msgstr "ซีรีส์ R18"
 
@@ -12572,7 +12604,7 @@ msgstr "อยู่ระหว่างการปรับปรุง"
 msgid "小説・コラムを投稿"
 msgstr "โพสต์นิยายหรือบทความ"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "シリーズを検索"
 msgstr "ค้นหาซีรีส์"
 
@@ -15826,6 +15858,11 @@ msgctxt "Daily themes"
 msgid "今日のお題"
 msgstr "หัวข้อประจำวัน"
 
+#. placeholder {0}: tag.name
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "#{0} を含むあなたにおすすめの{name}"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "ノートパソコン"
 msgstr "แล็ปท็อป"
@@ -16464,7 +16501,7 @@ msgctxt "server-error"
 msgid "システム内部でエラーが発生しました。"
 msgstr "เกิดข้อผิดพลาดภายในระบบ"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "更新が新しい順"
 msgstr "อัปเดตล่าสุด"
@@ -16933,7 +16970,7 @@ msgctxt "Paid requests"
 msgid "有料リクエスト"
 msgstr "คอมมิชชันแบบชำระเงิน"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgctxt " series"
 msgid "件"
 msgstr "ซีรีส์"
@@ -17434,6 +17471,13 @@ msgstr "ฟรี {0} / พรีเมียม {1}"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "特定の人への誹謗中傷・名指し"
 msgstr "การใส่ร้ายหรือระบุชื่อบุคคลใดบุคคลหนึ่ง"
+
+#. placeholder {0}: data.tag
+#. placeholder {0}: tag.name
+#: app/components/works-index/reading-recommend-shelves.tsx
+#: app/components/works-index/reading-works-page.tsx
+msgid "#{0} の{name}"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回の生成で何枚できる？"
@@ -19639,7 +19683,7 @@ msgstr "ผลงานคอมมิชชัน"
 msgid "[Q][E]キーで移動することもできます"
 msgstr "สามารถใช้ปุ่ม [Q][E] เพื่อนำทางได้"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "の検索結果 "
 msgstr "ผลการค้นหา: "
 
@@ -19917,6 +19961,10 @@ msgstr "ชื่อแท็ก (เช่น: หูแมว, วิวกล
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "受けた依頼の報酬は、クリエイター報酬として振込の対象になります。"
 msgstr "รายได้จากคอมมิชชันที่ได้รับ จะถูกนับรวมเป็นการจ่ายรางวัลครีเอเตอร์"
+
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "人気の{typeLabel}"
+msgstr ""
 
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください"
@@ -20728,7 +20776,7 @@ msgstr "ลบโฆษณาแล้ว"
 msgid "足されるプロンプトを見る"
 msgstr "แสดงพรอมต์"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "作成が新しい順"
 msgstr "สร้างล่าสุด"
 
@@ -20846,12 +20894,12 @@ msgstr "การตั้งค่าการสร้าง"
 msgid "終了したイベント・企画"
 msgstr "อีเวนต์ที่จบแล้ว"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "読み込み中…"
 msgstr "กำลังโหลด…"
@@ -21281,7 +21329,7 @@ msgstr "เขียนแบบเต็มหน้าจอ"
 msgid "{doneCount, plural, other {{doneCount} 件のアップロードが完了}}"
 msgstr "{doneCount, plural, other {อัปโหลดสำเร็จ {doneCount} รายการ}}"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgctxt "Clear filters"
 msgid "条件をクリア"
 msgstr "ล้างเงื่อนไข"
@@ -22860,6 +22908,11 @@ msgstr "ค่าธรรมเนียมการโอน"
 msgid "テスト通知を送る"
 msgstr "ส่งการแจ้งเตือนทดสอบ"
 
+#. placeholder {0}: tag.name
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "#{0} の{typeLabel}"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "たとえば"
 msgstr ""
@@ -23531,6 +23584,7 @@ msgstr "เลือกแท็กที่คุณชอบ"
 msgid "クリックすることでプロンプトがセットされた状態で生成できます！"
 msgstr "คลิกเพื่อสร้างพร้อมกับพรอมต์ที่ตั้งไว้ได้เลย!"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/app/app-not-found-page.tsx
 #: app/components/gallery-search-filters.tsx
 #: app/components/home-footer.tsx
@@ -23543,7 +23597,6 @@ msgstr "คลิกเพื่อสร้างพร้อมกับพร
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.posts._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -24835,7 +24888,7 @@ msgstr "รายละเอียดการสนับสนุนพรี
 msgid "プレミアムコイン付与"
 msgstr "ได้รับเหรียญพรีเมียม"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "お気に入りシリーズの一覧を見るにはログインが必要です。"
 msgstr "ต้องเข้าสู่ระบบเพื่อดูซีรีส์โปรดของคุณ"
 
@@ -27382,6 +27435,10 @@ msgstr "ในช่องการันตี หากยังมี UUR เ
 msgid "解約せずに、来月だけお休みしませんか？"
 msgstr "แทนที่จะยกเลิก พักใช้งานแค่เดือนหน้าดีไหม?"
 
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "コラムのシリーズを見る"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構図の守り方"
 msgstr "วิธีรักษาสมดุลองค์ประกอบภาพ"
@@ -28625,7 +28682,7 @@ msgstr "สนับสนุน: สามารถใช้เหรียญ�
 msgid "{0}回"
 msgstr "{0} ครั้ง"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "作品をまとめたシリーズを探せます。気に入ったシリーズはブックマークで「お気に入り」に入ります。"
 msgstr "ค้นหาซีรีส์ที่รวบรวมผลงานไว้ ซีรีส์ที่ถูกใจจะถูกเก็บไว้ในรายการโปรดเมื่อบุ๊กมาร์ก"
 
@@ -29029,6 +29086,10 @@ msgstr "{0} วินาที"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "受け取る枚数"
 msgstr "จำนวนที่ได้รับ"
+
+#: app/components/album/albums-index-page.tsx
+msgid "すべてのシリーズ"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -30640,6 +30701,11 @@ msgstr "รายชื่อผู้ที่ติดตาม"
 msgid "新規投稿"
 msgstr "โพสต์ใหม่"
 
+#. placeholder {0}: tag.name
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "#{0} を含むあなたにおすすめの{typeLabel}"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ご質問やサポートについて"
 msgstr "คำถามและการสนับสนุน"
@@ -31325,9 +31391,11 @@ msgstr "สไตล์เรื่องราว"
 msgid "今週のピックアップモデルで作った画像なので、お題「{eventTag}」のタグを付けました"
 msgstr "รูปนี้สร้างด้วยโมเดลแนะนำประจำสัปดาห์นี้ เลยติดแท็กหัวข้อ “{eventTag}” ให้แล้ว"
 
+#: app/components/album/albums-recommend-shelves.tsx
 #: app/components/requests/user-request-plans-section.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/components/style-creators/style-creators-shelf.tsx
+#: app/components/works-index/reading-recommend-shelves.tsx
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 #: app/routes/($lang)._main._index/components/recommended-feed-shelf.tsx
@@ -33365,6 +33433,7 @@ msgstr "คุณจะได้รับ {0} เหรียญ ({1} รูป)
 msgid "作品の画像"
 msgstr "รูปภาพของคุณ"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-config.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -34588,6 +34657,11 @@ msgstr "รับเหรียญเพิ่มด้วย Aipictors+"
 msgid "画質"
 msgstr "คุณภาพ"
 
+#: app/components/album/albums-index-page.tsx
+msgctxt "All"
+msgid "すべて"
+msgstr ""
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "เสนอแล้ว"
@@ -34833,6 +34907,11 @@ msgstr "ซื้อแบบไม่ต่ออายุอัตโนมั
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "じゃがいも畑"
 msgstr "ทุ่งมันฝรั่ง"
+
+#: app/components/album/albums-recommend-shelves.tsx
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "タグでさがす"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "どのように画像を修正(50コイン消費)したいかを詳しく説明してください..."
@@ -36784,6 +36863,10 @@ msgstr "ลดครึ่งราคาเฉพาะวันนี้"
 msgid "推しをもらう"
 msgstr "ได้รับการสนับสนุน"
 
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "あなたにおすすめの{name}"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "クリエイター報酬規約（ルールの全文）"
 msgstr "ข้อกำหนดรางวัลครีเอเตอร์ (ฉบับเต็ม)"
@@ -37083,6 +37166,11 @@ msgstr "พื้นที่โปรโมตผลงาน"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "ロックする"
 msgstr "ล็อก"
+
+#. placeholder {0}: data.tag
+#: app/components/works-index/reading-works-page.tsx
+msgid "#{0} の「{query}」の{name}"
+msgstr ""
 
 #: app/components/support-super-chat.tsx
 msgid "クリエイター報酬とは"
@@ -37842,6 +37930,7 @@ msgstr "อีเวนต์จัดโดยผู้ใช้"
 msgid "送信できませんでした。"
 msgstr "ไม่สามารถส่งได้"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/works-index/reading-works-config.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -38150,6 +38239,8 @@ msgstr "รวมแล้ว → {0}"
 msgid "終了しました"
 msgstr "สิ้นสุดแล้ว"
 
+#: app/components/album/albums-index-page.tsx
+#: app/components/album/albums-recommend-shelves.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
@@ -38159,7 +38250,6 @@ msgstr "สิ้นสุดแล้ว"
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).albums/route.tsx
 msgid "シリーズ"
 msgstr "ซีรีส์"
@@ -40144,6 +40234,10 @@ msgstr "ฝ่ายถูกนั่งทับ"
 #~ msgid "表示コンテンツ"
 #~ msgstr "เนื้อหาที่แสดง"
 
+#: app/components/album/albums-index-page.tsx
+msgid "シリーズの種類"
+msgstr ""
+
 #: app/config.ts
 #~ msgctxt "meta"
 #~ msgid "You can configure your color settings"
@@ -40691,7 +40785,6 @@ msgstr "ป้ายชื่อจะแสดงในเซิร์ฟเว
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 #: app/routes/($lang).my.histories/route.tsx
-#: app/routes/($lang).r.albums._index/route.tsx
 msgid "{0}件"
 msgstr "{0} รายการ"
 
@@ -43308,6 +43401,7 @@ msgstr "มีการหักเงินไหม?"
 msgid "推された累計と交換"
 msgstr "ยอดสนับสนุนที่ได้รับสะสมและการแลก"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/button/follow-button.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -43315,7 +43409,6 @@ msgstr "ยอดสนับสนุนที่ได้รับสะสม
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "กำลังติดตาม"
@@ -44414,7 +44507,7 @@ msgstr "จะไม่มีการเรียกเก็บเงินท
 msgid "非公開に戻す"
 msgstr "เปลี่ยนเป็นส่วนตัว"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "条件に一致するシリーズはありません。"
 msgstr "ไม่มีซีรีส์ที่ตรงกับเงื่อนไข"
 
@@ -44744,8 +44837,8 @@ msgstr "เช่น โพสต์ภาพสไตล์อนิเมะ�
 msgid "使えません"
 msgstr "ใช้งานไม่ได้"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/model-library/model-library.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my.events/route.tsx
 msgctxt "Favorites"
 msgid "お気に入り"
@@ -45684,9 +45777,9 @@ msgstr "อันดับผลงาน AI รายสัปดาห์"
 msgid "カッコよさ"
 msgstr "ความเท่"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
-#: app/routes/($lang).albums._index/route.tsx
 msgctxt "Sort order"
 msgid "並び順"
 msgstr "เรียงตาม"

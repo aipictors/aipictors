@@ -40,11 +40,12 @@ export async function loadReadingWorks(
   const page = parseWorksIndexPage(params.get("page"))
   const sort = parseSort(params.get("sort"), config.defaultSort)
   const q = (params.get("q") ?? "").trim().slice(0, QUERY_MAX_LENGTH)
+  const tag = (params.get("tag") ?? "").trim().slice(0, QUERY_MAX_LENGTH)
   const ratings = toServerReadingRatings(isSensitive)
 
   const result = await loaderClient.query({
     query: ReadingWorksQuery,
-    variables: toReadingWorksVariables({ kind, page, sort, q, ratings }),
+    variables: toReadingWorksVariables({ kind, page, sort, q, tag, ratings }),
   })
 
   const count = result.data.worksCount
@@ -64,6 +65,8 @@ export async function loadReadingWorks(
     lastPage,
     sort,
     q,
+    /** タグで絞っているとき、そのタグ（空なら絞らない） */
+    tag,
     /** ぴくたーちゃんのセリフを日ごとに変える */
     seed: Math.floor(Date.now() / DAY_MS),
   }

@@ -639,7 +639,7 @@ msgctxt "prompt-keyword"
 msgid "魔女"
 msgstr "魔女"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "「{searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。"
 msgstr "「{searchWord}」に一致するシリーズは見つかりませんでした。別の言葉でお試しください。"
 
@@ -1890,6 +1890,7 @@ msgstr "保存したシーン"
 msgid "理由"
 msgstr "理由"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Most liked"
@@ -4018,7 +4019,7 @@ msgctxt "prompt-keyword"
 msgid "シスター"
 msgstr "シスター"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "シリーズ名・説明・タグで検索（空白で複数語）"
 msgstr "シリーズ名・説明・タグで検索（空白で複数語）"
 
@@ -4340,6 +4341,11 @@ msgstr "壁ドン"
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
 msgstr "AipictorsのContributors一覧ページです！"
+
+#: app/components/album/albums-recommend-shelves.tsx
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "いいねした作品によく付いているタグから選びました"
+msgstr "いいねした作品によく付いているタグから選びました"
 
 #: app/components/support-button.tsx
 msgid "1枚 = 10pt"
@@ -5424,7 +5430,7 @@ msgstr "スタンダードプラン以上で使えます（プランを見る）
 msgid "メールアドレス"
 msgstr "メールアドレス"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "検索語を消す"
 msgstr "検索語を消す"
 
@@ -7642,6 +7648,10 @@ msgstr "交換 pt {0}・かけら {1}"
 msgid "全部"
 msgstr "全部"
 
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "新着の{typeLabel}"
+msgstr "新着の{typeLabel}"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "カテゴリ"
@@ -9095,7 +9105,7 @@ msgstr "列を増やす"
 msgid "ライト・ダークと、ボタンなどの色です"
 msgstr "ライト・ダークと、ボタンなどの色です"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "フォロー中・お気に入りのシリーズを見るにはログインが必要です。"
 msgstr "フォロー中・お気に入りのシリーズを見るにはログインが必要です。"
 
@@ -9359,6 +9369,10 @@ msgstr "Simple"
 msgid "全部生成なら"
 msgstr "全部生成なら"
 
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "あなたにおすすめの{typeLabel}"
+msgstr "あなたにおすすめの{typeLabel}"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-share.tsx
 msgid "AIイラスト投稿サイトAipictors {userName}のマイページ"
 msgstr "AIイラスト投稿サイトAipictors {userName}のマイページ"
@@ -9607,6 +9621,10 @@ msgstr "{ditModelLabel} では ControlNet（ポーズ・線画などの指定）
 #: app/utils/leave-survey.ts
 msgid "高解像度・特定のモデルのとき"
 msgstr "高解像度・特定のモデルのとき"
+
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "小説のシリーズを見る"
+msgstr "小説のシリーズを見る"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsの使い方について詳しく"
@@ -9971,6 +9989,10 @@ msgstr "もらったいいね"
 #: app/components/user/follow-relation-view.tsx
 msgid "相互のみ"
 msgstr "相互のみ"
+
+#: app/components/works-index/reading-works-page.tsx
+msgid "タグの絞り込みをやめる"
+msgstr "タグの絞り込みをやめる"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10456,6 +10478,11 @@ msgstr "Scale"
 msgid "新しい順"
 msgstr "新しい順"
 
+#: app/components/album/albums-index-page.tsx
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "コラムのシリーズ"
+msgstr "コラムのシリーズ"
+
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "期間・タグを決めて、誰でもお題を立てられます。参加作品はタグで集まり、いいね順のランキングも作れます。"
 msgstr "期間・タグを決めて、誰でもお題を立てられます。参加作品はタグで集まり、いいね順のランキングも作れます。"
@@ -10908,7 +10935,7 @@ msgstr "このプランの実績（{0}）"
 msgid "これまでに人気の R18 イラスト"
 msgstr "これまでに人気の R18 イラスト"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "フォローしているユーザのシリーズを見るにはログインが必要です。"
 msgstr "フォローしているユーザのシリーズを見るにはログインが必要です。"
 
@@ -11397,6 +11424,11 @@ msgstr "本人確認がうまくいかない"
 msgctxt "meta"
 msgid "フォロワー"
 msgstr "フォロワー"
+
+#: app/components/album/albums-index-page.tsx
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "小説のシリーズ"
+msgstr "小説のシリーズ"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -12501,7 +12533,7 @@ msgstr "ページを移動"
 msgid "R18コンテンツをご利用の方へ"
 msgstr "R18コンテンツをご利用の方へ"
 
-#: app/routes/($lang).r.albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "R18 のシリーズ"
 msgstr "R18 のシリーズ"
 
@@ -12571,7 +12603,7 @@ msgstr "メンテナンス中"
 msgid "小説・コラムを投稿"
 msgstr "小説・コラムを投稿"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "シリーズを検索"
 msgstr "シリーズを検索"
 
@@ -15825,6 +15857,11 @@ msgctxt "Daily themes"
 msgid "今日のお題"
 msgstr "今日のお題"
 
+#. placeholder {0}: tag.name
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "#{0} を含むあなたにおすすめの{name}"
+msgstr "#{0} を含むあなたにおすすめの{name}"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "ノートパソコン"
 msgstr "ノートパソコン"
@@ -16463,7 +16500,7 @@ msgctxt "server-error"
 msgid "システム内部でエラーが発生しました。"
 msgstr "システム内部でエラーが発生しました。"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "更新が新しい順"
 msgstr "更新が新しい順"
@@ -16932,7 +16969,7 @@ msgctxt "Paid requests"
 msgid "有料リクエスト"
 msgstr "有料リクエスト"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgctxt " series"
 msgid "件"
 msgstr "件"
@@ -17433,6 +17470,13 @@ msgstr "無料 {0}・プレミアム {1}"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "特定の人への誹謗中傷・名指し"
 msgstr "特定の人への誹謗中傷・名指し"
+
+#. placeholder {0}: data.tag
+#. placeholder {0}: tag.name
+#: app/components/works-index/reading-recommend-shelves.tsx
+#: app/components/works-index/reading-works-page.tsx
+msgid "#{0} の{name}"
+msgstr "#{0} の{name}"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回の生成で何枚できる？"
@@ -19637,7 +19681,7 @@ msgstr "リクエストの実績"
 msgid "[Q][E]キーで移動することもできます"
 msgstr "[Q][E]キーで移動することもできます"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "の検索結果 "
 msgstr "の検索結果 "
 
@@ -19915,6 +19959,10 @@ msgstr "タグ名（例: 猫耳、夜景）"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "受けた依頼の報酬は、クリエイター報酬として振込の対象になります。"
 msgstr "受けた依頼の報酬は、クリエイター報酬として振込の対象になります。"
+
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "人気の{typeLabel}"
+msgstr "人気の{typeLabel}"
 
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください"
@@ -20726,7 +20774,7 @@ msgstr "広告を削除しました"
 msgid "足されるプロンプトを見る"
 msgstr "足されるプロンプトを見る"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "作成が新しい順"
 msgstr "作成が新しい順"
 
@@ -20844,12 +20892,12 @@ msgstr "生成設定"
 msgid "終了したイベント・企画"
 msgstr "終了したイベント・企画"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "読み込み中…"
 msgstr "読み込み中…"
@@ -21279,7 +21327,7 @@ msgstr "全画面で書く"
 msgid "{doneCount, plural, other {{doneCount} 件のアップロードが完了}}"
 msgstr "{doneCount, plural, other {{doneCount} 件のアップロードが完了}}"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgctxt "Clear filters"
 msgid "条件をクリア"
 msgstr "条件をクリア"
@@ -22858,6 +22906,11 @@ msgstr "振込手数料"
 msgid "テスト通知を送る"
 msgstr "テスト通知を送る"
 
+#. placeholder {0}: tag.name
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "#{0} の{typeLabel}"
+msgstr "#{0} の{typeLabel}"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "たとえば"
 msgstr "たとえば"
@@ -23529,6 +23582,7 @@ msgstr "好きなタグを選ぶ"
 msgid "クリックすることでプロンプトがセットされた状態で生成できます！"
 msgstr "クリックすることでプロンプトがセットされた状態で生成できます！"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/app/app-not-found-page.tsx
 #: app/components/gallery-search-filters.tsx
 #: app/components/home-footer.tsx
@@ -23541,7 +23595,6 @@ msgstr "クリックすることでプロンプトがセットされた状態で
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.posts._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -24833,7 +24886,7 @@ msgstr "プレミアム受取内訳"
 msgid "プレミアムコイン付与"
 msgstr "プレミアムコイン付与"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "お気に入りシリーズの一覧を見るにはログインが必要です。"
 msgstr "お気に入りシリーズの一覧を見るにはログインが必要です。"
 
@@ -27380,6 +27433,10 @@ msgstr "確定枠では、UUR が残っていれば UUR が {0}、残りの {1} 
 msgid "解約せずに、来月だけお休みしませんか？"
 msgstr "解約せずに、来月だけお休みしませんか？"
 
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "コラムのシリーズを見る"
+msgstr "コラムのシリーズを見る"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構図の守り方"
 msgstr "構図の守り方"
@@ -28623,7 +28680,7 @@ msgstr "推し: プレミアムコインも 1 枚から推せるように（よ�
 msgid "{0}回"
 msgstr "{0}回"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "作品をまとめたシリーズを探せます。気に入ったシリーズはブックマークで「お気に入り」に入ります。"
 msgstr "作品をまとめたシリーズを探せます。気に入ったシリーズはブックマークで「お気に入り」に入ります。"
 
@@ -29027,6 +29084,10 @@ msgstr "{0}秒"
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "受け取る枚数"
 msgstr "受け取る枚数"
+
+#: app/components/album/albums-index-page.tsx
+msgid "すべてのシリーズ"
+msgstr "すべてのシリーズ"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -30638,6 +30699,11 @@ msgstr "List of followings"
 msgid "新規投稿"
 msgstr "新規投稿"
 
+#. placeholder {0}: tag.name
+#: app/components/album/albums-recommend-shelves.tsx
+msgid "#{0} を含むあなたにおすすめの{typeLabel}"
+msgstr "#{0} を含むあなたにおすすめの{typeLabel}"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ご質問やサポートについて"
 msgstr "ご質問やサポートについて"
@@ -31323,9 +31389,11 @@ msgstr "ストーリー仕立て"
 msgid "今週のピックアップモデルで作った画像なので、お題「{eventTag}」のタグを付けました"
 msgstr "今週のピックアップモデルで作った画像なので、お題「{eventTag}」のタグを付けました"
 
+#: app/components/album/albums-recommend-shelves.tsx
 #: app/components/requests/user-request-plans-section.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/components/style-creators/style-creators-shelf.tsx
+#: app/components/works-index/reading-recommend-shelves.tsx
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 #: app/routes/($lang)._main._index/components/recommended-feed-shelf.tsx
@@ -33363,6 +33431,7 @@ msgstr "毎日 {0} コイン（{1}枚分）が届きます。使わなかった�
 msgid "作品の画像"
 msgstr "作品の画像"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-config.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -34586,6 +34655,11 @@ msgstr "Aipictors+ でコインを増やす"
 msgid "画質"
 msgstr "画質"
 
+#: app/components/album/albums-index-page.tsx
+msgctxt "All"
+msgid "すべて"
+msgstr "すべて"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "提案しました"
@@ -34831,6 +34905,11 @@ msgstr "自動更新なしで買う（1か月・1年のパス）"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "じゃがいも畑"
 msgstr "じゃがいも畑"
+
+#: app/components/album/albums-recommend-shelves.tsx
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "タグでさがす"
+msgstr "タグでさがす"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "どのように画像を修正(50コイン消費)したいかを詳しく説明してください..."
@@ -36782,6 +36861,10 @@ msgstr "今日だけ半額"
 msgid "推しをもらう"
 msgstr "推しをもらう"
 
+#: app/components/works-index/reading-recommend-shelves.tsx
+msgid "あなたにおすすめの{name}"
+msgstr "あなたにおすすめの{name}"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "クリエイター報酬規約（ルールの全文）"
 msgstr "クリエイター報酬規約（ルールの全文）"
@@ -37081,6 +37164,11 @@ msgstr "作品の宣伝枠"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "ロックする"
 msgstr "ロックする"
+
+#. placeholder {0}: data.tag
+#: app/components/works-index/reading-works-page.tsx
+msgid "#{0} の「{query}」の{name}"
+msgstr "#{0} の「{query}」の{name}"
 
 #: app/components/support-super-chat.tsx
 msgid "クリエイター報酬とは"
@@ -37840,6 +37928,7 @@ msgstr "ユーザーイベント企画"
 msgid "送信できませんでした。"
 msgstr "送信できませんでした。"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/works-index/reading-works-config.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -38148,6 +38237,8 @@ msgstr "統合済み → {0}"
 msgid "終了しました"
 msgstr "終了しました"
 
+#: app/components/album/albums-index-page.tsx
+#: app/components/album/albums-recommend-shelves.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
@@ -38157,7 +38248,6 @@ msgstr "終了しました"
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).albums/route.tsx
 msgid "シリーズ"
 msgstr "シリーズ"
@@ -40142,6 +40232,10 @@ msgstr "座られる側"
 #~ msgid "表示コンテンツ"
 #~ msgstr "表示コンテンツ"
 
+#: app/components/album/albums-index-page.tsx
+msgid "シリーズの種類"
+msgstr "シリーズの種類"
+
 #: app/config.ts
 #~ msgctxt "meta"
 #~ msgid "You can configure your color settings"
@@ -40689,7 +40783,6 @@ msgstr "名前の横の表示はサーバーの中で付きます。参加する
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 #: app/routes/($lang).my.histories/route.tsx
-#: app/routes/($lang).r.albums._index/route.tsx
 msgid "{0}件"
 msgstr "{0}件"
 
@@ -43306,6 +43399,7 @@ msgstr "差し引かれるお金はありますか？"
 msgid "推された累計と交換"
 msgstr "推された累計と交換"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/button/follow-button.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
@@ -43313,7 +43407,6 @@ msgstr "推された累計と交換"
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "フォロー中"
@@ -44412,7 +44505,7 @@ msgstr "今回は即時請求は発生しません。"
 msgid "非公開に戻す"
 msgstr "非公開に戻す"
 
-#: app/routes/($lang).albums._index/route.tsx
+#: app/components/album/albums-index-page.tsx
 msgid "条件に一致するシリーズはありません。"
 msgstr "条件に一致するシリーズはありません。"
 
@@ -44742,8 +44835,8 @@ msgstr "例: 週3枚ほどアニメ調を投稿して、いいねは毎回1〜2"
 msgid "使えません"
 msgstr "使えません"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/model-library/model-library.tsx
-#: app/routes/($lang).albums._index/route.tsx
 #: app/routes/($lang).my.events/route.tsx
 msgctxt "Favorites"
 msgid "お気に入り"
@@ -45682,9 +45775,9 @@ msgstr "AI生成作品の週間ランキング"
 msgid "カッコよさ"
 msgstr "カッコよさ"
 
+#: app/components/album/albums-index-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-work-list.tsx
-#: app/routes/($lang).albums._index/route.tsx
 msgctxt "Sort order"
 msgid "並び順"
 msgstr "並び順"

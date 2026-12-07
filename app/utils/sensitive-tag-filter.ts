@@ -251,6 +251,14 @@ export function isFeaturableSensitiveTag(tag: string): boolean {
 }
 
 /**
+ * R18 のシリーズ・作品の題名を「選んで見せる枠」（おすすめの棚）に出してよいか。
+ * 入口の見出しと同じ基準に、作家の並びと同じ「少年」も足す
+ */
+export function isFeaturableSensitiveText(text: string): boolean {
+  return isFeaturableSensitiveTag(text) && !isMinorLeaningTag(text)
+}
+
+/**
  * R18 の作品を「選んで見せる枠」に出してよいか（時系列の新着・検索には使わない）
  */
 export function isFeaturableSensitiveWork(work: {

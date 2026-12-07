@@ -45,10 +45,12 @@ export const toPageItems = (page: number, lastPage: number) => {
 export const toWorksIndexSearch = (params: {
   sort?: string | null
   q?: string | null
+  tag?: string | null
   page?: number
 }) => {
   const search = new URLSearchParams()
   if (params.q) search.set("q", params.q)
+  if (params.tag) search.set("tag", params.tag)
   if (params.sort) search.set("sort", params.sort)
   if (params.page) search.set("page", String(params.page))
   const text = search.toString()

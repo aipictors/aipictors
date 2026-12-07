@@ -25,7 +25,7 @@ export function PublicAlbumList(props: Props) {
   )
 }
 
-function PublicAlbumCard(props: {
+export function PublicAlbumCard(props: {
   album: FragmentOf<typeof PublicAlbumListItemFragment>
 }) {
   const album = props.album
