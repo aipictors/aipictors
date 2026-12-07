@@ -1,6 +1,7 @@
 import { AppAnnouncementBanner } from "~/components/app/app-announcement-banner"
 import { MainLandmarkContext } from "~/contexts/main-landmark-context"
 import { useSidebar } from "~/contexts/sidebar-context"
+import { useIsFooterHidden } from "~/hooks/use-footer-hidden"
 import { useLayoutVariant } from "~/hooks/use-layout-variant"
 
 type Props = Readonly<{
@@ -18,6 +19,8 @@ type Props = Readonly<{
 export function AppContents(props: Props): React.ReactNode {
   const { sidebarState } = useSidebar()
   const { showDesktop } = useLayoutVariant()
+  // 読み足す一覧が続きを持っている間はフッターを出さない（app/hooks/use-footer-hidden.ts）
+  const isFooterHidden = useIsFooterHidden()
 
   // サイドバーの状態に応じてマージンを調整
   const getContentMargin = () => {
@@ -59,7 +62,11 @@ export function AppContents(props: Props): React.ReactNode {
           {/* PC では本文を読み終えるまで最初の描画を待つ目印（app/root.tsx の rel="expect"） */}
           <div id="main-content-end" hidden />
           {props.footer && (
-            <div className={`w-full ${getContentMargin()}`}>{props.footer}</div>
+            <div
+              className={`w-full ${getContentMargin()} ${isFooterHidden ? "hidden" : ""}`}
+            >
+              {props.footer}
+            </div>
           )}
         </div>
       </div>

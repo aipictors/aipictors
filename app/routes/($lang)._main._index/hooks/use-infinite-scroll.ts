@@ -1,4 +1,5 @@
 import { useEffect, useRef, type RefObject } from "react"
+import { useHideFooterWhile } from "~/hooks/use-footer-hidden"
 
 type Opts = { hasNext: boolean; loading: boolean }
 
@@ -29,6 +30,8 @@ export function useInfiniteScroll(
   { hasNext, loading }: Opts,
 ): RefObject<HTMLDivElement> {
   const ref = useRef<HTMLDivElement>(null)
+  // 続きがある間はフッターを出さない（届いた分でフッターが押し下げられないように）
+  useHideFooterWhile(hasNext)
   const lastRef = useRef<{ top: number | null; at: number }>({
     top: null,
     at: 0,

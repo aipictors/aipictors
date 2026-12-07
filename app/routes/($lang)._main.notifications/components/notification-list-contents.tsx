@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { useHideFooterWhile } from "~/hooks/use-footer-hidden"
 import { useApolloClient, useMutation, useQuery } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -390,6 +391,9 @@ function NotificationHistory(props: {
       root.style.overflowAnchor = ""
     }
   }, [])
+
+  // 続きがある間はフッターを出さない（届いた分でフッターが押し下げられないように。app/hooks/use-footer-hidden.ts）
+  useHideFooterWhile(hasMore && !isError)
 
   const sentinelRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
