@@ -28,6 +28,8 @@ export type GenerationHeatmapResponse = {
     free: (number | null)[][]
     oldestSec: (number | null)[][]
     peak: (number | null)[][]
+    /** 動いていた生成機の平均台数（2026-12-07 夕方から。それより前の時は null） */
+    gpus?: (number | null)[][]
     samples: number
     from: string | null
   } | null
@@ -251,7 +253,7 @@ function LoadComparison(props: {
     <div className="space-y-3 rounded-2xl border border-white/10 bg-black/10 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="font-semibold text-sm">
-          リクエスト数と待ちの件数（時間ごと）
+          リクエスト数・待ちの件数・生成機の台数（時間ごと）
         </p>
         <div className="flex flex-wrap gap-1">
           {LINE_DAYS.map((d) => (
@@ -292,11 +294,20 @@ function LoadComparison(props: {
             dashed: true,
             values: HOURS.map((h) => at(queue?.paid, h)),
           },
+          {
+            label: "動いている生成機（台）",
+            color: "#34d399",
+            right: true,
+            values: HOURS.map((h) => at(queue?.gpus, h)),
+          },
         ]}
       />
       <p className="text-slate-400 text-xs">
         待ちの件数は 5
-        分ごとに数えた「順番待ち」の件数の平均（生成中は含まない、日本・海外の区別なし）。
+        分ごとに数えた「順番待ち」の件数の平均（生成中は含まない、日本・海外の区別なし）。生成機の台数は同じ
+        5 分ごとに数えた、依頼を受けている GPU
+        の台数の平均（右の目盛り。準備中・止める途中の台は含まない、12/7
+        夕方から）。
         {queue?.from
           ? `記録は ${queue.from} から（${formatCount(queue.samples)} 回分）。記録の無い時間は線が切れます。日がたつほど正確になります。`
           : "記録を始めたばかりで、まだ数字がありません。"}
