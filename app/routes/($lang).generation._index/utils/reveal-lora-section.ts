@@ -14,7 +14,7 @@ export const revealLoraSection = () => {
       ).matches
       section.scrollIntoView({
         behavior: reduceMotion ? "auto" : "smooth",
-        block: "center",
+        block: "start",
       })
       section.animate?.(
         [

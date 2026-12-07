@@ -330,7 +330,11 @@ export function GenerationModelLibraryProvider(props: Props) {
         : userModelLoraFamily(item.userModel?.baseModel),
       loraCompat.checkpointFamily,
     )
-    const words = triggerWords.join(", ")
+    // トリガーワードが多いとトーストが画面を覆うので、先頭の 3 語だけ出す
+    const shownWords = triggerWords.slice(0, 3).join(", ")
+    const restCount = triggerWords.length - 3
+    const words =
+      restCount > 0 ? t`${shownWords} ほか${restCount}語` : shownWords
     const description = !isAdded
       ? undefined
       : !isUsable

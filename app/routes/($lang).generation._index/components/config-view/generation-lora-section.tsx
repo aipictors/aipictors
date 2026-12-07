@@ -192,7 +192,7 @@ export function GenerationLoraSection() {
 
   return (
     <section
-      className="-m-1 scroll-mt-20 space-y-2.5 rounded-lg p-1"
+      className="-m-1 scroll-mt-32 space-y-2.5 rounded-lg p-1"
       data-generation-lora-section
     >
       <ConfigSectionHeader
