@@ -756,7 +756,7 @@ msgstr "{0} 人"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "作例や内容が成人向けのモデルのため、これより下の年齢区分は選べません"
-msgstr ""
+msgstr "由于该模型的作例或内容为成人向，因此无法选择比此更低的年龄分级。"
 
 #. placeholder {0}: group.frames.length
 #. placeholder {1}: spec.avatarFrames
@@ -4345,7 +4345,7 @@ msgstr "这里是 Aipictors 的贡献者列表页面！"
 #: app/components/album/albums-recommend-shelves.tsx
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "いいねした作品によく付いているタグから選びました"
-msgstr ""
+msgstr "根据你点赞作品中常见的标签所选"
 
 #: app/components/support-button.tsx
 msgid "1枚 = 10pt"
@@ -5239,7 +5239,7 @@ msgstr "关闭公告"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "ログインして R-18 表示に切り替えると見られます"
-msgstr ""
+msgstr "登录并切换至 R-18 显示模式即可查看。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "おんぶ"
@@ -7450,7 +7450,7 @@ msgstr "（个人）"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・作例・内容の確認により、これより下の年齢区分は選べません。合っていないと思われるときはお問い合わせからご連絡ください"
-msgstr ""
+msgstr "经确认缩略图、作例及内容，无法选择比此更低的年龄分级。如认为判定有误，请通过咨询表单联系我们。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
@@ -7650,7 +7650,7 @@ msgstr "最大"
 
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "新着の{typeLabel}"
-msgstr ""
+msgstr "最新 {typeLabel}"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -7937,6 +7937,10 @@ msgstr "检查失败"
 #: app/lib/legal-pages.ts
 msgid "運営会社"
 msgstr "运营公司"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を外しました"
+msgstr "已移除 LoRA“{itemName}”"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Receive anonymous like notifications"
@@ -8676,6 +8680,10 @@ msgstr "价格方案详情请看这里"
 msgid "紐付け済み"
 msgstr "已绑定"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます"
+msgstr "在当前模型下无效。你可以通过 LoRA 栏切换至兼容的模型。"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "エルフ"
@@ -9371,7 +9379,7 @@ msgstr "全部用于生成"
 
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "あなたにおすすめの{typeLabel}"
-msgstr ""
+msgstr "为你推荐的 {typeLabel}"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-share.tsx
 msgid "AIイラスト投稿サイトAipictors {userName}のマイページ"
@@ -9624,7 +9632,7 @@ msgstr "高分辨率或特定模型时"
 
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "小説のシリーズを見る"
-msgstr ""
+msgstr "查看小说系列"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsの使い方について詳しく"
@@ -9992,7 +10000,7 @@ msgstr "仅互相关注"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "タグの絞り込みをやめる"
-msgstr ""
+msgstr "取消标签筛选"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10292,6 +10300,10 @@ msgctxt "View"
 msgid "作品を見る"
 msgstr "查看作品"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を追加しました"
+msgstr "已添加 LoRA“{itemName}”"
+
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
 msgid "オレンジ"
@@ -10481,7 +10493,7 @@ msgstr "最新"
 #: app/components/album/albums-index-page.tsx
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "コラムのシリーズ"
-msgstr ""
+msgstr "专栏系列"
 
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "期間・タグを決めて、誰でもお題を立てられます。参加作品はタグで集まり、いいね順のランキングも作れます。"
@@ -11259,7 +11271,7 @@ msgstr "留言最多 200 个字"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "R-18 のモデルのため、画像をぼかしています"
-msgstr ""
+msgstr "因该模型为 R-18 级别，图片已进行模糊处理。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -11428,7 +11440,7 @@ msgstr "粉丝"
 #: app/components/album/albums-index-page.tsx
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "小説のシリーズ"
-msgstr ""
+msgstr "小说系列"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -15698,6 +15710,11 @@ msgstr "发放免费金币"
 msgid "特定のキャラクター"
 msgstr "特定角色"
 
+#. placeholder {0}: props.name
+#: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
+msgid "{0}（今のモデルでは効きません）"
+msgstr "{0}（在当前模型下无效）"
+
 #: app/components/app/app-error-page.tsx
 msgid "少し混み合っています。自動で読み込み直しています…"
 msgstr "当前访问量较大，正在自动重新加载…"
@@ -15860,7 +15877,7 @@ msgstr "每日主题"
 #. placeholder {0}: tag.name
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "#{0} を含むあなたにおすすめの{name}"
-msgstr ""
+msgstr "为你推荐包含 #{0} 的 {name}"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "ノートパソコン"
@@ -17476,7 +17493,7 @@ msgstr "对特定个人的诽谤中伤、指名道姓"
 #: app/components/works-index/reading-recommend-shelves.tsx
 #: app/components/works-index/reading-works-page.tsx
 msgid "#{0} の{name}"
-msgstr ""
+msgstr "#{0} 的 {name}"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回の生成で何枚できる？"
@@ -19963,7 +19980,7 @@ msgstr "约稿收入计入创作者奖励的付款。"
 
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "人気の{typeLabel}"
-msgstr ""
+msgstr "热门 {typeLabel}"
 
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください"
@@ -22910,7 +22927,7 @@ msgstr "发送测试通知"
 #. placeholder {0}: tag.name
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "#{0} の{typeLabel}"
-msgstr ""
+msgstr "#{0} 的 {typeLabel}"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "たとえば"
@@ -27437,7 +27454,7 @@ msgstr "不取消的话，要不要只暂停下个月？"
 
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "コラムのシリーズを見る"
-msgstr ""
+msgstr "查看专栏系列"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構図の守り方"
@@ -29094,7 +29111,7 @@ msgstr "获得数量"
 
 #: app/components/album/albums-index-page.tsx
 msgid "すべてのシリーズ"
-msgstr ""
+msgstr "所有系列"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -30274,6 +30291,10 @@ msgstr "需要帮助？"
 msgid "アプリで購入したプランは、先にストアで解約してください"
 msgstr "在应用内购买的方案，请先在商店中取消订阅"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "プロンプトに「{words}」を足しました"
+msgstr "已在提示词中添加“{words}”"
+
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 msgid "メニューを閉じる"
 msgstr "关闭菜单"
@@ -30709,7 +30730,7 @@ msgstr "发布新作品"
 #. placeholder {0}: tag.name
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "#{0} を含むあなたにおすすめの{typeLabel}"
-msgstr ""
+msgstr "为你推荐包含 #{0} 的 {typeLabel}"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ご質問やサポートについて"
@@ -34665,7 +34686,7 @@ msgstr "画质"
 #: app/components/album/albums-index-page.tsx
 msgctxt "All"
 msgid "すべて"
-msgstr ""
+msgstr "全部"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
@@ -34916,7 +34937,7 @@ msgstr "土豆田"
 #: app/components/album/albums-recommend-shelves.tsx
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "タグでさがす"
-msgstr ""
+msgstr "通过标签查找"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "どのように画像を修正(50コイン消費)したいかを詳しく説明してください..."
@@ -36870,7 +36891,7 @@ msgstr "收到应援"
 
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "あなたにおすすめの{name}"
-msgstr ""
+msgstr "为你推荐的 {name}"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "クリエイター報酬規約（ルールの全文）"
@@ -37175,7 +37196,7 @@ msgstr "锁定"
 #. placeholder {0}: data.tag
 #: app/components/works-index/reading-works-page.tsx
 msgid "#{0} の「{query}」の{name}"
-msgstr ""
+msgstr "#{0} 中搜索“{query}”的 {name}"
 
 #: app/components/support-super-chat.tsx
 msgid "クリエイター報酬とは"
@@ -38424,6 +38445,10 @@ msgstr "物品"
 msgctxt "server-error"
 msgid "この内容は提案できません"
 msgstr "无法建议此内容"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA欄を見る"
+msgstr "查看 LoRA 栏"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Cancel anytime · charged in JPY"
@@ -40241,7 +40266,7 @@ msgstr "被骑乘的一方"
 
 #: app/components/album/albums-index-page.tsx
 msgid "シリーズの種類"
-msgstr ""
+msgstr "系列类型"
 
 #: app/config.ts
 #~ msgctxt "meta"

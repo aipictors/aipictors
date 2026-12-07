@@ -756,7 +756,7 @@ msgstr "{0}"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "作例や内容が成人向けのモデルのため、これより下の年齢区分は選べません"
-msgstr ""
+msgstr "Debido a que las muestras o el contenido del modelo son para adultos, no es posible seleccionar una clasificación de edad inferior."
 
 #. placeholder {0}: group.frames.length
 #. placeholder {1}: spec.avatarFrames
@@ -4345,7 +4345,7 @@ msgstr "¡Esta es la lista de colaboradores de Aipictors!"
 #: app/components/album/albums-recommend-shelves.tsx
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "いいねした作品によく付いているタグから選びました"
-msgstr ""
+msgstr "Elegido según las etiquetas que aparecen frecuentemente en las obras que te gustan"
 
 #: app/components/support-button.tsx
 msgid "1枚 = 10pt"
@@ -5239,7 +5239,7 @@ msgstr "Cerrar anuncio"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "ログインして R-18 表示に切り替えると見られます"
-msgstr ""
+msgstr "Inicia sesión y cambia a la vista R-18 para verlos."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "おんぶ"
@@ -7450,7 +7450,7 @@ msgstr "(individual)"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイル・作例・内容の確認により、これより下の年齢区分は選べません。合っていないと思われるときはお問い合わせからご連絡ください"
-msgstr ""
+msgstr "Debido a la revisión de la miniatura, las muestras y el contenido, no se puede seleccionar una clasificación de edad inferior. Si crees que es un error, por favor contáctanos a través del formulario de contacto."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "建築"
@@ -7650,7 +7650,7 @@ msgstr "Máx."
 
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "新着の{typeLabel}"
-msgstr ""
+msgstr "{typeLabel} recientes"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -7937,6 +7937,10 @@ msgstr "No se pudo comprobar"
 #: app/lib/legal-pages.ts
 msgid "運営会社"
 msgstr "Empresa"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を外しました"
+msgstr "Se eliminó el LoRA \"{itemName}\""
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Receive anonymous like notifications"
@@ -8676,6 +8680,10 @@ msgstr "Detalles de los planes aquí"
 msgid "紐付け済み"
 msgstr "Vinculado"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます"
+msgstr "No compatible con el modelo actual. Puedes cambiar a un modelo compatible en la sección de LoRA."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "エルフ"
@@ -9371,7 +9379,7 @@ msgstr "Todo en imágenes"
 
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "あなたにおすすめの{typeLabel}"
-msgstr ""
+msgstr "{typeLabel} recomendado para ti"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-action-share.tsx
 msgid "AIイラスト投稿サイトAipictors {userName}のマイページ"
@@ -9624,7 +9632,7 @@ msgstr "Alta resolución o modelos específicos"
 
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "小説のシリーズを見る"
-msgstr ""
+msgstr "Ver serie de relatos"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsの使い方について詳しく"
@@ -9992,7 +10000,7 @@ msgstr "Solo mutuos"
 
 #: app/components/works-index/reading-works-page.tsx
 msgid "タグの絞り込みをやめる"
-msgstr ""
+msgstr "Quitar filtro de etiqueta"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10292,6 +10300,10 @@ msgctxt "View"
 msgid "作品を見る"
 msgstr "Ver obra"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を追加しました"
+msgstr "Se añadió el LoRA \"{itemName}\""
+
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
 msgid "オレンジ"
@@ -10481,7 +10493,7 @@ msgstr "Más recientes"
 #: app/components/album/albums-index-page.tsx
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "コラムのシリーズ"
-msgstr ""
+msgstr "Serie de columnas"
 
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "期間・タグを決めて、誰でもお題を立てられます。参加作品はタグで集まり、いいね順のランキングも作れます。"
@@ -11259,7 +11271,7 @@ msgstr "El mensaje puede tener hasta 200 caracteres"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "R-18 のモデルのため、画像をぼかしています"
-msgstr ""
+msgstr "Las imágenes están borrosas porque este es un modelo R-18."
 
 #: app/config.ts
 msgctxt "meta"
@@ -11428,7 +11440,7 @@ msgstr "Seguidores"
 #: app/components/album/albums-index-page.tsx
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "小説のシリーズ"
-msgstr ""
+msgstr "Serie de relatos"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -15698,6 +15710,11 @@ msgstr "Monedas gratis otorgadas"
 msgid "特定のキャラクター"
 msgstr "Un personaje específico"
 
+#. placeholder {0}: props.name
+#: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
+msgid "{0}（今のモデルでは効きません）"
+msgstr "{0} (No compatible con el modelo actual)"
+
 #: app/components/app/app-error-page.tsx
 msgid "少し混み合っています。自動で読み込み直しています…"
 msgstr "Estamos un poco saturados ahora. Recargando automáticamente…"
@@ -15860,7 +15877,7 @@ msgstr "Temas del día"
 #. placeholder {0}: tag.name
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "#{0} を含むあなたにおすすめの{name}"
-msgstr ""
+msgstr "{name} recomendado para ti con #{0}"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "ノートパソコン"
@@ -17476,7 +17493,7 @@ msgstr "Acoso o mención de una persona específica"
 #: app/components/works-index/reading-recommend-shelves.tsx
 #: app/components/works-index/reading-works-page.tsx
 msgid "#{0} の{name}"
-msgstr ""
+msgstr "{name} de #{0}"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回の生成で何枚できる？"
@@ -19962,7 +19979,7 @@ msgstr "Las ganancias de los encargos cuentan para los pagos de recompensas para
 
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "人気の{typeLabel}"
-msgstr ""
+msgstr "{typeLabel} populares"
 
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像を読み込めませんでした。小さいサイズの画像でお試しください"
@@ -22909,7 +22926,7 @@ msgstr "Enviar notificación de prueba"
 #. placeholder {0}: tag.name
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "#{0} の{typeLabel}"
-msgstr ""
+msgstr "{typeLabel} de #{0}"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "たとえば"
@@ -27436,7 +27453,7 @@ msgstr "En lugar de cancelar, ¿qué tal si te tomas el próximo mes libre?"
 
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "コラムのシリーズを見る"
-msgstr ""
+msgstr "Ver serie de columnas"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "構図の守り方"
@@ -29093,7 +29110,7 @@ msgstr "Cantidad a recibir"
 
 #: app/components/album/albums-index-page.tsx
 msgid "すべてのシリーズ"
-msgstr ""
+msgstr "Todas las series"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -30273,6 +30290,10 @@ msgstr "¿Necesitas ayuda?"
 msgid "アプリで購入したプランは、先にストアで解約してください"
 msgstr "Cancela primero tu plan en la tienda si lo compraste en la app"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "プロンプトに「{words}」を足しました"
+msgstr "Se añadió \"{words}\" al prompt"
+
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 msgid "メニューを閉じる"
 msgstr "Cerrar menú"
@@ -30708,7 +30729,7 @@ msgstr "Nueva publicación"
 #. placeholder {0}: tag.name
 #: app/components/album/albums-recommend-shelves.tsx
 msgid "#{0} を含むあなたにおすすめの{typeLabel}"
-msgstr ""
+msgstr "{typeLabel} recomendado para ti con #{0}"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ご質問やサポートについて"
@@ -34664,7 +34685,7 @@ msgstr "Calidad"
 #: app/components/album/albums-index-page.tsx
 msgctxt "All"
 msgid "すべて"
-msgstr ""
+msgstr "Todos"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
@@ -34915,7 +34936,7 @@ msgstr "Campo de papas"
 #: app/components/album/albums-recommend-shelves.tsx
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "タグでさがす"
-msgstr ""
+msgstr "Buscar por etiqueta"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "どのように画像を修正(50コイン消費)したいかを詳しく説明してください..."
@@ -36869,7 +36890,7 @@ msgstr "Recibe apoyo"
 
 #: app/components/works-index/reading-recommend-shelves.tsx
 msgid "あなたにおすすめの{name}"
-msgstr ""
+msgstr "{name} recomendado para ti"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "クリエイター報酬規約（ルールの全文）"
@@ -37174,7 +37195,7 @@ msgstr "Bloquear"
 #. placeholder {0}: data.tag
 #: app/components/works-index/reading-works-page.tsx
 msgid "#{0} の「{query}」の{name}"
-msgstr ""
+msgstr "{name} de \"{query}\" en #{0}"
 
 #: app/components/support-super-chat.tsx
 msgid "クリエイター報酬とは"
@@ -38423,6 +38444,10 @@ msgstr "Objeto"
 msgctxt "server-error"
 msgid "この内容は提案できません"
 msgstr "No se puede sugerir este contenido."
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA欄を見る"
+msgstr "Ver sección de LoRA"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Cancel anytime · charged in JPY"
@@ -40240,7 +40265,7 @@ msgstr "Quien es sentado encima"
 
 #: app/components/album/albums-index-page.tsx
 msgid "シリーズの種類"
-msgstr ""
+msgstr "Tipo de serie"
 
 #: app/config.ts
 #~ msgctxt "meta"

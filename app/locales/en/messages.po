@@ -7945,6 +7945,10 @@ msgstr "Check failed"
 msgid "運営会社"
 msgstr "Company"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を外しました"
+msgstr "Removed LoRA \"{itemName}\""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Receive anonymous like notifications"
 msgid "匿名いいねの通知を受け取る"
@@ -8682,6 +8686,10 @@ msgstr "Details on Pricing Plans Here"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け済み"
 msgstr "Linked"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます"
+msgstr "Not compatible with the current model. You can switch to a compatible model in the LoRA section."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -10298,6 +10306,10 @@ msgstr "You earn 1 exchange pt per pull."
 msgctxt "View"
 msgid "作品を見る"
 msgstr "View"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を追加しました"
+msgstr "Added LoRA \"{itemName}\""
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -15704,6 +15716,11 @@ msgstr "Free coins granted"
 #: app/utils/leave-survey.ts
 msgid "特定のキャラクター"
 msgstr "A specific character"
+
+#. placeholder {0}: props.name
+#: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
+msgid "{0}（今のモデルでは効きません）"
+msgstr "{0} (Not compatible with current model)"
 
 #: app/components/app/app-error-page.tsx
 msgid "少し混み合っています。自動で読み込み直しています…"
@@ -30281,6 +30298,10 @@ msgstr "Need help?"
 msgid "アプリで購入したプランは、先にストアで解約してください"
 msgstr "Cancel your app subscription in the store first"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "プロンプトに「{words}」を足しました"
+msgstr "Added \"{words}\" to the prompt"
+
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 msgid "メニューを閉じる"
 msgstr "Close menu"
@@ -38431,6 +38452,10 @@ msgstr "Object"
 msgctxt "server-error"
 msgid "この内容は提案できません"
 msgstr "This content cannot be suggested."
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA欄を見る"
+msgstr "View LoRA section"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Cancel anytime · charged in JPY"

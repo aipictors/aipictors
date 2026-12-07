@@ -7938,6 +7938,10 @@ msgstr "確認できませんでした"
 msgid "運営会社"
 msgstr "運営会社"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を外しました"
+msgstr "LoRA「{itemName}」を外しました"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Receive anonymous like notifications"
 msgid "匿名いいねの通知を受け取る"
@@ -8675,6 +8679,10 @@ msgstr "料金プランの詳細はこちら"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け済み"
 msgstr "紐付け済み"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます"
+msgstr "今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -10291,6 +10299,10 @@ msgstr "交換 pt は 1 回引くごとに 1 たまります"
 msgctxt "View"
 msgid "作品を見る"
 msgstr "作品を見る"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA「{itemName}」を追加しました"
+msgstr "LoRA「{itemName}」を追加しました"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -15698,6 +15710,11 @@ msgstr "フリーコイン付与"
 #: app/utils/leave-survey.ts
 msgid "特定のキャラクター"
 msgstr "特定のキャラクター"
+
+#. placeholder {0}: props.name
+#: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
+msgid "{0}（今のモデルでは効きません）"
+msgstr "{0}（今のモデルでは効きません）"
 
 #: app/components/app/app-error-page.tsx
 msgid "少し混み合っています。自動で読み込み直しています…"
@@ -30274,6 +30291,10 @@ msgstr "困ったときは"
 msgid "アプリで購入したプランは、先にストアで解約してください"
 msgstr "アプリで購入したプランは、先にストアで解約してください"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "プロンプトに「{words}」を足しました"
+msgstr "プロンプトに「{words}」を足しました"
+
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 msgid "メニューを閉じる"
 msgstr "メニューを閉じる"
@@ -38424,6 +38445,10 @@ msgstr "物"
 msgctxt "server-error"
 msgid "この内容は提案できません"
 msgstr "この内容は提案できません"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "LoRA欄を見る"
+msgstr "LoRA欄を見る"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Cancel anytime · charged in JPY"
