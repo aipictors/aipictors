@@ -11,7 +11,8 @@ import { toJsonResponse } from "~/lib/server/json-response.server"
  * 分析ページ（/admin/analytics）の日別の数字。モデレーターだけ
  * 中身は aipictors-api の /internal/analytics/daily（毎日 00:30 JST に前日分を保存している）と /internal/analytics/pnl（収支）、
  * /internal/analytics/users/monthly（利用者の月別）、/internal/analytics/leave-reasons（解約・退会の理由）、
- * /internal/analytics/events（操作の記録のファネル・ページごとの離脱・流入元ごとのサブスクまでの到達）
+ * /internal/analytics/events（操作の記録のファネル・ページごとの離脱・流入元ごとのサブスクまでの到達）、
+ * /internal/analytics/generation-heatmap（生成のリクエスト数の曜日×時間の分布、日本・海外）
  */
 export async function loader({ request, context }: LoaderFunctionArgs) {
   const authorization = request.headers.get("authorization")
@@ -63,29 +64,43 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
         )
         .then((body) => body?.rows ?? null)
         .catch(() => null)
-    const [response, pnl, monthly, leaveReasons, funnels, pages, sources] =
-      await Promise.all([
-        fetch(
-          `${baseUrl}/internal/analytics/daily?days=${encodeURIComponent(days)}`,
-          { headers },
-        ),
-        fetch(`${baseUrl}/internal/analytics/pnl`, { headers })
-          .then((res) => (res.ok ? res.json() : null))
-          .catch(() => null),
-        fetch(`${baseUrl}/internal/analytics/users/monthly`, { headers })
-          .then((res) =>
-            res.ok ? (res.json() as Promise<{ months?: unknown[] }>) : null,
-          )
-          .catch(() => null),
-        fetch(`${baseUrl}/internal/analytics/leave-reasons?days=${leaveDays}`, {
-          headers,
-        })
-          .then((res) => (res.ok ? res.json() : null))
-          .catch(() => null),
-        loadEvents("funnels"),
-        loadEvents("pages"),
-        loadEvents("sources", today),
-      ])
+    const [
+      response,
+      pnl,
+      monthly,
+      leaveReasons,
+      funnels,
+      pages,
+      sources,
+      generationHeatmap,
+    ] = await Promise.all([
+      fetch(
+        `${baseUrl}/internal/analytics/daily?days=${encodeURIComponent(days)}`,
+        { headers },
+      ),
+      fetch(`${baseUrl}/internal/analytics/pnl`, { headers })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+      fetch(`${baseUrl}/internal/analytics/users/monthly`, { headers })
+        .then((res) =>
+          res.ok ? (res.json() as Promise<{ months?: unknown[] }>) : null,
+        )
+        .catch(() => null),
+      fetch(`${baseUrl}/internal/analytics/leave-reasons?days=${leaveDays}`, {
+        headers,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+      loadEvents("funnels"),
+      loadEvents("pages"),
+      loadEvents("sources", today),
+      // 生成のリクエスト数の曜日×時間の分布（表示する期間に関係なく直近 28 日）
+      fetch(`${baseUrl}/internal/analytics/generation-heatmap?days=28`, {
+        headers,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    ])
     const body = await response.json()
     if (!response.ok) {
       return toJsonResponse(
@@ -102,6 +117,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
           months: monthly?.months ?? null,
           leaveReasons,
           events: { funnels, pages, sources },
+          generationHeatmap,
         },
       },
       200,

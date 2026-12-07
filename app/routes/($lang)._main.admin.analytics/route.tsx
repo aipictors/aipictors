@@ -37,6 +37,7 @@ import {
   type UsersMonth,
 } from "./analytics-data"
 import { EventFunnelSection } from "./event-funnel-section"
+import { GenerationHeatmapSection } from "./generation-heatmap-section"
 import { LeaveReasonsSection } from "./leave-reasons-section"
 import { SourceFunnelSection } from "./source-funnel-section"
 
@@ -458,6 +459,7 @@ function AnalyticsBody(props: { data: AnalyticsResponse; range: number }) {
             />
           </ChartCard>
         </ChartGrid>
+        <GenerationHeatmapSection data={props.data.generationHeatmap} />
       </Section>
 
       <Section id="traffic">

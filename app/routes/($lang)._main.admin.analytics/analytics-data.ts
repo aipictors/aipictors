@@ -1,4 +1,5 @@
 import type { EventSummaryResponse } from "./event-funnel-section"
+import type { GenerationHeatmapResponse } from "./generation-heatmap-section"
 import type { LeaveReasonsResponse } from "./leave-reasons-section"
 /**
  * 分析ページの日別の数字（aipictors-api の analytics_daily と同じ形）と、表示用の集計
@@ -149,6 +150,8 @@ export type AnalyticsResponse = {
   leaveReasons?: LeaveReasonsResponse | null
   /** 操作の記録のファネル・ページごとの離脱（表示する期間の分） */
   events?: EventSummaryResponse
+  /** 生成のリクエスト数の曜日×時間の分布（直近 28 日、generation-heatmap-section.tsx） */
+  generationHeatmap?: GenerationHeatmapResponse | null
 }
 
 /** Web（Stripe）の月額。App Store は別料金だが件数が少ないので同じ額で見積もる */
