@@ -18,7 +18,7 @@ type Props = {
   protectedTaskIds: string[]
   /** いま保護している枚数 */
   protectedCount: number
-  /** 保護できる枚数（どのプランも 56、プレミアムは 200） */
+  /** 保護できる枚数（無料 56・ライト 100・スタンダード 150・プレミアム 200） */
   maxProtectedCount: number
   /** 終わったあと（保護済みの数を取り直す・選択を解く） */
   onDone(): void

@@ -4661,8 +4661,8 @@ msgid "このユーザーには操作できません"
 msgstr "无法对该用户执行此操作"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
-msgstr "可保护生成图片 {favoriteHistories} 张（其他方案为 56 张）"
+#~ msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+#~ msgstr "可保护生成图片 {favoriteHistories} 张（其他方案为 56 张）"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -42579,6 +42579,10 @@ msgstr "收到！{proposalDateText}的主题是“{trimmedTheme}”！"
 #: app/utils/leave-survey.ts
 msgid "例: 職場の人にアカウントを見つけられた"
 msgstr "例：被同事发现了账号"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"

@@ -32,13 +32,22 @@ export const viewerProtectedImageGenerationResultsQuery = graphql(
 type ProtectedResult = { nanoid: string; memo: string | null }
 
 /**
- * 保護できる枚数（aipictors-system の Pass.maxProtectedImageGenerationsCount と同じ。どのプランも 1 ページ分 = 56、プレミアムは 200）
+ * 保護できる枚数（aipictors-system の Pass.maxProtectedImageGenerationsCount と同じ。
+ * 無料 56（1 ページ分）・ライト 100・スタンダード 150・プレミアム 200）
  */
 export function useMaxProtectedCount() {
   const queryData = useGenerationQuery()
-  return queryData.currentPass?.type === "PREMIUM"
-    ? config.passFeature.imageGenerationHistoriesCount.premium
-    : config.passFeature.imageGenerationHistoriesCount.free
+  const counts = config.passFeature.imageGenerationHistoriesCount
+  switch (queryData.currentPass?.type) {
+    case "PREMIUM":
+      return counts.premium
+    case "STANDARD":
+      return counts.standard
+    case "LITE":
+      return counts.lite
+    default:
+      return counts.free
+  }
 }
 
 /**

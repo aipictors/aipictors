@@ -4661,8 +4661,8 @@ msgid "このユーザーには操作できません"
 msgstr "Du kannst nicht mit diesem Nutzer interagieren"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
-msgstr "Schützbare generierte Bilder: {favoriteHistories} (andere Tarife: 56)"
+#~ msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+#~ msgstr "Schützbare generierte Bilder: {favoriteHistories} (andere Tarife: 56)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -42579,6 +42579,10 @@ msgstr "„{trimmedTheme}“ als Tagesthema für den {proposalDateText}, verstan
 #: app/utils/leave-survey.ts
 msgid "例: 職場の人にアカウントを見つけられた"
 msgstr "Z. B. Jemand von der Arbeit hat mein Konto gefunden"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"

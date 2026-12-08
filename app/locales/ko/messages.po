@@ -4661,8 +4661,8 @@ msgid "このユーザーには操作できません"
 msgstr "이 사용자와는 상호작용할 수 없어요"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
-msgstr "보호 가능한 생성 이미지 {favoriteHistories}장 (다른 플랜은 56장)"
+#~ msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
+#~ msgstr "보호 가능한 생성 이미지 {favoriteHistories}장 (다른 플랜은 56장)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -42578,6 +42578,10 @@ msgstr "{proposalDateText}의 주제로 ‘{trimmedTheme}’(이)군요!"
 #: app/utils/leave-survey.ts
 msgid "例: 職場の人にアカウントを見つけられた"
 msgstr "예: 직장 사람에게 계정이 발견됐다"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"

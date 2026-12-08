@@ -216,12 +216,12 @@ export const config: AppConfig = {
     },
     /**
      * 保護できる生成履歴の数（aipictors-system の Pass.maxProtectedImageGenerationsCount と同じ。
-     * どのプランでも履歴の 1 ページ分 = 56 枚、プレミアムは 200 枚）
+     * 無料は履歴の 1 ページ分 = 56 枚、ライト 100・スタンダード 150・プレミアム 200 枚）
      */
     imageGenerationHistoriesCount: {
       free: 56,
-      lite: 56,
-      standard: 56,
+      lite: 100,
+      standard: 150,
       premium: 200,
     },
   },
