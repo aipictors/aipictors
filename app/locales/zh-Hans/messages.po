@@ -2180,7 +2180,7 @@ msgstr "通过方案制作"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgctxt "batch discount badge"
 msgid "割引"
-msgstr ""
+msgstr "折扣"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "今のプランでは表示されていません"
@@ -4233,7 +4233,7 @@ msgstr "拥挤"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "2枚目から2割引"
-msgstr ""
+msgstr "第2张起八折"
 
 #. placeholder {0}: toMoneyNumberText(Math.round(spec.yearlyPrice / 12))
 #. placeholder {1}: toMoneyNumberText(spec.yearlyPrice)
@@ -4461,7 +4461,7 @@ msgstr "选择时长和画质"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "まとめて作れるのはライト以上のプラン（1回4枚まで）です。無料は1回1枚です。"
-msgstr ""
+msgstr "Lite 及以上方案支持批量生成（单次最多 4 张）。免费用户单次仅限 1 张。"
 
 #: app/components/rating-illustrations.tsx
 msgid "ヘッダーで「R18」に切り替えたとき"
@@ -10118,7 +10118,7 @@ msgstr "已达到同时生成数量的上限。"
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "1回の生成で作った{0}枚目"
-msgstr ""
+msgstr "单次生成中的第 {0} 张"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品も見てもらいやすくなる♪"
@@ -14803,7 +14803,7 @@ msgstr "在哪里使用推广位？"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "通常のモデル（1枚{perImage}コイン）の例です。MOSS Image（1枚{MOSS_COIN_COST}コイン）なら4枚で{mossRegular}→{mossDiscounted}コイン。"
-msgstr ""
+msgstr "以普通模型（每张 {perImage} 金币）为例。若使用 MOSS Image（每张 {MOSS_COIN_COST} 金币），4 张共需 {mossRegular}→{mossDiscounted} 金币。"
 
 #: app/routes/($lang).settings.support-received/route.tsx
 msgctxt "Received support coins"
@@ -15888,7 +15888,7 @@ msgstr "高速生成"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "{shownCount}枚"
-msgstr ""
+msgstr "{shownCount} 张"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "1. キャラを置く"
@@ -22285,7 +22285,7 @@ msgstr "9 种表情（眨眼、单眨眼、开心、惊讶等）"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "1回の生成でモデルを読み込むのは最初の1回だけ。2枚目からは同じ流れで作れて軽いので、その分コインを安くしています。プランなら1回4枚まで、まとめて作るほどお得です。"
-msgstr ""
+msgstr "单次生成仅需加载一次模型。第 2 张起生成流程相同且负载更轻，因此我们提供了金币折扣。方案用户单次最多可生成 4 张，生成越多越划算。"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "サイト方針のご相談、公開モデルの搭載などさせて頂いております。"
@@ -22992,7 +22992,7 @@ msgstr "过去1年内没有相同的主题"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "高解像度・画像から生成・Gemini・Flux は1枚ずつなので割引はありません。"
-msgstr ""
+msgstr "高分辨率、以图生图、Gemini 和 Flux 均为逐张生成，不参与折扣。"
 
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
@@ -27545,7 +27545,7 @@ msgstr "在宇宙中游动的鲸鱼"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "4枚の合計"
-msgstr ""
+msgstr "4 张合计"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライに失敗しました。"
@@ -28131,7 +28131,7 @@ msgstr "每 60 秒检查一次，直到准备好播放"
 #. placeholder {0}: formatCoinAmount((props.regularCoinCost ?? 0) - props.requestCoinCost)
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "まとめて割引 -{0}"
-msgstr ""
+msgstr "批量折扣 -{0}"
 
 #: app/components/plus-upsell-card.tsx
 msgid "広告なしで作品を楽しめる"
@@ -32185,7 +32185,7 @@ msgstr "累计获得 pt"
 #. placeholder {0}: fourImages.regular - fourImages.discounted
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}コインお得"
-msgstr ""
+msgstr "节省 {0} 金币"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
 msgid "オン: 顔を描き直して仕上げます"
@@ -33102,7 +33102,7 @@ msgstr "价格已变更。请刷新页面后重试"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "1回の生成で作る枚数です。モデルの読み込みが1回で済むので、2枚目からはコインが2割引になります。プロンプトを試すときは1枚、本番はまとめて作るとお得です。"
-msgstr ""
+msgstr "单次生成的张数。由于模型只需加载一次，第 2 张起可享受八折优惠。测试提示词时建议选择 1 张，正式生成时选择批量更划算。"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -36452,7 +36452,7 @@ msgstr "格子花纹"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "まとめて作ると、2枚目から2割引"
-msgstr ""
+msgstr "批量生成，第 2 张起八折"
 
 #. placeholder {0}: props.month
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
@@ -40613,7 +40613,7 @@ msgstr "{name}的成就 Lv.{level}（{unlockedCount}/{totalCount}）"
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "まとめて割引"
-msgstr ""
+msgstr "批量折扣"
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "過去のお題"

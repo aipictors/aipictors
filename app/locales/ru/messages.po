@@ -2180,7 +2180,7 @@ msgstr "Создано по тарифу"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgctxt "batch discount badge"
 msgid "割引"
-msgstr ""
+msgstr "Скидка"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "今のプランでは表示されていません"
@@ -4233,7 +4233,7 @@ msgstr "Загружено"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "2枚目から2割引"
-msgstr ""
+msgstr "Скидка 20% начиная со 2-го изображения"
 
 #. placeholder {0}: toMoneyNumberText(Math.round(spec.yearlyPrice / 12))
 #. placeholder {1}: toMoneyNumberText(spec.yearlyPrice)
@@ -4461,7 +4461,7 @@ msgstr "Выберите длительность и качество"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "まとめて作れるのはライト以上のプラン（1回4枚まで）です。無料は1回1枚です。"
-msgstr ""
+msgstr "Пакетная генерация доступна на тарифах Lite и выше (до 4 изображений за раз). На бесплатном тарифе доступно 1 изображение за раз."
 
 #: app/components/rating-illustrations.tsx
 msgid "ヘッダーで「R18」に切り替えたとき"
@@ -10118,7 +10118,7 @@ msgstr "Достигнут лимит одновременных генерац�
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "1回の生成で作った{0}枚目"
-msgstr ""
+msgstr "{0}-е изображение в одной генерации"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品も見てもらいやすくなる♪"
@@ -14803,7 +14803,7 @@ msgstr "Где можно использовать рекламное место
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "通常のモデル（1枚{perImage}コイン）の例です。MOSS Image（1枚{MOSS_COIN_COST}コイン）なら4枚で{mossRegular}→{mossDiscounted}コイン。"
-msgstr ""
+msgstr "Пример для обычных моделей ({perImage} монет за 1 шт.). Для MOSS Image ({MOSS_COIN_COST} монет за 1 шт.) 4 изображения обойдутся в {mossRegular}→{mossDiscounted} монет."
 
 #: app/routes/($lang).settings.support-received/route.tsx
 msgctxt "Received support coins"
@@ -15888,7 +15888,7 @@ msgstr "Сверхбыстрая генерация"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "{shownCount}枚"
-msgstr ""
+msgstr "{shownCount} шт."
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "1. キャラを置く"
@@ -22284,7 +22284,7 @@ msgstr "9 эмоций (моргание, подмигивание, радост
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "1回の生成でモデルを読み込むのは最初の1回だけ。2枚目からは同じ流れで作れて軽いので、その分コインを安くしています。プランなら1回4枚まで、まとめて作るほどお得です。"
-msgstr ""
+msgstr "Модель загружается только один раз за генерацию. Поскольку создание второго и последующих изображений происходит по тому же алгоритму и менее затратно для системы, мы предлагаем скидку. На платных тарифах можно создавать до 4 изображений за раз: чем больше генерируете, тем выгоднее."
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "サイト方針のご相談、公開モデルの搭載などさせて頂いております。"
@@ -22991,7 +22991,7 @@ msgstr "За последний год таких тем не было"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "高解像度・画像から生成・Gemini・Flux は1枚ずつなので割引はありません。"
-msgstr ""
+msgstr "Генерация в высоком разрешении, «Изображение из изображения», Gemini и Flux выполняются по одному, поэтому скидки на них не действуют."
 
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
@@ -27544,7 +27544,7 @@ msgstr "Кит плывёт по космосу"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "4枚の合計"
-msgstr ""
+msgstr "Итого за 4 изображения"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライに失敗しました。"
@@ -28130,7 +28130,7 @@ msgstr "Проверка каждые 60 секунд до готовности 
 #. placeholder {0}: formatCoinAmount((props.regularCoinCost ?? 0) - props.requestCoinCost)
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "まとめて割引 -{0}"
-msgstr ""
+msgstr "Пакетная скидка -{0}"
 
 #: app/components/plus-upsell-card.tsx
 msgid "広告なしで作品を楽しめる"
@@ -32184,7 +32184,7 @@ msgstr "Всего получено pt"
 #. placeholder {0}: fourImages.regular - fourImages.discounted
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}コインお得"
-msgstr ""
+msgstr "Экономия {0} монет"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
 msgid "オン: 顔を描き直して仕上げます"
@@ -33101,7 +33101,7 @@ msgstr "Цена изменилась. Обновите страницу и по
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "1回の生成で作る枚数です。モデルの読み込みが1回で済むので、2枚目からはコインが2割引になります。プロンプトを試すときは1枚、本番はまとめて作るとお得です。"
-msgstr ""
+msgstr "Количество изображений за одну генерацию. Так как модель загружается один раз, на второе и последующие изображения действует скидка 20%. Используйте 1 изображение для проверки промпта, а при создании финальной версии используйте пакетную генерацию для экономии."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -36451,7 +36451,7 @@ msgstr "Клетка виши"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "まとめて作ると、2枚目から2割引"
-msgstr ""
+msgstr "Скидка 20% на 2-е и последующие изображения при пакетной генерации"
 
 #. placeholder {0}: props.month
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
@@ -40612,7 +40612,7 @@ msgstr "Достижения {name} ур.{level} ({unlockedCount}/{totalCount})"
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "まとめて割引"
-msgstr ""
+msgstr "Пакетная скидка"
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "過去のお題"

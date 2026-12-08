@@ -2180,7 +2180,7 @@ msgstr "Được làm qua gói"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgctxt "batch discount badge"
 msgid "割引"
-msgstr ""
+msgstr "Giảm giá"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "今のプランでは表示されていません"
@@ -4233,7 +4233,7 @@ msgstr "Đông đúc"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "2枚目から2割引"
-msgstr ""
+msgstr "Giảm 20% từ ảnh thứ 2"
 
 #. placeholder {0}: toMoneyNumberText(Math.round(spec.yearlyPrice / 12))
 #. placeholder {1}: toMoneyNumberText(spec.yearlyPrice)
@@ -4461,7 +4461,7 @@ msgstr "Chọn độ dài và chất lượng"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "まとめて作れるのはライト以上のプラン（1回4枚まで）です。無料は1回1枚です。"
-msgstr ""
+msgstr "Tính năng tạo hàng loạt chỉ khả dụng với gói Lite trở lên (tối đa 4 ảnh/lần). Người dùng miễn phí chỉ có thể tạo 1 ảnh mỗi lần."
 
 #: app/components/rating-illustrations.tsx
 msgid "ヘッダーで「R18」に切り替えたとき"
@@ -10119,7 +10119,7 @@ msgstr "Đã đạt giới hạn số lượng tạo cùng lúc."
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "1回の生成で作った{0}枚目"
-msgstr ""
+msgstr "Ảnh thứ {0} trong một lần tạo"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品も見てもらいやすくなる♪"
@@ -14804,7 +14804,7 @@ msgstr "Tôi có thể dùng vị trí quảng bá ở đâu?"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "通常のモデル（1枚{perImage}コイン）の例です。MOSS Image（1枚{MOSS_COIN_COST}コイン）なら4枚で{mossRegular}→{mossDiscounted}コイン。"
-msgstr ""
+msgstr "Ví dụ với mô hình thông thường ({perImage} xu/ảnh). Với MOSS Image ({MOSS_COIN_COST} xu/ảnh), 4 ảnh sẽ có giá {mossRegular}→{mossDiscounted} xu."
 
 #: app/routes/($lang).settings.support-received/route.tsx
 msgctxt "Received support coins"
@@ -15889,7 +15889,7 @@ msgstr "Tạo siêu tốc"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "{shownCount}枚"
-msgstr ""
+msgstr "{shownCount} ảnh"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "1. キャラを置く"
@@ -22286,7 +22286,7 @@ msgstr "9 biểu cảm (nháy mắt, nháy một mắt, cười tươi, ngạc n
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "1回の生成でモデルを読み込むのは最初の1回だけ。2枚目からは同じ流れで作れて軽いので、その分コインを安くしています。プランなら1回4枚まで、まとめて作るほどお得です。"
-msgstr ""
+msgstr "Mô hình chỉ được tải một lần duy nhất cho mỗi lần tạo. Vì từ ảnh thứ 2 trở đi được thực hiện theo cùng quy trình và nhẹ hơn, nên chúng tôi giảm giá xu. Với các gói, bạn có thể tạo tới 4 ảnh cùng lúc, tạo càng nhiều càng tiết kiệm."
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "サイト方針のご相談、公開モデルの搭載などさせて頂いております。"
@@ -22993,7 +22993,7 @@ msgstr "Không có chủ đề trùng trong 1 năm qua"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "高解像度・画像から生成・Gemini・Flux は1枚ずつなので割引はありません。"
-msgstr ""
+msgstr "Độ phân giải cao, Ảnh từ ảnh, Gemini và Flux được tạo từng ảnh một nên không áp dụng giảm giá."
 
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
@@ -27546,7 +27546,7 @@ msgstr "Chú cá voi bơi trong vũ trụ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "4枚の合計"
-msgstr ""
+msgstr "Tổng cộng 4 ảnh"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライに失敗しました。"
@@ -28132,7 +28132,7 @@ msgstr "Sẽ kiểm tra mỗi 60 giây cho đến khi sẵn sàng phát"
 #. placeholder {0}: formatCoinAmount((props.regularCoinCost ?? 0) - props.requestCoinCost)
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "まとめて割引 -{0}"
-msgstr ""
+msgstr "Giảm giá hàng loạt -{0}"
 
 #: app/components/plus-upsell-card.tsx
 msgid "広告なしで作品を楽しめる"
@@ -32186,7 +32186,7 @@ msgstr "Tổng pt đã nhận"
 #. placeholder {0}: fourImages.regular - fourImages.discounted
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}コインお得"
-msgstr ""
+msgstr "Tiết kiệm {0} xu"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
 msgid "オン: 顔を描き直して仕上げます"
@@ -33103,7 +33103,7 @@ msgstr "Giá đã thay đổi. Vui lòng làm mới màn hình và thử lại"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "1回の生成で作る枚数です。モデルの読み込みが1回で済むので、2枚目からはコインが2割引になります。プロンプトを試すときは1枚、本番はまとめて作るとお得です。"
-msgstr ""
+msgstr "Số lượng ảnh tạo trong một lần. Vì mô hình chỉ cần tải một lần, nên từ ảnh thứ 2 trở đi sẽ được giảm 20% xu. Hãy tạo 1 ảnh để thử prompt và tạo hàng loạt khi bạn đã sẵn sàng để tiết kiệm xu."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -36453,7 +36453,7 @@ msgstr "Caro gingham"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "まとめて作ると、2枚目から2割引"
-msgstr ""
+msgstr "Tạo hàng loạt để được giảm 20% từ ảnh thứ 2"
 
 #. placeholder {0}: props.month
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
@@ -40614,7 +40614,7 @@ msgstr "Thành tích của {name} Lv.{level} ({unlockedCount}/{totalCount})"
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "まとめて割引"
-msgstr ""
+msgstr "Giảm giá hàng loạt"
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "過去のお題"
