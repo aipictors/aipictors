@@ -1,9 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
-import { ChevronRight, X } from "lucide-react"
+import { Bell, CalendarDays, ChevronRight, X } from "lucide-react"
 import { useEffect, useLayoutEffect, useMemo } from "react"
-import { ReleaseTagBadge } from "~/components/release-tag-badge"
-import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
-import { Badge } from "~/components/ui/badge"
+import {
+  ReleaseTagIcon,
+  stripReleaseTagPrefix,
+} from "~/components/release-tag-badge"
 import { Button } from "~/components/ui/button"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
@@ -25,7 +26,6 @@ import type {
   MicroCmsApiReleaseResponse,
 } from "~/types/micro-cms-release-response"
 import { toJstDisplayDate } from "~/utils/to-jst-display-date"
-import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type Props = {
   events: HomePreviewEvent[]
@@ -60,7 +60,7 @@ function DismissButton(props: { card: HomeNoticeCard; keys: HomeNoticeKeys }) {
       type="button"
       variant="ghost"
       size="icon"
-      className="size-6 shrink-0 rounded-full md:hidden"
+      className="-mr-1 ml-auto size-6 shrink-0 rounded-full text-muted-foreground md:hidden"
       aria-label={t`このお知らせを閉じる`}
       title={t`閉じる（新しいお知らせが来たらまた出ます）`}
       onClick={() => saveDismissedNoticeCard(props.keys, props.card)}
@@ -119,36 +119,31 @@ export function HomeQuickPreviewBar(props: Props) {
     }
   }, [noticeKeys])
 
+  const releaseTitle = firstRelease
+    ? stripReleaseTagPrefix(t.text(firstRelease.title), firstRelease.tag)
+    : ""
+
+  // スマホでも 2 つを横に並べる。見出しの「>」は見出しの文字のすぐ横に置き、本文は 2 行まで
+  const cardClass =
+    "min-w-0 rounded-xl border bg-card px-2.5 py-2 shadow-sm md:px-3"
+  const headLinkClass =
+    "group inline-flex min-w-0 items-center gap-1 font-semibold text-xs hover:text-foreground"
+
   return (
-    <div data-home-notice-bar="" className="grid gap-2 md:grid-cols-2">
+    <div data-home-notice-bar="" className="grid grid-cols-2 gap-2">
       <script
         // biome-ignore lint/security/noDangerouslySetInnerHtml: 閉じた記録で最初の描画から隠す（中身はこちらで作った鍵だけ）
         dangerouslySetInnerHTML={{
           __html: buildHomeNoticeInlineScript(noticeKeys),
         }}
       />
-      <div
-        data-home-notice-card="events"
-        className="rounded-xl border bg-card px-3 py-2 shadow-sm"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="font-semibold text-xs">{tl`開催イベント`}</h2>
-          </div>
-          <Button
-            asChild
-            variant="ghost"
-            size="icon"
-            className="size-6 shrink-0 rounded-full"
-          >
-            <Link
-              to="/events"
-              aria-label={tl`イベント一覧へ`}
-              title={tl`イベント一覧へ`}
-            >
-              <ChevronRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+      <div data-home-notice-card="events" className={cardClass}>
+        <div className="flex items-center gap-1">
+          <Link to="/events" className={headLinkClass}>
+            <CalendarDays className="size-3.5 shrink-0 text-violet-500" />
+            <h2 className="truncate">{tl`開催イベント`}</h2>
+            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
           <DismissButton card="events" keys={noticeKeys} />
         </div>
 
@@ -160,9 +155,8 @@ export function HomeQuickPreviewBar(props: Props) {
           >
             <Link
               to={`/events/${firstEvent.slug}`}
-              className="mt-1.5 flex items-center gap-2.5 rounded-md px-1 py-0.5 transition-colors hover:bg-muted/40"
+              className="-mx-1 mt-1.5 flex items-center gap-2 rounded-md px-1 py-0.5 transition-colors hover:bg-muted/40"
             >
-              {/* イベントの画像を小さく添える（文字だけより目に留まる。高さは文字 2〜3 行ぶんに収め、下の作品を押し下げない） */}
               {firstEvent.thumbnailImageUrl && (
                 <img
                   src={firstEvent.thumbnailImageUrl}
@@ -172,47 +166,39 @@ export function HomeQuickPreviewBar(props: Props) {
                   width={96}
                   height={54}
                   data-testid="home-event-thumbnail"
-                  className="h-10 w-[72px] shrink-0 rounded-md bg-muted object-cover md:h-[54px] md:w-24"
+                  className="size-10 shrink-0 rounded-md bg-muted object-cover md:h-[54px] md:w-24"
                 />
               )}
               <div className="min-w-0 flex-1">
-              {/* スマホでは題名だけにして（期間・主催者は省く）、作品が早く見えるようにする */}
-              <div className="flex items-center gap-1.5 overflow-hidden">
-                <Badge className="shrink-0 px-1.5 py-0 text-[10px]">
-                  {firstEvent.status === "ONGOING" ? tl`開催中` : tl`予定`}
-                </Badge>
-                <span className="line-clamp-1 min-w-0 flex-1 text-sm">
+                <p className="line-clamp-2 font-medium text-xs leading-snug md:line-clamp-1 md:text-sm">
                   {t.text(firstEvent.title) || tl`イベントを見る`}
-                </span>
-              </div>
-              <div className="mt-0.5 hidden truncate text-[11px] text-muted-foreground md:block">
-                {formatEventDate(firstEvent.startAt)} -{" "}
-                {formatEventDate(firstEvent.endAt)}
-                {firstEvent.tags[0] && t.text(firstEvent.tags[0])
-                  ? `${tl` ・ `}#${t.text(firstEvent.tags[0])}`
-                  : ""}
-              </div>
-              <div className="mt-0.5 hidden items-center gap-1.5 text-[11px] text-muted-foreground md:flex">
-                <Avatar className="size-4">
-                  {firstEvent.userIconUrl && (
-                    <AvatarImage
-                      src={toIconImageUrl(firstEvent.userIconUrl)}
-                      alt=""
-                    />
+                </p>
+                <p className="mt-0.5 flex items-center gap-1 text-[10px] text-muted-foreground md:text-[11px]">
+                  <span
+                    className={
+                      firstEvent.status === "ONGOING"
+                        ? "size-1.5 shrink-0 rounded-full bg-emerald-500"
+                        : "size-1.5 shrink-0 rounded-full bg-amber-500"
+                    }
+                  />
+                  <span className="shrink-0">
+                    {firstEvent.status === "ONGOING" ? tl`開催中` : tl`予定`}
+                  </span>
+                  <span className="truncate">
+                    〜
+                    {formatEventDate(firstEvent.endAt)}
+                  </span>
+                  {firstEvent.tags[0] && t.text(firstEvent.tags[0]) && (
+                    <span className="hidden truncate md:inline">
+                      #{t.text(firstEvent.tags[0])}
+                    </span>
                   )}
-                  <AvatarFallback className="text-[9px]">
-                    {(firstEvent.userName ?? "A").slice(0, 1)}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="line-clamp-1">
-                  {firstEvent.userName ?? "Aipictors"}
-                </span>
-              </div>
+                </p>
               </div>
             </Link>
           </div>
         ) : (
-          <div className="mt-1.5 px-1 py-0.5 text-muted-foreground text-xs">
+          <div className="mt-1.5 text-muted-foreground text-xs">
             {tl`表示できるイベントはありません`}
           </div>
         )}
@@ -220,26 +206,14 @@ export function HomeQuickPreviewBar(props: Props) {
 
       <div
         data-home-notice-card={isReleasePinned ? undefined : "releases"}
-        className="rounded-xl border bg-card px-3 py-2 shadow-sm"
+        className={cardClass}
       >
-        <div className="flex items-center justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="font-semibold text-xs">{tl`サイトのお知らせ`}</h2>
-          </div>
-          <Button
-            asChild
-            variant="ghost"
-            size="icon"
-            className="size-6 shrink-0 rounded-full"
-          >
-            <Link
-              to="/releases"
-              aria-label={tl`お知らせ一覧へ`}
-              title={tl`お知らせ一覧へ`}
-            >
-              <ChevronRight className="h-3.5 w-3.5" />
-            </Link>
-          </Button>
+        <div className="flex items-center gap-1">
+          <Link to="/releases" className={headLinkClass}>
+            <Bell className="size-3.5 shrink-0 text-sky-500" />
+            <h2 className="truncate">{tl`お知らせ`}</h2>
+            <ChevronRight className="size-3.5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+          </Link>
           {!isReleasePinned && (
             <DismissButton card="releases" keys={noticeKeys} />
           )}
@@ -252,24 +226,24 @@ export function HomeQuickPreviewBar(props: Props) {
           >
             <Link
               to={`/releases/${firstRelease.id}`}
-              className="mt-1.5 block rounded-md px-1 py-0.5 transition-colors hover:bg-muted/40"
+              className="-mx-1 mt-1.5 flex items-center gap-2 rounded-md px-1 py-0.5 transition-colors hover:bg-muted/40"
             >
-              <div className="flex items-center gap-2">
-                <ReleaseTagBadge
-                  tag={firstRelease.tag}
-                  className="px-1.5 py-0 text-[10px]"
-                />
-                <span className="line-clamp-1 flex-1 text-sm">
-                  {t.text(firstRelease.title) || tl`最新のお知らせを見る`}
-                </span>
-              </div>
-              <div className="mt-0.5 hidden text-[11px] text-muted-foreground md:block">
-                {formatReleaseDate(firstRelease.createdAt)}
+              <ReleaseTagIcon
+                tag={firstRelease.tag}
+                className="size-10 md:size-[54px] md:rounded-lg"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="line-clamp-2 font-medium text-xs leading-snug md:line-clamp-1 md:text-sm">
+                  {releaseTitle || tl`最新のお知らせを見る`}
+                </p>
+                <p className="mt-0.5 text-[10px] text-muted-foreground md:text-[11px]">
+                  {formatReleaseDate(firstRelease.createdAt)}
+                </p>
               </div>
             </Link>
           </div>
         ) : (
-          <div className="mt-1.5 px-1 py-0.5 text-muted-foreground text-xs">
+          <div className="mt-1.5 text-muted-foreground text-xs">
             {tl`表示できるお知らせはありません`}
           </div>
         )}

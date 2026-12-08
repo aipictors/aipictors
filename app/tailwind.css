@@ -425,4 +425,9 @@ html[data-aip-hide-list-likes] [data-list-like-count] {
     [data-home-notice-bar] {
     display: none;
   }
+  /* 片方だけ閉じたときは、残りの枠を横いっぱいに */
+  html[data-home-notice-hidden~="events"] [data-home-notice-bar],
+  html[data-home-notice-hidden~="releases"] [data-home-notice-bar] {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
