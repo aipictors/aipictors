@@ -1,3 +1,4 @@
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { ArrowLeftIcon, CheckIcon, UploadIcon } from "lucide-react"
 import { useRef, useState } from "react"
@@ -482,9 +483,9 @@ export function PhotoCompositeDialog(props: Props) {
                               )}
                             >
                               <img
-                                src={toPhotoCompositeSampleUrl(
-                                  material.id,
-                                  index,
+                                src={toResizedImageUrl(
+                                  toPhotoCompositeSampleUrl(material.id, index),
+                                  240,
                                 )}
                                 alt=""
                                 loading="lazy"

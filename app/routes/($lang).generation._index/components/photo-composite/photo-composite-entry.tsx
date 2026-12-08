@@ -1,3 +1,4 @@
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { forwardRef } from "react"
 import { cn } from "~/lib/utils"
@@ -42,7 +43,7 @@ export const PhotoCompositeEntry = forwardRef<HTMLButtonElement, Props>(
           {ids.map((id) => (
             <img
               key={id}
-              src={toPhotoCompositeSampleUrl(id, 0)}
+              src={toResizedImageUrl(toPhotoCompositeSampleUrl(id, 0), 96)}
               alt=""
               loading="lazy"
               className="size-8 rounded-full border-2 border-background object-cover object-[50%_70%]"

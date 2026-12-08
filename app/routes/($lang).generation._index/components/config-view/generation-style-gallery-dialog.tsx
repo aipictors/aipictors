@@ -1,3 +1,4 @@
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, PaletteIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
@@ -83,7 +84,7 @@ export function GenerationStyleStrip() {
                 className="w-[68px] shrink-0 snap-start space-y-1 text-center"
               >
                 <img
-                  src={styleImageUrl(model.id, style.slug)}
+                  src={toResizedImageUrl(styleImageUrl(model.id, style.slug), 240)}
                   alt=""
                   loading="lazy"
                   draggable={false}

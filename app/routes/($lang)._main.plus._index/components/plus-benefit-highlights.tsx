@@ -117,7 +117,7 @@ export function PlusBenefitHighlights() {
         </p>
       </div>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {highlights.map((item) => {
+        {highlights.map((item, index) => {
           const card = (
             <>
               <div className="relative aspect-square overflow-hidden bg-muted">
@@ -126,7 +126,9 @@ export function PlusBenefitHighlights() {
                   alt=""
                   width={480}
                   height={480}
-                  loading="lazy"
+                  // 最初に見える段（スマホ 2 列・PC 4 列）は一番大きい絵（LCP）になるので遅延させない
+                  loading={index < 4 ? "eager" : "lazy"}
+                  fetchPriority={index < 2 ? "high" : undefined}
                   decoding="async"
                   className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />

@@ -1,3 +1,4 @@
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, SparklesIcon, XIcon } from "lucide-react"
 import { useState } from "react"
@@ -102,7 +103,10 @@ export function GenerationConfigNoise(props: Props) {
               aria-label={t`ノイズの種類を変える`}
             >
               <img
-                src={toGenerationNoiseThumbUrl(props.value.preset)}
+                src={toResizedImageUrl(
+                  toGenerationNoiseThumbUrl(props.value.preset),
+                  96,
+                )}
                 alt=""
                 className="size-8 object-cover"
                 loading="lazy"
@@ -173,7 +177,7 @@ function TeaserImage(props: {
   return (
     <span className="relative block overflow-hidden rounded-md">
       <img
-        src={props.src}
+        src={toResizedImageUrl(props.src, 240)}
         alt=""
         className="aspect-[2/3] w-full object-cover"
         loading="lazy"

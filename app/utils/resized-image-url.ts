@@ -24,6 +24,26 @@ const VARIANT_PREFIX = `${RESIZED_IMAGE_ORIGIN}/v2/`
  */
 export const SAME_ORIGIN_VARIANT_PREFIX = "https://www.aipictors.com/v2/"
 
+/**
+ * assets.aipictors.com（静的な見本・モデルのサムネイル）の縮小版。
+ * 画像は 512〜1024px のまま 32〜86px の枠に出していて、生成画面だけで 1.9MB 読んでいた。
+ * 縮小版は scripts/make-asset-thumbs.sh が assets バケットの _t/<幅>/<元のキー> に置く。
+ * まだ置いていないものは 404 になるので、RESIZED_IMAGE_FALLBACK_SCRIPT が元の画像に戻す
+ */
+const ASSET_ORIGIN = "https://assets.aipictors.com/"
+const ASSET_THUMB_PREFIX = `${ASSET_ORIGIN}_t/`
+const ASSET_THUMB_WIDTHS = [96, 240] as const
+
+function toAssetThumbUrl(url: string, width: number): string {
+  if (!url.startsWith(ASSET_ORIGIN)) return url
+  const key = url.slice(ASSET_ORIGIN.length)
+  if (!key.endsWith(".webp") || key.startsWith("_t/") || key.includes("?")) {
+    return url
+  }
+  const w = ASSET_THUMB_WIDTHS.find((candidate) => candidate >= width)
+  return w ? `${ASSET_THUMB_PREFIX}${w}/${key}` : url
+}
+
 /** 縮小版を作る Worker のルート */
 const RESIZE_WORKER_PREFIX = `${RESIZABLE_ORIGIN}_w/`
 
@@ -69,7 +89,7 @@ export function toResizedImageUrl(
   options: { still?: boolean } = {},
 ): string | undefined {
   if (!url) return undefined
-  if (!isResizable(url)) return url
+  if (!isResizable(url)) return toAssetThumbUrl(url, width)
   const key = url.slice(RESIZABLE_ORIGIN.length)
   return `${VARIANT_PREFIX}${pickWidth(width)}/${key}${options.still ? STILL_QUERY : ""}`
 }
@@ -79,6 +99,9 @@ export function toResizedImageUrl(
  * R2 に無い縮小版 → 縮小の Worker（作って返す）→ 元の画像。それ以外は null
  */
 export function nextResizedImageUrl(url: string): string | null {
+  if (url.startsWith(ASSET_THUMB_PREFIX)) {
+    return ASSET_ORIGIN + url.slice(ASSET_THUMB_PREFIX.length).replace(/^\d+\//, "")
+  }
   for (const prefix of [VARIANT_PREFIX, SAME_ORIGIN_VARIANT_PREFIX]) {
     if (url.startsWith(prefix)) {
       return RESIZE_WORKER_PREFIX + url.slice(prefix.length)
@@ -100,7 +123,7 @@ export function nextResizedImageUrl(url: string): string | null {
  * hydration 前の SSR の画像も扱えるように、React ではなく window の capture で受ける。
  * 差し替えたときはイベントを止める（各コンポーネントの onError は最後の元画像でも読めなかったときだけ動く）
  */
-export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},S=${JSON.stringify(SAME_ORIGIN_VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)};function p(u){return u.indexOf(V)===0?V:u.indexOf(S)===0?S:null}function n(u){var q=p(u);if(q)return W+u.slice(q.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=p(u)!==null;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0||s.indexOf(S)>=0)el.setAttribute("srcset",s.split(V).join(W).split(S).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var r=t.parentNode;if(r&&r.tagName==="PICTURE")for(var i=0;i<r.children.length;i++)if(r.children[i].tagName==="SOURCE")f(r.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(p(a))t.setAttribute("src",n(a))},true)})()`
+export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},S=${JSON.stringify(SAME_ORIGIN_VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)},AT=${JSON.stringify(ASSET_THUMB_PREFIX)},AO=${JSON.stringify(ASSET_ORIGIN)};function p(u){return u.indexOf(V)===0?V:u.indexOf(S)===0?S:null}function n(u){if(u.indexOf(AT)===0)return AO+u.slice(AT.length).replace(/^\\d+\\//,"");var q=p(u);if(q)return W+u.slice(q.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=p(u)!==null;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0||s.indexOf(S)>=0)el.setAttribute("srcset",s.split(V).join(W).split(S).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var r=t.parentNode;if(r&&r.tagName==="PICTURE")for(var i=0;i<r.children.length;i++)if(r.children[i].tagName==="SOURCE")f(r.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(p(a))t.setAttribute("src",n(a))},true)})()`
 
 /**
  * object-cover で枠いっぱいに切り抜くときの sizes。

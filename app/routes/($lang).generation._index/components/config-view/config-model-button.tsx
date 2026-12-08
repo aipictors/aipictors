@@ -1,3 +1,4 @@
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon } from "lucide-react"
 import { CoinIcon } from "~/components/coin-icon"
@@ -89,7 +90,7 @@ export function ConfigModelButton(props: Props) {
       >
         <div className="flex w-full items-start space-x-2">
           <img
-            src={props.imageURL ?? ""}
+            src={toResizedImageUrl(props.imageURL, 128) ?? ""}
             alt={props.name}
             className="w-full max-w-16 rounded object-cover"
             draggable={false}

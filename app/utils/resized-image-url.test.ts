@@ -17,8 +17,8 @@ test("files.aipictors.com の画像は R2 の縮小版の URL にする", () => 
 })
 
 test("ほかの画像・縮小済み・クエリ付きはそのまま", () => {
-  expect(toResizedImageUrl("https://assets.aipictors.com/a.webp", 96)).toBe(
-    "https://assets.aipictors.com/a.webp",
+  expect(toResizedImageUrl("https://assets.aipictors.com/a.png", 96)).toBe(
+    "https://assets.aipictors.com/a.png",
   )
   expect(toResizedImageUrl(`${URL}?x=1`, 96)).toBe(`${URL}?x=1`)
   expect(toResizedImageUrl(`${W}/240/abc-123`, 96)).toBe(`${W}/240/abc-123`)
@@ -229,4 +229,30 @@ test("同じドメインの縮小版が無ければ srcset ごと縮小の Worke
   expect(fireError(img)).toBe(true)
   expect(img.getAttribute("srcset")).toBe(srcset.replaceAll(`${S}/`, `${W}/`))
   expect(img.getAttribute("src")).toBe(URL)
+})
+
+const A = "https://assets.aipictors.com"
+
+test("assets.aipictors.com の webp は _t/<幅>/ の縮小版にする（対応幅を超えたら元のまま）", () => {
+  expect(toResizedImageUrl(`${A}/style-gallery/illust/chibi.webp`, 100)).toBe(
+    `${A}/_t/240/style-gallery/illust/chibi.webp`,
+  )
+  expect(toResizedImageUrl(`${A}/pieBlueberry_v2.webp`, 96)).toBe(
+    `${A}/_t/96/pieBlueberry_v2.webp`,
+  )
+  expect(toResizedImageUrl(`${A}/nanobanana2.webp`, 480)).toBe(
+    `${A}/nanobanana2.webp`,
+  )
+  expect(toResizedImageUrl(`${A}/a.png`, 96)).toBe(`${A}/a.png`)
+  expect(toResizedImageUrl(`${A}/_t/96/a.webp`, 96)).toBe(`${A}/_t/96/a.webp`)
+})
+
+test("assets の縮小版が無いときは元の画像に戻す", () => {
+  expect(nextResizedImageUrl(`${A}/_t/240/style-gallery/illust/chibi.webp`)).toBe(
+    `${A}/style-gallery/illust/chibi.webp`,
+  )
+  const img = element("IMG", { src: `${A}/_t/96/x.webp` })
+  img.currentSrc = `${A}/_t/96/x.webp`
+  expect(fireError(img)).toBe(true)
+  expect(img.getAttribute("src")).toBe(`${A}/x.webp`)
 })
