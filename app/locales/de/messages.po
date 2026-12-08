@@ -10046,6 +10046,10 @@ msgstr "Nur Prompt laden (referenzielle Generierung wie bisher)"
 msgid "オリジナル（運営確認）"
 msgstr "Original (verifiziert)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "Pose und Komposition mit einer Puppe festlegen"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10859,7 +10863,6 @@ msgstr "R-18G-Werke anzeigen"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "Komposition"
 
@@ -31744,6 +31747,10 @@ msgstr "Community-Modelle"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "KI singt, tanzt und tritt live auf."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "Bilder aus Text generieren"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "Anfrage zur KI-Bewertung fehlgeschlagen"
@@ -37895,6 +37902,10 @@ msgstr "Einen Lieblings-Tag hinzufügen"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "Nach Sternen filtern"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "Videos aus Bildern oder Text generieren"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

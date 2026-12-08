@@ -10046,6 +10046,10 @@ msgstr "僅載入提示詞（如同以往的參考生成）"
 msgid "オリジナル（運営確認）"
 msgstr "原創（營運確認）"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "使用人偶決定姿勢與構圖"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10859,7 +10863,6 @@ msgstr "顯示 R-18G 作品"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "構圖"
 
@@ -31744,6 +31747,10 @@ msgstr "社群模型"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "AI 會唱歌、跳舞，還會舉辦演唱會。"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "從文字生成圖片"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "請求 AI 評分失敗"
@@ -37895,6 +37902,10 @@ msgstr "新增喜愛標籤"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "依最愛星數篩選"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "從圖片或文字生成影片"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

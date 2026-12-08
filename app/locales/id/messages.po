@@ -10047,6 +10047,10 @@ msgstr "Muat prompt saja (pembuatan referensial seperti sebelumnya)"
 msgid "オリジナル（運営確認）"
 msgstr "Orisinal (terverifikasi)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "Tentukan pose dan komposisi dengan boneka"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10860,7 +10864,6 @@ msgstr "Tampilkan karya R-18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "Komposisi"
 
@@ -31745,6 +31748,10 @@ msgstr "Model komunitas"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "AI bernyanyi, menari, dan tampil live."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "Buat gambar dari teks"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "Gagal meminta penilaian AI"
@@ -37896,6 +37903,10 @@ msgstr "Tambah tag favorit"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "Saring berdasarkan favorit (jumlah bintang)"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "Buat video dari gambar atau teks"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

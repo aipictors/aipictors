@@ -10046,6 +10046,10 @@ msgstr "Загрузить только промпт (как при обычно
 msgid "オリジナル（運営確認）"
 msgstr "Оригинал (подтверждено администрацией)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "Позирование и композиция с манекеном"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10859,7 +10863,6 @@ msgstr "Показывать работы R-18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "Композиция"
 
@@ -31743,6 +31746,10 @@ msgstr "Модели сообщества"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "ИИ поет, танцует и выступает вживую."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "Генерация изображений из текста"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "Не удалось запросить оценку ИИ"
@@ -37894,6 +37901,10 @@ msgstr "Добавить любимый тег"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "Фильтр по избранному (количеству звезд)"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "Генерация видео из изображений или текста"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

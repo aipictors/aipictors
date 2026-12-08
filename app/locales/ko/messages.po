@@ -10046,6 +10046,10 @@ msgstr "프롬프트만 불러오기(기존 참조 생성)"
 msgid "オリジナル（運営確認）"
 msgstr "오리지널(운영팀 확인)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "인형으로 포즈와 구도 설정"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10859,7 +10863,6 @@ msgstr "R18G 작품 표시"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "구도"
 
@@ -31743,6 +31746,10 @@ msgstr "커뮤니티 모델"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "AI가 노래하고, 춤추고, 라이브 공연을 해요."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "텍스트로 이미지 생성"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "AI 평가 요청에 실패했어요"
@@ -37894,6 +37901,10 @@ msgstr "즐겨찾는 태그 추가"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "즐겨찾기(별 개수)로 필터"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "이미지나 텍스트로 동영상 생성"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

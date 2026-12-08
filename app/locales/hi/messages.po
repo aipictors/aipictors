@@ -10046,6 +10046,10 @@ msgstr "केवल प्रॉम्प्ट लोड करें (पह�
 msgid "オリジナル（運営確認）"
 msgstr "ओरिजिनल (सत्यापित)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "पुतले के साथ पोज़ और कंपोज़िशन सेट करें"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10859,7 +10863,6 @@ msgstr "R-18G कृतियाँ प्रदर्शित करें"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "कंपोज़िशन"
 
@@ -31743,6 +31746,10 @@ msgstr "कम्युनिटी मॉडल"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "AI गाता है, नाचता है, और लाइव परफॉर्म करता है।"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "टेक्स्ट से इमेज जनरेट करें"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "AI रेटिंग का अनुरोध विफल रहा"
@@ -37894,6 +37901,10 @@ msgstr "पसंदीदा टैग जोड़ें"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "स्टार रेटिंग के अनुसार फ़िल्टर करें"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "इमेज या टेक्स्ट से वीडियो जनरेट करें"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

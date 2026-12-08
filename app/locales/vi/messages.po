@@ -10047,6 +10047,10 @@ msgstr "Chỉ tải prompt (tạo ảnh tham chiếu như trước đây)"
 msgid "オリジナル（運営確認）"
 msgstr "Bản gốc (đã xác minh)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "Tạo tư thế và bố cục bằng mô hình người"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10860,7 +10864,6 @@ msgstr "Hiển thị các tác phẩm R18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "Bố cục"
 
@@ -31745,6 +31748,10 @@ msgstr "Mô hình cộng đồng"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "AI sẽ hát, nhảy và biểu diễn trực tiếp."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "Tạo ảnh từ văn bản"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "Yêu cầu đánh giá AI thất bại"
@@ -37896,6 +37903,10 @@ msgstr "Thêm thẻ yêu thích"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "Lọc theo yêu thích (số sao)"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "Tạo video từ hình ảnh hoặc văn bản"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

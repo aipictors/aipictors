@@ -10053,6 +10053,10 @@ msgstr "Load prompt only (referential generation as before)"
 msgid "オリジナル（運営確認）"
 msgstr "Original (verified)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "人形でポーズと構図を決める"
+msgstr "Pose and compose with a puppet"
+
 #: app/utils/leave-survey.ts
 msgid "NovelAI"
 msgstr "NovelAI"
@@ -10866,7 +10870,6 @@ msgstr "Display R-18G works"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart.tsx
-#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "構図"
 msgstr "Composition"
 
@@ -31751,6 +31754,10 @@ msgstr "Community models"
 msgid "AIが歌い、踊り、ライブを行います。"
 msgstr "AI sings, dances, and performs live."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "文章から絵を作る"
+msgstr "Generate images from text"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価のリクエストに失敗しました"
 msgstr "Failed to request an AI review"
@@ -37902,6 +37909,10 @@ msgstr "Add a favorite tag"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 msgid "お気に入り（星の数）で絞る"
 msgstr "Filter by star rating"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "絵や文章から動画を作る"
+msgstr "Generate videos from images or text"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
