@@ -10979,6 +10979,11 @@ msgstr "Iniciando sesión…"
 msgid "保存に失敗しました"
 msgstr "Error al guardar"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の金冠"
+msgstr "Corona dorada de continuidad"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクトを追加"
@@ -12757,6 +12762,11 @@ msgstr "Quien es cargado"
 msgid "ほぼ変えない"
 msgstr "Apenas cambiar"
 
+#. placeholder {0}: HEADER_FRAMES.filter((prize) => prize.inPool).length
+#: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
+msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャと、プランの継続特典で手に入ります。"
+msgstr "Un marco para decorar los bordes de tu imagen de encabezado ({0} tipos en total). Puedes conseguirlos en el gacha de marcos especiales y como recompensa por la continuidad de tu plan."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "日本国内外の法律や規制を遵守し、適切な利用を心がけてください。"
 msgstr "Cumple las leyes y normativas de Japón y del extranjero, y usa el servicio de forma adecuada."
@@ -13899,6 +13909,10 @@ msgstr "Ocultar obras que tengan estas etiquetas"
 msgid "ほかに {0} 件の質問"
 msgstr "{0} preguntas más"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+msgstr "Marco de encabezado especial “Corona dorada de continuidad” · Monedas diarias +30%"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
 msgstr "Ej.: 2"
@@ -14389,6 +14403,11 @@ msgstr "Menos espera, muchas más imágenes"
 msgid "いいねした作品"
 msgstr "Obras que te gustan"
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・継続{0}日目"
+msgstr "· Día {0} de continuidad"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
 msgstr "No se pudo reaccionar"
@@ -14741,6 +14760,13 @@ msgstr " apoyos"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二次創作と収益化"
 msgstr "Fan works y ganancias"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+msgstr "Actualmente llevas {0} días de continuidad. Si cancelas tu solicitud de baja, tus días seguirán contando y recibirás las recompensas del mes {2} en {1} días. Si confirmas la baja, se restablecerá el contador."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -16979,6 +17005,11 @@ msgstr "Cuéntanos qué pasó, si quieres"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形"
 msgstr "Figuras"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+msgstr "Actualmente llevas {0} días de continuidad. Si cancelas tu solicitud de baja, mantendrás tus recompensas actuales. Si confirmas la baja, se restablecerá el contador."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -21206,8 +21237,8 @@ msgstr "Salta para esquivar. ¡Vuelve a presionar en el aire para un doble salto
 
 #. placeholder {0}: HEADER_FRAMES.length
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
-msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
-msgstr "Marcos que decoran el borde de tu cabecera ({0} tipos). Consíguelos en el gacha de marcos especiales."
+#~ msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
+#~ msgstr "Marcos que decoran el borde de tu cabecera ({0} tipos). Consíguelos en el gacha de marcos especiales."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -21929,8 +21960,8 @@ msgid "人気タグ"
 msgstr "Etiquetas populares"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠・毎日のコイン +30%"
-msgstr "Marco de encabezado especial / +30% monedas diarias"
+#~ msgid "特別なヘッダー枠・毎日のコイン +30%"
+#~ msgstr "Marco de encabezado especial / +30% monedas diarias"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
@@ -24909,6 +24940,11 @@ msgstr "Se ha enviado la solicitud de modificación de imagen"
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
 msgstr "Beneficio de Standard y Premium"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 2 か月の記念。金のふちに月桂樹の枝と赤いリボン"
+msgstr "Conmemoración de 2 meses de continuidad. Marco dorado con ramas de laurel y un lazo rojo."
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
@@ -29665,6 +29701,11 @@ msgstr "Número de veces a generar (generación reservada)"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "コインの履歴"
 msgstr "Historial de monedas"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の月桂樹"
+msgstr "Laurel de continuidad"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
@@ -41253,6 +41294,10 @@ msgstr " para guardar tu puntuación en el ranking"
 msgid "ブラウザで通知がブロックされています"
 msgstr "Las notificaciones están bloqueadas en este navegador"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+msgstr "Marco de encabezado exclusivo para suscriptores “Laurel de continuidad” · Monedas diarias +10%"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
 msgstr "El modelo original está publicado en {sourceSite}."
@@ -43186,6 +43231,11 @@ msgstr "Obras R18 2.5D favoritas de todos los tiempos"
 msgid "コレクションを削除しました"
 msgstr "Colección eliminada"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠"
+msgstr "Conmemoración de 12 meses de continuidad. Marco dorado con joyas, una corona de laurel y una corona real."
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "コメント・いいねの通知を受け取るかどうかは「通知・いいね」の設定で選べます（Push通知にも反映されます）。"
 msgstr "Puedes elegir si recibir notificaciones de comentarios y me gusta en los ajustes de “Notificaciones y me gusta” (también se aplica a las notificaciones Push)."
@@ -43586,8 +43636,8 @@ msgid "タグミュート設定"
 msgstr "Etiquetas silenciadas"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
-msgstr "Marco de avatar exclusivo \"Loto de siete colores\" / +10% monedas diarias"
+#~ msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+#~ msgstr "Marco de avatar exclusivo \"Loto de siete colores\" / +10% monedas diarias"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

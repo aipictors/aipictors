@@ -10980,6 +10980,11 @@ msgstr "Đang đăng nhập…"
 msgid "保存に失敗しました"
 msgstr "Lưu thất bại"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の金冠"
+msgstr "Vương miện vàng duy trì"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクトを追加"
@@ -12758,6 +12763,11 @@ msgstr "Người được cõng"
 msgid "ほぼ変えない"
 msgstr "Gần như không đổi"
 
+#. placeholder {0}: HEADER_FRAMES.filter((prize) => prize.inPool).length
+#: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
+msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャと、プランの継続特典で手に入ります。"
+msgstr "Đây là khung trang trí viền ảnh bìa (tổng {0} loại). Bạn có thể nhận được thông qua gacha khung đặc biệt và phần thưởng duy trì gói hội viên."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "日本国内外の法律や規制を遵守し、適切な利用を心がけてください。"
 msgstr "Vui lòng tuân thủ luật pháp và quy định trong cũng như ngoài Nhật Bản, và chú ý sử dụng đúng cách."
@@ -13900,6 +13910,10 @@ msgstr "Ẩn các tác phẩm có gắn thẻ này"
 msgid "ほかに {0} 件の質問"
 msgstr "Thêm {0} câu hỏi khác"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+msgstr "Khung bìa đặc biệt “Vương miện vàng duy trì” / Xu hằng ngày +30%"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
 msgstr "VD: 2"
@@ -14390,6 +14404,11 @@ msgstr "Giảm thời gian chờ, tạo được nhiều ảnh hơn"
 msgid "いいねした作品"
 msgstr "Tác phẩm đã thích"
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・継続{0}日目"
+msgstr "・Ngày duy trì thứ {0}"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
 msgstr "Không thể bày tỏ cảm xúc"
@@ -14742,6 +14761,13 @@ msgstr " lần ủng hộ"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二次創作と収益化"
 msgstr "Fanart và kiếm tiền"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+msgstr "Bạn đang ở ngày duy trì thứ {0}. Nếu hủy yêu cầu hủy gói, số ngày của bạn sẽ được giữ nguyên và bạn sẽ nhận được phần thưởng tháng thứ {2} sau {1} ngày nữa. Nếu bạn xác nhận hủy, số ngày sẽ bị đặt lại."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -16981,6 +17007,11 @@ msgstr "Vui lòng cho chúng tôi biết lý do nếu được"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形"
 msgstr "Hình nhân"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+msgstr "Bạn đang ở ngày duy trì thứ {0}. Nếu hủy yêu cầu hủy gói, các đặc quyền hiện tại sẽ tiếp tục. Nếu bạn xác nhận hủy, số ngày sẽ bị đặt lại."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -21208,8 +21239,8 @@ msgstr "Nhảy để né tránh. Nhấn thêm lần nữa trên không để nh�
 
 #. placeholder {0}: HEADER_FRAMES.length
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
-msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
-msgstr "Khung trang trí cho viền ảnh bìa (tổng cộng {0} loại). Nhận được từ gacha khung đặc biệt."
+#~ msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
+#~ msgstr "Khung trang trí cho viền ảnh bìa (tổng cộng {0} loại). Nhận được từ gacha khung đặc biệt."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -21931,8 +21962,8 @@ msgid "人気タグ"
 msgstr "Thẻ phổ biến"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠・毎日のコイン +30%"
-msgstr "Khung tiêu đề đặc biệt / Xu hàng ngày +30%"
+#~ msgid "特別なヘッダー枠・毎日のコイン +30%"
+#~ msgstr "Khung tiêu đề đặc biệt / Xu hàng ngày +30%"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
@@ -24911,6 +24942,11 @@ msgstr "Đã gửi yêu cầu chỉnh sửa hình ảnh"
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
 msgstr "Đặc quyền Standard & Premium"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 2 か月の記念。金のふちに月桂樹の枝と赤いリボン"
+msgstr "Kỷ niệm 2 tháng duy trì. Khung vàng với cành nguyệt quế và dải ruy băng đỏ."
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
@@ -29667,6 +29703,11 @@ msgstr "Số lần tạo liên tục (tạo theo lịch)"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "コインの履歴"
 msgstr "Lịch sử xu"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の月桂樹"
+msgstr "Nguyệt quế duy trì"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
@@ -41255,6 +41296,10 @@ msgstr "để lưu điểm vào bảng xếp hạng"
 msgid "ブラウザで通知がブロックされています"
 msgstr "Thông báo đã bị chặn trên trình duyệt"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+msgstr "Khung bìa dành riêng cho thành viên duy trì “Nguyệt quế duy trì” / Xu hằng ngày +10%"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
 msgstr "Mô hình gốc được công khai trên {sourceSite}."
@@ -43188,6 +43233,11 @@ msgstr "Tác phẩm R18 2.5D phổ biến nhất từ trước đến nay"
 msgid "コレクションを削除しました"
 msgstr "Đã xóa bộ sưu tập"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠"
+msgstr "Kỷ niệm 12 tháng duy trì. Khung vàng đính đá quý với vòng nguyệt quế và vương miện vàng."
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "コメント・いいねの通知を受け取るかどうかは「通知・いいね」の設定で選べます（Push通知にも反映されます）。"
 msgstr "Bạn có thể chọn nhận thông báo bình luận và lượt thích trong Cài đặt “Thông báo/Lượt thích” (cũng áp dụng cho Thông báo đẩy)."
@@ -43588,8 +43638,8 @@ msgid "タグミュート設定"
 msgstr "Cài đặt ẩn thẻ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
-msgstr "Khung ảnh đại diện độc quyền \"Hoa sen bảy màu\" / Xu hàng ngày +10%"
+#~ msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+#~ msgstr "Khung ảnh đại diện độc quyền \"Hoa sen bảy màu\" / Xu hàng ngày +10%"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

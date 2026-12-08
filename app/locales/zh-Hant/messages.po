@@ -10979,6 +10979,11 @@ msgstr "登入中…"
 msgid "保存に失敗しました"
 msgstr "儲存失敗"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の金冠"
+msgstr "連續金冠"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクトを追加"
@@ -12757,6 +12762,11 @@ msgstr "被背者"
 msgid "ほぼ変えない"
 msgstr "幾乎不變"
 
+#. placeholder {0}: HEADER_FRAMES.filter((prize) => prize.inPool).length
+#: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
+msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャと、プランの継続特典で手に入ります。"
+msgstr "裝飾於個人檔案頁面頂部圖片邊緣的框（共有 {0} 種）。可透過特別邊框轉蛋與方案續訂獎勵獲得。"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "日本国内外の法律や規制を遵守し、適切な利用を心がけてください。"
 msgstr "請遵守日本國內外的法律與規範，適當使用本服務。"
@@ -13899,6 +13909,10 @@ msgstr "隱藏帶有這些標籤的作品"
 msgid "ほかに {0} 件の質問"
 msgstr "還有 {0} 個問題"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+msgstr "特別頁面頂部邊框「連續金冠」／每日金幣 +30%"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
 msgstr "例：2"
@@ -14389,6 +14403,11 @@ msgstr "等待時間減少，可生成的張數增加"
 msgid "いいねした作品"
 msgstr "按讚的作品"
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・継続{0}日目"
+msgstr "／連續 {0} 天"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
 msgstr "無法回應"
@@ -14741,6 +14760,13 @@ msgstr " 次應援"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二次創作と収益化"
 msgstr "二次創作與收益化"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+msgstr "目前已連續 {0} 天。若取消解約，天數將持續計算，再過 {1} 天即可領取第 {2} 個月的獎勵。若執行解約將會重置。"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -16979,6 +17005,11 @@ msgstr "方便的話，請告訴我們發生了什麼事"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形"
 msgstr "人偶"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+msgstr "目前已連續 {0} 天。若取消解約，目前的獎勵將持續生效。若執行解約將會重置。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -21207,8 +21238,8 @@ msgstr "跳躍來閃避，在空中再按一次可二段跳！你有 3 顆愛心
 
 #. placeholder {0}: HEADER_FRAMES.length
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
-msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
-msgstr "裝飾頁首圖片邊緣的框（共 {0} 種）。可從特別框轉蛋取得。"
+#~ msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
+#~ msgstr "裝飾頁首圖片邊緣的框（共 {0} 種）。可從特別框轉蛋取得。"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -21930,8 +21961,8 @@ msgid "人気タグ"
 msgstr "熱門標籤"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠・毎日のコイン +30%"
-msgstr "特殊頁首框／每日金幣 +30%"
+#~ msgid "特別なヘッダー枠・毎日のコイン +30%"
+#~ msgstr "特殊頁首框／每日金幣 +30%"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
@@ -24910,6 +24941,11 @@ msgstr "已送出圖片修改請求"
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
 msgstr "Standard 與 Premium 福利"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 2 か月の記念。金のふちに月桂樹の枝と赤いリボン"
+msgstr "連續滿 2 個月紀念。帶有月桂樹枝與紅色絲帶的金色邊框。"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
@@ -29666,6 +29702,11 @@ msgstr "連續生成次數（預約生成）"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "コインの履歴"
 msgstr "金幣紀錄"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の月桂樹"
+msgstr "連續月桂樹"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
@@ -41254,6 +41295,10 @@ msgstr " 即可將分數記錄到排行榜"
 msgid "ブラウザで通知がブロックされています"
 msgstr "瀏覽器已封鎖通知"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+msgstr "僅限續訂用戶的頁面頂部邊框「連續月桂樹」／每日金幣 +10%"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
 msgstr "原始模型發布於{sourceSite}。"
@@ -43187,6 +43232,11 @@ msgstr "歷來人氣 R18 2.5D 作品"
 msgid "コレクションを削除しました"
 msgstr "已刪除收藏集"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠"
+msgstr "連續滿 12 個月紀念。鑲嵌寶石的金色邊框，搭配月桂冠與金色王冠。"
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "コメント・いいねの通知を受け取るかどうかは「通知・いいね」の設定で選べます（Push通知にも反映されます）。"
 msgstr "是否接收留言與讚的通知，可在「通知與讚」設定中選擇（也會套用到推播通知）。"
@@ -43587,8 +43637,8 @@ msgid "タグミュート設定"
 msgstr "靜音標籤設定"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
-msgstr "僅限持續訂閱者的頭像框「七彩蓮華」／每日金幣 +10%"
+#~ msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+#~ msgstr "僅限持續訂閱者的頭像框「七彩蓮華」／每日金幣 +10%"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

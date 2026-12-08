@@ -10980,6 +10980,11 @@ msgstr "Sedang masuk…"
 msgid "保存に失敗しました"
 msgstr "Gagal menyimpan event"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の金冠"
+msgstr "Mahkota Emas Kelangsungan"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクトを追加"
@@ -12758,6 +12763,11 @@ msgstr "Pihak yang digendong"
 msgid "ほぼ変えない"
 msgstr "Hampir tidak mengubah"
 
+#. placeholder {0}: HEADER_FRAMES.filter((prize) => prize.inPool).length
+#: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
+msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャと、プランの継続特典で手に入ります。"
+msgstr "Bingkai untuk menghiasi tepi gambar header Anda (total {0} jenis). Anda bisa mendapatkannya dari gacha bingkai spesial dan sebagai hadiah loyalitas paket."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "日本国内外の法律や規制を遵守し、適切な利用を心がけてください。"
 msgstr "Patuhi undang-undang dan peraturan di Jepang maupun di luar negeri, dan gunakan dengan semestinya."
@@ -13900,6 +13910,10 @@ msgstr "Sembunyikan karya dengan tag ini"
 msgid "ほかに {0} 件の質問"
 msgstr "{0} pertanyaan lainnya"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+msgstr "Bingkai header spesial \"Mahkota Emas Kelangsungan\" / Koin harian +30%"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
 msgstr "Contoh: 2"
@@ -14390,6 +14404,11 @@ msgstr "Waktu tunggu lebih singkat, bisa buat gambar lebih banyak"
 msgid "いいねした作品"
 msgstr "Karya disukai"
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・継続{0}日目"
+msgstr "・Hari ke-{0} kelangsungan"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
 msgstr "Gagal memberi reaksi"
@@ -14742,6 +14761,13 @@ msgstr " kali dukungan"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二次創作と収益化"
 msgstr "Karya penggemar dan monetisasi"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+msgstr "Anda sekarang berada di hari ke-{0} kelangsungan. Jika Anda membatalkan pembatalan, jumlah hari akan berlanjut, dan Anda akan menerima hadiah bulan ke-{2} dalam {1} hari. Jika Anda membatalkan, ini akan diatur ulang."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -16981,6 +17007,11 @@ msgstr "Beri tahu kami apa yang terjadi, jika Anda mau"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形"
 msgstr "Figur"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+msgstr "Anda sekarang berada di hari ke-{0} kelangsungan. Jika Anda membatalkan pembatalan, hadiah Anda saat ini akan berlanjut. Jika Anda membatalkan, ini akan diatur ulang."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -21208,8 +21239,8 @@ msgstr "Lompat untuk menghindar. Tekan lagi di udara untuk lompatan ganda! Anda 
 
 #. placeholder {0}: HEADER_FRAMES.length
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
-msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
-msgstr "Bingkai yang menghias tepi gambar header (total {0} jenis). Dapatkan melalui gacha bingkai spesial."
+#~ msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
+#~ msgstr "Bingkai yang menghias tepi gambar header (total {0} jenis). Dapatkan melalui gacha bingkai spesial."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -21931,8 +21962,8 @@ msgid "人気タグ"
 msgstr "Tag populer"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠・毎日のコイン +30%"
-msgstr "Bingkai header spesial / +30% koin harian"
+#~ msgid "特別なヘッダー枠・毎日のコイン +30%"
+#~ msgstr "Bingkai header spesial / +30% koin harian"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
@@ -24911,6 +24942,11 @@ msgstr "Permintaan modifikasi gambar terkirim"
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
 msgstr "Keuntungan Standard & Premium"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 2 か月の記念。金のふちに月桂樹の枝と赤いリボン"
+msgstr "Peringatan 2 bulan kelangsungan. Bingkai emas dengan cabang salam dan pita merah."
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
@@ -29667,6 +29703,11 @@ msgstr "Jumlah pembuatan berulang (pembuatan reservasi)"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "コインの履歴"
 msgstr "Riwayat koin"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の月桂樹"
+msgstr "Salam Kelangsungan"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
@@ -41255,6 +41296,10 @@ msgstr "untuk menyimpan skor Anda ke peringkat"
 msgid "ブラウザで通知がブロックされています"
 msgstr "Notifikasi diblokir di peramban ini"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+msgstr "Bingkai header khusus pelanggan \"Salam Kelangsungan\" / Koin harian +10%"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
 msgstr "Model asli dipublikasikan di {sourceSite}."
@@ -43188,6 +43233,11 @@ msgstr "Karya 2.5D R18 terpopuler sepanjang masa"
 msgid "コレクションを削除しました"
 msgstr "Koleksi dihapus"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠"
+msgstr "Peringatan 12 bulan kelangsungan. Bingkai emas bertabur permata dengan karangan bunga salam dan mahkota emas."
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "コメント・いいねの通知を受け取るかどうかは「通知・いいね」の設定で選べます（Push通知にも反映されます）。"
 msgstr "Anda bisa memilih menerima notifikasi komentar dan suka di pengaturan “Notifikasi & Suka” (berlaku juga untuk notifikasi push)."
@@ -43588,8 +43638,8 @@ msgid "タグミュート設定"
 msgstr "Pengaturan Tag Dibisukan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
-msgstr "Bingkai avatar khusus loyalitas \"Teratai Tujuh Warna\" / +10% koin harian"
+#~ msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+#~ msgstr "Bingkai avatar khusus loyalitas \"Teratai Tujuh Warna\" / +10% koin harian"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

@@ -10979,6 +10979,11 @@ msgstr "लॉग इन हो रहा है…"
 msgid "保存に失敗しました"
 msgstr "इवेंट सेव नहीं किया जा सका"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の金冠"
+msgstr "निरंतरता का स्वर्ण मुकुट"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "オブジェクトを追加"
@@ -12757,6 +12762,11 @@ msgstr "पीठ पर बैठने वाला"
 msgid "ほぼ変えない"
 msgstr "लगभग न बदलें"
 
+#. placeholder {0}: HEADER_FRAMES.filter((prize) => prize.inPool).length
+#: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
+msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャと、プランの継続特典で手に入ります。"
+msgstr "यह एक फ़्रेम है जो आपकी हेडर इमेज के किनारों को सजाता है (कुल {0} प्रकार)। आप इन्हें स्पेशल फ़्रेम गाचा और अपने प्लान के निरंतरता रिवॉर्ड के रूप में प्राप्त कर सकते हैं।"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "日本国内外の法律や規制を遵守し、適切な利用を心がけてください。"
 msgstr "जापान और दूसरे देशों के कानूनों और नियमों का पालन करें, और सेवा का सही इस्तेमाल करें।"
@@ -13899,6 +13909,10 @@ msgstr "इन टैग वाली कृतियों को छिपा�
 msgid "ほかに {0} 件の質問"
 msgstr "{0} और सवाल"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+msgstr "स्पेशल हेडर फ़्रेम \"निरंतरता का स्वर्ण मुकुट\" / दैनिक कॉइन +30%"
+
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
 msgstr "उदा. 2"
@@ -14389,6 +14403,11 @@ msgstr "कम इंतज़ार, कहीं ज़्यादा इम�
 msgid "いいねした作品"
 msgstr "लाइक की गई कृतियाँ"
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・継続{0}日目"
+msgstr "・निरंतरता का {0} दिन"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
 msgstr "रिएक्ट करने में विफल"
@@ -14741,6 +14760,13 @@ msgstr " बार सपोर्ट"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "二次創作と収益化"
 msgstr "फ़ैन आर्ट और कमाई"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+msgstr "आप अभी अपनी निरंतरता के {0}वें दिन पर हैं। यदि आप रद्दीकरण रद्द करते हैं, तो दिन वैसे ही चलते रहेंगे, और आपको {1} दिनों में {2} महीने का रिवॉर्ड मिल जाएगा। यदि आप रद्द करते हैं, तो इसे रीसेट कर दिया जाएगा।"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -16979,6 +17005,11 @@ msgstr "अगर आप चाहें, तो बताएँ क्या �
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形"
 msgstr "फ़िगर"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+msgstr "आप अभी अपनी निरंतरता के {0}वें दिन पर हैं। यदि आप रद्दीकरण रद्द करते हैं, तो आपका वर्तमान रिवॉर्ड मिलता रहेगा। यदि आप रद्द करते हैं, तो इसे रीसेट कर दिया जाएगा।"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -21206,8 +21237,8 @@ msgstr "बचने के लिए जंप करें। हवा मे
 
 #. placeholder {0}: HEADER_FRAMES.length
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
-msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
-msgstr "फ़्रेम जो आपके हेडर के किनारे को सजाते हैं ({0} प्रकार)। इन्हें स्पेशल फ़्रेम गाचा से प्राप्त करें।"
+#~ msgid "ヘッダー画像のふちを飾る枠です（全 {0} 種）。スペシャル枠ガチャで手に入ります。"
+#~ msgstr "फ़्रेम जो आपके हेडर के किनारे को सजाते हैं ({0} प्रकार)। इन्हें स्पेशल फ़्रेम गाचा से प्राप्त करें।"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -21929,8 +21960,8 @@ msgid "人気タグ"
 msgstr "लोकप्रिय टैग"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠・毎日のコイン +30%"
-msgstr "विशेष हेडर फ़्रेम・दैनिक कॉइन +30%"
+#~ msgid "特別なヘッダー枠・毎日のコイン +30%"
+#~ msgstr "विशेष हेडर फ़्रेम・दैनिक कॉइन +30%"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
@@ -24909,6 +24940,11 @@ msgstr "इमेज में बदलाव का अनुरोध भे�
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
 msgstr "Standard और Premium का फ़ायदा"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 2 か月の記念。金のふちに月桂樹の枝と赤いリボン"
+msgstr "निरंतरता के 2 महीने पूरे होने का प्रतीक। लॉरेल शाखाओं और लाल रिबन के साथ स्वर्ण फ़्रेम।"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
@@ -29665,6 +29701,11 @@ msgstr "दोहराने की संख्या (रिज़र्व �
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "コインの履歴"
 msgstr "कॉइन की हिस्ट्री"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の月桂樹"
+msgstr "निरंतरता की लॉरेल"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "景品は Aipictors のアカウントで使える見た目の飾り（アイコン枠・ヘッダー枠）です。お金や他のサービスのものとの交換、ほかの人への譲渡、払い戻しはできません。"
@@ -41253,6 +41294,10 @@ msgstr " करें ताकि आपका स्कोर रैंकि�
 msgid "ブラウザで通知がブロックされています"
 msgstr "इस ब्राउज़र में सूचनाएँ ब्लॉक की गई हैं"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+msgstr "केवल सब्सक्राइबर्स के लिए हेडर फ़्रेम \"निरंतरता की लॉरेल\" / दैनिक कॉइन +10%"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
 msgstr "असली मॉडल {sourceSite} पर पब्लिश किया गया है।"
@@ -43186,6 +43231,11 @@ msgstr "अब तक की लोकप्रिय R18 2.5D कृतिय�
 msgid "コレクションを削除しました"
 msgstr "कलेक्शन मिटा दिया गया"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠"
+msgstr "निरंतरता के 12 महीने पूरे होने का प्रतीक। रत्न जड़ित स्वर्ण फ़्रेम, जिसमें लॉरेल व्रीथ और स्वर्ण मुकुट है।"
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "コメント・いいねの通知を受け取るかどうかは「通知・いいね」の設定で選べます（Push通知にも反映されます）。"
 msgstr "आप \"सूचनाएँ और लाइक\" सेटिंग्स में चुन सकते हैं कि आपको कमेंट और लाइक की सूचनाएँ मिलें या नहीं (यह पुश सूचनाओं पर भी लागू होता है)।"
@@ -43586,8 +43636,8 @@ msgid "タグミュート設定"
 msgstr "टैग म्यूट सेटिंग्स"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
-msgstr "केवल लगातार जुड़े रहने वालों के लिए अवतार फ़्रेम \"सेवन-कलर्ड लोटस\"・दैनिक कॉइन +10%"
+#~ msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+#~ msgstr "केवल लगातार जुड़े रहने वालों के लिए अवतार फ़्रेम \"सेवन-कलर्ड लोटस\"・दैनिक कॉइन +10%"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
