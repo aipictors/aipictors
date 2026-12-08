@@ -68,6 +68,7 @@ import {
   replaceCameraAngleTags,
 } from "~/routes/($lang).generation._index/utils/scene-3d-prompt"
 import { setScene3dRegions } from "~/routes/($lang).generation._index/utils/scene-3d-regions"
+import { StudioPromptBox } from "~/routes/($lang).generation_.studio/components/studio-prompt-box"
 import { StudioAssetPanel } from "~/routes/($lang).generation_.studio/components/studio-asset-panel"
 import { StudioCameraPanel } from "~/routes/($lang).generation_.studio/components/studio-camera-panel"
 import {
@@ -107,7 +108,6 @@ import {
 import {
   StudioBottomBar,
   useStudioGenerationCost,
-  StudioPromptField,
   StudioRandomButton,
 } from "~/routes/($lang).generation_.studio/components/studio-bottom-bar"
 import { StudioSceneText } from "~/routes/($lang).generation_.studio/components/studio-scene-text"
@@ -223,6 +223,9 @@ import {
   isDepthLayer,
   splitPromptTags,
   type StudioGuideMode as StudioGuideModeValue,
+  studioAddedAngleKey,
+  studioAddedLightingKey,
+  studioAddedPromptKey,
   toStudioPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 import {
@@ -289,11 +292,9 @@ const breakSupportedModelTypes = ["SD1", "SD2", "SDXL"]
 /** 「役を入れ替えられます」の案内を出し済みか */
 const pairSwapHintKey = "generation-studio-pair-swap-hint"
 
-/** 前に足した照明のタグ（JSON の配列。次に生成するとき入れ替える） */
-const addedLightingKey = "studio-added-lighting-tags"
+const addedLightingKey = studioAddedLightingKey
 
-/** 前に足したプロンプト（次に生成するとき入れ替える） */
-const addedPromptKey = "generation-studio-added-prompt"
+const addedPromptKey = studioAddedPromptKey
 
 const emptyPreviews: StudioPreviews = {
   composite: null,
@@ -1596,6 +1597,7 @@ function StudioWorkspace() {
       // スタジオではプロンプトをシーン（人物の見た目・シーンの文章・光源）から作り直すので、保存した完成形のプロンプトは入れない
       localStorage.removeItem(addedPromptKey)
       localStorage.removeItem(addedLightingKey)
+      localStorage.removeItem(studioAddedAngleKey)
       context.updateSettings(
         c.modelId,
         c.steps,
@@ -1894,6 +1896,9 @@ function StudioWorkspace() {
       next: "",
     })
     const withAngle = replaceCameraAngleTags(withoutPrevious, angleTags)
+    // プロンプト欄で自分の書いた部分だけを出すため、足したアングルを覚えておく
+    if (angleTags.length === 0) localStorage.removeItem(studioAddedAngleKey)
+    else localStorage.setItem(studioAddedAngleKey, JSON.stringify(angleTags))
     // 光源から照明のタグを足す（前に足した分だけ入れ替える。書いた本文は変えない）
     const lightingTags = toLightingPrompt(
       findGenerationLights(scene),
@@ -1989,6 +1994,7 @@ function StudioWorkspace() {
       sharpSizeTypeRef.current = null
       localStorage.removeItem(addedPromptKey)
       localStorage.removeItem(addedLightingKey)
+      localStorage.removeItem(studioAddedAngleKey)
     }
   }, [])
 
@@ -3025,7 +3031,16 @@ function StudioWorkspace() {
         return (
           <div className="space-y-3">
             {sceneTextBox}
-            <StudioPromptField />
+            <StudioPromptBox
+              scene={scene}
+              onEditLayer={(id) => {
+                select(id)
+                openDetail()
+              }}
+              onChangeLayerTags={(id, tags) =>
+                changeLayer(id, (layer) => ({ ...layer, prompt: tags }))
+              }
+            />
             {assetPanel("scene")}
           </div>
         )

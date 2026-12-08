@@ -11,8 +11,12 @@ import {
   toCharacterCountTags,
   toCharacterPrompt,
   toCharacterRegions,
+  replaceCharacterPrompt,
 } from "~/routes/($lang).generation._index/utils/scene-3d-character"
-import type { SceneLight } from "~/routes/($lang).generation._index/utils/scene-light"
+import {
+  replaceLightingTags,
+  type SceneLight,
+} from "~/routes/($lang).generation._index/utils/scene-light"
 import type {
   StudioLayer,
   StudioPersonLayer,
@@ -22,6 +26,68 @@ import type {
 /**
  * 3Dスタジオのシーンを、今の生成の仕組み（骨格＋奥行きの ControlNet・人物ごとの範囲・プロンプト）に渡す形にする
  */
+
+/** 前に足した照明のタグ（JSON の配列。次に生成するとき入れ替える） */
+export const studioAddedLightingKey = "studio-added-lighting-tags"
+
+/** 前に足したプロンプト（次に生成するとき入れ替える） */
+export const studioAddedPromptKey = "generation-studio-added-prompt"
+
+/** 前に足したアングルのタグ（JSON の配列。プロンプト欄から外す分） */
+export const studioAddedAngleKey = "studio-added-angle-tags"
+
+/**
+ * 生成のプロンプトから、スタジオが自動で足した言葉（人物・物・背景・人数・アングル・照明）を外し、
+ * ユーザーが自分で書いた部分だけにする（プロンプト欄にはこれを出す）。
+ * 何も足していないときは、入力中の「, 」などを消さないよう、そのまま返す
+ */
+export const toStudioUserPrompt = (props: {
+  prompt: string
+  addedPrompt: string | null
+  addedLighting: string[]
+  addedAngle?: string[]
+}): string => {
+  const addedAngle = props.addedAngle ?? []
+  if (
+    !props.addedPrompt &&
+    props.addedLighting.length === 0 &&
+    addedAngle.length === 0
+  ) {
+    return props.prompt
+  }
+  const withoutAdded = replaceCharacterPrompt({
+    prompt: props.prompt,
+    previous: props.addedPrompt,
+    next: "",
+  })
+  // 足した分だけ外す（ユーザーが自分で書いた同じ言葉は、足した分と区別できないので一緒に外れる）
+  return replaceLightingTags(
+    withoutAdded,
+    [...props.addedLighting, ...addedAngle],
+    [],
+  ).prompt
+}
+
+/** 生成のとき言葉を自動で足すレイヤー（プロンプト欄の「自動で足す言葉」に並べる） */
+export const findAutoTagLayers = (scene: StudioScene) =>
+  scene.layers
+    .filter(
+      (layer) =>
+        (layer.kind === "person" ||
+          layer.kind === "object" ||
+          layer.kind === "background") &&
+        isGenerationLayer(layer),
+    )
+    .map((layer) => ({
+      id: layer.id,
+      kind: layer.kind,
+      name: layer.name,
+      tags:
+        layer.kind === "person"
+          ? toPersonTags(layer as StudioPersonLayer)
+          : splitPromptTags(layer.prompt).join(", "),
+    }))
+    .filter((item) => item.tags !== "")
 
 /** 生成に使うレイヤー（見えていて「生成に使用」が付いているもの） */
 export const isGenerationLayer = (layer: StudioLayer) =>

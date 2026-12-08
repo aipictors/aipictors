@@ -355,11 +355,15 @@ export function StudioLayerDetail(props: Props) {
             />
           </label>
           <Field
-            label={t`割り当てるプロンプト`}
+            label={
+              layer.kind === "person"
+                ? t`割り当てるプロンプト`
+                : t`生成のとき足す言葉`
+            }
             hint={
               layer.kind === "person"
                 ? t`2 人以上いるとき、この人の範囲だけに効かせます`
-                : t`今はプロンプトの最後に足します`
+                : t`プロンプトの最後に自動で足します。別の物に見立てるときは書き換えるか、空にしてください`
             }
           >
             <Textarea

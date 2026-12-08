@@ -21,6 +21,7 @@ import {
   HomeTopCreators,
 } from "~/routes/($lang)._main._index/components/home-discovery-links"
 import { HomeQuickLinks } from "~/routes/($lang)._main._index/components/home-quick-links"
+import { HomeWhatsNewStrip } from "~/routes/($lang)._main._index/components/home-whats-new-strip"
 import { HomeQuickPreviewBar } from "~/routes/($lang)._main._index/components/home-quick-preview-bar"
 import { HomeSidebar } from "~/routes/($lang)._main._index/components/home-sidebar"
 import { HomeTagList } from "~/routes/($lang)._main._index/components/home-tag-list"
@@ -119,6 +120,8 @@ export function HomeFeedTabContent(
               )}
             />
           </ShelfTracker>
+          {/* 新しくできた機能の紹介は、作品の棚の下に細い 1 行で（トップは作品を見る場所なので上には置かない） */}
+          {isDefaultLocale && <HomeWhatsNewStrip />}
           {!isDefaultLocale && (
             <HomeQuickPreviewBar
               events={data.eventPreviews}

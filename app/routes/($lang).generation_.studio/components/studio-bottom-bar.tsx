@@ -112,21 +112,6 @@ export function StudioRandomButton(props: { onRandom: () => void }) {
   )
 }
 
-/** 全体の雰囲気・背景のプロンプト（シーンのパネルの中） */
-export function StudioPromptField() {
-  const { t } = useLingui()
-  const context = useGenerationContext()
-  return (
-    <input
-      value={context.config.promptText}
-      onChange={(event) => context.updatePrompt(event.target.value)}
-      placeholder={t`全体の雰囲気・背景（例: 夕焼けの教室、やわらかい光）`}
-      className="h-10 w-full min-w-0 rounded-full border bg-background px-4 text-sm outline-none focus:ring-2 focus:ring-violet-400"
-      data-testid="studio-prompt-input"
-    />
-  )
-}
-
 /**
  * 下の 1 本の丸いバー: 元に戻す・やり直す・生成（コイン）。生成中は進みの表示に変わる
  */

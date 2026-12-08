@@ -28,6 +28,11 @@ export const GUIDE_SUMMARIES = [
     title: "Aipictorsで生成して投稿するまで",
     description: "無料の生成から、呪文つきで作品を投稿するまでの手順",
   },
+  {
+    slug: "enjoy-together",
+    title: "みんなが楽しく使うための、AIイラストの豆知識",
+    description: "思わぬトラブルを避けるために知っておくと安心なことと、生成で防ぐコツ",
+  },
 ] as const
 
 export type GuideSlug = (typeof GUIDE_SUMMARIES)[number]["slug"]

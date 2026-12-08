@@ -1,11 +1,17 @@
 import { describe, expect, test } from "bun:test"
 import {
+  findAutoTagLayers,
   findStudioGuideOutput,
   findStudioSharpSizeType,
   toPersonTags,
   toStudioPrompt,
+  toStudioUserPrompt,
 } from "~/routes/($lang).generation_.studio/utils/studio-generation"
-import { createPersonLayer } from "~/routes/($lang).generation_.studio/utils/studio-state"
+import {
+  createEmptyScene,
+  createObjectLayer,
+  createPersonLayer,
+} from "~/routes/($lang).generation_.studio/utils/studio-state"
 
 describe("人物のキャラ", () => {
   test("キャラのタグを先に、プロンプトを後ろに（重なりは 1 つ）", () => {
@@ -119,5 +125,49 @@ describe("findStudioSharpSizeType", () => {
     expect(
       findStudioSharpSizeType({ sizeType: "SD3_1024_1024", modelType: "FLUX" }),
     ).toBeNull()
+  })
+})
+
+describe("プロンプト欄（自分で書いた部分と自動の言葉）", () => {
+  test("自動で足した人物・物・照明・アングルを外して、書いた部分だけを出す", () => {
+    expect(
+      toStudioUserPrompt({
+        prompt:
+          "masterpiece, sunset city, from above, backlighting, 1girl, refrigerator",
+        addedPrompt: "1girl, refrigerator",
+        addedLighting: ["backlighting"],
+        addedAngle: ["from above"],
+      }),
+    ).toBe("masterpiece, sunset city")
+  })
+
+  test("何も足していなければ、入力中の区切りやアングルの言葉もそのまま", () => {
+    expect(
+      toStudioUserPrompt({
+        prompt: "masterpiece, from above, ",
+        addedPrompt: null,
+        addedLighting: [],
+      }),
+    ).toBe("masterpiece, from above, ")
+  })
+
+  test("言葉のある物だけを並べ、生成に使わない物は出さない", () => {
+    const fridge = {
+      ...createObjectLayer({ name: "冷蔵庫", objectId: "fridge" }),
+      prompt: "refrigerator",
+    }
+    const hidden = {
+      ...createObjectLayer({ name: "木", objectId: "tree" }),
+      prompt: "tree",
+      isUsedForGeneration: false,
+    }
+    const empty = createObjectLayer({ name: "箱", objectId: "box" })
+    const scene = {
+      ...createEmptyScene(),
+      layers: [fridge, hidden, empty],
+    }
+    expect(findAutoTagLayers(scene)).toEqual([
+      { id: fridge.id, kind: "object", name: "冷蔵庫", tags: "refrigerator" },
+    ])
   })
 })

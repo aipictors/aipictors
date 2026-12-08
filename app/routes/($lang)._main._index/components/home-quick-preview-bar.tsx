@@ -160,8 +160,22 @@ export function HomeQuickPreviewBar(props: Props) {
           >
             <Link
               to={`/events/${firstEvent.slug}`}
-              className="mt-1.5 block rounded-md px-1 py-0.5 transition-colors hover:bg-muted/40"
+              className="mt-1.5 flex items-center gap-2.5 rounded-md px-1 py-0.5 transition-colors hover:bg-muted/40"
             >
+              {/* イベントの画像を小さく添える（文字だけより目に留まる。高さは文字 2〜3 行ぶんに収め、下の作品を押し下げない） */}
+              {firstEvent.thumbnailImageUrl && (
+                <img
+                  src={firstEvent.thumbnailImageUrl}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  width={96}
+                  height={54}
+                  data-testid="home-event-thumbnail"
+                  className="h-10 w-[72px] shrink-0 rounded-md bg-muted object-cover md:h-[54px] md:w-24"
+                />
+              )}
+              <div className="min-w-0 flex-1">
               {/* スマホでは題名だけにして（期間・主催者は省く）、作品が早く見えるようにする */}
               <div className="flex items-center gap-1.5 overflow-hidden">
                 <Badge className="shrink-0 px-1.5 py-0 text-[10px]">
@@ -193,6 +207,7 @@ export function HomeQuickPreviewBar(props: Props) {
                 <span className="line-clamp-1">
                   {firstEvent.userName ?? "Aipictors"}
                 </span>
+              </div>
               </div>
             </Link>
           </div>
