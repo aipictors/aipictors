@@ -35,7 +35,7 @@ type Props = {
  * 「テキストから生成 ／ 構図から生成」の切り替え（生成画面と共通）
  */
 export function StudioModeSwitch(props: { isCompact?: boolean }) {
-  return <GenerationModeSwitch current="studio" isCompact={props.isCompact} />
+  return <GenerationModeSwitch current="studio" layout="pill" />
 }
 
 /**

@@ -176,8 +176,13 @@ export function GenerationPage(props: Props) {
           <GenerationUserModelFromUrl />
           <GenerationStyleFromUrl />
           {props.withEntry ? (
-            <div className="flex justify-center pt-1 pb-1">
-              <GenerationModeSwitch current="text" isCompact />
+            // スマホは下の入力カードと同じ横幅（外側 px-4 ＋ px-3）、PC は真ん中に説明つきで
+            <div className="px-3 pt-1 pb-1 md:flex md:justify-center md:px-0">
+              <GenerationModeSwitch
+                current="text"
+                isCompact
+                className="md:max-w-3xl"
+              />
             </div>
           ) : null}
           {/* 決済のあと: プランで使えるようになった機能を選んだ状態にする（?perk=） */}

@@ -37,7 +37,7 @@ export default function VideoGenerationRoute() {
       />
       <div className="container max-w-none px-4">
         {/* 画像生成・3Dスタジオと同じ切り替え（テキスト／構図／動画）を上に出す */}
-        <div className="flex justify-center pt-3">
+        <div className="mx-auto w-full max-w-3xl pt-3">
           <GenerationModeSwitch current="video" isCompact />
         </div>
         <VideoGenerationPage />

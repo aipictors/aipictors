@@ -1,109 +1,194 @@
 import { useLingui } from "@lingui/react/macro"
-import { BoxIcon, ClapperboardIcon, TypeIcon } from "lucide-react"
 import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
+type Mode = "text" | "studio" | "video"
+
 type Props = {
   /** いま開いている画面 */
-  current: "text" | "studio" | "video"
+  current: Mode
   isCompact?: boolean
+  /**
+   * card: サムネ付きのカードを横に並べる（下の入力欄と同じ横幅いっぱい。PC は説明も出す）
+   * pill: 3Dスタジオの上のバーのような狭い場所用の、丸い小さな切り替え
+   */
+  layout?: "card" | "pill"
   className?: string
+}
+
+type Item = {
+  mode: Mode
+  to: string
+  label: string
+  shortLabel: string
+  caption: string
+  image: string
+  testId: { current: string; link: string }
 }
 
 /**
  * 「テキストから生成 ／ 構図から生成（3Dスタジオ）／ 動画」の切り替え。
- * 生成画面・かんたん入口・3Dスタジオ・動画生成のどれからも、ほかへ行き来できる
+ * 生成画面・かんたん入口・3Dスタジオ・動画生成のどれからも、ほかへ行き来できる。
+ * 文字だけだと違いが伝わりにくいので、それぞれ小さなサムネを付ける
  */
 export function GenerationModeSwitch(props: Props) {
   const { t } = useLingui()
   const videoEnabled = useVideoGenerationEnabled()
-  const itemClass =
-    "flex h-full min-w-0 items-center justify-center gap-1.5 rounded-full px-3 font-semibold transition-colors"
-  const idle = "text-muted-foreground hover:bg-background hover:text-foreground"
-  const active =
-    "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow"
+  const layout = props.layout ?? "card"
+
+  const items: Item[] = [
+    {
+      mode: "text",
+      to: "/generation",
+      label: t`テキストから生成`,
+      shortLabel: t`テキスト`,
+      caption: t`文章から絵を作る`,
+      image: "/images/generation/mode-text.webp",
+      testId: { current: "mode-text", link: "studio-to-text" },
+    },
+    {
+      mode: "studio",
+      to: "/generation/studio",
+      label: t`構図から生成（3Dスタジオ）`,
+      shortLabel: t`構図（3D）`,
+      caption: t`人形でポーズと構図を決める`,
+      image: "/images/generation/mode-studio.webp",
+      testId: { current: "mode-studio", link: "text-to-studio" },
+    },
+    {
+      mode: "video",
+      to: "/video-generation",
+      label: t`動画生成`,
+      shortLabel: t`動画`,
+      caption: t`絵や文章から動画を作る`,
+      image: "/images/generation/mode-video.webp",
+      testId: { current: "mode-video", link: "mode-to-video" },
+    },
+  ]
+  const visible = items.filter(
+    (item) => item.mode !== "video" || videoEnabled || props.current === "video",
+  )
+
+  if (layout === "pill") {
+    return (
+      <nav
+        aria-label={t`生成のしかた`}
+        className={cn(
+          "flex h-9 shrink-0 items-center rounded-full border bg-muted/60 p-1 text-xs",
+          props.className,
+        )}
+        data-testid="generation-mode-switch"
+      >
+        {visible.map((item) => {
+          const isCurrent = item.mode === props.current
+          const inner = (
+            <>
+              <img
+                src={item.image}
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 shrink-0 rounded-full object-cover"
+              />
+              <span className="truncate">{item.shortLabel}</span>
+            </>
+          )
+          const className = cn(
+            "flex h-full min-w-0 items-center justify-center gap-1.5 rounded-full pr-3 pl-1 font-semibold transition-colors",
+            isCurrent
+              ? "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow"
+              : "text-muted-foreground hover:bg-background hover:text-foreground",
+          )
+          return isCurrent ? (
+            <span
+              key={item.mode}
+              aria-current="page"
+              className={className}
+              data-testid={item.testId.current}
+            >
+              {inner}
+            </span>
+          ) : (
+            <Link
+              key={item.mode}
+              to={item.to}
+              prefetch="intent"
+              className={className}
+              data-testid={item.testId.link}
+            >
+              {inner}
+            </Link>
+          )
+        })}
+      </nav>
+    )
+  }
+
   return (
     <nav
       aria-label={t`生成のしかた`}
       className={cn(
-        "flex shrink-0 items-center rounded-full border bg-muted/60 p-1",
-        props.isCompact ? "h-9 text-xs" : "h-11 text-sm",
+        "grid w-full gap-1 rounded-2xl border bg-muted/50 p-1",
+        visible.length === 3 ? "grid-cols-3" : "grid-cols-2",
         props.className,
       )}
       data-testid="generation-mode-switch"
     >
-      {props.current === "text" ? (
-        <span
-          aria-current="page"
-          className={cn(itemClass, active)}
-          data-testid="mode-text"
-        >
-          <TypeIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {props.isCompact ? t`テキスト` : t`テキストから生成`}
+      {visible.map((item) => {
+        const isCurrent = item.mode === props.current
+        const inner = (
+          <>
+            <img
+              src={item.image}
+              alt=""
+              width={40}
+              height={40}
+              className={cn(
+                "size-8 shrink-0 rounded-lg object-cover transition md:size-10",
+                !isCurrent && "opacity-80 group-hover:opacity-100",
+              )}
+            />
+            <span className="min-w-0 text-left">
+              <span className="block truncate font-semibold text-xs md:text-sm">
+                <span className="md:hidden">{item.shortLabel}</span>
+                <span className="hidden md:inline">
+                  {props.isCompact ? item.shortLabel : item.label}
+                </span>
+              </span>
+              <span className="hidden truncate text-[11px] text-muted-foreground md:block">
+                {item.caption}
+              </span>
+            </span>
+          </>
+        )
+        const className = cn(
+          "group relative flex min-w-0 items-center gap-2 rounded-xl p-1 transition-colors md:gap-2.5 md:p-1.5 md:pr-2",
+          isCurrent
+            ? "bg-background text-foreground shadow-sm ring-2 ring-fuchsia-400/70"
+            : "text-muted-foreground hover:bg-background/70 hover:text-foreground",
+        )
+        return isCurrent ? (
+          <span
+            key={item.mode}
+            aria-current="page"
+            className={className}
+            data-testid={item.testId.current}
+          >
+            {inner}
           </span>
-        </span>
-      ) : (
-        <Link
-          to="/generation"
-          className={cn(itemClass, idle)}
-          data-testid="studio-to-text"
-        >
-          <TypeIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {props.isCompact ? t`テキスト` : t`テキストから生成`}
-          </span>
-        </Link>
-      )}
-      {props.current === "studio" ? (
-        <span
-          aria-current="page"
-          className={cn(itemClass, active)}
-          data-testid="mode-studio"
-        >
-          <BoxIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {props.isCompact ? t`構図` : t`構図から生成（3Dスタジオ）`}
-          </span>
-        </span>
-      ) : (
-        <Link
-          to="/generation/studio"
-          prefetch="intent"
-          className={cn(itemClass, idle)}
-          data-testid="text-to-studio"
-        >
-          <BoxIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {props.isCompact ? t`構図（3D）` : t`構図から生成（3Dスタジオ）`}
-          </span>
-        </Link>
-      )}
-      {props.current === "video" ? (
-        <span
-          aria-current="page"
-          className={cn(itemClass, active)}
-          data-testid="mode-video"
-        >
-          <ClapperboardIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {props.isCompact ? t`動画` : t`動画生成`}
-          </span>
-        </span>
-      ) : videoEnabled ? (
-        <Link
-          to="/video-generation"
-          prefetch="intent"
-          className={cn(itemClass, idle)}
-          data-testid="mode-to-video"
-        >
-          <ClapperboardIcon className="size-4 shrink-0" />
-          <span className="truncate">
-            {props.isCompact ? t`動画` : t`動画生成`}
-          </span>
-        </Link>
-      ) : null}
+        ) : (
+          <Link
+            key={item.mode}
+            to={item.to}
+            prefetch="intent"
+            className={className}
+            data-testid={item.testId.link}
+          >
+            {inner}
+          </Link>
+        )
+      })}
     </nav>
   )
 }

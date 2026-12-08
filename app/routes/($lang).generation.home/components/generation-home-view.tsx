@@ -282,7 +282,7 @@ export function GenerationHomeView(props: Props) {
     <div className="mx-auto w-full max-w-[1600px] pt-3 pb-28 md:pt-6 md:pb-16">
       {/* 入力欄と生成ボタン */}
       <section className="mx-auto max-w-2xl">
-        <div className="mb-4 flex justify-center">
+        <div className="mb-4">
           <GenerationModeSwitch current="text" />
         </div>
         <h1 className="text-center font-bold text-xl tracking-tight sm:text-2xl">
