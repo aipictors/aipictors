@@ -46,9 +46,13 @@ jobs:
             && bun run i18n:check > /tmp/i18n.log 2>&1 \
             && scripts/ci/run-tests.sh > /tmp/test.log 2>&1 ) &
           checks=$!
-          bun remix vite:build
+          # ビルドは普段 1 分ほど。止まったときに 10 分待たず、どこで止まったかを残して落とす
+          started=$(date +%s)
+          timeout -s KILL 300 bun remix vite:build || { echo "::error::vite:build が失敗か 300 秒で終わらなかった"; exit 1; }
+          echo "vite:build $(( $(date +%s) - started )) 秒"
           bun scripts/write-build-version.mjs
-          bun wrangler pages functions build --outdir build/worker
+          timeout -s KILL 120 bun wrangler pages functions build --outdir build/worker || { echo "::error::functions build が失敗か 120 秒で終わらなかった"; exit 1; }
+          echo "build 全体 $(( $(date +%s) - started )) 秒"
           if ! wait "$checks"; then
             echo "::error::リント・訳の確認・テストのどれかが落ちたのでデプロイしません"
             cat /tmp/lint.log /tmp/i18n.log /tmp/test.log || true
