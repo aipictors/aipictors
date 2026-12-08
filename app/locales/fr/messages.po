@@ -520,6 +520,7 @@ msgid "1コマ戻す"
 msgstr "Reculer d'une image"
 
 #: app/components/genre-works/genre-works-page.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.$model/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
@@ -695,6 +696,10 @@ msgstr "Influence de l'image originale :"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "10 連の 10 枠目（確定枠）"
 msgstr "10e emplacement d'un tirage de 10 (Garanti)"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "2022年11月"
+msgstr "Novembre 2022"
 
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 msgid "修正メッセージを入力してください"
@@ -1306,6 +1311,7 @@ msgctxt "meta"
 msgid "作品を 7 日間トップの「おすすめ作品」の先頭に PR の印付きで出せる宣伝枠の見え方・出し方（プランの特典・プレミアムコイン）・ルール"
 msgstr "Mettez en avant votre œuvre dans les Œuvres recommandées, avec une marque PR, sur la page d'accueil d'Aipictors pendant 7 jours avec une offre ou des pièces premium"
 
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -2354,6 +2360,7 @@ msgid "前書きや注意書きとして、本文より先に読んでもらえ�
 msgstr "Les lecteurs le voient en premier, comme une préface ou une note de contenu. S'il est désactivé, il apparaît après le texte."
 
 #: app/components/cross-platform-tooltip.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
 msgstr "Aide"
 
@@ -3209,6 +3216,7 @@ msgstr "Voir les nouveautés"
 msgid "コインの使い道は、生成だけじゃない"
 msgstr "Les pièces ne servent pas qu'à générer"
 
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/route.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
@@ -3230,6 +3238,10 @@ msgstr "Ex. : LoRA Aquarelle douce"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "これは作者の希望をまとめた参考情報で、Aipictors が法的な判断をするものではありません"
 msgstr "Il s'agit d'informations de référence résumant les souhaits de l'auteur et ne constituant pas un avis juridique de la part d'Aipictors"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "ブラウザで画像生成"
+msgstr "Génération d'images dans le navigateur"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
@@ -4106,9 +4118,9 @@ msgid "チャットサポート（AI）"
 msgstr "Support par chat (IA)"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "This service is a platform for communication and creative activities centered on AI-generated illustrations"
-msgstr "Une plateforme d'illustrations générées par l'IA et d'activités créatives, favorisant la communication et la créativité."
+#~ msgctxt "meta"
+#~ msgid "This service is a platform for communication and creative activities centered on AI-generated illustrations"
+#~ msgstr "Une plateforme d'illustrations générées par l'IA et d'activités créatives, favorisant la communication et la créativité."
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "年齢区分について詳しく"
@@ -4999,6 +5011,10 @@ msgstr "Détails"
 msgid "メッセージの送信が取り消されました"
 msgstr "L'envoi du message a été annulé"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
+msgstr "Aipictors est gratuit dans sa version de base, et la génération d'images est gratuite jusqu'à 10 images par jour. Avec les offres payantes Aipictors+ (Lite à 480 ¥ par mois, Standard à 1 980 ¥ par mois, Premium à 3 980 ¥ par mois), vous pouvez générer 4 images par essai et jusqu'à 200 images par jour."
+
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "下のプレビューで確かめて、直したい画像は鉛筆ボタンから（範囲の追加・削除、種類、濃さ）。"
 msgstr "Vérifiez l'aperçu ci-dessous et utilisez le bouton crayon pour ajuster (ajouter/supprimer une zone, type, intensité)."
@@ -5047,6 +5063,11 @@ msgstr "Les licences de modèles (telles que FAIPL ou CreativeML Open RAIL++-M) 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "マンスリー"
 msgstr "Mensuel"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
+msgstr "Aipictors est un site japonais de partage d'œuvres d'art IA où vous pouvez publier et consulter des illustrations, photos, vidéos et romans générés par IA. Lancé en novembre 2022, il héberge plus de 600 000 œuvres. Découvrez les fonctionnalités, les tarifs, la société éditrice et la FAQ."
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -5334,6 +5355,10 @@ msgstr "Aucune œuvre affichée pour le moment"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "意図やヒントを書く"
 msgstr "Ajouter une intention ou des indices"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "利用規約により、投稿者は自分が投稿する作品の著作権を保持していることを保証し、第三者の著作権を侵害しないようにする必要があります。作品を紹介するときは、作品ページのURLと投稿者名を添えてください。"
+msgstr "Conformément aux conditions d'utilisation, les auteurs garantissent qu'ils détiennent les droits d'auteur des œuvres qu'ils publient et s'engagent à ne pas enfreindre les droits d'auteur de tiers. Lorsque vous présentez une œuvre, veuillez inclure l'URL de la page de l'œuvre et le nom de l'auteur."
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
@@ -6340,6 +6365,7 @@ msgid "2.5Dは、2Dのイラストと実写の中間にある表現です。Aipi
 msgstr "La 2.5D se situe entre l'illustration 2D et le photoréalisme. Sur Aipictors, les œuvres publiées avec le style « Semi-réaliste » sont réunies ici."
 
 #: app/components/genre-works/genre-works-page.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "タグ一覧"
 msgstr "Tous les tags"
@@ -6823,6 +6849,10 @@ msgstr "Génération de vidéo : {videoFreePerMonth} offerte par mois"
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "あと{0}日"
 msgstr "Plus que {0} jours"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors株式会社が運営しています。お問い合わせは aipictors@gmail.com またはお問い合わせページからお願いします。"
+msgstr "Exploité par Aipictors Inc. Pour toute question, veuillez envoyer un e-mail à aipictors@gmail.com ou utiliser la page de contact."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "児童の性的搾取を示唆するコンテンツ"
@@ -7504,6 +7534,7 @@ msgstr "Contenu incluant de la violence extrême, de la discrimination ou des di
 #: app/components/home-footer.tsx
 #: app/components/pictor-run/pictor-run-game.client.ts
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.ai-rankings._index/route.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -8024,6 +8055,7 @@ msgstr "Échec de la vérification"
 
 #: app/components/home-footer.tsx
 #: app/lib/legal-pages.ts
+#: app/routes/($lang)._main.about._index/route.tsx
 msgid "運営会社"
 msgstr "Société"
 
@@ -9752,6 +9784,7 @@ msgctxt "Disabled"
 msgid "停止中"
 msgstr "Désactivé"
 
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品一覧"
 msgstr "Toutes les œuvres"
@@ -10218,6 +10251,10 @@ msgstr "X (anciennement Twitter)"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "報酬が {minYenText} にたまったら、この画面でご案内します。それより前でも、いつでも登録しておけます。"
 msgstr "Lorsque vos récompenses atteindront {minYenText}, nous vous guiderons sur cet écran. Vous pouvez également vous enregistrer à tout moment."
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "投稿した作品の著作権は誰のものですか？"
+msgstr "À qui appartiennent les droits d'auteur des œuvres que je publie ?"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -10776,6 +10813,10 @@ msgstr "Brume"
 msgctxt "meta"
 msgid "R18 AIイラストのシリーズ"
 msgstr "Séries d'illustrations IA R18"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictorsのサービス概要、機能、料金、運営情報、よくある質問をご案内します。"
+msgstr "Découvrez un aperçu d'Aipictors : ses fonctionnalités, ses tarifs, les informations sur l'opérateur et la foire aux questions."
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "プラン加入"
@@ -11348,6 +11389,10 @@ msgstr "Images par génération"
 msgid "写真に合成の設定を入れました。「生成」を押すと、枠の中にキャラが描かれます。"
 msgstr "Paramètres de composition photo appliqués. Appuyez sur « Générer » pour dessiner le personnage dans le cadre."
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "AIイラスト・AIフォト・動画・小説・コラムを投稿・閲覧できます。年齢区分は全年齢・R15・R18で、R18の作品は /r 以下のページに分かれています。"
+msgstr "Publiez et consultez des illustrations IA, des photos IA, des vidéos, des romans et des chroniques. Les œuvres sont classées en tout public, R15 ou R18, et les œuvres R18 se trouvent sur les pages sous /r."
+
 #: app/routes/($lang).settings.color/route.tsx
 msgid "サブのボタン"
 msgstr "Bouton secondaire"
@@ -11368,6 +11413,7 @@ msgstr "Règles"
 #: app/routes/($lang)._main._index/components/home-menu-route-list.tsx
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -11625,6 +11671,10 @@ msgstr "Vérifié avec la mosaïque automatique (aucune zone nécessitant une mo
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "フリーコインでの推しだけ受け付けています"
 msgstr "Accepte uniquement le soutien avec des pièces gratuites"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "交流と多言語対応"
+msgstr "Communauté et multilinguisme"
 
 #. placeholder {0}: props.level
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -13772,6 +13822,10 @@ msgstr "Vous pouvez maintenant générer à partir de l'image choisie."
 msgid "追加時太さ（{newTextFontWeight}）"
 msgstr "Épaisseur à l’ajout ({newTextFontWeight})"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "毎日のお題と参加作品"
+msgstr "Thèmes du jour et contributions"
+
 #: app/components/work/work-comment-section-final.tsx
 msgid "まだコメントはありません"
 msgstr "Aucun commentaire pour le moment"
@@ -15560,6 +15614,10 @@ msgstr "Vous avez atteint la limite de requêtes pour aujourd'hui."
 msgid "ごめんなさい。詳しい状況（作品の URL・日時・画面のメッセージ）を書いて送るか、下の「運営に確認してもらう」を押してください"
 msgstr "Désolé. Veuillez nous envoyer les détails (URL de l'œuvre, date/heure, messages à l'écran) ou cliquez sur « Demander à l'assistance de vérifier » ci-dessous."
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "運営会社はAipictors株式会社です。お問い合わせはメール（aipictors@gmail.com）またはお問い合わせページで受け付けています。"
+msgstr "La société exploitante est Aipictors Inc. Les demandes sont acceptées par e-mail (aipictors@gmail.com) ou via la page de contact."
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "クレジットカードを変更したい"
 msgstr "Je souhaite changer de carte bancaire"
@@ -15602,6 +15660,10 @@ msgstr " · "
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "ログインすると、そのまま{planName}の決済画面へ進みます。"
 msgstr "Connectez-vous pour accéder directement à la page de paiement de l'offre {planName}."
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
+msgstr "Aipictors est un site japonais de partage d'œuvres d'art IA où vous pouvez publier et consulter des illustrations, photos, vidéos et romans générés par IA. Lancé en novembre 2022, il compte plus de 600 000 œuvres publiées."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
@@ -16224,6 +16286,10 @@ msgctxt "meta"
 msgid "エロ画像生成AI｜無料でR18のAIイラストを作れる"
 msgstr "Générateur d'images IA érotiques | Créez gratuitement des illustrations IA R18"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "ブラウザだけでAI画像を生成できます。毎日10枚まで無料で、SDXL・Illustrious・NoobAI・Pony などの公式モデルと、ユーザーがアップロードしたLoRA・チェックポイント（みんなのモデル）が使えます。"
+msgstr "Générez des images IA directement dans votre navigateur. C'est gratuit jusqu'à 10 images par jour, avec des modèles officiels tels que SDXL, Illustrious, NoobAI et Pony, ainsi que des LoRA et des points de contrôle importés par les utilisateurs (modèles de la communauté)."
+
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "集計の読み込みに失敗しました"
 msgstr "Échec du chargement du résumé"
@@ -16353,6 +16419,7 @@ msgctxt "prompt-keyword"
 msgid "チアガール"
 msgstr "Cheerleader"
 
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
@@ -16568,6 +16635,7 @@ msgid "小説・コラム投稿"
 msgstr "Publier un texte"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang).my/components/my-contents.tsx
@@ -17645,6 +17713,7 @@ msgid "全年齢"
 msgstr "Tout public"
 
 #: app/components/home-footer.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 msgid "投稿企画・コンテスト"
 msgstr "Événements et concours"
 
@@ -18380,8 +18449,8 @@ msgid "自分の提案は通報できません。"
 msgstr "Vous ne pouvez pas signaler votre propre proposition."
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "Aipictorsのサービス概要、運営情報、各種ガイドラインについてご案内いたします。"
-msgstr "Informations sur la présentation des services, la gestion et les différentes directives d'Aipictors."
+#~ msgid "Aipictorsのサービス概要、運営情報、各種ガイドラインについてご案内いたします。"
+#~ msgstr "Informations sur la présentation des services, la gestion et les différentes directives d'Aipictors."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "届いた〜！"
@@ -19009,6 +19078,10 @@ msgstr "Nouvelles œuvres des créateurs que vous suivez et de vos tags favoris.
 msgid "どんなことが心配ですか？"
 msgstr "Qu'est-ce qui vous inquiète ?"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "できます。生成した画像はそのまま作品として投稿でき、使ったモデルやプロンプトなどの生成情報も公開できます。"
+msgstr "Oui. Les images que vous générez peuvent être publiées directement en tant qu'œuvres, et vous pouvez également partager les informations de génération telles que le modèle et le prompt."
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "主タグ"
 msgstr "Tag principal"
@@ -19199,6 +19272,10 @@ msgstr "Voir tout sur le profil"
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "ユーザー名"
 msgstr "Nom d'utilisateur"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "日間・週間・月間のランキング"
+msgstr "Classements quotidiens, hebdomadaires et mensuels"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
@@ -22490,6 +22567,10 @@ msgstr "Méthode de bruit de base augmentant les détails"
 msgid "キャラクターセリフ風"
 msgstr "Voix de personnage"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "運営会社とお問い合わせ先を教えてください。"
+msgstr "Qui exploite Aipictors et comment puis-je les contacter ?"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "同意して続ける"
 msgstr "Accepter et continuer"
@@ -22781,6 +22862,7 @@ msgid "蒼氷の結晶陣"
 msgstr "Réseau de cristaux de glace bleue"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画生成"
@@ -24384,6 +24466,10 @@ msgstr "Modèle de génération"
 msgid "確認"
 msgstr "Confirmer"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "タグから作品を探せます。日間・週間・月間のランキング、毎日のお題、投稿企画・コンテストもあります。"
+msgstr "Trouvez des œuvres par tag. Retrouvez également les classements quotidiens, hebdomadaires et mensuels, les thèmes du jour ainsi que des concours et événements de publication."
+
 #: app/components/coin-help-dialog.tsx
 msgid "/help の詳しいガイドを見る"
 msgstr "Ouvrir le guide détaillé sur /help"
@@ -25344,6 +25430,10 @@ msgstr "Merci pour votre commande. Vous pouvez voir les images livrées sur cett
 msgid "作品の並びと選択"
 msgstr "Sélection et ordre des œuvres"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictorsの画像生成で作った画像は投稿できますか？"
+msgstr "Puis-je publier des images créées avec la génération d'images d'Aipictors ?"
+
 #: app/components/work/work-promotion.tsx
 msgid "詳しく見る"
 msgstr "En savoir plus"
@@ -25684,6 +25774,10 @@ msgstr "Ouvrir l'œuvre publiée"
 msgid "サイトの広告がすべて消えて、作品をじっくり見られます"
 msgstr "Toutes les publicités du site sont supprimées pour vous permettre de profiter de vos œuvres sans distraction"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "R18の作品は投稿・閲覧できますか？"
+msgstr "Puis-je publier et consulter des œuvres R18 ?"
+
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "返信をやめる"
 msgstr "Annuler la réponse"
@@ -25860,6 +25954,10 @@ msgstr "La génération a été arrêtée en raison de la détection d'une viola
 #: app/utils/leave-survey.ts
 msgid "無断転載・なりすまし"
 msgstr "Republication ou usurpation d'identité"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictorsでできること"
+msgstr "Ce que vous pouvez faire sur Aipictors"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "作りたいイラストを日本語で書いてください（例: 桜の下で笑う女の子、やわらかい光）"
@@ -30366,6 +30464,10 @@ msgstr "Par j'aime"
 msgid "プレミアムコイン規約・前払式支払手段に関する表示"
 msgstr "Politique des pièces premium et avis sur les instruments de paiement prépayés"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictorsは無料で使えますか？"
+msgstr "Aipictors est-il gratuit ?"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgctxt "Image"
 msgid "挿絵"
@@ -30752,6 +30854,10 @@ msgstr "Pas assez de pièces premium achetées"
 #: app/components/login-dialog-content.tsx
 msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
 msgstr "Nouveau ici ? Utilisez les mêmes boutons : votre compte est créé automatiquement."
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "作品の投稿と閲覧"
+msgstr "Publication et consultation d'œuvres"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "かぶりでたまったかけらで景品と交換する"
@@ -32780,6 +32886,10 @@ msgstr "Visite au sanctuaire en yukata"
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "前の画像"
 msgstr "Image précédente"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "公式SNS・コミュニティ"
+msgstr "Réseaux sociaux officiels et communauté"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -36550,6 +36660,10 @@ msgstr "En attente d'acceptation (délai)"
 msgid "おまかせ（ランクの高いものから自動で出ます）。下から選ぶと、選んだ実績を選んだ順に出します"
 msgstr "Automatique (les rangs les plus élevés d'abord). Choisissez ci-dessous pour afficher vos succès dans l'ordre voulu."
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "運営情報"
+msgstr "Informations sur l'éditeur"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "1か月以上"
 msgstr "1+ mois"
@@ -36935,8 +37049,8 @@ msgid "児童の保護のため、年齢区分にかかわらず投稿・生成�
 msgstr "Pour protéger les enfants, la publication ou la génération de certains contenus est interdite, quelle que soit la classification."
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "当サービスはAIで生成されたイラストのコンテンツをテーマにコミュニケーション、創作活動するプラットフォームです。"
-msgstr "Ce service est une plateforme de communication et d'activités créatives centrée sur le contenu d'illustrations générées par l'IA."
+#~ msgid "当サービスはAIで生成されたイラストのコンテンツをテーマにコミュニケーション、創作活動するプラットフォームです。"
+#~ msgstr "Ce service est une plateforme de communication et d'activités créatives centrée sur le contenu d'illustrations générées par l'IA."
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "キーワード・タグで作品を検索"
@@ -37339,6 +37453,10 @@ msgstr "Déplacer/Pivoter"
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "毎日{dailyFreeCoins}フリーコイン（1日{dailyImages}枚まで）"
 msgstr "{dailyFreeCoins} pièces gratuites par jour (jusqu'à {dailyImages} images par jour)"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "生成情報の公開と参照"
+msgstr "Publication et consultation des détails de génération"
 
 #: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
 msgid "本文に差し込む画像"
@@ -37859,8 +37977,8 @@ msgstr "Ex.)\n"
 "- Pour mon icône X"
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。"
-msgstr "Géré par Aipictors Inc. Pour toute demande, veuillez nous contacter à l’adresse aipictors@gmail.com."
+#~ msgid "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。"
+#~ msgstr "Géré par Aipictors Inc. Pour toute demande, veuillez nous contacter à l’adresse aipictors@gmail.com."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-replies.tsx
 msgid "続きを見る（残り{rest}件）"
@@ -37946,6 +38064,7 @@ msgstr "L'œuvre reste publique. Aucune modification n'est nécessaire"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/legal-page-nav.tsx
+#: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
@@ -39350,6 +39469,10 @@ msgctxt "gacha-prize"
 msgid "葉の輪にゆれる、ふたつ並びのさくらんぼ"
 msgstr "Deux cerises côte à côte se balançant sur un anneau de feuilles"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。"
+msgstr "Gratuit dans sa version de base. La génération d'images est gratuite jusqu'à 10 images par jour."
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "小説"
@@ -39440,6 +39563,10 @@ msgstr "Blanc standard"
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "作品の種類"
 msgstr "Type d'œuvre"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "作品の年齢区分は全年齢・R15・R18があり、R18の作品は /r 以下のページに分かれています。投稿や閲覧は利用規約・ガイドラインのルールに従ってください。"
+msgstr "Les œuvres sont classées en tout public, R15 et R18, et les œuvres R18 se trouvent sur les pages sous /r. Veuillez respecter les conditions d'utilisation et les directives lors de la publication ou de la consultation."
 
 #: app/routes/($lang)._main.new.text/hooks/use-post-text-submit.ts
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
@@ -39936,6 +40063,10 @@ msgstr "Main gauche"
 msgid "この日が見送りでも別の日に回せます"
 msgstr "Peut être déplacé à une autre date"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "このサイトについて"
+msgstr "À propos de ce site"
+
 #: app/utils/work/to-access-type-text.ts
 msgid "公開(新着無)"
 msgstr "Public (Non listé dans les nouveautés)"
@@ -40149,6 +40280,10 @@ msgstr "Précédente"
 msgctxt "meta"
 msgid "リリース情報"
 msgstr "Informations de version"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "有料プラン「Aipictors+」は、ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円です。1回4枚・1日最大200枚まで生成できます。"
+msgstr "L'offre payante Aipictors+ propose les tarifs suivants : Lite à 480 ¥ par mois, Standard à 1 980 ¥ par mois et Premium à 3 980 ¥ par mois. Vous pouvez générer 4 images par essai et jusqu'à 200 images par jour."
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "（非表示）"
@@ -40762,6 +40897,10 @@ msgstr "Échec du chargement du fichier vidéo"
 msgid "FBX（ZIP）"
 msgstr "FBX (ZIP)"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "画像から動画を作れます。できた動画は作品として投稿できます。"
+msgstr "Créez des vidéos à partir d'images. Les vidéos ainsi créées peuvent être publiées en tant qu'œuvres."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
 msgstr "Rechercher par titre, description ou prompt"
@@ -40885,6 +41024,10 @@ msgstr "Historique des commentaires"
 msgid "イエロー"
 msgstr "Jaune"
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "公開時期"
+msgstr "Date de lancement"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "この提案を採用しますか？"
 msgstr "Choisir cette œuvre ?"
@@ -40911,6 +41054,10 @@ msgstr "Règles de la communauté"
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "たたむ"
 msgstr "Réduire"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors+の詳細"
+msgstr "Détails d'Aipictors+"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "このモデルでは選択中の LoRA が効きません"
@@ -42296,6 +42443,10 @@ msgstr "C'est difficile à utiliser"
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "Des termes photographiques comme « natural light », « 35mm photo » et « shallow depth of field » ajoutent du réalisme."
 
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "タグ・ランキング・お題・企画"
+msgstr "Tags, classements, thèmes et événements"
+
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "元の画像と比べる"
 msgstr "Comparer avec l'original"
@@ -43375,6 +43526,10 @@ msgstr "Pictor-chan, créée par tous, pour tous"
 #: app/routes/($lang).posts.$post.reader/route.tsx
 msgid "「{title}」を開いています"
 msgstr "Ouverture de « {title} »"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "いいね・ブックマーク・フォロー・コメント・スタンプで交流できます。サイトは16言語に対応しています。"
+msgstr "Interagissez grâce aux j'aime, favoris, abonnés, commentaires et stickers. Le site prend en charge 16 langues."
 
 #: app/components/works-index/reading-works-config.ts
 msgid "コラムを読む"
@@ -46594,6 +46749,10 @@ msgstr "Génération programmée"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "このプロンプトを使う"
 msgstr "Utiliser ce prompt"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
+msgstr "Pour chaque œuvre, vous pouvez publier et consulter les informations de génération telles que le modèle, le prompt, le prompt négatif et la graine (seed)."
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

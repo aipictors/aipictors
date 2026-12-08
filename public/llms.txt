@@ -15,6 +15,7 @@
 ## よく使われるページ
 
 - [トップ](https://www.aipictors.com/): 新着・人気作品、おすすめタグ
+- [このサイトについて](https://www.aipictors.com/about): 概要・機能・料金・運営会社・よくある質問
 - [作品一覧](https://www.aipictors.com/posts): 2D / 2.5D / 3D（フォト）別の作品一覧
 - [タグ一覧](https://www.aipictors.com/tags): 人気のタグ。各タグのページは https://www.aipictors.com/tags/{タグ名}
 - [タグ検索](https://www.aipictors.com/search): タグで作品を検索

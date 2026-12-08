@@ -31,9 +31,31 @@ describe("About component tests", () => {
     setup()
     expect(
       screen.getByText(
-        "Aipictors株式会社が運営しております。お問い合わせは aipictors@gmail.com からお願い致します。",
+        "Aipictors株式会社が運営しています。お問い合わせは aipictors@gmail.com またはお問い合わせページからお願いします。",
       ),
     ).toBeInTheDocument()
+  })
+
+  it("should render the summary, features, pricing and FAQ", () => {
+    setup()
+    expect(
+      screen.getByText(/AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイト/),
+    ).toBeInTheDocument()
+    expect(screen.getByText("Aipictorsでできること")).toBeInTheDocument()
+    expect(screen.getByText("料金")).toBeInTheDocument()
+    expect(screen.getByText("よくある質問")).toBeInTheDocument()
+    expect(screen.getByText("Aipictors+の詳細").closest("a")?.getAttribute("href")).toBe("/plus")
+  })
+
+  it("should embed AboutPage and FAQPage JSON-LD", () => {
+    const { container } = setup()
+    const script = container.querySelector('script[type="application/ld+json"]')
+    expect(script).toBeTruthy()
+    const data = JSON.parse(script?.textContent ?? "[]")
+    const types = data.map((item: { "@type": string }) => item["@type"])
+    expect(types).toEqual(["AboutPage", "FAQPage"])
+    expect(data[0].mainEntity["@id"]).toBe("https://www.aipictors.com/#organization")
+    expect(data[1].mainEntity.length).toBe(5)
   })
 
   it("should contain links with correct destinations", () => {

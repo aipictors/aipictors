@@ -835,7 +835,7 @@ export const META: { [key: string]: MetaData } = {
     title: msg({ message: "このサイトについて", context: "meta" }),
     description: msg({
       message:
-        "This service is a platform for communication and creative activities centered on AI-generated illustrations",
+        "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。",
       context: "meta",
     }),
     isIndex: true,

@@ -54,6 +54,9 @@ export function createSiteJsonLd(lang: SupportedLocale) {
         "@id": `${siteUrl}/#organization`,
         name: "Aipictors",
         alternateName: "AIピクターズ",
+        legalName: "Aipictors株式会社",
+        foundingDate: "2022-11",
+        email: "aipictors@gmail.com",
         url: `${siteUrl}/`,
         logo: {
           "@type": "ImageObject",
