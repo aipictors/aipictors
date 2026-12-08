@@ -20303,6 +20303,11 @@ msgstr "विवरण"
 msgid "{feeCoinsText} コイン"
 msgstr "{feeCoinsText} कॉइन"
 
+#. placeholder {0}: props.status.nextBadge.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "次のバッジまで、あと{0}日"
+msgstr "अगले बैज तक {0} दिन"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントを作成しました"
 msgstr "इवेंट बन गया"
@@ -20703,7 +20708,9 @@ msgid "概要"
 msgstr "परिचय"
 
 #. placeholder {0}: Math.round(days / 30)
+#. placeholder {0}: badge.days / 30
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}か月"
 msgstr "{0} माह"
 
@@ -20886,6 +20893,10 @@ msgstr "मुझे कौन-सा मॉडल इस्तेमाल क�
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "建設的なフィードバック"
 msgstr "रचनात्मक फ़ीडबैक"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続の実績バッジ"
+msgstr "लॉयल्टी अचीवमेंट बैज"
 
 #. placeholder {0}: i18n._(styleName)
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -28832,8 +28843,8 @@ msgid "今月のモデル登録容量の上限です（{0} / {1}）"
 msgstr "इस महीने की मॉडल रजिस्ट्रेशन स्टोरेज लिमिट ({0} / {1})"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続バッジ・毎日のコイン +20%"
-msgstr "लॉयल्टी बैज・दैनिक कॉइन +20%"
+#~ msgid "継続バッジ・毎日のコイン +20%"
+#~ msgstr "लॉयल्टी बैज・दैनिक कॉइन +20%"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "シンプルに表示"
@@ -35826,6 +35837,10 @@ msgctxt "Share your achievement card"
 msgid "実績カードをシェア"
 msgstr "अपना उपलब्धि कार्ड शेयर करें"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +20%"
+msgstr "डेली कॉइन +20%"
+
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
 msgstr "आपका Discord लिंक और आपकी सपोर्ट पूछताछ (संपर्क ईमेल पते सहित)"
@@ -36255,8 +36270,8 @@ msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉�
 msgstr "संदेश में ऐसे शब्द हैं जो भेजे नहीं जा सकते (लिंक, प्रचार, कठोर शब्द, संपर्क जानकारी आदि)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "9 दिसंबर 2026 के अपडेट से, इसकी गणना आपके सशुल्क प्लान को लगातार जारी रखने की अवधि के आधार पर की जाती है (ट्रायल अवधि शामिल नहीं है)। यदि आप सब्सक्रिप्शन रद्द करते हैं, तो अवधि रीसेट हो जाएगी, लेकिन 1 महीने के ब्रेक के दौरान यह अवधि बनी रहेगी।"
+#~ msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "9 दिसंबर 2026 के अपडेट से, इसकी गणना आपके सशुल्क प्लान को लगातार जारी रखने की अवधि के आधार पर की जाती है (ट्रायल अवधि शामिल नहीं है)। यदि आप सब्सक्रिप्शन रद्द करते हैं, तो अवधि रीसेट हो जाएगी, लेकिन 1 महीने के ब्रेक के दौरान यह अवधि बनी रहेगी।"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"
@@ -40598,6 +40613,10 @@ msgstr "रोक हटाएँ (मेरा प्लान जारी र
 msgid "作品を投稿してみる"
 msgstr "अपनी कृति पोस्ट करें"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
+msgstr "आपके स्ट्रैक के साथ रैंक बढ़ती है और आपकी प्रोफ़ाइल उपलब्धियों में दिखाई देती है"
+
 #: app/routes/($lang).settings.blocked.users/route.tsx
 #~ msgid "ブロックしているユーザ"
 #~ msgstr "ब्लॉक किए गए यूज़र"
@@ -44387,8 +44406,10 @@ msgstr "जनरेशन जानकारी"
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "यहाँ टेक्स्ट लिखें।"
 
+#. placeholder {0}: badge.days / 365
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}年"
 msgstr "{0} साल"
 
@@ -47881,6 +47902,10 @@ msgstr "आप कहाँ जा रहे हैं?"
 msgctxt "Official events"
 msgid "企画・コンテスト一覧"
 msgstr "आधिकारिक इवेंट्स"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "यह आपके पेड प्लान सब्सक्रिप्शन की अवधि को गिनता है (मौजूदा सब्सक्राइबर्स के लिए, इसमें आपकी पुरानी स्ट्रैक भी शामिल है; ट्रायल अवधि शामिल नहीं है)। कैंसिल करने पर आपकी स्ट्रैक रीसेट हो जाएगी, लेकिन एक महीने के पॉज से आपकी प्रोग्रेस बनी रहेगी।"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "② 場面"

@@ -20305,6 +20305,11 @@ msgstr "Mô tả"
 msgid "{feeCoinsText} コイン"
 msgstr "{feeCoinsText} xu"
 
+#. placeholder {0}: props.status.nextBadge.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "次のバッジまで、あと{0}日"
+msgstr "Còn {0} ngày nữa đến huy hiệu tiếp theo"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントを作成しました"
 msgstr "Đã tạo sự kiện"
@@ -20705,7 +20710,9 @@ msgid "概要"
 msgstr "Tổng quan"
 
 #. placeholder {0}: Math.round(days / 30)
+#. placeholder {0}: badge.days / 30
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}か月"
 msgstr "{0} tháng"
 
@@ -20888,6 +20895,10 @@ msgstr "Nên dùng mô hình nào?"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "建設的なフィードバック"
 msgstr "Phản hồi mang tính xây dựng"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続の実績バッジ"
+msgstr "Huy hiệu thành tích liên tục"
 
 #. placeholder {0}: i18n._(styleName)
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -28834,8 +28845,8 @@ msgid "今月のモデル登録容量の上限です（{0} / {1}）"
 msgstr "Giới hạn dung lượng đăng ký mô hình tháng này ({0} / {1})"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続バッジ・毎日のコイン +20%"
-msgstr "Huy hiệu duy trì / Xu hàng ngày +20%"
+#~ msgid "継続バッジ・毎日のコイン +20%"
+#~ msgstr "Huy hiệu duy trì / Xu hàng ngày +20%"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "シンプルに表示"
@@ -35828,6 +35839,10 @@ msgctxt "Share your achievement card"
 msgid "実績カードをシェア"
 msgstr "Chia sẻ thẻ thành tích của bạn"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +20%"
+msgstr "Xu hàng ngày +20%"
+
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
 msgstr "Liên kết Discord và lịch sử yêu cầu hỗ trợ của bạn (bao gồm địa chỉ email liên hệ)"
@@ -36257,8 +36272,8 @@ msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉�
 msgstr "Lời nhắn có nội dung không thể gửi (liên kết, quảng cáo, từ ngữ nặng nề, thông tin liên hệ, v.v.)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "Kể từ bản cập nhật ngày 9 tháng 12 năm 2026, thời gian được tính dựa trên thời hạn bạn duy trì gói trả phí (không bao gồm thời gian dùng thử). Nếu hủy gói, thời gian sẽ được đặt lại, nhưng nếu bạn tạm dừng trong một tháng, thời gian đó vẫn sẽ được giữ nguyên."
+#~ msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "Kể từ bản cập nhật ngày 9 tháng 12 năm 2026, thời gian được tính dựa trên thời hạn bạn duy trì gói trả phí (không bao gồm thời gian dùng thử). Nếu hủy gói, thời gian sẽ được đặt lại, nhưng nếu bạn tạm dừng trong một tháng, thời gian đó vẫn sẽ được giữ nguyên."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"
@@ -40600,6 +40615,10 @@ msgstr "Hủy tạm dừng (giữ nguyên gói)"
 msgid "作品を投稿してみる"
 msgstr "Thử đăng tác phẩm"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
+msgstr "Hạng của bạn sẽ tăng theo thời gian duy trì và hiển thị trong thành tích trên hồ sơ"
+
 #: app/routes/($lang).settings.blocked.users/route.tsx
 #~ msgid "ブロックしているユーザ"
 #~ msgstr "Người dùng đã chặn"
@@ -44389,8 +44408,10 @@ msgstr "Thông tin tạo"
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "Viết nội dung ở đây. Có thể dùng dấu cách toàn phần để thụt đầu dòng"
 
+#. placeholder {0}: badge.days / 365
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}年"
 msgstr "{0} năm"
 
@@ -47883,6 +47904,10 @@ msgstr "Bạn sẽ chuyển đến đâu?"
 msgctxt "Official events"
 msgid "企画・コンテスト一覧"
 msgstr "Danh sách sự kiện và cuộc thi"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "Số liệu này tính dựa trên thời gian bạn sử dụng gói trả phí (đối với người dùng hiện tại, thời gian này bao gồm cả thời gian đã duy trì trước đó; không tính thời gian dùng thử). Việc hủy gói sẽ đặt lại thời gian duy trì, nhưng nếu tạm dừng một tháng, bạn vẫn có thể giữ nguyên tiến độ."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "② 場面"

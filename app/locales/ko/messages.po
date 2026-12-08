@@ -20303,6 +20303,11 @@ msgstr "설명"
 msgid "{feeCoinsText} コイン"
 msgstr "{feeCoinsText}코인"
 
+#. placeholder {0}: props.status.nextBadge.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "次のバッジまで、あと{0}日"
+msgstr "다음 배지까지 {0}일 남았습니다"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントを作成しました"
 msgstr "이벤트를 만들었어요"
@@ -20703,7 +20708,9 @@ msgid "概要"
 msgstr "소개"
 
 #. placeholder {0}: Math.round(days / 30)
+#. placeholder {0}: badge.days / 30
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}か月"
 msgstr "{0}개월"
 
@@ -20886,6 +20893,10 @@ msgstr "어떤 모델을 써야 하나요?"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "建設的なフィードバック"
 msgstr "건설적인 피드백"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続の実績バッジ"
+msgstr "연속 이용 업적 배지"
 
 #. placeholder {0}: i18n._(styleName)
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -28832,8 +28843,8 @@ msgid "今月のモデル登録容量の上限です（{0} / {1}）"
 msgstr "이번 달 모델 등록 용량 한도예요({0} / {1})"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続バッジ・毎日のコイン +20%"
-msgstr "지속 배지・매일 코인 +20%"
+#~ msgid "継続バッジ・毎日のコイン +20%"
+#~ msgstr "지속 배지・매일 코인 +20%"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "シンプルに表示"
@@ -35826,6 +35837,10 @@ msgctxt "Share your achievement card"
 msgid "実績カードをシェア"
 msgstr "업적 카드 공유하기"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +20%"
+msgstr "매일 코인 +20%"
+
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
 msgstr "Discord 연동과 문의 기록 (연락용 이메일 주소 포함)"
@@ -36255,8 +36270,8 @@ msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉�
 msgstr "보낼 수 없는 내용(링크, 홍보, 거친 표현, 연락처 등)이 메시지에 포함되어 있어요"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "2026년 12월 9일 업데이트부터 유료 플랜을 유지한 기간으로 계산합니다(체험 기간은 포함하지 않습니다). 해지하면 기간이 초기화되지만, 1개월 일시 정지하는 경우에는 기간이 그대로 유지됩니다."
+#~ msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "2026년 12월 9일 업데이트부터 유료 플랜을 유지한 기간으로 계산합니다(체험 기간은 포함하지 않습니다). 해지하면 기간이 초기화되지만, 1개월 일시 정지하는 경우에는 기간이 그대로 유지됩니다."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"
@@ -40598,6 +40613,10 @@ msgstr "일시 중지 취소(플랜 유지)"
 msgid "作品を投稿してみる"
 msgstr "작품 게시해 보기"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
+msgstr "이용 기간에 따라 랭크가 오르며 프로필의 업적에 표시됩니다"
+
 #: app/routes/($lang).settings.blocked.users/route.tsx
 #~ msgid "ブロックしているユーザ"
 #~ msgstr "차단한 사용자"
@@ -44387,8 +44406,10 @@ msgstr "생성 정보"
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "여기에 본문을 써 주세요. 들여쓰기는 전각 공백으로 할 수 있어요"
 
+#. placeholder {0}: badge.days / 365
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}年"
 msgstr "{0}년"
 
@@ -47881,6 +47902,10 @@ msgstr "어디로 옮기시나요?"
 msgctxt "Official events"
 msgid "企画・コンテスト一覧"
 msgstr "기획/콘테스트 목록"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "유료 플랜을 지속한 기간으로 계산합니다(현재 이용 중인 분은 지금까지의 지속 기간도 포함됩니다. 체험 기간은 포함하지 않습니다). 해지하면 기간이 초기화되지만, 1개월 휴식은 기간이 그대로 유지됩니다."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "② 場面"
