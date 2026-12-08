@@ -1,13 +1,7 @@
-import type { I18n } from "@lingui/core"
-import { getStudioTaskScene } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
-import {
-  buildGenerationRecipe,
-  type GenerationRecipe,
-} from "~/routes/($lang).generation._index/utils/generation-recipe"
-import { msg } from "@lingui/core/macro"
-import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
-import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
+import type { I18n } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { useCallback, useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -26,6 +20,7 @@ import { useCachedImageGenerationResult } from "~/routes/($lang).generation._ind
 import { useCachedImageGenerationTask } from "~/routes/($lang).generation._index/hooks/use-cached-image-generation-task"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { viewerProtectedImageGenerationResultsQuery } from "~/routes/($lang).generation._index/hooks/use-protected-generation-results"
 import type { GenerationParameters } from "~/routes/($lang).generation._index/types/generation-parameters"
 import {
   type GenerationSize,
@@ -33,7 +28,13 @@ import {
   toTaskSizeType,
 } from "~/routes/($lang).generation._index/types/generation-size"
 import { downloadImageFile } from "~/routes/($lang).generation._index/utils/download-image-file"
+import {
+  buildGenerationRecipe,
+  type GenerationRecipe,
+} from "~/routes/($lang).generation._index/utils/generation-recipe"
 import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
+import { getStudioTaskScene } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { toJstFileTimestamp } from "~/utils/to-jst-file-timestamp"
 
 type Props = {
@@ -284,6 +285,8 @@ export function GenerationTaskSheetView(props: Props) {
 
   const [protectTask, { loading: isProtectedLoading }] = useMutation(
     updateProtectedImageGenerationResultMutation,
+    // 保護した画像の一覧（枚数・印・メモ欄）を取り直す
+    { refetchQueries: [viewerProtectedImageGenerationResultsQuery] },
   )
 
   const toggleProtectedImage = async () => {

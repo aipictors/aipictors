@@ -1,10 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
-import { LockKeyholeIcon } from "lucide-react"
+import { LockKeyholeIcon, StickyNoteIcon } from "lucide-react"
 import { cn } from "~/lib/utils"
 
 type Props = {
   /** サムネイルが小さいときはアイコンだけ */
   isCompact: boolean
+  /** メモを付けているときはメモの印も出す */
+  hasMemo?: boolean
 }
 
 /**
@@ -25,6 +27,9 @@ export function GenerationProtectedBadge(props: Props) {
     >
       <LockKeyholeIcon className="size-3 shrink-0" />
       {!props.isCompact && label}
+      {props.hasMemo && (
+        <StickyNoteIcon aria-label={t`メモあり`} className="size-3 shrink-0" />
+      )}
     </span>
   )
 }

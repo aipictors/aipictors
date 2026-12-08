@@ -15076,6 +15076,10 @@ msgstr "Khi tham gia gói, mọi xu miễn phí nhận được từ thành tíc
 msgid "モデルを選ぶ"
 msgstr "Chọn mô hình"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "Đang xử lý"
@@ -18429,6 +18433,10 @@ msgstr "Trước"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高解像度（1回1枚）"
 msgstr "Độ phân giải cao (1 ảnh mỗi lần)"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを消しました"
+msgstr ""
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25635,6 +25643,10 @@ msgstr "Vui lòng đăng tác phẩm tuân thủ nguyên tắc và điều kho�
 msgid "R18 お題"
 msgstr "Chủ đề R18"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "メモあり"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
 msgstr "Tông lạnh"
@@ -26476,6 +26488,10 @@ msgstr "Tôi có thể thanh toán ở cửa hàng tiện lợi không?"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
 msgid "生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください"
 msgstr "Không thể tải hình ảnh đã tạo. Vui lòng thử lại sau một lát hoặc giảm bớt số lượng ảnh."
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "保護した理由など（自分だけに表示）"
+msgstr ""
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38674,6 +38690,10 @@ msgstr "Camera máy tính thường dễ bị mờ, vì vậy nếu đang thực
 msgid "返信済み・もう一度返信する"
 msgstr "Đã trả lời · Trả lời lại"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存しました"
+msgstr ""
+
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
@@ -40512,6 +40532,10 @@ msgstr "Người cúi người"
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
 msgstr "Ngôi sao bạch kim trên bầu trời"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "例: 手の形がきれい・背景の参考にする"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42858,6 +42882,10 @@ msgstr "Cập nhật tên series, mô tả và giới hạn độ tuổi hiển 
 msgid "作品を作成"
 msgstr "Tạo tác phẩm"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
 msgstr "Huấn luyện LoRA miễn phí"
@@ -42967,6 +42995,7 @@ msgid "検索語を外す"
 msgstr "Xóa từ khóa tìm kiếm"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモ"
 msgstr "Ghi chú"
 

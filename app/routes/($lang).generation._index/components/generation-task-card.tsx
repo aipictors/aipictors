@@ -18,6 +18,7 @@ import {
   ReadOnlyGenerationResultCardTaskFragment,
 } from "~/routes/($lang).generation._index/components/generation-task-responsive-card"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
+import { useProtectedGenerationResults } from "~/routes/($lang).generation._index/hooks/use-protected-generation-results"
 import type { TaskContentPositionType } from "~/routes/($lang).generation._index/types/task-content-position-type"
 import { toRetentionState } from "~/routes/($lang).generation._index/utils/generation-retention"
 
@@ -49,6 +50,10 @@ type Props = {
  */
 export function GenerationTaskCard(props: Props) {
   const queryData = useGenerationQuery()
+  // 一覧の画面が取った保護済みの一覧を読むだけ（カードごとに取らない）
+  const { results: protectedResults } = useProtectedGenerationResults({
+    fetchPolicy: "cache-only",
+  })
   const isCompact = props.sizeType < 6
   // 保存期間（できあがった履歴だけ）。期限は今のプランで決まる
   const retention =
@@ -147,7 +152,12 @@ export function GenerationTaskCard(props: Props) {
         />
       )}
       {props.task.isProtected && props.task.status === "DONE" && (
-        <GenerationProtectedBadge isCompact={props.sizeType < 6} />
+        <GenerationProtectedBadge
+          isCompact={props.sizeType < 6}
+          hasMemo={protectedResults.some(
+            (result) => result.nanoid === props.task.nanoid && result.memo,
+          )}
+        />
       )}
       {props.postedWorkId && (
         <GenerationPostedBadge

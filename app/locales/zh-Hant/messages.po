@@ -15075,6 +15075,10 @@ msgstr "加入方案期間，達成成就獲得的免費金幣全部加倍"
 msgid "モデルを選ぶ"
 msgstr "選擇模型"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "工作中"
@@ -18427,6 +18431,10 @@ msgstr "上一頁"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高解像度（1回1枚）"
 msgstr "高解析度（每次 1 張）"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを消しました"
+msgstr ""
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25634,6 +25642,10 @@ msgstr "請發布符合守則與使用條款的作品。年齡分級設定錯誤
 msgid "R18 お題"
 msgstr "R18 主題"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "メモあり"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
 msgstr "冷色調"
@@ -26475,6 +26487,10 @@ msgstr "可以在便利商店付款嗎？"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
 msgid "生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください"
 msgstr "無法載入生成的圖片。請稍後再試，或減少選擇的圖片數量。"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "保護した理由など（自分だけに表示）"
+msgstr ""
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38673,6 +38689,10 @@ msgstr "電腦相機容易產生模糊影像，若您在電腦上操作，請改
 msgid "返信済み・もう一度返信する"
 msgstr "已回覆，再次回覆"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存しました"
+msgstr ""
+
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
@@ -40511,6 +40531,10 @@ msgstr "前傾者"
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
 msgstr "天穹的白金星"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "例: 手の形がきれい・背景の参考にする"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42857,6 +42881,10 @@ msgstr "更新系列名稱、說明與顯示分級。"
 msgid "作品を作成"
 msgstr "建立作品"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
 msgstr "免費 LoRA 訓練"
@@ -42966,6 +42994,7 @@ msgid "検索語を外す"
 msgstr "移除搜尋字詞"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモ"
 msgstr "備註"
 

@@ -2805,6 +2805,9 @@ type ImageGenerationResultNode implements Node {
 
   """背景を透過して生成した画像（履歴で市松模様の背景に重ねて見せる）"""
   isTransparentBackground: Boolean!
+
+  """本人が付けたメモ（保護した理由など）。本人以外には null"""
+  memo: String
   model: ImageGeneratorNode!
   modelHash: String
   nanoid: String
@@ -4311,6 +4314,9 @@ type Mutation {
 
   """画像生成のメモを変更する"""
   updateImageGenerationMemo(input: UpdateImageGenerationMemoInput!): ImageGenerationMemoNode!
+
+  """生成履歴の画像のメモを変更する（空で消す）"""
+  updateImageGenerationResultMemo(input: UpdateImageGenerationResultMemoInput!): ImageGenerationResultNode!
 
   """ログイン時間を更新する"""
   updateLoggedInAt: Boolean!
@@ -6600,6 +6606,12 @@ input UpdateImageGenerationMemoInput {
   title: String!
   vae: String!
   width: Int!
+}
+
+input UpdateImageGenerationResultMemoInput {
+  """メモ（200 文字まで。空で消す）"""
+  memo: String!
+  nanoid: String!
 }
 
 input UpdateNoteInput {

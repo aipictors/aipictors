@@ -15,6 +15,7 @@ import { GenerationTaskListActions } from "~/routes/($lang).generation._index/co
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
+import { useProtectedGenerationResults } from "~/routes/($lang).generation._index/hooks/use-protected-generation-results"
 import type { TaskContentPositionType } from "~/routes/($lang).generation._index/types/task-content-position-type"
 import type { TaskListThumbnailType } from "~/routes/($lang).generation._index/types/task-list-thumbnail-type"
 import { toRetentionLockedTaskIds } from "~/routes/($lang).generation._index/utils/generation-retention"
@@ -104,23 +105,13 @@ export function GenerationTaskListView(props: Props) {
   const queryData = useGenerationQuery()
   const { t } = useLingui()
 
-  // 保護している履歴（数と、選んだものが保護済みか）。上限は最大 100 枚なので 1 回で取れる
-  const { data: protectedData, refetch: protectedRefetch } = useQuery(
-    viewerProtectedImageGenerationResultsQuery,
-    {
-      skip: authContext.isLoading || authContext.isNotLoggedIn,
-      fetchPolicy: "cache-and-network",
-    },
-  )
-  const protectedTaskIds =
-    (protectedData?.viewer?.imageGenerationResults
-      .map((result) => result.nanoid)
-      .filter((id) => typeof id === "string") as string[]) ?? []
-  // aipictors-system の Pass.maxProtectedImageGenerationsCount と同じ（どのプランも 1 ページ分 = 56、プレミアムは 100）
-  const maxProtectedCount =
-    queryData.currentPass?.type === "PREMIUM"
-      ? config.passFeature.imageGenerationHistoriesCount.premium
-      : config.passFeature.imageGenerationHistoriesCount.free
+  // 保護している履歴（数と、選んだものが保護済みか）。プレミアムの 200 枚まで取る
+  const {
+    results: protectedResults,
+    refetch: protectedRefetch,
+    maxProtectedCount,
+  } = useProtectedGenerationResults()
+  const protectedTaskIds = protectedResults.map((result) => result.nanoid)
 
   const autoRefreshTimerRef = useRef<ReturnType<typeof setInterval> | null>(
     null,
@@ -487,16 +478,4 @@ export const viewerImageGenerationTasksQuery = graphql(
     }
   }`,
   [GenerationTaskListItemTaskFragment],
-)
-
-export const viewerProtectedImageGenerationResultsQuery = graphql(
-  `query ViewerProtectedImageGenerationResults {
-    viewer {
-      id
-      imageGenerationResults(offset: 0, limit: 120, where: { isProtected: true }) {
-        id
-        nanoid
-      }
-    }
-  }`,
 )

@@ -53,7 +53,7 @@ type Props = {
   retentionLockedTaskIds?: string[]
   /** いま保護している履歴の nanoid（まとめて保護・保護済みの絞り込みに使う） */
   protectedTaskIds?: string[]
-  /** 保護できる枚数（どのプランも 56、プレミアムは 100） */
+  /** 保護できる枚数（どのプランも 56、プレミアムは 200） */
   maxProtectedCount?: number
   /** まとめて保護・保護を外したあと */
   onProtectedChange?(): void

@@ -15076,6 +15076,10 @@ msgstr "Selama berlangganan paket, setiap pencapaian akan memberikan dua kali li
 msgid "モデルを選ぶ"
 msgstr "Pilih model"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "Sedang bekerja"
@@ -18429,6 +18433,10 @@ msgstr "Sebelumnya"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高解像度（1回1枚）"
 msgstr "Resolusi tinggi (1 per klik)"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを消しました"
+msgstr ""
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25635,6 +25643,10 @@ msgstr "Harap posting karya yang sesuai dengan pedoman dan ketentuan penggunaan.
 msgid "R18 お題"
 msgstr "Tema R18"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "メモあり"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
 msgstr "Warna dingin"
@@ -26476,6 +26488,10 @@ msgstr "Bisakah saya membayar di minimarket?"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
 msgid "生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください"
 msgstr "Gagal memuat gambar buatan. Silakan coba lagi beberapa saat, atau kurangi jumlah gambarnya."
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "保護した理由など（自分だけに表示）"
+msgstr ""
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38674,6 +38690,10 @@ msgstr "Kamera PC cenderung menghasilkan gambar yang buram, jadi gunakan foto ya
 msgid "返信済み・もう一度返信する"
 msgstr "Telah dibalas. Balas lagi"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存しました"
+msgstr ""
+
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
@@ -40512,6 +40532,10 @@ msgstr "Pihak membungkuk"
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
 msgstr "Bintang Platinum Langit"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "例: 手の形がきれい・背景の参考にする"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42858,6 +42882,10 @@ msgstr "Perbarui judul seri, deskripsi, dan rating yang ditampilkan."
 msgid "作品を作成"
 msgstr "Buat"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
 msgstr "Pelatihan LoRA gratis"
@@ -42967,6 +42995,7 @@ msgid "検索語を外す"
 msgstr "Hapus pencarian"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモ"
 msgstr "Catatan"
 

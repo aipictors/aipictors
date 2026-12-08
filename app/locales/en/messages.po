@@ -15082,6 +15082,10 @@ msgstr "While subscribed, every achievement gives twice the free coins"
 msgid "モデルを選ぶ"
 msgstr "Choose a model"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "Working"
@@ -18434,6 +18438,10 @@ msgstr "Prev"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高解像度（1回1枚）"
 msgstr "High resolution (1 per click)"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを消しました"
+msgstr ""
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25641,6 +25649,10 @@ msgstr "Please follow the guidelines and terms. Works with wrong age ratings or 
 msgid "R18 お題"
 msgstr "R18 themes"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "メモあり"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
 msgstr "Cool colors"
@@ -26482,6 +26494,10 @@ msgstr "Can I pay at a convenience store?"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
 msgid "生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください"
 msgstr "Couldn't load the generated images. Please try again in a moment, or select fewer images."
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "保護した理由など（自分だけに表示）"
+msgstr ""
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38680,6 +38696,10 @@ msgstr "PC cameras often produce blurry images. Please use a photo taken with yo
 msgid "返信済み・もう一度返信する"
 msgstr "Replied. Reply again"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存しました"
+msgstr ""
+
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
@@ -40518,6 +40538,10 @@ msgstr "Leaning forward"
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
 msgstr "Celestial Platinum Star"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "例: 手の形がきれい・背景の参考にする"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42864,6 +42888,10 @@ msgstr "Update the series title, description, and visible rating."
 msgid "作品を作成"
 msgstr "Create"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
 msgstr "Free LoRA training"
@@ -42973,6 +43001,7 @@ msgid "検索語を外す"
 msgstr "Clear search"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモ"
 msgstr "Notes"
 

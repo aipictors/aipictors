@@ -15076,6 +15076,10 @@ msgstr "Pendant que vous êtes abonné à une offre, les pièces gratuites obten
 msgid "モデルを選ぶ"
 msgstr "Choisir un modèle"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
 msgstr "Au travail"
@@ -18429,6 +18433,10 @@ msgstr "Précédent"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高解像度（1回1枚）"
 msgstr "Haute résolution (1 par clic)"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを消しました"
+msgstr ""
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25635,6 +25643,10 @@ msgstr "Veuillez publier des œuvres respectant les directives et les conditions
 msgid "R18 お題"
 msgstr "Thèmes R18"
 
+#: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
+msgid "メモあり"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
 msgstr "Couleurs froides"
@@ -26476,6 +26488,10 @@ msgstr "Puis-je payer dans une supérette ?"
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-generation-results.ts
 msgid "生成画像を読み込めませんでした。しばらくしてから、または枚数を減らしてお試しください"
 msgstr "Impossible de charger les images générées. Veuillez réessayer dans un moment, ou réduisez le nombre d'images."
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "保護した理由など（自分だけに表示）"
+msgstr ""
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38674,6 +38690,10 @@ msgstr "La caméra d'un ordinateur a tendance à produire des images floues ; si
 msgid "返信済み・もう一度返信する"
 msgstr "Répondu. Répondre à nouveau"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存しました"
+msgstr ""
+
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
 msgid "{0}pt 推す"
@@ -40512,6 +40532,10 @@ msgstr "Celui penché en avant"
 msgctxt "gacha-prize"
 msgid "天穹の白金星"
 msgstr "Étoile de platine céleste"
+
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "例: 手の形がきれい・背景の参考にする"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42858,6 +42882,10 @@ msgstr "Mettre à jour le titre de la série, la description et la classificatio
 msgid "作品を作成"
 msgstr "Créer"
 
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
+msgid "メモを保存できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
 msgstr "Entraînement de LoRA gratuit"
@@ -42967,6 +42995,7 @@ msgid "検索語を外す"
 msgstr "Effacer la recherche"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-button.tsx
+#: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモ"
 msgstr "Notes"
 

@@ -1,8 +1,3 @@
-import { GenerationRecipeButton } from "~/routes/($lang).generation._index/components/generation-recipe-button"
-import type { GenerationRecipe } from "~/routes/($lang).generation._index/utils/generation-recipe"
-import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
-import { GenerationCutoutCompare } from "~/routes/($lang).generation._index/components/generation-cutout-compare"
-import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
 import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import {
@@ -29,25 +24,31 @@ import { Skeleton } from "~/components/ui/skeleton"
 import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
 import { useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
-import {
-  isAipictorsImageUrl,
-  toVideoFromImagePath,
-} from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import { CopyButton } from "~/routes/($lang).generation._index/components/copy-button"
-import { GenerationSourceImages } from "~/routes/($lang).generation._index/components/generation-source-images"
+import { GenerationCutoutButton } from "~/routes/($lang).generation._index/components/generation-cutout-button"
+import { GenerationCutoutCompare } from "~/routes/($lang).generation._index/components/generation-cutout-compare"
 import { GenerationImageDialogButton } from "~/routes/($lang).generation._index/components/generation-image-dialog-button"
 import { GenerationMenuButton } from "~/routes/($lang).generation._index/components/generation-menu-button"
+import { GenerationRecipeButton } from "~/routes/($lang).generation._index/components/generation-recipe-button"
 import { GenerationReferenceDialog } from "~/routes/($lang).generation._index/components/generation-reference-dialog-button"
+import { GenerationResultMemo } from "~/routes/($lang).generation._index/components/generation-result-memo"
+import { GenerationSourceImages } from "~/routes/($lang).generation._index/components/generation-source-images"
 import { GenerationTaskContentImagePlaceHolder } from "~/routes/($lang).generation._index/components/generation-task-content-image-place-holder"
 import { GenerationTaskDeleteMemoConfirmDialog } from "~/routes/($lang).generation._index/components/generation-task-delete-memo-confirm-dialog"
 import { GenerationTaskPostConfirmDialog } from "~/routes/($lang).generation._index/components/generation-task-post-confirm-dialog"
+import { GenerationTransparencyFrame } from "~/routes/($lang).generation._index/components/generation-transparency-frame"
 import { GeminiImageModificationDialog } from "~/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog"
 import { GenerationTaskError } from "~/routes/($lang).generation._index/components/task-view/generation-task-error"
 import { StarRating } from "~/routes/($lang).generation._index/components/task-view/star-rating"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import type { GenerationParameters } from "~/routes/($lang).generation._index/types/generation-parameters"
 import type { GenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
+import type { GenerationRecipe } from "~/routes/($lang).generation._index/utils/generation-recipe"
 import { toPngParametersText } from "~/routes/($lang).generation._index/utils/png-generation-parameters"
+import {
+  isAipictorsImageUrl,
+  toVideoFromImagePath,
+} from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 import { toDateTimeText } from "~/utils/to-date-time-text"
 
@@ -467,6 +468,9 @@ export function GenerationTaskSheetViewContent(props: Props) {
                   isLoading={props.isProtectedLoading}
                 />
               </div>
+              {props.isProtected && props.task.nanoid && (
+                <GenerationResultMemo nanoid={props.task.nanoid} />
+              )}
               <div className="py-3">
                 <Separator />
               </div>
