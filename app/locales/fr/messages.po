@@ -1107,6 +1107,10 @@ msgstr "Vous pourrez publier une fois l'événement commencé."
 msgid "報酬を決めて募集"
 msgstr "Publier avec une récompense"
 
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "ポジティブ（描きたいもの）"
+msgstr "Positif (ce que vous voulez dessiner)"
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "片脚を上げて寝る"
 msgstr "Allongé avec une jambe levée"
@@ -1473,6 +1477,7 @@ msgid "挿絵を大きく表示"
 msgstr "Image"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
@@ -2710,6 +2715,7 @@ msgstr "Réouverture de l'écran d'inscription..."
 
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "決定"
@@ -3730,6 +3736,10 @@ msgstr "Si vous publiez les informations de génération, le nom du modèle, le 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "著作権を侵害しているおそれがあります"
 msgstr "Ceci pourrait enfreindre les droits d'auteur"
+
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "限定の枠が当たる"
+msgstr "Gagnez un cadre exclusif"
 
 #: app/components/user-models/user-model-report-dialog.tsx
 msgid "元のモデルの URL など、確認の手がかりがあれば書いてください"
@@ -6510,6 +6520,10 @@ msgstr "Classement hebdomadaire des thèmes de contenu sensible"
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
 msgstr "Nous vous informerons si votre œuvre a été modifiée selon les conditions ou nécessite une correction. Modifiez et cliquez sur « Actualiser », le rapport de correction sera envoyé automatiquement."
 
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "新しくできたことの紹介を閉じる"
+msgstr "Fermer la présentation des nouveautés"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "リクエスト規約"
 msgstr "Conditions des commandes"
@@ -7538,6 +7552,10 @@ msgstr "En quoi le résultat diffère-t-il de ce que vous vouliez créer ?"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "表示に戻す"
 msgstr "Afficher"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "生成のとき足す言葉"
+msgstr "Mots ajoutés lors de la génération"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "他シリーズ"
@@ -9001,6 +9019,10 @@ msgstr "En savoir plus sur les emplacements promotionnels"
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "LINE で送る"
 msgstr "Envoyer sur LINE"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "プロンプトの最後に自動で足します。別の物に見立てるときは書き換えるか、空にしてください"
+msgstr "Ajouté automatiquement à la fin du prompt. Si vous l'utilisez comme substitut pour autre chose, veuillez le réécrire ou le laisser vide."
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "シリーズを更新しました"
@@ -12242,6 +12264,10 @@ msgstr "Avancer"
 msgid "動画生成は準備中です"
 msgstr "La génération de vidéo arrive bientôt"
 
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "例: building, skyscraper"
+msgstr "Ex: building, skyscraper"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "シリーズを作る"
 msgstr "Créer une série"
@@ -12272,6 +12298,10 @@ msgstr "Chefs-d'œuvre passés"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
 msgstr "Échec de la création de la tâche de modification d'image"
+
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "例: worst quality, low quality, text, watermark"
+msgstr "Ex: worst quality, low quality, text, watermark"
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "身長 1.2m・約 2.4 万ポリゴン・人型のボーン入り"
@@ -12511,6 +12541,10 @@ msgstr "Publié avec un filigrane, avec l'autorisation du demandeur."
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！"
 msgstr "3. Publiez vos messages de la Saint-Valentin ou fan arts pour animer l'événement ensemble !"
+
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "例: masterpiece, best quality, 夕焼けの街、ジオラマ風"
+msgstr "Ex: masterpiece, best quality, ville au coucher du soleil, style diorama"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "区切り線"
@@ -15142,6 +15176,11 @@ msgstr "Je comprends que la suppression du compte est irréversible et que mes �
 msgctxt "About the generator"
 msgid "生成機能について"
 msgstr "À propos de la fonction de génération"
+
+#. placeholder {0}: item.name
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "{0}の代わりに足す言葉"
+msgstr "Mots ajoutés à la place de {0}"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調から写真のようなリアル調まで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -22505,6 +22544,10 @@ msgstr "Parcourez les illustrations IA par tags populaires et tendances sur Aipi
 msgid "モザイクが必要そうな所が見つかりました。押すとかかり、下のプレビューで確かめて鉛筆ボタンから直せます（範囲の追加・削除、種類、濃さ）。"
 msgstr "Des zones nécessitant potentiellement une mosaïque ont été détectées. Appuyez pour l’appliquer, vérifiez l’aperçu ci-dessous et corrigez avec l’icône crayon (ajouter/supprimer, type, intensité)."
 
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "この言葉を足さない"
+msgstr "Ne pas ajouter ces mots"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "ランキング形式を選択してください"
@@ -23022,6 +23065,7 @@ msgid "蒼氷の結晶陣"
 msgstr "Réseau de cristaux de glace bleue"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
@@ -23188,6 +23232,10 @@ msgstr "Ce modèle est privé. Vous seul pouvez l'utiliser pour la génération.
 msgid "投稿された作品は審査させていただき、各VTuber賞を授与させていただきます！運営で審査させていただき最優秀賞の作品には、1万円分のAmazonギフト券をプレゼントさせていただきます！"
 msgstr "Les œuvres soumises seront évaluées et un prix VTuber sera décerné pour chacune d'entre elles ! La meilleure œuvre choisie par l'équipe recevra une carte cadeau Amazon de 10 000 yens !"
 
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "3Dスタジオ"
+msgstr "Studio 3D"
+
 #: app/components/work/work-promotion.tsx
 msgid "ここにあなたの作品を宣伝"
 msgstr "Faites la promotion de votre œuvre ici"
@@ -23271,6 +23319,10 @@ msgstr "Vous pouvez placer jusqu'à {maxStudioPeople} personnes."
 #: app/components/user/follow-relation-view.tsx
 msgid "相互フォローで絞り込む"
 msgstr "Filtrer par abonnements mutuels"
+
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "押すと言葉を書き換えられます"
+msgstr "Appuyez pour réécrire les mots"
 
 #: app/config.ts
 msgctxt "meta"
@@ -23962,8 +24014,8 @@ msgid "表示列数"
 msgstr "Colonnes"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
-msgid "今はプロンプトの最後に足します"
-msgstr "Ajouté à la fin du prompt"
+#~ msgid "今はプロンプトの最後に足します"
+#~ msgstr "Ajouté à la fin du prompt"
 
 #. placeholder {0}: props.worksCount.toLocaleString()
 #. placeholder {1}: start.toLocaleString()
@@ -24356,6 +24408,10 @@ msgstr "Collectionner les succès"
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "お知らせはありません"
 msgstr "Aucune notification"
+
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "置いた人物・物・背景の言葉がここに並びます"
+msgstr "Les mots correspondant aux personnages, objets et arrière-plans placés s'affichent ici"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "クリエイターのプランからコインで作品を依頼。フリーかプレミアムのどちらか一方で払います（「プレミアムコインのみ」のプランもあります）。お断り・期限切れなら全額戻ります。"
@@ -25231,6 +25287,7 @@ msgstr "Grille carrée"
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "La liste complète de l'affichage normal (Tout public)"
 
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -25249,6 +25306,10 @@ msgstr "Ouvrir dans un nouvel onglet"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "クリエイター支援"
 msgstr "Soutien aux créateurs"
+
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "イラストが動く"
+msgstr "Les illustrations s'animent"
 
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "デフォルトのスタンプ"
@@ -26115,6 +26176,14 @@ msgstr "La génération a été arrêtée en raison de la détection d'une viola
 #: app/utils/leave-survey.ts
 msgid "無断転載・なりすまし"
 msgstr "Republication ou usurpation d'identité"
+
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "人形で構図づくり"
+msgstr "Créer des compositions avec des personnages"
+
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "みんなが楽しく使うために"
+msgstr "Pour que tout le monde puisse en profiter"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsでできること"
@@ -27834,6 +27903,10 @@ msgstr "Annuler la résiliation et conserver votre abonnement ?"
 msgid "真上"
 msgstr "Dessus"
 
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "生成のとき自動で足す言葉"
+msgstr "Mots ajoutés automatiquement lors de la génération"
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "{tagLabel}のAIイラスト・画像"
 msgstr "Illustrations et images IA de {tagLabel}"
@@ -28974,6 +29047,11 @@ msgstr "Livraison"
 msgid "はじまりの草原"
 msgstr "Prairie des débuts"
 
+#. placeholder {0}: item.name
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "{0}の言葉を足さない"
+msgstr "Ne pas ajouter les mots pour {0}"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品ずつです。"
 msgstr "Chaque personne peut promouvoir une œuvre tout public et une œuvre R18 à la fois."
@@ -29836,6 +29914,10 @@ msgstr "Si vous obtenez un prix que vous possédez déjà, il se transforme en f
 #: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
 msgid "シリーズがまだない場合は、マイページのシリーズ管理から追加できます。"
 msgstr "Si vous n'avez pas encore de série, vous pouvez en créer une depuis la gestion des séries sur votre page."
+
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "新しくできたこと"
+msgstr "Nouveautés"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "18歳以上の方向けに、埋もれてしまった作品を毎日選び直してご紹介します。いいねの多かった作品から、公開して30日以上たったものを選んでいます。"
@@ -37416,6 +37498,10 @@ msgstr "Reprendre le téléversement"
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "この履歴は参照画像付きリトライに未対応です。"
 msgstr "Cet historique ne peut pas être réessayé avec son image de référence."
+
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "ネガティブ（描きたくないもの）"
+msgstr "Négatif (ce que vous ne voulez pas dessiner)"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "背景にする写真"
@@ -45435,8 +45521,8 @@ msgid "運営の対応"
 msgstr "Modération"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
-msgid "全体の雰囲気・背景（例: 夕焼けの教室、やわらかい光）"
-msgstr "Atmosphère/arrière-plan (ex: classe au coucher du soleil, lumière douce)"
+#~ msgid "全体の雰囲気・背景（例: 夕焼けの教室、やわらかい光）"
+#~ msgstr "Atmosphère/arrière-plan (ex: classe au coucher du soleil, lumière douce)"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/components/home-footer.tsx
@@ -45869,6 +45955,10 @@ msgstr "Toutes les annonces"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "認証エラーが発生しました。ログインし直してください。"
 msgstr "Erreur d'authentification. Veuillez vous reconnecter."
+
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "閉じる（新しい機能が増えたらまた出ます）"
+msgstr "Fermer (réapparaîtra lors de l'ajout de nouvelles fonctionnalités)"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIによる作品の評価とコメントを受け取ります。評価の設定を選択してください。"
@@ -46745,6 +46835,10 @@ msgstr "Corriger avec mosaïque / dessin"
 msgid "再開できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Impossible de réactiver votre compte. Veuillez réessayer dans un instant."
 
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "3Dランゲーム"
+msgstr "Jeu de course 3D"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "素材"
 msgstr "Ressources"
@@ -46857,6 +46951,10 @@ msgstr "Gratuit pour toujours"
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "初期値に戻す"
 msgstr "Réinitialiser"
+
+#: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
+msgid "物を別の物に見立てるとき（冷蔵庫をビルに、など）は、押して言葉を書き換えるか × で外してください。人数・カメラの向き・光の言葉も自動で足します。"
+msgstr "Lorsque vous utilisez un objet comme substitut (par ex. un réfrigérateur pour un immeuble), appuyez pour réécrire le texte ou retirez-le avec ×. Les termes concernant le nombre de personnes, l'angle de caméra et l'éclairage sont également ajoutés automatiquement."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "モデレーター: 作品を非公開"
