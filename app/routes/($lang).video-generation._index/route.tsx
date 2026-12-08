@@ -5,12 +5,13 @@ import { SidebarProvider } from "~/components/sidebar-provider"
 import { META } from "~/config"
 import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
 import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
+import { VideoGenerationSeoSection } from "~/routes/($lang).video-generation._index/components/video-generation-seo-section"
 import { VideoGenerationPage } from "~/routes/($lang).video-generation._index/components/video-generation-page"
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
   return createMeta(
-    { ...META.VIDEO_GENERATION, isIndex: false },
+    META.VIDEO_GENERATION,
     undefined,
     props.params.lang,
   )
@@ -40,6 +41,7 @@ export default function VideoGenerationRoute() {
           <GenerationModeSwitch current="video" isCompact />
         </div>
         <VideoGenerationPage />
+        <VideoGenerationSeoSection />
       </div>
       <AppMobileTabBar />
     </SidebarProvider>

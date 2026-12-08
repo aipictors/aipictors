@@ -23,6 +23,8 @@
 - [お題](https://www.aipictors.com/themes): 毎日のお題と参加作品
 - [モデル](https://www.aipictors.com/models): 公式モデルとみんなのモデル（LoRA・チェックポイント）。詳細は https://www.aipictors.com/models/u/{id}
 - [画像生成](https://www.aipictors.com/generation): ブラウザで使える画像生成
+- [AI動画生成](https://www.aipictors.com/video-generation): 画像や文章から音つきの動画を作る。日本語のプロンプトでOK、毎月の無料枠あり（英語: https://www.aipictors.com/en/video-generation）
+- [プロンプトまとめ](https://www.aipictors.com/prompts): 作品のプロンプトをモデル・タグ別に探す
 - [R18 画像生成](https://www.aipictors.com/generation/nsfw): 18歳以上向け。R18 対応モデルでのエロ画像・成人向けAIイラストの生成（英語: https://www.aipictors.com/en/generation/nsfw）
 - [お知らせ](https://www.aipictors.com/releases): 機能追加・変更のお知らせ
 - [ヘルプ](https://www.aipictors.com/help) / [ガイドライン](https://www.aipictors.com/guideline) / [利用規約](https://www.aipictors.com/terms) / [プライバシーポリシー](https://www.aipictors.com/privacy)

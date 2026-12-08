@@ -207,6 +207,10 @@ msgctxt "{0} stickers"
 msgid "{0}件"
 msgstr "{0}개"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "標準画質（720p）：1秒あたり20プレミアムコイン（5秒100・10秒200・15秒300）"
+msgstr "표준 화질(720p): 1초당 20 프리미엄 코인(5초 100·10초 200·15초 300)"
+
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
@@ -678,6 +682,10 @@ msgstr "코인으로 의뢰하기"
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "マンスリー入賞"
 msgstr "먼슬리 입상"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "画像がなくても、日本語の文章だけで動画を作れます。縦横比は16:9・3:2・4:3・1:1・3:4・2:3・9:16から選べます。"
+msgstr "이미지가 없어도 일본어 문장만으로 동영상을 만들 수 있어요. 화면 비율은 16:9·3:2·4:3·1:1·3:4·2:3·9:16 중에서 선택할 수 있어요."
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "画像から生成（img2img・部分修正）・AI画像修正"
@@ -1315,6 +1323,7 @@ msgstr "작품을 7일간 최상단 ‘추천 작품’에 PR 마크와 함께 �
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "料金"
 msgstr "요금"
 
@@ -2079,6 +2088,10 @@ msgstr "업로드한 모델 관리"
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ルーキー"
 msgstr "루키"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま作れます。"
+msgstr "사용할 수 있어요. 앱을 설치할 필요 없이 스마트폰이나 PC 브라우저에서 바로 만들 수 있어요."
 
 #: app/components/gallery-search-filters.tsx
 msgctxt "Age Rating"
@@ -2969,6 +2982,10 @@ msgctxt "Sort Order"
 msgid "並び順"
 msgstr "정렬 순서"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "音つき"
+msgstr "소리 포함"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "ログインして登録する{targetPlan}"
 msgstr "로그인하고 가입하기{targetPlan}"
@@ -3789,6 +3806,10 @@ msgstr "이 제안의 댓글 수가 한도에 도달했어요"
 msgid "採用"
 msgstr "채택"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "文章から動画"
+msgstr "텍스트에서 동영상"
+
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "タイトルから自動で入ります"
 msgstr "제목에서 자동으로 입력돼요"
@@ -4424,6 +4445,10 @@ msgstr "왼쪽 눈썹 각도 (화남 − 곤란함)"
 msgid "無料生成してみる！"
 msgstr "무료로 생성해 보기!"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "長さと画質を選ぶ"
+msgstr "길이 및 화질 선택"
+
 #: app/components/rating-illustrations.tsx
 msgid "ヘッダーで「R18」に切り替えたとき"
 msgstr "헤더에서 ‘R18’로 전환했을 때"
@@ -4866,6 +4891,10 @@ msgstr "4장을 한꺼번에 생성."
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "AI イラストの作り方ガイド"
 msgstr "AI 일러스트 제작 가이드"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "高画質（1080p）：1秒あたり120プレミアムコイン（5秒600・10秒1,200・15秒1,800）"
+msgstr "고화질(1080p): 1초당 120 프리미엄 코인(5초 600·10초 1,200·15초 1,800)"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "すべて消す"
@@ -6003,6 +6032,10 @@ msgstr "한정 프레임"
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "作品一覧や共有時に表示されるシリーズ名です。"
 msgstr "작품 목록과 시리즈를 공유할 때 표시되는 이름이에요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "画像から作るなら元の画像を選び、文章から作るなら作りたい動画の内容を書きます。"
+msgstr "이미지에서 만드는 경우 원본 이미지를 선택하고, 텍스트에서 만드는 경우 만들고 싶은 동영상의 내용을 작성합니다."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像URL"
@@ -7216,6 +7249,10 @@ msgctxt "prompt-keyword"
 msgid "猫"
 msgstr "고양이"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "そのまま作品として投稿"
+msgstr "작품으로 바로 게시"
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "フォト・実写風"
 msgstr "포토／실사풍"
@@ -7356,6 +7393,10 @@ msgstr "취소했습니다"
 #: app/components/model-library/model-library-dialog.tsx
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
 msgstr "공식 모델, 커뮤니티 모델, 내 모델 중에서 선택해 생성에 사용할 수 있어요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "5・10・15秒と、標準／高画質、縦横比を選びます。料金は生成ボタンの近くに表示されます。"
+msgstr "5초·10초·15초 중 하나와 표준/고화질, 종횡비를 선택합니다. 요금은 생성 버튼 근처에 표시됩니다."
 
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は運営によりキャンセルされました"
@@ -9015,6 +9056,7 @@ msgstr "이메일로 계속하기 (비밀번호 불필요)"
 #~ msgstr "R18 작품 보기 허용(만 18세 이상)"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "生成ボタンを押す"
 msgstr "생성 버튼 누르기"
 
@@ -10278,6 +10320,7 @@ msgstr "제목 변경"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "スマホでも使えますか？"
 msgstr "스마트폰에서도 쓸 수 있나요?"
 
@@ -10506,6 +10549,10 @@ msgstr "우선 생성·Nano Banana 2"
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "表示できるお知らせはありません"
 msgstr "표시할 공지사항이 없어요"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "長さは5秒・10秒・15秒。標準画質は720p、高画質は1080pです。"
+msgstr "길이는 5초·10초·15초입니다. 표준 화질은 720p, 고화질은 1080p입니다."
 
 #: app/utils/leave-survey.ts
 msgid "あてはまるものを選んでください"
@@ -10938,6 +10985,7 @@ msgid "フリーコイン {0} 枚"
 msgstr "무료 코인 {0}개"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "無料で使えますか？"
 msgstr "무료로 쓸 수 있나요?"
 
@@ -11658,6 +11706,10 @@ msgstr "재실행: {0}"
 #: app/routes/($lang)._main.invite/components/invite-guest-panel.tsx
 msgid "招待されています。登録するとフリーコイン{0}枚"
 msgstr "초대받았어요. 가입하면 무료 코인 {0}개"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "毎月の無料枠：ライト月3本・スタンダード月10本・プレミアム月25本（標準画質・5秒まで）"
+msgstr "매월 무료 제공량: Lite 월 3개·Standard 월 10개·Premium 월 25개(표준 화질·5초까지)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "質感が活きるテーマをタグごとに見られます"
@@ -12727,6 +12779,10 @@ msgstr "R18 시리즈"
 msgid "この内容で変更する"
 msgstr "플랜 변경"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "Aipictors で生成・投稿・アップロードした画像を動かします。動かしたい動きをプロンプトで指定できます。"
+msgstr "Aipictors에서 생성·게시·업로드한 이미지를 움직입니다. 원하는 움직임을 프롬프트로 지정할 수 있습니다."
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アプリで購入したプランは、ストアで解約してください"
 msgstr "앱에서 구매한 플랜은 스토어에서 해지해 주세요"
@@ -12989,6 +13045,10 @@ msgstr "작품을 찾을 수 없어요"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "画像から生成（元画像ベース）"
 msgstr "이미지로 생성(원본 이미지 기반)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "できあがる動画には音も入ります。"
+msgstr "완성된 동영상에는 소리도 포함됩니다."
 
 #: app/utils/create-meta.ts
 msgctxt "meta"
@@ -14116,6 +14176,10 @@ msgstr "최근 7일간 게시된 작품을 좋아요 순으로 보여 줘요(크
 msgid "推しランキングとは"
 msgstr "응원 랭킹이란?"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "Aipictors 動画生成"
+msgstr "Aipictors 동영상 생성"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "Negative Prompts"
 msgstr "Negative Prompts"
@@ -14266,6 +14330,10 @@ msgstr "반응하지 못했어요"
 msgctxt "prompt-keyword"
 msgid "バレンタインデー"
 msgstr "발렌타인데이"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "できた動画は履歴から Aipictors に作品として投稿できます。"
+msgstr "완성된 동영상은 기록에서 Aipictors에 작품으로 게시할 수 있습니다."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "プランを変更 →"
@@ -15552,9 +15620,9 @@ msgid "賢人"
 msgstr "현자"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "AI動画生成（画像から・文章から）"
-msgstr "AI 동영상 생성 (이미지로・문장으로)"
+#~ msgctxt "meta"
+#~ msgid "AI動画生成（画像から・文章から）"
+#~ msgstr "AI 동영상 생성 (이미지로・문장으로)"
 
 #: app/components/plan-upsell/member-limit-upsell.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
@@ -16437,6 +16505,10 @@ msgstr "가져오기가 완료되었어요"
 msgid "ログアウトしました。"
 msgstr "로그아웃했어요."
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "AI動画生成（画像から・文章から）"
+msgstr "AI 동영상 생성(이미지에서·텍스트에서)"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "晴れ"
@@ -16505,6 +16577,7 @@ msgstr "경로 무효화에 실패했습니다."
 msgid "AI画像修正"
 msgstr "AI 이미지 수정"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "払えるのはプレミアムコインだけです（日次のフリーコインは使えません）"
 msgstr "결제는 프리미엄 코인만 사용할 수 있어요 (일일 무료 코인은 사용할 수 없어요)"
@@ -17002,6 +17075,10 @@ msgstr "플랜이 {nextPassName}(으)로 변경되었어요. 지금은 결제되
 msgid "🏆 ランキングを見る"
 msgstr "🏆 랭킹 보기"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "画像や文章から、音つきのAI動画を作れるブラウザのサービス。日本語のプロンプトでOK、毎月の無料枠あり。"
+msgstr "이미지나 텍스트로 소리가 포함된 AI 동영상을 만들 수 있는 브라우저 서비스입니다. 일본어 프롬프트로 가능하며 매월 무료 제공량이 있습니다."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "変更された項目はありません"
@@ -17136,6 +17213,11 @@ msgstr "플랜을 만들면 마이페이지와 플랜 목록에 표시되고 의
 msgid "ブロック・ミュート、センシティブな画像のぼかし、匿名のいいねなど、気持ちよく使うための設定がそろっています。"
 msgstr "차단과 뮤트, 민감한 이미지 흐림, 익명 좋아요 등 편하게 이용하기 위한 설정이 있어요."
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgctxt "Works list"
+msgid "作品一覧"
+msgstr "작품 목록"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "受け付けられませんでした"
 msgstr "접수되지 않았습니다."
@@ -17154,6 +17236,11 @@ msgstr "이 이메일 주소는 다른 방법으로 등록되어 있어요. 이�
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "人気順"
 msgstr "인기순"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画生成｜画像から動画を無料で作れる（日本語OK）"
+msgstr "AI 동영상 생성 | 이미지로 동영상을 무료 제작(일본어 가능)"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。"
@@ -19144,6 +19231,18 @@ msgstr "일부 공개(URL을 아는 사용자에게만 공개)"
 msgid "お題やイベントのタグを付けて投稿するだけで参加"
 msgstr "주제나 이벤트 태그를 붙여 게시하면 참여 완료"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "5・10・15秒、標準／高画質"
+msgstr "5·10·15초, 표준/고화질"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "長さは5秒・10秒・15秒から選べます。標準画質（720p）は1秒あたり20コインで、5秒100・10秒200・15秒300プレミアムコインです。高画質（1080p）は1秒あたり120コインで、5秒600・10秒1,200・15秒1,800プレミアムコインです。"
+msgstr "길이는 5초·10초·15초 중에서 선택할 수 있습니다. 표준 화질(720p)은 1초당 20코인으로 5초 100·10초 200·15초 300 프리미엄 코인입니다. 고화질(1080p)은 1초당 120코인으로 5초 600·10초 1,200·15초 1,800 프리미엄 코인입니다."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "作った動画は、そのまま Aipictors に作品として投稿できます。利用規約により、投稿者は投稿する作品の権利を保持していることを保証し、第三者の著作権を侵害しないようにする必要があります。他人の画像や、権利のあるキャラクターを無断で動画にすることはできません。商用で使うときは、利用規約を確認してください。"
+msgstr "만든 동영상은 그대로 Aipictors에 작품으로 게시할 수 있습니다. 이용 약관에 따라 게시자는 자신이 게시하는 작품의 권리를 보유하고 있음을 보장해야 하며, 제3자의 저작권을 침해하지 않아야 합니다. 다른 사람의 이미지나 권리가 있는 캐릭터를 무단으로 동영상으로 만들 수 없습니다. 상업적으로 이용할 때는 이용 약관을 확인해 주세요."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 msgid "公開モード"
 msgstr "공개 모드"
@@ -19307,6 +19406,10 @@ msgstr "이 크리에이터는 크리에이터 보상에 참여하고 있어요"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "プレミアムコインをここで購入できます。書いた内容は保存されるので、購入から戻ったらそのまま依頼できます。"
 msgstr "여기서 프리미엄 코인을 구매할 수 있어요. 작성한 내용은 저장되므로 구매 후 돌아오면 바로 의뢰할 수 있어요."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "Aipictors の動画生成は、画像や文章から音つきのAI動画を作れる、ブラウザだけで使えるサービスです。日本語のプロンプトで指示でき、プランの毎月の無料枠で画像から動画を無料で作れます。できた動画はそのまま Aipictors に作品として投稿できます。"
+msgstr "Aipictors 동영상 생성은 이미지나 텍스트에서 소리가 포함된 AI 동영상을 만들 수 있는 브라우저 전용 서비스입니다. 일본어 프롬프트로 지시할 수 있으며 플랜의 매월 무료 제공량으로 이미지에서 동영상을 무료로 만들 수 있습니다. 완성된 동영상은 그대로 Aipictors에 작품으로 게시할 수 있습니다."
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
@@ -19698,6 +19801,7 @@ msgid "消す"
 msgstr "지우기"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "使い方（3ステップ）"
 msgstr "사용 방법(3단계)"
 
@@ -19786,6 +19890,10 @@ msgstr "뮤트한 사용자의 댓글이에요"
 #: app/components/model-library/model-library.tsx
 msgid "R-18 も表示"
 msgstr "R18도 표시"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "順番に生成され、できあがると履歴に並びます。気に入った動画は作品として投稿できます。"
+msgstr "순서대로 생성되며 완성되면 기록에 나열됩니다. 마음에 드는 동영상은 작품으로 게시할 수 있습니다."
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "自動の判定なので、見間違えることがあります。自分でかけ済みなら、そのままで大丈夫です。"
@@ -21337,6 +21445,10 @@ msgctxt "meta"
 msgid "Information based on the Specified Commercial Transaction Law"
 msgstr "특정 상거래법에 따른 표기"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "プロンプトまとめ"
+msgstr "프롬프트 모음"
+
 #. placeholder {0}: props.remaining
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案する（あと {0} 件）"
@@ -21380,6 +21492,10 @@ msgstr "이어서 쓰기"
 #: app/components/trial-terms.tsx
 msgid "カードの登録が必要です（今日は請求されません）。{days}日後から ¥{price}/月（税込）{usd}で自動更新。解約はプランのページからいつでもできます。"
 msgstr "카드 등록이 필요합니다(오늘은 청구되지 않습니다). {days}일 후부터 ¥{price}/월(세금 포함) {usd}로 자동 갱신됩니다. 해지는 플랜 페이지에서 언제든지 할 수 있습니다."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "日本語のプロンプトで作れますか？"
+msgstr "일본어 프롬프트로 만들 수 있나요?"
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "まだ公開されたものがありません"
@@ -22872,6 +22988,7 @@ msgstr "푸른 얼음의 결정진"
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "動画生成"
 msgstr "동영상 생성"
 
@@ -26021,6 +26138,10 @@ msgstr "응원 & 수익"
 msgid "画像を差し替えました"
 msgstr "이미지를 교체했어요"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "画像を選ぶか、文章を書く"
+msgstr "이미지 선택 또는 텍스트 작성"
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgctxt "Keep creating with Lite"
 msgid "ライトで続ける"
@@ -27930,6 +28051,10 @@ msgstr "프롬프트를 크게 편집해요"
 msgid "反応は通知でお知らせ"
 msgstr "반응은 알림으로 알려 줘요"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "R18（成人向け）の動画も作れますか？"
+msgstr "R18(성인용) 동영상도 만들 수 있나요?"
+
 #: app/lib/requests-api.ts
 msgid "納品する画像を選んでください"
 msgstr "납품할 이미지를 선택해 주세요"
@@ -28484,6 +28609,10 @@ msgstr "일부 중단"
 msgctxt "Added"
 msgid "追加"
 msgstr "추가일"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "作った動画の権利や商用利用はどうなりますか？"
+msgstr "만든 동영상의 권리나 상업적 이용은 어떻게 되나요?"
 
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "¥{price}/月（税込）{usd}・いつでも解約OK"
@@ -29399,6 +29528,10 @@ msgstr "개인정보 무단 공개"
 msgid "{unit} 枚増やす"
 msgstr "{unit}개 늘리기"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "プランに入っている方は、毎月の無料枠で標準画質・5秒までの動画を作れます（ライト月3本・スタンダード月10本・プレミアム月25本）。無料枠を使い切ったあとや、無料枠の対象外の長さ・高画質は、プレミアムコインで作れます（日次のフリーコインは使えません）。"
+msgstr "플랜 이용자분은 매월 무료 제공량으로 표준 화질·5초까지의 동영상을 만들 수 있습니다(Lite 월 3개·Standard 월 10개·Premium 월 25개). 무료 제공량을 다 소진한 후이거나 무료 제공량 대상 외의 길이 및 고화질은 프리미엄 코인으로 만들 수 있습니다(일일 무료 코인은 사용할 수 없습니다)."
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "脚を抱える"
 msgstr "다리를 감싸 안음"
@@ -29536,6 +29669,7 @@ msgid "リアルな作風の性的な表現で、制服・ランドセルなど�
 msgstr "사실적인 화풍의 성적인 표현으로, 교복·란도셀 등 학생 복장이나 소지품, 학교 배경 등을 포함하는 것"
 
 #: app/routes/($lang)._main._index/components/reference-generation-button.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "参照生成"
 msgstr "참조 생성"
 
@@ -30785,6 +30919,10 @@ msgstr "Aipictors 업적 {unlockedCount}/{totalCount} 달성! 업적 레벨 Lv.{
 msgid "前夜祭を見る"
 msgstr "전야제 보기"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "投稿された動画作品の画像・プロンプト・設定を引き継いで、同じ条件で作り直せます。"
+msgstr "게시된 동영상 작품의 이미지·프롬프트·설정을 이어받아 동일한 조건으로 다시 만들 수 있습니다."
+
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "・二次創作をしてよいかは権利者が決めます。ガイドラインを確認して従うのは投稿者の責任です。"
 msgstr "- 2차 창작 허용 여부는 권리자가 결정해요. 가이드라인을 확인하고 따르는 것은 게시자의 책임이에요."
@@ -31223,6 +31361,11 @@ msgstr "모두 보기({letterCount}건)"
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縦書き"
 msgstr "세로쓰기"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "画像や文章から、音つきのAI動画を作れます。日本語のプロンプトでOK、毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+msgstr "이미지나 텍스트에서 소리가 포함된 AI 동영상을 만들 수 있습니다. 일본어 프롬프트로 가능하며 매월 무료 제공량이 있습니다. 완성된 동영상은 그대로 작품으로 게시할 수 있습니다."
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -36135,6 +36278,7 @@ msgid "本プランに関し、規約違反に反する行為又は該当する�
 msgstr "이 플랜과 관련해 약관 위반 또는 위반 우려가 있는 행위가 확인되면 혜택이 정지될 수 있어요. AI 일러스트 생성에서 약관 위반이 발견되면 AI 일러스트 생성 기능이 정지될 수 있어요. 자세한 내용은 서비스 이용약관("
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "できること"
 msgstr "할 수 있는 것"
 
@@ -36214,6 +36358,10 @@ msgstr "작품의 비공개 사유나 수정 요청을 입력해 주세요"
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "年齢を選んでください"
 msgstr "나이를 선택해 주세요"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "プランの毎月の無料枠（標準画質・5秒まで）。それ以外はプレミアムコイン払い"
+msgstr "플랜의 매월 무료 제공량(표준 화질·5초까지). 그 외에는 프리미엄 코인 결제"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "税込・いつでも解約できます"
@@ -36302,6 +36450,10 @@ msgstr "다음 이벤트"
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
 msgstr "이 작품은 게시자가 Aipictors의 생성 기록에서 게시한 작품입니다. 당시 생성한 구성(모델, 프롬프트, 네거티브 프롬프트, 크기, Seed, 샘플러 등의 설정)이 저장되어 있어, 같은 구성 그대로 생성 화면을 열 수 있습니다."
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "AI画像生成"
+msgstr "AI 이미지 생성"
 
 #: app/utils/leave-survey.ts
 msgid "具体的に教えてください（足りない機能や、払える金額など）"
@@ -36566,6 +36718,10 @@ msgstr "URL에서 모델 추가"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品をホームに 7 日間大きく出す方法（プラン特典 / コイン）"
 msgstr "작품을 메인 페이지에 7일간 크게 노출하는 방법 (플랜 혜택 또는 코인)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "画像から動画"
+msgstr "이미지에서 동영상"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "年齢区分を R18 にして投稿する"
@@ -37575,6 +37731,10 @@ msgstr "연령 등급"
 msgid "立つ側"
 msgstr "서 있는 쪽"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "1本の動画はどのくらいの長さで、コインはいくつかかりますか？"
+msgstr "동영상 하나는 어느 정도 길이이며 코인은 얼마나 소모되나요?"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "フォロー・いいね・コメントなど、ほかの人からの操作も受け付けません"
 msgstr "팔로우, 좋아요, 댓글 등 다른 사람의 활동도 받지 않아요"
@@ -38077,6 +38237,7 @@ msgstr "작품은 계속 공개된 상태예요. 수정할 필요가 없어요"
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "よくある質問"
 msgstr "자주 묻는 질문"
 
@@ -40658,6 +40819,10 @@ msgstr "이미지를 불러오는 데 실패했어요"
 msgid "AIランキング"
 msgstr "AI 랭킹"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "あわせて使う："
+msgstr "함께 이용하기:"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "自動生成（タグ含む）"
 msgstr "자동 생성(태그 포함)"
@@ -40772,6 +40937,10 @@ msgstr "표시"
 #: app/routes/($lang)._main._index/components/follow-feed-notice.tsx
 msgid "フォローしたユーザーの新しい作品が、ここに新着順で表示されます"
 msgstr "팔로우한 사용자의 새 작품이 최신순으로 여기에 표시돼요"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "いいえ。動画生成は全年齢向けです。性的な内容のプロンプトや、全年齢向けでない画像からは作れません。"
+msgstr "아니요. 동영상 생성은 전체 이용가 전용입니다. 선정적인 내용의 프롬프트나 전체 이용가가 아닌 이미지로는 만들 수 없습니다."
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -42571,6 +42740,7 @@ msgstr "다시 오신 것을 환영해요! 처음이시라면, Aipictors에 오�
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "プランを見る"
 msgstr "플랜 보기"
 
@@ -46014,9 +46184,9 @@ msgid "モザイクのおすすめ"
 msgstr "모자이크 추천"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
-msgstr "이미지나 문장으로 소리가 들어간 AI 동영상을 만들 수 있어요. 매달 무료 이용권이 있어요. 완성한 동영상은 그대로 작품으로 게시할 수 있어요."
+#~ msgctxt "meta"
+#~ msgid "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。"
+#~ msgstr "이미지나 문장으로 소리가 들어간 AI 동영상을 만들 수 있어요. 매달 무료 이용권이 있어요. 완성한 동영상은 그대로 작품으로 게시할 수 있어요."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品する"
@@ -46160,6 +46330,10 @@ msgstr "18세 이상 사용자를 위해 {style} 화풍으로 게시 중인 R18 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"
 msgstr "추천 있음"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
+msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"
+msgstr "만들 수 있습니다. 일본어 텍스트로 움직이고 싶은 내용이나 분위기를 작성해 주세요. 이미지에서 만들 때는 움직이고 싶은 동작을 짧게 작성하면 잘 만들어집니다."
 
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 msgid "メニューの表示を切り替える"

@@ -1238,15 +1238,15 @@ export const META: { [key: string]: MetaData } = {
   },
   VIDEO_GENERATION: {
     title: msg({
-      message: "AI動画生成（画像から・文章から）",
+      message: "AI動画生成｜画像から動画を無料で作れる（日本語OK）",
       context: "meta",
     }),
     description: msg({
       message:
-        "画像や文章から、音つきのAI動画を作れます。毎月の無料枠あり。できた動画はそのまま作品として投稿できます。",
+        "画像や文章から、音つきのAI動画を作れます。日本語のプロンプトでOK、毎月の無料枠あり。できた動画はそのまま作品として投稿できます。",
       context: "meta",
     }),
-    isIndex: false,
+    isIndex: true,
   },
   STUDIO_SCENES: {
     title: msg({ message: "みんなの3Dシーン・ポーズ素材", context: "meta" }),

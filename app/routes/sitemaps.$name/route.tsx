@@ -61,6 +61,7 @@ const STATIC_PAGES: {
   { path: "/albums", changefreq: "daily", priority: 0.5 },
   { path: "/stickers", changefreq: "weekly", priority: 0.5 },
   { path: "/generation", changefreq: "weekly", priority: 0.7 },
+  { path: "/video-generation", changefreq: "weekly", priority: 0.7 },
   { path: "/generation/about", changefreq: "monthly", priority: 0.5 },
   { path: "/generation/nsfw", changefreq: "monthly", priority: 0.6 },
   { path: "/plus", changefreq: "monthly", priority: 0.4 },
