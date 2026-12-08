@@ -17,8 +17,8 @@ const GENRE_TAG_COUNT = 30
 
 /**
  * R18 の画像生成の紹介ページ（日本語「エロ画像 生成 AI」・英語「NSFW AI image generator」などで探す人の入口）
- * - 作例は scripts/nsfw-showcase/generate.ts が選んだ R18 作品の、全体を粗いモザイクにした縮小画像だけ（同梱の JSON）
- * - 年齢確認なしで開けるページなので、元の画像は出さない。元の作品へは /r/posts（年齢確認あり）へリンクする
+ * - 作例は Aipictors の生成機の R18 向けモデルで作った画像（イラスト調・リアル調）の、全体を粗いモザイクにした縮小画像だけ
+ *   （scripts/nsfw-showcase/generate.ts が作る同梱の JSON）。年齢確認なしで開けるページなので、元の画像は出さない
  * - 画面の表示時に API・D1 は読まない
  */
 export async function loader() {
@@ -48,7 +48,7 @@ export const meta: MetaFunction = (props) => [
       }),
       description: msg({
         message:
-          "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。",
+          "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からリアルな実写風まで、えっちな画像を作れます。実際に生成した作例を呪文つき・モザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。",
         context: "meta",
       }),
       isIndex: true,
