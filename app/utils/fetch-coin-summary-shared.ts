@@ -1,5 +1,16 @@
 const inFlight = new Map<string, Promise<Response>>()
 
+/**
+ * 同じタブでコインが増減したとき（推しを送ったなど）に window へ出すイベント。
+ * 開いたままの生成画面が受け取って残高を読み直す
+ */
+export const COINS_CHANGED_EVENT = "aipictors:coins-changed"
+
+export const notifyCoinsChanged = () => {
+  if (typeof window === "undefined") return
+  window.dispatchEvent(new Event(COINS_CHANGED_EVENT))
+}
+
 /** 推す相手の状態（/api/coins/summary?supportTo= のときだけ返る） */
 export type CoinSummarySupportTarget = {
   userId: string

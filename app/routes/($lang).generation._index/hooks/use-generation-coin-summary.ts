@@ -10,7 +10,17 @@ import {
   type CoinSummaryResponse,
   normalizeCoinSummary,
 } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
-import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
+import {
+  msUntilNextJstDayChange,
+  shouldRefreshCoinSummaryOnFocus,
+} from "~/routes/($lang).generation._index/utils/coin-summary-refresh-timing"
+import {
+  COINS_CHANGED_EVENT,
+  fetchCoinSummaryShared,
+} from "~/utils/fetch-coin-summary-shared"
+
+/** 最後に残高を読めた時刻（画面に戻ったときに読み直すかの判定に使う） */
+let lastCoinSummaryLoadedAt = 0
 
 /**
  * コインの残高を読む（本日の付与があればトーストで伝える）
@@ -38,6 +48,7 @@ export function useGenerationCoinSummary(props: { isLoggedIn: boolean }) {
       throw new Error(json.error ?? "Failed to load coins")
     }
 
+    lastCoinSummaryLoadedAt = Date.now()
     setCoinSummary(normalizeCoinSummary(json.data))
 
     if (json.data.granted && !initialGrantToastShownRef.current) {
@@ -55,7 +66,8 @@ export function useGenerationCoinSummary(props: { isLoggedIn: boolean }) {
 }
 
 /**
- * 画面を開いたとき・生成を頼んだとき・結果が届いたときに残高を読み直す
+ * 画面を開いたとき・生成を頼んだとき・結果が届いたとき・画面に戻ったとき（別のタブで推しを送った・受け取ったなど）・
+ * 日付が変わったとき（毎日分の失効・付与）に残高を読み直す
  */
 export function useGenerationCoinSummaryRefresh(props: {
   isLoggedIn: boolean
@@ -118,6 +130,61 @@ export function useGenerationCoinSummaryRefresh(props: {
     window.addEventListener("generation:result-arrived", onResultArrived)
     return () => {
       window.removeEventListener("generation:result-arrived", onResultArrived)
+    }
+  }, [isLoggedIn])
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !isLoggedIn) {
+      return
+    }
+
+    const refresh = (reason: string) => {
+      loadCoinSummary().catch((error) => {
+        if (error instanceof Error) {
+          logWarn({
+            source: "GenerationSubmit",
+            message: `Failed to refresh coin summary (${reason})`,
+            details: { message: error.message },
+          })
+        }
+      })
+    }
+
+    // 生成画面を開いたまま別のタブ・ページで推しを送る・受け取ると、ボタンの残高が古いままになる
+    const onFocus = () => {
+      if (document.visibilityState === "hidden") return
+      if (
+        !shouldRefreshCoinSummaryOnFocus({
+          now: Date.now(),
+          lastLoadedAt: lastCoinSummaryLoadedAt,
+        })
+      ) {
+        return
+      }
+      refresh("focus")
+    }
+
+    // 開いたまま日付をまたぐと、失効した毎日分が残高に残って見える
+    let dayChangeTimer: ReturnType<typeof setTimeout> | null = null
+    const scheduleDayChange = () => {
+      dayChangeTimer = setTimeout(() => {
+        refresh("day-change")
+        scheduleDayChange()
+      }, msUntilNextJstDayChange(Date.now()))
+    }
+    scheduleDayChange()
+
+    // 同じタブで推しを送ったとき
+    const onCoinsChanged = () => refresh("coins-changed")
+
+    window.addEventListener("focus", onFocus)
+    document.addEventListener("visibilitychange", onFocus)
+    window.addEventListener(COINS_CHANGED_EVENT, onCoinsChanged)
+    return () => {
+      window.removeEventListener("focus", onFocus)
+      window.removeEventListener(COINS_CHANGED_EVENT, onCoinsChanged)
+      document.removeEventListener("visibilitychange", onFocus)
+      if (dayChangeTimer !== null) clearTimeout(dayChangeTimer)
     }
   }, [isLoggedIn])
 }

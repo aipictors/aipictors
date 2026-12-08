@@ -40,6 +40,7 @@ import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/
 import {
   type CoinSummarySupportTarget,
   fetchCoinSummaryShared,
+  notifyCoinsChanged,
 } from "~/utils/fetch-coin-summary-shared"
 import {
   SUPPORT_COIN_OPTIONS,
@@ -384,6 +385,7 @@ function SupportButtonContent({
       setCurrentPremiumCoinBalance((current) =>
         Math.max(0, current - breakdown.premiumCoinsUsed),
       )
+      notifyCoinsChanged()
 
       setSuccessThankYouMessage(resolvedThankYouMessage)
       setSuccessTotalPt(breakdown.totalPt)
