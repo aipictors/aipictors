@@ -123,7 +123,7 @@ export function PlusBatchDiscount() {
       </div>
 
       {/* 枚数ごとのコイン */}
-      <div className="mt-6 grid gap-3 md:grid-cols-[1fr_1fr]">
+      <div className="mt-6 grid items-start gap-3 md:grid-cols-[1fr_1fr]">
         <ul className="grid grid-cols-4 gap-2">
           {rows.map((row) => (
             <li
