@@ -107,6 +107,26 @@ export const GACHA_PRIZES: readonly GachaPrize[] = [
     "inPool": false
   },
   {
+    "id": "header:loyalty-rainbow",
+    "kind": "HEADER_FRAME",
+    "slug": "loyalty-rainbow",
+    "rarity": "UR",
+    "name": "継続の虹冠",
+    "description": "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠",
+    "imageUrl": "/header-frames/loyalty-rainbow.pc.webp",
+    "inPool": false
+  },
+  {
+    "id": "header:loyalty-star",
+    "kind": "HEADER_FRAME",
+    "slug": "loyalty-star",
+    "rarity": "UR",
+    "name": "継続の星冠",
+    "description": "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠",
+    "imageUrl": "/header-frames/loyalty-star.pc.webp",
+    "inPool": false
+  },
+  {
     "id": "icon:gacha-ur-kyubi",
     "kind": "ICON_FRAME",
     "slug": "gacha-ur-kyubi",

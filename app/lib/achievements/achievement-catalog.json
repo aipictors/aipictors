@@ -3780,6 +3780,24 @@
     "isHidden": false
   },
   {
+    "key": "plan-tenure-1460",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1460,
+    "isHidden": false
+  },
+  {
+    "key": "plan-tenure-1825",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1825,
+    "isHidden": false
+  },
+  {
     "key": "limited-anniversary-1st",
     "category": "SPECIAL",
     "series": "limited",

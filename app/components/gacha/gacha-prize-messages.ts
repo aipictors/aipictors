@@ -43,6 +43,14 @@ export const GACHA_PRIZE_MESSAGES: Record<
     name: msg({ message: "継続の金冠", context: "gacha-prize" }),
     description: msg({ message: "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠", context: "gacha-prize" }),
   },
+  "header:loyalty-rainbow": {
+    name: msg({ message: "継続の虹冠", context: "gacha-prize" }),
+    description: msg({ message: "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠", context: "gacha-prize" }),
+  },
+  "header:loyalty-star": {
+    name: msg({ message: "継続の星冠", context: "gacha-prize" }),
+    description: msg({ message: "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠", context: "gacha-prize" }),
+  },
   "icon:gacha-ur-kyubi": {
     name: msg({ message: "九尾の白狐", context: "gacha-prize" }),
     description: msg({ message: "虹に染まる九本の尾と狐耳、めぐる狐火", context: "gacha-prize" }),

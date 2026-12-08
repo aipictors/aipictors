@@ -500,6 +500,8 @@ const TENURE_STYLES: Record<number, TenureStyle> = {
   365: { rank: "LEGEND", period: "1 YEAR", face: ["#ffe4e6", "#e11d48"], rim: ["#fff6c4", "#f6cc4a", "#b07d0c", "#ffe27a", "#7a5300"], edge: "#5a3b00", text: "#ffffff", stars: 4 },
   730: { rank: "GOD", period: "2 YEARS", face: ["#3f3f46", "#09090b"], rim: ["#fff6c4", "#f6cc4a", "#b07d0c", "#ffe27a", "#7a5300"], edge: "#2a1a00", text: "#fde68a", stars: 5, holo: true },
   1095: { rank: "MYTHIC", period: "3 YEARS", face: ["#1e1b4b", "#020617"], rim: ["#ff8fab", "#ffd166", "#7bf1a8", "#6ecbff", "#c39bff"], edge: "#1e0b3a", text: "#ffffff", stars: 6, holo: true, rainbow: true },
+  1460: { rank: "ETERNAL", period: "4 YEARS", face: ["#ecfeff", "#0891b2"], rim: ["#ffffff", "#a5f3fc", "#22d3ee", "#e0f2fe", "#0e7490"], edge: "#083344", text: "#ffffff", stars: 7, holo: true, rainbow: true },
+  1825: { rank: "INFINITY", period: "5 YEARS", face: ["#fdf4ff", "#a21caf"], rim: ["#fff6c4", "#ff8fab", "#ffd166", "#7bf1a8", "#6ecbff", "#c39bff", "#fff6c4"], edge: "#3b0764", text: "#ffffff", stars: 8, holo: true, rainbow: true },
 }
 
 function renderTenureBadge(item: CatalogItem) {
@@ -517,7 +519,7 @@ function renderTenureBadge(item: CatalogItem) {
   const arcTop = `M ${CX - 86} ${CY} A 86 86 0 0 1 ${CX + 86} ${CY}`
   const arcBottom = `M ${CX - 92} ${CY} A 92 92 0 0 0 ${CX + 92} ${CY}`
   const starItems = Array.from({ length: style.stars }, (_, i) => {
-    const gap = 17
+    const gap = style.stars > 6 ? 13 : 17
     const x = CX - ((style.stars - 1) * gap) / 2 + i * gap
     return `<path d="M${x} ${CY + 52} l2.9 6 6.6 .9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffd54a" stroke="${style.edge}" stroke-width="1"/>`
   }).join("")
@@ -572,7 +574,7 @@ function renderTenureBadge(item: CatalogItem) {
 `
 }
 
-const TENURE_ORDER = [30, 90, 180, 365, 730, 1095]
+const TENURE_ORDER = [30, 90, 180, 365, 730, 1095, 1460, 1825]
 
 /** 隠し実績（未達成）のバッジ */
 function renderHiddenBadge() {

@@ -998,49 +998,99 @@ const loyaltyLaurel = (t, { w, rad }, layer = "all") => {
   )
 }
 
-const loyaltyCrown = (t, { w, rad }, layer = "all") => {
-  const g = METAL.gold
-  const crown = `<path d="M-46 14L-52-22-28-2-12-34 0-8 12-34 28-2 52-22 46 14Z" fill="url(#hlcCrown)" stroke="${g[1]}" stroke-width="2" stroke-linejoin="round"/><path d="M-46 14H46V24H-46Z" fill="url(#hlcCrown)" stroke="${g[1]}" stroke-width="2"/>${[-52, -12, 12, 52].map((x, i) => `<circle cx="${x}" cy="${i === 0 || i === 3 ? -22 : -34}" r="4.5" fill="${g[5]}" stroke="${g[1]}"/>`).join("")}`
-  const lx = luxe("hlcL", t, { w, rad }, g, {
-    inlay: "url(#hlcBand)",
-    inlayWidth: 10,
-    corners: [0, 1, 2, 3],
-    cornerJewel: "ruby",
-    ur: true,
-    halo: "url(#hlcHalo)",
-    gems: [
-      [0.18, "sapphire"],
-      [0.32, "emerald"],
-      [0.68, "emerald"],
-      [0.82, "sapphire"],
-    ],
-  })
-  const leaf = ["#e9bd42", "#ffe58c"]
-  const base = `${lx.base}
+/** 継続の王冠の枠（金冠・星冠・虹冠で色と宝石だけ変える） */
+const loyaltyCrownFrame =
+  ({ id, metal, band, halo, crownJewel, cornerJewel, gems, leaf, glow, haloOn = true }) =>
+  (t, { w, rad }, layer = "all") => {
+    const g = METAL[metal]
+    const crown = `<path d="M-46 14L-52-22-28-2-12-34 0-8 12-34 28-2 52-22 46 14Z" fill="url(#${id}Crown)" stroke="${g[1]}" stroke-width="2" stroke-linejoin="round"/><path d="M-46 14H46V24H-46Z" fill="url(#${id}Crown)" stroke="${g[1]}" stroke-width="2"/>${[-52, -12, 12, 52].map((x, i) => `<circle cx="${x}" cy="${i === 0 || i === 3 ? -22 : -34}" r="4.5" fill="${g[5]}" stroke="${g[1]}"/>`).join("")}`
+    const lx = luxe(`${id}L`, t, { w, rad }, g, {
+      inlay: `url(#${id}Band)`,
+      inlayWidth: 10,
+      corners: [0, 1, 2, 3],
+      cornerJewel,
+      ur: true,
+      halo: haloOn ? `url(#${id}Halo)` : undefined,
+      gems,
+    })
+    const base = `${lx.base}
     <g filter="url(#hds)">
       ${place(w / 2, 24, 0, 1, `${place(-58, 6, 180, 0.95, `<g transform="scale(1 -1)">${laurelBranch(120, leaf, g[1], 1)}</g>`)}${place(58, 6, 0, 0.95, laurelBranch(120, leaf, g[1], 2))}`)}
       ${place(w / 2, 22, 0, 0.75, crown)}
-      ${setGem(w / 2, 13, 5, g, GEM.ruby, t, 0.2)}
+      ${setGem(w / 2, 13, 5, g, GEM[crownJewel], t, 0.2)}
     </g>`
-  const motion = softGlow("hlcG", t, { w, rad }, ["#fff6d0", "#ffd9a0", "#f7c6ff", "#fff6d0"], {
-    opacity: 0.45,
-  })
-  return layered(
-    w,
-    rad,
-    layer,
-    `${baseDefs(
-      flowGrad("hlcBand", ["#3a0d1a", "#9a1c3a", "#e04a5f", "#9a1c3a", "#3a0d1a"], 0, w) +
-        flowGrad("hlcHalo", ["#ffe58c", "#ff9fd8", "#9fd8ff", "#ffe58c"], 0, w) +
-        lg("hlcCrown", [g[5], g[3], g[2], g[4]], 1, 1) +
-        bezelDef(g) +
-        PEARL_DEF +
-        lx.defs,
-    )}`,
-    base,
-    motion,
-  )
-}
+    const motion = softGlow(`${id}G`, t, { w, rad }, glow, { opacity: 0.45 })
+    return layered(
+      w,
+      rad,
+      layer,
+      `${baseDefs(
+        flowGrad(`${id}Band`, band, 0, w) +
+          flowGrad(`${id}Halo`, halo, 0, w) +
+          lg(`${id}Crown`, [g[5], g[3], g[2], g[4]], 1, 1) +
+          bezelDef(g) +
+          PEARL_DEF +
+          lx.defs,
+      )}`,
+      base,
+      motion,
+    )
+  }
+
+const loyaltyCrown = loyaltyCrownFrame({
+  id: "hlc",
+  metal: "gold",
+  band: ["#3a0d1a", "#9a1c3a", "#e04a5f", "#9a1c3a", "#3a0d1a"],
+  halo: ["#ffe58c", "#ff9fd8", "#9fd8ff", "#ffe58c"],
+  crownJewel: "ruby",
+  cornerJewel: "ruby",
+  gems: [
+    [0.18, "sapphire"],
+    [0.32, "emerald"],
+    [0.68, "emerald"],
+    [0.82, "sapphire"],
+  ],
+  leaf: ["#e9bd42", "#ffe58c"],
+  glow: ["#fff6d0", "#ffd9a0", "#f7c6ff", "#fff6d0"],
+})
+
+/** 継続 24 か月: 白金と蒼玉の星冠 */
+const loyaltyStar = loyaltyCrownFrame({
+  id: "hls",
+  metal: "platinum",
+  band: ["#06123a", "#1d3f9a", "#4c86ff", "#1d3f9a", "#06123a"],
+  halo: ["#cfe3ff", "#9fd0ff", "#e6d4ff", "#cfe3ff"],
+  crownJewel: "sapphire",
+  cornerJewel: "sapphire",
+  gems: [
+    [0.15, "diamond"],
+    [0.35, "sapphire"],
+    [0.65, "sapphire"],
+    [0.85, "diamond"],
+  ],
+  leaf: ["#dfe7f2", "#ffffff"],
+  glow: ["#e8f2ff", "#bcd8ff", "#ffffff", "#e8f2ff"],
+})
+
+/** 継続 36 か月: 虹のふちの虹冠 */
+const loyaltyRainbow = loyaltyCrownFrame({
+  id: "hlr",
+  metal: "gold",
+  band: ["#ff4f8b", "#ffb347", "#ffe66d", "#5be37d", "#45c8ff", "#8b6bff", "#ff4f8b"],
+  halo: ["#ff8fab", "#ffd166", "#7bf1a8", "#6ecbff", "#c39bff", "#ff8fab"],
+  crownJewel: "diamond",
+  cornerJewel: "amethyst",
+  gems: [
+    [0.12, "ruby"],
+    [0.26, "topaz"],
+    [0.38, "emerald"],
+    [0.62, "sapphire"],
+    [0.74, "amethyst"],
+    [0.88, "pink"],
+  ],
+  leaf: ["#ffe58c", "#fff6c4"],
+  glow: ["#ffd0e8", "#fff0b0", "#c8ffd8", "#c8ecff", "#e6d4ff"],
+})
 
 export const HEADER_FRAMES = [
   {
@@ -1227,5 +1277,25 @@ export const HEADER_FRAMES = [
     name: "継続の金冠",
     description: "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠",
     draw: loyaltyCrown,
+  },
+  {
+    slug: "loyalty-star",
+    rarity: "UR",
+    reserve: true,
+    frames: 24,
+    frameMs: 150,
+    name: "継続の星冠",
+    description: "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠",
+    draw: loyaltyStar,
+  },
+  {
+    slug: "loyalty-rainbow",
+    rarity: "UR",
+    reserve: true,
+    frames: 24,
+    frameMs: 150,
+    name: "継続の虹冠",
+    description: "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠",
+    draw: loyaltyRainbow,
   },
 ]

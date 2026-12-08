@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { AwardIcon, CoinsIcon, CrownIcon, ShieldCheckIcon } from "lucide-react"
+import { CoinsIcon, ShieldCheckIcon } from "lucide-react"
 import { type LoyaltyStatus, PLAN_TENURE_BADGES } from "~/lib/loyalty-perks"
 import { cn } from "~/lib/utils"
 
@@ -17,20 +17,21 @@ type Props = {
 export function PlusLoyaltyPerks(props: Props) {
   const { t } = useLingui()
   const months = props.status?.months ?? 0
+  const frameIcon = (slug: string) => (
+    <img
+      src={`/header-frames/${slug}.sp.webp`}
+      alt=""
+      width={100}
+      height={40}
+      className="h-8 w-20 rounded-sm bg-gradient-to-br from-sky-200 to-violet-200 object-cover"
+    />
+  )
   const steps = [
     {
       months: 2,
-      icon: (
-        <img
-          src="/header-frames/loyalty-laurel.sp.webp"
-          alt=""
-          width={100}
-          height={40}
-          className="h-8 w-20 rounded-sm bg-gradient-to-br from-sky-200 to-violet-200 object-cover"
-        />
-      ),
+      icon: frameIcon("loyalty-laurel"),
       title: t`2か月目`,
-      body: t`継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%`,
+      body: t`継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%`,
     },
     {
       months: 3,
@@ -40,15 +41,33 @@ export function PlusLoyaltyPerks(props: Props) {
     },
     {
       months: 6,
-      icon: <AwardIcon className="size-6 text-amber-500" />,
+      icon: <CoinsIcon className="size-6 text-amber-500" />,
       title: t`6か月目`,
-      body: t`毎日のコイン +20%`,
+      body: t`毎日のコイン +10%`,
     },
     {
       months: 12,
-      icon: <CrownIcon className="size-6 text-fuchsia-500" />,
+      icon: frameIcon("loyalty-crown"),
       title: t`12か月目`,
-      body: t`特別なヘッダー枠「継続の金冠」・毎日のコイン +30%`,
+      body: t`特別なヘッダー枠「継続の金冠」`,
+    },
+    {
+      months: 18,
+      icon: <ShieldCheckIcon className="size-6 text-indigo-500" />,
+      title: t`18か月目`,
+      body: t`保護できる生成画像 +100枚`,
+    },
+    {
+      months: 24,
+      icon: frameIcon("loyalty-star"),
+      title: t`24か月目`,
+      body: t`ヘッダー枠「継続の星冠」`,
+    },
+    {
+      months: 36,
+      icon: frameIcon("loyalty-rainbow"),
+      title: t`36か月目`,
+      body: t`ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚`,
     },
   ]
   const next = props.status?.next ?? null
@@ -158,7 +177,7 @@ export function PlusLoyaltyPerks(props: Props) {
         <ul
           className={cn(
             "grid gap-2",
-            props.isCompact ? "grid-cols-6" : "grid-cols-3 sm:grid-cols-6",
+            props.isCompact ? "grid-cols-4" : "grid-cols-4 sm:grid-cols-8",
           )}
         >
           {PLAN_TENURE_BADGES.map((badge) => {
