@@ -150,7 +150,8 @@ export function GenerationModeSwitch(props: Props) {
               )}
             />
             <span className="min-w-0 text-left">
-              <span className="block truncate font-semibold text-xs md:text-sm">
+              {/* スマホは長い言語（英語など）でも切れないよう 2 行まで折り返す */}
+              <span className="line-clamp-2 block font-semibold text-xs leading-tight md:truncate md:text-sm">
                 <span className="md:hidden">{item.shortLabel}</span>
                 <span className="hidden md:inline">
                   {props.isCompact ? item.shortLabel : item.label}
@@ -163,7 +164,7 @@ export function GenerationModeSwitch(props: Props) {
           </>
         )
         const className = cn(
-          "group relative flex min-w-0 items-center gap-2 rounded-xl p-1 transition-colors md:gap-2.5 md:p-1.5 md:pr-2",
+          "group relative flex min-w-0 items-center gap-1.5 rounded-xl p-1 transition-colors md:gap-2.5 md:p-1.5 md:pr-2",
           isCurrent
             ? "bg-background text-foreground shadow-sm ring-2 ring-fuchsia-400/70"
             : "text-muted-foreground hover:bg-background/70 hover:text-foreground",
