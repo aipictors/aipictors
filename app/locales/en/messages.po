@@ -26333,6 +26333,12 @@ msgstr "Show sample images"
 msgid "AI評価を公開する"
 msgstr "Publish AI evaluation"
 
+#. placeholder {0}: standard.dailyFreeCoins
+#. placeholder {1}: standardRounds * 4
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
 msgstr "Pose only for the selected character"
@@ -36619,6 +36625,10 @@ msgid "動画"
 msgstr "Videos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
+msgstr ""
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
 msgstr "Request with peace of mind"
 
@@ -37733,8 +37743,8 @@ msgstr "Added {1} of {0} images (please select the rest again)"
 #. placeholder {1}: free.imagesPerRequest
 #. placeholder {2}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "プランは1回4枚＝{0}コイン、無料は{1}枚＝{2}コイン"
-msgstr "Plans: 4 images = {0} coins. Free: {1} image = {2} coins"
+#~ msgid "プランは1回4枚＝{0}コイン、無料は{1}枚＝{2}コイン"
+#~ msgstr "Plans: 4 images = {0} coins. Free: {1} image = {2} coins"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "グラビアからアニメ系まで！"
@@ -38801,6 +38811,12 @@ msgstr "Works using this model <0>{count}</0>"
 msgctxt "Sort by"
 msgid "並び順"
 msgstr "Sort by"
+
+#. placeholder {0}: free.imagesPerRequest
+#. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"
@@ -42513,8 +42529,8 @@ msgid "何度か試しましたが、AIが評価を返しませんでした。�
 msgstr "We tried several times, but the AI did not return an evaluation. Some content cannot be evaluated."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
-msgstr "Coins per image: standard 10, high resolution 20, image-to-image 50, Nano Banana 50, Nano Banana 2 100. Paid plans make 4 per click (1 for high resolution and image-to-image); Free makes 1."
+#~ msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
+#~ msgstr "Coins per image: standard 10, high resolution 20, image-to-image 50, Nano Banana 50, Nano Banana 2 100. Paid plans make 4 per click (1 for high resolution and image-to-image); Free makes 1."
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "全年齢と同じヘッダーを出します"
@@ -44194,8 +44210,8 @@ msgstr "This work is being promoted until {0}"
 #. placeholder {1}: standard.dailyFreeCoins / (GENERATION_COIN_COST.standard * 4)
 #. placeholder {2}: standard.dailyImages
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{1}回（{2}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr "Example: Standard gives you {0} coins a day — that's {1} clicks of 4 images, or {2} images. Free coins are always used first, then any premium coins you've bought."
+#~ msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{1}回（{2}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
+#~ msgstr "Example: Standard gives you {0} coins a day — that's {1} clicks of 4 images, or {2} images. Free coins are always used first, then any premium coins you've bought."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "線画より自由に、構図は保ちたいとき"

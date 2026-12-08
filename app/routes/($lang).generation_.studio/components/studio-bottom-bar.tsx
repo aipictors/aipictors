@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "~/lib/app/locale-router"
 import {
   DicesIcon,
   HistoryIcon,
@@ -8,19 +7,22 @@ import {
   SparklesIcon,
   Undo2Icon,
 } from "lucide-react"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/use-max-images-per-request"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
 import {
+  calcBatchGenerationCoinCost,
   calcGenerationModelCoinCost,
+  isBatchCoinDiscountModel,
   toGenerationCoinBalance,
 } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
-import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
-import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
 import { StudioFidelityChips } from "~/routes/($lang).generation_.studio/components/studio-fidelity-chips"
-import type { StudioFidelity } from "~/routes/($lang).generation_.studio/utils/studio-fidelity"
 import type { StudioGenerationStatus } from "~/routes/($lang).generation_.studio/components/studio-generation-status"
+import type { StudioFidelity } from "~/routes/($lang).generation_.studio/utils/studio-fidelity"
+import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
 
 type Props = {
   onGenerate: () => void
@@ -57,10 +59,7 @@ export const useStudioCoinBalance = () => {
   const isPremiumCoinGenerationDisabled =
     usePremiumCoinGenerationSetting().isDisabled
   if (coinSummary === null) return null
-  return toGenerationCoinBalance(
-    coinSummary,
-    isPremiumCoinGenerationDisabled,
-  )
+  return toGenerationCoinBalance(coinSummary, isPremiumCoinGenerationDisabled)
 }
 
 /** 1 回の生成のコインと枚数（生成画面のプロンプト欄と同じ数え方） */
@@ -73,19 +72,26 @@ export const useStudioGenerationCost = () => {
   )
   const count =
     imagesPerRequest.count * Math.max(1, context.config.generationCount)
+  const modelKey =
+    selectedModel?.name ?? selectedModel?.id ?? context.config.modelId ?? ""
+  // 2 枚目以降は 2 割引（サーバーと同じ）。生成回数ぶん繰り返す
   const coins =
-    calcGenerationModelCoinCost({
-      modelKey:
-        selectedModel?.name ??
-        selectedModel?.id ??
-        context.config.modelId ??
-        "",
-      modelType: context.config.modelType,
-      generationType: "TEXT_TO_IMAGE",
-      upscaleSize: context.config.upscaleSize,
-      sizeType: context.config.sizeType,
-      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
-    }) * count
+    calcBatchGenerationCoinCost({
+      perImageCoinCost: calcGenerationModelCoinCost({
+        modelKey,
+        modelType: context.config.modelType,
+        generationType: "TEXT_TO_IMAGE",
+        upscaleSize: context.config.upscaleSize,
+        sizeType: context.config.sizeType,
+        userCheckpointBaseModel:
+          userModelSelection.checkpoint?.baseModel ?? null,
+      }),
+      imagesPerRequest: imagesPerRequest.count,
+      isDiscount: isBatchCoinDiscountModel({
+        modelKey,
+        modelType: context.config.modelType,
+      }),
+    }) * Math.max(1, context.config.generationCount)
   return { coins, count }
 }
 
@@ -188,91 +194,91 @@ export function StudioBottomBar(props: Props) {
           {t`プランを見る・コインを買う`}
         </Link>
       )}
-    <div
-      className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-1 rounded-full bg-neutral-900/80 p-1 shadow-lg ring-1 ring-white/10 backdrop-blur"
-      data-testid="studio-bottom-bar"
-    >
-      <button
-        type="button"
-        onClick={props.onUndo}
-        disabled={!props.canUndo}
-        aria-label={t`元に戻す`}
-        title={t`元に戻す（Ctrl+Z）`}
-        data-testid="studio-float-undo"
-        className={roundButton}
+      <div
+        className="pointer-events-auto mx-auto flex w-fit max-w-full items-center gap-1 rounded-full bg-neutral-900/80 p-1 shadow-lg ring-1 ring-white/10 backdrop-blur"
+        data-testid="studio-bottom-bar"
       >
-        <Undo2Icon className="size-5" />
-      </button>
-      <button
-        type="button"
-        onClick={props.onRedo}
-        disabled={!props.canRedo}
-        aria-label={t`やり直す`}
-        title={t`やり直す（Ctrl+Shift+Z）`}
-        data-testid="studio-float-redo"
-        className={roundButton}
-      >
-        <Redo2Icon className="size-5" />
-      </button>
-      {props.onOpenHistory && (
         <button
           type="button"
-          onClick={props.onOpenHistory}
-          aria-label={t`履歴`}
-          title={t`生成履歴を開く`}
-          data-testid="studio-bottom-history-button"
-          className="relative flex h-10 shrink-0 items-center justify-center gap-1 rounded-full px-3 text-white/85 hover:bg-white/15"
+          onClick={props.onUndo}
+          disabled={!props.canUndo}
+          aria-label={t`元に戻す`}
+          title={t`元に戻す（Ctrl+Z）`}
+          data-testid="studio-float-undo"
+          className={roundButton}
         >
-          {props.status?.isGenerating ? (
-            <Loader2Icon className="size-5 animate-spin" />
-          ) : (
-            <HistoryIcon className="size-5" />
-          )}
-          {props.status?.isGenerating && (
-            <span className="-top-0.5 -right-0.5 absolute flex size-4 items-center justify-center rounded-full bg-pink-500 font-black text-[10px] text-white tabular-nums">
-              {props.status.activeCount}
-            </span>
-          )}
+          <Undo2Icon className="size-5" />
         </button>
-      )}
-      <button
-        type="button"
-        onClick={props.onGenerate}
-        disabled={props.isGenerating}
-        aria-busy={isBusy}
-        data-testid="studio-generate-button"
-        title={
-          balance === null
-            ? undefined
-            : t`残り${balance.toLocaleString()}コイン`
-        }
-        className={cn(
-          "flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-5 font-bold text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-60",
-          isCoinShort
-            ? "bg-red-600"
-            : "bg-gradient-to-r from-fuchsia-500 to-violet-500",
+        <button
+          type="button"
+          onClick={props.onRedo}
+          disabled={!props.canRedo}
+          aria-label={t`やり直す`}
+          title={t`やり直す（Ctrl+Shift+Z）`}
+          data-testid="studio-float-redo"
+          className={roundButton}
+        >
+          <Redo2Icon className="size-5" />
+        </button>
+        {props.onOpenHistory && (
+          <button
+            type="button"
+            onClick={props.onOpenHistory}
+            aria-label={t`履歴`}
+            title={t`生成履歴を開く`}
+            data-testid="studio-bottom-history-button"
+            className="relative flex h-10 shrink-0 items-center justify-center gap-1 rounded-full px-3 text-white/85 hover:bg-white/15"
+          >
+            {props.status?.isGenerating ? (
+              <Loader2Icon className="size-5 animate-spin" />
+            ) : (
+              <HistoryIcon className="size-5" />
+            )}
+            {props.status?.isGenerating && (
+              <span className="-top-0.5 -right-0.5 absolute flex size-4 items-center justify-center rounded-full bg-pink-500 font-black text-[10px] text-white tabular-nums">
+                {props.status.activeCount}
+              </span>
+            )}
+          </button>
         )}
-      >
-        {isBusy ? (
-          <Loader2Icon className="size-4 animate-spin" />
-        ) : (
-          <SparklesIcon className="size-4" />
-        )}
-        <span>
-          {props.status?.isGenerating ? props.status.label : t`生成`}
-        </span>
-        <span
+        <button
+          type="button"
+          onClick={props.onGenerate}
+          disabled={props.isGenerating}
+          aria-busy={isBusy}
+          data-testid="studio-generate-button"
+          title={
+            balance === null
+              ? undefined
+              : t`残り${balance.toLocaleString()}コイン`
+          }
           className={cn(
-            "overflow-hidden whitespace-nowrap font-normal text-xs opacity-90 transition-all duration-150",
-            props.isFocused && !isCoinShort && "max-w-[4.5rem]",
+            "flex h-10 shrink-0 items-center justify-center gap-2 rounded-full px-5 font-bold text-sm text-white transition-opacity hover:opacity-90 disabled:opacity-60",
+            isCoinShort
+              ? "bg-red-600"
+              : "bg-gradient-to-r from-fuchsia-500 to-violet-500",
           )}
         >
-          {isCoinShort
-            ? t`コイン不足（${cost.coins}必要・残り${(balance ?? 0).toLocaleString()}）`
-            : t`${cost.coins}コイン`}
-        </span>
-      </button>
-    </div>
+          {isBusy ? (
+            <Loader2Icon className="size-4 animate-spin" />
+          ) : (
+            <SparklesIcon className="size-4" />
+          )}
+          <span>
+            {props.status?.isGenerating ? props.status.label : t`生成`}
+          </span>
+          <span
+            className={cn(
+              "overflow-hidden whitespace-nowrap font-normal text-xs opacity-90 transition-all duration-150",
+              props.isFocused && !isCoinShort && "max-w-[4.5rem]",
+            )}
+          >
+            {isCoinShort
+              ? t`コイン不足（${cost.coins}必要・残り${(balance ?? 0).toLocaleString()}）`
+              : t`${cost.coins}コイン`}
+          </span>
+        </button>
+      </div>
     </div>
   )
 }

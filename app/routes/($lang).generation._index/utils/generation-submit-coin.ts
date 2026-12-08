@@ -109,6 +109,39 @@ export const getGenerationSizeMultiplier = (sizeType?: string) => {
 }
 
 /**
+ * まとめて生成するときの 2 枚目以降の割合（2 割引。サーバーの batchExtraImageCoinRate と同じ）
+ * モデルの読み込みは 1 回で、2 枚目以降は同じバッチで作るので軽い
+ */
+export const batchExtraImageCoinRate = 0.8
+
+/**
+ * 2 枚目以降の割引があるか（画像生成のモデル。Gemini・Flux は 1 枚ずつ別の依頼なので割引しない）
+ */
+export const isBatchCoinDiscountModel = (props: {
+  modelKey: string
+  modelType: string | null
+}) => {
+  const key = props.modelKey.toLowerCase()
+  if (key === "flux.1 pro" || key === "flux.1 schnell") return false
+  return props.modelType !== "GEMINI" && !key.includes("gemini")
+}
+
+/**
+ * 1 回の依頼のコイン（1 枚目は通常、2 枚目以降は 2 割引。サーバーの getBatchImageGenerationCoinCost と同じ）
+ * 例: 10 コインのモデルの 4 枚 = 10 + 8 × 3 = 34
+ */
+export const calcBatchGenerationCoinCost = (props: {
+  perImageCoinCost: number
+  imagesPerRequest: number
+  isDiscount?: boolean
+}) => {
+  const count = Math.max(1, Math.floor(props.imagesPerRequest))
+  if (props.isDiscount === false) return props.perImageCoinCost * count
+  const extra = Math.round(props.perImageCoinCost * batchExtraImageCoinRate)
+  return props.perImageCoinCost + extra * (count - 1)
+}
+
+/**
  * モデルごとの 1 枚のコイン（高解像度は 2 倍）
  */
 export const calcGenerationModelCoinCost = (props: {

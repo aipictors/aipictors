@@ -6,6 +6,7 @@ import {
   getPlanSpec,
   PLAN_KEYS,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
+import { calcBatchGenerationCoinCost } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 
 /**
@@ -16,15 +17,23 @@ export function PlusCoinGuide() {
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const free = getPlanSpec("FREE")
   const standard = getPlanSpec("STANDARD")
+  // 1 回 4 枚は 2 枚目以降が 2 割引（10 + 8 × 3 = 34 コイン）
+  const fourImagesCoinCost = calcBatchGenerationCoinCost({
+    perImageCoinCost: GENERATION_COIN_COST.standard,
+    imagesPerRequest: 4,
+  })
+  const standardRounds = Math.floor(
+    standard.dailyFreeCoins / fourImagesCoinCost,
+  )
 
   const costs = [
     {
       label: tl`通常生成`,
       cost: GENERATION_COIN_COST.standard,
-      note: tl`プランは1回4枚＝${GENERATION_COIN_COST.standard * 4}コイン、無料は${free.imagesPerRequest}枚＝${GENERATION_COIN_COST.standard * free.imagesPerRequest}コイン`,
+      note: tl`プランは1回4枚＝${fourImagesCoinCost}コイン（2枚目からは2割引）、無料は${free.imagesPerRequest}枚＝${GENERATION_COIN_COST.standard * free.imagesPerRequest}コイン`,
     },
     {
-      label: tl({ message: `高解像度`, context: "High resolution" }),
+      label: tl({ message: "高解像度", context: "High resolution" }),
       cost: GENERATION_COIN_COST.highResolution,
       note: tl`1回1枚`,
     },
@@ -100,7 +109,7 @@ export function PlusCoinGuide() {
         {tl`Gemini は1枚の費用が高いため、毎日のフリーコインで作れるのは週にライト5枚・スタンダード20枚・プレミアム40枚まで（Nano Banana 2 はその半分。毎週月曜0時に戻ります）。超えた分はプレミアムコインで作れます。ほかのモデルに枠はありません。`}
       </p>
       <p className="text-muted-foreground text-xs leading-relaxed">
-        {tl`例：スタンダードなら毎日${standard.dailyFreeCoins}コインで、通常生成を1回4枚×${standard.dailyFreeCoins / (GENERATION_COIN_COST.standard * 4)}回（${standard.dailyImages}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。`}
+        {tl`例：スタンダードなら毎日${standard.dailyFreeCoins}コインで、通常生成を1回4枚×${standardRounds}回（${standardRounds * 4}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。`}
       </p>
     </section>
   )

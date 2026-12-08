@@ -4,7 +4,6 @@ import {
   useQuery,
   useSuspenseQuery,
 } from "@apollo/client/index"
-import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { useContext, useEffect, useState } from "react"
@@ -16,6 +15,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useIpAddress } from "~/hooks/use-ip-address"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
+import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 import { cn } from "~/lib/utils"
 import { GenerationCoinShortageDialog } from "~/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog"
 import { GenerationGeminiAllowanceNotice } from "~/routes/($lang).generation._index/components/submission-view/generation-gemini-allowance-notice"
@@ -38,13 +38,12 @@ import {
 } from "~/routes/($lang).generation._index/hooks/use-generation-coin-summary"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
-import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
-import { toGenerationNoiseInput } from "~/routes/($lang).generation._index/utils/generation-noise"
 import { useGenerationNoticeConfirm } from "~/routes/($lang).generation._index/hooks/use-generation-notice-confirm"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { useGenerationTaskMutations } from "~/routes/($lang).generation._index/hooks/use-generation-task-mutations"
+import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useIsEditingTextField } from "~/routes/($lang).generation._index/hooks/use-is-editing-text-field"
 import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/use-max-images-per-request"
 import { usePremiumCoinConfirm } from "~/routes/($lang).generation._index/hooks/use-premium-coin-confirm"
@@ -58,6 +57,7 @@ import {
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
 import { findGenerationSubmitBlock } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
 import { publishGenerationCoinSummary } from "~/routes/($lang).generation._index/utils/generation-coin-store"
+import { toGenerationNoiseInput } from "~/routes/($lang).generation._index/utils/generation-noise"
 import { openGenerationPlanUpgrade } from "~/routes/($lang).generation._index/utils/generation-plan-upgrade-store"
 import {
   clearGenerationPendingPrompt,
@@ -65,7 +65,9 @@ import {
   savePrefersAdvancedEntry,
 } from "~/routes/($lang).generation._index/utils/generation-simple-entry"
 import {
+  calcBatchGenerationCoinCost,
   calcGenerationModelCoinCost,
+  isBatchCoinDiscountModel,
   PREMIUM_COIN_GENERATION_DISABLED_SHORTAGE_MESSAGE,
   toGenerationCoinBalance,
 } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
@@ -76,20 +78,20 @@ import {
   viewerLineUserIdQuery,
   viewerUserQuery,
 } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
-import {
-  estimateGeminiCoinUse,
-  estimatePremiumCoinUse,
-} from "~/routes/($lang).generation._index/utils/premium-coin-confirm"
-import { requestGenerationTasks } from "~/routes/($lang).generation._index/utils/request-generation-tasks"
-import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
+import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
 import {
   getPhotoComposite,
   isPhotoCompositeActive,
   photoCompositeSizeOf,
   renderPhotoCompositeMask,
 } from "~/routes/($lang).generation._index/utils/photo-composite"
+import {
+  estimateGeminiCoinUse,
+  estimatePremiumCoinUse,
+} from "~/routes/($lang).generation._index/utils/premium-coin-confirm"
+import { requestGenerationTasks } from "~/routes/($lang).generation._index/utils/request-generation-tasks"
+import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
 import { uploadPublicImage } from "~/utils/upload-public-image"
-import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 type Props = {
   termsText: string
@@ -766,10 +768,20 @@ export function GenerationSubmissionView(props: Props) {
    */
   const imagesPerRequest = imagesPerRequestState.count
 
+  // 2 枚目以降は 2 割引（サーバーと同じ）。生成回数ぶん繰り返す
   const requestCoinCost =
-    selectedModelCoinCost *
-    imagesPerRequest *
-    Math.max(1, context.config.generationCount)
+    calcBatchGenerationCoinCost({
+      perImageCoinCost: selectedModelCoinCost,
+      imagesPerRequest,
+      isDiscount: isBatchCoinDiscountModel({
+        modelKey:
+          selectedModel?.name ??
+          selectedModel?.id ??
+          context.config.modelId ??
+          "",
+        modelType: context.config.modelType,
+      }),
+    }) * Math.max(1, context.config.generationCount)
 
   const isCoinSummaryLoading = authContext.isLoggedIn && coinSummary === null
   const ownedCoinCount =

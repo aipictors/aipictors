@@ -26325,6 +26325,12 @@ msgstr "Mostrar imágenes de muestra"
 msgid "AI評価を公開する"
 msgstr "Publicar evaluación de IA"
 
+#. placeholder {0}: standard.dailyFreeCoins
+#. placeholder {1}: standardRounds * 4
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
 msgstr "Solo pose para el personaje seleccionado"
@@ -36611,6 +36617,10 @@ msgid "動画"
 msgstr "Videos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
+msgstr ""
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
 msgstr "Encarga con tranquilidad"
 
@@ -37725,8 +37735,8 @@ msgstr "Se añadieron {1} de {0} imágenes (vuelve a seleccionar el resto)"
 #. placeholder {1}: free.imagesPerRequest
 #. placeholder {2}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "プランは1回4枚＝{0}コイン、無料は{1}枚＝{2}コイン"
-msgstr "Planes: 4 imágenes = {0} monedas. Gratis: {1} imagen = {2} monedas"
+#~ msgid "プランは1回4枚＝{0}コイン、無料は{1}枚＝{2}コイン"
+#~ msgstr "Planes: 4 imágenes = {0} monedas. Gratis: {1} imagen = {2} monedas"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "グラビアからアニメ系まで！"
@@ -38793,6 +38803,12 @@ msgstr "Obras que usan este modelo <0>{count}</0>"
 msgctxt "Sort by"
 msgid "並び順"
 msgstr "Ordenar por"
+
+#. placeholder {0}: free.imagesPerRequest
+#. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"
@@ -42505,8 +42521,8 @@ msgid "何度か試しましたが、AIが評価を返しませんでした。�
 msgstr "Lo intentamos varias veces, pero la IA no devolvió una evaluación. Algunos contenidos no se pueden evaluar."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
-msgstr "Monedas por imagen: estándar 10, alta resolución 20, imagen a imagen 50, Nano Banana 50, Nano Banana 2 100. Los planes de pago crean 4 por clic (1 en alta resolución e imagen a imagen); el plan gratuito crea 1."
+#~ msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
+#~ msgstr "Monedas por imagen: estándar 10, alta resolución 20, imagen a imagen 50, Nano Banana 50, Nano Banana 2 100. Los planes de pago crean 4 por clic (1 en alta resolución e imagen a imagen); el plan gratuito crea 1."
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "全年齢と同じヘッダーを出します"
@@ -44186,8 +44202,8 @@ msgstr "Esta obra está en promoción hasta el {0}"
 #. placeholder {1}: standard.dailyFreeCoins / (GENERATION_COIN_COST.standard * 4)
 #. placeholder {2}: standard.dailyImages
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
-msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{1}回（{2}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr "Ejemplo: Standard te da {0} monedas al día, es decir, {1} clics de 4 imágenes o {2} imágenes. Siempre se usan primero las monedas gratis y luego las monedas premium que hayas comprado."
+#~ msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{1}回（{2}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
+#~ msgstr "Ejemplo: Standard te da {0} monedas al día, es decir, {1} clics de 4 imágenes o {2} imágenes. Siempre se usan primero las monedas gratis y luego las monedas premium que hayas comprado."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "線画より自由に、構図は保ちたいとき"

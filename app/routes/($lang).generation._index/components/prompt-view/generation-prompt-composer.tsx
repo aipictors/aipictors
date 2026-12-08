@@ -30,12 +30,8 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
-import { PhotoCompositeEntry } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-entry"
 import { PhotoCompositeDialog } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog"
-import {
-  isPhotoCompositeActive,
-  usePhotoComposite,
-} from "~/routes/($lang).generation._index/utils/photo-composite"
+import { PhotoCompositeEntry } from "~/routes/($lang).generation._index/components/photo-composite/photo-composite-entry"
 import { PromptKeywordsDialogButton } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keywords-dialog-button"
 import {
   PromptTagTextarea,
@@ -46,7 +42,15 @@ import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/us
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
-import { calcGenerationModelCoinCost } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import {
+  calcBatchGenerationCoinCost,
+  calcGenerationModelCoinCost,
+  isBatchCoinDiscountModel,
+} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import {
+  isPhotoCompositeActive,
+  usePhotoComposite,
+} from "~/routes/($lang).generation._index/utils/photo-composite"
 import { requestGenerationSubmit } from "~/routes/($lang).generation._index/utils/request-generation-submit"
 import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
 
@@ -97,21 +101,26 @@ export function GenerationPromptComposer({
       : "TEXT_TO_IMAGE"
   const imagesPerRequest = useImagesPerRequest()
   const userModelSelection = useUserModelSelection()
+  const coinModelKey =
+    selectedModel?.name ?? selectedModel?.id ?? context.config.modelId ?? ""
+  // 2 枚目以降は 2 割引（サーバーと同じ）。生成回数ぶん繰り返す
   const coinCost =
-    calcGenerationModelCoinCost({
-      modelKey:
-        selectedModel?.name ??
-        selectedModel?.id ??
-        context.config.modelId ??
-        "",
-      modelType: context.config.modelType,
-      generationType,
-      upscaleSize: context.config.upscaleSize,
-      sizeType: context.config.sizeType,
-      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
-    }) *
-    imagesPerRequest.count *
-    Math.max(1, context.config.generationCount)
+    calcBatchGenerationCoinCost({
+      perImageCoinCost: calcGenerationModelCoinCost({
+        modelKey: coinModelKey,
+        modelType: context.config.modelType,
+        generationType,
+        upscaleSize: context.config.upscaleSize,
+        sizeType: context.config.sizeType,
+        userCheckpointBaseModel:
+          userModelSelection.checkpoint?.baseModel ?? null,
+      }),
+      imagesPerRequest: imagesPerRequest.count,
+      isDiscount: isBatchCoinDiscountModel({
+        modelKey: coinModelKey,
+        modelType: context.config.modelType,
+      }),
+    }) * Math.max(1, context.config.generationCount)
   const coinSummary = useGenerationCoinSummaryValue()
   const isPremiumCoinGenerationDisabled =
     usePremiumCoinGenerationSetting().isDisabled
@@ -168,7 +177,7 @@ export function GenerationPromptComposer({
             <button
               type="button"
               title={t`画像から生成する画像を追加`}
-              aria-label={t({ message: `画像を追加`, context: "Add image" })}
+              aria-label={t({ message: "画像を追加", context: "Add image" })}
               className={cn(
                 "flex size-16 items-center justify-center overflow-hidden rounded-xl text-muted-foreground transition-colors hover:bg-muted/60",
                 i2iImage
@@ -223,7 +232,7 @@ export function GenerationPromptComposer({
                 variant={"outline"}
                 size={"icon"}
                 className="size-9 rounded-full"
-                aria-label={t({ message: `その他の操作`, context: "More" })}
+                aria-label={t({ message: "その他の操作", context: "More" })}
               >
                 <PlusIcon className="size-4" />
               </Button>
@@ -270,7 +279,7 @@ export function GenerationPromptComposer({
             }}
           >
             <LanguagesIcon className="size-4" />
-            {t({ message: `日本語で生成`, context: "Japanese" })}
+            {t({ message: "日本語で生成", context: "Japanese" })}
           </Button>
 
           <PhotoCompositeDialog>
@@ -285,7 +294,7 @@ export function GenerationPromptComposer({
                 className="h-9 gap-1.5 rounded-full text-muted-foreground"
               >
                 <BookTextIcon className="size-4" />
-                {t({ message: `キーワード`, context: "Keywords" })}
+                {t({ message: "キーワード", context: "Keywords" })}
               </Button>
             </PromptKeywordsDialogButton>
           )}
