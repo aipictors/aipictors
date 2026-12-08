@@ -31,8 +31,9 @@ test("画面に出すアイコンは縮小版（動くアイコンは 1 コマ�
   expect(
     toIconImageUrl("https://files.aipictors.com/abc", 240, { animated: true }),
   ).toBe("https://variants.aipictors.com/v2/240/abc")
+  // デフォルトのアイコンは assets の縮小版（app/utils/resized-image-url.ts）
   expect(toIconImageUrl(null)).toBe(
-    "https://assets.aipictors.com/no-profile.webp",
+    "https://assets.aipictors.com/_t/240/no-profile.webp",
   )
   expect(toIconImageUrl("https://example.com/icon.png")).toBe(
     "https://example.com/icon.png",
