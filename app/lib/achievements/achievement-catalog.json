@@ -3798,6 +3798,150 @@
     "isHidden": false
   },
   {
+    "key": "standard-tenure-30",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 1,
+    "icon": "crown",
+    "threshold": 30,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-90",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 2,
+    "icon": "crown",
+    "threshold": 90,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-180",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 3,
+    "icon": "crown",
+    "threshold": 180,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-365",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 4,
+    "icon": "crown",
+    "threshold": 365,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-730",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 5,
+    "icon": "crown",
+    "threshold": 730,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-1095",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1095,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-1460",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1460,
+    "isHidden": false
+  },
+  {
+    "key": "standard-tenure-1825",
+    "category": "SPECIAL",
+    "series": "standard-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1825,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-30",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 1,
+    "icon": "crown",
+    "threshold": 30,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-90",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 2,
+    "icon": "crown",
+    "threshold": 90,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-180",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 3,
+    "icon": "crown",
+    "threshold": 180,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-365",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 4,
+    "icon": "crown",
+    "threshold": 365,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-730",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 5,
+    "icon": "crown",
+    "threshold": 730,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-1095",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1095,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-1460",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1460,
+    "isHidden": false
+  },
+  {
+    "key": "premium-tenure-1825",
+    "category": "SPECIAL",
+    "series": "premium-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1825,
+    "isHidden": false
+  },
+  {
     "key": "limited-anniversary-1st",
     "category": "SPECIAL",
     "series": "limited",

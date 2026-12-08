@@ -18,7 +18,46 @@ export type LoyaltyStatus = {
   /** 過去を含めて一番長く続いた日数（継続の実績バッジ） */
   bestDays?: number
   nextBadge?: { days: number; daysLeft: number } | null
+  /** 今のプラン */
+  currentPlan?: LoyaltyPlan | null
+  /** 今のプランの段での累計 */
+  planDays?: number
+  planMonths?: number
+  /** プランごとの累計と次の段 */
+  ladders?: Record<
+    LoyaltyPlan,
+    { days: number; months: number; next: { months: number; daysLeft: number } | null }
+  >
 }
+
+export type LoyaltyPlan = "LITE" | "STANDARD" | "PREMIUM"
+
+/**
+ * プランごとの段（aipictors-api lib/loyalty-tenure.ts の LOYALTY_LADDERS と同じ。各段はその月までの合計）。
+ * 上のプランの日は下のプランにも数える。いくつかの段に届いていれば、いちばん良い特典が効く
+ */
+export const LOYALTY_LADDER_TABLE: {
+  months: number
+  LITE: { coin: number; protect: number }
+  STANDARD: { coin: number; protect: number }
+  PREMIUM: { coin: number; protect: number }
+  frame?: string
+}[] = [
+  { months: 2, LITE: { coin: 0, protect: 0 }, STANDARD: { coin: 5, protect: 0 }, PREMIUM: { coin: 5, protect: 0 }, frame: "loyalty-laurel" },
+  { months: 3, LITE: { coin: 0, protect: 30 }, STANDARD: { coin: 5, protect: 50 }, PREMIUM: { coin: 10, protect: 100 } },
+  { months: 6, LITE: { coin: 5, protect: 30 }, STANDARD: { coin: 10, protect: 50 }, PREMIUM: { coin: 10, protect: 150 } },
+  { months: 12, LITE: { coin: 5, protect: 30 }, STANDARD: { coin: 10, protect: 50 }, PREMIUM: { coin: 10, protect: 200 }, frame: "loyalty-crown" },
+  { months: 18, LITE: { coin: 5, protect: 50 }, STANDARD: { coin: 10, protect: 100 }, PREMIUM: { coin: 10, protect: 250 } },
+  { months: 24, LITE: { coin: 5, protect: 50 }, STANDARD: { coin: 10, protect: 100 }, PREMIUM: { coin: 10, protect: 250 }, frame: "loyalty-star" },
+  { months: 36, LITE: { coin: 5, protect: 80 }, STANDARD: { coin: 10, protect: 150 }, PREMIUM: { coin: 10, protect: 300 }, frame: "loyalty-rainbow" },
+]
+
+/** 継続の実績バッジのシリーズ */
+export const PLAN_TENURE_BADGE_SERIES = [
+  { plan: "LITE", prefix: "plan-tenure" },
+  { plan: "STANDARD", prefix: "standard-tenure" },
+  { plan: "PREMIUM", prefix: "premium-tenure" },
+] as const
 
 /** 継続の実績バッジ（aipictors-system の plan-tenure と同じ） */
 export const PLAN_TENURE_BADGES = [

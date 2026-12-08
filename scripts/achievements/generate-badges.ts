@@ -504,8 +504,33 @@ const TENURE_STYLES: Record<number, TenureStyle> = {
   1825: { rank: "INFINITY", period: "5 YEARS", face: ["#fdf4ff", "#a21caf"], rim: ["#fff6c4", "#ff8fab", "#ffd166", "#7bf1a8", "#6ecbff", "#c39bff", "#fff6c4"], edge: "#3b0764", text: "#ffffff", stars: 8, holo: true, rainbow: true },
 }
 
+/** スタンダード・プレミアムのシリーズは、缶の地の色と上の文字だけ変える（ふち・飾りはランクのまま） */
+const TENURE_SERIES: Record<string, { label: string; faces: Record<number, [string, string]>; text: string } | undefined> = {
+  "standard-tenure": {
+    label: "STANDARD MEMBER",
+    faces: { 30: ["#a78bfa", "#5b21b6"], 90: ["#8b5cf6", "#4c1d95"], 180: ["#e9d5ff", "#6d28d9"], 365: ["#f5d0fe", "#a21caf"], 730: ["#4c1d95", "#1e0b3a"], 1095: ["#3b0764", "#0f0326"], 1460: ["#2e1065", "#0b0220"], 1825: ["#4a044e", "#12001a"] },
+    text: "#ffffff",
+  },
+  "premium-tenure": {
+    label: "PREMIUM MEMBER",
+    faces: { 30: ["#57534e", "#1c1917"], 90: ["#44403c", "#0c0a09"], 180: ["#3f2a00", "#140c00"], 365: ["#3f2a00", "#140c00"], 730: ["#1c1917", "#000000"], 1095: ["#1c1917", "#000000"], 1460: ["#0c0a09", "#000000"], 1825: ["#0c0a09", "#000000"] },
+    text: "#fde68a",
+  },
+}
+
 function renderTenureBadge(item: CatalogItem) {
-  const style = TENURE_STYLES[item.threshold ?? 30] ?? TENURE_STYLES[30]
+  const base = TENURE_STYLES[item.threshold ?? 30] ?? TENURE_STYLES[30]
+  const series = TENURE_SERIES[item.series]
+  const style: TenureStyle = series
+    ? {
+        ...base,
+        face: series.faces[item.threshold ?? 30] ?? base.face,
+        text: series.text,
+        // プレミアムは黒と金で見せる（ホログラムを重ねると紫に寄って黒金に見えない）
+        holo: item.series === "premium-tenure" ? false : base.holo,
+      }
+    : base
+  const topLabel = series?.label ?? "AIPICTORS+ MEMBER"
   const id = item.key.replace(/[^a-z0-9]/g, "")
   const stops = (colors: string[]) =>
     colors
@@ -559,7 +584,7 @@ function renderTenureBadge(item: CatalogItem) {
     <circle cx="${CX}" cy="${CY}" r="64" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 5"/>
   </g>
   ${holo}
-  <text font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="13" letter-spacing="2.5" fill="${style.text}" opacity="0.9"><textPath href="#at${id}" startOffset="50%" text-anchor="middle">AIPICTORS+ MEMBER</textPath></text>
+  <text font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="13" letter-spacing="2.5" fill="${style.text}" opacity="0.9"><textPath href="#at${id}" startOffset="50%" text-anchor="middle">${topLabel}</textPath></text>
   <text font-family="'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="11" letter-spacing="3" fill="${style.text}" opacity="0.85"><textPath href="#ab${id}" startOffset="50%" text-anchor="middle">${style.period}</textPath></text>
   <text x="${CX}" y="${CY + 4}" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="${style.rank.length >= 7 ? 30 : 36}" letter-spacing="1" fill="${style.edge}" opacity="0.35" transform="translate(0 2)">${style.rank}</text>
   <text x="${CX}" y="${CY + 4}" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="${style.rank.length >= 7 ? 30 : 36}" letter-spacing="1" fill="${style.text}" stroke="${style.edge}" stroke-width="${level >= 3 ? 1.2 : 0}">${style.rank}</text>
@@ -605,7 +630,9 @@ async function main() {
     const icon = icons.get(item.icon)
     if (icon === undefined) throw new Error(`icon not found: ${item.icon}`)
     const svg =
-      item.series === "plan-tenure"
+      item.series === "plan-tenure" ||
+      item.series === "standard-tenure" ||
+      item.series === "premium-tenure"
         ? renderTenureBadge(item)
         : renderBadge(item, icon)
     writeFileSync(resolve(outputDir, `${item.key}.svg`), svg)

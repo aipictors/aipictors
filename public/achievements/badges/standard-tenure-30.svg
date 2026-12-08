@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <defs>
+    <linearGradient id="rstandardtenure30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.33" stop-color="#cbd5e1"/><stop offset="0.67" stop-color="#94a3b8"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <radialGradient id="fstandardtenure30" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#5b21b6"/></radialGradient>
+    <linearGradient id="hstandardtenure30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6ec7"/><stop offset="0.2" stop-color="#ffd36e"/><stop offset="0.4" stop-color="#6effa8"/><stop offset="0.6" stop-color="#6ed8ff"/><stop offset="0.8" stop-color="#b46eff"/><stop offset="1" stop-color="#ff6ec7"/><animateTransform attributeName="gradientTransform" type="translate" from="-1 -1" to="1 1" dur="5s" repeatCount="indefinite"/></linearGradient>
+    <linearGradient id="gstandardtenure30" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="sstandardtenure30" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0.4"/></filter>
+    <clipPath id="cstandardtenure30"><circle cx="128" cy="122" r="100"/></clipPath>
+    <path id="atstandardtenure30" d="M 42 122 A 86 86 0 0 1 214 122"/>
+    <path id="abstandardtenure30" d="M 36 122 A 92 92 0 0 0 220 122"/>
+  </defs>
+  
+  
+  
+  <g filter="url(#sstandardtenure30)">
+    <circle cx="128" cy="122" r="112" fill="url(#rstandardtenure30)" stroke="#475569" stroke-width="3"/>
+  </g>
+  <circle cx="128" cy="122" r="104" fill="none" stroke="#475569" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="128" cy="122" r="100" fill="url(#fstandardtenure30)"/>
+  <g clip-path="url(#cstandardtenure30)">
+    <g fill="#fff" opacity="0.18"><path d="M128 122 L121 10 L135 10 Z" transform="rotate(0 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(12.857142857142858 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(25.714285714285715 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(38.57142857142857 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(51.42857142857143 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(64.28571428571429 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(77.14285714285714 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(90 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(102.85714285714286 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(115.71428571428572 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(128.57142857142858 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(141.42857142857144 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(154.28571428571428 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(167.14285714285714 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(180 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(192.85714285714286 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(205.71428571428572 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(218.57142857142858 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(231.42857142857144 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(244.2857142857143 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(257.14285714285717 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(270 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(282.8571428571429 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(295.7142857142857 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(308.57142857142856 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(321.42857142857144 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(334.2857142857143 128 122)"/><path d="M128 122 L121 10 L135 10 Z" transform="rotate(347.14285714285717 128 122)"/></g>
+    <circle cx="128" cy="122" r="64" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 5"/>
+  </g>
+  
+  <text font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="13" letter-spacing="2.5" fill="#ffffff" opacity="0.9"><textPath href="#atstandardtenure30" startOffset="50%" text-anchor="middle">STANDARD MEMBER</textPath></text>
+  <text font-family="'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="11" letter-spacing="3" fill="#ffffff" opacity="0.85"><textPath href="#abstandardtenure30" startOffset="50%" text-anchor="middle">1 MONTH</textPath></text>
+  <text x="128" y="126" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="36" letter-spacing="1" fill="#475569" opacity="0.35" transform="translate(0 2)">ROOKIE</text>
+  <text x="128" y="126" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="36" letter-spacing="1" fill="#ffffff" stroke="#475569" stroke-width="0">ROOKIE</text>
+  <text x="128" y="92" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="10" letter-spacing="2" fill="#ffffff" opacity="0.8">CONTINUOUS</text>
+  <path d="M128 174 l2.9 6 6.6 .9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffd54a" stroke="#475569" stroke-width="1"/>
+  <ellipse cx="102" cy="70" rx="58" ry="30" fill="url(#gstandardtenure30)" transform="rotate(-24 102 70)"/>
+  
+  
+  
+  
+</svg>
