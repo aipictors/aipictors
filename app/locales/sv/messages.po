@@ -907,6 +907,10 @@ msgstr "Dagens inläggsbonus: Kontrolleras"
 msgid "作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。"
 msgstr "Hitta AI-illustrationer via genre, karaktär eller stämning. Ange ett taggnamn för att öppna dess verk."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "スタンダード以上"
+msgstr "Standard eller högre"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "枚 / 回"
 msgstr "/ klick"
@@ -1495,7 +1499,6 @@ msgid "見に行く・参加する"
 msgstr "Visa & delta"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
-#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "達成"
 msgstr "Uppnådd"
 
@@ -3527,8 +3530,8 @@ msgid "夕やけの砂漠"
 msgstr "Öken i solnedgång"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "12か月目"
-msgstr "12:e månaden"
+#~ msgid "12か月目"
+#~ msgstr "12:e månaden"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "選ぶ"
@@ -3549,8 +3552,8 @@ msgid "絞り込み {activeCount}"
 msgstr "Filter {activeCount}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "3か月目"
-msgstr "3:e månaden"
+#~ msgid "3か月目"
+#~ msgstr "3:e månaden"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プランが上がるほど、豪華な枠を選べます"
@@ -3577,8 +3580,8 @@ msgstr "Kostym"
 
 #. placeholder {0}: loyaltyStatus.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
-msgstr "Du är nu på dag {0}. Om du ångrar din uppsägning fortsätter dina nuvarande förmåner."
+#~ msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
+#~ msgstr "Du är nu på dag {0}. Om du ångrar din uppsägning fortsätter dina nuvarande förmåner."
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
@@ -3950,6 +3953,13 @@ msgstr "En annons med samma bild och URL finns redan"
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "重要な警告"
 msgstr "Viktig varning"
+
+#. placeholder {0}: loyaltyStatus.planMonths ?? loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "このプランで累計{0}か月目・あと{1}日で{2}か月目の特典"
+msgstr "Totalt {0} månad(er) i denna plan. {1} dag(ar) kvar till {2}-månaders lojalitetsförmåner."
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "確認中 {hashPercent}%"
@@ -5992,8 +6002,8 @@ msgid "どの画面で何をしたら、どうなりましたか（エラーの�
 msgstr "Vad gjorde du och vad hände? (inkludera eventuella felmeddelanden)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "36か月目"
-msgstr "Månad 36"
+#~ msgid "36か月目"
+#~ msgstr "Månad 36"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
@@ -6795,6 +6805,12 @@ msgstr "Personer som följer {0} följer även"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コメントを読み込み中..."
 msgstr "Läser in kommentarer..."
+
+#. placeholder {0}: badge.rank
+#. placeholder {1}: badge.days / 365
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}（{1}年）"
+msgstr "{0} ({1} år)"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。"
@@ -8612,8 +8628,8 @@ msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "Jag har granskat ovanstående och vill avsluta mitt konto."
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
-msgstr "Exklusiv header-ram för långtidsmedlemmar ”Lojalitetslager” och +5% dagliga mynt."
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+#~ msgstr "Exklusiv header-ram för långtidsmedlemmar ”Lojalitetslager” och +5% dagliga mynt."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
@@ -9476,8 +9492,8 @@ msgid "指の線の丸い点を左右にドラッグすると、その関節が�
 msgstr "Dra de runda punkterna på fingerlinjerna åt vänster eller höger för att böja lederna"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "保護できる生成画像 +100枚"
-msgstr "+100 skyddade genererade bilder"
+#~ msgid "保護できる生成画像 +100枚"
+#~ msgstr "+100 skyddade genererade bilder"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9664,8 +9680,8 @@ msgstr "Kram"
 #. placeholder {1}: loyaltyStatus.next.daysLeft
 #. placeholder {2}: loyaltyStatus.next.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま累計{0}か月目・あと{1}日で{2}か月目の特典"
-msgstr "Nu på månad {0} - {1} dagar kvar till förmåner för månad {2}"
+#~ msgid "いま累計{0}か月目・あと{1}日で{2}か月目の特典"
+#~ msgstr "Nu på månad {0} - {1} dagar kvar till förmåner för månad {2}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "大きく編集"
@@ -10828,6 +10844,12 @@ msgstr "Misslyckades med att ladda upp bilden."
 msgid "あいさつ"
 msgstr "Hälsa"
 
+#. placeholder {0}: loyaltyStatus.planMonths ?? loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.planDays ?? loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いまのプランで累計{0}か月目（{1}日）です。解約すると特典が止まり、累計の日数も増えなくなります。"
+msgstr "Du har varit i din nuvarande plan i totalt {0} månader ({1} dagar). Om du avbryter upphör förmånerna och de kumulativa dagarna slutar räknas."
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "服装を覚えさせます。同じ服をいろいろな角度・ポーズで描いた画像をそろえてください"
 msgstr "Lär ut en outfit. Använd bilder där samma klädesplagg visas från olika vinklar och poser."
@@ -10956,8 +10978,8 @@ msgid "プラン加入"
 msgstr "Med ett abonnemang"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "2か月目"
-msgstr "2:a månaden"
+#~ msgid "2か月目"
+#~ msgstr "2:a månaden"
 
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "R18 AIイラストの呪文（プロンプト）まとめ"
@@ -11305,6 +11327,11 @@ msgstr "Bildtext"
 #: app/components/model-library/model-library-add-dialog.tsx
 msgid "ここにドロップ"
 msgstr "Släpp här"
+
+#. placeholder {0}: loyaltyStatus.planMonths ?? loyaltyStatus.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "このプランで累計{0}か月目・このプランの特典はすべて達成"
+msgstr "Totalt {0} månad(er) i denna plan. Alla lojalitetsförmåner för denna plan har uppnåtts."
 
 #: app/components/user-models/user-model-publish-dialog.tsx
 msgid "公開中…"
@@ -12068,6 +12095,11 @@ msgstr "Innehåll att publicera"
 #: app/routes/($lang).generation._index/components/generation-reference-dialog-button.tsx
 msgid "再利用（Seed込み）"
 msgstr "Återanvänd (med Seed)"
+
+#. placeholder {0}: loyaltyStatus.planDays ?? loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いまのプランで累計{0}日です。解約を取り消せば今の特典がそのまま続きます。"
+msgstr "Du har varit i din nuvarande plan i totalt {0} dagar. Om du återkallar din uppsägning fortsätter dina nuvarande förmåner."
 
 #: app/components/home-footer.tsx
 msgid "AipictorsはAIイラスト・AIフォト・AIグラビア・AI小説投稿サイトです。"
@@ -14427,8 +14459,8 @@ msgstr "Mest bokmärkta"
 
 #. placeholder {0}: loyaltyStatus.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま累計{0}か月目・すべての特典を達成"
-msgstr "Nu på månad {0} - Alla förmåner uppnådda"
+#~ msgid "いま累計{0}か月目・すべての特典を達成"
+#~ msgstr "Nu på månad {0} - Alla förmåner uppnådda"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "待ち時間が減って、作れる枚数が増える"
@@ -17707,6 +17739,10 @@ msgstr "Kontrollera och acceptera leveransen. Den slutförs automatiskt 7 dagar 
 msgid "R18コンテンツの全年齢向けでの投稿"
 msgstr "Publicera R18-innehåll för alla åldrar"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "プランごとに、使った期間の累計で特典が増えます。上のプランの期間は下のプランにも数え、いくつかの段に届いているときは、いちばん良い特典が効きます。これまでの期間も含み、解約しても累計は消えません（お試し期間は含みません）。"
+msgstr "Förmånerna ökar baserat på den totala tiden i varje plan. Tid i högre planer räknas även för lägre planer, och om du når flera nivåer tillämpas den bästa förmånen. Detta inkluderar tidigare tid, och din totala kumulativa tid raderas inte även om du avbryter (testperioder ingår ej)."
+
 #. placeholder {0}: toMoneyNumberText(firstMonthPrice)
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "初月¥{0}ではじめる"
@@ -17837,6 +17873,11 @@ msgstr "R18-länkar"
 #: app/components/work/work-auto-moderation.tsx
 msgid "運営に送る"
 msgstr "Skicka"
+
+#. placeholder {0}: value.protect
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護+{0}"
+msgstr "Skydd +{0}"
 
 #: app/components/plan-upsell/member-limit-upsell.tsx
 msgid "次の画面で今日のお支払い額を確かめてから変更します"
@@ -19554,8 +19595,8 @@ msgid "加入期間の途中で、本料金の金額が変更される場合が�
 msgstr "Även om abonnemangsavgiften ändras under prenumerationsperioden, kommer avgiften inte att proportioneras per dag."
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "18か月目"
-msgstr "Månad 18"
+#~ msgid "18か月目"
+#~ msgstr "Månad 18"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -19726,6 +19767,10 @@ msgstr "Visa alla"
 #: app/components/support-super-chat.tsx
 msgid "購入したプレミアムコインでの応援は、条件を満たすとクリエイターの報酬につながります。"
 msgstr "Stöd med köpta premiummynt kan leda till kreatörsbelöningar när villkoren uppfylls."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠（全プラン）"
+msgstr "Rubrikram (alla planer)"
 
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/model-library/model-library.tsx
@@ -20345,8 +20390,8 @@ msgstr "{feeCoinsText} mynt"
 
 #. placeholder {0}: props.status.nextBadge.daysLeft
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "次のバッジまで、あと{0}日"
-msgstr "{0} dagar kvar till nästa märke"
+#~ msgid "次のバッジまで、あと{0}日"
+#~ msgstr "{0} dagar kvar till nästa märke"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントを作成しました"
@@ -20649,6 +20694,11 @@ msgstr "(Författare: {0})"
 msgid "ノイズの種類を変える"
 msgstr "Ändra brustyp"
 
+#. placeholder {0}: monthsOf(plan)
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}か月目"
+msgstr "{0} månader"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "宣伝枠に出しました（{days}日後 まで）"
 msgstr "Har lagts till på kampanjplats (i {days} dagar)"
@@ -20748,7 +20798,7 @@ msgid "概要"
 msgstr "Översikt"
 
 #. placeholder {0}: Math.round(days / 30)
-#. placeholder {0}: badge.days / 30
+#. placeholder {0}: row.months
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}か月"
@@ -21786,8 +21836,8 @@ msgid "違反が見つかりません"
 msgstr "Inga överträdelser hittades"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "使った期間の累計でランクが上がり、プロフィールの実績に並びます"
-msgstr "Din rank stiger baserat på den totala tiden du använt tjänsten och visas bland dina prestationer på profilen."
+#~ msgid "使った期間の累計でランクが上がり、プロフィールの実績に並びます"
+#~ msgstr "Din rank stiger baserat på den totala tiden du använt tjänsten och visas bland dina prestationer på profilen."
 
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "コピーできませんでした。リンクを長押しして選択してください。"
@@ -21988,9 +22038,11 @@ msgctxt "likes"
 msgid "いいね"
 msgstr "gilla-markeringar"
 
+#. placeholder {0}: daysOf(plan)
 #. placeholder {0}: summary.currentStreak
 #. placeholder {0}: summary.loginDays
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}日"
 msgstr "{0} dagar"
 
@@ -24049,6 +24101,10 @@ msgstr "Ladda ner i {0}-format"
 #: app/routes/($lang)._main._index/components/home-newcomer-reactions-card.tsx
 msgid "初投稿とこの{newcomerDays}日の作品{otherWorksCount}件の合計"
 msgstr "Totalt för ditt första inlägg och {otherWorksCount} verk under de senaste {newcomerDays} dagarna"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "いま効いている特典: 毎日のコイン +{coin}%・保護できる生成画像 +{protect}枚"
+msgstr "Aktiva förmåner: Dagliga mynt +{coin}% / Skyddsbara genererade bilder +{protect}"
 
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
 msgid "動画ファイルを選択してください"
@@ -26748,8 +26804,8 @@ msgid "本プランは何らかの理由により内容を変更し、又は廃�
 msgstr "Detta abonnemang kan ändras eller avskaffas av olika anledningar. Om ändringarna påverkar kundens rättigheter avsevärt, eller om abonnemanget upphör, kommer du att meddelas i förväg. I brådskande fall eller vid oundvikliga omständigheter ges besked i efterhand."
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "有料プランを使った期間の累計で数えます（これまでの期間も含みます。お試し期間は含みません）。解約しても累計は消えず、また入れば続きから数えます。"
-msgstr "Beräknas baserat på den totala tiden med en betald prenumeration (inkluderar tidigare perioder, exklusive testperioder). Även om du säger upp tjänsten försvinner inte din totala tid; om du återvänder fortsätter räkningen där du slutade."
+#~ msgid "有料プランを使った期間の累計で数えます（これまでの期間も含みます。お試し期間は含みません）。解約しても累計は消えず、また入れば続きから数えます。"
+#~ msgstr "Beräknas baserat på den totala tiden med en betald prenumeration (inkluderar tidigare perioder, exklusive testperioder). Även om du säger upp tjänsten försvinner inte din totala tid; om du återvänder fortsätter räkningen där du slutade."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{deadlineText}まで受付。それまでに出た案の中から、いいねがいちばん多い案を採用します"
@@ -28301,8 +28357,8 @@ msgid "プロンプトを大きく編集します"
 msgstr "Redigera prompten"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "24か月目"
-msgstr "Månad 24"
+#~ msgid "24か月目"
+#~ msgstr "Månad 24"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
@@ -29056,8 +29112,8 @@ msgid "カバー画像を切り抜きました"
 msgstr "Omslagsbilden har beskurits"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」"
-msgstr "Speciell header-ram ”Lojalitetens guldkrona”"
+#~ msgid "特別なヘッダー枠「継続の金冠」"
+#~ msgstr "Speciell header-ram ”Lojalitetens guldkrona”"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -32478,6 +32534,10 @@ msgstr "Senaste inlägg"
 msgid "この設定を使う"
 msgstr "Använd dessa inställningar"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ライト以上"
+msgstr "Lite eller högre"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "全画面"
 msgstr "Helskärm"
@@ -33262,6 +33322,7 @@ msgid "チョコミント"
 msgstr "Mintchoklad"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgid "累計"
 msgstr "Totalt"
@@ -34184,6 +34245,7 @@ msgstr "Animerade bilder läggs till som de är (beskärning är inte tillgängl
 
 #: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
@@ -35300,6 +35362,10 @@ msgctxt "meta"
 msgid "2DのAIイラスト・アニメ調の人気作品"
 msgstr "Populära 2D AI-illustrationer och anime-stil verk"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "プランごとの累計でランクが上がり、プロフィールの実績に並びます"
+msgstr "Din rang ökar baserat på din totala kumulativa tid för varje plan och visas bland dina prestationer på profilen."
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "有料プラン"
 msgstr "Betalabonnemang"
@@ -35574,8 +35640,8 @@ msgstr "Sammanfattat av Aipictors från information publicerad på {0} och andra
 #. placeholder {0}: next.months
 #. placeholder {1}: next.daysLeft
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "{0}か月目の特典まで、あと{1}日"
-msgstr "{1} dagar kvar till månad {0}:s förmåner"
+#~ msgid "{0}か月目の特典まで、あと{1}日"
+#~ msgstr "{1} dagar kvar till månad {0}:s förmåner"
 
 #: app/config.ts
 msgctxt "meta"
@@ -37113,6 +37179,10 @@ msgstr "Ett kort meddelande (valfritt)"
 msgid "インフラ整備、開発頂いております。"
 msgstr "Arbetar med infrastruktur och utveckling."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護は「保護できる生成画像」の追加枚数。各段の値はその月までの合計です。"
+msgstr "Skydd avser antalet ytterligare ”skyddsbara genererade bilder”. Värdena vid varje nivå är kumulativa summor för den månaden."
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
 msgid "コインの仕組み"
@@ -37613,6 +37683,7 @@ msgstr "Kan jag hitta AI-bilder i gravyrstil?"
 #: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -38276,8 +38347,8 @@ msgid "継続の虹冠"
 msgstr "Lojalitetens regnbågskrona"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "保護できる生成画像 +50枚"
-msgstr "+50 skyddsbara genererade bilder"
+#~ msgid "保護できる生成画像 +50枚"
+#~ msgstr "+50 skyddsbara genererade bilder"
 
 #: app/components/rating-illustrations.tsx
 msgctxt "New"
@@ -39012,6 +39083,7 @@ msgstr "När den är på kan ingen stödja dig med premium- eller gratismynt. St
 
 #: app/routes/($lang)._main._index/components/home-header-not-logged-in-menu.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "ライト"
 msgstr "Ljus"
 
@@ -39039,8 +39111,8 @@ msgstr "Ange taggar att lägga till"
 #. placeholder {0}: loyaltyStatus.months
 #. placeholder {1}: loyaltyStatus.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま累計{0}か月目（{1}日目）です。解約すると特典が止まり、累計の日数も増えなくなります。"
-msgstr "Nu på månad {0} (dag {1}). Om du säger upp tjänsten upphör förmånerna och det totala antalet dagar ökar inte längre."
+#~ msgid "いま累計{0}か月目（{1}日目）です。解約すると特典が止まり、累計の日数も増えなくなります。"
+#~ msgstr "Nu på månad {0} (dag {1}). Om du säger upp tjänsten upphör förmånerna och det totala antalet dagar ökar inte längre."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "正方形に切り抜いて表示"
@@ -39976,6 +40048,13 @@ msgstr "Verk märkta ”P” delar sina prompter. Alla inlägg omfattas av riktl
 msgid "R18 の作品です"
 msgstr "R18-verk"
 
+#. placeholder {0}: loyaltyStatus.planDays ?? loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いまのプランで累計{0}日です。解約を取り消せば特典がそのまま続き、あと{1}日で{2}か月目の特典が届きます。"
+msgstr "Du har varit i din nuvarande plan i totalt {0} dagar. Om du återkallar din uppsägning fortsätter förmånerna, och du får din {2}-månadersförmån om {1} dag(ar)."
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "葉の輪にゆれる、ふたつ並びのさくらんぼ"
@@ -40344,6 +40423,13 @@ msgstr "3D-komposition"
 msgid "追加済みの画像"
 msgstr "Redan tillagda"
 
+#. placeholder {0}: planLabel(current)
+#. placeholder {1}: next.months
+#. placeholder {2}: next.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}の{1}か月目の特典まで、あと{2}日"
+msgstr "{2} dagar kvar till {0} {1}-månadersförmån"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Förslag tillbakadraget"
@@ -40365,8 +40451,8 @@ msgstr "T.ex.:\n"
 "• Inga riktiga personer eller karaktärer från andra verk"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +10%"
-msgstr "+10% dagliga mynt"
+#~ msgid "毎日のコイン +10%"
+#~ msgstr "+10% dagliga mynt"
 
 #: app/config.ts
 msgctxt "meta"
@@ -40855,8 +40941,8 @@ msgid "動画生成の処理に失敗しました。"
 msgstr "Video-genereringen misslyckades."
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "ヘッダー枠「継続の星冠」"
-msgstr "Header-ram ”Lojalitetens stjärnkrona”"
+#~ msgid "ヘッダー枠「継続の星冠」"
+#~ msgstr "Header-ram ”Lojalitetens stjärnkrona”"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -40875,8 +40961,8 @@ msgstr "Ej länkad"
 
 #. placeholder {0}: props.status.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "いま累計{months}か月目（{0}日目）"
-msgstr "Nu på månad {months} (dag {0})"
+#~ msgid "いま累計{months}か月目（{0}日目）"
+#~ msgstr "Nu på månad {months} (dag {0})"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
@@ -42399,8 +42485,8 @@ msgstr "Hem"
 #. placeholder {1}: loyaltyStatus.next.daysLeft
 #. placeholder {2}: loyaltyStatus.next.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま累計{0}日目です。解約を取り消せば特典がそのまま続き、あと{1}日で{2}か月目の特典が届きます。"
-msgstr "Du är nu på dag {0}. Om du ångrar din uppsägning fortsätter förmånerna, och om {1} dagar får du förmåner för månad {2}."
+#~ msgid "いま累計{0}日目です。解約を取り消せば特典がそのまま続き、あと{1}日で{2}か月目の特典が届きます。"
+#~ msgstr "Du är nu på dag {0}. Om du ångrar din uppsägning fortsätter förmånerna, och om {1} dagar får du förmåner för månad {2}."
 
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "元のモデルの URL（Civitai など）<0>*</0>"
@@ -43379,8 +43465,8 @@ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真
 msgstr "Aipictors är en japansk webbplats för AI-konst där du kan publicera och titta på AI-genererade illustrationer, foton, videor och noveller. Lanserades i november 2022 med över 700 000 verk och 200 000+ registrerade användare. Funktioner, priser, företagsinformation och vanliga frågor sammanfattas här."
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
-msgstr "Header-ram ”Lojalitetens regnbågskrona” och +150 skyddade genererade bilder."
+#~ msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+#~ msgstr "Header-ram ”Lojalitetens regnbågskrona” och +150 skyddade genererade bilder."
 
 #: app/config.ts
 msgctxt "meta"
@@ -43749,6 +43835,12 @@ msgstr "Anteckningar"
 msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "Inställningar för dolda taggar"
+
+#. placeholder {0}: badge.rank
+#. placeholder {1}: badge.days / 30
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}（{1}か月）"
+msgstr "{0} ({1} månader)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
@@ -44502,10 +44594,8 @@ msgstr "Genereringsinformation"
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "Skriv din text här. Indrag kan göras med ett helbreddsmellanslag"
 
-#. placeholder {0}: badge.days / 365
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
-#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "{0}年"
 msgstr "{0} år"
 
@@ -45656,6 +45746,10 @@ msgstr "Hmm, hittade ingenting... Vad sägs om att försöka med ett kortare ord
 msgid "ウエスト"
 msgstr "Midja"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "全プラン"
+msgstr "Alla planer"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 msgid "まずは無料で生成"
 msgstr "Generera gratis"
@@ -46127,8 +46221,8 @@ msgid "最初のページへ"
 msgstr "Gå till första sidan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "6か月目"
-msgstr "6:e månaden"
+#~ msgid "6か月目"
+#~ msgstr "6:e månaden"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をたたむ"
@@ -46679,6 +46773,11 @@ msgstr "Generera från bild (i2i)"
 #: app/components/achievements/achievement-watcher.tsx
 msgid "お祝いに {0} フリーコイン（7日間有効）"
 msgstr "{0} gratismynt i present (giltiga i 7 dagar)"
+
+#. placeholder {0}: value.coin
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "コイン+{0}%"
+msgstr "Mynt +{0}%"
 
 #: app/utils/leave-survey.ts
 msgid "SeaArt"
@@ -47237,8 +47336,8 @@ msgid "リクエスト{title}はお断りされました。コインは全額返
 msgstr "Beställning {title} avslogs. Dina mynt har återbetalats helt"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "続けるほど、特典が増えます"
-msgstr "Ju längre du fortsätter, desto fler förmåner får du"
+#~ msgid "続けるほど、特典が増えます"
+#~ msgstr "Ju längre du fortsätter, desto fler förmåner får du"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
@@ -48062,6 +48161,10 @@ msgstr "Att pausa stoppar inte ditt App Store-abonnemang. Avsluta det under Inst
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "毎日届くコイン。生成しない日はどうする？"
 msgstr "Mynt anländer varje dag. Genererar du inget idag?"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "使うほど、特典が増えます"
+msgstr "Ju mer du använder tjänsten, desto fler förmåner får du"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "月光"
