@@ -15077,7 +15077,7 @@ msgstr "Escolher modelo"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存"
-msgstr ""
+msgstr "Salvar nota"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
@@ -18434,7 +18434,7 @@ msgstr "Alta resolução (1 por clique)"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを消しました"
-msgstr ""
+msgstr "Nota excluída"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25644,7 +25644,7 @@ msgstr "Temas R18"
 
 #: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
 msgid "メモあり"
-msgstr ""
+msgstr "Com nota"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
@@ -26490,7 +26490,7 @@ msgstr "Não foi possível carregar as imagens geradas. Tente novamente em insta
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "保護した理由など（自分だけに表示）"
-msgstr ""
+msgstr "Motivo da proteção, etc. (visível apenas para você)"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38691,7 +38691,7 @@ msgstr "Respondido. Responder novamente"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
-msgstr ""
+msgstr "Nota salva"
 
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
@@ -40534,7 +40534,7 @@ msgstr "Estrela de Platina Celestial"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "例: 手の形がきれい・背景の参考にする"
-msgstr ""
+msgstr "Ex.: formato de mão bom, referência para fundo"
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42883,7 +42883,7 @@ msgstr "Criar"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
-msgstr ""
+msgstr "Não foi possível salvar a nota"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"

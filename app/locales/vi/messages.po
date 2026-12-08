@@ -15078,7 +15078,7 @@ msgstr "Chọn mô hình"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存"
-msgstr ""
+msgstr "Lưu ghi chú"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
@@ -18436,7 +18436,7 @@ msgstr "Độ phân giải cao (1 ảnh mỗi lần)"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを消しました"
-msgstr ""
+msgstr "Đã xóa ghi chú"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25645,7 +25645,7 @@ msgstr "Chủ đề R18"
 
 #: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
 msgid "メモあり"
-msgstr ""
+msgstr "Có ghi chú"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
@@ -26491,7 +26491,7 @@ msgstr "Không thể tải hình ảnh đã tạo. Vui lòng thử lại sau m�
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "保護した理由など（自分だけに表示）"
-msgstr ""
+msgstr "Lý do bảo vệ, v.v. (chỉ mình bạn thấy)"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38692,7 +38692,7 @@ msgstr "Đã trả lời · Trả lời lại"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
-msgstr ""
+msgstr "Đã lưu ghi chú"
 
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
@@ -40535,7 +40535,7 @@ msgstr "Ngôi sao bạch kim trên bầu trời"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "例: 手の形がきれい・背景の参考にする"
-msgstr ""
+msgstr "Ví dụ: Dáng tay đẹp, dùng làm tham khảo nền"
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42884,7 +42884,7 @@ msgstr "Tạo tác phẩm"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
-msgstr ""
+msgstr "Không thể lưu ghi chú"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"

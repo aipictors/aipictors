@@ -15078,7 +15078,7 @@ msgstr "เลือกโมเดล"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存"
-msgstr ""
+msgstr "บันทึกโน้ต"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
@@ -18436,7 +18436,7 @@ msgstr "ความละเอียดสูง (1 ภาพต่อคร�
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを消しました"
-msgstr ""
+msgstr "ลบโน้ตแล้ว"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25646,7 +25646,7 @@ msgstr "หัวข้อ R18"
 
 #: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
 msgid "メモあり"
-msgstr ""
+msgstr "มีโน้ต"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
@@ -26492,7 +26492,7 @@ msgstr "ไม่สามารถโหลดรูปภาพที่สร
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "保護した理由など（自分だけに表示）"
-msgstr ""
+msgstr "เหตุผลที่ปกป้อง (แสดงเฉพาะคุณ)"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38693,7 +38693,7 @@ msgstr "ตอบกลับแล้ว / ตอบกลับอีกคร
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
-msgstr ""
+msgstr "บันทึกโน้ตแล้ว"
 
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
@@ -40536,7 +40536,7 @@ msgstr "ดาวแพลตตินัมแห่งสรวงสวรร
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "例: 手の形がきれい・背景の参考にする"
-msgstr ""
+msgstr "เช่น รูปมือสวย, ใช้เป็นแนวทางพื้นหลัง"
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42885,7 +42885,7 @@ msgstr "สร้างผลงาน"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
-msgstr ""
+msgstr "ไม่สามารถบันทึกโน้ตได้"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"

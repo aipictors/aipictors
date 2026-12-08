@@ -15077,7 +15077,7 @@ msgstr "選擇模型"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存"
-msgstr ""
+msgstr "儲存備忘錄"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "作業中"
@@ -18434,7 +18434,7 @@ msgstr "高解析度（每次 1 張）"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを消しました"
-msgstr ""
+msgstr "已刪除備忘錄"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾する"
@@ -25644,7 +25644,7 @@ msgstr "R18 主題"
 
 #: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
 msgid "メモあり"
-msgstr ""
+msgstr "含備忘錄"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "寒色"
@@ -26490,7 +26490,7 @@ msgstr "無法載入生成的圖片。請稍後再試，或減少選擇的圖片
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "保護した理由など（自分だけに表示）"
-msgstr ""
+msgstr "保護原因等（僅對自己顯示）"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -38691,7 +38691,7 @@ msgstr "已回覆，再次回覆"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
-msgstr ""
+msgstr "已儲存備忘錄"
 
 #. placeholder {0}: breakdown.totalPt.toLocaleString()
 #: app/components/support-button.tsx
@@ -40534,7 +40534,7 @@ msgstr "天穹的白金星"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "例: 手の形がきれい・背景の参考にする"
-msgstr ""
+msgstr "例如：手部形狀好看、作為背景參考"
 
 #: app/routes/($lang)._main._index/components/home-important-release-banner.tsx
 msgid "重要"
@@ -42883,7 +42883,7 @@ msgstr "建立作品"
 
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
-msgstr ""
+msgstr "無法儲存備忘錄"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
