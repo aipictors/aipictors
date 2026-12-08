@@ -1,9 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { AwardIcon, CoinsIcon, CrownIcon, ShieldCheckIcon } from "lucide-react"
-import {
-  LOYALTY_START_DATE_TEXT,
-  type LoyaltyStatus,
-} from "~/lib/loyalty-perks"
+import type { LoyaltyStatus } from "~/lib/loyalty-perks"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -82,7 +79,7 @@ export function PlusLoyaltyPerks(props: Props) {
         </h2>
         {!props.isCompact && (
           <p className="text-muted-foreground text-sm">
-            {t`${LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。`}
+            {t`2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。`}
           </p>
         )}
       </div>
