@@ -79,7 +79,7 @@ export function PlusLoyaltyPerks(props: Props) {
         </h2>
         {!props.isCompact && (
           <p className="text-muted-foreground text-sm">
-            {t`有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。`}
+            {t`有料プランを使った期間の累計で数えます（これまでの期間も含みます。お試し期間は含みません）。解約しても累計は消えず、また入れば続きから数えます。`}
           </p>
         )}
       </div>
@@ -90,7 +90,7 @@ export function PlusLoyaltyPerks(props: Props) {
           data-testid="plus-loyalty-progress"
         >
           <p className="font-semibold text-sm">
-            {t`いま${months}か月目（${props.status.activeDays}日目）`}
+            {t`いま累計${months}か月目（${props.status.activeDays}日目）`}
           </p>
           {next && (
             <>
@@ -152,7 +152,7 @@ export function PlusLoyaltyPerks(props: Props) {
         <p className="font-bold text-sm">
           {t`継続の実績バッジ`}
           <span className="ml-2 font-normal text-muted-foreground text-xs">
-            {t`続けた期間でランクが上がり、プロフィールの実績に並びます`}
+            {t`使った期間の累計でランクが上がり、プロフィールの実績に並びます`}
           </span>
         </p>
         <ul

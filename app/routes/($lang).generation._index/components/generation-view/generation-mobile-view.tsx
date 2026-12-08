@@ -239,7 +239,7 @@ const usePlanLabel = () => {
   const loyalty = useLoyaltyStatus(isPaid)
   const streak =
     isPaid && loyalty && loyalty.activeDays > 0
-      ? t`・継続${loyalty.activeDays}日目`
+      ? t`・累計${loyalty.activeDays}日目`
       : ""
   if (type === "LITE") return `${t`ライトプラン`}${streak}`
   if (type === "STANDARD") return `${t`スタンダードプラン`}${streak}`

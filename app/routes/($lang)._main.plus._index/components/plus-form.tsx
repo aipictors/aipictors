@@ -721,12 +721,12 @@ export function PlusForm() {
               trackGrowthEvent("cancel_reason", reason)
             }
           />
-          {/* 継続特典: 解約するとここまでの期間がリセットされることを伝える */}
+          {/* 継続特典: 解約すると特典が止まり、累計も増えなくなることを伝える */}
           {currentPass && !isManagedElsewhere && (
             <div className="space-y-1.5" data-testid="cancel-loyalty-notice">
               {loyaltyStatus && loyaltyStatus.months > 0 && (
                 <p className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/5 px-3 py-2 text-sm">
-                  {tl`いま継続${loyaltyStatus.months}か月目（${loyaltyStatus.activeDays}日目）です。解約すると、ここまで続けた期間はリセットされます。`}
+                  {tl`いま累計${loyaltyStatus.months}か月目（${loyaltyStatus.activeDays}日目）です。解約すると特典が止まり、累計の日数も増えなくなります。`}
                   {loyaltyStatus.next
                     ? tl`あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典です。`
                     : ""}
@@ -899,8 +899,8 @@ export function PlusForm() {
                       data-testid="cancel-scheduled-loyalty"
                     >
                       {loyaltyStatus.next
-                        ? tl`いま継続${loyaltyStatus.activeDays}日目です。解約を取り消せば日数はそのまま続き、あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典が届きます。解約するとリセットされます。`
-                        : tl`いま継続${loyaltyStatus.activeDays}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。`}
+                        ? tl`いま累計${loyaltyStatus.activeDays}日目です。解約を取り消せば特典がそのまま続き、あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典が届きます。`
+                        : tl`いま累計${loyaltyStatus.activeDays}日目です。解約を取り消せば今の特典がそのまま続きます。`}
                     </p>
                   )}
                 </div>
@@ -970,8 +970,8 @@ export function PlusForm() {
                       </span>
                       <p className="text-sm">
                         {loyaltyStatus.next
-                          ? tl`いま${loyaltyStatus.months}か月目・あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典`
-                          : tl`いま${loyaltyStatus.months}か月目・すべての特典を達成`}
+                          ? tl`いま累計${loyaltyStatus.months}か月目・あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典`
+                          : tl`いま累計${loyaltyStatus.months}か月目・すべての特典を達成`}
                       </p>
                     </div>
                   )}
