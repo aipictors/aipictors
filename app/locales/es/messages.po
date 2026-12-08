@@ -42581,7 +42581,7 @@ msgstr "Ej.: Alguien del trabajo descubrió mi cuenta"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
-msgstr ""
+msgstr "Imágenes generadas que puedes proteger: {favoriteHistories} (límite gratuito: 56)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"

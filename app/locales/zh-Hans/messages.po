@@ -42582,7 +42582,7 @@ msgstr "例：被同事发现了账号"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
-msgstr ""
+msgstr "可保护生成的图片 {favoriteHistories} 张（免费上限 56 张）"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"

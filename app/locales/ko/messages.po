@@ -42581,7 +42581,7 @@ msgstr "예: 직장 사람에게 계정이 발견됐다"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
-msgstr ""
+msgstr "보호할 수 있는 생성 이미지 {favoriteHistories}장(무료는 56장)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"

@@ -42589,7 +42589,7 @@ msgstr "e.g. Someone from work found my account"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
-msgstr ""
+msgstr "Protect {favoriteHistories} generated images (free limit: 56)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"
