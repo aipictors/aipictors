@@ -8186,8 +8186,8 @@ msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
 msgstr "{0} कॉइन (दिन में केवल पहली बार आधी कीमत, {1} कॉइन)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "サイトのお知らせ"
-msgstr "साइट की घोषणाएँ"
+#~ msgid "サイトのお知らせ"
+#~ msgstr "साइट की घोषणाएँ"
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章を読む"
@@ -15786,8 +15786,8 @@ msgid "R18Gも表示"
 msgstr "R18G शामिल करें"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid " ・ "
-msgstr " · "
+#~ msgid " ・ "
+#~ msgstr " · "
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
@@ -18118,6 +18118,7 @@ msgid "{years, plural, other {{years}年}}"
 msgstr "{years, plural, one {{years} साल} other {{years} साल}}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
 msgid "お知らせ"
@@ -20455,12 +20456,12 @@ msgid "アニメーション画像を読み込めませんでした。小さい�
 msgstr "एनिमेटेड इमेज लोड नहीं हो सकी। कृपया छोटी इमेज आज़माएँ"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "イベント一覧へ"
-msgstr "इवेंट पर जाएँ"
+#~ msgid "イベント一覧へ"
+#~ msgstr "इवेंट पर जाएँ"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "お知らせ一覧へ"
-msgstr "घोषणाओं पर जाएँ"
+#~ msgid "お知らせ一覧へ"
+#~ msgstr "घोषणाओं पर जाएँ"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "四つん這いの側"

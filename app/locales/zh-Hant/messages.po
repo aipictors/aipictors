@@ -8186,8 +8186,8 @@ msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
 msgstr "{0} 枚（每日首次半價 {1} 枚）"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "サイトのお知らせ"
-msgstr "網站公告"
+#~ msgid "サイトのお知らせ"
+#~ msgstr "網站公告"
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章を読む"
@@ -15786,8 +15786,8 @@ msgid "R18Gも表示"
 msgstr "包含 R18G"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid " ・ "
-msgstr " · "
+#~ msgid " ・ "
+#~ msgstr " · "
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
@@ -18118,6 +18118,7 @@ msgid "{years, plural, other {{years}年}}"
 msgstr "{years, plural, other {{years} 年}}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
 msgid "お知らせ"
@@ -20456,12 +20457,12 @@ msgid "アニメーション画像を読み込めませんでした。小さい�
 msgstr "無法載入動態圖片，請嘗試較小的圖片"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "イベント一覧へ"
-msgstr "前往活動列表"
+#~ msgid "イベント一覧へ"
+#~ msgstr "前往活動列表"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "お知らせ一覧へ"
-msgstr "前往公告列表"
+#~ msgid "お知らせ一覧へ"
+#~ msgstr "前往公告列表"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "四つん這いの側"

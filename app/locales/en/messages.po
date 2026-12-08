@@ -8193,8 +8193,8 @@ msgid "{0} 枚（1 日 1 回目だけ半額の {1} 枚）"
 msgstr "{0} coins ({1} coins at half price for your first pull each day)"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "サイトのお知らせ"
-msgstr "Site announcements"
+#~ msgid "サイトのお知らせ"
+#~ msgstr "Site announcements"
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章を読む"
@@ -15793,8 +15793,8 @@ msgid "R18Gも表示"
 msgstr "Include R18G"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid " ・ "
-msgstr " · "
+#~ msgid " ・ "
+#~ msgstr " · "
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
@@ -18125,6 +18125,7 @@ msgid "{years, plural, other {{years}年}}"
 msgstr "{years, plural, one {{years} year} other {{years} years}}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
 msgid "お知らせ"
@@ -20463,12 +20464,12 @@ msgid "アニメーション画像を読み込めませんでした。小さい�
 msgstr "Failed to load the animated image. Please try a smaller image"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "イベント一覧へ"
-msgstr "Go to events"
+#~ msgid "イベント一覧へ"
+#~ msgstr "Go to events"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
-msgid "お知らせ一覧へ"
-msgstr "Go to announcements"
+#~ msgid "お知らせ一覧へ"
+#~ msgstr "Go to announcements"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "四つん這いの側"
