@@ -6392,6 +6392,11 @@ msgstr "{imageCount} immagini"
 msgid "{0}ページ目"
 msgstr "Pagina {0}"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
+msgstr "Impossibile caricare il video. Salvalo sul tuo dispositivo e riprova a selezionarlo."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
@@ -12844,6 +12849,8 @@ msgid "押すとファイル名を変更できます"
 msgstr "Clicca per rinominare"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込んでいます…"
 msgstr "Caricamento video in corso..."
 

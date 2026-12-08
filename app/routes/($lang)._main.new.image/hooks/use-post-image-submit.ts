@@ -199,7 +199,15 @@ export function usePostImageSubmit(props: Props) {
       return null
     }
 
-    return uploadPublicVideo(state.videoFile as File, token)
+    // 動画の送信は時間がかかるので、送った量に合わせてメーターを 70 → 95 まで進める（止まって見えないように）
+    return uploadPublicVideo(state.videoFile as File, token, {
+      onProgress: (ratio) => {
+        dispatch({
+          type: "SET_PROGRESS",
+          payload: Math.round(70 + ratio * 25),
+        })
+      },
+    })
   }
 
   const onPost = async () => {

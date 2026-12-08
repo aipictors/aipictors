@@ -37,6 +37,7 @@ import {
   WORK_ANIMATED_GIF_OPTIONS,
 } from "~/utils/animated-gif-to-webp"
 import { captureVideoThumbnail } from "~/utils/capture-video-thumbnail"
+import { materializePickedFile } from "~/utils/materialize-picked-file"
 import { consumeDroppedImageFiles } from "~/utils/dropped-image-files"
 import {
   formatFileSize,
@@ -289,10 +290,21 @@ export function PostImageFormUploader(props: Props) {
     }
   }
 
-  const applyVideoFile = async (file: File) => {
-    if (file.type !== "video/mp4") {
+  const applyVideoFile = async (pickedFile: File) => {
+    if (pickedFile.type !== "video/mp4") {
       toast(tl`MP4動画のみ選択できます`)
       return
+    }
+
+    // Android の写真選択から選んだ動画は、先に全部読み込んでおかないと送信が途中で止まることがある
+    const loadingToastId = toast.loading(tl`動画を読み込んでいます…`)
+    const file = await materializePickedFile(pickedFile)
+      .catch(() => null)
+      .finally(() => toast.dismiss(loadingToastId))
+    if (file === null) {
+      throw new Error(
+        tl`動画を読み込めませんでした。端末に保存してから、もう一度選んでください`,
+      )
     }
 
     if (file.size > MAX_VIDEO_FILE_SIZE_BYTES) {

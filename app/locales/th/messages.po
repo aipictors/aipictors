@@ -6392,6 +6392,11 @@ msgstr "รวม {imageCount} รูปภาพ"
 msgid "{0}ページ目"
 msgstr "หน้าที่ {0}"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
+msgstr "โหลดวิดีโอไม่สำเร็จ โปรดบันทึกลงในอุปกรณ์แล้วเลือกใหม่อีกครั้ง"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
@@ -12844,6 +12849,8 @@ msgid "押すとファイル名を変更できます"
 msgstr "คลิกเพื่อเปลี่ยนชื่อไฟล์"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込んでいます…"
 msgstr "กำลังโหลดวิดีโอ..."
 

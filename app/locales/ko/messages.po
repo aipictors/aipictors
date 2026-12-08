@@ -6391,6 +6391,11 @@ msgstr "{imageCount}장 한꺼번에"
 msgid "{0}ページ目"
 msgstr "{0}페이지"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
+msgstr "동영상을 불러올 수 없습니다. 기기에 저장한 후 다시 선택해 주세요."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
@@ -12843,6 +12848,8 @@ msgid "押すとファイル名を変更できます"
 msgstr "누르면 파일 이름을 바꿀 수 있어요"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込んでいます…"
 msgstr "동영상을 불러오는 중입니다…"
 

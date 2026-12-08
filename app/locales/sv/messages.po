@@ -6392,6 +6392,11 @@ msgstr "{imageCount} bilder"
 msgid "{0}ページ目"
 msgstr "Sida {0}"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
+msgstr "Det gick inte att läsa in videon. Spara den på din enhet och välj den igen."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "センシティブ週間お題ランキング"
@@ -12844,6 +12849,8 @@ msgid "押すとファイル名を変更できます"
 msgstr "Klicka för att byta namn"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込んでいます…"
 msgstr "Laddar video…"
 

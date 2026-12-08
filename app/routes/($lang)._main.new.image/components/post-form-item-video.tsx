@@ -6,6 +6,7 @@ import { cn } from "~/lib/utils"
 import { PostFormItemVideoThumbnail } from "~/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail"
 import { VideoItem } from "~/routes/($lang)._main.new.image/components/video-item"
 import { captureVideoThumbnail } from "~/utils/capture-video-thumbnail"
+import { materializePickedFile } from "~/utils/materialize-picked-file"
 import {
   isCloudflareStreamUrl,
   toCloudflareStreamEmbedUrl,
@@ -107,8 +108,19 @@ export function PostFormItemVideo(props: Props) {
       notifyRejectedFiles(fileRejections, i18n, maxSize)
     },
     onDrop: (acceptedFiles) => {
-      acceptedFiles.forEach(async (file) => {
-        if (file.type === "video/mp4") {
+      acceptedFiles.forEach(async (pickedFile) => {
+        if (pickedFile.type === "video/mp4") {
+          // Android の写真選択から選んだ動画は、先に全部読み込んでおかないと送信が途中で止まることがある
+          const loadingToastId = toast.loading(tl`動画を読み込んでいます…`)
+          const file = await materializePickedFile(pickedFile)
+            .catch(() => null)
+            .finally(() => toast.dismiss(loadingToastId))
+          if (file === null) {
+            toast(
+              tl`動画を読み込めませんでした。端末に保存してから、もう一度選んでください`,
+            )
+            return
+          }
           if (file.size > maxSize) {
             toast(tl`動画のサイズは${maxSizeLabel}以下にしてください`)
             return
