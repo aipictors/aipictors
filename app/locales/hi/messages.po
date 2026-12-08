@@ -2723,8 +2723,8 @@ msgstr "चुनी गई (#{0})"
 
 #. placeholder {0}: item.tags.join("、")
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "AIで生成したR18イラストの作例（モザイク処理済み）: {0}"
-msgstr "AI से बनाई गई R18 कृति का उदाहरण (मोज़ेक के साथ): {0}"
+#~ msgid "AIで生成したR18イラストの作例（モザイク処理済み）: {0}"
+#~ msgstr "AI से बनाई गई R18 कृति का उदाहरण (मोज़ेक के साथ): {0}"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -6654,6 +6654,10 @@ msgstr "क्यों न Deltamon के साथ रचनात्मक �
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{count}枚"
 msgstr "{count}"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "Aipictorsの画像生成で作ったR18画像の作例（モザイク処理済み）"
+msgstr "Aipictors की इमेज जनरेशन से बनाई गई R18 इमेज के उदाहरण (मोज़ेक के साथ)"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "<0>「{fullText}」</0> で検索"
@@ -10902,8 +10906,8 @@ msgid "受け付けています…"
 msgstr "जमा हो रहा है…"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
-msgstr "ब्राउज़र-आधारित R18 सपोर्ट वाला AI इमेज जनरेशन। एनीमे, इलस्ट्रेशन स्टाइल से लेकर सेमी-रियलिस्टिक तक, आप मुफ़्त में संवेदनशील AI आर्ट बना सकते हैं (18+)।"
+#~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
+#~ msgstr "ब्राउज़र-आधारित R18 सपोर्ट वाला AI इमेज जनरेशन। एनीमे, इलस्ट्रेशन स्टाइल से लेकर सेमी-रियलिस्टिक तक, आप मुफ़्त में संवेदनशील AI आर्ट बना सकते हैं (18+)।"
 
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
@@ -14272,6 +14276,11 @@ msgstr "safetensors के रूप में लोड नहीं किय�
 msgid "連携しています…"
 msgstr "लिंक किया जा रहा है…"
 
+#: app/routes/($lang)._main.generation.nsfw/route.tsx
+msgctxt "meta"
+msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からリアルな実写風まで、えっちな画像を作れます。実際に生成した作例を呪文つき・モザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
+msgstr "AI से मुफ़्त में एडल्ट इमेज जनरेट करें। Aipictors की इमेज जनरेशन में R18-सक्षम मॉडल हैं, जिससे आप एनीमे/इलस्ट्रेशन से लेकर रियलिस्टिक फ़ोटो तक, कामुक इमेज बना सकते हैं। यहाँ प्रॉम्प्ट और मोज़ेक के साथ असल उदाहरण दिए गए हैं। रोज़ाना फ़्री कॉइन शामिल हैं, ब्राउज़र का इस्तेमाल करें (18+)।"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "緊急の場合は<0>お問い合わせフォーム</0>からご連絡"
 msgstr "आपातकालीन मामलों के लिए, <0>संपर्क फ़ॉर्म</0> के ज़रिए हमसे संपर्क करें"
@@ -14438,8 +14447,8 @@ msgid "返信できませんでした"
 msgstr "आपका जवाब भेजा नहीं जा सका"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
-msgstr "जनरेशन स्क्रीन पर एक R18 मॉडल चुनें, जो आप बनाना चाहते हैं उसे प्रॉम्प्ट में लिखें और जनरेट बटन दबाएँ। किसी उदाहरण के \"इस प्रॉम्प्ट के साथ बनाएँ\" का उपयोग करके आप सीधे उस प्रॉम्प्ट के साथ शुरुआत कर सकते हैं।"
+#~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
+#~ msgstr "जनरेशन स्क्रीन पर एक R18 मॉडल चुनें, जो आप बनाना चाहते हैं उसे प्रॉम्प्ट में लिखें और जनरेट बटन दबाएँ। किसी उदाहरण के \"इस प्रॉम्प्ट के साथ बनाएँ\" का उपयोग करके आप सीधे उस प्रॉम्प्ट के साथ शुरुआत कर सकते हैं।"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -14983,6 +14992,10 @@ msgstr "मुझे पता है कि अकाउंट डिलीट 
 msgctxt "About the generator"
 msgid "生成機能について"
 msgstr "जनरेटर के बारे में"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調から写真のようなリアル調まで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
+msgstr "ब्राउज़र पर चलने वाली R18 सपोर्टेड AI इमेज जनरेशन। एनीमे/इलस्ट्रेशन से लेकर रियलिस्टिक फ़ोटो तक, कामुक AI इलस्ट्रेशन और एडल्ट इमेज मुफ़्त में बनाएँ (18+)।"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
@@ -16526,9 +16539,9 @@ msgid "Step 3：投稿完了！"
 msgstr "स्टेप 3: पोस्ट पूरी हुई!"
 
 #: app/routes/($lang)._main.generation.nsfw/route.tsx
-msgctxt "meta"
-msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
-msgstr "AI के साथ मुफ़्त में संवेदनशील इमेज जनरेट करें। Aipictors का इमेज जनरेशन R18 मॉडल के साथ आता है, जिससे आप एनीमे, इलस्ट्रेशन और सेमी-रियलिस्टिक स्टाइल में संवेदनशील AI आर्ट बना सकते हैं। प्रॉम्प्ट के साथ मोज़ेक वाली कृतियाँ देखें। रोज़ाना मुफ़्त कॉइन मिलते हैं, केवल ब्राउज़र से उपयोग करें (18+)।"
+#~ msgctxt "meta"
+#~ msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
+#~ msgstr "AI के साथ मुफ़्त में संवेदनशील इमेज जनरेट करें। Aipictors का इमेज जनरेशन R18 मॉडल के साथ आता है, जिससे आप एनीमे, इलस्ट्रेशन और सेमी-रियलिस्टिक स्टाइल में संवेदनशील AI आर्ट बना सकते हैं। प्रॉम्प्ट के साथ मोज़ेक वाली कृतियाँ देखें। रोज़ाना मुफ़्त कॉइन मिलते हैं, केवल ब्राउज़र से उपयोग करें (18+)।"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -17929,8 +17942,8 @@ msgid "作者<0>*</0>"
 msgstr "लेखक<0>*</0>"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "作品（18+）"
-msgstr "कृति (18+)"
+#~ msgid "作品（18+）"
+#~ msgstr "कृति (18+)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20572,8 +20585,8 @@ msgid "胸部も"
 msgstr "छाती भी"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "元の作品を見る（18歳以上）"
-msgstr "मूल कृति देखें (18+)"
+#~ msgid "元の作品を見る（18歳以上）"
+#~ msgstr "मूल कृति देखें (18+)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "今週のピックアップモデル {pickupWeek}: {pickupModelName}"
@@ -21905,6 +21918,11 @@ msgctxt "4th anniversary stats"
 msgid "作られたスタンプ"
 msgstr "बनाए गए स्टिकर"
 
+#. placeholder {0}: item.tags.join("、")
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "AIで生成したR18画像の作例（モザイク処理済み）: {0}"
+msgstr "AI द्वारा जनरेट की गई R18 इमेज के उदाहरण (मोज़ेक के साथ): {0}"
+
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
 msgstr "इस पेज पर कोई कृति नहीं है।"
@@ -22695,8 +22713,8 @@ msgid "やり直す"
 msgstr "फिर से करें"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
-msgstr "AI द्वारा निर्मित R18 आर्ट के उदाहरण (मोज़ेक के साथ)"
+#~ msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
+#~ msgstr "AI द्वारा निर्मित R18 आर्ट के उदाहरण (मोज़ेक के साथ)"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "いま開催中のイベントはありません。もうすぐ始まるイベントをのぞいてみよう。"
@@ -23549,6 +23567,10 @@ msgstr "जनरेशन की कोई जानकारी नहीं �
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "और प्रॉम्प्ट कलेक्शन"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調から写真のようなリアル調まで、えっちな画像を無料で生成できます。ブラウザだけで、スマホからでも。"
+msgstr "Aipictors की इमेज जनरेशन R18 को सपोर्ट करती है। एनीमे/इलस्ट्रेशन से लेकर रियलिस्टिक फ़ोटो तक, कामुक इमेज मुफ़्त में बनाएँ। ब्राउज़र या स्मार्टफ़ोन से कभी भी।"
 
 #: app/components/support-button.tsx
 msgid "このユーザーにはメッセージを送れません"
@@ -28283,8 +28305,8 @@ msgid "複数選択して一括ダウンロードできます。"
 msgstr "आप एक साथ कई चुनकर थोक में डाउनलोड कर सकते हैं।"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "Aipictors に投稿された、呪文（プロンプト）公開の R18 AIイラストです。このページではモザイクをかけた縮小画像で紹介しています。18歳以上の方は元の作品で呪文を見たり、同じ呪文で生成したりできます。"
-msgstr "ये Aipictors पर पोस्ट की गई R18 AI आर्ट हैं, जिनमें प्रॉम्प्ट सार्वजनिक हैं। इस पेज पर, इन्हें मोज़ेक के साथ छोटी थंबनेल इमेज के रूप में दिखाया गया है। यदि आप 18+ हैं, तो आप मूल कृति खोलकर प्रॉम्प्ट देख सकते हैं या उसी प्रॉम्प्ट के साथ जनरेट कर सकते हैं।"
+#~ msgid "Aipictors に投稿された、呪文（プロンプト）公開の R18 AIイラストです。このページではモザイクをかけた縮小画像で紹介しています。18歳以上の方は元の作品で呪文を見たり、同じ呪文で生成したりできます。"
+#~ msgstr "ये Aipictors पर पोस्ट की गई R18 AI आर्ट हैं, जिनमें प्रॉम्प्ट सार्वजनिक हैं। इस पेज पर, इन्हें मोज़ेक के साथ छोटी थंबनेल इमेज के रूप में दिखाया गया है। यदि आप 18+ हैं, तो आप मूल कृति खोलकर प्रॉम्प्ट देख सकते हैं या उसी प्रॉम्प्ट के साथ जनरेट कर सकते हैं।"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "スパム行為"
@@ -36725,6 +36747,10 @@ msgctxt "prompt-keyword"
 msgid "汎用"
 msgstr "सामान्य"
 
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、モデルと呪文が入った状態で始められます。"
+msgstr "जनरेशन स्क्रीन पर लिस्ट से R18 मॉडल चुनें, अपना प्रॉम्प्ट डालें और जनरेट बटन दबाएँ। आप किसी उदाहरण पर \"इस प्रॉम्प्ट के साथ बनाएँ\" चुनकर मॉडल और प्रॉम्प्ट को पहले से लोड कर सकते हैं।"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "Hide"
 msgid "非公開"
@@ -41173,8 +41199,8 @@ msgid "公式モデル・みんなのモデル・自分のモデルをまとめ�
 msgstr "इमेज जनरेशन के लिए मॉडल खोजें, अपलोड करें और व्यवस्थित करें"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
-msgstr "इस पेज के उदाहरणों में \"इस प्रॉम्प्ट के साथ बनाएँ\" दबाकर आप उस कृति के प्रॉम्प्ट के साथ जनरेशन स्क्रीन खोल सकते हैं। R18 प्रॉम्प्ट कलेक्शन में आप लोकप्रियता के आधार पर शैलियाँ ढूँढ सकते हैं।"
+#~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
+#~ msgstr "इस पेज के उदाहरणों में \"इस प्रॉम्प्ट के साथ बनाएँ\" दबाकर आप उस कृति के प्रॉम्प्ट के साथ जनरेशन स्क्रीन खोल सकते हैं। R18 प्रॉम्प्ट कलेक्शन में आप लोकप्रियता के आधार पर शैलियाँ ढूँढ सकते हैं।"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"
@@ -42505,6 +42531,10 @@ msgstr "आप Google या LINE से वेरिफ़ाई कर सक�
 msgid "選択を外す"
 msgstr "चयन हटाएं"
 
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "リアル・実写風"
+msgstr "रियलिस्टिक/फ़ोटो जैसी"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"
@@ -42801,8 +42831,8 @@ msgid "スペシャル枠ガチャ"
 msgstr "फ़्रेम गाचा"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調からセミリアルまで、えっちなAIイラストを無料で生成できます。ブラウザだけで、スマホからでも。"
-msgstr "Aipictors का इमेज जनरेशन R18 को सपोर्ट करता है। आप एनीमे से लेकर सेमी-रियलिस्टिक स्टाइल तक संवेदनशील AI आर्ट मुफ़्त में बना सकते हैं। बस ब्राउज़र का उपयोग करें, यहाँ तक कि अपने फ़ोन से भी।"
+#~ msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調からセミリアルまで、えっちなAIイラストを無料で生成できます。ブラウザだけで、スマホからでも。"
+#~ msgstr "Aipictors का इमेज जनरेशन R18 को सपोर्ट करता है। आप एनीमे से लेकर सेमी-रियलिस्टिक स्टाइल तक संवेदनशील AI आर्ट मुफ़्त में बना सकते हैं। बस ब्राउज़र का उपयोग करें, यहाँ तक कि अपने फ़ोन से भी।"
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
@@ -44717,6 +44747,10 @@ msgstr "#1"
 msgid "プロンプトの共有（任意）"
 msgstr "प्रॉम्प्ट शेयर करें (वैकल्पिक)"
 
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "Aipictors の画像生成で、R18 向けのモデルを使って実際に作った画像です。このページではモザイクをかけた縮小画像で紹介しています。「この呪文で作る」から、同じモデルと呪文で生成できます（18歳以上）。"
+msgstr "ये इमेज Aipictors की इमेज जनरेशन में R18 मॉडल का उपयोग करके बनाई गई हैं। इस पेज पर इन्हें मोज़ेक के साथ छोटा करके दिखाया गया है। आप \"इस प्रॉम्प्ट के साथ बनाएँ\" पर क्लिक करके उसी मॉडल और प्रॉम्प्ट से अपनी इमेज बना सकते हैं (18+)।"
+
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "左右に開く"
 msgstr "दाएं या बाएं खोलें"
@@ -44781,6 +44815,10 @@ msgstr "{seasonName} {year}"
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 msgid "この週はまだデータがありません。"
 msgstr "इस हफ़्ते का अभी कोई डेटा नहीं है।"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "このページの作例の「この呪文で作る」から、その作例のモデルと呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
+msgstr "आप इस पेज के उदाहरणों पर \"इस प्रॉम्प्ट के साथ बनाएँ\" पर क्लिक करके मॉडल और प्रॉम्प्ट के साथ जनरेशन स्क्रीन खोल सकते हैं। R18 प्रॉम्प्ट कलेक्शन में आप कैटेगरी के अनुसार लोकप्रिय प्रॉम्प्ट ढूँढ सकते हैं।"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）{usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
@@ -44891,8 +44929,8 @@ msgid "受け取った応援コインの累計 pt と、フリー / プレミア
 msgstr "कुल प्राप्त सपोर्ट पॉइंट की समीक्षा करें और फ़्री / प्रीमियम का विवरण देखें। सपोर्ट के रूप में प्राप्त होने वाले प्रीमियम कॉइन क्रिएटर रिवॉर्ड (बैंक पेआउट) के लिए योग्य होते हैं (R18 / R18G कृतियों को प्रकाशित करने वाले इसके लिए योग्य नहीं हैं)।"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "セミリアル・2.5D"
-msgstr "सेमी-रियलिस्टिक और 2.5D"
+#~ msgid "セミリアル・2.5D"
+#~ msgstr "सेमी-रियलिस्टिक और 2.5D"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"

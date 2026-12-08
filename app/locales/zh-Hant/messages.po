@@ -2723,8 +2723,8 @@ msgstr "已選擇（第 {0} 張）"
 
 #. placeholder {0}: item.tags.join("、")
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "AIで生成したR18イラストの作例（モザイク処理済み）: {0}"
-msgstr "使用 AI 生成的 R18 插畫範例（已進行馬賽克處理）：{0}"
+#~ msgid "AIで生成したR18イラストの作例（モザイク処理済み）: {0}"
+#~ msgstr "使用 AI 生成的 R18 插畫範例（已進行馬賽克處理）：{0}"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -6654,6 +6654,10 @@ msgstr "要不要透過和 Deltamon 一起創作，開啟享受 AI 創作的契�
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{count}枚"
 msgstr "{count} 張"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "Aipictorsの画像生成で作ったR18画像の作例（モザイク処理済み）"
+msgstr "使用 Aipictors 生成的 R18 圖片範例（已進行馬賽克處理）"
 
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "<0>「{fullText}」</0> で検索"
@@ -10902,8 +10906,8 @@ msgid "受け付けています…"
 msgstr "受理中…"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
-msgstr "可在瀏覽器上使用的 R18 對應 AI 圖片生成。從動畫、插畫風格到半寫實，都能免費製作色情圖片與成人 AI 插畫（18 歲以上）。"
+#~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
+#~ msgstr "可在瀏覽器上使用的 R18 對應 AI 圖片生成。從動畫、插畫風格到半寫實，都能免費製作色情圖片與成人 AI 插畫（18 歲以上）。"
 
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
@@ -14272,6 +14276,11 @@ msgstr "無法作為 safetensors 讀取。請確認檔案是否損毀。"
 msgid "連携しています…"
 msgstr "綁定中…"
 
+#: app/routes/($lang)._main.generation.nsfw/route.tsx
+msgctxt "meta"
+msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からリアルな実写風まで、えっちな画像を作れます。実際に生成した作例を呪文つき・モザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
+msgstr "免費使用 AI 生成成人圖片。Aipictors 的圖片生成功能支援 R18 模型，無論是動漫插畫風格還是真實照片風格，皆可創作色情圖片。我們展示了實際生成的範例，包含提示詞與馬賽克處理。每日提供免費金幣，只需瀏覽器即可使用（限 18 歲以上）。"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "緊急の場合は<0>お問い合わせフォーム</0>からご連絡"
 msgstr "緊急情況請透過<0>聯絡表單</0>聯絡我們"
@@ -14438,8 +14447,8 @@ msgid "返信できませんでした"
 msgstr "無法送出回覆"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
-msgstr "在生成畫面的模型列表中選擇 R18 專用模型，並在提示詞中輸入想製作的內容後按下生成按鈕。若從範例的「使用此提示詞」開始，則可以在已填入提示詞的狀態下開始生成。"
+#~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
+#~ msgstr "在生成畫面的模型列表中選擇 R18 專用模型，並在提示詞中輸入想製作的內容後按下生成按鈕。若從範例的「使用此提示詞」開始，則可以在已填入提示詞的狀態下開始生成。"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -14983,6 +14992,10 @@ msgstr "我了解刪除帳號後帳號資料無法復原，作品將變為不公
 msgctxt "About the generator"
 msgid "生成機能について"
 msgstr "關於生成功能"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調から写真のようなリアル調まで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
+msgstr "支援 R18 的瀏覽器 AI 圖片生成。從動漫插畫到擬真照片風格，皆可免費創作色情與成人 AI 繪圖（限 18 歲以上）。"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
@@ -16526,9 +16539,9 @@ msgid "Step 3：投稿完了！"
 msgstr "Step 3：發布完成！"
 
 #: app/routes/($lang)._main.generation.nsfw/route.tsx
-msgctxt "meta"
-msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
-msgstr "免費生成 AI 色情圖片。Aipictors 的圖片生成支援 R18 模型，從動畫、插畫風格到半寫實，都能製作成人向 AI 插畫。介紹附有馬賽克的提示詞公開範例。每天附送免費金幣，僅需瀏覽器即可使用（18 歲以上）。"
+#~ msgctxt "meta"
+#~ msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
+#~ msgstr "免費生成 AI 色情圖片。Aipictors 的圖片生成支援 R18 模型，從動畫、插畫風格到半寫實，都能製作成人向 AI 插畫。介紹附有馬賽克的提示詞公開範例。每天附送免費金幣，僅需瀏覽器即可使用（18 歲以上）。"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -17929,8 +17942,8 @@ msgid "作者<0>*</0>"
 msgstr "作者<0>*</0>"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "作品（18+）"
-msgstr "作品（18+）"
+#~ msgid "作品（18+）"
+#~ msgstr "作品（18+）"
 
 #: app/config.ts
 msgctxt "meta"
@@ -20573,8 +20586,8 @@ msgid "胸部も"
 msgstr "胸部也套用"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "元の作品を見る（18歳以上）"
-msgstr "查看原始作品（18 歲以上）"
+#~ msgid "元の作品を見る（18歳以上）"
+#~ msgstr "查看原始作品（18 歲以上）"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "今週のピックアップモデル {pickupWeek}: {pickupModelName}"
@@ -21906,6 +21919,11 @@ msgctxt "4th anniversary stats"
 msgid "作られたスタンプ"
 msgstr "製作的貼圖"
 
+#. placeholder {0}: item.tags.join("、")
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "AIで生成したR18画像の作例（モザイク処理済み）: {0}"
+msgstr "AI 生成的 R18 圖片範例（已進行馬賽克處理）：{0}"
+
 #: app/components/feed-load-error.tsx
 msgid "このページに作品はありません。"
 msgstr "此頁面沒有作品。"
@@ -22696,8 +22714,8 @@ msgid "やり直す"
 msgstr "重做"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
-msgstr "AI 製作的 R18 插畫範例（已進行馬賽克處理）"
+#~ msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
+#~ msgstr "AI 製作的 R18 插畫範例（已進行馬賽克處理）"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "いま開催中のイベントはありません。もうすぐ始まるイベントをのぞいてみよう。"
@@ -23550,6 +23568,10 @@ msgstr "沒有生成資訊"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "ほかのキャラクター・タグ・モデルの呪文まとめ"
 msgstr "其他角色、標籤、模型的提示詞彙整"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調から写真のようなリアル調まで、えっちな画像を無料で生成できます。ブラウザだけで、スマホからでも。"
+msgstr "Aipictors 的圖片生成功能支援 R18。從動漫插畫到擬真照片風格，皆可免費生成色情圖片。使用手機或電腦瀏覽器即可操作。"
 
 #: app/components/support-button.tsx
 msgid "このユーザーにはメッセージを送れません"
@@ -28284,8 +28306,8 @@ msgid "複数選択して一括ダウンロードできます。"
 msgstr "可多選後批次下載。"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "Aipictors に投稿された、呪文（プロンプト）公開の R18 AIイラストです。このページではモザイクをかけた縮小画像で紹介しています。18歳以上の方は元の作品で呪文を見たり、同じ呪文で生成したりできます。"
-msgstr "這是 Aipictors 上發布並公開提示詞的 R18 AI 插畫。本頁面以馬賽克縮圖展示。18 歲以上的使用者可以查看原始作品中的提示詞，或使用相同的提示詞進行生成。"
+#~ msgid "Aipictors に投稿された、呪文（プロンプト）公開の R18 AIイラストです。このページではモザイクをかけた縮小画像で紹介しています。18歳以上の方は元の作品で呪文を見たり、同じ呪文で生成したりできます。"
+#~ msgstr "這是 Aipictors 上發布並公開提示詞的 R18 AI 插畫。本頁面以馬賽克縮圖展示。18 歲以上的使用者可以查看原始作品中的提示詞，或使用相同的提示詞進行生成。"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "スパム行為"
@@ -36726,6 +36748,10 @@ msgctxt "prompt-keyword"
 msgid "汎用"
 msgstr "通用"
 
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、モデルと呪文が入った状態で始められます。"
+msgstr "在生成頁面的模型清單中選擇 R18 模型，輸入想要生成的內容作為提示詞，再按下生成按鈕即可。透過範例中的「使用此提示詞生成」，可以直接帶入該模型與提示詞開始創作。"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "Hide"
 msgid "非公開"
@@ -41174,8 +41200,8 @@ msgid "公式モデル・みんなのモデル・自分のモデルをまとめ�
 msgstr "可集中搜尋官方模型、社群模型、自己的模型，並進行上傳或整理。"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
-msgstr "從本頁面的作品範例點選「使用此提示詞」，即可在已填入該作品提示詞的狀態下開啟生成畫面。在 R18 提示詞彙整中，可以尋找各類別的熱門提示詞。"
+#~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
+#~ msgstr "從本頁面的作品範例點選「使用此提示詞」，即可在已填入該作品提示詞的狀態下開啟生成畫面。在 R18 提示詞彙整中，可以尋找各類別的熱門提示詞。"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"
@@ -42506,6 +42532,10 @@ msgstr "可以用 Google 或 LINE 進行身分驗證。如果遇到問題，請�
 msgid "選択を外す"
 msgstr "取消選取"
 
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "リアル・実写風"
+msgstr "真實／照片風格"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "木"
@@ -42802,8 +42832,8 @@ msgid "スペシャル枠ガチャ"
 msgstr "特殊頭像框轉蛋"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調からセミリアルまで、えっちなAIイラストを無料で生成できます。ブラウザだけで、スマホからでも。"
-msgstr "Aipictors 的圖片生成支援 R18。從動畫、插畫風格到半寫實，都能免費生成成人 AI 插畫。僅需瀏覽器，手機也能操作。"
+#~ msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調からセミリアルまで、えっちなAIイラストを無料で生成できます。ブラウザだけで、スマホからでも。"
+#~ msgstr "Aipictors 的圖片生成支援 R18。從動畫、插畫風格到半寫實，都能免費生成成人 AI 插畫。僅需瀏覽器，手機也能操作。"
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
@@ -44718,6 +44748,10 @@ msgstr "第 1 名"
 msgid "プロンプトの共有（任意）"
 msgstr "分享提示詞（選填）"
 
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "Aipictors の画像生成で、R18 向けのモデルを使って実際に作った画像です。このページではモザイクをかけた縮小画像で紹介しています。「この呪文で作る」から、同じモデルと呪文で生成できます（18歳以上）。"
+msgstr "這是使用 Aipictors 圖片生成的 R18 模型所創作的實際圖片。本頁面以經過馬賽克處理的縮圖展示。您可以透過「使用此提示詞生成」來使用相同的模型與提示詞進行創作（限 18 歲以上）。"
+
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "左右に開く"
 msgstr "左右張開"
@@ -44782,6 +44816,10 @@ msgstr "{year} 年{seasonName}"
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 msgid "この週はまだデータがありません。"
 msgstr "這週還沒有資料。"
+
+#: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+msgid "このページの作例の「この呪文で作る」から、その作例のモデルと呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
+msgstr "點擊本頁範例中的「使用此提示詞生成」，即可在已設定好該模型與提示詞的狀態下開啟生成頁面。在 R18 提示詞彙整中，您可以依照分類搜尋人氣提示詞。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）{usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
@@ -44892,8 +44930,8 @@ msgid "受け取った応援コインの累計 pt と、フリー / プレミア
 msgstr "可查看收到的應援金幣累計 pt，以及免費／進階的明細。你收到的應援中，付費進階金幣的部分可列入創作者獎勵（銀行匯款）（公開 R18、R18G 作品者除外）。"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
-msgid "セミリアル・2.5D"
-msgstr "半寫實、2.5D"
+#~ msgid "セミリアル・2.5D"
+#~ msgstr "半寫實、2.5D"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
