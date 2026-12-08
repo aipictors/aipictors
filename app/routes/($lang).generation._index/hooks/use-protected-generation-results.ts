@@ -1,3 +1,4 @@
+import { useLoyaltyStatus } from "~/lib/loyalty-perks"
 import { useQuery, type WatchQueryFetchPolicy } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext } from "react"
@@ -38,13 +39,19 @@ type ProtectedResult = { nanoid: string; memo: string | null }
 export function useMaxProtectedCount() {
   const queryData = useGenerationQuery()
   const counts = config.passFeature.imageGenerationHistoriesCount
-  switch (queryData.currentPass?.type) {
+  const passType = queryData.currentPass?.type
+  const isPaid =
+    passType === "PREMIUM" || passType === "STANDARD" || passType === "LITE"
+  // 継続特典: 3 か月目から +50（サーバーの上限と同じ）
+  const loyalty = useLoyaltyStatus(isPaid)
+  const bonus = isPaid ? (loyalty?.protectBonus ?? 0) : 0
+  switch (passType) {
     case "PREMIUM":
-      return counts.premium
+      return counts.premium + bonus
     case "STANDARD":
-      return counts.standard
+      return counts.standard + bonus
     case "LITE":
-      return counts.lite
+      return counts.lite + bonus
     default:
       return counts.free
   }

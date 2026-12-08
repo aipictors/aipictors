@@ -1,3 +1,5 @@
+import { useLoyaltyStatus } from "~/lib/loyalty-perks"
+import { PlusLoyaltyPerks } from "~/routes/($lang)._main.plus._index/components/plus-loyalty-perks"
 import { useLingui } from "@lingui/react/macro"
 import { useSuspenseQuery } from "@apollo/client/index"
 import { getAuth, getIdToken } from "firebase/auth"
@@ -162,6 +164,8 @@ export function PlusForm() {
       data.viewer.currentPass.paymentProvider !== "APP_STORE" &&
       data.viewer.currentPass.paymentProvider !== "GOOGLE_PLAY",
   )
+
+  const loyaltyStatus = useLoyaltyStatus(Boolean(data.viewer?.currentPass))
 
   const withAuthHeader = async () => {
     const currentUser = getAuth().currentUser
@@ -717,6 +721,20 @@ export function PlusForm() {
               trackGrowthEvent("cancel_reason", reason)
             }
           />
+          {/* 継続特典: 解約するとここまでの期間がリセットされることを伝える */}
+          {currentPass && !isManagedElsewhere && (
+            <div className="space-y-1.5" data-testid="cancel-loyalty-notice">
+              {loyaltyStatus && loyaltyStatus.months > 0 && (
+                <p className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/5 px-3 py-2 text-sm">
+                  {tl`いま継続${loyaltyStatus.months}か月目（${loyaltyStatus.activeDays}日目）です。解約すると、ここまで続けた期間はリセットされます。`}
+                  {loyaltyStatus.next
+                    ? tl`あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典です。`
+                    : ""}
+                </p>
+              )}
+              <PlusLoyaltyPerks status={loyaltyStatus} isCompact />
+            </div>
+          )}
           {cancelReason && currentPass && (
             <RetentionSuggestion
               reason={cancelReason}
@@ -931,6 +949,21 @@ export function PlusForm() {
                     </p>
                   </div>
                 )}
+                {!isCancelScheduled &&
+                  !isManagedElsewhere &&
+                  loyaltyStatus &&
+                  loyaltyStatus.months > 0 && (
+                    <div className="flex">
+                      <span className="mr-2 mb-2 shrink-0 rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-800 text-sm dark:bg-amber-900/40 dark:text-amber-200">
+                        {tl`継続特典`}
+                      </span>
+                      <p className="text-sm">
+                        {loyaltyStatus.next
+                          ? tl`いま${loyaltyStatus.months}か月目・あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典`
+                          : tl`いま${loyaltyStatus.months}か月目・すべての特典を達成`}
+                      </p>
+                    </div>
+                  )}
               </div>
               {isPrepaidPass ? (
                 <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-900 text-sm dark:border-red-900 dark:bg-red-950/30 dark:text-red-100">

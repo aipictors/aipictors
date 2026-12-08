@@ -1,3 +1,5 @@
+import { useLoyaltyStatus } from "~/lib/loyalty-perks"
+import { PlusLoyaltyPerks } from "~/routes/($lang)._main.plus._index/components/plus-loyalty-perks"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -97,6 +99,7 @@ export default function Plus() {
   const authContext = useContext(AuthContext)
   const plusStatus = usePlusStatus()
   const isNotMember = plusStatus === "guest" || plusStatus === "free"
+  const loyaltyStatus = useLoyaltyStatus(authContext.isLoggedIn && !isNotMember)
   const usd =
     i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
 
@@ -155,6 +158,8 @@ export default function Plus() {
           </ul>
         )}
       </section>
+      {/* 継続特典（続けるほど増える特典）。契約中なら今どこまで来ているかも */}
+      <PlusLoyaltyPerks status={loyaltyStatus} />
       <PlusPersonaBenefits />
       <PlusBatchDiscount />
       <PlusCoinUses />

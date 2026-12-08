@@ -1,0 +1,154 @@
+import { useLingui } from "@lingui/react/macro"
+import { AwardIcon, CoinsIcon, CrownIcon, ShieldCheckIcon } from "lucide-react"
+import {
+  LOYALTY_START_DATE_TEXT,
+  type LoyaltyStatus,
+} from "~/lib/loyalty-perks"
+import { cn } from "~/lib/utils"
+
+type Props = {
+  /** 自分の継続の状態（契約中のときだけ。無ければ段階の説明だけ） */
+  status?: LoyaltyStatus | null
+  /** 解約の画面など狭い場所用（説明を短く） */
+  isCompact?: boolean
+  className?: string
+}
+
+/**
+ * 継続特典（続けた期間で増える特典）の段階と、今どこまで来ているか
+ */
+export function PlusLoyaltyPerks(props: Props) {
+  const { t } = useLingui()
+  const months = props.status?.months ?? 0
+  const steps = [
+    {
+      months: 2,
+      icon: (
+        <img
+          src="/avatar-frames/deco/gacha-ur-lotus.w128.webp"
+          alt=""
+          width={40}
+          height={40}
+          className="size-10"
+        />
+      ),
+      title: t`2か月目`,
+      body: t`継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%`,
+    },
+    {
+      months: 3,
+      icon: <ShieldCheckIcon className="size-6 text-sky-500" />,
+      title: t`3か月目`,
+      body: t`保護できる生成画像 +50枚`,
+    },
+    {
+      months: 6,
+      icon: <AwardIcon className="size-6 text-amber-500" />,
+      title: t`6か月目`,
+      body: t`継続バッジ・毎日のコイン +20%`,
+    },
+    {
+      months: 12,
+      icon: <CrownIcon className="size-6 text-fuchsia-500" />,
+      title: t`12か月目`,
+      body: t`特別なヘッダー枠・毎日のコイン +30%`,
+    },
+  ]
+  const next = props.status?.next ?? null
+
+  return (
+    <section
+      aria-labelledby="plus-loyalty-perks"
+      className={cn(
+        "rounded-3xl border bg-gradient-to-br from-fuchsia-500/10 via-background to-amber-500/10",
+        props.isCompact ? "p-3" : "p-5 md:p-8",
+        props.className,
+      )}
+      data-testid="plus-loyalty-perks"
+    >
+      <div className="space-y-1.5">
+        <p className="inline-flex items-center gap-1.5 rounded-full bg-fuchsia-500 px-3 py-1 font-bold text-white text-xs">
+          <CoinsIcon className="size-3.5" />
+          {t`継続特典`}
+        </p>
+        <h2
+          id="plus-loyalty-perks"
+          className={cn(
+            "font-bold",
+            props.isCompact ? "text-sm" : "text-xl md:text-2xl",
+          )}
+        >
+          {t`続けるほど、特典が増えます`}
+        </h2>
+        {!props.isCompact && (
+          <p className="text-muted-foreground text-sm">
+            {t`${LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。`}
+          </p>
+        )}
+      </div>
+
+      {props.status && props.status.months > 0 && (
+        <div
+          className="mt-3 rounded-2xl border bg-background/80 p-3"
+          data-testid="plus-loyalty-progress"
+        >
+          <p className="font-semibold text-sm">
+            {t`いま${months}か月目（${props.status.activeDays}日目）`}
+          </p>
+          {next && (
+            <>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400"
+                  style={{
+                    width: `${Math.min(100, Math.max(4, (props.status.activeDays / ((next.months - 1) * 30 + 1)) * 100))}%`,
+                  }}
+                />
+              </div>
+              <p className="mt-1 text-muted-foreground text-xs">
+                {t`${next.months}か月目の特典まで、あと${next.daysLeft}日`}
+              </p>
+            </>
+          )}
+        </div>
+      )}
+
+      <ol
+        className={cn(
+          "mt-3 grid gap-2",
+          props.isCompact ? "grid-cols-1" : "sm:grid-cols-2 lg:grid-cols-4",
+        )}
+      >
+        {steps.map((step) => {
+          const isReached = months >= step.months
+          return (
+            <li
+              key={step.months}
+              className={cn(
+                "flex items-center gap-3 rounded-2xl border bg-background p-3",
+                isReached && "border-fuchsia-400 ring-1 ring-fuchsia-400/50",
+              )}
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted/60">
+                {step.icon}
+              </span>
+              <span className="min-w-0">
+                <span className="flex items-center gap-1.5 font-bold text-sm">
+                  {step.title}
+                  {isReached && (
+                    <span className="rounded-full bg-fuchsia-500 px-1.5 py-0.5 text-[10px] text-white">
+                      {t`達成`}
+                    </span>
+                  )}
+                </span>
+                <span className="block text-muted-foreground text-xs leading-snug">
+                  {step.body}
+                </span>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
