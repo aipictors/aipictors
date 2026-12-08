@@ -26331,7 +26331,7 @@ msgstr "Publier l'évaluation IA"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Exemple : avec l'offre Standard, vous recevez {0} pièces chaque jour, ce qui permet d'effectuer {standardRounds} générations standard de 4 images chacune (soit {1} images). Les pièces gratuites sont utilisées en priorité pour la génération, et le montant restant est prélevé sur vos pièces premium achetées."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36620,7 +36620,7 @@ msgstr "Vidéos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Le coût par image est de 10 pour une génération standard, 20 pour une haute résolution, 50 pour une génération à partir d'une image, 50 pour Nano Banana et 100 pour Nano Banana 2. Les offres payantes génèrent 4 images à la fois (1 pour la haute résolution et la génération à partir d'une image), tandis que la version gratuite génère 1 image. Lorsque vous générez 2 images ou plus à la fois, le coût à partir de la deuxième image bénéficie d'une remise de 20 % (soit 34 pièces pour 4 images standard)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38810,7 +38810,7 @@ msgstr "Trier par"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Offre : 4 images par génération = {fourImagesCoinCost} pièces (20 % de remise à partir de la 2e image), Gratuit : {0} image = {1} pièce"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

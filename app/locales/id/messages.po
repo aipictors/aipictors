@@ -26331,7 +26331,7 @@ msgstr "Publikasikan penilaian AI"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Contoh: Dengan paket Standard, Anda mendapatkan {0} koin setiap hari, yang memungkinkan Anda melakukan {standardRounds} kali pembuatan standar sebanyak 4 gambar per kali ({1} gambar total). Koin gratis digunakan terlebih dahulu untuk pembuatan, dan kekurangan koin akan diambil dari koin premium yang telah Anda beli."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36620,7 +36620,7 @@ msgstr "Video"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Biaya koin per gambar adalah 10 untuk standar, 20 untuk resolusi tinggi, 50 untuk pembuatan dari gambar, 50 untuk Nano Banana, dan 100 untuk Nano Banana 2. Paket berbayar menghasilkan 4 gambar sekaligus (1 untuk resolusi tinggi dan pembuatan dari gambar), sedangkan versi gratis menghasilkan 1 gambar. Saat membuat 2 gambar atau lebih sekaligus, biaya mulai dari gambar kedua didiskon 20% (34 koin untuk 4 gambar standar)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38810,7 +38810,7 @@ msgstr "Urutkan"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Paket: 4 gambar per kali = {fourImagesCoinCost} koin (diskon 20% mulai gambar kedua), Gratis: {0} gambar = {1} koin"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

@@ -26330,7 +26330,7 @@ msgstr "公開 AI 評分"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "例如：若為 Standard 方案，每天可獲得 {0} 金幣，通常生成可進行 {standardRounds} 次，每次 4 張（共 {1} 張）。生成時會優先使用免費金幣，不足部分將會扣除購買的進階金幣。"
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36619,7 +36619,7 @@ msgstr "影片"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "單張圖片所需金幣為：通常 10、高解析度 20、以圖生圖 50、Nano Banana 50、Nano Banana 2 100。付費方案一次可生成 4 張（高解析度與以圖生圖為 1 張），免費版則為 1 張。一次生成 2 張以上時，第 2 張起的金幣消耗可享 8 折優惠（若為通常 4 張則需 34 金幣）。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38809,7 +38809,7 @@ msgstr "排序方式"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "方案：一次生成 4 張＝{fourImagesCoinCost} 金幣（第 2 張起享 8 折優惠），免費：{0} 張＝{1} 金幣"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

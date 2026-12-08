@@ -26329,7 +26329,7 @@ msgstr "AI रेटिंग पब्लिश करें"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "उदाहरण: Standard प्लान के साथ आपको रोज़ {0} कॉइन मिलते हैं, जो आपको 4 इमेज के {standardRounds} स्टैंडर्ड जनरेशन ({1} इमेज) करने की अनुमति देते हैं। जनरेशन के लिए पहले फ़्री कॉइन का उपयोग किया जाता है, और कम पड़ने पर खरीदे गए प्रीमियम कॉइन का उपयोग किया जाता है।"
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36618,7 +36618,7 @@ msgstr "वीडियो"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "प्रति इमेज कॉइन लागत इस प्रकार है: स्टैंडर्ड 10, हाई-रिज़ॉल्यूशन 20, इमेज से जनरेट करना 50, Nano Banana 50, और Nano Banana 2 100। पेड प्लान में एक बार में 4 इमेज (हाई-रिज़ॉल्यूशन और इमेज से जनरेशन में 1) जनरेट होती हैं, जबकि फ़्री वर्ज़न में 1 इमेज जनरेट होती है। जब आप एक बार में 2 या अधिक इमेज बनाते हैं, तो दूसरी इमेज से कॉइन की लागत पर 20% की छूट मिलती है (स्टैंडर्ड 4 इमेज के लिए 34 कॉइन)।"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38808,7 +38808,7 @@ msgstr "सॉर्ट करें"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "प्लान: एक बार में 4 इमेज = {fourImagesCoinCost} कॉइन (दूसरी इमेज से 20% छूट), फ़्री: {0} इमेज = {1} कॉइन"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

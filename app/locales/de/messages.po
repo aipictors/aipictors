@@ -26330,7 +26330,7 @@ msgstr "KI-Bewertung veröffentlichen"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Beispiel: Mit dem Standard-Tarif erhältst du täglich {0} Münzen, was {standardRounds} Standard-Generierungen mit jeweils 4 Bildern ({1} Bilder insgesamt) ermöglicht. Bei der Generierung werden zuerst die Gratis-Münzen verwendet, und der Rest wird von deinen gekauften Premium-Münzen abgezogen."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36619,7 +36619,7 @@ msgstr "Videos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Die Kosten pro Bild betragen 10 für Standard, 20 für hochauflösend, 50 für Bild-zu-Bild, 50 für Nano Banana und 100 für Nano Banana 2. Bezahltarife generieren 4 Bilder auf einmal (1 für hochauflösend und Bild-zu-Bild), während die kostenlose Version 1 Bild generiert. Wenn 2 oder mehr Bilder auf einmal generiert werden, wird der Preis ab dem zweiten Bild um 20 % reduziert (34 Münzen für 4 Standardbilder)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38809,7 +38809,7 @@ msgstr "Sortieren nach"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Tarif: 4 Bilder pro Generierung = {fourImagesCoinCost} Münzen (20 % Rabatt ab dem 2. Bild), Kostenlos: {0} Bild = {1} Münze"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

@@ -26332,7 +26332,7 @@ msgstr "Pubblica valutazione IA"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Esempio: con il piano Standard ricevi {0} monete ogni giorno, che ti permettono di effettuare {standardRounds} generazioni standard da 4 immagini ciascuna ({1} immagini in totale). Le monete gratuite vengono utilizzate per prime per la generazione, e la parte mancante verrà detratta dalle monete premium acquistate."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36621,7 +36621,7 @@ msgstr "Video"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Il costo per immagine è 10 per lo standard, 20 per l'alta risoluzione, 50 da immagine a immagine, 50 per Nano Banana e 100 per Nano Banana 2. I piani a pagamento generano 4 immagini alla volta (1 per l'alta risoluzione e da immagine a immagine), mentre la versione gratuita genera 1 immagine. Quando generi 2 o più immagini alla volta, il costo dalla seconda immagine in poi è scontato del 20% (34 monete per 4 immagini standard)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38811,7 +38811,7 @@ msgstr "Ordina per"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Piano: 4 immagini a generazione = {fourImagesCoinCost} monete (20% di sconto dalla seconda immagine), Gratuito: {0} immagine = {1} moneta"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

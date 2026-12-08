@@ -26329,7 +26329,7 @@ msgstr "Publicar evaluación de IA"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Ejemplo: Con el plan Standard, recibes {0} monedas al día, lo que te permite realizar {standardRounds} generaciones estándar de 4 imágenes cada una ({1} imágenes en total). Las monedas gratis se utilizan primero para la generación y el saldo restante se deducirá de las monedas premium que hayas comprado."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36618,7 +36618,7 @@ msgstr "Videos"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "El coste por imagen es de 10 para estándar, 20 para alta resolución, 50 para generación desde imagen, 50 para Nano Banana y 100 para Nano Banana 2. Los planes de pago generan 4 imágenes a la vez (1 para alta resolución y generación desde imagen), mientras que la versión gratuita genera 1 imagen. Cuando generas 2 o más imágenes a la vez, el coste a partir de la segunda imagen tiene un 20 % de descuento (34 monedas por 4 imágenes estándar)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38808,7 +38808,7 @@ msgstr "Ordenar por"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Plan: 4 imágenes por generación = {fourImagesCoinCost} monedas (20 % de descuento a partir de la 2.ª imagen), Gratis: {0} imagen = {1} moneda"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

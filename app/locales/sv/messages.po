@@ -26331,7 +26331,7 @@ msgstr "Publicera AI-bedömning"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Exempel: Med Standard-abonnemanget får du {0} mynt varje dag, vilket gör att du kan utföra {standardRounds} standardgenereringar med 4 bilder vardera ({1} bilder totalt). Gratismynt används först vid generering, och eventuellt underskott dras från dina köpta premiummynt."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36620,7 +36620,7 @@ msgstr "Videor"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Kostnaden per bild är 10 för standard, 20 för högupplöst, 50 för bild-till-bild, 50 för Nano Banana och 100 för Nano Banana 2. Betalplaner genererar 4 bilder åt gången (1 för högupplöst och bild-till-bild), medan gratisversionen genererar 1 bild. När du genererar 2 eller fler bilder åt gången ges 20 % rabatt från och med den andra bilden (34 mynt för 4 standardbilder)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38810,7 +38810,7 @@ msgstr "Sortera efter"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Abonnemang: 4 bilder per generering = {fourImagesCoinCost} mynt (20 % rabatt från 2:a bilden), Gratis: {0} bild = {1} mynt"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

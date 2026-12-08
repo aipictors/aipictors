@@ -26331,7 +26331,7 @@ msgstr "Công khai đánh giá AI"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Ví dụ: Với gói Standard, bạn nhận được {0} xu mỗi ngày, cho phép thực hiện {standardRounds} lần tạo ảnh tiêu chuẩn, mỗi lần 4 ảnh ({1} ảnh tổng cộng). Xu miễn phí sẽ được ưu tiên sử dụng trước, phần còn thiếu sẽ được trừ vào xu premium bạn đã mua."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36620,7 +36620,7 @@ msgstr "Video"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Chi phí mỗi ảnh là 10 xu cho ảnh thường, 20 cho ảnh độ phân giải cao, 50 cho tạo ảnh từ ảnh, 50 cho Nano Banana và 100 cho Nano Banana 2. Gói trả phí tạo 4 ảnh mỗi lần (1 ảnh cho độ phân giải cao và tạo ảnh từ ảnh), trong khi bản miễn phí tạo 1 ảnh. Khi tạo từ 2 ảnh trở lên cùng lúc, chi phí từ ảnh thứ 2 trở đi sẽ được giảm giá 20% (ví dụ: 34 xu cho 4 ảnh thường)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38810,7 +38810,7 @@ msgstr "Sắp xếp theo"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Gói: 4 ảnh mỗi lần = {fourImagesCoinCost} xu (giảm 20% từ ảnh thứ 2), Miễn phí: {0} ảnh = {1} xu"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

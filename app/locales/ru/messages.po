@@ -26329,7 +26329,7 @@ msgstr "Опубликовать оценку ИИ"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "Пример: с тарифом Standard вы получаете по {0} монет ежедневно, что позволяет выполнять {standardRounds} стандартных генераций по 4 изображения ({1} изображений всего). Сначала расходуются бесплатные монеты, а при их нехватке — приобретенные премиум-монеты."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36618,7 +36618,7 @@ msgstr "Видео"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "Стоимость одного изображения: стандартное — 10, высокое разрешение — 20, из изображения — 50, Nano Banana — 50, Nano Banana 2 — 100. Платные тарифы генерируют 4 изображения за раз (по 1 для высокого разрешения и генерации из изображения), бесплатная версия — 1. При генерации 2 и более изображений стоимость со второго изображения снижается на 20% (34 монеты за 4 стандартных изображения)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38808,7 +38808,7 @@ msgstr "Сортировка"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "Тариф: 4 изображения за раз = {fourImagesCoinCost} монет (скидка 20% со 2-го), бесплатно: {0} изображение = {1} монета"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"

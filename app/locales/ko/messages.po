@@ -26329,7 +26329,7 @@ msgstr "AI 평가 공개하기"
 #. placeholder {1}: standardRounds * 4
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "例：スタンダードなら毎日{0}コインで、通常生成を1回4枚×{standardRounds}回（{1}枚）できます。生成ではフリーコインが先に使われ、足りない分は購入したプレミアムコインから使われます。"
-msgstr ""
+msgstr "예: Standard 플랜이라면 매일 {0}코인을 받아 일반 생성을 1회 4장 × {standardRounds}회({1}장) 할 수 있습니다. 생성 시 무료 코인이 먼저 사용되며, 부족한 분량은 구매한 프리미엄 코인에서 차감됩니다."
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "選んだ人物にポーズだけ"
@@ -36618,7 +36618,7 @@ msgstr "동영상"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。1 回で 2 枚以上作るときは、2 枚目からのコインが 2 割引になります（通常の 4 枚なら 34 コイン）。"
-msgstr ""
+msgstr "이미지당 코인은 일반 10, 고해상도 20, 이미지로부터 생성 50, Nano Banana 50, Nano Banana 2 100입니다. 유료 플랜은 1회 4장(고해상도 및 이미지로부터 생성은 1장), 무료는 1장입니다. 1회에 2장 이상 생성할 경우, 2장째부터는 코인이 20% 할인됩니다(일반 4장의 경우 34코인)."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "安心して頼めるね"
@@ -38808,7 +38808,7 @@ msgstr "정렬"
 #. placeholder {1}: GENERATION_COIN_COST.standard * free.imagesPerRequest
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "プランは1回4枚＝{fourImagesCoinCost}コイン（2枚目からは2割引）、無料は{0}枚＝{1}コイン"
-msgstr ""
+msgstr "플랜은 1회 4장 = {fourImagesCoinCost}코인(2장째부터 20% 할인), 무료는 {0}장 = {1}코인"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "スタジオで開く"
