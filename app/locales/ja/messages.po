@@ -1490,6 +1490,7 @@ msgid "見に行く・参加する"
 msgstr "見に行く・参加する"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "達成"
 msgstr "達成"
 
@@ -3520,6 +3521,10 @@ msgstr "夜"
 msgid "夕やけの砂漠"
 msgstr "夕やけの砂漠"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "12か月目"
+msgstr "12か月目"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "選ぶ"
 msgstr "選ぶ"
@@ -3537,6 +3542,10 @@ msgstr "舌出し"
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "絞り込み {activeCount}"
 msgstr "絞り込み {activeCount}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "3か月目"
+msgstr "3か月目"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プランが上がるほど、豪華な枠を選べます"
@@ -10916,6 +10925,10 @@ msgstr "Aipictorsのサービス概要、機能、料金、運営情報、よく
 msgid "プラン加入"
 msgstr "プラン加入"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "2か月目"
+msgstr "2か月目"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "R18 AIイラストの呪文（プロンプト）まとめ"
 msgstr "R18 AIイラストの呪文（プロンプト）まとめ"
@@ -12539,6 +12552,11 @@ msgstr "消すで範囲を減らせます"
 #: app/components/requests/request-showcase.tsx
 msgid "依頼者の許可を得て、透かしを入れて公開しています。"
 msgstr "依頼者の許可を得て、透かしを入れて公開しています。"
+
+#. placeholder {0}: loyaltyStatus.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま{0}か月目・すべての特典を達成"
+msgstr "いま{0}か月目・すべての特典を達成"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！"
@@ -17162,6 +17180,11 @@ msgstr "作品一覧のいいね数の表示と、ライト・ダーク・テー
 msgid "くわしい条件・よくある質問"
 msgstr "くわしい条件・よくある質問"
 
+#. placeholder {0}: props.status.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "いま{months}か月目（{0}日目）"
+msgstr "いま{months}か月目（{0}日目）"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "応募方法フロー"
 msgstr "応募方法フロー"
@@ -17986,6 +18009,12 @@ msgstr "同時に出せる募集は 5 件までです"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "Gemini は1枚の費用が高いため、毎日のフリーコインで作れるのは週にライト5枚・スタンダード20枚・プレミアム40枚まで（Nano Banana 2 はその半分。毎週月曜0時に戻ります）。超えた分はプレミアムコインで作れます。ほかのモデルに枠はありません。"
 msgstr "Gemini は1枚の費用が高いため、毎日のフリーコインで作れるのは週にライト5枚・スタンダード20枚・プレミアム40枚まで（Nano Banana 2 はその半分。毎週月曜0時に戻ります）。超えた分はプレミアムコインで作れます。ほかのモデルに枠はありません。"
+
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
+msgstr "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21900,6 +21929,10 @@ msgstr "18歳以上の方向けの、実写風の成人向けAI画像の一覧�
 msgid "人気タグ"
 msgstr "人気タグ"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠・毎日のコイン +30%"
+msgstr "特別なヘッダー枠・毎日のコイン +30%"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
 msgstr "多種多様なモデルが搭載済み！"
@@ -24882,6 +24915,11 @@ msgstr "スタンダード・プレミアムの特典"
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
 msgstr "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続特典"
+msgstr "継続特典"
+
 #: app/root.tsx
 msgctxt "meta"
 msgid "うまく表示できませんでした"
@@ -26952,6 +26990,10 @@ msgstr "タグで絞る（例: ホラー・作品名）"
 msgid "フリーコイン・7日有効"
 msgstr "フリーコイン・7日有効"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第3指"
 msgstr "第3指"
@@ -28753,6 +28795,10 @@ msgstr "説明<0>任意</0>"
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "今月のモデル登録容量の上限です（{0} / {1}）"
 msgstr "今月のモデル登録容量の上限です（{0} / {1}）"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続バッジ・毎日のコイン +20%"
+msgstr "継続バッジ・毎日のコイン +20%"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "シンプルに表示"
@@ -35418,6 +35464,12 @@ msgstr "毎日のお題"
 msgid "紹介文は{0}などで公開されている情報をもとに、Aipictors がまとめたものです。利用条件は配布元のライセンスをご確認ください。"
 msgstr "紹介文は{0}などで公開されている情報をもとに、Aipictors がまとめたものです。利用条件は配布元のライセンスをご確認ください。"
 
+#. placeholder {0}: next.months
+#. placeholder {1}: next.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}か月目の特典まで、あと{1}日"
+msgstr "{0}か月目の特典まで、あと{1}日"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "クリエイター報酬"
@@ -38097,6 +38149,10 @@ msgstr "すべてコピー"
 msgctxt "meta"
 msgid "List of your liked works"
 msgstr "List of your liked works"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +50枚"
+msgstr "保護できる生成画像 +50枚"
 
 #: app/components/rating-illustrations.tsx
 msgctxt "New"
@@ -41944,6 +42000,13 @@ msgstr "人気のタグ・押すだけで追加できます"
 msgid "タグについて"
 msgstr "タグについて"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
+msgstr "いま{0}か月目・あと{1}日で{2}か月目の特典"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ピックアップ作品"
@@ -43519,6 +43582,10 @@ msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "タグミュート設定"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+msgstr "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "2023年"
@@ -45021,6 +45088,12 @@ msgstr "みんなのシーンから読み込む"
 msgid "キャンセルできませんでした"
 msgstr "キャンセルできませんでした"
 
+#. placeholder {0}: loyaltyStatus.next.daysLeft
+#. placeholder {1}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "あと{0}日で{1}か月目の特典です。"
+msgstr "あと{0}日で{1}か月目の特典です。"
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "モデルの情報を取得できませんでした"
 msgstr "モデルの情報を取得できませんでした"
@@ -45872,6 +45945,10 @@ msgstr "推しの pt"
 #: app/routes/($lang)._main.collections.$collection/components/collection-works-list.tsx
 msgid "最初のページへ"
 msgstr "最初のページへ"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "6か月目"
+msgstr "6か月目"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をたたむ"
@@ -46978,6 +47055,10 @@ msgstr "無断転載している"
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "リクエスト{title}はお断りされました。コインは全額返却されました"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "続けるほど、特典が増えます"
+msgstr "続けるほど、特典が増えます"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx

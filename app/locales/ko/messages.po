@@ -1490,6 +1490,7 @@ msgid "見に行く・参加する"
 msgstr "보러 가기·참여하기"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "達成"
 msgstr "달성"
 
@@ -3520,6 +3521,10 @@ msgstr "밤"
 msgid "夕やけの砂漠"
 msgstr "노을 사막"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "12か月目"
+msgstr "12개월째"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "選ぶ"
 msgstr "선택"
@@ -3537,6 +3542,10 @@ msgstr "혀 내밀기"
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "絞り込み {activeCount}"
 msgstr "필터 {activeCount}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "3か月目"
+msgstr "3개월째"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プランが上がるほど、豪華な枠を選べます"
@@ -10916,6 +10925,10 @@ msgstr "Aipictors의 서비스 개요, 기능, 요금, 운영 정보, 자주 묻
 msgid "プラン加入"
 msgstr "플랜 이용 시"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "2か月目"
+msgstr "2개월째"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "R18 AIイラストの呪文（プロンプト）まとめ"
 msgstr "R18 AI 일러스트 프롬프트 모음"
@@ -12539,6 +12552,11 @@ msgstr "지우기로 영역을 줄일 수 있어요"
 #: app/components/requests/request-showcase.tsx
 msgid "依頼者の許可を得て、透かしを入れて公開しています。"
 msgstr "의뢰자의 허락을 받아 워터마크를 넣어 공개하고 있어요."
+
+#. placeholder {0}: loyaltyStatus.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま{0}か月目・すべての特典を達成"
+msgstr "현재 {0}개월째・모든 혜택 달성"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！"
@@ -17161,6 +17179,11 @@ msgstr "작품 목록의 ‘좋아요’ 수 표시 및 라이트·다크 테마
 msgid "くわしい条件・よくある質問"
 msgstr "자세한 조건 · 자주 묻는 질문"
 
+#. placeholder {0}: props.status.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "いま{months}か月目（{0}日目）"
+msgstr "현재 {months}개월째({0}일째)"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "応募方法フロー"
 msgstr "응모 방법 흐름"
@@ -17985,6 +18008,12 @@ msgstr "동시에 진행할 수 있는 모집은 최대 5건이에요"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "Gemini は1枚の費用が高いため、毎日のフリーコインで作れるのは週にライト5枚・スタンダード20枚・プレミアム40枚まで（Nano Banana 2 はその半分。毎週月曜0時に戻ります）。超えた分はプレミアムコインで作れます。ほかのモデルに枠はありません。"
 msgstr "Gemini 이미지는 생성 비용이 높아서 매일 받는 무료 코인으로는 주당 정해진 장수만 만들 수 있어요: Lite 5장, Standard 20장, Premium 40장(Nano Banana 2는 그 절반). 매주 월요일 자정(JST)에 초기화되며, 초과분은 프리미엄 코인으로 만들 수 있어요. 다른 모델에는 주간 한도가 없어요."
+
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
+msgstr "현재 {0}개월째({1}일째)입니다. 해지하면 지금까지의 유지 기간이 초기화됩니다."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21899,6 +21928,10 @@ msgstr "18세 이상 성인을 위한 실사 느낌의 성인용 AI 이미지 �
 msgid "人気タグ"
 msgstr "인기 태그"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠・毎日のコイン +30%"
+msgstr "특별 헤더 프레임・매일 코인 +30%"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
 msgstr "다양한 모델 탑재!"
@@ -24881,6 +24914,11 @@ msgstr "Standard·Premium 혜택"
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
 msgstr "실패한 이미지는 코인이 차감되지 않아요. Gemini 주간 사용량은 매주 월요일 0시(일본 시간)에 초기화되며, 초과분은 프리미엄 코인으로 생성할 수 있어요."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続特典"
+msgstr "지속 혜택"
+
 #: app/root.tsx
 msgctxt "meta"
 msgid "うまく表示できませんでした"
@@ -26951,6 +26989,10 @@ msgstr "태그로 필터링 (예: 호러, 작품명)"
 msgid "フリーコイン・7日有効"
 msgstr "무료 코인 · 7일간 유효"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "{LOYALTY_START_DATE_TEXT} 업데이트 이후부터 유료 플랜을 유지한 기간으로 계산합니다(체험 기간은 제외). 해지 시 기간은 초기화되지만, 1개월 휴지 시 기간은 그대로 유지됩니다."
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第3指"
 msgstr "가운뎃손가락"
@@ -28752,6 +28794,10 @@ msgstr "설명<0>선택</0>"
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "今月のモデル登録容量の上限です（{0} / {1}）"
 msgstr "이번 달 모델 등록 용량 한도예요({0} / {1})"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続バッジ・毎日のコイン +20%"
+msgstr "지속 배지・매일 코인 +20%"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "シンプルに表示"
@@ -35417,6 +35463,12 @@ msgstr "매일의 주제"
 msgid "紹介文は{0}などで公開されている情報をもとに、Aipictors がまとめたものです。利用条件は配布元のライセンスをご確認ください。"
 msgstr "{0} 등에 공개된 정보를 바탕으로 Aipictors가 정리했어요. 이용 조건은 원본 라이선스를 확인해 주세요."
 
+#. placeholder {0}: next.months
+#. placeholder {1}: next.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}か月目の特典まで、あと{1}日"
+msgstr "{0}개월째 혜택까지 앞으로 {1}일"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "クリエイター報酬"
@@ -38096,6 +38148,10 @@ msgstr "모두 복사"
 msgctxt "meta"
 msgid "List of your liked works"
 msgstr "좋아요한 작품 목록"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +50枚"
+msgstr "보호 가능한 생성 이미지 +50장"
 
 #: app/components/rating-illustrations.tsx
 msgctxt "New"
@@ -41943,6 +41999,13 @@ msgstr "인기 태그 · 누르기만 하면 추가돼요"
 msgid "タグについて"
 msgstr "태그 정보"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
+msgstr "현재 {0}개월째・앞으로 {1}일 후 {2}개월째 혜택"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ピックアップ作品"
@@ -43518,6 +43581,10 @@ msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "태그 뮤트 설정"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+msgstr "지속 이용자 전용 아이콘 프레임 '칠채의 연꽃'・매일 코인 +10%"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "2023年"
@@ -45020,6 +45087,12 @@ msgstr "커뮤니티 장면에서 불러오기"
 msgid "キャンセルできませんでした"
 msgstr "취소하지 못했습니다"
 
+#. placeholder {0}: loyaltyStatus.next.daysLeft
+#. placeholder {1}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "あと{0}日で{1}か月目の特典です。"
+msgstr "앞으로 {0}일 후 {1}개월째 혜택입니다."
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "モデルの情報を取得できませんでした"
 msgstr "모델 정보를 가져오지 못했어요"
@@ -45871,6 +45944,10 @@ msgstr "응원 pt"
 #: app/routes/($lang)._main.collections.$collection/components/collection-works-list.tsx
 msgid "最初のページへ"
 msgstr "첫 페이지로"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "6か月目"
+msgstr "6개월째"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をたたむ"
@@ -46977,6 +47054,10 @@ msgstr "무단 전재함"
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "의뢰 {title}이(가) 거절되었어요. 코인은 전액 반환되었어요"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "続けるほど、特典が増えます"
+msgstr "지속할수록 혜택이 늘어납니다"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx

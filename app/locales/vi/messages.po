@@ -1490,6 +1490,7 @@ msgid "見に行く・参加する"
 msgstr "Xem và tham gia"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "達成"
 msgstr "Đã đạt"
 
@@ -3520,6 +3521,10 @@ msgstr "Đêm"
 msgid "夕やけの砂漠"
 msgstr "Sa mạc hoàng hôn"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "12か月目"
+msgstr "Tháng thứ 12"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "選ぶ"
 msgstr "Chọn"
@@ -3537,6 +3542,10 @@ msgstr "Thè lưỡi"
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 msgid "絞り込み {activeCount}"
 msgstr "Lọc {activeCount}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "3か月目"
+msgstr "Tháng thứ 3"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プランが上がるほど、豪華な枠を選べます"
@@ -10917,6 +10926,10 @@ msgstr "Giới thiệu tổng quan về dịch vụ, tính năng, giá cả, th�
 msgid "プラン加入"
 msgstr "Tham gia gói"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "2か月目"
+msgstr "Tháng thứ 2"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "R18 AIイラストの呪文（プロンプト）まとめ"
 msgstr "Tổng hợp prompt hình minh họa AI R18"
@@ -12540,6 +12553,11 @@ msgstr "Dùng cục tẩy để thu hẹp phạm vi"
 #: app/components/requests/request-showcase.tsx
 msgid "依頼者の許可を得て、透かしを入れて公開しています。"
 msgstr "Đã thêm hình mờ và công khai dưới sự cho phép của người đặt hàng."
+
+#. placeholder {0}: loyaltyStatus.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま{0}か月目・すべての特典を達成"
+msgstr "Hiện là tháng {0} - Đã đạt mọi đặc quyền"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！"
@@ -17163,6 +17181,11 @@ msgstr "Số lượt thích trên danh sách tác phẩm và màu chủ đề s�
 msgid "くわしい条件・よくある質問"
 msgstr "Điều kiện chi tiết & Câu hỏi thường gặp"
 
+#. placeholder {0}: props.status.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "いま{months}か月目（{0}日目）"
+msgstr "Hiện là tháng {months} (ngày thứ {0})"
+
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "応募方法フロー"
 msgstr "Cách tham gia"
@@ -17987,6 +18010,12 @@ msgstr "Bạn chỉ có thể mở tối đa 5 yêu cầu đặt hàng cùng lú
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "Gemini は1枚の費用が高いため、毎日のフリーコインで作れるのは週にライト5枚・スタンダード20枚・プレミアム40枚まで（Nano Banana 2 はその半分。毎週月曜0時に戻ります）。超えた分はプレミアムコインで作れます。ほかのモデルに枠はありません。"
 msgstr "Chi phí tạo ảnh trên Gemini khá cao, vì thế xu miễn phí hàng ngày được giới hạn mỗi tuần: 5 ảnh cho gói Lite, 20 ảnh cho Standard, 40 ảnh cho Premium (với Nano Banana 2 chỉ bằng một nửa, thiết lập lại vào 0h Thứ Hai hàng tuần). Bạn có thể dùng xu premium để tạo thêm. Các mô hình khác không có giới hạn này."
+
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
+msgstr "Bạn đang ở tháng thứ {0} (ngày thứ {1}). Nếu hủy gói, thời gian duy trì sẽ bị đặt lại."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21901,6 +21930,10 @@ msgstr "Danh sách hình ảnh AI người lớn phong cách chân thực dành 
 msgid "人気タグ"
 msgstr "Thẻ phổ biến"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠・毎日のコイン +30%"
+msgstr "Khung tiêu đề đặc biệt / Xu hàng ngày +30%"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "多種多様なモデルが搭載済み！"
 msgstr "Tích hợp sẵn nhiều loại mô hình!"
@@ -24883,6 +24916,11 @@ msgstr "Đặc quyền Standard & Premium"
 msgid "失敗した分のコインは使われません。Gemini の週の枠は毎週月曜 0 時（日本時間）に戻り、超えた分はプレミアムコインで作れます。"
 msgstr "Tạo ảnh thất bại sẽ không tốn xu. Giới hạn hàng tuần của Gemini sẽ thiết lập lại vào 0:00 thứ Hai (giờ Nhật Bản); bạn có thể dùng xu premium để tạo thêm nếu vượt mức."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続特典"
+msgstr "Đặc quyền duy trì"
+
 #: app/root.tsx
 msgctxt "meta"
 msgid "うまく表示できませんでした"
@@ -26953,6 +26991,10 @@ msgstr "Lọc theo thẻ (ví dụ: kinh dị, tên tác phẩm)"
 msgid "フリーコイン・7日有効"
 msgstr "xu miễn phí · 7 ngày"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "Được tính dựa trên thời gian bạn tham gia gói trả phí kể từ bản cập nhật {LOYALTY_START_DATE_TEXT} (không bao gồm thời gian dùng thử). Việc hủy gói sẽ đặt lại thời gian của bạn, nhưng bạn có thể tạm dừng một tháng mà không làm thay đổi thời gian duy trì."
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第3指"
 msgstr "Ngón giữa"
@@ -28754,6 +28796,10 @@ msgstr "Mô tả<0>Tùy chọn</0>"
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 msgid "今月のモデル登録容量の上限です（{0} / {1}）"
 msgstr "Giới hạn dung lượng đăng ký mô hình tháng này ({0} / {1})"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続バッジ・毎日のコイン +20%"
+msgstr "Huy hiệu duy trì / Xu hàng ngày +20%"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "シンプルに表示"
@@ -35419,6 +35465,12 @@ msgstr "Chủ đề hàng ngày"
 msgid "紹介文は{0}などで公開されている情報をもとに、Aipictors がまとめたものです。利用条件は配布元のライセンスをご確認ください。"
 msgstr "Phần giới thiệu được Aipictors tổng hợp dựa trên thông tin công khai trên {0} và các nguồn khác. Vui lòng kiểm tra giấy phép của nguồn gốc để biết điều kiện sử dụng."
 
+#. placeholder {0}: next.months
+#. placeholder {1}: next.daysLeft
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "{0}か月目の特典まで、あと{1}日"
+msgstr "Còn {1} ngày nữa để đạt đặc quyền tháng thứ {0}"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "クリエイター報酬"
@@ -38098,6 +38150,10 @@ msgstr "Sao chép tất cả"
 msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Xem và quản lý các tác phẩm bạn đã thích"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +50枚"
+msgstr "+50 ảnh tạo được bảo vệ"
 
 #: app/components/rating-illustrations.tsx
 msgctxt "New"
@@ -41945,6 +42001,13 @@ msgstr "Thẻ phổ biến · chạm để thêm"
 msgid "タグについて"
 msgstr "Giới thiệu về thẻ"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
+msgstr "Hiện là tháng {0} - Còn {1} ngày nữa để đạt đặc quyền tháng thứ {2}"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ピックアップ作品"
@@ -43520,6 +43583,10 @@ msgctxt "meta"
 msgid "タグミュート設定"
 msgstr "Cài đặt ẩn thẻ"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%"
+msgstr "Khung ảnh đại diện độc quyền \"Hoa sen bảy màu\" / Xu hàng ngày +10%"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "2023年"
@@ -45022,6 +45089,12 @@ msgstr "Tải từ các cảnh của cộng đồng"
 msgid "キャンセルできませんでした"
 msgstr "Không thể hủy"
 
+#. placeholder {0}: loyaltyStatus.next.daysLeft
+#. placeholder {1}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "あと{0}日で{1}か月目の特典です。"
+msgstr "Còn {0} ngày nữa là đạt đặc quyền tháng thứ {1}."
+
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "モデルの情報を取得できませんでした"
 msgstr "Không thể lấy thông tin mô hình"
@@ -45873,6 +45946,10 @@ msgstr "Điểm ủng hộ"
 #: app/routes/($lang)._main.collections.$collection/components/collection-works-list.tsx
 msgid "最初のページへ"
 msgstr "Đến trang đầu tiên"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "6か月目"
+msgstr "Tháng thứ 6"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をたたむ"
@@ -46979,6 +47056,10 @@ msgstr "Đăng lại trái phép"
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "Yêu cầu đặt hàng {title} đã bị từ chối. Toàn bộ xu đã được hoàn trả"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "続けるほど、特典が増えます"
+msgstr "Duy trì càng lâu, đặc quyền càng nhiều"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 #: app/routes/($lang)._main._index/components/home-recommended-tab-content.tsx
