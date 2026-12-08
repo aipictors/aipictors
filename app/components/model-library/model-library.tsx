@@ -46,6 +46,7 @@ import { ModelLibraryUploadPanel } from "~/components/model-library/model-librar
 import { ModelLibraryUsageMeter } from "~/components/model-library/model-library-usage-meter"
 import {
   filterLibraryItems,
+  sortByRegistrationOrder,
   fromOfficialCheckpoint,
   fromOfficialLora,
   fromUserModel,
@@ -431,10 +432,16 @@ export function ModelLibrary(props: ModelLibraryProps) {
       return filterLibraryItems([...official, ...communityItems], filters)
     }
     if (section === "favorites") {
-      return filterLibraryItems(
+      // お気に入りは人気順の並び替えに左右されないよう、公式モデルの登録順のまま出す
+      const favorites = sortByRegistrationOrder(
         officialItems.filter((item) => item.isFavorite),
-        filters,
+        props.officialCheckpoints.map(
+          (model) => `official-checkpoint:${model.id}`,
+        ),
       )
+      return filterLibraryItems(favorites, filters, {
+        keepOrder: filters.sort === "popular",
+      })
     }
     if (section === "recent") {
       return filterLibraryItems(recentItems, filters, { keepOrder: true })

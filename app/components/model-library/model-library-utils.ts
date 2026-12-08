@@ -178,6 +178,21 @@ export const filterLibraryItems = (
   return [...filtered].sort((a, b) => (b.useCount ?? 0) - (a.useCount ?? 0))
 }
 
+/**
+ * 指定した key の並び（登録順）に揃える。一覧にない key は末尾に元の順で残す
+ */
+export const sortByRegistrationOrder = <T extends { key: string }>(
+  items: T[],
+  registrationKeys: string[],
+): T[] => {
+  const index = new Map(registrationKeys.map((key, i) => [key, i]))
+  return [...items].sort(
+    (a, b) =>
+      (index.get(a.key) ?? Number.MAX_SAFE_INTEGER) -
+      (index.get(b.key) ?? Number.MAX_SAFE_INTEGER),
+  )
+}
+
 const VIEW_MODE_KEY = "aipictors.model-library.view"
 const RECENT_KEY = "aipictors.model-library.recent"
 const RECENT_MAX = 30

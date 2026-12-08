@@ -6,6 +6,7 @@ import {
   fromOfficialLora,
   fromUserModel,
   officialBaseModel,
+  sortByRegistrationOrder,
 } from "~/components/model-library/model-library-utils"
 import type { UserModel } from "~/lib/user-models/types"
 
@@ -181,5 +182,17 @@ describe("mergeOfficialAndCommunity", () => {
       [mk("c0"), mk("c1"), mk("c2"), mk("c3"), mk("c4"), mk("c5")],
     ).map((item: { key: string }) => item.key)
     expect(merged).toEqual(["o0", "c0", "c1", "c2", "o1", "c3", "c4", "c5"])
+  })
+})
+
+describe("sortByRegistrationOrder", () => {
+  test("登録順に揃え、一覧にない key は末尾に元の順で残す", () => {
+    const items = [{ key: "c" }, { key: "x" }, { key: "a" }, { key: "y" }]
+    expect(sortByRegistrationOrder(items, ["a", "b", "c"])).toEqual([
+      { key: "a" },
+      { key: "c" },
+      { key: "x" },
+      { key: "y" },
+    ])
   })
 })
