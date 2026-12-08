@@ -15,6 +15,8 @@ type Props = {
   isDisabled: boolean
   isCoinSummaryLoading?: boolean
   requestCoinCost: number
+  /** 割引なしの額。requestCoinCost より大きいとき（2 枚目以降の割引）は取り消し線で並べる */
+  regularCoinCost?: number
   ownedCoinCount: number
   buttonActionCaption: string
   /** ボタンの見た目の上書き（スマホのアプリと同じ大きな丸いボタン） */
@@ -86,6 +88,11 @@ export function GenerationSubmitButton(props: Props) {
               </span>
               <span className="flex shrink-0 items-center gap-1 rounded-full bg-white/20 px-1.5 py-0.5 text-xs tabular-nums max-[359px]:hidden sm:px-2 md:text-sm">
                 <CoinIcon className="size-3.5 shrink-0 md:size-4" />
+                {(props.regularCoinCost ?? 0) > props.requestCoinCost && (
+                  <s className="opacity-60">
+                    {formatCoinAmount(props.regularCoinCost ?? 0)}
+                  </s>
+                )}
                 <span>{formatCoinAmount(props.requestCoinCost)}</span>
                 {/* スマホは残高を上の行に出しているので、使う枚数だけにして文言の幅を空ける */}
                 <span className="hidden items-center gap-1 sm:flex">

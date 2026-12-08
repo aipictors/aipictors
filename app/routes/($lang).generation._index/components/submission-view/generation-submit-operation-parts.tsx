@@ -46,6 +46,8 @@ type Props = {
   remainingImageGenerationTasksCount: number
   isCoinSummaryLoading: boolean
   requestCoinCost: number
+  /** 割引なしの額（2 枚目以降の割引があるときは requestCoinCost より大きい） */
+  regularCoinCost?: number
   ownedCoinCount: number
   freeCoinBalance: number
   premiumCoinBalance: number
@@ -238,6 +240,7 @@ export function GenerationSubmitOperationParts(props: Props) {
           isDisabled={context.config.isDisabled || props.isMaintenance === true}
           isCoinSummaryLoading={props.isCoinSummaryLoading}
           requestCoinCost={props.requestCoinCost}
+          regularCoinCost={props.regularCoinCost}
           ownedCoinCount={props.ownedCoinCount}
           buttonActionCaption={withImageCount(
             getSubmitButtonLabel(
@@ -286,6 +289,11 @@ export function GenerationSubmitOperationParts(props: Props) {
               {props.isCoinSummaryLoading
                 ? t`使うコイン ${formatCoinAmount(props.requestCoinCost)}`
                 : t`使うコイン ${formatCoinAmount(props.requestCoinCost)}・残り`}
+              {(props.regularCoinCost ?? 0) > props.requestCoinCost && (
+                <span className="ml-1 rounded-full bg-pink-500/15 px-1.5 py-0.5 font-bold text-[10px] text-pink-600 dark:text-pink-300">
+                  {t`まとめて割引 -${formatCoinAmount((props.regularCoinCost ?? 0) - props.requestCoinCost)}`}
+                </span>
+              )}
             </span>
             {/* フリーとプレミアムは価値が違うので、残りは分けて出す */}
             {!props.isCoinSummaryLoading && (
@@ -554,6 +562,7 @@ export function GenerationSubmitOperationParts(props: Props) {
               }
               isCoinSummaryLoading={props.isCoinSummaryLoading}
               requestCoinCost={props.requestCoinCost}
+              regularCoinCost={props.regularCoinCost}
               ownedCoinCount={props.ownedCoinCount}
               buttonActionCaption={
                 props.isMaintenance === true
@@ -620,6 +629,7 @@ export function GenerationSubmitOperationParts(props: Props) {
                 }
                 isCoinSummaryLoading={props.isCoinSummaryLoading}
                 requestCoinCost={props.requestCoinCost}
+                regularCoinCost={props.regularCoinCost}
                 ownedCoinCount={props.ownedCoinCount}
                 buttonActionCaption={
                   props.isMaintenance === true

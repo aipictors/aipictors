@@ -1617,6 +1617,7 @@ msgstr "카드 등록 없이 오늘 하루 Lite 플랜을 무료로 체험할 �
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "이미지 {0}"
 
@@ -2175,6 +2176,11 @@ msgstr "작품 게시하기"
 #: app/components/requests/request-showcase.tsx
 msgid "プランで制作"
 msgstr "플랜으로 제작"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
+msgctxt "batch discount badge"
+msgid "割引"
+msgstr ""
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "今のプランでは表示されていません"
@@ -4225,6 +4231,10 @@ msgstr "부유: 누운 자세"
 msgid "混雑"
 msgstr "혼잡"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
+msgid "2枚目から2割引"
+msgstr ""
+
 #. placeholder {0}: toMoneyNumberText(Math.round(spec.yearlyPrice / 12))
 #. placeholder {1}: toMoneyNumberText(spec.yearlyPrice)
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -4448,6 +4458,10 @@ msgstr "무료로 생성해 보기!"
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "長さと画質を選ぶ"
 msgstr "길이 및 화질 선택"
+
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "まとめて作れるのはライト以上のプラン（1回4枚まで）です。無料は1回1枚です。"
+msgstr ""
 
 #: app/components/rating-illustrations.tsx
 msgid "ヘッダーで「R18」に切り替えたとき"
@@ -5587,8 +5601,8 @@ msgid "任意"
 msgstr "선택"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
-msgid "1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。"
-msgstr "한 번 생성할 때 만드는 장수예요. 코인은 장수만큼 들어요. 프롬프트를 시험할 땐 1장, 본격적으로 만들 땐 여러 장을 한꺼번에 만들면 편해요."
+#~ msgid "1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。"
+#~ msgstr "한 번 생성할 때 만드는 장수예요. 코인은 장수만큼 들어요. 프롬프트를 시험할 땐 1장, 본격적으로 만들 땐 여러 장을 한꺼번에 만들면 편해요."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消したい場合は「解約を取り消す」ボタンを押してください。"
@@ -10100,6 +10114,11 @@ msgstr "한정 아이콘 프레임 {avatarFrames}종(Premium 전용 왕관 프�
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "同時生成枚数の上限です。"
 msgstr "동시 생성 매수 상한에 도달했어요."
+
+#. placeholder {0}: index + 1
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "1回の生成で作った{0}枚目"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品も見てもらいやすくなる♪"
@@ -14782,6 +14801,10 @@ msgstr "확인 항목에 체크하고 계정 ID 앞 6자리를 입력해 주세�
 msgid "宣伝枠はどこから使えますか？"
 msgstr "홍보 슬롯은 어디서 사용하나요?"
 
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "通常のモデル（1枚{perImage}コイン）の例です。MOSS Image（1枚{MOSS_COIN_COST}コイン）なら4枚で{mossRegular}→{mossDiscounted}コイン。"
+msgstr ""
+
 #: app/routes/($lang).settings.support-received/route.tsx
 msgctxt "Received support coins"
 msgid "応援コインの受け取り"
@@ -15862,6 +15885,10 @@ msgstr "이 이미지 제거"
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
 msgid "高速生成"
 msgstr "고속 생성"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
+msgid "{shownCount}枚"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "1. キャラを置く"
@@ -22255,6 +22282,10 @@ msgstr "프리미엄 코인이란?"
 msgid "表情 9 種（まばたき・ウインク・にっこり・びっくり など）"
 msgstr "표정 9종 (눈 깜빡임, 윙크, 기쁨, 놀람 등)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "1回の生成でモデルを読み込むのは最初の1回だけ。2枚目からは同じ流れで作れて軽いので、その分コインを安くしています。プランなら1回4枚まで、まとめて作るほどお得です。"
+msgstr ""
+
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "サイト方針のご相談、公開モデルの搭載などさせて頂いております。"
 msgstr "사이트 방침에 대한 상담, 공개 모델 탑재 등을 지원해 드리고 있어요."
@@ -22957,6 +22988,10 @@ msgstr "역대 인기 R18 AI 포토"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この1年で同じお題はありません"
 msgstr "최근 1년간 같은 주제는 없어요"
+
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "高解像度・画像から生成・Gemini・Flux は1枚ずつなので割引はありません。"
+msgstr ""
 
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "設定はブラウザのローカルストレージに保存されます"
@@ -27507,6 +27542,10 @@ msgstr "너비"
 msgid "宇宙を泳ぐクジラ"
 msgstr "우주를 헤엄치는 고래"
 
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "4枚の合計"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "リトライに失敗しました。"
 msgstr "재시도에 실패했어요."
@@ -28087,6 +28126,11 @@ msgstr "{rank}위 {title}"
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "再生準備ができるまで 60 秒ごとに確認しています"
 msgstr "재생 준비가 될 때까지 60초마다 확인하고 있어요"
+
+#. placeholder {0}: formatCoinAmount((props.regularCoinCost ?? 0) - props.requestCoinCost)
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
+msgid "まとめて割引 -{0}"
+msgstr ""
 
 #: app/components/plus-upsell-card.tsx
 msgid "広告なしで作品を楽しめる"
@@ -32137,6 +32181,11 @@ msgstr "현재 상태: "
 msgid "累計受取 pt"
 msgstr "누적 받은 pt"
 
+#. placeholder {0}: fourImages.regular - fourImages.discounted
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "{0}コインお得"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
 msgid "オン: 顔を描き直して仕上げます"
 msgstr "켜짐: 얼굴을 다시 그려 마무리해요"
@@ -33049,6 +33098,10 @@ msgstr "플랜 보기"
 msgctxt "server-error"
 msgid "値段が変わりました。画面を更新してからもう一度お試しください"
 msgstr "가격이 변경되었습니다. 화면을 새로고침한 후 다시 시도해 주세요."
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
+msgid "1回の生成で作る枚数です。モデルの読み込みが1回で済むので、2枚目からはコインが2割引になります。プロンプトを試すときは1枚、本番はまとめて作るとお得です。"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -36396,6 +36449,10 @@ msgctxt "gacha-prize"
 msgid "ギンガムチェック"
 msgstr "깅엄 체크"
 
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+msgid "まとめて作ると、2枚目から2割引"
+msgstr ""
+
 #. placeholder {0}: props.month
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "{0}月{day}日"
@@ -37786,8 +37843,9 @@ msgid "ぴくたーちゃん"
 msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
+#. placeholder {0}: row.count
 #. placeholder {0}: spec.dailyImages
-#. placeholder {0}: spec.favoriteHistories
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{0}枚"
@@ -40550,6 +40608,11 @@ msgstr "답장"
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんの実績 Lv.{level}（{unlockedCount}/{totalCount}）"
 msgstr "{name}님의 업적 Lv.{level}({unlockedCount}/{totalCount})"
+
+#: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
+#: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
+msgid "まとめて割引"
+msgstr ""
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "過去のお題"

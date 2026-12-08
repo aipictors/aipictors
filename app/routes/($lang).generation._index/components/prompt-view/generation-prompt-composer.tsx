@@ -103,18 +103,23 @@ export function GenerationPromptComposer({
   const userModelSelection = useUserModelSelection()
   const coinModelKey =
     selectedModel?.name ?? selectedModel?.id ?? context.config.modelId ?? ""
+  const perImageCoinCost = calcGenerationModelCoinCost({
+    modelKey: coinModelKey,
+    modelType: context.config.modelType,
+    generationType,
+    upscaleSize: context.config.upscaleSize,
+    sizeType: context.config.sizeType,
+    userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
+  })
+  // 割引なしの額（2 枚以上のときは取り消し線で並べて、割引が分かるようにする）
+  const regularCoinCost =
+    perImageCoinCost *
+    imagesPerRequest.count *
+    Math.max(1, context.config.generationCount)
   // 2 枚目以降は 2 割引（サーバーと同じ）。生成回数ぶん繰り返す
   const coinCost =
     calcBatchGenerationCoinCost({
-      perImageCoinCost: calcGenerationModelCoinCost({
-        modelKey: coinModelKey,
-        modelType: context.config.modelType,
-        generationType,
-        upscaleSize: context.config.upscaleSize,
-        sizeType: context.config.sizeType,
-        userCheckpointBaseModel:
-          userModelSelection.checkpoint?.baseModel ?? null,
-      }),
+      perImageCoinCost,
       imagesPerRequest: imagesPerRequest.count,
       isDiscount: isBatchCoinDiscountModel({
         modelKey: coinModelKey,
@@ -306,7 +311,19 @@ export function GenerationPromptComposer({
             title={t`今回使うコイン / 残り`}
           >
             <CoinIcon className="size-3.5 shrink-0" />
-            <span>{coinCost.toLocaleString()}</span>
+            {regularCoinCost > coinCost && (
+              <s className="text-muted-foreground/60">
+                {regularCoinCost.toLocaleString()}
+              </s>
+            )}
+            <span
+              className={cn(
+                regularCoinCost > coinCost &&
+                  "font-semibold text-pink-600 dark:text-pink-400",
+              )}
+            >
+              {coinCost.toLocaleString()}
+            </span>
             {availableCoinBalance !== null && (
               <span className="text-muted-foreground/70">
                 / {availableCoinBalance.toLocaleString()}

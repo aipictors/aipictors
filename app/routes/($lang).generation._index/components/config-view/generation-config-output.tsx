@@ -7,6 +7,10 @@ import {
 import { useEffect, useState } from "react"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import {
+  GenerationBatchDiscountNote,
+  useBatchCoinDiscount,
+} from "~/routes/($lang).generation._index/components/config-view/generation-batch-discount-note"
 import { GenerationConfigCustomSize } from "~/routes/($lang).generation._index/components/config-view/generation-config-custom-size"
 import {
   ConfigSectionHeader,
@@ -49,6 +53,8 @@ export function GenerationConfigOutput(props: Props) {
   const { t } = useLingui()
 
   const images = useImagesPerRequest()
+
+  const batchDiscount = useBatchCoinDiscount()
 
   const sizeOptions = getGenerationSizeOptions(props.modelType)
 
@@ -175,7 +181,7 @@ export function GenerationConfigOutput(props: Props) {
         <section className="space-y-2" data-generation-perk="count4">
           <ConfigSectionHeader
             title={t`同時生成枚数`}
-            tooltip={t`1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。`}
+            tooltip={t`1回の生成で作る枚数です。モデルの読み込みが1回で済むので、2枚目からはコインが2割引になります。プロンプトを試すときは1枚、本番はまとめて作るとお得です。`}
             aside={
               singleOnlyReason ??
               (isCardPart && (
@@ -226,15 +232,26 @@ export function GenerationConfigOutput(props: Props) {
                       isSelected,
                       isDisabled,
                     }),
+                    "relative",
                     isPlanGate && "text-muted-foreground",
                   )}
                 >
                   {isLockedByPlan && <LockIcon className="size-3" />}
                   {t`${count}枚`}
+                  {/* 2 枚以上はまとめて割引（2 枚目から 2 割引）の印 */}
+                  {count > 1 && batchDiscount.isDiscount && !isDisabled && (
+                    <span
+                      aria-hidden
+                      className="-top-1.5 -right-1 pointer-events-none absolute rounded-full bg-pink-500 px-1 font-bold text-[9px] text-white leading-3.5 shadow-sm"
+                    >
+                      {t({ message: "割引", context: "batch discount badge" })}
+                    </span>
+                  )}
                 </button>
               )
             })}
           </div>
+          <GenerationBatchDiscountNote />
           {/* スマホ: Seed を指定している間は別の枚数を覚えているので、切り替えたときの枚数も見せる */}
           {isCardPart &&
             images.isSeedFixed &&
@@ -389,7 +406,7 @@ export function GenerationConfigOutput(props: Props) {
                 className: "flex-col gap-0 py-1.5",
               })}
             >
-              <span>{t({ message: `高解像度`, context: "High-res" })}</span>
+              <span>{t({ message: "高解像度", context: "High-res" })}</span>
               <span className="font-normal text-muted-foreground text-xs tabular-nums">
                 {currentSize.width * 2}×{currentSize.height * 2}
                 <span className="ml-1">{t`・1枚 ${sizeMultiplier * 2}倍`}</span>

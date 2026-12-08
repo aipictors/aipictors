@@ -10,6 +10,7 @@ import { CheckIcon, ChevronDownIcon } from "lucide-react"
 import { useContext, useEffect } from "react"
 import type { Product, WithContext } from "schema-dts"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { CheckoutRecoveryDialog } from "~/components/checkout-recovery-dialog"
 import { InviteLinkRow } from "~/components/invite-link-row"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
@@ -18,14 +19,14 @@ import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { PlusBenefitHighlights } from "~/routes/($lang)._main.plus._index/components/plus-benefit-highlights"
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
+import { PlusBatchDiscount } from "~/routes/($lang)._main.plus._index/components/plus-batch-discount"
+import { PlusBenefitHighlights } from "~/routes/($lang)._main.plus._index/components/plus-benefit-highlights"
 import { PlusCoinGuide } from "~/routes/($lang)._main.plus._index/components/plus-coin-guide"
 import { PlusCoinUses } from "~/routes/($lang)._main.plus._index/components/plus-coin-uses"
 import { PlusComparisonTable } from "~/routes/($lang)._main.plus._index/components/plus-comparison-table"
 import { PlusFaq } from "~/routes/($lang)._main.plus._index/components/plus-faq"
 import { PlusForm } from "~/routes/($lang)._main.plus._index/components/plus-form"
-import { CheckoutRecoveryDialog } from "~/components/checkout-recovery-dialog"
 import { PlusFrameShowcase } from "~/routes/($lang)._main.plus._index/components/plus-frame-showcase"
 import { PlusHero } from "~/routes/($lang)._main.plus._index/components/plus-hero"
 import { PlusNoteList } from "~/routes/($lang)._main.plus._index/components/plus-note-list"
@@ -125,7 +126,7 @@ export default function Plus() {
       <section id="plans" className="scroll-mt-24 space-y-4">
         <div className="space-y-1">
           <h2 className="font-bold text-xl md:text-2xl">
-            {tl({ message: `プランを選ぶ`, context: "Choose your plan" })}
+            {tl({ message: "プランを選ぶ", context: "Choose your plan" })}
           </h2>
           <p className="text-muted-foreground text-sm">
             {tl`すべて税込です。月払いはいつでも解約でき、年払いは2か月分おトクです。`}
@@ -155,6 +156,7 @@ export default function Plus() {
         )}
       </section>
       <PlusPersonaBenefits />
+      <PlusBatchDiscount />
       <PlusCoinUses />
       <PlusComparisonTable />
       <PlusPromotionShowcase />
@@ -184,7 +186,7 @@ export default function Plus() {
           >
             <Link to="/generation/about">
               {tl({
-                message: `生成機能について`,
+                message: "生成機能について",
                 context: "How generation works",
               })}
             </Link>

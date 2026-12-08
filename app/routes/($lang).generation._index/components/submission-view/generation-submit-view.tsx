@@ -768,6 +768,12 @@ export function GenerationSubmissionView(props: Props) {
    */
   const imagesPerRequest = imagesPerRequestState.count
 
+  // 割引なしの額（生成ボタンに取り消し線で並べる）
+  const regularCoinCost =
+    selectedModelCoinCost *
+    imagesPerRequest *
+    Math.max(1, context.config.generationCount)
+
   // 2 枚目以降は 2 割引（サーバーと同じ）。生成回数ぶん繰り返す
   const requestCoinCost =
     calcBatchGenerationCoinCost({
@@ -929,6 +935,7 @@ export function GenerationSubmissionView(props: Props) {
             }
             isCoinSummaryLoading={isCoinSummaryLoading}
             requestCoinCost={requestCoinCost}
+            regularCoinCost={regularCoinCost}
             imagesPerRequest={imagesPerRequest}
             ownedCoinCount={ownedCoinCount}
             freeCoinBalance={coinSummary?.freeBalance ?? 0}
