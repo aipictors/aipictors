@@ -1361,6 +1361,11 @@ msgstr "Okänd användare"
 msgid "マイスタンプから外しました"
 msgstr "Borttagen från mina klistermärken"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠"
+msgstr "24 månaders lojalitetsjubileum. Kant i platina och safir med lagerkrans i platina och krona."
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AI修正"
 msgstr "AI-modifiering"
@@ -5986,6 +5991,10 @@ msgstr "Klarare finish"
 msgid "どの画面で何をしたら、どうなりましたか（エラーの文があれば）"
 msgstr "Vad gjorde du och vad hände? (inkludera eventuella felmeddelanden)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "36か月目"
+msgstr "Månad 36"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "Vid rapportering av olovlig publicering, integritets- eller bildrättsbrott, vänligen ange information om den ursprungliga källan eller den berörda personen."
@@ -8602,6 +8611,10 @@ msgstr "Tryck på mellanslag eller klicka på datorn, eller tryck på skärmen p
 msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "Jag har granskat ovanstående och vill avsluta mitt konto."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+msgstr "Exklusiv header-ram för långtidsmedlemmar ”Lojalitetslager” och +5% dagliga mynt."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
 msgstr "Om den här sidan"
@@ -9461,6 +9474,10 @@ msgstr "Dagens utvalda topplistor"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
 msgstr "Dra de runda punkterna på fingerlinjerna åt vänster eller höger för att böja lederna"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +100枚"
+msgstr "+100 skyddade genererade bilder"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13923,8 +13940,8 @@ msgid "ほかに {0} 件の質問"
 msgstr "Ytterligare {0} frågor"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
-msgstr "Speciell sidhuvudsram \"Gyllene kontinuitetskrona\" / Dagliga mynt +30 %"
+#~ msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+#~ msgstr "Speciell sidhuvudsram \"Gyllene kontinuitetskrona\" / Dagliga mynt +30 %"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
@@ -19535,6 +19552,10 @@ msgstr "Topplista per dag, vecka och månad"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "Även om abonnemangsavgiften ändras under prenumerationsperioden, kommer avgiften inte att proportioneras per dag."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "18か月目"
+msgstr "Månad 18"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -28279,6 +28300,10 @@ msgstr "Förbjudet innehåll"
 msgid "プロンプトを大きく編集します"
 msgstr "Redigera prompten"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "24か月目"
+msgstr "Månad 24"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
 msgstr "Aviseringar berättar om reaktioner"
@@ -29029,6 +29054,10 @@ msgstr "Visa och skriv kommentarer ({0})"
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
 msgstr "Omslagsbilden har beskurits"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」"
+msgstr "Speciell header-ram ”Lojalitetens guldkrona”"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -35870,8 +35899,8 @@ msgid "実績カードをシェア"
 msgstr "Dela ditt prestationskort"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +20%"
-msgstr "Dagliga mynt +20%"
+#~ msgid "毎日のコイン +20%"
+#~ msgstr "Dagliga mynt +20%"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
@@ -38241,6 +38270,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Visa och hantera dina gillade verk"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の虹冠"
+msgstr "Lojalitetens regnbågskrona"
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "保護できる生成画像 +50枚"
 msgstr "+50 skyddsbara genererade bilder"
@@ -40330,6 +40364,10 @@ msgstr "T.ex.:\n"
 "• Kan användas som ikon på sociala medier (rådfråga om kommersiellt bruk)\n"
 "• Inga riktiga personer eller karaktärer från andra verk"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +10%"
+msgstr "+10% dagliga mynt"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -40815,6 +40853,10 @@ msgstr "Semirealistisk"
 msgctxt "server-error"
 msgid "動画生成の処理に失敗しました。"
 msgstr "Video-genereringen misslyckades."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の星冠」"
+msgstr "Header-ram ”Lojalitetens stjärnkrona”"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -41357,8 +41399,8 @@ msgid "ブラウザで通知がブロックされています"
 msgstr "Aviseringar är blockerade i den här webbläsaren"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
-msgstr "Sidhuvudsram endast för prenumeranter \"Kontinuitetslagerkrans\" / Dagliga mynt +10 %"
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+#~ msgstr "Sidhuvudsram endast för prenumeranter \"Kontinuitetslagerkrans\" / Dagliga mynt +10 %"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
@@ -43336,6 +43378,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
 msgstr "Aipictors är en japansk webbplats för AI-konst där du kan publicera och titta på AI-genererade illustrationer, foton, videor och noveller. Lanserades i november 2022 med över 700 000 verk och 200 000+ registrerade användare. Funktioner, priser, företagsinformation och vanliga frågor sammanfattas här."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+msgstr "Header-ram ”Lojalitetens regnbågskrona” och +150 skyddade genererade bilder."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "過去の名作（R18）"
@@ -44909,6 +44955,11 @@ msgstr "Friare än linjekonst, men behåller kompositionen"
 msgid "ピックアップを保存しました"
 msgstr "Utvalda verk sparades"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
+msgstr "36 månaders lojalitetsjubileum. Kant med regnbågsädelstenar, guldagerkrans och krona."
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "Observera"
@@ -44975,6 +45026,11 @@ msgstr "Vänligen ange FANZA-försäljningssidans URL som börjar med https://."
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
 msgstr "Fäst"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の星冠"
+msgstr "Lojalitetens stjärnkrona"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgctxt "Event Overview"

@@ -1361,6 +1361,11 @@ msgstr "Người dùng không xác định"
 msgid "マイスタンプから外しました"
 msgstr "Đã xóa khỏi Sticker của tôi"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠"
+msgstr "Kỷ niệm 24 tháng đồng hành. Viền bạch kim và saphia, kèm vòng nguyệt quế bạch kim và vương miện."
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AI修正"
 msgstr "AI Sửa"
@@ -5986,6 +5991,10 @@ msgstr "Hoàn thiện sắc nét"
 msgid "どの画面で何をしたら、どうなりましたか（エラーの文があれば）"
 msgstr "Bạn đã làm gì ở màn hình nào, và chuyện gì xảy ra (nếu có báo lỗi)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "36か月目"
+msgstr "Tháng thứ 36"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "Nếu báo cáo về việc đăng lại không phép, quyền riêng tư hoặc quyền hình ảnh cá nhân, vui lòng ghi rõ nguồn gốc hoặc thông tin người bị xâm phạm."
@@ -8602,6 +8611,10 @@ msgstr "Nhấn phím Space hoặc click chuột trên PC, hoặc chạm vào mà
 msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "Tôi đã xem xét các thông tin trên và đồng ý xóa tài khoản."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+msgstr "Khung tiêu đề độc quyền cho thành viên lâu năm “Vòng nguyệt quế đồng hành” và thêm 5% xu mỗi ngày."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
 msgstr "Về trang này"
@@ -9461,6 +9474,10 @@ msgstr "Bảng xếp hạng nổi bật hôm nay"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
 msgstr "Kéo các điểm tròn trên đường ngón tay sang trái hoặc phải để uốn cong khớp"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +100枚"
+msgstr "Thêm 100 ảnh tạo bằng AI có thể bảo vệ"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13923,8 +13940,8 @@ msgid "ほかに {0} 件の質問"
 msgstr "Thêm {0} câu hỏi khác"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
-msgstr "Khung bìa đặc biệt “Vương miện vàng duy trì” / Xu hằng ngày +30%"
+#~ msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+#~ msgstr "Khung bìa đặc biệt “Vương miện vàng duy trì” / Xu hằng ngày +30%"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
@@ -19535,6 +19552,10 @@ msgstr "Bảng xếp hạng ngày, tuần và tháng"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "Ngay cả khi mức phí thay đổi trong thời gian sử dụng gói, phí sẽ không được tính theo tỷ lệ ngày."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "18か月目"
+msgstr "Tháng thứ 18"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -28279,6 +28300,10 @@ msgstr "Nội dung bị cấm"
 msgid "プロンプトを大きく編集します"
 msgstr "Chỉnh sửa prompt"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "24か月目"
+msgstr "Tháng thứ 24"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
 msgstr "Nhận thông báo khi có lượt tương tác"
@@ -29029,6 +29054,10 @@ msgstr "Xem và viết bình luận ({0})"
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
 msgstr "Đã cắt ảnh bìa"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」"
+msgstr "Khung tiêu đề đặc biệt “Vương miện vàng đồng hành”"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -35870,8 +35899,8 @@ msgid "実績カードをシェア"
 msgstr "Chia sẻ thẻ thành tích của bạn"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +20%"
-msgstr "Xu hàng ngày +20%"
+#~ msgid "毎日のコイン +20%"
+#~ msgstr "Xu hàng ngày +20%"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
@@ -38241,6 +38270,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Xem và quản lý các tác phẩm bạn đã thích"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の虹冠"
+msgstr "Vương miện cầu vồng đồng hành"
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "保護できる生成画像 +50枚"
 msgstr "+50 ảnh tạo được bảo vệ"
@@ -40330,6 +40364,10 @@ msgstr "Ví dụ:\n"
 "• Dùng làm ảnh đại diện mạng xã hội (dùng thương mại vui lòng trao đổi trước)\n"
 "• Không nhận nhân vật có thật hoặc nhân vật từ tác phẩm khác"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +10%"
+msgstr "Thêm 10% xu mỗi ngày"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -40815,6 +40853,10 @@ msgstr "Bán tả thực"
 msgctxt "server-error"
 msgid "動画生成の処理に失敗しました。"
 msgstr "Quá trình tạo video thất bại."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の星冠」"
+msgstr "Khung tiêu đề “Vương miện sao đồng hành”"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -41357,8 +41399,8 @@ msgid "ブラウザで通知がブロックされています"
 msgstr "Thông báo đã bị chặn trên trình duyệt"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
-msgstr "Khung bìa dành riêng cho thành viên duy trì “Nguyệt quế duy trì” / Xu hằng ngày +10%"
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+#~ msgstr "Khung bìa dành riêng cho thành viên duy trì “Nguyệt quế duy trì” / Xu hằng ngày +10%"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
@@ -43336,6 +43378,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
 msgstr "Aipictors là một trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình minh họa, ảnh, video và truyện do AI tạo ra. Ra mắt vào tháng 11 năm 2022, với hơn 700.000 tác phẩm và hơn 200.000 người dùng đăng ký. Các tính năng, giá cả, thông tin công ty và câu hỏi thường gặp được tổng hợp tại đây."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+msgstr "Khung tiêu đề “Vương miện cầu vồng đồng hành” và thêm 150 ảnh tạo bằng AI có thể bảo vệ."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "過去の名作（R18）"
@@ -44909,6 +44955,11 @@ msgstr "Khi muốn giữ bố cục nhưng tự do hơn vẽ nét"
 msgid "ピックアップを保存しました"
 msgstr "Đã lưu tác phẩm nổi bật"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
+msgstr "Kỷ niệm 36 tháng đồng hành. Viền đá quý cầu vồng, kèm vòng nguyệt quế vàng và vương miện."
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "Lưu ý"
@@ -44975,6 +45026,11 @@ msgstr "Vui lòng nhập URL trang bán hàng FANZA bắt đầu bằng https://
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
 msgstr "Ghim"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の星冠"
+msgstr "Vương miện sao đồng hành"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgctxt "Event Overview"

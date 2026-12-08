@@ -1361,6 +1361,11 @@ msgstr "Pengguna tidak dikenal"
 msgid "マイスタンプから外しました"
 msgstr "Dihapus dari Stiker Saya"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠"
+msgstr "Peringatan 24 bulan berlangganan. Tepian platinum dan safir, dengan karangan bunga laurel platinum dan mahkota."
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AI修正"
 msgstr "Modifikasi AI"
@@ -5986,6 +5991,10 @@ msgstr "Hasil lebih tajam"
 msgid "どの画面で何をしたら、どうなりましたか（エラーの文があれば）"
 msgstr "Apa yang Anda lakukan, dan apa yang terjadi? (sertakan pesan error jika ada)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "36か月目"
+msgstr "Bulan ke-36"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "Jika melaporkan postingan ulang tanpa izin, pelanggaran privasi, atau hak cipta, harap sertakan detail sumber asli atau orang yang terdampak."
@@ -8602,6 +8611,10 @@ msgstr "Tekan Spasi atau klik di PC, atau ketuk layar di ponsel untuk melompat. 
 msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "Saya telah meninjau hal di atas dan setuju untuk menghapus akun."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+msgstr "Bingkai header eksklusif untuk pelanggan setia \"Laurel of Loyalty\" dan +5% koin harian."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
 msgstr "Tentang halaman ini"
@@ -9461,6 +9474,10 @@ msgstr "Peringkat unggulan hari ini"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
 msgstr "Seret titik bulat pada garis jari ke kiri atau kanan untuk menekuk sendi"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +100枚"
+msgstr "+100 gambar hasil pembuatan yang dapat dilindungi"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13923,8 +13940,8 @@ msgid "ほかに {0} 件の質問"
 msgstr "{0} pertanyaan lainnya"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
-msgstr "Bingkai header spesial \"Mahkota Emas Kelangsungan\" / Koin harian +30%"
+#~ msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+#~ msgstr "Bingkai header spesial \"Mahkota Emas Kelangsungan\" / Koin harian +30%"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
@@ -19535,6 +19552,10 @@ msgstr "Peringkat harian, mingguan, dan bulanan"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "Meski ada perubahan biaya selama masa langganan, biaya tidak akan dihitung secara prorata."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "18か月目"
+msgstr "Bulan ke-18"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -28279,6 +28300,10 @@ msgstr "Konten yang dilarang"
 msgid "プロンプトを大きく編集します"
 msgstr "Edit prompt secara ekstensif"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "24か月目"
+msgstr "Bulan ke-24"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
 msgstr "Notifikasi akan memberi tahu Anda tentang reaksi"
@@ -29029,6 +29054,10 @@ msgstr "Lihat dan tulis komentar ({0})"
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
 msgstr "Gambar sampul dipotong"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」"
+msgstr "Bingkai header spesial \"Gold Crown of Loyalty\""
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -35870,8 +35899,8 @@ msgid "実績カードをシェア"
 msgstr "Bagikan kartu pencapaian"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +20%"
-msgstr "Koin harian +20%"
+#~ msgid "毎日のコイン +20%"
+#~ msgstr "Koin harian +20%"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
@@ -38241,6 +38270,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Lihat dan kelola karya yang Anda sukai"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の虹冠"
+msgstr "Rainbow Crown of Loyalty"
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "保護できる生成画像 +50枚"
 msgstr "+50 gambar hasil generate yang dapat dilindungi"
@@ -40330,6 +40364,10 @@ msgstr "Contoh:\n"
 "- Bisa digunakan untuk ikon media sosial (tanyakan untuk penggunaan komersial)\n"
 "- Tidak menerima orang asli atau karakter dari karya lain"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +10%"
+msgstr "+10% koin harian"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -40815,6 +40853,10 @@ msgstr "Semi-realistis"
 msgctxt "server-error"
 msgid "動画生成の処理に失敗しました。"
 msgstr "Pemrosesan pembuatan video gagal."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の星冠」"
+msgstr "Bingkai header \"Star Crown of Loyalty\""
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -41357,8 +41399,8 @@ msgid "ブラウザで通知がブロックされています"
 msgstr "Notifikasi diblokir di peramban ini"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
-msgstr "Bingkai header khusus pelanggan \"Salam Kelangsungan\" / Koin harian +10%"
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+#~ msgstr "Bingkai header khusus pelanggan \"Salam Kelangsungan\" / Koin harian +10%"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
@@ -43336,6 +43378,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
 msgstr "Aipictors adalah situs posting gambar AI asal Jepang tempat Anda dapat memposting dan melihat ilustrasi, foto, video, dan novel yang dibuat dengan AI. Diluncurkan pada November 2022, dengan lebih dari 700.000 karya dan 200.000+ pengguna terdaftar. Fitur, harga, informasi perusahaan, dan FAQ dirangkum di sini."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+msgstr "Bingkai header \"Rainbow Crown of Loyalty\" dan +150 gambar hasil pembuatan yang dapat dilindungi."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "過去の名作（R18）"
@@ -44909,6 +44955,11 @@ msgstr "Lebih bebas dari Canny tapi menjaga tata letak"
 msgid "ピックアップを保存しました"
 msgstr "Sorotan disimpan"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
+msgstr "Peringatan 36 bulan berlangganan. Tepian permata pelangi, dengan karangan bunga laurel emas dan mahkota."
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "Perhatian"
@@ -44975,6 +45026,11 @@ msgstr "Mohon masukkan URL halaman penjualan FANZA yang dimulai dengan https://.
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
 msgstr "Sematkan"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の星冠"
+msgstr "Star Crown of Loyalty"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgctxt "Event Overview"

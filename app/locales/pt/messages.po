@@ -1361,6 +1361,11 @@ msgstr "Usuário desconhecido"
 msgid "マイスタンプから外しました"
 msgstr "Removido de Minhas figurinhas"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠"
+msgstr "Comemoração de 24 meses de fidelidade. Borda de platina e safira, com coroa e coroa de louros de platina."
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AI修正"
 msgstr "Modificar por IA"
@@ -5986,6 +5991,10 @@ msgstr "Acabamento mais nítido"
 msgid "どの画面で何をしたら、どうなりましたか（エラーの文があれば）"
 msgstr "O que você fez e o que aconteceu? (inclua qualquer mensagem de erro)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "36か月目"
+msgstr "36º mês"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "Se a denúncia for por repostagem não autorizada, privacidade ou violação de direito de imagem, informe a fonte original ou a pessoa afetada."
@@ -8601,6 +8610,10 @@ msgstr "No PC, pressione Espaço ou clique; no celular, toque para pular. Pressi
 msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "Revisei as informações acima e desejo excluir minha conta."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+msgstr "Moldura de cabeçalho exclusiva para membros fiéis: “Louros de Fidelidade” e +5% de moedas diárias."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
 msgstr "Sobre esta página"
@@ -9460,6 +9473,10 @@ msgstr "Rankings em destaque de hoje"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
 msgstr "Arraste os pontos redondos nas linhas dos dedos para a esquerda ou direita para dobrar as articulações"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +100枚"
+msgstr "+100 imagens geradas protegidas"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13922,8 +13939,8 @@ msgid "ほかに {0} 件の質問"
 msgstr "Mais {0} perguntas"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
-msgstr "Moldura de cabeçalho especial \"Coroa de Ouro da Continuidade\" / Moedas diárias +30%"
+#~ msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+#~ msgstr "Moldura de cabeçalho especial \"Coroa de Ouro da Continuidade\" / Moedas diárias +30%"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
@@ -19533,6 +19550,10 @@ msgstr "Ranking diário, semanal e mensal"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "Mesmo que o valor da assinatura seja alterado durante o período de assinatura, o valor não será calculado de forma proporcional."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "18か月目"
+msgstr "18º mês"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -28278,6 +28299,10 @@ msgstr "Conteúdo proibido"
 msgid "プロンプトを大きく編集します"
 msgstr "Editar o prompt"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "24か月目"
+msgstr "24º mês"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
 msgstr "As notificações informam sobre as reações"
@@ -29028,6 +29053,10 @@ msgstr "Ver e escrever comentários ({0})"
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
 msgstr "Imagem de capa recortada"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」"
+msgstr "Moldura de cabeçalho especial: “Coroa de Ouro de Fidelidade”"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -35869,8 +35898,8 @@ msgid "実績カードをシェア"
 msgstr "Compartilhe seu cartão de conquista"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +20%"
-msgstr "Moedas diárias +20%"
+#~ msgid "毎日のコイン +20%"
+#~ msgstr "Moedas diárias +20%"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
@@ -38240,6 +38269,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "Ver e gerenciar suas obras curtidas"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の虹冠"
+msgstr "Coroa de Arco-íris de Fidelidade"
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "保護できる生成画像 +50枚"
 msgstr "+50 imagens geradas protegidas"
@@ -40329,6 +40363,10 @@ msgstr "Ex.:\n"
 "• Pode ser usado para redes sociais (para uso comercial, entre em contato)\n"
 "• Não aceito pessoas reais ou personagens de outras obras"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +10%"
+msgstr "+10% de moedas diárias"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -40814,6 +40852,10 @@ msgstr "Semirrealista"
 msgctxt "server-error"
 msgid "動画生成の処理に失敗しました。"
 msgstr "Falha no processamento da geração de vídeo."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の星冠」"
+msgstr "Moldura de cabeçalho: “Coroa de Estrela de Fidelidade”"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -41356,8 +41398,8 @@ msgid "ブラウザで通知がブロックされています"
 msgstr "As notificações estão bloqueadas neste navegador"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
-msgstr "Moldura de cabeçalho exclusiva para assinantes \"Louros da Continuidade\" / Moedas diárias +10%"
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+#~ msgstr "Moldura de cabeçalho exclusiva para assinantes \"Louros da Continuidade\" / Moedas diárias +10%"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
@@ -43335,6 +43377,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
 msgstr "Aipictors é um site japonês de publicação de arte com IA onde você pode publicar e visualizar ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, com mais de 700.000 obras e mais de 200.000 usuários registrados. Funcionalidades, preços, informações da empresa e perguntas frequentes estão resumidos aqui."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+msgstr "Moldura de cabeçalho: “Coroa de Arco-íris de Fidelidade” e +150 imagens geradas protegidas."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "過去の名作（R18）"
@@ -44908,6 +44954,11 @@ msgstr "Mais livre que o traço, mas mantém a composição"
 msgid "ピックアップを保存しました"
 msgstr "Destaques salvos"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
+msgstr "Comemoração de 36 meses de fidelidade. Borda de joias de arco-íris, com coroa e coroa de louros de ouro."
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "Atenção"
@@ -44974,6 +45025,11 @@ msgstr "Insira a URL da página de vendas FANZA começando com https://."
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
 msgstr "Fixar"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の星冠"
+msgstr "Coroa de Estrela de Fidelidade"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgctxt "Event Overview"

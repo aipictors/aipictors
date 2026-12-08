@@ -1361,6 +1361,11 @@ msgstr "알 수 없는 사용자"
 msgid "マイスタンプから外しました"
 msgstr "내 스티커에서 제거했어요"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠"
+msgstr "24개월 연속 기념. 백금과 사파이어 테두리에 백금 월계관과 왕관"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AI修正"
 msgstr "AI 수정"
@@ -5986,6 +5991,10 @@ msgstr "선명하고 또렷한 마무리"
 msgid "どの画面で何をしたら、どうなりましたか（エラーの文があれば）"
 msgstr "어느 화면에서 무엇을 했더니 어떻게 되었나요? (오류 문구가 있다면 함께)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "36か月目"
+msgstr "36개월째"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "무단 전재, 사생활, 초상권에 관한 신고라면 원본 출처나 침해당한 인물의 정보를 적어 주세요"
@@ -8601,6 +8610,10 @@ msgstr "PC에서는 스페이스 키나 클릭, 휴대폰에서는 화면을 탭
 msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "위 내용을 확인했으며, 탈퇴하는 데 동의해요."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+msgstr "연속 구독자 전용 헤더 프레임 ‘연속의 월계수’ 및 매일 코인 +5%"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
 msgstr "이 페이지에 대해"
@@ -9460,6 +9473,10 @@ msgstr "오늘의 주목 랭킹"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
 msgstr "손가락 선의 둥근 점을 좌우로 드래그하면 관절이 굽혀집니다"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +100枚"
+msgstr "보호 가능한 생성 이미지 +100장"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13922,8 +13939,8 @@ msgid "ほかに {0} 件の質問"
 msgstr "질문 {0}개 더 보기"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
-msgstr "특별 헤더 프레임 ‘연속의 황금 왕관’・매일 코인 +30%"
+#~ msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+#~ msgstr "특별 헤더 프레임 ‘연속의 황금 왕관’・매일 코인 +30%"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
@@ -19533,6 +19550,10 @@ msgstr "일간·주간·월간 랭킹"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "가입 기간 중 요금이 변경되더라도 요금은 일할 계산되지 않아요."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "18か月目"
+msgstr "18개월째"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -28277,6 +28298,10 @@ msgstr "금지된 내용"
 msgid "プロンプトを大きく編集します"
 msgstr "프롬프트를 크게 편집해요"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "24か月目"
+msgstr "24개월째"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
 msgstr "반응은 알림으로 알려 줘요"
@@ -29027,6 +29052,10 @@ msgstr "댓글({0}개) 보기·쓰기"
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
 msgstr "커버 이미지를 잘랐어요"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」"
+msgstr "특별 헤더 프레임 ‘연속의 금관’"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -35868,8 +35897,8 @@ msgid "実績カードをシェア"
 msgstr "업적 카드 공유하기"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +20%"
-msgstr "매일 코인 +20%"
+#~ msgid "毎日のコイン +20%"
+#~ msgstr "매일 코인 +20%"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
@@ -38239,6 +38268,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "좋아요한 작품 목록"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の虹冠"
+msgstr "연속의 무지개관"
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "保護できる生成画像 +50枚"
 msgstr "보호 가능한 생성 이미지 +50장"
@@ -40328,6 +40362,10 @@ msgstr "예:\n"
 "・SNS 아이콘으로 사용 가능(상업적 이용은 문의)\n"
 "・실존 인물, 다른 작품의 캐릭터는 받지 않아요"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +10%"
+msgstr "매일 코인 +10%"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -40813,6 +40851,10 @@ msgstr "세미리얼"
 msgctxt "server-error"
 msgid "動画生成の処理に失敗しました。"
 msgstr "동영상 생성 처리 중 오류가 발생했습니다."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の星冠」"
+msgstr "헤더 프레임 ‘연속의 성관’"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -41355,8 +41397,8 @@ msgid "ブラウザで通知がブロックされています"
 msgstr "브라우저에서 알림이 차단되어 있어요"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
-msgstr "연속 이용자 전용 헤더 프레임 ‘연속의 월계관’・매일 코인 +10%"
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+#~ msgstr "연속 이용자 전용 헤더 프레임 ‘연속의 월계관’・매일 코인 +10%"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
@@ -43334,6 +43376,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
 msgstr "Aipictors는 AI로 만든 일러스트, 사진, 동영상, 소설을 게시하고 감상할 수 있는 일본의 AI 이미지 게시 사이트입니다. 2022년 11월 공개, 70만 건 이상의 작품과 20만 명 이상의 등록 사용자. 기능, 요금, 운영 회사, 자주 묻는 질문을 정리해 두었습니다."
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+msgstr "헤더 프레임 ‘연속의 무지개관’ 및 보호 가능한 생성 이미지 +150장"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "過去の名作（R18）"
@@ -44907,6 +44953,11 @@ msgstr "선화보다 자유롭게, 구도는 유지하고 싶을 때"
 msgid "ピックアップを保存しました"
 msgstr "픽업을 저장했어요"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
+msgstr "36개월 연속 기념. 무지개빛 보석 테두리에 금빛 월계관과 왕관"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "주의사항"
@@ -44973,6 +45024,11 @@ msgstr "FANZA 판매 페이지는 https://로 시작하는 URL로 입력해 주�
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
 msgstr "고정"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の星冠"
+msgstr "연속의 성관"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgctxt "Event Overview"

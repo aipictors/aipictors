@@ -1361,6 +1361,11 @@ msgstr "未知的使用者"
 msgid "マイスタンプから外しました"
 msgstr "已從我的貼圖移除"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 24 か月の記念。白金と蒼玉のふちに、白金の月桂冠と王冠"
+msgstr "連續 24 個月紀念。白金與藍寶石邊框，配上白金月桂冠與王冠"
+
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "AI修正"
 msgstr "AI 修改"
@@ -5986,6 +5991,10 @@ msgstr "成品層次分明"
 msgid "どの画面で何をしたら、どうなりましたか（エラーの文があれば）"
 msgstr "在哪個畫面做了什麼、結果如何？（如有錯誤訊息請一併提供）"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "36か月目"
+msgstr "第 36 個月"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "無断転載、プライバシー、肖像権についての報告の場合は、転載元や侵害されている人物の情報を記載してください"
 msgstr "若檢舉擅自轉載、隱私或肖像權問題，請填寫轉載來源或受侵害者的資訊"
@@ -8601,6 +8610,10 @@ msgstr "電腦按空白鍵或點擊、手機點擊畫面即可跳躍。在空中
 msgid "上記を確認し、本当に退会することに同意します。"
 msgstr "我已確認以上內容，並同意刪除帳號。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
+msgstr "僅限續訂者的標頭框「續訂月桂樹」／每日金幣 +5%"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページについて"
 msgstr "關於此頁面"
@@ -9460,6 +9473,10 @@ msgstr "今日焦點排行榜"
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の線の丸い点を左右にドラッグすると、その関節が曲がります"
 msgstr "左右拖動手指線條上的圓點即可彎曲關節"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "保護できる生成画像 +100枚"
+msgstr "可保護的生成圖片 +100 張"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13922,8 +13939,8 @@ msgid "ほかに {0} 件の質問"
 msgstr "還有 {0} 個問題"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
-msgstr "特別頁面頂部邊框「連續金冠」／每日金幣 +30%"
+#~ msgid "特別なヘッダー枠「継続の金冠」・毎日のコイン +30%"
+#~ msgstr "特別頁面頂部邊框「連續金冠」／每日金幣 +30%"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 2"
@@ -19533,6 +19550,10 @@ msgstr "日榜、週榜、月榜排行榜"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "加入期間の途中で、本料金の金額が変更される場合があっても、本料金の日割り計算は行いません。"
 msgstr "即使訂閱期間內訂閱費用有所變更，費用也不會按比例計算。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "18か月目"
+msgstr "第 18 個月"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
@@ -28278,6 +28299,10 @@ msgstr "禁止的內容"
 msgid "プロンプトを大きく編集します"
 msgstr "放大編輯提示詞"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "24か月目"
+msgstr "第 24 個月"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "反応は通知でお知らせ"
 msgstr "收到回應時會通知你"
@@ -29028,6 +29053,10 @@ msgstr "查看・發表留言（{0}則）"
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバー画像を切り抜きました"
 msgstr "已裁切封面圖片"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "特別なヘッダー枠「継続の金冠」"
+msgstr "專屬標頭框「續訂金冠」"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "コメント審査に異議申し立て"
@@ -35869,8 +35898,8 @@ msgid "実績カードをシェア"
 msgstr "分享你的成就卡片"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "毎日のコイン +20%"
-msgstr "每日金幣 +20%"
+#~ msgid "毎日のコイン +20%"
+#~ msgstr "每日金幣 +20%"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "Discord との連携、お問い合わせの履歴（連絡先のメールアドレスを含む）"
@@ -38240,6 +38269,11 @@ msgctxt "meta"
 msgid "List of your liked works"
 msgstr "你按讚的作品列表"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の虹冠"
+msgstr "續訂虹冠"
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "保護できる生成画像 +50枚"
 msgstr "可保護的生成圖片 +50 張"
@@ -40329,6 +40363,10 @@ msgstr "例如：\n"
 "・可用於社群頭像（商用請先洽詢）\n"
 "・不接真實人物或其他作品的角色"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "毎日のコイン +10%"
+msgstr "每日金幣 +10%"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -40814,6 +40852,10 @@ msgstr "半寫實"
 msgctxt "server-error"
 msgid "動画生成の処理に失敗しました。"
 msgstr "影片生成處理失敗。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の星冠」"
+msgstr "標頭框「續訂星冠」"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -41356,8 +41398,8 @@ msgid "ブラウザで通知がブロックされています"
 msgstr "瀏覽器已封鎖通知"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
-msgstr "僅限續訂用戶的頁面頂部邊框「連續月桂樹」／每日金幣 +10%"
+#~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%"
+#~ msgstr "僅限續訂用戶的頁面頂部邊框「連續月桂樹」／每日金幣 +10%"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "元のモデルは{sourceSite}で公開されています。"
@@ -43335,6 +43377,10 @@ msgctxt "meta"
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
 msgstr "Aipictors 是一個可以發布與瀏覽 AI 生成的插圖、照片、影片與小說的日本 AI 圖片發布網站。於 2022 年 11 月上線，擁有超過 70 萬件作品與 20 萬名以上的註冊使用者。在此整理了功能、方案、營運公司與常見問題。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "ヘッダー枠「継続の虹冠」・保護できる生成画像 +150枚"
+msgstr "標頭框「續訂虹冠」／可保護的生成圖片 +150 張"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "過去の名作（R18）"
@@ -44908,6 +44954,11 @@ msgstr "比線稿更自由，但想保持構圖時"
 msgid "ピックアップを保存しました"
 msgstr "已儲存精選"
 
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
+msgstr "連續 36 個月紀念。虹色寶石邊框，配上金月桂冠與王冠"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "注意事項"
@@ -44974,6 +45025,11 @@ msgstr "請輸入以 https:// 開頭的 FANZA 販售頁面網址。"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options.tsx
 msgid "固定"
 msgstr "固定"
+
+#: app/components/gacha/gacha-prize-messages.ts
+msgctxt "gacha-prize"
+msgid "継続の星冠"
+msgstr "續訂星冠"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgctxt "Event Overview"
