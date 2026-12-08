@@ -475,6 +475,105 @@ function renderBadge(item: CatalogItem, icon: IconNode) {
 `
 }
 
+/* ------------------------------------------------------------------ */
+/* 継続の実績（plan-tenure）: 缶バッジ。ランクが上がるほど豪華になる          */
+/* ------------------------------------------------------------------ */
+
+type TenureStyle = {
+  rank: string
+  period: string
+  /** 缶の地の色（中心→外） */
+  face: [string, string]
+  /** ふちの金属 */
+  rim: string[]
+  edge: string
+  text: string
+  stars: number
+  holo?: boolean
+  rainbow?: boolean
+}
+
+const TENURE_STYLES: Record<number, TenureStyle> = {
+  30: { rank: "ROOKIE", period: "1 MONTH", face: ["#e0f2fe", "#38bdf8"], rim: ["#ffffff", "#cbd5e1", "#94a3b8", "#f1f5f9"], edge: "#475569", text: "#0c4a6e", stars: 1 },
+  90: { rank: "REGULAR", period: "3 MONTHS", face: ["#f8fafc", "#94a3b8"], rim: ["#ffffff", "#d7dde4", "#8d97a3", "#e9edf2", "#5f6873"], edge: "#3c434c", text: "#1e293b", stars: 2 },
+  180: { rank: "MASTER", period: "6 MONTHS", face: ["#fff7d6", "#eab308"], rim: ["#fff6c4", "#f6cc4a", "#b07d0c", "#ffe27a", "#7a5300"], edge: "#5a3b00", text: "#422006", stars: 3 },
+  365: { rank: "LEGEND", period: "1 YEAR", face: ["#ffe4e6", "#e11d48"], rim: ["#fff6c4", "#f6cc4a", "#b07d0c", "#ffe27a", "#7a5300"], edge: "#5a3b00", text: "#ffffff", stars: 4 },
+  730: { rank: "GOD", period: "2 YEARS", face: ["#3f3f46", "#09090b"], rim: ["#fff6c4", "#f6cc4a", "#b07d0c", "#ffe27a", "#7a5300"], edge: "#2a1a00", text: "#fde68a", stars: 5, holo: true },
+  1095: { rank: "MYTHIC", period: "3 YEARS", face: ["#1e1b4b", "#020617"], rim: ["#ff8fab", "#ffd166", "#7bf1a8", "#6ecbff", "#c39bff"], edge: "#1e0b3a", text: "#ffffff", stars: 6, holo: true, rainbow: true },
+}
+
+function renderTenureBadge(item: CatalogItem) {
+  const style = TENURE_STYLES[item.threshold ?? 30] ?? TENURE_STYLES[30]
+  const id = item.key.replace(/[^a-z0-9]/g, "")
+  const stops = (colors: string[]) =>
+    colors
+      .map(
+        (color, index) =>
+          `<stop offset="${round(index / (colors.length - 1))}" stop-color="${color}"/>`,
+      )
+      .join("")
+  const level = TENURE_ORDER.indexOf(item.threshold ?? 30)
+  // 缶のふちに沿って入れる文字（上: Aipictors+ PREMIUM MEMBER）
+  const arcTop = `M ${CX - 86} ${CY} A 86 86 0 0 1 ${CX + 86} ${CY}`
+  const arcBottom = `M ${CX - 92} ${CY} A 92 92 0 0 0 ${CX + 92} ${CY}`
+  const starItems = Array.from({ length: style.stars }, (_, i) => {
+    const gap = 17
+    const x = CX - ((style.stars - 1) * gap) / 2 + i * gap
+    return `<path d="M${x} ${CY + 52} l2.9 6 6.6 .9-4.8 4.6 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" fill="#ffd54a" stroke="${style.edge}" stroke-width="1"/>`
+  }).join("")
+  const holo = style.holo
+    ? `<g clip-path="url(#c${id})" opacity="${style.rainbow ? 0.5 : 0.18}" style="mix-blend-mode:screen">
+        <rect x="0" y="0" width="256" height="256" fill="url(#h${id})"/>
+      </g>`
+    : ""
+  const burst = Array.from({ length: 28 }, (_, i) => {
+    const angle = (360 / 28) * i
+    return `<path d="M${CX} ${CY} L${CX - 7} ${CY - 112} L${CX + 7} ${CY - 112} Z" transform="rotate(${angle} ${CX} ${CY})"/>`
+  }).join("")
+  const anim = style.rainbow
+    ? `<animateTransform attributeName="gradientTransform" type="rotate" from="0 0.5 0.5" to="360 0.5 0.5" dur="6s" repeatCount="indefinite"/>`
+    : ""
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <defs>
+    <linearGradient id="r${id}" x1="0" y1="0" x2="1" y2="1">${stops(style.rim)}${anim}</linearGradient>
+    <radialGradient id="f${id}" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stop-color="${style.face[0]}"/><stop offset="1" stop-color="${style.face[1]}"/></radialGradient>
+    <linearGradient id="h${id}" x1="0" y1="0" x2="1" y2="1">${stops(["#ff6ec7", "#ffd36e", "#6effa8", "#6ed8ff", "#b46eff", "#ff6ec7"])}<animateTransform attributeName="gradientTransform" type="translate" from="-1 -1" to="1 1" dur="5s" repeatCount="indefinite"/></linearGradient>
+    <linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="s${id}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0.4"/></filter>
+    <clipPath id="c${id}"><circle cx="${CX}" cy="${CY}" r="100"/></clipPath>
+    <path id="at${id}" d="${arcTop}"/>
+    <path id="ab${id}" d="${arcBottom}"/>
+  </defs>
+  ${level >= 3 ? laurel(`url(#r${id})`, style.edge) : ""}
+  ${level >= 4 ? rays(style.rainbow ? "#ffe08a" : "#fde68a", 18) : ""}
+  ${level >= 2 ? ribbonTails([style.face[1], style.face[1]], style.edge) : ""}
+  <g filter="url(#s${id})">
+    <circle cx="${CX}" cy="${CY}" r="112" fill="url(#r${id})" stroke="${style.edge}" stroke-width="3"/>
+  </g>
+  <circle cx="${CX}" cy="${CY}" r="104" fill="none" stroke="${style.edge}" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="${CX}" cy="${CY}" r="100" fill="url(#f${id})"/>
+  <g clip-path="url(#c${id})">
+    <g fill="#fff" opacity="${level >= 4 ? 0.12 : 0.18}">${burst}</g>
+    <circle cx="${CX}" cy="${CY}" r="64" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 5"/>
+  </g>
+  ${holo}
+  <text font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="13" letter-spacing="2.5" fill="${style.text}" opacity="0.9"><textPath href="#at${id}" startOffset="50%" text-anchor="middle">AIPICTORS+ MEMBER</textPath></text>
+  <text font-family="'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="11" letter-spacing="3" fill="${style.text}" opacity="0.85"><textPath href="#ab${id}" startOffset="50%" text-anchor="middle">${style.period}</textPath></text>
+  <text x="${CX}" y="${CY + 4}" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="${style.rank.length >= 7 ? 30 : 36}" letter-spacing="1" fill="${style.edge}" opacity="0.35" transform="translate(0 2)">${style.rank}</text>
+  <text x="${CX}" y="${CY + 4}" text-anchor="middle" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" font-size="${style.rank.length >= 7 ? 30 : 36}" letter-spacing="1" fill="${style.text}" stroke="${style.edge}" stroke-width="${level >= 3 ? 1.2 : 0}">${style.rank}</text>
+  <text x="${CX}" y="${CY - 30}" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="10" letter-spacing="2" fill="${style.text}" opacity="0.8">CONTINUOUS</text>
+  ${starItems}
+  <ellipse cx="${CX - 26}" cy="${CY - 52}" rx="58" ry="30" fill="url(#g${id})" transform="rotate(-24 ${CX - 26} ${CY - 52})"/>
+  ${level >= 3 ? crown(`r${id}`, style.edge) : ""}
+  ${level >= 1 ? sparkle(CX + 78, CY - 70, 9, 0.95) : ""}
+  ${level >= 3 ? sparkle(CX - 84, CY - 40, 7, 0.9) : ""}
+  ${level >= 4 ? sparkle(CX + 86, CY + 40, 8, 0.95) + sparkle(CX - 30, CY - 104, 5, 0.9) : ""}
+</svg>
+`
+}
+
+const TENURE_ORDER = [30, 90, 180, 365, 730, 1095]
+
 /** 隠し実績（未達成）のバッジ */
 function renderHiddenBadge() {
   const outer = shapePath("SPECIAL", 1)
@@ -503,7 +602,10 @@ async function main() {
   for (const item of catalog) {
     const icon = icons.get(item.icon)
     if (icon === undefined) throw new Error(`icon not found: ${item.icon}`)
-    const svg = renderBadge(item, icon)
+    const svg =
+      item.series === "plan-tenure"
+        ? renderTenureBadge(item)
+        : renderBadge(item, icon)
     writeFileSync(resolve(outputDir, `${item.key}.svg`), svg)
     files.push({ key: item.key, svg })
   }

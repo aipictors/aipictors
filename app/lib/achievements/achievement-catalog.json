@@ -3726,6 +3726,60 @@
     "isHidden": true
   },
   {
+    "key": "plan-tenure-30",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 1,
+    "icon": "crown",
+    "threshold": 30,
+    "isHidden": false
+  },
+  {
+    "key": "plan-tenure-90",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 2,
+    "icon": "crown",
+    "threshold": 90,
+    "isHidden": false
+  },
+  {
+    "key": "plan-tenure-180",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 3,
+    "icon": "crown",
+    "threshold": 180,
+    "isHidden": false
+  },
+  {
+    "key": "plan-tenure-365",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 4,
+    "icon": "crown",
+    "threshold": 365,
+    "isHidden": false
+  },
+  {
+    "key": "plan-tenure-730",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 5,
+    "icon": "crown",
+    "threshold": 730,
+    "isHidden": false
+  },
+  {
+    "key": "plan-tenure-1095",
+    "category": "SPECIAL",
+    "series": "plan-tenure",
+    "tier": 7,
+    "icon": "crown",
+    "threshold": 1095,
+    "isHidden": false
+  },
+  {
     "key": "limited-anniversary-1st",
     "category": "SPECIAL",
     "series": "limited",

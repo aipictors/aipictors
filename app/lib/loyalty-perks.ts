@@ -3,10 +3,8 @@ import { useEffect, useState } from "react"
 
 /**
  * 継続特典（aipictors-api の lib/loyalty-tenure.ts と同じ段階）。
- * 2026-12-09 のアップデートから、有料プラン（お試しを除く）を続けた日数で数える。30 日ごとに「◯か月目」が進む
+ * 有料プラン（お試しを除く）を続けた日数で数える（今の契約者は過去から続いている期間も含む）。30 日ごとに「◯か月目」が進む
  */
-export const LOYALTY_START_DATE_TEXT = "2026年12月9日"
-
 export type LoyaltyPerkKey = "frame" | "protect" | "badge" | "header_frame"
 
 export type LoyaltyStatus = {
@@ -17,7 +15,20 @@ export type LoyaltyStatus = {
   protectBonus: number
   frameGranted: boolean
   next: { months: number; perk: LoyaltyPerkKey; daysLeft: number } | null
+  /** 過去を含めて一番長く続いた日数（継続の実績バッジ） */
+  bestDays?: number
+  nextBadge?: { days: number; daysLeft: number } | null
 }
+
+/** 継続の実績バッジ（aipictors-system の plan-tenure と同じ） */
+export const PLAN_TENURE_BADGES = [
+  { days: 30, rank: "ROOKIE" },
+  { days: 90, rank: "REGULAR" },
+  { days: 180, rank: "MASTER" },
+  { days: 365, rank: "LEGEND" },
+  { days: 730, rank: "GOD" },
+  { days: 1095, rank: "MYTHIC" },
+] as const
 
 export const LOYALTY_MILESTONE_MONTHS = [2, 3, 6, 12] as const
 

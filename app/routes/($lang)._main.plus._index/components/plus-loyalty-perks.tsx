@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { AwardIcon, CoinsIcon, CrownIcon, ShieldCheckIcon } from "lucide-react"
-import type { LoyaltyStatus } from "~/lib/loyalty-perks"
+import { type LoyaltyStatus, PLAN_TENURE_BADGES } from "~/lib/loyalty-perks"
 import { cn } from "~/lib/utils"
 
 type Props = {
@@ -42,7 +42,7 @@ export function PlusLoyaltyPerks(props: Props) {
       months: 6,
       icon: <AwardIcon className="size-6 text-amber-500" />,
       title: t`6か月目`,
-      body: t`継続バッジ・毎日のコイン +20%`,
+      body: t`毎日のコイン +20%`,
     },
     {
       months: 12,
@@ -79,7 +79,7 @@ export function PlusLoyaltyPerks(props: Props) {
         </h2>
         {!props.isCompact && (
           <p className="text-muted-foreground text-sm">
-            {t`2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。`}
+            {t`有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。`}
           </p>
         )}
       </div>
@@ -146,6 +146,53 @@ export function PlusLoyaltyPerks(props: Props) {
           )
         })}
       </ol>
+
+      {/* 継続の実績バッジ（続けた期間でランクが上がる。過去に続けていた期間も、一番長い期間で付く） */}
+      <div className="mt-4 space-y-2" data-testid="plus-loyalty-badges">
+        <p className="font-bold text-sm">
+          {t`継続の実績バッジ`}
+          <span className="ml-2 font-normal text-muted-foreground text-xs">
+            {t`続けた期間でランクが上がり、プロフィールの実績に並びます`}
+          </span>
+        </p>
+        <ul
+          className={cn(
+            "grid gap-2",
+            props.isCompact ? "grid-cols-6" : "grid-cols-3 sm:grid-cols-6",
+          )}
+        >
+          {PLAN_TENURE_BADGES.map((badge) => {
+            const isOwned = (props.status?.bestDays ?? 0) >= badge.days
+            return (
+              <li key={badge.days} className="flex flex-col items-center gap-1">
+                <img
+                  src={`/achievements/badges/plan-tenure-${badge.days}.svg`}
+                  alt={badge.rank}
+                  width={72}
+                  height={72}
+                  loading="lazy"
+                  className={cn(
+                    "size-14 md:size-18",
+                    props.status && !isOwned && "opacity-40 grayscale",
+                  )}
+                />
+                {!props.isCompact && (
+                  <span className="text-center text-[10px] text-muted-foreground leading-tight">
+                    {badge.days >= 365
+                      ? t`${badge.days / 365}年`
+                      : t`${badge.days / 30}か月`}
+                  </span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        {props.status?.nextBadge && props.status.months > 0 && (
+          <p className="text-muted-foreground text-xs">
+            {t`次のバッジまで、あと${props.status.nextBadge.daysLeft}日`}
+          </p>
+        )}
+      </div>
     </section>
   )
 }
