@@ -56,7 +56,7 @@ export default function About() {
     {
       icon: SparklesIcon,
       title: t`当サービスについて`,
-      content: t`Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。`,
+      content: t`Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。`,
     },
     {
       icon: BuildingIcon,

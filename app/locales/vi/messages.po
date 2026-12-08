@@ -5065,9 +5065,9 @@ msgid "マンスリー"
 msgstr "Tháng"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
-msgstr "Aipictors là trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình ảnh minh họa, ảnh, video và truyện do AI tạo ra. Ra mắt vào tháng 11 năm 2022 với hơn 600.000 tác phẩm. Tổng hợp các tính năng, mức giá, công ty vận hành và câu hỏi thường gặp."
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
+#~ msgstr "Aipictors là trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình ảnh minh họa, ảnh, video và truyện do AI tạo ra. Ra mắt vào tháng 11 năm 2022 với hơn 600.000 tác phẩm. Tổng hợp các tính năng, mức giá, công ty vận hành và câu hỏi thường gặp."
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -6661,9 +6661,9 @@ msgid "作品を見てもらう"
 msgstr "Nhận lượt xem"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
-msgstr "Aipictors là cộng đồng chia sẻ nghệ thuật AI, nơi bạn có thể đăng và xem hình ảnh AI, ảnh AI và video AI. Bạn có thể tìm thấy tác phẩm yêu thích từ hơn 600.000 tác phẩm, prompt, thẻ, bảng xếp hạng và chủ đề, cũng như tạo ảnh AI miễn phí trực tiếp trên trình duyệt."
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+#~ msgstr "Aipictors là cộng đồng chia sẻ nghệ thuật AI, nơi bạn có thể đăng và xem hình ảnh AI, ảnh AI và video AI. Bạn có thể tìm thấy tác phẩm yêu thích từ hơn 600.000 tác phẩm, prompt, thẻ, bảng xếp hạng và chủ đề, cũng như tạo ảnh AI miễn phí trực tiếp trên trình duyệt."
 
 #: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
 msgid "プランの機能を試してみませんか"
@@ -9674,6 +9674,10 @@ msgstr "Các tác phẩm được yêu thích nhất trong năm"
 msgctxt "meta"
 msgid "You can create your profile"
 msgstr "Tạo hồ sơ của bạn trên Aipictors"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。"
+msgstr "Aipictors là một trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình minh họa, ảnh, video và truyện do AI tạo ra. Ra mắt vào tháng 11 năm 2022, trang web đã có hơn 700.000 tác phẩm được đăng tải và hơn 200.000 người dùng đăng ký."
 
 #: app/config.ts
 msgctxt "meta"
@@ -15662,8 +15666,8 @@ msgid "ログインすると、そのまま{planName}の決済画面へ進みま
 msgstr "Đăng nhập để chuyển thẳng đến màn hình thanh toán cho {planName}."
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
-msgstr "Aipictors là trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình ảnh minh họa, ảnh, video và truyện do AI tạo ra. Trang web được ra mắt vào tháng 11 năm 2022 và có hơn 600.000 tác phẩm được đăng tải."
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
+#~ msgstr "Aipictors là trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình ảnh minh họa, ảnh, video và truyện do AI tạo ra. Trang web được ra mắt vào tháng 11 năm 2022 và có hơn 600.000 tác phẩm được đăng tải."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
@@ -18271,6 +18275,11 @@ msgstr "Có bảng xếp hạng"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite: Tạo trước người dùng miễn phí"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。70万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+msgstr "Aipictors là một trang web đăng tải hình ảnh AI, nơi bạn có thể đăng và xem các hình minh họa AI, ảnh AI và video AI. Hãy khám phá các tác phẩm yêu thích của bạn từ hơn 700.000 sáng tạo, prompt, thẻ, bảng xếp hạng và chủ đề, đồng thời tạo hình ảnh AI miễn phí trực tiếp trên trình duyệt của bạn."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -42802,6 +42811,11 @@ msgstr "Có {0} mục. Chọn 1 cài đặt để dùng và quay lại màn hìn
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "受け取りまでの 3 ステップ"
 msgstr "3 bước để nhận thưởng"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
+msgstr "Aipictors là một trang web đăng tải hình ảnh AI của Nhật Bản, nơi bạn có thể đăng và xem các hình minh họa, ảnh, video và truyện do AI tạo ra. Ra mắt vào tháng 11 năm 2022, với hơn 700.000 tác phẩm và hơn 200.000 người dùng đăng ký. Các tính năng, giá cả, thông tin công ty và câu hỏi thường gặp được tổng hợp tại đây."
 
 #: app/config.ts
 msgctxt "meta"

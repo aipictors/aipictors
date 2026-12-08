@@ -5065,9 +5065,9 @@ msgid "マンスリー"
 msgstr "每月"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
-msgstr "Aipictors 是一個日本的 AI 圖片發布網站，可供發布與瀏覽使用 AI 製作的插圖、照片、影片和小說。2022 年 11 月上線，擁有超過 60 萬件作品。在此整理了功能、費用、營運公司與常見問題。"
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
+#~ msgstr "Aipictors 是一個日本的 AI 圖片發布網站，可供發布與瀏覽使用 AI 製作的插圖、照片、影片和小說。2022 年 11 月上線，擁有超過 60 萬件作品。在此整理了功能、費用、營運公司與常見問題。"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -6660,9 +6660,9 @@ msgid "作品を見てもらう"
 msgstr "獲得瀏覽"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
-msgstr "Aipictors 是能發布與瀏覽 AI 插畫、AI 照片、AI 影片的 AI 圖片發布網站。可從超過 60 萬件作品與提示詞、標籤、排行榜、主題中尋找喜歡的作品，也能在瀏覽器中免費生成 AI 圖片。"
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+#~ msgstr "Aipictors 是能發布與瀏覽 AI 插畫、AI 照片、AI 影片的 AI 圖片發布網站。可從超過 60 萬件作品與提示詞、標籤、排行榜、主題中尋找喜歡的作品，也能在瀏覽器中免費生成 AI 圖片。"
 
 #: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
 msgid "プランの機能を試してみませんか"
@@ -9673,6 +9673,10 @@ msgstr "每年最受喜愛的作品"
 msgctxt "meta"
 msgid "You can create your profile"
 msgstr "你可以建立個人檔案"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。"
+msgstr "Aipictors 是一個可以發布與瀏覽 AI 生成的插圖、照片、影片與小說的日本 AI 圖片發布網站。於 2022 年 11 月上線，已發布超過 70 萬件作品，註冊使用者超過 20 萬人。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -15661,8 +15665,8 @@ msgid "ログインすると、そのまま{planName}の決済画面へ進みま
 msgstr "登入後，將直接前往{planName}的付款頁面。"
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
-msgstr "Aipictors 是一個日本的 AI 圖片發布網站，可供發布與瀏覽使用 AI 製作的插圖、照片、影片和小說。於 2022 年 11 月上線，已發布超過 60 萬件作品。"
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
+#~ msgstr "Aipictors 是一個日本的 AI 圖片發布網站，可供發布與瀏覽使用 AI 製作的插圖、照片、影片和小說。於 2022 年 11 月上線，已發布超過 60 萬件作品。"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
@@ -18269,6 +18273,11 @@ msgstr "有排行榜"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite：比免費使用者優先生成"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。70万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+msgstr "Aipictors 是一個可以發布與瀏覽 AI 插圖、AI 照片與 AI 影片的 AI 圖片發布網站。能從 70 萬件以上的作品、提示詞、標籤、排行榜與每日主題中尋找喜愛的作品，也可以在瀏覽器中免費生成 AI 圖片。"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -42801,6 +42810,11 @@ msgstr "共有 {0} 筆。選擇要使用的設定後，將套用到生成畫面�
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "受け取りまでの 3 ステップ"
 msgstr "收款的 3 個步驟"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
+msgstr "Aipictors 是一個可以發布與瀏覽 AI 生成的插圖、照片、影片與小說的日本 AI 圖片發布網站。於 2022 年 11 月上線，擁有超過 70 萬件作品與 20 萬名以上的註冊使用者。在此整理了功能、方案、營運公司與常見問題。"
 
 #: app/config.ts
 msgctxt "meta"

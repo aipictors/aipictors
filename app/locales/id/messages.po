@@ -5065,9 +5065,9 @@ msgid "マンスリー"
 msgstr "Bulanan"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
-msgstr "Aipictors adalah situs berbagi gambar AI asal Jepang tempat Anda dapat memposting dan menjelajahi ilustrasi, foto, video, dan novel buatan AI. Dirilis pada November 2022 dengan lebih dari 600.000 karya. Rangkuman fitur, harga, perusahaan pengelola, dan tanya jawab umum."
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
+#~ msgstr "Aipictors adalah situs berbagi gambar AI asal Jepang tempat Anda dapat memposting dan menjelajahi ilustrasi, foto, video, dan novel buatan AI. Dirilis pada November 2022 dengan lebih dari 600.000 karya. Rangkuman fitur, harga, perusahaan pengelola, dan tanya jawab umum."
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -6661,9 +6661,9 @@ msgid "作品を見てもらう"
 msgstr "Dapatkan tayangan"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
-msgstr "Aipictors adalah situs komunitas seni AI untuk memposting dan menelusuri ilustrasi, foto AI, dan video AI. Temukan karya favorit Anda dari lebih dari 600.000 karya beserta prompt, tag, peringkat, dan tema harian, serta buat gambar AI gratis di peramban."
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+#~ msgstr "Aipictors adalah situs komunitas seni AI untuk memposting dan menelusuri ilustrasi, foto AI, dan video AI. Temukan karya favorit Anda dari lebih dari 600.000 karya beserta prompt, tag, peringkat, dan tema harian, serta buat gambar AI gratis di peramban."
 
 #: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
 msgid "プランの機能を試してみませんか"
@@ -9674,6 +9674,10 @@ msgstr "Karya paling dicintai setiap tahunnya"
 msgctxt "meta"
 msgid "You can create your profile"
 msgstr "Buat profil Anda di Aipictors"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。"
+msgstr "Aipictors adalah situs posting seni AI asal Jepang tempat Anda dapat memposting dan melihat ilustrasi, foto, video, dan novel yang dibuat dengan AI. Diluncurkan pada November 2022, situs ini telah memiliki lebih dari 700.000 karya yang diposting dan lebih dari 200.000 pengguna terdaftar."
 
 #: app/config.ts
 msgctxt "meta"
@@ -15662,8 +15666,8 @@ msgid "ログインすると、そのまま{planName}の決済画面へ進みま
 msgstr "Jika masuk, Anda akan langsung diarahkan ke layar pembayaran {planName}."
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
-msgstr "Aipictors adalah situs berbagi gambar AI asal Jepang tempat Anda dapat memposting dan menjelajahi ilustrasi, foto, video, dan novel buatan AI. Diluncurkan pada November 2022 dan telah memuat lebih dari 600.000 karya."
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
+#~ msgstr "Aipictors adalah situs berbagi gambar AI asal Jepang tempat Anda dapat memposting dan menjelajahi ilustrasi, foto, video, dan novel buatan AI. Diluncurkan pada November 2022 dan telah memuat lebih dari 600.000 karya."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
@@ -18271,6 +18275,11 @@ msgstr "Ada peringkat"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite: Buat lebih dulu dari pengguna gratis"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。70万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+msgstr "Aipictors adalah situs posting gambar AI tempat Anda dapat memposting dan melihat ilustrasi AI, foto AI, dan video AI. Temukan karya favorit Anda dari lebih dari 700.000 karya, prompt, tag, peringkat, dan tema, serta buat gambar AI gratis di browser."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -42802,6 +42811,11 @@ msgstr "Ada {0} item. Pilih satu untuk mengembalikan pengaturannya."
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "受け取りまでの 3 ステップ"
 msgstr "3 langkah untuk menerima bayaran"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
+msgstr "Aipictors adalah situs posting gambar AI asal Jepang tempat Anda dapat memposting dan melihat ilustrasi, foto, video, dan novel yang dibuat dengan AI. Diluncurkan pada November 2022, dengan lebih dari 700.000 karya dan 200.000+ pengguna terdaftar. Fitur, harga, informasi perusahaan, dan FAQ dirangkum di sini."
 
 #: app/config.ts
 msgctxt "meta"

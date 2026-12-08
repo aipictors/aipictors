@@ -5065,9 +5065,9 @@ msgid "マンスリー"
 msgstr "Mensal"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
-msgstr "Aipictors é um site de compartilhamento de imagens de IA no Japão onde você pode publicar e navegar por ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, com mais de 600.000 obras. Apresenta recursos, preços, empresa operadora e perguntas frequentes."
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、60万件以上の作品。機能・料金・運営会社・よくある質問をまとめています。"
+#~ msgstr "Aipictors é um site de compartilhamento de imagens de IA no Japão onde você pode publicar e navegar por ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, com mais de 600.000 obras. Apresenta recursos, preços, empresa operadora e perguntas frequentes."
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねに失敗しました"
@@ -6660,9 +6660,9 @@ msgid "作品を見てもらう"
 msgstr "Obter visualizações"
 
 #: app/config.ts
-msgctxt "meta"
-msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
-msgstr "Aipictors é uma comunidade japonesa de arte de IA para publicar e navegar por ilustrações, fotos e vídeos de IA com seus prompts, e gerar imagens de graça no navegador."
+#~ msgctxt "meta"
+#~ msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。60万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+#~ msgstr "Aipictors é uma comunidade japonesa de arte de IA para publicar e navegar por ilustrações, fotos e vídeos de IA com seus prompts, e gerar imagens de graça no navegador."
 
 #: app/routes/($lang).generation._index/components/generation-member-first-use-hint.tsx
 msgid "プランの機能を試してみませんか"
@@ -9673,6 +9673,10 @@ msgstr "Obras mais amadas do ano"
 msgctxt "meta"
 msgid "You can create your profile"
 msgstr "Crie seu perfil no Aipictors"
+
+#: app/routes/($lang)._main.about._index/route.tsx
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。"
+msgstr "Aipictors é um site japonês de publicação de arte com IA onde você pode publicar e visualizar ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, conta com mais de 700.000 obras publicadas e mais de 200.000 usuários registrados."
 
 #: app/config.ts
 msgctxt "meta"
@@ -15661,8 +15665,8 @@ msgid "ログインすると、そのまま{planName}の決済画面へ進みま
 msgstr "Ao entrar, você irá direto para a tela de pagamento do {planName}."
 
 #: app/routes/($lang)._main.about._index/route.tsx
-msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
-msgstr "Aipictors é um site japonês de publicação de imagens de IA onde você pode publicar e navegar por ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, com mais de 600.000 obras publicadas."
+#~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
+#~ msgstr "Aipictors é um site japonês de publicação de imagens de IA onde você pode publicar e navegar por ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, com mais de 600.000 obras publicadas."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
@@ -18269,6 +18273,11 @@ msgstr "Com ranking"
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "ライト：無料の方より先に生成します"
 msgstr "Lite: suas gerações passam na frente dos usuários gratuitos"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIイラスト・AIフォト・AI動画を投稿・閲覧できるAI画像投稿サイトです。70万件以上の作品とプロンプト、タグ・ランキング・お題から好きな作品を見つけられ、ブラウザで無料のAI画像生成もできます。"
+msgstr "Aipictors é um site de publicação de arte com IA onde você pode publicar e visualizar ilustrações, fotos e vídeos de IA. Descubra suas obras favoritas entre mais de 700.000 criações, prompts, tags, rankings e temas, e gere imagens de IA gratuitamente direto no seu navegador."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -42801,6 +42810,11 @@ msgstr "{0} itens. Escolha um para restaurar suas configurações."
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "受け取りまでの 3 ステップ"
 msgstr "3 passos para receber o pagamento"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月公開、70万件以上の作品と20万人以上の登録ユーザー。機能・料金・運営会社・よくある質問をまとめています。"
+msgstr "Aipictors é um site japonês de publicação de arte com IA onde você pode publicar e visualizar ilustrações, fotos, vídeos e histórias gerados por IA. Lançado em novembro de 2022, com mais de 700.000 obras e mais de 200.000 usuários registrados. Funcionalidades, preços, informações da empresa e perguntas frequentes estão resumidos aqui."
 
 #: app/config.ts
 msgctxt "meta"

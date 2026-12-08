@@ -1,6 +1,6 @@
 # Aipictors（AIピクターズ）
 
-> Aipictors（https://www.aipictors.com）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。作品ごとに使用したモデル・プロンプト・生成パラメータを公開でき、ブラウザ上で無料から画像生成もできます。
+> Aipictors（https://www.aipictors.com）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。作品ごとに使用したモデル・プロンプト・生成パラメータを公開でき、ブラウザ上で無料から画像生成もできます。
 > Aipictors is a Japanese community site for posting and browsing AI-generated illustrations, photos, videos and novels, with prompts and model information, plus an in-browser image generator.
 
 ## 主な機能
