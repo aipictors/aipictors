@@ -892,6 +892,17 @@ export function PlusForm() {
                   <p className="mt-1 text-orange-600 text-xs dark:text-orange-500">
                     {tl`解約を取り消したい場合は「解約を取り消す」ボタンを押してください。`}
                   </p>
+                  {/* 継続特典: 取り消せば日数がそのまま続くことを伝える */}
+                  {loyaltyStatus && loyaltyStatus.months > 0 && (
+                    <p
+                      className="mt-2 rounded-md bg-white/70 px-2 py-1.5 font-semibold text-fuchsia-700 text-xs dark:bg-black/20 dark:text-fuchsia-300"
+                      data-testid="cancel-scheduled-loyalty"
+                    >
+                      {loyaltyStatus.next
+                        ? tl`いま継続${loyaltyStatus.activeDays}日目です。解約を取り消せば日数はそのまま続き、あと${loyaltyStatus.next.daysLeft}日で${loyaltyStatus.next.months}か月目の特典が届きます。解約するとリセットされます。`
+                        : tl`いま継続${loyaltyStatus.activeDays}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。`}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

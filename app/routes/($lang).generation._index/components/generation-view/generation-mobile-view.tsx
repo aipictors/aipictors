@@ -1,3 +1,4 @@
+import { useLoyaltyStatus } from "~/lib/loyalty-perks"
 import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftIcon,
@@ -233,9 +234,16 @@ const usePlanLabel = () => {
   const context = useGenerationContext()
   const { t } = useLingui()
   const type = context.currentPass?.type
-  if (type === "LITE") return t`ライトプラン`
-  if (type === "STANDARD") return t`スタンダードプラン`
-  if (type === "PREMIUM") return t`プレミアムプラン`
+  const isPaid = type === "LITE" || type === "STANDARD" || type === "PREMIUM"
+  // 継続特典: 毎日開く画面に「継続◯日目」を小さく出して、続けている実感を持ってもらう
+  const loyalty = useLoyaltyStatus(isPaid)
+  const streak =
+    isPaid && loyalty && loyalty.activeDays > 0
+      ? t`・継続${loyalty.activeDays}日目`
+      : ""
+  if (type === "LITE") return `${t`ライトプラン`}${streak}`
+  if (type === "STANDARD") return `${t`スタンダードプラン`}${streak}`
+  if (type === "PREMIUM") return `${t`プレミアムプラン`}${streak}`
   if (type === "TWO_DAYS") return t`お試しプラン`
   return t`無料プラン`
 }

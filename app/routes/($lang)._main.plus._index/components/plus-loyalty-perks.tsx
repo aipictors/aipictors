@@ -22,15 +22,15 @@ export function PlusLoyaltyPerks(props: Props) {
       months: 2,
       icon: (
         <img
-          src="/avatar-frames/deco/gacha-ur-lotus.w128.webp"
+          src="/header-frames/loyalty-laurel.sp.webp"
           alt=""
-          width={40}
+          width={100}
           height={40}
-          className="size-10"
+          className="h-8 w-20 rounded-sm bg-gradient-to-br from-sky-200 to-violet-200 object-cover"
         />
       ),
       title: t`2か月目`,
-      body: t`継続者だけのアイコン枠「七彩の蓮華」・毎日のコイン +10%`,
+      body: t`継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +10%`,
     },
     {
       months: 3,
@@ -48,7 +48,7 @@ export function PlusLoyaltyPerks(props: Props) {
       months: 12,
       icon: <CrownIcon className="size-6 text-fuchsia-500" />,
       title: t`12か月目`,
-      body: t`特別なヘッダー枠・毎日のコイン +30%`,
+      body: t`特別なヘッダー枠「継続の金冠」・毎日のコイン +30%`,
     },
   ]
   const next = props.status?.next ?? null
@@ -126,7 +126,7 @@ export function PlusLoyaltyPerks(props: Props) {
                 isReached && "border-fuchsia-400 ring-1 ring-fuchsia-400/50",
               )}
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted/60">
+              <span className="flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl bg-muted/60">
                 {step.icon}
               </span>
               <span className="min-w-0">

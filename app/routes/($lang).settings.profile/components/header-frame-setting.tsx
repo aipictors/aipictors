@@ -132,7 +132,7 @@ export function HeaderFrameSetting(props: Props) {
         </div>
         <div className="flex flex-col gap-3 rounded-xl bg-muted/50 p-3 sm:flex-row sm:items-center">
           <p className="min-w-0 flex-1 text-muted-foreground text-xs leading-5">
-            {t`ヘッダー画像のふちを飾る枠です（全 ${HEADER_FRAMES.length} 種）。スペシャル枠ガチャで手に入ります。`}
+            {t`ヘッダー画像のふちを飾る枠です（全 ${HEADER_FRAMES.filter((prize) => prize.inPool).length} 種）。スペシャル枠ガチャと、プランの継続特典で手に入ります。`}
           </p>
           <Button asChild size="sm" className="shrink-0 rounded-full">
             <Link to="/gacha">

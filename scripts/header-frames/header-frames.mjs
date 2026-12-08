@@ -942,6 +942,106 @@ const auroraEdge = (t, { w, rad }, layer = "all") => {
   return layered(w, rad, layer, baseDefs(lg("hauB", ["#0b1840", "#123a6a", "#2a1b5c"], 1, 1)), base, motion)
 }
 
+/* ------------------------------------------------------------------ */
+/* 継続特典（ガチャには入れない）: 2 か月目 月桂樹のリボン・12 か月目 継続の金冠        */
+/* ------------------------------------------------------------------ */
+
+/** 月桂樹の枝（根元が 0,0。右へ伸びる） */
+const laurelBranch = (len, leaf, stem, seed = 1) => {
+  const n = 7
+  const leaves = Array.from({ length: n }, (_, i) => {
+    const x = 10 + (i * (len - 16)) / (n - 1)
+    const s = 1 - i * 0.07
+    return [-1, 1]
+      .map(
+        (side) =>
+          `<path d="M0 0C6-8 18-10 26-4 18 2 6 2 0 0Z" fill="${i % 2 === (side > 0 ? 0 : 1) ? leaf[0] : leaf[1]}" stroke="${stem}" stroke-width=".9" transform="translate(${f(x)} 0) rotate(${side * (38 + ((i * seed) % 3) * 4)}) scale(${f(s)})"/>`,
+      )
+      .join("")
+  }).join("")
+  return `<path d="M0 0C${f(len * 0.4)} -3 ${f(len * 0.7)} -2 ${len} 2" fill="none" stroke="${stem}" stroke-width="2.4" stroke-linecap="round"/>${leaves}<circle cx="${len + 3}" cy="2" r="3.4" fill="${leaf[1]}" stroke="${stem}" stroke-width=".9"/>`
+}
+
+/** リボン結び（真ん中が 0,0） */
+const loyaltyRibbon = (fill, dark) =>
+  `<path d="M0 0C-14-16-38-18-40-4-42 8-22 12 0 0Z" fill="${fill}" stroke="${dark}" stroke-width="1.6"/><path d="M0 0C14-16 38-18 40-4 42 8 22 12 0 0Z" fill="${fill}" stroke="${dark}" stroke-width="1.6"/><path d="M-4 2L-18 34-10 30-6 38 0 4Z" fill="${fill}" stroke="${dark}" stroke-width="1.4"/><path d="M4 2L18 34 10 30 6 38 0 4Z" fill="${fill}" stroke="${dark}" stroke-width="1.4"/><circle r="6.5" fill="${dark}"/><circle r="4.2" fill="${fill}"/>`
+
+const loyaltyLaurel = (t, { w, rad }, layer = "all") => {
+  const g = METAL.gold
+  const leaf = ["#3aa86b", "#7fd49a"]
+  const lx = luxe("hllL", t, { w, rad }, g, {
+    inlay: "url(#hllBand)",
+    inlayWidth: 8,
+    corners: [0, 2],
+    cornerJewel: "emerald",
+    gems: [
+      [0.25, "emerald"],
+      [0.75, "emerald"],
+    ],
+  })
+  const branchPair = `${place(0, 0, 0, 1, laurelBranch(118, leaf, "#2b6a3f", 1))}${place(0, 0, 180, 1, `<g transform="scale(1 -1)">${laurelBranch(118, leaf, "#2b6a3f", 2)}</g>`)}`
+  const base = `${lx.base}
+    <g filter="url(#hds)">
+      ${place(w / 2, 22, 0, 1, branchPair)}
+      ${place(w / 2, 20, 0, 0.9, loyaltyRibbon("#e2445c", "#8f1d33"))}
+    </g>`
+  const motion = softGlow("hllG", t, { w, rad }, ["#fff3c4", "#bff5d6", "#ffe58c"], {
+    opacity: 0.36,
+  })
+  return layered(
+    w,
+    rad,
+    layer,
+    `${baseDefs(flowGrad("hllBand", ["#05391f", "#0e7a45", "#2fbf74", "#0e7a45", "#05391f"], 0, w) + bezelDef(g) + lx.defs)}`,
+    base,
+    motion,
+  )
+}
+
+const loyaltyCrown = (t, { w, rad }, layer = "all") => {
+  const g = METAL.gold
+  const crown = `<path d="M-46 14L-52-22-28-2-12-34 0-8 12-34 28-2 52-22 46 14Z" fill="url(#hlcCrown)" stroke="${g[1]}" stroke-width="2" stroke-linejoin="round"/><path d="M-46 14H46V24H-46Z" fill="url(#hlcCrown)" stroke="${g[1]}" stroke-width="2"/>${[-52, -12, 12, 52].map((x, i) => `<circle cx="${x}" cy="${i === 0 || i === 3 ? -22 : -34}" r="4.5" fill="${g[5]}" stroke="${g[1]}"/>`).join("")}`
+  const lx = luxe("hlcL", t, { w, rad }, g, {
+    inlay: "url(#hlcBand)",
+    inlayWidth: 10,
+    corners: [0, 1, 2, 3],
+    cornerJewel: "ruby",
+    ur: true,
+    halo: "url(#hlcHalo)",
+    gems: [
+      [0.18, "sapphire"],
+      [0.32, "emerald"],
+      [0.68, "emerald"],
+      [0.82, "sapphire"],
+    ],
+  })
+  const leaf = ["#e9bd42", "#ffe58c"]
+  const base = `${lx.base}
+    <g filter="url(#hds)">
+      ${place(w / 2, 24, 0, 1, `${place(-58, 6, 180, 0.95, `<g transform="scale(1 -1)">${laurelBranch(120, leaf, g[1], 1)}</g>`)}${place(58, 6, 0, 0.95, laurelBranch(120, leaf, g[1], 2))}`)}
+      ${place(w / 2, 22, 0, 0.75, crown)}
+      ${setGem(w / 2, 13, 5, g, GEM.ruby, t, 0.2)}
+    </g>`
+  const motion = softGlow("hlcG", t, { w, rad }, ["#fff6d0", "#ffd9a0", "#f7c6ff", "#fff6d0"], {
+    opacity: 0.45,
+  })
+  return layered(
+    w,
+    rad,
+    layer,
+    `${baseDefs(
+      flowGrad("hlcBand", ["#3a0d1a", "#9a1c3a", "#e04a5f", "#9a1c3a", "#3a0d1a"], 0, w) +
+        flowGrad("hlcHalo", ["#ffe58c", "#ff9fd8", "#9fd8ff", "#ffe58c"], 0, w) +
+        lg("hlcCrown", [g[5], g[3], g[2], g[4]], 1, 1) +
+        bezelDef(g) +
+        PEARL_DEF +
+        lx.defs,
+    )}`,
+    base,
+    motion,
+  )
+}
+
 export const HEADER_FRAMES = [
   {
     slug: "gacha-ssr-makie",
@@ -1107,5 +1207,25 @@ export const HEADER_FRAMES = [
     name: "オーロラ",
     description: "夜色のふちを流れるオーロラの光と小さな星",
     draw: auroraEdge,
+  },
+  {
+    slug: "loyalty-laurel",
+    rarity: "SSR",
+    reserve: true,
+    frames: 24,
+    frameMs: 150,
+    name: "継続の月桂樹",
+    description: "継続 2 か月の記念。金のふちに月桂樹の枝と赤いリボン",
+    draw: loyaltyLaurel,
+  },
+  {
+    slug: "loyalty-crown",
+    rarity: "UR",
+    reserve: true,
+    frames: 24,
+    frameMs: 150,
+    name: "継続の金冠",
+    description: "継続 12 か月の記念。宝石の金のふちに、月桂冠と金の王冠",
+    draw: loyaltyCrown,
   },
 ]
