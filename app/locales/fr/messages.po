@@ -147,7 +147,7 @@ msgstr "Récemment actif"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "全年齢の画像生成について"
-msgstr ""
+msgstr "À propos du générateur d'images tout public"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "雲の上のお城"
@@ -1858,7 +1858,7 @@ msgstr "Impossible d'utiliser des noms de lien ou des tags qui chevauchent des �
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "リアル・セミリアル"
-msgstr ""
+msgstr "Réaliste et semi-réaliste"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
@@ -2189,7 +2189,7 @@ msgstr "Étapes de développement"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の閲覧・生成・投稿は18歳以上の方だけです。"
-msgstr ""
+msgstr "La consultation, la génération et la publication de contenu R18 sont réservées aux personnes âgées de 18 ans et plus."
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -2467,7 +2467,7 @@ msgstr "Veuillez ajouter des précisions"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R-18・R-18G の利用規約"
-msgstr ""
+msgstr "Conditions d'utilisation R18 et R18G"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -2724,7 +2724,7 @@ msgstr "Sélectionnée (n°{0})"
 #. placeholder {0}: item.tags.join("、")
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "AIで生成したR18イラストの作例（モザイク処理済み）: {0}"
-msgstr ""
+msgstr "Exemple d'illustration R18 générée par IA (mosaïque appliquée) : {0}"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -2900,7 +2900,7 @@ msgstr "Des illustrations de style anime au style réaliste, en passant par les 
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "インストール不要"
-msgstr ""
+msgstr "Aucune installation requise"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -4680,7 +4680,7 @@ msgstr "Voir les succès limités"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ジャンルごとに、よく使われている呪文と作品をまとめています（18歳以上）。"
-msgstr ""
+msgstr "Nous avons rassemblé les prompts et les œuvres les plus utilisés par genre (18+)."
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "ブックマーク数"
@@ -7229,7 +7229,7 @@ msgstr "Code d'erreur {0}. Si le problème persiste, réessayez plus tard."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "18歳以上の方は、ログインしてヘッダーを「R18」に切り替えると、R18向けのモデルで生成できます。作例と使い方は「R18 画像生成」のページにまとめています。"
-msgstr ""
+msgstr "Si vous avez 18 ans ou plus, connectez-vous et passez l'en-tête sur « R18 » pour générer avec des modèles R18. Les exemples et le mode d'emploi sont regroupés sur la page « Génération d'images R18 »."
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "筋肉質"
@@ -7557,7 +7557,7 @@ msgstr "Infos de génération, protéger, supprimer, retouche IA, etc."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "まずは無料で1枚、作ってみよう"
-msgstr ""
+msgstr "Essayez d'abord d'en créer une gratuitement"
 
 #: app/components/book-reader/book-reader.tsx
 msgctxt "Bookmarks"
@@ -7828,7 +7828,7 @@ msgstr "Couleur"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18 画像生成"
-msgstr ""
+msgstr "Génération d'images R18"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この構成のURL"
@@ -8206,7 +8206,7 @@ msgstr "Tête"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "写真のような質感や、イラストと写真の中間の 2.5D を作れるモデル。みんなが登録したモデルや LoRA も使えます。"
-msgstr ""
+msgstr "Modèles permettant d'obtenir des textures photographiques ou un style 2.5D entre l'illustration et la photo. Les modèles et LoRA enregistrés par la communauté sont également utilisables."
 
 #: app/config.ts
 msgctxt "meta"
@@ -8784,7 +8784,7 @@ msgstr "Elfe"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "モザイク処理済み"
-msgstr ""
+msgstr "Mosaïque appliquée"
 
 #: app/components/support-button.tsx
 msgid "自分のお気に入りのクリエイターを支援・応援でき、送ったコインに応じて推し pt が加算されます。"
@@ -8961,7 +8961,7 @@ msgstr "- Nous ne rejetons pas les œuvres de fans et ne les interdisons pas sys
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "モデルの一覧では「R18」の絞り込みで R18 向けのモデルだけを出せます（R18 表示のときだけ出ます）。"
-msgstr ""
+msgstr "Dans la liste des modèles, vous pouvez utiliser le filtre « R18 » pour n'afficher que les modèles adaptés au R18 (visible uniquement en mode R18)."
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者のライセンス"
@@ -10512,7 +10512,7 @@ msgstr "Sélectionner la page"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "こんなエロ画像が作れます"
-msgstr ""
+msgstr "Voici le type d'images érotiques que vous pouvez créer"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -10904,7 +10904,7 @@ msgstr "Envoi en cours…"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
-msgstr ""
+msgstr "Génération d'images IA R18 disponible dans votre navigateur. Créez gratuitement des images érotiques et des illustrations IA suggestives, du style anime au style semi-réaliste (18+)."
 
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
@@ -13129,7 +13129,7 @@ msgstr "Équilibré (par défaut)"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "R18 画像生成（18歳以上）"
-msgstr ""
+msgstr "Génération d'images R18 (18+)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgctxt "I post my work"
@@ -14440,7 +14440,7 @@ msgstr "Impossible d'envoyer votre réponse"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
-msgstr ""
+msgstr "Choisissez un modèle R18 dans la liste de l'écran de génération, saisissez ce que vous souhaitez créer dans le prompt et appuyez sur le bouton Générer. Vous pouvez commencer avec un prompt déjà rempli en utilisant « Utiliser ce prompt » sur un exemple."
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -14536,7 +14536,7 @@ msgstr "Fanarts et monétisation"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
-msgstr ""
+msgstr "Réservé aux plus de 18 ans"
 
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
@@ -15683,7 +15683,7 @@ msgstr "Les abonnés peuvent utiliser l'i2i."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の作品を投稿するときは、性器などにモザイクが必要です。"
-msgstr ""
+msgstr "Lors de la publication d'œuvres R18, il est obligatoire d'appliquer une mosaïque sur les zones génitales."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "いま人気の作品は「{topWorkTitle}」などです。"
@@ -16205,7 +16205,7 @@ msgstr "Sélectionnez un calque pour utiliser les effets"
 #: app/routes/($lang)._main.generation.nsfw/route.tsx
 msgctxt "meta"
 msgid "エロ画像生成AI｜無料でR18のAIイラストを作れる"
-msgstr ""
+msgstr "Générateur d'images IA érotiques | Créez gratuitement des illustrations IA R18"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "集計の読み込みに失敗しました"
@@ -16530,7 +16530,7 @@ msgstr "Étape 3 : Publication terminée !"
 #: app/routes/($lang)._main.generation.nsfw/route.tsx
 msgctxt "meta"
 msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
-msgstr ""
+msgstr "Générez gratuitement des images érotiques avec l'IA. La génération d'images sur Aipictors utilise des modèles R18 pour créer des illustrations suggestives, du style anime au style semi-réaliste. Découvrez des exemples de prompts avec mosaïque. Des pièces gratuites sont offertes quotidiennement, utilisable directement dans le navigateur (18+)."
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -17679,7 +17679,7 @@ msgstr "Stickers de salutation"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "子どもに見える人物の性的な画像は、生成・投稿とも禁止です。"
-msgstr ""
+msgstr "Les images à caractère sexuel représentant des personnes semblant être des mineurs sont interdites, tant pour la génération que pour la publication."
 
 #: app/routes/($lang).settings.discord/components/discord-name-preview.tsx
 msgid "今日 21:04"
@@ -17932,7 +17932,7 @@ msgstr "Auteur<0>*</0>"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作品（18+）"
-msgstr ""
+msgstr "Œuvre (18+)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -18494,7 +18494,7 @@ msgstr "Cadre rang {rank}"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "無料でエロ画像を生成する"
-msgstr ""
+msgstr "Générer des images érotiques gratuitement"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "生成する絵の縦横比と大きさです。3D の画面の白い枠が、この比率になります（生成画面と同じ設定）"
@@ -18913,7 +18913,7 @@ msgstr "Passez à Lite pour un maximum de {upgradeLimit} œuvres"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。無料プランでも毎日100コイン（通常の生成で10枚分）が届き、R18向けのモデルで生成できます。たくさん作りたい方は、1回4枚まとめて作れる有料プランもあります。"
-msgstr ""
+msgstr "Oui. Avec le forfait gratuit, vous recevez 100 pièces par jour (équivalent à 10 générations standard) et vous pouvez utiliser les modèles R18. Si vous souhaitez en créer davantage, des forfaits payants permettent de générer 4 images en une seule fois."
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -19445,7 +19445,7 @@ msgstr "Fin"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。画面は日本語・英語など16の言語に対応しています。成人向けの画像の扱いは国や地域で違うので、お住まいの地域の法律に従ってご利用ください。"
-msgstr ""
+msgstr "Oui. L'interface est disponible en 16 langues, dont le japonais et l'anglais. Le traitement des images pour adultes varie selon les pays et régions, veuillez donc utiliser le service conformément aux lois de votre lieu de résidence."
 
 #: app/components/support-super-chat.tsx
 msgid "推しコインで応援"
@@ -19966,7 +19966,7 @@ msgstr "Événement créé"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日500〜2,000コイン、1回4枚まとめて生成、混んでいるときも優先して生成。はじめての方はライトを7日間無料で試せます。"
-msgstr ""
+msgstr "Recevez de 500 à 2 000 pièces par jour, générez 4 images en une fois et bénéficiez d'une génération prioritaire en cas de forte affluence. Les nouveaux utilisateurs peuvent essayer le forfait Lite gratuitement pendant 7 jours."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -20215,7 +20215,7 @@ msgstr "Ville"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "生成した画像は自分の生成履歴に残るだけで、投稿しない限りほかの人には公開されません。"
-msgstr ""
+msgstr "Les images générées restent uniquement dans votre historique de génération et ne sont pas rendues publiques tant que vous ne les publiez pas."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNet（輪郭/ポーズなどで誘導）"
@@ -20477,7 +20477,7 @@ msgstr "Bordure blanche avec une ligne pointillée rose, et des cœurs aux coins
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "生成した画像はほかの人に見られますか？"
-msgstr ""
+msgstr "Les images que je génère sont-elles visibles par les autres ?"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベント一覧カードやホームの横スライドで使う画像です。横長表示が中心なので、推奨比率は 1200 x 675 です。"
@@ -20575,7 +20575,7 @@ msgstr "Poitrine aussi"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "元の作品を見る（18歳以上）"
-msgstr ""
+msgstr "Voir l'œuvre originale (18+)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "今週のピックアップモデル {pickupWeek}: {pickupModelName}"
@@ -20863,7 +20863,7 @@ msgstr "La mise à jour du profil R18 a échoué."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ヘッダーを「R18」に切り替える"
-msgstr ""
+msgstr "Basculer l'en-tête sur « R18 »"
 
 #: app/routes/($lang)._main.themes._index/components/user-hosted-themes-section.tsx
 msgid "開催中のお題はまだありません。最初のお題を立ててみませんか？"
@@ -21495,7 +21495,7 @@ msgstr "Manga / 4 cases"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "人気のR18ジャンルから呪文を探す"
-msgstr ""
+msgstr "Trouver des prompts par genre R18 populaire"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-unique-prizes.tsx
 msgid "退会したユーザー"
@@ -21647,7 +21647,7 @@ msgstr "Standard : 20 images par semaine, Nano Banana 2 inclus"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデル"
-msgstr ""
+msgstr "Modèles pour R18"
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
@@ -22698,7 +22698,7 @@ msgstr "Rétablir"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
-msgstr ""
+msgstr "Exemples d'illustrations R18 créées par IA (mosaïque appliquée)"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "いま開催中のイベントはありません。もうすぐ始まるイベントをのぞいてみよう。"
@@ -23799,7 +23799,7 @@ msgstr "Bordure en tissu cousu avec une étoile en haut au centre"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "この呪文で作る"
-msgstr ""
+msgstr "Utiliser ce prompt"
 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "タグで絞る"
@@ -25790,7 +25790,7 @@ msgstr "Publié il y a {months} mois"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "画面上の「全年齢｜R18」の切り替えで R18 を選びます。はじめて切り替えるときに年齢の確認があります。"
-msgstr ""
+msgstr "Sélectionnez R18 via le sélecteur « Tout public | R18 » à l'écran. Une confirmation d'âge sera demandée lors de la première activation."
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
@@ -28260,7 +28260,7 @@ msgstr "Uniquement avec des pièces premium. Nos cadres les plus luxueux"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "エロ画像も、AIで作れる。"
-msgstr ""
+msgstr "L'érotisme aussi peut être créé par l'IA."
 
 #: app/config.ts
 msgctxt "meta"
@@ -28286,7 +28286,7 @@ msgstr "Vous pouvez faire une sélection multiple et télécharger en masse."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Aipictors に投稿された、呪文（プロンプト）公開の R18 AIイラストです。このページではモザイクをかけた縮小画像で紹介しています。18歳以上の方は元の作品で呪文を見たり、同じ呪文で生成したりできます。"
-msgstr ""
+msgstr "Voici des illustrations IA R18 publiées sur Aipictors avec leurs prompts accessibles au public. Cette page présente des images miniatures avec mosaïque. Si vous avez 18 ans ou plus, vous pouvez consulter l'œuvre originale pour voir le prompt ou générer à partir du même prompt."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "スパム行為"
@@ -29192,7 +29192,7 @@ msgstr "Oui, lorsque le créateur les a partagés. Utilisez le filtre « Prompt 
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ルールと注意"
-msgstr ""
+msgstr "Règles et avertissements"
 
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
 msgctxt "Couldn't change the frame"
@@ -29872,7 +29872,7 @@ msgstr "AI IDOL PROJECT vise à élargir les possibilités de l'IA en lui permet
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けモデル多数"
-msgstr ""
+msgstr "Nombreux modèles R18"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "前夜祭"
@@ -30160,7 +30160,7 @@ msgstr "Modèles pour ce LoRA"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "どんな呪文（プロンプト）を書けばいいですか？"
-msgstr ""
+msgstr "Quel type de prompt dois-je écrire ?"
 
 #: app/routes/($lang)._main.models.u.$id/route.tsx
 msgid "{modelName}（{modelKind}・{modelBaseModel}）"
@@ -30168,7 +30168,7 @@ msgstr "{modelName} ({modelKind}, {modelBaseModel})"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の作品として投稿できます。性器などにはモザイクが必要で、投稿画面にはモザイクをかける場所をおすすめする機能があります。"
-msgstr ""
+msgstr "Oui, vous pouvez les publier en tant qu'œuvres R18. Les zones génitales doivent être masquées par une mosaïque, et l'écran de publication propose une fonctionnalité pour vous aider à placer ces zones de masquage."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -30278,7 +30278,7 @@ msgstr "Vérification des images (reste {0})"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。ブラウザで動くので、アプリを入れなくてもスマホ・パソコンのどちらでも使えます。"
-msgstr ""
+msgstr "Oui. Comme cela fonctionne dans le navigateur, vous pouvez l'utiliser sur smartphone ou ordinateur sans avoir à installer d'application."
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
@@ -30334,7 +30334,7 @@ msgstr "Pièces gratuites insuffisantes"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "子どもに見える人物の性的な画像、実在の人物の性的な画像（ディープフェイク）は、生成・投稿とも禁止です。詳しくは R-18 の利用規約をご覧ください。"
-msgstr ""
+msgstr "La génération et la publication d'images sexuelles de personnes semblant être mineures ou de personnes réelles (deepfakes) sont interdites. Veuillez consulter les conditions d'utilisation R18 pour plus de détails."
 
 #: app/routes/($lang)._main._index/components/follow-tags-feed-contents.tsx
 msgid "登録したタグの新しい作品が、ここに届きます。"
@@ -30715,7 +30715,7 @@ msgstr "Échanger des fragments contre un lot"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "無料の会員登録でログインします。R18の画像生成はログインしている18歳以上の方だけが使えます。"
-msgstr ""
+msgstr "Connectez-vous via l'inscription gratuite. La génération d'images R18 n'est accessible qu'aux utilisateurs âgés de 18 ans ou plus."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ちょっとした記録"
@@ -31661,7 +31661,7 @@ msgstr "Croquis"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の作品を見る"
-msgstr ""
+msgstr "Voir les œuvres R18"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -33907,7 +33907,7 @@ msgstr "L'enregistrement du compte bancaire sera bientôt disponible. Les récom
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作ったエロ画像を投稿できますか？"
-msgstr ""
+msgstr "Puis-je publier les images érotiques que j'ai créées ?"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "フォローした人の新着を見る"
@@ -34701,7 +34701,7 @@ msgstr "Illustrations IA 2D et art de style anime"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "有料プラン"
-msgstr ""
+msgstr "Forfaits payants"
 
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "UUR の割合は 1 回あたり合計 {uniqueTotalRate}（10 連の 10 枠目の確定枠も同じ）で、残っている UUR で等分します。いまは {remaining} 種が残っていて、1 種あたり {uniquePrizeRate}です。"
@@ -34808,7 +34808,7 @@ msgstr "Demande de correction de l'administration : {guideTitle}"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作ってはいけないものはありますか？"
-msgstr ""
+msgstr "Y a-t-il des choses qu'il est interdit de créer ?"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 msgid "よく使われる呪文"
@@ -37763,7 +37763,7 @@ msgstr "Définir la largeur et la hauteur"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Aipictors R18 画像生成"
-msgstr ""
+msgstr "Génération d'images Aipictors R18"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集を出しました"
@@ -38668,7 +38668,7 @@ msgstr "Publié. Vous pouvez vérifier les tags et la licence sur la page."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "海外からも使えますか？"
-msgstr ""
+msgstr "Puis-je l'utiliser depuis l'étranger ?"
 
 #. placeholder {0}: data.name
 #: app/components/seo-hubs/seo-hub-view.tsx
@@ -38824,7 +38824,7 @@ msgstr "Règles de téléversement"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "16言語に対応"
-msgstr ""
+msgstr "Disponible en 16 langues"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "番号付きリスト"
@@ -39699,7 +39699,7 @@ msgstr "Réinitialisation dans {days} j {hours} h (lundi à minuit JST)"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日100コインが届きます（通常の生成で1日10枚分）。R18向けのモデルも無料で使えます。"
-msgstr ""
+msgstr "Vous recevez 100 pièces par jour (soit 10 générations standard par jour). Les modèles R18 sont également gratuits d'utilisation."
 
 #: app/routes/($lang).settings.muted.users/components/muted-user-list.tsx
 msgid "ユーザーページの「…」からミュートすると、ここに並びます。"
@@ -40787,7 +40787,7 @@ msgstr "Penché en avant et regardant en arrière"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日無料コイン"
-msgstr ""
+msgstr "Pièces gratuites tous les jours"
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "全 15 ステージ"
@@ -41176,7 +41176,7 @@ msgstr "Trouvez, téléversez et organisez les modèles officiels, les modèles 
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
-msgstr ""
+msgstr "Depuis l'option « Utiliser ce prompt » sur un exemple de cette page, vous pouvez ouvrir l'écran de génération avec le prompt de cette œuvre déjà renseigné. Dans notre collection de prompts R18, vous pouvez trouver des prompts populaires par genre."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"
@@ -41518,7 +41518,7 @@ msgstr "La génération à partir d'une image (i2i) et Nano Banana sont débloqu
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "R18（成人向け）の画像も作れますか？"
-msgstr ""
+msgstr "Puis-je créer des images R18 (pour adultes) ?"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
@@ -41546,7 +41546,7 @@ msgstr "Illustrations IA 2D R18"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Illustrious・NoobAI 系の、R18 の表現に強いモデル。アニメ塗り・厚塗り・ギャルゲー風まで幅広く作れます。"
-msgstr ""
+msgstr "Modèles basés sur Illustrious et NoobAI, performants pour les contenus R18. Vous pouvez créer une grande variété de styles, de la colorisation anime au style peint, jusqu'au style visual novel."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日かわる「今日のお題」"
@@ -42398,7 +42398,7 @@ msgstr "Tout insérer ({0})"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "モデルの一覧"
-msgstr ""
+msgstr "Liste des modèles"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "自由リクエストを受け付ける"
@@ -42804,7 +42804,7 @@ msgstr "Gacha de cadres spéciaux"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Aipictors の画像生成は R18 に対応。アニメ・イラスト調からセミリアルまで、えっちなAIイラストを無料で生成できます。ブラウザだけで、スマホからでも。"
-msgstr ""
+msgstr "La génération d'images d'Aipictors prend en charge le R18. Créez gratuitement des illustrations IA suggestives, du style anime au semi-réaliste, directement depuis votre navigateur, même sur smartphone."
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
@@ -44894,7 +44894,7 @@ msgstr "Consultez le cumul des points de soutien reçus avec la répartition gra
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "セミリアル・2.5D"
-msgstr ""
+msgstr "Semi-réaliste et 2.5D"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠を使うと、自分の作品が 7 日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品集やショップへのリンクボタンも付きます。"
@@ -45131,7 +45131,7 @@ msgstr "En développement"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "エロ画像は無料で生成できますか？"
-msgstr ""
+msgstr "Est-il possible de générer des images érotiques gratuitement ?"
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
@@ -45697,7 +45697,7 @@ msgstr "AI TEC AI PICTURES, erot, haru@t2i(@3724_haru), KAMO@AI, KarmaNeko, nawa
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "AIでエロ画像を生成する方法"
-msgstr ""
+msgstr "Comment générer des images érotiques avec l'IA"
 
 #: app/config.ts
 msgctxt "meta"
@@ -45814,7 +45814,7 @@ msgstr "Oreilles de chat"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデルを選んで生成する"
-msgstr ""
+msgstr "Choisir un modèle R18 pour générer"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を閉じる"
@@ -46398,7 +46398,7 @@ msgstr "Latéral"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "AIでエロ画像を生成する方法（3ステップ）"
-msgstr ""
+msgstr "Comment générer des images érotiques avec l'IA (3 étapes)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -47182,7 +47182,7 @@ msgstr "Utilise le nom et l'apparence du prompt de l'image (les tags de pose, de
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "実在の人物の性的な画像（ディープフェイク）は禁止です。"
-msgstr ""
+msgstr "Les images sexuelles de personnes réelles (deepfakes) sont interdites."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止しても App Store の定期購入は止まりません。iPhone の［設定］→［Apple ID］→［サブスクリプション］から解約してください。"
