@@ -110,6 +110,10 @@ export function GenerationSeoSection() {
       question: t`作った画像はどうなりますか？`,
       answer: t`生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。`,
     },
+    {
+      question: t`R18（成人向け）の画像も作れますか？`,
+      answer: t`18歳以上の方は、ログインしてヘッダーを「R18」に切り替えると、R18向けのモデルで生成できます。作例と使い方は「R18 画像生成」のページにまとめています。`,
+    },
   ]
 
   const webApplication: WithContext<WebApplication> = {
@@ -306,6 +310,10 @@ export function GenerationSeoSection() {
                 message: `生成機能について`,
                 context: "About the generator",
               })}
+            </Link>
+            {" ・ "}
+            <Link className="text-primary underline" to="/generation/nsfw">
+              {t`R18 画像生成（18歳以上）`}
             </Link>
           </p>
         </div>

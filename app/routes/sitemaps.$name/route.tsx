@@ -62,6 +62,7 @@ const STATIC_PAGES: {
   { path: "/stickers", changefreq: "weekly", priority: 0.5 },
   { path: "/generation", changefreq: "weekly", priority: 0.7 },
   { path: "/generation/about", changefreq: "monthly", priority: 0.5 },
+  { path: "/generation/nsfw", changefreq: "monthly", priority: 0.6 },
   { path: "/plus", changefreq: "monthly", priority: 0.4 },
   { path: "/releases", changefreq: "weekly", priority: 0.5 },
   { path: "/about", changefreq: "monthly", priority: 0.5 },
@@ -116,6 +117,7 @@ const AGENT_SEARCH_PAGES: { path: string; lastmod: string }[] = [
   // 次の 3 ページはそのページの中身を変えたら日付を上げる
   { path: "/about", lastmod: "2026-11-26" },
   { path: "/generation/about", lastmod: "2026-11-03" },
+  { path: "/generation/nsfw", lastmod: "2026-12-08" },
   { path: "/plus", lastmod: "2026-11-26" },
   { path: "/guides", lastmod: "2026-11-12" },
   ...GUIDE_SUMMARIES.map((guide) => ({
