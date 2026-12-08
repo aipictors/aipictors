@@ -3570,6 +3570,11 @@ msgstr "依標題、說明、標籤搜尋"
 msgid "スーツ"
 msgstr "西裝"
 
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
+msgstr "目前累計第 {0} 天。若取消退訂，目前的特典將會持續。"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
 msgstr "昨天的 Lite 體驗感覺如何？"
@@ -9637,6 +9642,13 @@ msgstr "不想接收應援時，可在「收到的應援累計」設定中拒絕
 msgid "ハグ"
 msgstr "擁抱"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}か月目・あと{1}日で{2}か月目の特典"
+msgstr "目前累計第 {0} 個月，再 {1} 天即可獲得第 {2} 個月的特典"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "大きく編集"
 msgstr "放大編輯"
@@ -12560,8 +12572,8 @@ msgstr "經委託人同意，加上浮水印公開。"
 
 #. placeholder {0}: loyaltyStatus.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま{0}か月目・すべての特典を達成"
-msgstr "目前為第 {0} 個月、已達成所有特典"
+#~ msgid "いま{0}か月目・すべての特典を達成"
+#~ msgstr "目前為第 {0} 個月、已達成所有特典"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！"
@@ -14395,6 +14407,11 @@ msgstr "第 {0} 名 {1}：查看詳情"
 msgid "ブックマーク順"
 msgstr "依書籤數"
 
+#. placeholder {0}: loyaltyStatus.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}か月目・すべての特典を達成"
+msgstr "目前累計第 {0} 個月，已達成所有特典"
+
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "待ち時間が減って、作れる枚数が増える"
 msgstr "等待時間減少，可生成的張數增加"
@@ -14405,8 +14422,8 @@ msgstr "按讚的作品"
 
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
-msgid "・継続{0}日目"
-msgstr "／連續 {0} 天"
+#~ msgid "・継続{0}日目"
+#~ msgstr "／連續 {0} 天"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
@@ -14765,8 +14782,8 @@ msgstr "二次創作與收益化"
 #. placeholder {1}: loyaltyStatus.next.daysLeft
 #. placeholder {2}: loyaltyStatus.next.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
-msgstr "目前已連續 {0} 天。若取消解約，天數將持續計算，再過 {1} 天即可領取第 {2} 個月的獎勵。若執行解約將會重置。"
+#~ msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+#~ msgstr "目前已連續 {0} 天。若取消解約，天數將持續計算，再過 {1} 天即可領取第 {2} 個月的獎勵。若執行解約將會重置。"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -17008,8 +17025,8 @@ msgstr "人偶"
 
 #. placeholder {0}: loyaltyStatus.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
-msgstr "目前已連續 {0} 天。若取消解約，目前的獎勵將持續生效。若執行解約將會重置。"
+#~ msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+#~ msgstr "目前已連續 {0} 天。若取消解約，目前的獎勵將持續生效。若執行解約將會重置。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -17212,8 +17229,8 @@ msgstr "詳細條件與常見問題"
 
 #. placeholder {0}: props.status.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "いま{months}か月目（{0}日目）"
-msgstr "目前為第 {months} 個月（第 {0} 天）"
+#~ msgid "いま{months}か月目（{0}日目）"
+#~ msgstr "目前為第 {months} 個月（第 {0} 天）"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "応募方法フロー"
@@ -18043,8 +18060,8 @@ msgstr "Gemini 圖片的生成成本較高，因此每日免費金幣每週只�
 #. placeholder {0}: loyaltyStatus.months
 #. placeholder {1}: loyaltyStatus.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
-msgstr "目前為連續第 {0} 個月（第 {1} 天）。若取消方案，目前的累計期間將會重置。"
+#~ msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
+#~ msgstr "目前為連續第 {0} 個月（第 {1} 天）。若取消方案，目前的累計期間將會重置。"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21745,6 +21762,10 @@ msgstr "發條金環"
 msgctxt "server-error"
 msgid "違反が見つかりません"
 msgstr "未發現違規"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "使った期間の累計でランクが上がり、プロフィールの実績に並びます"
+msgstr "等級會根據使用期間的累計而提升，並會顯示在個人檔案的成就中"
 
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "コピーできませんでした。リンクを長押しして選択してください。"
@@ -26703,6 +26724,10 @@ msgstr "請透過以下任一方式發布。"
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランは何らかの理由により内容を変更し、又は廃止する場合があります。変更後の内容がお客様の権利関係に重大な影響を与える場合又は本プランを廃止する場合は事前に通知、お知らせいたします。緊急性がある場合又はやむをえない場合は事後的に通知いたします。"
 msgstr "本方案可能因各種原因而變更或廢止。若變更內容對客戶權益有重大影響，或方案停止提供，將事先通知。如遇緊急或不得已的情況，將於事後通知。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "有料プランを使った期間の累計で数えます（これまでの期間も含みます。お試し期間は含みません）。解約しても累計は消えず、また入れば続きから数えます。"
+msgstr "根據付費方案的累計使用期間進行計算（包含過去的期間，不含試用期）。即使取消，累計時間也不會消失，再次加入時將從中斷處繼續累計。"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{deadlineText}まで受付。それまでに出た案の中から、いいねがいちばん多い案を採用します"
@@ -35659,6 +35684,11 @@ msgstr "總讚數"
 msgid "プラン変更の内容を確かめられませんでした。"
 msgstr "無法載入方案變更的詳情。"
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・累計{0}日目"
+msgstr "・累計第 {0} 天"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "・縦書き"
 msgstr "、直排"
@@ -38971,6 +39001,12 @@ msgstr "無法驗證 Google Play 的購買資訊"
 msgid "追加するタグを入力"
 msgstr "輸入要新增的標籤"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}か月目（{1}日目）です。解約すると特典が止まり、累計の日数も増えなくなります。"
+msgstr "目前累計第 {0} 個月（第 {1} 天）。若取消退訂，特典將會停止，累計天數也不會再增加。"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "正方形に切り抜いて表示"
 msgstr "裁切為正方形顯示"
@@ -40615,8 +40651,8 @@ msgid "作品を投稿してみる"
 msgstr "試著發布作品"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
-msgstr "根據續訂期間提升等級，並顯示在個人檔案的成就欄中"
+#~ msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
+#~ msgstr "根據續訂期間提升等級，並顯示在個人檔案的成就欄中"
 
 #: app/routes/($lang).settings.blocked.users/route.tsx
 #~ msgid "ブロックしているユーザ"
@@ -40793,6 +40829,11 @@ msgstr "將角色置入實景照片中。"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "未連携"
 msgstr "未綁定"
+
+#. placeholder {0}: props.status.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "いま累計{months}か月目（{0}日目）"
+msgstr "目前累計第 {months} 個月（第 {0} 天）"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
@@ -42072,8 +42113,8 @@ msgstr "關於標籤"
 #. placeholder {1}: loyaltyStatus.next.daysLeft
 #. placeholder {2}: loyaltyStatus.next.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
-msgstr "目前為第 {0} 個月、距離第 {2} 個月特典還有 {1} 天"
+#~ msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
+#~ msgstr "目前為第 {0} 個月、距離第 {2} 個月特典還有 {1} 天"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -42310,6 +42351,13 @@ msgstr "使用相同提示詞生成影片"
 #: app/routes/($lang).r._index/route.tsx
 msgid "ホーム"
 msgstr "首頁"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}日目です。解約を取り消せば特典がそのまま続き、あと{1}日で{2}か月目の特典が届きます。"
+msgstr "目前累計第 {0} 天。若取消退訂，特典將會持續，再 {1} 天即可獲得第 {2} 個月的特典。"
 
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "元のモデルの URL（Civitai など）<0>*</0>"
@@ -47905,8 +47953,8 @@ msgid "企画・コンテスト一覧"
 msgstr "企劃與比賽列表"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "此期間將計算您的付費方案持續訂閱時間（現有訂閱者包含過去的持續時間，試用期不包含在內）。取消訂閱將會重置期間，但若僅暫停一個月則可保留期間。"
+#~ msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "此期間將計算您的付費方案持續訂閱時間（現有訂閱者包含過去的持續時間，試用期不包含在內）。取消訂閱將會重置期間，但若僅暫停一個月則可保留期間。"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "② 場面"

@@ -3570,6 +3570,11 @@ msgstr "Buscar por título, descripción o etiqueta"
 msgid "スーツ"
 msgstr "Traje"
 
+#. placeholder {0}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
+msgstr "Llevas {0} días en total. Si cancelas la baja, tus beneficios actuales continuarán."
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
 msgstr "¿Qué te pareció el pase diario Lite de ayer?"
@@ -9637,6 +9642,13 @@ msgstr "¿No quieres recibir apoyo? Desactívalo en el ajuste de apoyo recibido.
 msgid "ハグ"
 msgstr "Abrazo"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}か月目・あと{1}日で{2}か月目の特典"
+msgstr "Mes {0} - faltan {1} días para los beneficios del mes {2}"
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "大きく編集"
 msgstr "Expandir"
@@ -12560,8 +12572,8 @@ msgstr "Se muestra con marca de agua, con permiso de quien hizo el encargo."
 
 #. placeholder {0}: loyaltyStatus.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま{0}か月目・すべての特典を達成"
-msgstr "Actualmente en el mes {0} - Todos los beneficios alcanzados"
+#~ msgid "いま{0}か月目・すべての特典を達成"
+#~ msgstr "Actualmente en el mes {0} - Todos los beneficios alcanzados"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "3. バレンタインにまつわるメッセージやファンアートを投稿して、一緒にイベントを盛り上げましょう！"
@@ -14395,6 +14407,11 @@ msgstr "#{0} {1}: ver detalles"
 msgid "ブックマーク順"
 msgstr "Por marcadores"
 
+#. placeholder {0}: loyaltyStatus.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}か月目・すべての特典を達成"
+msgstr "Mes {0} - todos los beneficios alcanzados"
+
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "待ち時間が減って、作れる枚数が増える"
 msgstr "Menos espera, muchas más imágenes"
@@ -14405,8 +14422,8 @@ msgstr "Obras que te gustan"
 
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
-msgid "・継続{0}日目"
-msgstr "· Día {0} de continuidad"
+#~ msgid "・継続{0}日目"
+#~ msgstr "· Día {0} de continuidad"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-reactions.tsx
 msgid "リアクションできませんでした"
@@ -14765,8 +14782,8 @@ msgstr "Fan works y ganancias"
 #. placeholder {1}: loyaltyStatus.next.daysLeft
 #. placeholder {2}: loyaltyStatus.next.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
-msgstr "Actualmente llevas {0} días de continuidad. Si cancelas tu solicitud de baja, tus días seguirán contando y recibirás las recompensas del mes {2} en {1} días. Si confirmas la baja, se restablecerá el contador."
+#~ msgid "いま継続{0}日目です。解約を取り消せば日数はそのまま続き、あと{1}日で{2}か月目の特典が届きます。解約するとリセットされます。"
+#~ msgstr "Actualmente llevas {0} días de continuidad. Si cancelas tu solicitud de baja, tus días seguirán contando y recibirás las recompensas del mes {2} en {1} días. Si confirmas la baja, se restablecerá el contador."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "18歳以上の方向け"
@@ -17008,8 +17025,8 @@ msgstr "Figuras"
 
 #. placeholder {0}: loyaltyStatus.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
-msgstr "Actualmente llevas {0} días de continuidad. Si cancelas tu solicitud de baja, mantendrás tus recompensas actuales. Si confirmas la baja, se restablecerá el contador."
+#~ msgid "いま継続{0}日目です。解約を取り消せば今の特典がそのまま続きます。解約するとリセットされます。"
+#~ msgstr "Actualmente llevas {0} días de continuidad. Si cancelas tu solicitud de baja, mantendrás tus recompensas actuales. Si confirmas la baja, se restablecerá el contador."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -17212,8 +17229,8 @@ msgstr "Detalles y preguntas frecuentes"
 
 #. placeholder {0}: props.status.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "いま{months}か月目（{0}日目）"
-msgstr "Actualmente en el mes {months} ({0} días)"
+#~ msgid "いま{months}か月目（{0}日目）"
+#~ msgstr "Actualmente en el mes {months} ({0} días)"
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "応募方法フロー"
@@ -18043,8 +18060,8 @@ msgstr "Las imágenes de Gemini cuestan más de producir, así que tus monedas g
 #. placeholder {0}: loyaltyStatus.months
 #. placeholder {1}: loyaltyStatus.activeDays
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
-msgstr "Actualmente estás en el mes {0} ({1} días). Si cancelas tu plan, se reiniciará tu progreso."
+#~ msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
+#~ msgstr "Actualmente estás en el mes {0} ({1} días). Si cancelas tu plan, se reiniciará tu progreso."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21744,6 +21761,10 @@ msgstr "Anillo de oro de relojería"
 msgctxt "server-error"
 msgid "違反が見つかりません"
 msgstr "No se encontraron infracciones"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "使った期間の累計でランクが上がり、プロフィールの実績に並びます"
+msgstr "Tu rango aumenta según la duración total de uso y se mostrará en los logros de tu perfil."
 
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "コピーできませんでした。リンクを長押しして選択してください。"
@@ -26702,6 +26723,10 @@ msgstr "Por favor, publica tu participación mediante uno de los siguientes mét
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランは何らかの理由により内容を変更し、又は廃止する場合があります。変更後の内容がお客様の権利関係に重大な影響を与える場合又は本プランを廃止する場合は事前に通知、お知らせいたします。緊急性がある場合又はやむをえない場合は事後的に通知いたします。"
 msgstr "Este plan puede modificarse o suprimirse por diversos motivos. Si las modificaciones afectan de forma significativa los derechos del cliente, o si el plan se suspende, se avisará con antelación. En casos de urgencia o circunstancias inevitables, el aviso se dará con posterioridad."
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "有料プランを使った期間の累計で数えます（これまでの期間も含みます。お試し期間は含みません）。解約しても累計は消えず、また入れば続きから数えます。"
+msgstr "Se calcula según la duración total de uso de planes de pago (incluye periodos anteriores; no incluye periodos de prueba). Aunque canceles, el total no se borrará; si vuelves a suscribirte, retomarás el conteo desde donde lo dejaste."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{deadlineText}まで受付。それまでに出た案の中から、いいねがいちばん多い案を採用します"
@@ -35658,6 +35683,11 @@ msgstr "Me gusta totales"
 msgid "プラン変更の内容を確かめられませんでした。"
 msgstr "No pudimos cargar los detalles del cambio de plan."
 
+#. placeholder {0}: loyalty.activeDays
+#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
+msgid "・累計{0}日目"
+msgstr "・Día {0} acumulado"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "・縦書き"
 msgstr " · vertical"
@@ -38970,6 +39000,12 @@ msgstr "No se pudo verificar la información de compra de Google Play."
 msgid "追加するタグを入力"
 msgstr "Ingresa etiquetas para añadir"
 
+#. placeholder {0}: loyaltyStatus.months
+#. placeholder {1}: loyaltyStatus.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}か月目（{1}日目）です。解約すると特典が止まり、累計の日数も増えなくなります。"
+msgstr "Llevas {0} meses ({1} días) en total. Si cancelas, tus beneficios se detendrán y el conteo de días dejará de aumentar."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "正方形に切り抜いて表示"
 msgstr "Miniaturas cuadradas"
@@ -40614,8 +40650,8 @@ msgid "作品を投稿してみる"
 msgstr "Publica tu obra"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
-msgstr "Tu rango aumenta con tu racha y aparece en los logros de tu perfil"
+#~ msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
+#~ msgstr "Tu rango aumenta con tu racha y aparece en los logros de tu perfil"
 
 #: app/routes/($lang).settings.blocked.users/route.tsx
 #~ msgid "ブロックしているユーザ"
@@ -40792,6 +40828,11 @@ msgstr "Coloca a un personaje en una fotografía real."
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "未連携"
 msgstr "No vinculado"
+
+#. placeholder {0}: props.status.activeDays
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "いま累計{months}か月目（{0}日目）"
+msgstr "Mes {months} acumulado ({0} días)"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "まだ書き込みがありません。スコアを自慢したり、あいさつしてみましょう！"
@@ -42071,8 +42112,8 @@ msgstr "Sobre las etiquetas"
 #. placeholder {1}: loyaltyStatus.next.daysLeft
 #. placeholder {2}: loyaltyStatus.next.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
-msgstr "Actualmente en el mes {0} - Faltan {1} días para los beneficios del mes {2}"
+#~ msgid "いま{0}か月目・あと{1}日で{2}か月目の特典"
+#~ msgstr "Actualmente en el mes {0} - Faltan {1} días para los beneficios del mes {2}"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
@@ -42309,6 +42350,13 @@ msgstr "Crear video con el mismo prompt"
 #: app/routes/($lang).r._index/route.tsx
 msgid "ホーム"
 msgstr "Inicio"
+
+#. placeholder {0}: loyaltyStatus.activeDays
+#. placeholder {1}: loyaltyStatus.next.daysLeft
+#. placeholder {2}: loyaltyStatus.next.months
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "いま累計{0}日目です。解約を取り消せば特典がそのまま続き、あと{1}日で{2}か月目の特典が届きます。"
+msgstr "Llevas {0} días en total. Si cancelas la baja, tus beneficios continuarán y recibirás los beneficios del mes {2} en {1} días."
 
 #: app/components/user-models/user-model-authorship-fields.tsx
 msgid "元のモデルの URL（Civitai など）<0>*</0>"
@@ -47904,8 +47952,8 @@ msgid "企画・コンテスト一覧"
 msgstr "Eventos oficiales"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "Se cuenta la duración de tu suscripción al plan de pago (si ya estás suscrito, se incluye tu racha actual; no se incluyen los periodos de prueba). Cancelar la suscripción restablecerá tu racha, pero una pausa de un mes te permite mantener tu progreso."
+#~ msgid "有料プランを続けた期間で数えます（今ご利用中の方は、これまで続けてきた期間も含みます。お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "Se cuenta la duración de tu suscripción al plan de pago (si ya estás suscrito, se incluye tu racha actual; no se incluyen los periodos de prueba). Cancelar la suscripción restablecerá tu racha, pero una pausa de un mes te permite mantener tu progreso."
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "② 場面"
