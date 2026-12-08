@@ -26991,8 +26991,8 @@ msgid "フリーコイン・7日有効"
 msgstr "免费金币，7 天有效"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "从{LOYALTY_START_DATE_TEXT}更新开始计算，统计您连续订阅付费方案的时长（不含试用期）。取消订阅会重置时长，但暂停订阅一个月内不会重置。"
+#~ msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "从{LOYALTY_START_DATE_TEXT}更新开始计算，统计您连续订阅付费方案的时长（不含试用期）。取消订阅会重置时长，但暂停订阅一个月内不会重置。"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第3指"
@@ -36213,6 +36213,10 @@ msgstr "{charCountText} 字（约 {manuscriptPages} 张原稿纸）"
 #: app/components/support-button.tsx
 msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
 msgstr "留言包含无法发送的内容（链接、推广、过激言辞、联系方式等）"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "从2026年12月9日的更新开始，将按持续订阅付费方案的时间计算（不包含试用期）。如果取消订阅，该时长将会重置，但如果仅暂停一个月，则时长可以保留。"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

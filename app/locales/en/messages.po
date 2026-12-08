@@ -26998,8 +26998,8 @@ msgid "フリーコイン・7日有効"
 msgstr "free coins · 7 days"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "Calculated based on the duration of your paid plan since the {LOYALTY_START_DATE_TEXT} update (trial periods excluded). Canceling will reset your duration, but you can pause for one month without resetting."
+#~ msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "Calculated based on the duration of your paid plan since the {LOYALTY_START_DATE_TEXT} update (trial periods excluded). Canceling will reset your duration, but you can pause for one month without resetting."
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第3指"
@@ -36220,6 +36220,10 @@ msgstr "{charCountText} characters"
 #: app/components/support-button.tsx
 msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
 msgstr "The message contains words that can't be sent (links, promotions, harsh words, contact details, etc.)"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "From the update on December 9, 2026, the count is based on the duration of your continuous paid subscription (trial periods are excluded). If you cancel, the duration will be reset, but if you pause for one month, the duration will be retained."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"

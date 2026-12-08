@@ -26992,8 +26992,8 @@ msgid "フリーコイン・7日有効"
 msgstr "xu miễn phí · 7 ngày"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
-msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
-msgstr "Được tính dựa trên thời gian bạn tham gia gói trả phí kể từ bản cập nhật {LOYALTY_START_DATE_TEXT} (không bao gồm thời gian dùng thử). Việc hủy gói sẽ đặt lại thời gian của bạn, nhưng bạn có thể tạm dừng một tháng mà không làm thay đổi thời gian duy trì."
+#~ msgid "{LOYALTY_START_DATE_TEXT}のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+#~ msgstr "Được tính dựa trên thời gian bạn tham gia gói trả phí kể từ bản cập nhật {LOYALTY_START_DATE_TEXT} (không bao gồm thời gian dùng thử). Việc hủy gói sẽ đặt lại thời gian của bạn, nhưng bạn có thể tạm dừng một tháng mà không làm thay đổi thời gian duy trì."
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "第3指"
@@ -36214,6 +36214,10 @@ msgstr "{charCountText} ký tự (khoảng {manuscriptPages} trang bản thảo)
 #: app/components/support-button.tsx
 msgid "メッセージに送れない言葉（リンク・宣伝・強い言葉・連絡先など）が含まれています"
 msgstr "Lời nhắn có nội dung không thể gửi (liên kết, quảng cáo, từ ngữ nặng nề, thông tin liên hệ, v.v.)"
+
+#: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
+msgid "2026年12月9日のアップデートから、有料プランを続けた期間で数えます（お試し期間は含みません）。解約すると期間はリセットされますが、1か月休止なら期間はそのまま残ります。"
+msgstr "Kể từ bản cập nhật ngày 9 tháng 12 năm 2026, thời gian được tính dựa trên thời hạn bạn duy trì gói trả phí (không bao gồm thời gian dùng thử). Nếu hủy gói, thời gian sẽ được đặt lại, nhưng nếu bạn tạm dừng trong một tháng, thời gian đó vẫn sẽ được giữ nguyên."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "ひみつ"
