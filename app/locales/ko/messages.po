@@ -38798,7 +38798,7 @@ msgstr "자주 묻는 질문"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "年齢区分の切り替え"
-msgstr ""
+msgstr "연령 제한 설정 전환"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"

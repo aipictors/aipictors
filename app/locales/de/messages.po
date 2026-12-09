@@ -38799,7 +38799,7 @@ msgstr "FAQ"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "年齢区分の切り替え"
-msgstr ""
+msgstr "Altersfreigabe wechseln"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"
