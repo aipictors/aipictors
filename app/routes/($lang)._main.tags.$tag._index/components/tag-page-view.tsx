@@ -562,7 +562,7 @@ export function TagPageView(props: Props) {
             </Link>
           </nav>
           {/* 切り替えの横に並べる（スマホで切り替えだけの行ができて一覧が下がっていた） */}
-          <dl className="order-3 flex min-w-0 basis-full flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm sm:order-2 sm:basis-auto sm:flex-1 [&>div]:whitespace-nowrap">
+          <dl className="order-3 flex min-w-0 basis-full flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm sm:order-2 sm:flex-1 sm:basis-auto [&>div]:whitespace-nowrap">
             <div className="flex items-baseline gap-1">
               <dt className="sr-only">{tl`作品数`}</dt>
               <dd>
