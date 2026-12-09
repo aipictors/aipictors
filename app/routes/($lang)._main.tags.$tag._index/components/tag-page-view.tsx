@@ -533,7 +533,7 @@ export function TagPageView(props: Props) {
           {/* 全年齢と R18 のこのタグのページの切り替え。ヘッダーの切り替えだけだと、タグページでどちらを見ているか分かりにくかった */}
           <nav
             aria-label={tl`年齢区分の切り替え`}
-            className="inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5"
+            className="order-1 inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5"
           >
             <Link
               to={`/tags/${encodeURIComponent(props.tag)}`}
@@ -562,7 +562,7 @@ export function TagPageView(props: Props) {
             </Link>
           </nav>
           {/* 切り替えの横に並べる（スマホで切り替えだけの行ができて一覧が下がっていた） */}
-          <dl className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
+          <dl className="order-3 flex min-w-0 basis-full flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm sm:order-2 sm:basis-auto sm:flex-1 [&>div]:whitespace-nowrap">
             <div className="flex items-baseline gap-1">
               <dt className="sr-only">{tl`作品数`}</dt>
               <dd>
@@ -597,11 +597,11 @@ export function TagPageView(props: Props) {
               </div>
             )}
           </dl>
-          {/* 呪文まとめ（タグ名の横に置くとタグ名が折れていたので、数字の行の最後に） */}
+          {/* 呪文まとめ（タグ名の横に置くとタグ名が折れていたので、数字の行の最後に。スマホは切り替えと同じ行の右、数字は次の行） */}
           {props.promptHubPath && (
             <Link
               to={props.promptHubPath}
-              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 font-medium text-xs transition-colors hover:bg-muted"
+              className="order-2 ml-auto inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 font-medium text-xs transition-colors hover:bg-muted sm:order-3"
             >
               <SparklesIcon className="size-3.5 text-violet-500" />
               {tl({ message: "呪文まとめ", context: "Prompts" })}
