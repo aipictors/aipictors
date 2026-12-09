@@ -582,7 +582,7 @@ export function CreatorRewardsPage() {
         </dl>
         <Link
           to="/creator-rewards/terms"
-          className="mt-3 inline-block text-blue-500 underline-offset-2 hover:underline"
+          className="mt-3 inline-flex min-h-6 items-center text-blue-500 underline-offset-2 hover:underline"
         >
           {tl`クリエイター報酬規約（ルールの全文）`}
         </Link>
