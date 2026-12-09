@@ -7117,6 +7117,10 @@ msgstr "只看附提示詞的作品"
 msgid "肩の連動（腕を上げると肩も少し上がる）"
 msgstr "肩膀連動（抬起手臂時肩膀也會稍微抬起）"
 
+#: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
+msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
+msgstr ""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"

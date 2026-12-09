@@ -1,6 +1,5 @@
-import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
-import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import {
   ArrowDownToLineIcon,
@@ -29,10 +28,12 @@ import { useCachedImageGenerationResult } from "~/routes/($lang).generation._ind
 import { useCachedImageGenerationTask } from "~/routes/($lang).generation._index/hooks/use-cached-image-generation-task"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useRestoreUserCheckpoint } from "~/routes/($lang).generation._index/hooks/use-restore-user-checkpoint"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import { downloadImageFile } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
 import { toPngParametersText } from "~/routes/($lang).generation._index/utils/png-generation-parameters"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 import { toJstFileTimestamp } from "~/utils/to-jst-file-timestamp"
 
@@ -167,6 +168,8 @@ export function GenerationCanvasActions(props: Props) {
     openPostPage(`/new/image?generation=${task.nanoid}`)
   }
 
+  const restoreUserCheckpoint = useRestoreUserCheckpoint()
+
   const onRestore = (isWithSeed: boolean) => {
     context.updateSettings(
       task.model.id,
@@ -186,6 +189,7 @@ export function GenerationCanvasActions(props: Props) {
       null,
     )
     setScheduler(task.scheduler ?? null)
+    void restoreUserCheckpoint(task.userCheckpointModelId)
     toast(t`設定を復元しました`)
   }
 
@@ -361,6 +365,7 @@ const GenerationCanvasActionsResultQuery = graphql(
       completedAt
       rating
       isProtected
+      userCheckpointModelId
       model {
         id
         name

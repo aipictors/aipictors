@@ -21,6 +21,7 @@ import { useCachedImageGenerationTask } from "~/routes/($lang).generation._index
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { viewerProtectedImageGenerationResultsQuery } from "~/routes/($lang).generation._index/hooks/use-protected-generation-results"
+import { useRestoreUserCheckpoint } from "~/routes/($lang).generation._index/hooks/use-restore-user-checkpoint"
 import type { GenerationParameters } from "~/routes/($lang).generation._index/types/generation-parameters"
 import {
   type GenerationSize,
@@ -139,6 +140,8 @@ export function GenerationTaskSheetView(props: Props) {
   const [showAiModificationDialog, setShowAiModificationDialog] =
     useState(false)
 
+  const restoreUserCheckpoint = useRestoreUserCheckpoint()
+
   const onRestore = (isWithSeed: boolean) => {
     context.updateSettings(
       props.task.model.id,
@@ -158,6 +161,11 @@ export function GenerationTaskSheetView(props: Props) {
       null,
     )
     setScheduler(props.task.scheduler ?? null)
+    void restoreUserCheckpoint(
+      "userCheckpointModelId" in props.task
+        ? props.task.userCheckpointModelId
+        : null,
+    )
     toast(t`設定を復元しました`)
   }
 

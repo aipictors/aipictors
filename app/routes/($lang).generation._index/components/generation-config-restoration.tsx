@@ -1,22 +1,23 @@
-import { useLingui } from "@lingui/react/macro"
 import { skipToken, useSuspenseQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { useContext, useEffect } from "react"
 import { toast } from "sonner"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { fetchUserModel } from "~/lib/user-models/client"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
-import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
-import { workTagsToPrompt } from "~/routes/($lang).generation._index/utils/work-tags-to-prompt"
-import { fetchUserModel } from "~/lib/user-models/client"
+import { useRestoreUserCheckpoint } from "~/routes/($lang).generation._index/hooks/use-restore-user-checkpoint"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import {
   fetchGenerationRecipe,
   isGenerationRecipeId,
 } from "~/routes/($lang).generation._index/utils/generation-recipe"
+import { workTagsToPrompt } from "~/routes/($lang).generation._index/utils/work-tags-to-prompt"
 
 type Props = {
   children: React.ReactNode
@@ -35,6 +36,8 @@ export function GenerationConfigRestoration(props: Props) {
   const [, setScheduler] = useGenerationScheduler()
 
   const userModelSelection = useUserModelSelection()
+
+  const restoreUserCheckpoint = useRestoreUserCheckpoint()
 
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -102,6 +105,7 @@ export function GenerationConfigRestoration(props: Props) {
           null,
         )
         setScheduler(task.scheduler ?? null)
+        void restoreUserCheckpoint(task.userCheckpointModelId)
         toast(t`タスクを復元しました。`, { position: "top-center" })
         removeParams(["ref", "work"])
         return
@@ -223,7 +227,9 @@ export function GenerationConfigRestoration(props: Props) {
     } catch {
       // 読めないときは下で知らせる
     }
-    toast(t`構成で使われたモデルを読み込めませんでした。削除された可能性があります`)
+    toast(
+      t`構成で使われたモデルを読み込めませんでした。削除された可能性があります`,
+    )
   }
 
   /**
@@ -293,6 +299,7 @@ const imageGenerationResultQuery = graphql(
       width
       height
       clipSkip
+      userCheckpointModelId
       model {
         id
         type

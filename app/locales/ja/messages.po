@@ -7118,6 +7118,10 @@ msgstr "呪文付きの作品だけ見る"
 msgid "肩の連動（腕を上げると肩も少し上がる）"
 msgstr "肩の連動（腕を上げると肩も少し上がる）"
 
+#: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
+msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
+msgstr "使われたモデルを読み込めませんでした。削除された可能性があります"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
 msgid "ヘッダーに「全年齢／R18」の切り替えを表示する"
