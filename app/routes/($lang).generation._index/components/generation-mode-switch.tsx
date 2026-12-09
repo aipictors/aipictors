@@ -1,4 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
+import {
+  Clapperboard,
+  type LucideIcon,
+  PenLine,
+  PersonStanding,
+} from "lucide-react"
 import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -23,14 +29,16 @@ type Item = {
   label: string
   shortLabel: string
   caption: string
-  image: string
+  icon: LucideIcon
+  /** アイコンの下地のグラデーション（3 つで色を分けて見分けやすくする） */
+  tone: string
   testId: { current: string; link: string }
 }
 
 /**
  * 「テキストから生成 ／ 構図から生成（3Dスタジオ）／ 動画」の切り替え。
  * 生成画面・かんたん入口・3Dスタジオ・動画生成のどれからも、ほかへ行き来できる。
- * 文字だけだと違いが伝わりにくいので、それぞれ小さなサムネを付ける
+ * 文字だけだと違いが伝わりにくいので、それぞれ色分けしたアイコンを付ける
  */
 export function GenerationModeSwitch(props: Props) {
   const { t } = useLingui()
@@ -44,7 +52,8 @@ export function GenerationModeSwitch(props: Props) {
       label: t`テキストから生成`,
       shortLabel: t`テキスト`,
       caption: t`文章から絵を作る`,
-      image: "/images/generation/mode-text.webp",
+      icon: PenLine,
+      tone: "from-fuchsia-500 to-violet-500",
       testId: { current: "mode-text", link: "studio-to-text" },
     },
     {
@@ -53,7 +62,8 @@ export function GenerationModeSwitch(props: Props) {
       label: t`構図から生成（3Dスタジオ）`,
       shortLabel: t`構図（3D）`,
       caption: t`人形でポーズと構図を決める`,
-      image: "/images/generation/mode-studio.webp",
+      icon: PersonStanding,
+      tone: "from-sky-500 to-indigo-500",
       testId: { current: "mode-studio", link: "text-to-studio" },
     },
     {
@@ -62,7 +72,8 @@ export function GenerationModeSwitch(props: Props) {
       label: t`動画生成`,
       shortLabel: t`動画`,
       caption: t`絵や文章から動画を作る`,
-      image: "/images/generation/mode-video.webp",
+      icon: Clapperboard,
+      tone: "from-amber-400 to-rose-500",
       testId: { current: "mode-video", link: "mode-to-video" },
     },
   ]
@@ -84,12 +95,14 @@ export function GenerationModeSwitch(props: Props) {
           const isCurrent = item.mode === props.current
           const inner = (
             <>
-              <img
-                src={item.image}
-                alt=""
-                width={20}
-                height={20}
-                className="size-5 shrink-0 rounded-full object-cover"
+              <ModeIcon
+                item={item}
+                // 選んでいるときは丸ごと色付きなので、アイコンの下地は白の半透明にして埋もれないようにする
+                className={cn(
+                  "size-5 rounded-full",
+                  isCurrent && "bg-none bg-white/25 shadow-none ring-white/30",
+                )}
+                iconClassName="size-3"
               />
               <span className="truncate">{item.shortLabel}</span>
             </>
@@ -139,15 +152,14 @@ export function GenerationModeSwitch(props: Props) {
         const isCurrent = item.mode === props.current
         const inner = (
           <>
-            <img
-              src={item.image}
-              alt=""
-              width={40}
-              height={40}
+            <ModeIcon
+              item={item}
               className={cn(
-                "size-8 shrink-0 rounded-lg object-cover transition md:size-10",
-                !isCurrent && "opacity-80 group-hover:opacity-100",
+                "size-8 rounded-lg md:size-10 md:rounded-xl",
+                !isCurrent &&
+                  "opacity-70 saturate-[.85] group-hover:opacity-100 group-hover:saturate-100",
               )}
+              iconClassName="size-4 md:size-5"
             />
             <span className="min-w-0 text-left">
               {/* スマホは長い言語（英語など）でも切れないよう 2 行まで折り返す */}
@@ -191,5 +203,29 @@ export function GenerationModeSwitch(props: Props) {
         )
       })}
     </nav>
+  )
+}
+
+/**
+ * 生成のしかたのアイコン（グラデーションの角丸の上に白い線のアイコン）。
+ * 以前はイラストのサムネだったが、小さいと何の絵か分からず、3 つの見た目もそろっていなかった
+ */
+function ModeIcon(props: {
+  item: Item
+  className?: string
+  iconClassName?: string
+}) {
+  const Icon = props.item.icon
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "flex shrink-0 items-center justify-center bg-gradient-to-br text-white shadow-sm ring-1 ring-black/5 ring-inset transition",
+        props.item.tone,
+        props.className,
+      )}
+    >
+      <Icon className={props.iconClassName} strokeWidth={2.2} />
+    </span>
   )
 }
