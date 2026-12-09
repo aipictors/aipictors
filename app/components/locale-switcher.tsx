@@ -139,7 +139,8 @@ export function LocaleSwitcherIconButton(props: { className?: string }) {
           title={label}
           className={cn("size-9 shrink-0 md:size-10", props.className)}
         >
-          <GlobeIcon aria-hidden className="size-[22px]" />
+          {/* 隣のお知らせのベルと同じ大きさ（PC は 20px）。大きさが違うと線が太く・濃く見えて色がそろわなかった */}
+          <GlobeIcon aria-hidden className="size-[22px] md:size-5" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
