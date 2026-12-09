@@ -846,7 +846,7 @@ msgstr "{0} types"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "{TAG_WEEKLY_LIMIT}件以上"
-msgstr ""
+msgstr "{TAG_WEEKLY_LIMIT}+"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -1438,7 +1438,7 @@ msgstr "Aimer la série"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Popular this week"
 msgid "今週の人気"
-msgstr ""
+msgstr "Populaire cette semaine"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "特別な実績"
@@ -1956,7 +1956,7 @@ msgstr "Les plus aimés"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグでよく使われるモデル"
-msgstr ""
+msgstr "Modèles souvent utilisés avec ce tag"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6314,7 +6314,7 @@ msgstr "Le modèle FLUX n’est plus disponible. Veuillez choisir un autre modè
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "この1週間に投稿された作品のいいね順"
-msgstr ""
+msgstr "Œuvres les plus aimées publiées la semaine dernière"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9282,7 +9282,7 @@ msgstr "Voulez-vous supprimer ce sticker ?"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This month"
 msgid "今月"
-msgstr ""
+msgstr "Ce mois-ci"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "初月半額キャンペーン中"
@@ -9800,7 +9800,7 @@ msgstr "Remettre en brouillon"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This week"
 msgid "今週"
-msgstr ""
+msgstr "Cette semaine"
 
 #: app/routes/events.wakiaiai/route.tsx
 msgid "名古屋鉄道太田川駅から1分"
@@ -11108,7 +11108,7 @@ msgstr "Étoile"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "All time"
 msgid "全期間"
-msgstr ""
+msgstr "Tout le temps"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
@@ -16421,7 +16421,7 @@ msgstr "Ordinateur portable"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "今週いちばん人気の作品は「{weeklyTopTitle}」です。"
-msgstr ""
+msgstr "L'œuvre la plus populaire cette semaine est « {weeklyTopTitle} »."
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
@@ -18758,7 +18758,7 @@ msgstr "À propos"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Popular model"
 msgid "人気のモデル"
-msgstr ""
+msgstr "Modèles populaires"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19045,7 +19045,7 @@ msgstr "(Bonus de {0})"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "works count"
 msgid "件の作品"
-msgstr ""
+msgstr "œuvres"
 
 #: app/components/grid-layout-toggle.tsx
 msgid "元の縦横比のまま並べる"
@@ -19401,7 +19401,7 @@ msgstr "Débloqués uniquement"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Images"
 msgid "画像"
-msgstr ""
+msgstr "Image"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgctxt "meta"
@@ -19889,7 +19889,7 @@ msgstr "Fin (max 31 jours)"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Videos"
 msgid "動画"
-msgstr ""
+msgstr "Vidéo"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -22113,7 +22113,7 @@ msgstr "Légende (facultatif)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラスト一覧"
-msgstr ""
+msgstr "Liste des illustrations IA R18 taguées « {tagLabel} »"
 
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "続けて投稿"
@@ -25472,7 +25472,7 @@ msgstr "Désélectionner"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のAIイラスト一覧"
-msgstr ""
+msgstr "Liste des illustrations IA taguées « {tagLabel} »"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "画像を確認中"
@@ -29712,7 +29712,7 @@ msgstr "Public"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "プロンプトを公開している作品では{modelList}がよく使われています。"
-msgstr ""
+msgstr "Parmi les œuvres avec des prompts publics, {modelList} sont souvent utilisés."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -32324,7 +32324,7 @@ msgstr "Le commentaire en réponse n'a pas été trouvé."
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "New this week"
 msgid "今週の新着"
-msgstr ""
+msgstr "Nouveautés cette semaine"
 
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
@@ -36543,7 +36543,7 @@ msgstr "Les pièces servent à générer des images et à soutenir les créateur
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "R18 works count"
 msgid "件のR18作品"
-msgstr ""
+msgstr "œuvres R18"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "クリエイターが実績に載せていません"
@@ -40614,7 +40614,7 @@ msgstr "Pleurer"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "この1週間に投稿された作品は{weeklyCountText}です。"
-msgstr ""
+msgstr "{weeklyCountText} ont été publiées au cours de la semaine dernière."
 
 #. placeholder {0}: text.name(style)
 #: app/components/style-gallery/style-gallery-view.tsx
@@ -43481,7 +43481,7 @@ msgstr "Classification d'âge"
 #. placeholder {0}: related.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」と「{0}」の両方が付いた作品を探す"
-msgstr ""
+msgstr "Rechercher des œuvres taguées à la fois « {tagLabel} » et « {0} »"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"

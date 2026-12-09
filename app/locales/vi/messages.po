@@ -846,7 +846,7 @@ msgstr "{0} loại"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "{TAG_WEEKLY_LIMIT}件以上"
-msgstr ""
+msgstr "{TAG_WEEKLY_LIMIT}+"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -1438,7 +1438,7 @@ msgstr "Thích series"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Popular this week"
 msgid "今週の人気"
-msgstr ""
+msgstr "Phổ biến tuần này"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "特別な実績"
@@ -1956,7 +1956,7 @@ msgstr "Phổ biến nhất"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグでよく使われるモデル"
-msgstr ""
+msgstr "Các mô hình thường được dùng với thẻ này"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6314,7 +6314,7 @@ msgstr "Mô hình FLUX đã ngừng cung cấp. Vui lòng chọn mô hình khác
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "この1週間に投稿された作品のいいね順"
-msgstr ""
+msgstr "Các tác phẩm được đăng trong tuần qua theo lượt thích"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9282,7 +9282,7 @@ msgstr "Bạn có muốn xóa sticker này không?"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This month"
 msgid "今月"
-msgstr ""
+msgstr "Tháng này"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "初月半額キャンペーン中"
@@ -9800,7 +9800,7 @@ msgstr "Đưa về bản nháp"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This week"
 msgid "今週"
-msgstr ""
+msgstr "Tuần này"
 
 #: app/routes/events.wakiaiai/route.tsx
 msgid "名古屋鉄道太田川駅から1分"
@@ -11108,7 +11108,7 @@ msgstr "Ngôi sao"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "All time"
 msgid "全期間"
-msgstr ""
+msgstr "Tất cả thời gian"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
@@ -16421,7 +16421,7 @@ msgstr "Máy tính xách tay"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "今週いちばん人気の作品は「{weeklyTopTitle}」です。"
-msgstr ""
+msgstr "Tác phẩm phổ biến nhất tuần này là “{weeklyTopTitle}”."
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
@@ -18758,7 +18758,7 @@ msgstr "Giới thiệu"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Popular model"
 msgid "人気のモデル"
-msgstr ""
+msgstr "Mô hình phổ biến"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19045,7 +19045,7 @@ msgstr "(Thưởng {0})"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "works count"
 msgid "件の作品"
-msgstr ""
+msgstr "tác phẩm"
 
 #: app/components/grid-layout-toggle.tsx
 msgid "元の縦横比のまま並べる"
@@ -19401,7 +19401,7 @@ msgstr "Chỉ thành tích đã đạt"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Images"
 msgid "画像"
-msgstr ""
+msgstr "Hình ảnh"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgctxt "meta"
@@ -19889,7 +19889,7 @@ msgstr "Ngày kết thúc (tối đa 31 ngày)"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Videos"
 msgid "動画"
-msgstr ""
+msgstr "Video"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -22113,7 +22113,7 @@ msgstr "Chú thích (tùy chọn)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のR18 AIイラスト一覧"
-msgstr ""
+msgstr "Danh sách minh họa AI R18 với thẻ “{tagLabel}”"
 
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "続けて投稿"
@@ -25472,7 +25472,7 @@ msgstr "Bỏ chọn"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のAIイラスト一覧"
-msgstr ""
+msgstr "Danh sách minh họa AI với thẻ “{tagLabel}”"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "画像を確認中"
@@ -29712,7 +29712,7 @@ msgstr "Công khai"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "プロンプトを公開している作品では{modelList}がよく使われています。"
-msgstr ""
+msgstr "Các tác phẩm có prompt công khai thường sử dụng {modelList}."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -32324,7 +32324,7 @@ msgstr "Không tìm thấy bình luận trả lời."
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "New this week"
 msgid "今週の新着"
-msgstr ""
+msgstr "Mới tuần này"
 
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
@@ -36543,7 +36543,7 @@ msgstr "Xu dùng để tạo ảnh và ủng hộ nhà sáng tạo. Có 2 loại
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "R18 works count"
 msgid "件のR18作品"
-msgstr ""
+msgstr "tác phẩm R18"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "クリエイターが実績に載せていません"
@@ -40614,7 +40614,7 @@ msgstr "Khóc"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "この1週間に投稿された作品は{weeklyCountText}です。"
-msgstr ""
+msgstr "Có {weeklyCountText} được đăng trong tuần qua."
 
 #. placeholder {0}: text.name(style)
 #: app/components/style-gallery/style-gallery-view.tsx
@@ -43481,7 +43481,7 @@ msgstr "Phân loại độ tuổi"
 #. placeholder {0}: related.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」と「{0}」の両方が付いた作品を探す"
-msgstr ""
+msgstr "Tìm các tác phẩm có cả thẻ “{tagLabel}” và “{0}”"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"

@@ -846,7 +846,7 @@ msgstr "{0} 종"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "{TAG_WEEKLY_LIMIT}件以上"
-msgstr ""
+msgstr "{TAG_WEEKLY_LIMIT}건 이상"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -1438,7 +1438,7 @@ msgstr "시리즈에 좋아요"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Popular this week"
 msgid "今週の人気"
-msgstr ""
+msgstr "이번 주 인기"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "特別な実績"
@@ -1956,7 +1956,7 @@ msgstr "좋아요순"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグでよく使われるモデル"
-msgstr ""
+msgstr "이 태그에 자주 사용되는 모델"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6313,7 +6313,7 @@ msgstr "FLUX 모델은 제공이 종료되었어요. 다른 모델을 선택해 
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "この1週間に投稿された作品のいいね順"
-msgstr ""
+msgstr "지난 1주간 게시된 작품 중 좋아요 순"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9281,7 +9281,7 @@ msgstr "스티커를 삭제할까요?"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This month"
 msgid "今月"
-msgstr ""
+msgstr "이번 달"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "初月半額キャンペーン中"
@@ -9799,7 +9799,7 @@ msgstr "임시저장으로 되돌리기"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This week"
 msgid "今週"
-msgstr ""
+msgstr "이번 주"
 
 #: app/routes/events.wakiaiai/route.tsx
 msgid "名古屋鉄道太田川駅から1分"
@@ -11107,7 +11107,7 @@ msgstr "별"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "All time"
 msgid "全期間"
-msgstr ""
+msgstr "전체 기간"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
@@ -18756,7 +18756,7 @@ msgstr "소개"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Popular model"
 msgid "人気のモデル"
-msgstr ""
+msgstr "인기 모델"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19043,7 +19043,7 @@ msgstr "(보너스 {0})"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "works count"
 msgid "件の作品"
-msgstr ""
+msgstr "개의 작품"
 
 #: app/components/grid-layout-toggle.tsx
 msgid "元の縦横比のまま並べる"
@@ -19399,7 +19399,7 @@ msgstr "달성한 업적만"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Images"
 msgid "画像"
-msgstr ""
+msgstr "이미지"
 
 #: app/routes/($lang).albums._index/route.tsx
 msgctxt "meta"
@@ -19887,7 +19887,7 @@ msgstr "종료일 (최대 31일)"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Videos"
 msgid "動画"
-msgstr ""
+msgstr "동영상"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -29710,7 +29710,7 @@ msgstr "공개"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "プロンプトを公開している作品では{modelList}がよく使われています。"
-msgstr ""
+msgstr "프롬프트를 공개한 작품에서는 {modelList}이(가) 자주 사용됩니다."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
@@ -32322,7 +32322,7 @@ msgstr "답글을 달 댓글을 찾을 수 없습니다."
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "New this week"
 msgid "今週の新着"
-msgstr ""
+msgstr "이번 주의 새 게시물"
 
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
@@ -36541,7 +36541,7 @@ msgstr "코인은 이미지 생성과 크리에이터 응원에 사용돼요. �
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "R18 works count"
 msgid "件のR18作品"
-msgstr ""
+msgstr "개의 R18 작품"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "クリエイターが実績に載せていません"
@@ -40612,7 +40612,7 @@ msgstr "울음"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "この1週間に投稿された作品は{weeklyCountText}です。"
-msgstr ""
+msgstr "지난 1주간 게시된 작품은 {weeklyCountText}입니다."
 
 #. placeholder {0}: text.name(style)
 #: app/components/style-gallery/style-gallery-view.tsx
