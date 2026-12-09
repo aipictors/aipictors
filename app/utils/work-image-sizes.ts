@@ -51,3 +51,18 @@ export const pickWorkImageSizeHint = <T>(
  */
 export const WORK_MAIN_IMAGE_SIZE_CLASS_NAME =
   "h-auto w-auto max-w-full max-h-[64vh]"
+
+/**
+ * 作品ページのメイン画像（1 枚の作品）の幅。縦横比が分かるときは、枠（幅いっぱい・高さ 64vh）に
+ * 収まる大きさまで広げる。w-auto のままだと元の画像より大きくならず、元が小さい画像
+ * （266×400px など初期の作品）は枠の真ん中に小さく出ていた。
+ * 幅だけ vh で決め、上限は今までどおり max-w-full・max-h-[64vh] に任せる（高さを % にしない）
+ */
+export const toWorkMainImageStyle = (
+  aspectRatio: number | undefined,
+): { width: string } | undefined => {
+  if (!aspectRatio || !Number.isFinite(aspectRatio) || aspectRatio <= 0) {
+    return undefined
+  }
+  return { width: `${Math.round(64 * aspectRatio * 100) / 100}vh` }
+}

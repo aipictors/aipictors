@@ -1,6 +1,7 @@
 import {
   pickWorkImageSizeHint,
   toWorkImageSizes,
+  toWorkMainImageStyle,
   WORK_MAIN_IMAGE_SIZE_CLASS_NAME,
 } from "./work-image-sizes"
 
@@ -57,5 +58,17 @@ describe("WORK_MAIN_IMAGE_SIZE_CLASS_NAME", () => {
   })
   test("高さの上限を外の枠（64vh）より大きくしない（パソコンで下が切れる）", () => {
     expect(classes.some((c) => c.includes("72vh"))).toBe(false)
+  })
+})
+
+describe("toWorkMainImageStyle", () => {
+  test("縦横比が分かれば高さ 64vh 分の幅まで広げる（小さい元画像も枠いっぱいに出す）", () => {
+    expect(toWorkMainImageStyle(266 / 400)).toEqual({ width: "42.56vh" })
+    expect(toWorkMainImageStyle(1.5)).toEqual({ width: "96vh" })
+  })
+  test("縦横比が分からないときは今までどおり（元の大きさ）", () => {
+    expect(toWorkMainImageStyle(undefined)).toBeUndefined()
+    expect(toWorkMainImageStyle(0)).toBeUndefined()
+    expect(toWorkMainImageStyle(Number.NaN)).toBeUndefined()
   })
 })

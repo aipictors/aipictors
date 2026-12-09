@@ -31,6 +31,7 @@ import {
 import {
   pickWorkImageSizeHint,
   toWorkImageSizes,
+  toWorkMainImageStyle,
   WORK_MAIN_IMAGE_SIZE_CLASS_NAME,
 } from "~/utils/work-image-sizes"
 
@@ -1125,9 +1126,16 @@ export function ImagesPreview(props: Props): React.ReactNode {
                   "m-auto cursor-pointer bg-zinc-100 object-contain dark:bg-zinc-900",
                   isMainImageHidden && "invisible",
                 )}
+                // 元が小さい画像も枠いっぱいに広げる（w-auto だけだと元の大きさのまま小さく出る）
+                style={{
+                  userSelect: "none",
+                  ...toWorkMainImageStyle(mainAspectRatio),
+                }}
                 draggable={false}
                 key={`${props.thumbnailUrl}-${isSrcSetDisabled(srcSetFailedUrls, props.thumbnailUrl) ? "original" : "resized"}`}
-                alt={props.alt ? props.alt : isMainImageLoaded ? "thumbnail" : ""}
+                alt={
+                  props.alt ? props.alt : isMainImageLoaded ? "thumbnail" : ""
+                }
                 src={props.thumbnailUrl}
                 // 原寸の画像（数 MB のこともある）ではなく、画面に合う縮小版を選ばせる。
                 // 拡大表示やダウンロードは原寸のまま
@@ -1161,7 +1169,6 @@ export function ImagesPreview(props: Props): React.ReactNode {
                 onMouseUp={handleMainMouseUp}
                 onMouseDown={handleMainMouseDown}
                 onTouchEnd={handleMainTouchEnd}
-                style={{ userSelect: "none" }}
               />
             </div>
           </div>
