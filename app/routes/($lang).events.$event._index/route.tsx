@@ -1297,7 +1297,7 @@ export default function EventDetailPage() {
       {(event.description ||
         event.participationGuide ||
         event.rankingEnabled) && (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(340px,1fr)]">
           {event.description ? (
             <section className="space-y-3 rounded-3xl border bg-card p-5 md:p-6">
               <h2 className="flex items-center gap-2 font-bold text-lg">

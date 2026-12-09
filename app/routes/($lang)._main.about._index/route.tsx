@@ -280,7 +280,7 @@ export default function About() {
                       {item.text}{" "}
                       <Link
                         to={item.href}
-                        className="inline-flex min-h-6 items-center text-blue-600 underline hover:text-blue-700"
+                        className="inline-flex min-h-6 min-w-6 items-center justify-center text-blue-600 underline hover:text-blue-700"
                       >
                         {item.linkText}
                       </Link>
@@ -303,7 +303,7 @@ export default function About() {
               {t`有料プラン「Aipictors+」は、ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円です。1回4枚・1日最大200枚まで生成できます。`}{" "}
               <Link
                 to="/plus"
-                className="inline-flex min-h-6 items-center text-blue-600 underline hover:text-blue-700"
+                className="inline-flex min-h-6 min-w-6 items-center justify-center text-blue-600 underline hover:text-blue-700"
               >
                 {t`Aipictors+の詳細`}
               </Link>
@@ -331,7 +331,7 @@ export default function About() {
                 <dd>
                   <a
                     href="mailto:aipictors@gmail.com"
-                    className="inline-flex min-h-6 items-center text-blue-600 underline hover:text-blue-700"
+                    className="inline-flex min-h-6 min-w-6 items-center justify-center text-blue-600 underline hover:text-blue-700"
                   >
                     aipictors@gmail.com
                   </a>
@@ -344,7 +344,7 @@ export default function About() {
                     href="https://x.com/AIPICTORS"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center text-blue-600 underline hover:text-blue-700"
+                    className="inline-flex min-h-6 min-w-6 items-center justify-center text-blue-600 underline hover:text-blue-700"
                   >
                     X
                   </a>
@@ -352,7 +352,7 @@ export default function About() {
                     href="https://discord.gg/7jA2MmtvtR"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center text-blue-600 underline hover:text-blue-700"
+                    className="inline-flex min-h-6 min-w-6 items-center justify-center text-blue-600 underline hover:text-blue-700"
                   >
                     Discord
                   </a>
