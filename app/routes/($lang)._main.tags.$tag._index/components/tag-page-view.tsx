@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useFetcher, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
@@ -28,6 +28,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useContentText } from "~/hooks/use-content-text"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
 import { TagActionOther } from "~/routes/($lang)._main.tags._index/components/tag-action-other"
@@ -40,7 +41,6 @@ import {
   type TagPageRating,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -216,8 +216,8 @@ export function TagPageView(props: Props) {
 
   const orderLabels: Record<TagPageOrderBy, string> = {
     LIKES_COUNT: tl`人気`,
-    DATE_CREATED: tl({ message: `新着`, context: "Newest" }),
-    VIEWS_COUNT: tl({ message: `閲覧数`, context: "Most viewed" }),
+    DATE_CREATED: tl({ message: "新着", context: "Newest" }),
+    VIEWS_COUNT: tl({ message: "閲覧数", context: "Most viewed" }),
     BOOKMARKS_COUNT: tl`ブックマーク`,
     COMMENTS_COUNT: tl`コメント`,
   }
@@ -323,7 +323,8 @@ export function TagPageView(props: Props) {
 
       {/* パンくず */}
       <nav
-        data-breadcrumb aria-label={tl`パンくずリスト`}
+        data-breadcrumb
+        aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to={pagePrefix || "/"} className="hover:text-foreground">
@@ -350,7 +351,7 @@ export function TagPageView(props: Props) {
             className="pointer-events-none absolute inset-0 size-full scale-110 object-cover opacity-25 blur-2xl"
           />
         )}
-        <div className="relative flex flex-col gap-5 p-5 md:flex-row md:items-center md:gap-7 md:p-7">
+        <div className="relative flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center md:gap-6 md:p-6">
           {coverWorks.length > 0 && (
             <div className="hidden shrink-0 gap-2 md:flex">
               {coverWorks.map((work, index) => (
@@ -378,9 +379,9 @@ export function TagPageView(props: Props) {
           <div className="min-w-0 flex-1 space-y-2">
             <p className="flex items-center gap-1 font-medium text-muted-foreground text-xs">
               <HashIcon className="size-3.5" />
-              {tl({ message: `タグ`, context: "Tag" })}
+              {tl({ message: "タグ", context: "Tag" })}
             </p>
-            <h1 className="break-words font-bold text-3xl leading-tight tracking-tight md:text-4xl">
+            <h1 className="break-words font-bold text-2xl leading-tight tracking-tight md:text-3xl">
               {props.enTagName ?? props.tag}
               {props.enTagName && (
                 <span className="ml-2 font-normal text-lg text-muted-foreground">
@@ -394,17 +395,18 @@ export function TagPageView(props: Props) {
                 : tl`${props.worksCount.toLocaleString()}件のAIイラスト・画像`}
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          {/* スマホは横いっぱい（お気に入り登録を広く）、PC は右にまとめる */}
+          <div className="flex w-full shrink-0 items-center gap-2 md:w-auto">
             {props.promptHubPath && (
               <Button asChild variant="outline" className="rounded-full">
                 <Link to={props.promptHubPath}>
                   <SparklesIcon className="mr-1 size-4" />
-                  {tl({ message: `呪文まとめ`, context: "Prompts" })}
+                  {tl({ message: "呪文まとめ", context: "Prompts" })}
                 </Link>
               </Button>
             )}
             <TagFollowButton
-              className="w-40"
+              className="min-w-0 flex-1 md:w-40 md:flex-none"
               tag={props.tag}
               isFollow={isFollowedTag}
             />
@@ -422,9 +424,13 @@ export function TagPageView(props: Props) {
           >
             {tl`関連タグ`}
           </h2>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {relatedTags.map((related) => (
-              <Chip key={related.name} to={tagHref(related.name)}>
+              <Chip
+                key={related.name}
+                to={tagHref(related.name)}
+                className="h-9 px-3"
+              >
                 <span className="text-muted-foreground/70">#</span>
                 {related.label}
               </Chip>
@@ -433,12 +439,15 @@ export function TagPageView(props: Props) {
         </section>
       )}
 
-      {/* 並び順・絞り込み */}
-      <div className="flex flex-col gap-3 border-b pb-3 md:flex-row md:items-center md:justify-between">
+      {/* 並び順・絞り込み
+          並び順は丸いタブ（トップ・検索と同じ）、絞り込みは小さな切り替え（年齢・プロンプト・並べ方）にして見分けやすくする。
+          以前は全部が同じ大きさの黒いボタンで 1 列に並び、選んでいるもの（人気と全年齢）が 2 つ黒く並んで分かりにくく、
+          PC でも右の「元の比率」が切れていた。スマホは絞り込みを 1 行に収める */}
+      <div className="flex flex-col gap-3 border-b pb-3 lg:flex-row lg:items-center lg:justify-between">
         <div
           role="tablist"
           aria-label={tl`並び順`}
-          className={appPillRowClassName}
+          className={cn(appPillRowClassName, "min-w-0")}
         >
           {(Object.keys(orderLabels) as TagPageOrderBy[]).map((orderBy) => {
             const isActive = query.orderBy === orderBy
@@ -456,33 +465,46 @@ export function TagPageView(props: Props) {
             )
           })}
         </div>
-        <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 [scrollbar-width:none]">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           {!props.isSensitive && (
-            <>
-              {(Object.keys(ratingLabels) as TagPageRating[]).map((rating) => (
-                <Chip
-                  key={rating}
-                  to={hrefWith({ rating })}
-                  isActive={query.rating === rating}
-                  asButton
-                  replace
-                >
-                  {ratingLabels[rating]}
-                </Chip>
-              ))}
-              <span className="mx-1 h-5 w-px shrink-0 bg-border" />
-            </>
+            <fieldset className="relative inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5">
+              <legend className="sr-only">{tl`年齢区分`}</legend>
+              {(Object.keys(ratingLabels) as TagPageRating[]).map((rating) => {
+                const isActive = query.rating === rating
+                return (
+                  <NavButton
+                    key={rating}
+                    to={hrefWith({ rating })}
+                    replace
+                    aria-pressed={isActive}
+                    className={cn(
+                      "flex h-8 items-center whitespace-nowrap rounded-full px-3 font-medium text-xs transition-colors",
+                      isActive
+                        ? "bg-background text-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {ratingLabels[rating]}
+                  </NavButton>
+                )
+              })}
+            </fieldset>
           )}
-          <Chip
+          <NavButton
             to={hrefWith({ hasPrompt: !query.hasPrompt })}
-            isActive={query.hasPrompt}
-            asButton
             replace
+            aria-pressed={query.hasPrompt}
+            className={cn(
+              "inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
+              query.hasPrompt
+                ? "border-foreground bg-foreground text-background"
+                : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+            )}
           >
             <SparklesIcon className="size-3.5" />
             {tl`プロンプトあり`}
-          </Chip>
-          <GridLayoutToggle className="ml-auto shrink-0" />
+          </NavButton>
+          <GridLayoutToggle className="ml-auto shrink-0 [&_button]:h-8" />
         </div>
       </div>
 
@@ -510,7 +532,7 @@ export function TagPageView(props: Props) {
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-16 text-center">
           <p className="font-semibold">
             {tl({
-              message: `作品が見つかりませんでした`,
+              message: "作品が見つかりませんでした",
               context: "No works found",
             })}
           </p>
