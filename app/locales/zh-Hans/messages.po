@@ -26369,6 +26369,10 @@ msgctxt "AI photos"
 msgid "AIフォト"
 msgstr "AI 照片"
 
+#: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
+msgid "初めて作品を投稿してから{ROOKIE_DAYS}日以内のクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
+msgstr "这是每日排行榜，仅限从首次发布作品起 {ROOKIE_DAYS} 天内的新人创作者参与。根据前一天的获赞数，每人限选 1 部作品上榜。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "LoRA を学習する"
@@ -33637,8 +33641,8 @@ msgid "場面"
 msgstr "场景"
 
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
-msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
-msgstr "这是专为注册不到{ROOKIE_DAYS}天的创作者、以及从未上榜的创作者作品设立的每日排行榜。根据前一日的点赞数评选，每人最多入选1部作品。"
+#~ msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
+#~ msgstr "这是专为注册不到{ROOKIE_DAYS}天的创作者、以及从未上榜的创作者作品设立的每日排行榜。根据前一日的点赞数评选，每人最多入选1部作品。"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

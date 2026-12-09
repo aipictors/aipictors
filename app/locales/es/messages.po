@@ -26368,6 +26368,10 @@ msgctxt "AI photos"
 msgid "AIフォト"
 msgstr "Fotos con IA"
 
+#: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
+msgid "初めて作品を投稿してから{ROOKIE_DAYS}日以内のクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
+msgstr "Es un ranking diario donde solo compiten las obras de creadores que han publicado por primera vez hace menos de {ROOKIE_DAYS} días. Se selecciona una obra por persona según la cantidad de «me gusta» del día anterior."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "LoRA を学習する"
@@ -33636,8 +33640,8 @@ msgid "場面"
 msgstr "Escena"
 
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
-msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
-msgstr "Un ranking diario solo para creadores que se unieron en los últimos {ROOKIE_DAYS} días y creadores que nunca han entrado en los rankings normales. Se ordena por los me gusta del día anterior, una obra por creador."
+#~ msgid "登録から{ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。"
+#~ msgstr "Un ranking diario solo para creadores que se unieron en los últimos {ROOKIE_DAYS} días y creadores que nunca han entrado en los rankings normales. Se ordena por los me gusta del día anterior, una obra por creador."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
