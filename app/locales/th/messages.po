@@ -7120,7 +7120,7 @@ msgstr "การเชื่อมโยงไหล่ (ไหล่จะย�
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "ไม่สามารถโหลดโมเดลที่ใช้ได้ อาจถูกลบไปแล้ว"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

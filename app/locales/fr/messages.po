@@ -7120,7 +7120,7 @@ msgstr "Liaison des épaules (les épaules se lèvent légèrement quand les bra
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "Impossible de charger le modèle utilisé. Il a peut-être été supprimé."
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

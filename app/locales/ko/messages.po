@@ -7119,7 +7119,7 @@ msgstr "어깨 연동(팔을 올리면 어깨도 살짝 올라감)"
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "사용된 모델을 불러올 수 없었습니다. 삭제되었을 가능성이 있습니다."
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

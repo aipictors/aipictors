@@ -7120,7 +7120,7 @@ msgstr "Liên kết vai (vai hơi nâng lên khi giơ tay)"
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "Không thể tải mô hình đã sử dụng. Có khả năng nó đã bị xóa."
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

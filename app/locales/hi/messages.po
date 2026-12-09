@@ -7119,7 +7119,7 @@ msgstr "कंधों का लिंकेज (बाजू उठाने 
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "उपयोग किए गए मॉडल को लोड नहीं किया जा सका। संभव है कि इसे हटा दिया गया हो।"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

@@ -7126,7 +7126,7 @@ msgstr "Shoulder linkage (shoulders lift slightly when arms are raised)"
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "Could not load the model used. It may have been deleted."
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

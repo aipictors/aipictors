@@ -7119,7 +7119,7 @@ msgstr "肩膀連動（抬起手臂時肩膀也會稍微抬起）"
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "無法載入所使用的模型。該模型可能已被刪除。"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"

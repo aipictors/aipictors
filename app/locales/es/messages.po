@@ -7119,7 +7119,7 @@ msgstr "Vinculación de hombros (los hombros se elevan ligeramente al subir los 
 
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
-msgstr ""
+msgstr "No se pudo cargar el modelo utilizado. Es posible que haya sido eliminado."
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
