@@ -504,9 +504,9 @@ export function TagPageView(props: Props) {
           以前は上の作品のモザイクとぼかした背景の大きな枠で、関連タグ・今週の人気・2 段の絞り込みと重なって
           作品一覧が PC で 760px 下、スマホでは最初の画面に 1 枚も入らなかった。細い 1 段にまとめる */}
       <header className="flex flex-col gap-3">
-        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-          <div className="min-w-0 flex-1 space-y-1">
-            <h1 className="flex min-w-0 items-baseline gap-1.5 break-words font-bold text-2xl leading-tight tracking-tight md:text-3xl">
+        <div className="-mb-1 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h1 className="flex min-w-0 items-baseline gap-1.5 break-words font-bold text-xl leading-tight tracking-tight sm:text-2xl md:text-3xl">
               <HashIcon
                 aria-hidden
                 className="size-5 shrink-0 self-center text-muted-foreground md:size-6"
@@ -520,41 +520,6 @@ export function TagPageView(props: Props) {
                 )}
               </span>
             </h1>
-            <dl className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
-              <div className="flex items-baseline gap-1">
-                <dt className="sr-only">{tl`作品数`}</dt>
-                <dd>
-                  <span className="font-bold text-base text-foreground tabular-nums">
-                    {worksCount}
-                  </span>{" "}
-                  {props.isSensitive
-                    ? tl({ message: "件のR18作品", context: "R18 works count" })
-                    : tl({ message: "件の作品", context: "works count" })}
-                </dd>
-              </div>
-              {props.weeklyCount > 0 && (
-                <div className="flex items-baseline gap-1">
-                  <dt>
-                    {tl({ message: "今週の新着", context: "New this week" })}
-                  </dt>
-                  <dd className="font-bold text-base text-foreground tabular-nums">
-                    {props.weeklyCount >= TAG_WEEKLY_LIMIT
-                      ? `${TAG_WEEKLY_LIMIT}+`
-                      : props.weeklyCount}
-                  </dd>
-                </div>
-              )}
-              {props.models[0] && (
-                <div className="flex min-w-0 items-baseline gap-1">
-                  <dt className="shrink-0">
-                    {tl({ message: "人気のモデル", context: "Popular model" })}
-                  </dt>
-                  <dd className="min-w-0 truncate font-medium text-foreground">
-                    {props.models[0].name}
-                  </dd>
-                </div>
-              )}
-            </dl>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {props.promptHubPath && (
@@ -576,13 +541,47 @@ export function TagPageView(props: Props) {
               </Button>
             )}
             <TagFollowButton
-              className="w-auto shrink-0 px-4 max-sm:h-9"
+              className="w-auto shrink-0 px-4 max-sm:h-9 max-sm:px-3 max-sm:text-xs"
               tag={props.tag}
               isFollow={isFollowedTag}
             />
             <TagActionOther tag={props.tag} />
           </div>
         </div>
+        {/* 数字（作品数・今週の新着・よく使われるモデル）。スマホでタイトルの横に入れるとボタンに押されて 3 行に折れていたので、横いっぱいの行にする */}
+        <dl className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
+          <div className="flex items-baseline gap-1">
+            <dt className="sr-only">{tl`作品数`}</dt>
+            <dd>
+              <span className="font-bold text-base text-foreground tabular-nums">
+                {worksCount}
+              </span>{" "}
+              {props.isSensitive
+                ? tl({ message: "件のR18作品", context: "R18 works count" })
+                : tl({ message: "件の作品", context: "works count" })}
+            </dd>
+          </div>
+          {props.weeklyCount > 0 && (
+            <div className="flex items-baseline gap-1">
+              <dt>{tl({ message: "今週の新着", context: "New this week" })}</dt>
+              <dd className="font-bold text-base text-foreground tabular-nums">
+                {props.weeklyCount >= TAG_WEEKLY_LIMIT
+                  ? `${TAG_WEEKLY_LIMIT}+`
+                  : props.weeklyCount}
+              </dd>
+            </div>
+          )}
+          {props.models[0] && (
+            <div className="flex min-w-0 items-baseline gap-1">
+              <dt className="shrink-0">
+                {tl({ message: "人気のモデル", context: "Popular model" })}
+              </dt>
+              <dd className="min-w-0 truncate font-medium text-foreground">
+                {props.models[0].name}
+              </dd>
+            </div>
+          )}
+        </dl>
         {/* 関連タグ（見出しは読み上げだけ。1 行で横にスクロール） */}
         {relatedTags.length > 0 && (
           <section aria-labelledby="related-tags-heading">
