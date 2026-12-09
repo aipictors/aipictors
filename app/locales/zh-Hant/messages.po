@@ -15966,8 +15966,8 @@ msgid "作品を投稿する（使い方ガイド）"
 msgstr "發布作品（使用指南）"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "このプランを続けて{loyaltyMonths}か月目です"
-msgstr "這項方案已持續訂閱 {loyaltyMonths} 個月"
+#~ msgid "このプランを続けて{loyaltyMonths}か月目です"
+#~ msgstr "這項方案已持續訂閱 {loyaltyMonths} 個月"
 
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -42085,8 +42085,8 @@ msgstr "可集中搜尋官方模型、社群模型、自己的模型，並進行
 #~ msgstr "從本頁面的作品範例點選「使用此提示詞」，即可在已填入該作品提示詞的狀態下開啟生成畫面。在 R18 提示詞彙整中，可以尋找各類別的熱門提示詞。"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
-msgstr "Aipictors 訂閱圖示（持續 {loyaltyMonths} 個月）"
+#~ msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+#~ msgstr "Aipictors 訂閱圖示（持續 {loyaltyMonths} 個月）"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

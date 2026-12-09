@@ -15966,8 +15966,8 @@ msgid "作品を投稿する（使い方ガイド）"
 msgstr "कृति पोस्ट करना (उपयोग गाइड)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "このプランを続けて{loyaltyMonths}か月目です"
-msgstr "आप इस प्लान का उपयोग {loyaltyMonths} महीनों से कर रहे हैं"
+#~ msgid "このプランを続けて{loyaltyMonths}か月目です"
+#~ msgstr "आप इस प्लान का उपयोग {loyaltyMonths} महीनों से कर रहे हैं"
 
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -42084,8 +42084,8 @@ msgstr "इमेज जनरेशन के लिए मॉडल खोज�
 #~ msgstr "इस पेज के उदाहरणों में \"इस प्रॉम्प्ट के साथ बनाएँ\" दबाकर आप उस कृति के प्रॉम्प्ट के साथ जनरेशन स्क्रीन खोल सकते हैं। R18 प्रॉम्प्ट कलेक्शन में आप लोकप्रियता के आधार पर शैलियाँ ढूँढ सकते हैं।"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
-msgstr "Aipictors सब्सक्रिप्शन आइकॉन ({loyaltyMonths} महीने की स्ट्रीक)"
+#~ msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+#~ msgstr "Aipictors सब्सक्रिप्शन आइकॉन ({loyaltyMonths} महीने की स्ट्रीक)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

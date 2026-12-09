@@ -15966,8 +15966,8 @@ msgid "作品を投稿する（使い方ガイド）"
 msgstr "작품 게시하기(이용 가이드)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "このプランを続けて{loyaltyMonths}か月目です"
-msgstr "이 플랜을 계속 이용하신 지 {loyaltyMonths}개월째입니다."
+#~ msgid "このプランを続けて{loyaltyMonths}か月目です"
+#~ msgstr "이 플랜을 계속 이용하신 지 {loyaltyMonths}개월째입니다."
 
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -42084,8 +42084,8 @@ msgstr "공식 모델, 커뮤니티 모델, 내 모델을 한 번에 찾고 업�
 #~ msgstr "이 페이지 예시의 ‘이 프롬프트로 생성’을 누르면 해당 작품의 프롬프트가 입력된 상태로 생성 화면이 열립니다. R18 프롬프트 모음에서는 장르별 인기 프롬프트를 검색할 수 있습니다."
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
-msgstr "Aipictors 구독 아이콘 (연속 {loyaltyMonths}개월째)"
+#~ msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+#~ msgstr "Aipictors 구독 아이콘 (연속 {loyaltyMonths}개월째)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

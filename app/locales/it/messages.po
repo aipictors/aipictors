@@ -15967,8 +15967,8 @@ msgid "作品を投稿する（使い方ガイド）"
 msgstr "Pubblicare un'opera (guida all’uso)"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "このプランを続けて{loyaltyMonths}か月目です"
-msgstr "Sei abbonato a questo piano da {loyaltyMonths} mesi"
+#~ msgid "このプランを続けて{loyaltyMonths}か月目です"
+#~ msgstr "Sei abbonato a questo piano da {loyaltyMonths} mesi"
 
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -42087,8 +42087,8 @@ msgstr "Trova, carica e organizza i modelli ufficiali, i modelli della community
 #~ msgstr "Tocca “Usa questo prompt” su un esempio per aprire il generatore con quel prompt precaricato. Le raccolte di prompt NSFW ti permettono di esplorare i prompt più popolari per genere."
 
 #: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
-msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
-msgstr "Icona abbonamento Aipictors (da {loyaltyMonths} mesi)"
+#~ msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+#~ msgstr "Icona abbonamento Aipictors (da {loyaltyMonths} mesi)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

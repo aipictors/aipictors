@@ -179,7 +179,7 @@ export function UserProfileNameIcon(props: Props) {
               isModerator={user.isModerator}
               className="size-5"
             />
-            <UserSubscriptionIcon passType={user.pass?.type} userId={user.id} />
+            <UserSubscriptionIcon passType={user.pass?.type} />
           </div>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-2 break-all text-muted-foreground text-sm">
             {isMyPage ? (
