@@ -38798,6 +38798,10 @@ msgstr "L'œuvre reste publique. Aucune modification n'est nécessaire"
 msgid "よくある質問"
 msgstr "FAQ"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "年齢区分の切り替え"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"
 msgstr "S'asseoir sur la chaise"

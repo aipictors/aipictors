@@ -38796,6 +38796,10 @@ msgstr "작품은 계속 공개된 상태예요. 수정할 필요가 없어요"
 msgid "よくある質問"
 msgstr "자주 묻는 질문"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "年齢区分の切り替え"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"
 msgstr "의자에 앉기"

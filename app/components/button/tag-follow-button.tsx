@@ -1,5 +1,6 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
+import { graphql } from "gql.tada"
 import {
   cloneElement,
   isValidElement,
@@ -7,12 +8,11 @@ import {
   useEffect,
   useState,
 } from "react"
-import { AuthContext } from "~/contexts/auth-context"
-import { LoginDialogButton } from "~/components/login-dialog-button"
-import { cn } from "~/lib/utils"
-import { graphql } from "gql.tada"
 import { toast } from "sonner"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
+import { LoginDialogButton } from "~/components/login-dialog-button"
+import { AuthContext } from "~/contexts/auth-context"
+import { cn } from "~/lib/utils"
 
 type Props = {
   tag: string
@@ -131,7 +131,7 @@ export function TagFollowButton(props: Props): React.ReactNode {
         props.className,
       )}
     >
-      {t({ message: `お気に入り解除`, context: "Unfollow" })}
+      {t({ message: "お気に入り解除", context: "Unfollow" })}
     </button>
   )
 
@@ -153,7 +153,8 @@ export function TagFollowButton(props: Props): React.ReactNode {
   }
 
   return (
-    <div className="flex w-full items-center space-x-2">
+    // 幅は中身に合わせる（w-full だと縮めない親の中でボタンが左へはみ出し、？とボタンの間が詰まっていた）
+    <div className="flex items-center gap-2.5">
       <CrossPlatformTooltip
         text={t`タグのついた新着作品をタイムラインでチェックできるようになります`}
       />

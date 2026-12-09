@@ -38798,6 +38798,10 @@ msgstr "Tác phẩm vẫn đang được công khai. Không cần phải sửa"
 msgid "よくある質問"
 msgstr "Câu hỏi thường gặp"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "年齢区分の切り替え"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"
 msgstr "Ngồi trên ghế"

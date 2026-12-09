@@ -38799,6 +38799,10 @@ msgstr "ผลงานยังคงเป็นสาธารณะ ไม�
 msgid "よくある質問"
 msgstr "คำถามที่พบบ่อย"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "年齢区分の切り替え"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"
 msgstr "นั่งบนเก้าอี้"

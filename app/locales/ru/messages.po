@@ -38796,6 +38796,10 @@ msgstr "Работа остается публичной. Изменения н�
 msgid "よくある質問"
 msgstr "Частые вопросы"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "年齢区分の切り替え"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "いすに座る"
 msgstr "Сидеть на стуле"

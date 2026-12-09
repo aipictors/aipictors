@@ -549,39 +549,74 @@ export function TagPageView(props: Props) {
           </div>
         </div>
         {/* 数字（作品数・今週の新着・よく使われるモデル）。スマホでタイトルの横に入れるとボタンに押されて 3 行に折れていたので、横いっぱいの行にする */}
-        <dl className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
-          <div className="flex items-baseline gap-1">
-            <dt className="sr-only">{tl`作品数`}</dt>
-            <dd>
-              <span className="font-bold text-base text-foreground tabular-nums">
-                {worksCount}
-              </span>{" "}
-              {props.isSensitive
-                ? tl({ message: "件のR18作品", context: "R18 works count" })
-                : tl({ message: "件の作品", context: "works count" })}
-            </dd>
-          </div>
-          {props.weeklyCount > 0 && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {/* 全年齢と R18 のこのタグのページの切り替え。ヘッダーの切り替えだけだと、タグページでどちらを見ているか分かりにくかった */}
+          <nav
+            aria-label={tl`年齢区分の切り替え`}
+            className="inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5"
+          >
+            <Link
+              to={`/tags/${encodeURIComponent(props.tag)}`}
+              aria-current={props.isSensitive ? undefined : "page"}
+              className={cn(
+                "flex h-8 items-center rounded-full px-3.5 font-bold text-xs transition-colors",
+                props.isSensitive
+                  ? "text-muted-foreground hover:text-foreground"
+                  : "bg-background text-foreground shadow-sm",
+              )}
+            >
+              {tl`全年齢`}
+            </Link>
+            <Link
+              to={`/r/tags/${encodeURIComponent(props.tag)}`}
+              aria-current={props.isSensitive ? "page" : undefined}
+              rel="nofollow"
+              className={cn(
+                "flex h-8 items-center rounded-full px-3.5 font-bold text-xs transition-colors",
+                props.isSensitive
+                  ? "bg-rose-600 text-white shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              R18
+            </Link>
+          </nav>
+          <dl className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
             <div className="flex items-baseline gap-1">
-              <dt>{tl({ message: "今週の新着", context: "New this week" })}</dt>
-              <dd className="font-bold text-base text-foreground tabular-nums">
-                {props.weeklyCount >= TAG_WEEKLY_LIMIT
-                  ? `${TAG_WEEKLY_LIMIT}+`
-                  : props.weeklyCount}
+              <dt className="sr-only">{tl`作品数`}</dt>
+              <dd>
+                <span className="font-bold text-base text-foreground tabular-nums">
+                  {worksCount}
+                </span>{" "}
+                {props.isSensitive
+                  ? tl({ message: "件のR18作品", context: "R18 works count" })
+                  : tl({ message: "件の作品", context: "works count" })}
               </dd>
             </div>
-          )}
-          {props.models[0] && (
-            <div className="flex min-w-0 items-baseline gap-1">
-              <dt className="shrink-0">
-                {tl({ message: "人気のモデル", context: "Popular model" })}
-              </dt>
-              <dd className="min-w-0 truncate font-medium text-foreground">
-                {props.models[0].name}
-              </dd>
-            </div>
-          )}
-        </dl>
+            {props.weeklyCount > 0 && (
+              <div className="flex items-baseline gap-1">
+                <dt>
+                  {tl({ message: "今週の新着", context: "New this week" })}
+                </dt>
+                <dd className="font-bold text-base text-foreground tabular-nums">
+                  {props.weeklyCount >= TAG_WEEKLY_LIMIT
+                    ? `${TAG_WEEKLY_LIMIT}+`
+                    : props.weeklyCount}
+                </dd>
+              </div>
+            )}
+            {props.models[0] && (
+              <div className="flex min-w-0 items-baseline gap-1">
+                <dt className="shrink-0">
+                  {tl({ message: "人気のモデル", context: "Popular model" })}
+                </dt>
+                <dd className="min-w-0 truncate font-medium text-foreground">
+                  {props.models[0].name}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
         {/* 関連タグ（見出しは読み上げだけ。1 行で横にスクロール） */}
         {relatedTags.length > 0 && (
           <section aria-labelledby="related-tags-heading">
