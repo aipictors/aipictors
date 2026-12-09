@@ -153,8 +153,53 @@ function UserModelLicenseConflictNote(props: { model: UserModel }) {
       <p className="pl-5">
         {conflict === "DESCRIPTION_FORBIDS"
           ? t`説明欄には商用・営利の禁止が書かれていますが、Civitai の設定では生成した画像の販売が認められています。`
-          : t`説明欄には商用利用が可能と書かれていますが、Civitai の設定では生成した画像の販売が認められていません。`}
+          : conflict === "DESCRIPTION_RESTRICTS"
+            ? t`説明欄には条件付きの商用利用の制限（編集していない画像は商用不可など）が書かれていますが、Civitai の設定では生成した画像の販売が認められています。下の「作者が説明欄に書いたルール」を確認してください。`
+            : t`説明欄には商用利用が可能と書かれていますが、Civitai の設定では生成した画像の販売が認められていません。`}
       </p>
+    </div>
+  )
+}
+
+/**
+ * 作者が説明欄に書いた利用のルール（原文と日本語訳）。Civitai の許可の設定と違うことがあるので、そのまま見せる
+ */
+function UserModelDescriptionRules(props: {
+  license: NonNullable<UserModel["sourceLicense"]>
+}) {
+  const { t, i18n } = useLingui()
+  const rules = props.license.descriptionRules ?? []
+  if (rules.length === 0) return null
+  const ja = props.license.descriptionRulesJa
+  const showJa =
+    i18n.locale.startsWith("ja") && Array.isArray(ja) && ja.length === rules.length
+  return (
+    <div className="space-y-1.5 rounded-lg border border-dashed px-3 py-2.5">
+      <p className="font-medium">{t`作者が説明欄に書いたルール`}</p>
+      <ul className="space-y-1.5">
+        {rules.map((rule, index) => (
+          <li key={rule} className="flex gap-1.5">
+            <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-foreground/50" />
+            <span className="min-w-0">
+              {showJa ? (
+                <>
+                  <span className="block">{ja[index]}</span>
+                  <span className="block text-[11px] text-muted-foreground" lang="en">
+                    {rule}
+                  </span>
+                </>
+              ) : (
+                <span className="block">{rule}</span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {showJa && (
+        <p className="text-[11px] text-muted-foreground">
+          {t`日本語は自動の翻訳です。正確な内容は原文（英語など）を確認してください`}
+        </p>
+      )}
     </div>
   )
 }
@@ -258,6 +303,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
               </li>
             ))}
           </ul>
+          <UserModelDescriptionRules license={model.sourceLicense} />
           <p className="text-muted-foreground">
             {t`モデルのライセンス（FAIPL や CreativeML Open RAIL++-M など）と、作者が Civitai で設定した条件は別のことがあります。生成した画像をどう扱うかは、どちらも元のページで確認してください。迷ったときは、厳しいほうに合わせると安心です`}
           </p>

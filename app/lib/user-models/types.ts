@@ -124,6 +124,14 @@ export type UserModelSourceLicense = {
   allowDerivatives: boolean | null
   allowNoCredit: boolean | null
   allowDifferentLicense: boolean | null
+  /**
+   * 作者が説明欄に書いた利用のルール（原文）。古い登録には無い
+   */
+  descriptionRules?: string[]
+  /**
+   * descriptionRules の日本語訳（同じ順番）。訳せなかったときは無い
+   */
+  descriptionRulesJa?: string[] | null
 }
 
 /**

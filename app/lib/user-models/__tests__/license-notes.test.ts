@@ -21,6 +21,12 @@ describe("readDescriptionCommercialStance", () => {
     ["Non-commercial use only", "forbidden"],
     ["No commercial use", "forbidden"],
     ["License: NC", "forbidden"],
+    ["Do not sell images made with this model", "forbidden"],
+    [
+      "You cannot use the generated images for commercial use if it's not edited (or just turning it to black and white)",
+      "conditional",
+    ],
+    ["編集していない画像の商用利用は禁止です", "conditional"],
     ["商用利用可", "allowed"],
     ["営利目的での使用OK", "allowed"],
     ["Commercial use allowed", "allowed"],
@@ -90,5 +96,22 @@ describe("requiresCreatorCredit", () => {
       requiresCreatorCredit({ sourceLicense: license({ allowNoCredit: null }) }),
     ).toBe(false)
     expect(requiresCreatorCredit({ sourceLicense: null })).toBe(false)
+  })
+})
+
+describe("説明欄のルール（descriptionRules）も読む", () => {
+  test("説明欄が切れていても、取り出したルールの条件付き制限で注意を出す", () => {
+    expect(
+      detectLicenseConflict({
+        description: "Nova Anime XL is ... Advertising this model to o…",
+        sourceLicense: {
+          ...license(),
+          descriptionRules: [
+            "You cannot use the generated images for commercial use if it's not edited (or just turning it to black and white)",
+            "You can share images without any restriction if you don't monetize it",
+          ],
+        },
+      } as never),
+    ).toBe("DESCRIPTION_RESTRICTS")
   })
 })

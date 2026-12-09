@@ -8,7 +8,11 @@ import type { UserModel } from "~/lib/user-models/types"
 type SourceLicense = NonNullable<UserModel["sourceLicense"]>
 
 /** 説明欄の商用・営利の書き方。禁止・許可のどちらにも読めないときは null */
-export type DescriptionCommercialStance = "forbidden" | "allowed" | null
+export type DescriptionCommercialStance =
+  | "forbidden"
+  | "conditional"
+  | "allowed"
+  | null
 
 const FORBIDDEN_PATTERNS: RegExp[] = [
   // 「営利目的での使用禁止」「商用利用不可」「販売はできません」
@@ -21,6 +25,15 @@ const FORBIDDEN_PATTERNS: RegExp[] = [
   /commercial[^.\n]{0,20}(prohibited|forbidden|not\s+allowed|not\s+permitted)/i,
   /no\s+(sale|selling|resale)/i,
   /\bNC\b/,
+  // 「You cannot use the generated images for commercial use」「Do not sell」「must not be monetized」
+  /(cannot|can't|can not|must not|may not|do not|don't|shall not|not allowed to|prohibited to)\s+(use|sell|monetiz|monetis|be\s+(used|sold|monetiz))[^.\n]{0,60}(commercial|sale|sell|monetiz|monetis|profit)/i,
+  /(cannot|can't|can not|must not|may not|do not|don't)\s+(sell|monetiz|monetis)/i,
+]
+
+// 条件付きの制限（「編集していなければ商用不可」「収益化しないなら自由」など）。禁止の言葉と一緒に出たら conditional
+const CONDITIONAL_PATTERNS: RegExp[] = [
+  /\b(if|unless|without|only if|as long as)\b[^.\n]{0,60}(edit|modif|monetiz|monetis|credit|permission)/i,
+  /(編集|加工|改変|クレジット|許可|収益化)[^。\n]{0,15}(していない|しない|なしで|無しで|なければ|場合)/,
 ]
 
 const ALLOWED_PATTERNS: RegExp[] = [
@@ -37,8 +50,16 @@ export const readDescriptionCommercialStance = (
 ): DescriptionCommercialStance => {
   const text = (description ?? "").trim()
   if (text === "") return null
-  if (FORBIDDEN_PATTERNS.some((pattern) => pattern.test(text))) {
-    return "forbidden"
+  const forbiddenLines = text
+    .split(/\n|(?<=[。.!?])\s+/)
+    .filter((line) => FORBIDDEN_PATTERNS.some((pattern) => pattern.test(line)))
+  if (forbiddenLines.length > 0) {
+    // 禁止の文に条件（編集していなければ、など）が付いていれば条件付き
+    return forbiddenLines.every((line) =>
+      CONDITIONAL_PATTERNS.some((pattern) => pattern.test(line)),
+    )
+      ? "conditional"
+      : "forbidden"
   }
   if (ALLOWED_PATTERNS.some((pattern) => pattern.test(text))) {
     return "allowed"
@@ -54,11 +75,16 @@ export const licenseAllowsImageSale = (
   return license.allowCommercialUse.includes("Image")
 }
 
-export type LicenseConflict = "DESCRIPTION_FORBIDS" | "DESCRIPTION_ALLOWS" | null
+export type LicenseConflict =
+  | "DESCRIPTION_FORBIDS"
+  | "DESCRIPTION_RESTRICTS"
+  | "DESCRIPTION_ALLOWS"
+  | null
 
 /**
  * 説明欄と利用条件（Civitai の許可）が食い違っているか
  * - DESCRIPTION_FORBIDS: 説明欄は商用・営利の禁止、許可は販売可
+ * - DESCRIPTION_RESTRICTS: 説明欄は条件付きの商用の制限（編集していなければ不可など）、許可は販売可
  * - DESCRIPTION_ALLOWS: 説明欄は商用可、許可は販売不可
  */
 export const detectLicenseConflict = (
@@ -66,8 +92,13 @@ export const detectLicenseConflict = (
 ): LicenseConflict => {
   const sale = licenseAllowsImageSale(model.sourceLicense)
   if (sale === null) return null
-  const stance = readDescriptionCommercialStance(model.description)
+  // 説明欄は取り込みのときに切れることがあるので、別に取り出した作者のルールも読む
+  const rules = model.sourceLicense?.descriptionRules ?? []
+  const stance = readDescriptionCommercialStance(
+    [model.description ?? "", ...rules].join("\n"),
+  )
   if (stance === "forbidden" && sale) return "DESCRIPTION_FORBIDS"
+  if (stance === "conditional" && sale) return "DESCRIPTION_RESTRICTS"
   if (stance === "allowed" && !sale) return "DESCRIPTION_ALLOWS"
   return null
 }
