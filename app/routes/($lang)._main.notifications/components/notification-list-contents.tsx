@@ -593,7 +593,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="flex items-center gap-1 font-medium text-muted-foreground text-xs hover:text-foreground"
+            className="flex min-h-6 items-center gap-1 font-medium text-muted-foreground text-xs hover:text-foreground"
           >
             {hasReplied ? (
               <CheckIcon className="size-3.5 text-emerald-500" />
@@ -606,7 +606,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
             type="button"
             disabled={isHiding}
             onClick={() => void onHide()}
-            className="flex items-center gap-1 font-medium text-muted-foreground text-xs hover:text-foreground disabled:opacity-50"
+            className="flex min-h-6 items-center gap-1 font-medium text-muted-foreground text-xs hover:text-foreground disabled:opacity-50"
           >
             <XIcon className="size-3.5" />
             {t`一覧から消す`}

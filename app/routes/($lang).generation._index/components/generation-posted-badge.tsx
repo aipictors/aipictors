@@ -25,7 +25,7 @@ export function GenerationPostedBadge(props: Props) {
       aria-label={label}
       onClick={(event) => event.stopPropagation()}
       className={cn(
-        "absolute bottom-1 left-1 z-10 flex items-center gap-1 rounded-full bg-emerald-600/90 font-medium text-white shadow transition-colors hover:bg-emerald-600",
+        "absolute bottom-1 left-1 z-10 flex min-h-6 min-w-6 items-center justify-center gap-1 rounded-full bg-emerald-600/90 font-medium text-white shadow transition-colors hover:bg-emerald-600",
         props.isCompact ? "p-0.5" : "px-1.5 py-0.5 text-[11px] leading-4",
       )}
     >

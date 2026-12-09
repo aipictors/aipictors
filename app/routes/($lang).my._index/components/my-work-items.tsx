@@ -324,7 +324,7 @@ function SortHeader(props: {
         }
         // アイコンはどの列も文字の左。右寄せの列でも文字の右端が数字の右端に揃う（右に置くと薄いアイコンの幅だけ文字がずれて見える）
         className={cn(
-          "inline-flex items-center gap-0.5 whitespace-nowrap rounded hover:text-foreground",
+          "inline-flex min-h-6 items-center gap-0.5 whitespace-nowrap rounded hover:text-foreground",
           isActive && "text-foreground",
         )}
       >
@@ -498,7 +498,7 @@ export function WorksCards(props: SharedProps) {
             <div className="min-w-0 flex-1 space-y-1">
               <Link
                 to={toPostUrl(work)}
-                className="line-clamp-2 break-all font-medium text-sm leading-snug"
+                className="line-clamp-2 min-h-6 break-all font-medium text-sm leading-snug"
               >
                 {work.title}
               </Link>

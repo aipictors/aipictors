@@ -118,7 +118,7 @@ export function GenerationView(props: Props) {
                 {props.settings}
               </Suspense>
             </ResizablePanelWithMemory>
-            <ResizableHandle withHandle className="mr-3 ml-3" />
+            <ResizableHandle withHandle className="mr-3 ml-3 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
             <ResizablePanelWithMemory
               id="generation-results-column"
               className="flex flex-col gap-y-2 lg:min-w-80"
@@ -155,14 +155,14 @@ export function GenerationView(props: Props) {
           >
             <Suspense fallback={<AppLoadingPage />}>{props.menu}</Suspense>
           </ResizablePanelWithMemory>
-          <ResizableHandle withHandle className="mr-4 ml-4" />
+          <ResizableHandle withHandle className="mr-4 ml-4 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
           <ResizablePanelWithMemory
             id="generation-header-main"
             className="flex flex-col"
           >
             <Suspense fallback={<AppLoadingPage />}>{props.main}</Suspense>
           </ResizablePanelWithMemory>
-          <ResizableHandle withHandle className="mr-4 ml-4" />
+          <ResizableHandle withHandle className="mr-4 ml-4 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
           <ResizablePanelWithMemory
             id="generation-aside-header-aside"
             className="flex flex-col gap-y-2 lg:min-w-80 xl:min-w-80"

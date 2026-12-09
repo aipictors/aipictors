@@ -519,7 +519,7 @@ function WorkGridItem(props: ItemProps) {
       </div>
       <Link
         to={`/posts/${work.id}`}
-        className="mt-1.5 block truncate font-medium text-sm hover:underline"
+        className="mt-1.5 block min-h-6 truncate font-medium text-sm leading-6 hover:underline"
       >
         {work.title}
       </Link>

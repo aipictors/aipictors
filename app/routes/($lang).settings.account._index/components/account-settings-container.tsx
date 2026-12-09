@@ -55,7 +55,7 @@ export function AccountSettingsContainer() {
           asChild
           variant="ghost"
           size="sm"
-          className="h-auto px-0 py-0 font-normal text-muted-foreground text-xs underline underline-offset-2 hover:bg-transparent hover:text-foreground"
+          className="h-auto min-h-6 px-0 py-0 font-normal text-muted-foreground text-xs underline underline-offset-2 hover:bg-transparent hover:text-foreground"
         >
           <Link to="/settings/account/withdrawal">{t`退会`}</Link>
         </Button>

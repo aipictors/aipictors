@@ -556,7 +556,7 @@ function Section(props: {
         {props.action && (
           <Link
             to={props.action.to}
-            className="inline-flex items-center gap-0.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
+            className="inline-flex min-h-6 items-center gap-0.5 text-muted-foreground text-sm transition-colors hover:text-foreground"
           >
             {props.action.label}
             <ChevronRightIcon className="size-4" />

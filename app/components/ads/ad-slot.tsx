@@ -218,7 +218,11 @@ function AdSlotInner(props: Props) {
     >
       <div className="mb-1 flex items-center justify-between text-[10px] text-muted-foreground">
         <span>{t`広告`}</span>
-        <Link to="/plus" className="hover:underline">
+        {/* 押せる高さは 24px、上下の負の余白で行の高さ（広告枠の高さ）は変えない */}
+        <Link
+          to="/plus"
+          className="-my-1.5 inline-flex min-h-6 items-center hover:underline"
+        >
           {t`広告を非表示にする`}
         </Link>
       </div>

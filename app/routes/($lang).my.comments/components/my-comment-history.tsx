@@ -294,7 +294,7 @@ function SentCommentCard(props: { comment: SentComment }) {
           {workHref && (
             <Link
               to={workHref}
-              className="ml-auto font-medium text-foreground hover:underline"
+              className="ml-auto inline-flex min-h-6 items-center font-medium text-foreground hover:underline"
             >
               {t`作品で見る`}
             </Link>
@@ -632,7 +632,7 @@ function CommentAuthor(props: { user: CommentUser; size?: "sm" | "md" }) {
   return props.user?.login ? (
     <Link
       to={`/users/${props.user.login}`}
-      className="inline-flex min-w-0 items-center gap-2 hover:underline"
+      className="inline-flex min-h-6 min-w-0 items-center gap-2 hover:underline"
     >
       {inner}
     </Link>

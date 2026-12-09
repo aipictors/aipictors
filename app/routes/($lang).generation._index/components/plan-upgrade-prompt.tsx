@@ -42,14 +42,13 @@ export function PlanUpgradePrompt({ currentPlan, className }: Props) {
       )}
     >
       <span>{upgradeMessage}</span>
-      <Link to="/plus">
-        <button
-          type="button"
-          className="flex items-center gap-0.5 rounded px-1 py-0.5 text-gray-600 text-xs hover:text-gray-800 hover:underline dark:text-gray-400 dark:hover:text-gray-200"
-        >
-          <Crown className="h-2.5 w-2.5" />
-          UP
-        </button>
+      {/* リンクの中にボタンを入れない。押せる高さは 24px */}
+      <Link
+        to="/plus"
+        className="flex min-h-6 items-center gap-0.5 rounded px-1 text-gray-600 text-xs hover:text-gray-800 hover:underline dark:text-gray-400 dark:hover:text-gray-200"
+      >
+        <Crown className="h-2.5 w-2.5" />
+        UP
       </Link>
     </div>
   )

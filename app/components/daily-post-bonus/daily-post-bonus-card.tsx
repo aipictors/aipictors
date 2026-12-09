@@ -77,7 +77,7 @@ export function DailyPostBonusCard(props: Props) {
       {state === "none" && props.hideLink !== true && (
         <Link
           to="/new/image"
-          className="mt-2 inline-block text-xs font-bold underline"
+          className="mt-2 inline-flex min-h-6 items-center text-xs font-bold underline"
         >
           {t`作品を投稿する`}
         </Link>

@@ -66,7 +66,7 @@ export function GenerationStyleStrip() {
           </span>
           <button
             type="button"
-            className="flex items-center gap-0.5 text-muted-foreground text-xs hover:text-foreground"
+            className="flex min-h-6 items-center gap-0.5 text-muted-foreground text-xs hover:text-foreground"
             onClick={() => setIsOpen(true)}
           >
             {t`もっと見る`}

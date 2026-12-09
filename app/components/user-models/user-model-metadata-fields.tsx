@@ -292,7 +292,7 @@ export function UserModelMetadataFields(props: Props) {
         {!value.thumbnailUrl && value.sampleImageUrls.length === 0 && (
           <button
             type="button"
-            className="text-primary text-xs underline-offset-2 hover:underline"
+            className="inline-flex min-h-6 items-center text-primary text-xs underline-offset-2 hover:underline"
             onClick={() => thumbnailInputRef.current?.click()}
           >
             {t`サムネイルだけを設定する`}

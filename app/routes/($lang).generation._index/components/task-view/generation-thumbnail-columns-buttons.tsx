@@ -86,7 +86,9 @@ function ColumnsSlider(props: ColumnsSliderProps) {
         >
           <SliderPrimitive.Range className="absolute h-full bg-gradient-to-r from-fuchsia-500 to-violet-500" />
         </SliderPrimitive.Track>
+        {/* 小さいバー（PC）のつまみと目盛りは 24px に満たないが、同じ操作を左右の ◀▶（24px 以上）でもできる（WCAG 2.5.8 の「同等の操作」） */}
         <SliderPrimitive.Thumb
+          data-target-equivalent={isLarge ? undefined : "columns-step-buttons"}
           aria-label={props.label}
           aria-valuetext={props.valueText}
           style={{ width: thumbPx, height: thumbPx }}
@@ -114,6 +116,7 @@ function ColumnsSlider(props: ColumnsSliderProps) {
                   : "font-bold text-foreground"
                 : "text-muted-foreground/70 hover:text-foreground",
             )}
+            data-target-equivalent={isLarge ? undefined : "columns-step-buttons"}
             style={{ left: columnStopLeft(value, thumbPx) }}
             title={props.stopTitle(value)}
             aria-pressed={value === props.columns}

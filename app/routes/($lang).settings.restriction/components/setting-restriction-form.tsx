@@ -132,7 +132,7 @@ export function SettingRestrictionForm() {
             <RatingLegend />
             <Link
               to="/help/ratings"
-              className="inline-block text-clear-bright-blue text-xs underline-offset-2 hover:underline"
+              className="inline-flex min-h-6 items-center text-clear-bright-blue text-xs underline-offset-2 hover:underline"
             >
               {t`年齢区分について詳しく`} →
             </Link>

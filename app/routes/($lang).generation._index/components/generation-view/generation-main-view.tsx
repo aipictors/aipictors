@@ -70,7 +70,7 @@ export function GenerationMainView(props: Props) {
                 {props.promptEditor}
               </div>
             </ResizablePanelWithMemory>
-            <ResizableHandle withHandle className="mt-2 mb-2" />
+            <ResizableHandle withHandle className="mt-2 mb-2 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
             <ResizablePanelWithMemory id="generation-negative">
               <div className="h-full flex-1 overflow-hidden">
                 {props.negativePromptEditor}

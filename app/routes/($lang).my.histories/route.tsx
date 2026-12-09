@@ -274,7 +274,7 @@ export default function MyHistories() {
                         {history.workUrl ? (
                           <Link
                             to={history.workUrl}
-                            className="mt-0.5 block truncate font-medium text-sm hover:underline"
+                            className="mt-0.5 block min-h-6 truncate font-medium text-sm leading-6 hover:underline"
                           >
                             {title}
                           </Link>

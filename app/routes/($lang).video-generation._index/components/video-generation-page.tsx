@@ -856,7 +856,7 @@ export function VideoGenerationPage() {
                 </div>
               </div>
             </ResizablePanelWithMemory>
-            <ResizableHandle withHandle className="mx-2" />
+            <ResizableHandle withHandle className="mx-2 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
             <ResizablePanelWithMemory
               id="video-generation-history-column"
               defaultSize={64}
