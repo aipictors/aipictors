@@ -640,9 +640,9 @@ function HomeHeader(props: Props) {
           </div>
         )}
         {/* 言語の切り替え（日本語が読めない人が最初に探す地球のアイコン。ログインの有無に関係なく出す） */}
-        {/* 400px 未満はメニューの下の言語の切り替えを使う（ヘッダーに入りきらない） */}
+        {/* 420px 未満はメニューの下の言語の切り替えを使う（ヘッダーに入りきらない） */}
         {!isSearchFormOpen && (
-          <LocaleSwitcherIconButton className="max-[399px]:hidden" />
+          <LocaleSwitcherIconButton className="max-[419px]:hidden" />
         )}
         {/* お知らせアイコンとプロフィールアイコン */}
         {!isSearchFormOpen &&
