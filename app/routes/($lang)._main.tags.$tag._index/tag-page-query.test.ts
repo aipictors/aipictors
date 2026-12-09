@@ -1,10 +1,12 @@
 import { describe, expect, test } from "bun:test"
 import {
   isTagPageDefaultView,
+  isTagPageNarrowed,
   parseTagPageQuery,
   TAG_PAGE_MAX_PAGE,
   TAG_PAGE_OFFSET_MAX,
   TAG_PAGE_SIZE,
+  toPeriodStartDate,
   toRatings,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
@@ -59,5 +61,40 @@ describe("TAG_PAGE_MAX_PAGE", () => {
   test("上限より後ろのページの URL は最後のページとして読む", () => {
     expect(parse("page=60").page).toBe(TAG_PAGE_MAX_PAGE)
     expect(parse(`page=${TAG_PAGE_MAX_PAGE}`).page).toBe(TAG_PAGE_MAX_PAGE)
+  })
+})
+
+describe("期間・種類の絞り込み", () => {
+  test("period・type を読み、知らない値は全期間・すべてにする", () => {
+    expect(parse("period=week&type=VIDEO")).toMatchObject({
+      period: "week",
+      workType: "VIDEO",
+    })
+    expect(parse("period=year&type=COLUMN")).toMatchObject({
+      period: null,
+      workType: null,
+    })
+  })
+
+  test("絞った一覧は既定の表示ではなく（検索に載せない）、件数の代わりに「もっと見る」にする", () => {
+    expect(isTagPageNarrowed(parse("period=month"))).toBe(true)
+    expect(isTagPageNarrowed(parse("type=NOVEL"))).toBe(true)
+    expect(isTagPageNarrowed(parse("orderBy=DATE_CREATED"))).toBe(false)
+    expect(isTagPageDefaultView(parse("period=week"))).toBe(false)
+    expect(isTagPageDefaultView(parse("type=WORK"))).toBe(false)
+  })
+
+  test("URL に出し、全期間・すべては省く", () => {
+    expect(toTagPageSearch({ period: "week", workType: "NOVEL" })).toBe(
+      "?period=week&type=NOVEL",
+    )
+    expect(toTagPageSearch({ period: null, workType: null })).toBe("")
+  })
+
+  test("期間の始まりは日本時間の日付（時刻を入れると API の使い回しが効かない）", () => {
+    // 2026-12-10 01:00 JST = 2026-12-09 16:00 UTC
+    const now = Date.UTC(2026, 11, 9, 16, 0)
+    expect(toPeriodStartDate("week", now)).toBe("2026-12-03")
+    expect(toPeriodStartDate("month", now)).toBe("2026-11-10")
   })
 })

@@ -844,6 +844,10 @@ msgstr "Om alla bilder påverkas, radera ditt verk"
 msgid "{0} 種"
 msgstr "{0} typer"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "{TAG_WEEKLY_LIMIT}件以上"
+msgstr ""
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "漆黒と金のふちに、角の小さな夜桜の枝と満月"
@@ -1431,6 +1435,11 @@ msgstr "Idollista"
 msgid "シリーズにいいね"
 msgstr "Gilla serien"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Popular this week"
+msgid "今週の人気"
+msgstr ""
+
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "特別な実績"
 msgstr "Särskilda prestationer"
@@ -1944,6 +1953,10 @@ msgstr "Anledning"
 msgctxt "Most liked"
 msgid "人気順"
 msgstr "Mest gillade"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "このタグでよく使われるモデル"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -6299,6 +6312,10 @@ msgstr "Första bildrutan"
 msgid "FLUXモデルは提供を終了しました。ほかのモデルを選んでください。"
 msgstr "FLUX-modellerna är inte längre tillgängliga. Välj en annan modell."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "この1週間に投稿された作品のいいね順"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "リクエストの実績"
@@ -9262,6 +9279,11 @@ msgctxt "Do you want to delete this stamp?"
 msgid "スタンプを削除しますか？"
 msgstr "Vill du ta bort detta klistermärke?"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "This month"
+msgid "今月"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "初月半額キャンペーン中"
 msgstr "Kampanj: halva priset första månaden"
@@ -9774,6 +9796,11 @@ msgstr "Kontrollera din anslutning och försök igen."
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きに戻す"
 msgstr "Flytta till utkast"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "This week"
+msgid "今週"
+msgstr ""
 
 #: app/routes/events.wakiaiai/route.tsx
 msgid "名古屋鉄道太田川駅から1分"
@@ -11077,6 +11104,11 @@ msgstr "Tunn ring"
 msgctxt "prompt-keyword"
 msgid "星"
 msgstr "Stjärna"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "All time"
+msgid "全期間"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ユーザーをミュートしました"
@@ -16387,6 +16419,10 @@ msgstr "{name} med #{0} rekommenderas för dig"
 msgid "ノートパソコン"
 msgstr "Laptop"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "今週いちばん人気の作品は「{weeklyTopTitle}」です。"
+msgstr ""
+
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
 msgstr "När du väljer ett bidrag går belöningen (minus avgiften) till dess skapare. Om du inte väljer ett innan tidsfristen, väljs bidraget med flest gilla-markeringar automatiskt."
@@ -18695,8 +18731,8 @@ msgstr "Klistermärke hittades inte"
 
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
-msgid "{0}件のAIイラスト・画像"
-msgstr "{0} AI-illustrationer & bilder"
+#~ msgid "{0}件のAIイラスト・画像"
+#~ msgstr "{0} AI-illustrationer & bilder"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "開始"
@@ -18718,6 +18754,11 @@ msgstr "Välj foto igen"
 #: app/components/home-footer.tsx
 msgid "サイトについて"
 msgstr "Om oss"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Popular model"
+msgid "人気のモデル"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19001,6 +19042,11 @@ msgstr "Leverans på {0} dagar"
 msgid "（おまけ {0}）"
 msgstr "({0} bonus)"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "works count"
+msgid "件の作品"
+msgstr ""
+
 #: app/components/grid-layout-toggle.tsx
 msgid "元の縦横比のまま並べる"
 msgstr "Ursprungligt bildförhållande"
@@ -19246,6 +19292,7 @@ msgstr "Kvistar med unga löv"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 msgid "期間"
@@ -19350,6 +19397,11 @@ msgstr "från andra månaden {0}/månad"
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "達成済みだけ"
 msgstr "Endast upplåsta"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Images"
+msgid "画像"
+msgstr ""
 
 #: app/routes/($lang).albums._index/route.tsx
 msgctxt "meta"
@@ -19833,6 +19885,11 @@ msgstr "Segmentering"
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "終了日（31 日まで）"
 msgstr "Slutdatum (max 31 dagar)"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Videos"
+msgid "動画"
+msgstr ""
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -21780,6 +21837,7 @@ msgstr "Läser in 3D-tillgångar..."
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-user-list.tsx
 #: app/routes/($lang)._main.rankings.$year.$month.$day._index/components/ranking-user-list.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品数"
 msgstr "Antal verk"
 
@@ -22052,6 +22110,10 @@ msgstr "Rensa filter"
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "キャプション（任意）"
 msgstr "Bildtext (valfritt)"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "「{tagLabel}」のR18 AIイラスト一覧"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "続けて投稿"
@@ -25407,6 +25469,10 @@ msgstr "Skillnaden mellan att tysta och blockera"
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "選択を解除"
 msgstr "Avmarkera"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "「{tagLabel}」のAIイラスト一覧"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "画像を確認中"
@@ -29644,6 +29710,10 @@ msgstr "Gjordes privat"
 msgid "公開"
 msgstr "Offentlig"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "プロンプトを公開している作品では{modelList}がよく使われています。"
+msgstr ""
+
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "登録できるのは {MAX_FOLLOWED_TAGS} 個までです"
@@ -31228,8 +31298,8 @@ msgstr "Tillbaka till inställningar"
 
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
-msgid "{0}件のR18 AIイラスト"
-msgstr "{0} R18 AI-illustrationer"
+#~ msgid "{0}件のR18 AIイラスト"
+#~ msgstr "{0} R18 AI-illustrationer"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
@@ -32250,6 +32320,11 @@ msgstr "Visa för andra"
 msgctxt "server-error"
 msgid "返信先のコメントが見つかりませんでした。"
 msgstr "Kommentaren som du svarade på hittades inte."
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "New this week"
+msgid "今週の新着"
+msgstr ""
 
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "みんながアップロードした LoRA・チェックポイントを、そのまま画像生成に使えます。気に入ったモデルを開いて「このモデルで生成」を押すだけ。"
@@ -36465,6 +36540,11 @@ msgstr "Du saknar {shortageText} gratismynt"
 msgid "コインは画像生成と、クリエイターの応援（推し）に使えます。毎日もらえるフリーコインと、購入するプレミアムコインの 2 種類があります。"
 msgstr "Mynt används för bildgenerering och för att stödja kreatörer. Det finns två sorter: gratismynt som du får varje dag och premiummynt som du köper."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "R18 works count"
+msgid "件のR18作品"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "クリエイターが実績に載せていません"
 msgstr "Kreatören har valt att inte visa detta i sina prestationer"
@@ -39098,6 +39178,7 @@ msgstr "Det gick inte att skicka."
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.novels/components/user-novel-list.tsx
@@ -40218,6 +40299,7 @@ msgstr "Läs noveller"
 msgid "普通の白"
 msgstr "Standardvitt"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "作品の種類"
 msgstr "Verktyper"
@@ -40529,6 +40611,10 @@ msgstr "R18 AI-illustration veckotopplista"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "泣き"
 msgstr "Gråter"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "この1週間に投稿された作品は{weeklyCountText}です。"
+msgstr ""
 
 #. placeholder {0}: text.name(style)
 #: app/components/style-gallery/style-gallery-view.tsx
@@ -42072,6 +42158,7 @@ msgstr "Märken visas inuti servern och tillämpas automatiskt när du går med.
 #: app/components/requests/user-open-request-awards-section.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 #: app/routes/($lang).my.histories/route.tsx
 msgid "{0}件"
@@ -43390,6 +43477,11 @@ msgstr "Supportchatt"
 msgctxt "Age ratings"
 msgid "年齢区分"
 msgstr "Åldersgränser"
+
+#. placeholder {0}: related.label
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "「{tagLabel}」と「{0}」の両方が付いた作品を探す"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"

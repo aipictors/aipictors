@@ -14,11 +14,15 @@ import { TagPageView } from "~/routes/($lang)._main.tags.$tag._index/components/
 import {
   collectCreators,
   collectRelatedTags,
+  fetchTagWeeklyWorks,
   fetchTagWorks,
   fetchTagWorksCount,
+  TAG_WEEKLY_LIMIT,
+  toTagHighlights,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-data"
 import {
   isTagPageDefaultView,
+  isTagPageNarrowed,
   parseTagPageQuery,
   TAG_PAGE_DEFAULT_RATING,
   toRatings,
@@ -51,8 +55,10 @@ export async function loader(props: LoaderFunctionArgs) {
   const query = parseTagPageQuery(url.searchParams)
   const ratings = toRatings(query.rating)
 
-  // 選んだ年齢区分（既定は全年齢だけ）の作品と件数を同時に取る
-  const [generalWorks, generalCount] = await Promise.all([
+  const isNarrowed = isTagPageNarrowed(query)
+
+  // 選んだ年齢区分（既定は全年齢だけ）の作品と件数、1 ページ目は今週の人気も同時に取る
+  const [generalWorks, generalCount, weeklyWorks] = await Promise.all([
     fetchTagWorks({
       tagName,
       page: query.page,
@@ -61,8 +67,15 @@ export async function loader(props: LoaderFunctionArgs) {
       ratings,
       hasPrompt: query.hasPrompt,
       isSensitive: false,
+      period: query.period,
+      workType: query.workType,
     }),
     fetchTagWorksCount(tagName, ratings),
+    query.page === 0 && !isNarrowed
+      ? fetchTagWeeklyWorks({ tagName, ratings, isSensitive: false }).catch(
+          () => [],
+        )
+      : Promise.resolve([]),
   ])
 
   let works = generalWorks
@@ -73,6 +86,7 @@ export async function loader(props: LoaderFunctionArgs) {
   const shouldShowR18 =
     generalWorks.length === 0 &&
     query.page === 0 &&
+    !isNarrowed &&
     (query.rating === "all" ||
       (query.rating === TAG_PAGE_DEFAULT_RATING &&
         (await fetchTagWorksCount(tagName, ["R15"])) === 0))
@@ -141,6 +155,7 @@ export async function loader(props: LoaderFunctionArgs) {
     isR18Fallback,
     relatedTags: isR18Fallback ? [] : collectRelatedTags(works, tagName),
     creators: isR18Fallback ? [] : collectCreators(works),
+    ...toTagHighlights(isR18Fallback ? [] : works, weeklyWorks),
     promptHubPath: findHubTag(tagName, false)
       ? toHubTagPath(tagName, false)
       : null,
@@ -164,8 +179,16 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     ]
   }
 
-  const { tag, enTagName, worksCount, query, relatedTags, isR18Fallback } =
-    props.data
+  const {
+    tag,
+    enTagName,
+    worksCount,
+    query,
+    relatedTags,
+    isR18Fallback,
+    weeklyCount,
+    models,
+  } = props.data
   const enTag = enTagName ? `${enTagName} (${tag})` : tag
   const coverWork = props.data.works[0]
   const lang = toLocaleFromLang(props.params.lang)
@@ -179,6 +202,15 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     .slice(0, 4)
     .map((related) => `#${related.name}`)
     .join(" ")
+  // 今週の新着（数えるのは TAG_WEEKLY_LIMIT 件まで）とよく使われるモデルも説明に入れて、タグごとに中身の違う説明にする
+  const weeklyTextJa =
+    weeklyCount > 0
+      ? `この1週間の新着は${weeklyCount >= TAG_WEEKLY_LIMIT ? `${TAG_WEEKLY_LIMIT}件以上` : `${weeklyCount}件`}。`
+      : ""
+  const modelText = models
+    .slice(0, 2)
+    .map((model) => model.name)
+    .join("・")
   const enRelatedText = describableTags
     .map((related) => createContentText(true).tag(related.name, related.enName))
     .filter((name): name is string => name !== null)
@@ -219,9 +251,9 @@ export const meta: MetaFunction<typeof loader> = (props) => {
               }),
               values: { tag: enTag, count: worksCount.toLocaleString() },
             }),
-      description: `「${tag}」タグのAIイラスト・AI画像を${worksCount.toLocaleString()}件掲載。${
+      description: `「${tag}」タグのAIイラスト・AI画像を${worksCount.toLocaleString()}件掲載。${weeklyTextJa}${
         relatedText ? `${relatedText} など関連タグの作品や、` : ""
-      }プロンプト付きの作品も探せます。AI画像投稿・生成サイト Aipictors（AIピクターズ）`,
+      }${modelText ? `${modelText} などのモデルで作られた` : ""}プロンプト付きの作品も探せます。AI画像投稿・生成サイト Aipictors（AIピクターズ）`,
       enDescription: i18n._(
         enRelatedText
           ? {

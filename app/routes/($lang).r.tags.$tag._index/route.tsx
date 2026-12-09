@@ -10,10 +10,14 @@ import {
   collectCreators,
   collectRelatedTags,
   fetchTagWorks,
+  fetchTagWeeklyWorks,
   fetchTagWorksCount,
+  TAG_WEEKLY_LIMIT,
+  toTagHighlights,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-data"
 import {
   isTagPageDefaultView,
+  isTagPageNarrowed,
   parseTagPageQuery,
   TAG_PAGE_DEFAULT_RATING,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
@@ -49,7 +53,7 @@ export async function loader(props: LoaderFunctionArgs) {
   }
   const ratings: ("R18" | "R18G")[] = ["R18", "R18G"]
 
-  const [works, worksCount] = await Promise.all([
+  const [works, worksCount, weeklyWorks] = await Promise.all([
     fetchTagWorks({
       tagName: decodedTag,
       page: query.page,
@@ -58,8 +62,17 @@ export async function loader(props: LoaderFunctionArgs) {
       ratings,
       hasPrompt: query.hasPrompt,
       isSensitive: true,
+      period: query.period,
+      workType: query.workType,
     }),
     fetchTagWorksCount(decodedTag, ratings),
+    query.page === 0 && !isTagPageNarrowed(query)
+      ? fetchTagWeeklyWorks({
+          tagName: decodedTag,
+          ratings,
+          isSensitive: true,
+        }).catch(() => [])
+      : Promise.resolve([]),
   ])
 
   return {
@@ -75,6 +88,7 @@ export async function loader(props: LoaderFunctionArgs) {
         !/^r-?18g?$/i.test(related.name),
     ),
     creators: collectCreators(works),
+    ...toTagHighlights(works, weeklyWorks),
     promptHubPath: findHubTag(decodedTag, true)
       ? toHubTagPath(decodedTag, true)
       : null,
@@ -130,6 +144,15 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   }
 
   const countText = worksCount.toLocaleString()
+  const { weeklyCount, models } = props.data
+  const weeklyText =
+    weeklyCount > 0
+      ? `この1週間の新着は${weeklyCount >= TAG_WEEKLY_LIMIT ? `${TAG_WEEKLY_LIMIT}件以上` : `${weeklyCount}件`}。`
+      : ""
+  const modelText = models
+    .slice(0, 2)
+    .map((model) => model.name)
+    .join("・")
 
   return createSensitiveMeta(
     META.TAGS,
@@ -139,7 +162,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
         ? `${tag}のR18 AIイラスト・画像（${countText}件）`
         : `${tag}のエロ画像・R18 AIイラスト（${countText}件）`,
       enTitle: `${tag} R18 AI Illustrations (${countText})`,
-      description: `「${tag}」タグのR18 AIイラスト・AIエロ画像を${countText}件掲載（18歳以上の方向け）。人気順・新着順で探せて、プロンプト（呪文）を公開している作品もあります。`,
+      description: `「${tag}」タグのR18 AIイラスト・AIエロ画像を${countText}件掲載（18歳以上の方向け）。${weeklyText}人気順・新着順や期間・種類で探せて、${modelText ? `${modelText} などの` : ""}プロンプト（呪文）を公開している作品もあります。`,
       enDescription: `${countText} adult AI illustrations tagged "${tag}", for people aged 18 and over. Sort by popularity or date and see prompts where they are public.`,
     },
     props.params.lang,

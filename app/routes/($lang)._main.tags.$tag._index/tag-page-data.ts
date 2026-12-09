@@ -2,7 +2,12 @@ import { graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { loaderClient } from "~/lib/loader-client"
-import { TAG_PAGE_SIZE } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import {
+  TAG_PAGE_SIZE,
+  type TagPagePeriod,
+  type TagPageWorkType,
+  toPeriodStartDate,
+} from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
 
 /**
  * タグページの作品の取得（全年齢 /tags/:tag と R18 /r/tags/:tag で共通）
@@ -18,6 +23,8 @@ export async function fetchTagWorks(props: {
   ratings: ("G" | "R15" | "R18" | "R18G")[]
   hasPrompt: boolean
   isSensitive: boolean
+  period?: TagPagePeriod | null
+  workType?: TagPageWorkType | null
 }) {
   const resp = await loaderClient.query({
     query: tagPageWorksQuery,
@@ -31,11 +38,72 @@ export async function fetchTagWorks(props: {
         ratings: props.ratings,
         ...(props.hasPrompt && { hasPrompt: true, isPromptPublic: true }),
         ...(props.isSensitive && { isSensitive: true }),
+        ...(props.period && {
+          createdAtAfter: toPeriodStartDate(props.period),
+        }),
+        ...(props.workType && { workTypes: [props.workType] }),
         isNowCreatedAt: true,
       },
     },
   })
   return resp.data.tagWorks
+}
+
+/** 「今週の人気」の帯に出す件数（今週の新着の数もこの件数まで数える） */
+export const TAG_WEEKLY_LIMIT = 24
+
+/**
+ * この 1 週間に投稿された作品のいいね順（上の帯「今週の人気」と、今週の新着の数）。
+ * 期間で絞った一覧（?period=week）の 1 ページ目と同じ条件なので、API が並べた結果（日付で丸めた条件ごとに数時間）を共有する
+ */
+export async function fetchTagWeeklyWorks(props: {
+  tagName: string
+  ratings: ("G" | "R15" | "R18" | "R18G")[]
+  isSensitive: boolean
+}) {
+  const resp = await loaderClient.query({
+    query: tagPageWeeklyWorksQuery,
+    variables: {
+      offset: 0,
+      limit: TAG_WEEKLY_LIMIT,
+      where: {
+        tagNames: [props.tagName],
+        orderBy: "LIKES_COUNT",
+        sort: "DESC",
+        ratings: props.ratings,
+        ...(props.isSensitive && { isSensitive: true }),
+        createdAtAfter: toPeriodStartDate("week"),
+        isNowCreatedAt: true,
+      },
+    },
+  })
+  return resp.data.tagWorks
+}
+
+/** 作品に付けたモデルが分からない・その他のときの名前（CustomModel、CustomModel(その他) など。数えない） */
+const isUnknownModelName = (name: string) =>
+  /^(?:custommodel|不明|unknown|その他|other)/i.test(name)
+
+/**
+ * 一覧の作品でよく使われているモデル（プロンプトを公開している作品だけ API がモデル名を返す）
+ */
+export const collectModels = (
+  works: { id: string; model?: string | null }[],
+) => {
+  const counts = new Map<string, number>()
+  const seen = new Set<string>()
+  for (const work of works) {
+    if (seen.has(work.id)) continue
+    seen.add(work.id)
+    const name = work.model?.trim()
+    if (!name || isUnknownModelName(name)) continue
+    counts.set(name, (counts.get(name) ?? 0) + 1)
+  }
+  return Array.from(counts.entries())
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([name, count]) => ({ name, count }))
 }
 
 export async function fetchTagWorksCount(
@@ -109,6 +177,21 @@ export const collectCreators = (works: TagWork[]) => {
     .slice(0, 8)
 }
 
+/**
+ * 上の枠の数字・今週の人気・よく使われるモデル（全年齢と R18 のタグページで共通）
+ */
+export const toTagHighlights = (
+  works: { id: string; model?: string | null }[],
+  weeklyWorks: Awaited<ReturnType<typeof fetchTagWeeklyWorks>>,
+) => ({
+  // TAG_WEEKLY_LIMIT 件まで数える（それ以上は「24件以上」）
+  weeklyCount: weeklyWorks.length,
+  weeklyWorks: weeklyWorks
+    .slice(0, 8)
+    .map(({ model: _model, ...work }) => work),
+  models: collectModels([...works, ...weeklyWorks]),
+})
+
 const tagPageWorksQuery = graphql(
   `query TagPageWorks($offset: Int!, $limit: Int!, $where: WorksWhereInput) {
     tagWorks(offset: $offset, limit: $limit, where: $where) {
@@ -116,9 +199,36 @@ const tagPageWorksQuery = graphql(
       tagNames
       enTagNames
       createdAt
+      model
     }
   }`,
   [PhotoAlbumWorkFragment],
+)
+
+const tagPageWeeklyWorksQuery = graphql(
+  `query TagPageWeeklyWorks($offset: Int!, $limit: Int!, $where: WorksWhereInput) {
+    tagWorks(offset: $offset, limit: $limit, where: $where) {
+      id
+      title
+      enTitle
+      titleTranslations { locale text }
+      sourceLocale
+      type
+      rating
+      smallThumbnailImageURL
+      smallThumbnailImageWidth
+      smallThumbnailImageHeight
+      thumbnailImagePosition
+      likesCount
+      createdAt
+      model
+      user {
+        id
+        name
+        iconUrl
+      }
+    }
+  }`,
 )
 
 const tagPageWorksCountQuery = graphql(

@@ -27,13 +27,28 @@ export type TagPageRating = "all" | "G" | "R15"
  */
 export const TAG_PAGE_DEFAULT_RATING: TagPageRating = "G"
 
+/** 投稿された期間（null は全期間） */
+export type TagPagePeriod = "week" | "month"
+
+/** 作品の種類（null はすべて）。WORK は画像（動画も画像の投稿なので含む） */
+export type TagPageWorkType = "WORK" | "VIDEO" | "NOVEL"
+
 export type TagPageQuery = {
   page: number
   orderBy: TagPageOrderBy
   sort: "ASC" | "DESC"
   rating: TagPageRating
   hasPrompt: boolean
+  period: TagPagePeriod | null
+  workType: TagPageWorkType | null
 }
+
+export const TAG_PAGE_PERIOD_DAYS: Record<TagPagePeriod, number> = {
+  week: 7,
+  month: 30,
+}
+
+const TAG_PAGE_WORK_TYPES: TagPageWorkType[] = ["WORK", "VIDEO", "NOVEL"]
 
 const TAG_PAGE_ORDERS: TagPageOrderBy[] = [
   "LIKES_COUNT",
@@ -58,6 +73,8 @@ export function parseTagPageQuery(searchParams: URLSearchParams): TagPageQuery {
       : 0
   const orderByValue = searchParams.get("orderBy")
   const rating = searchParams.get("rating")
+  const period = searchParams.get("period")
+  const workType = searchParams.get("type")
   return {
     page,
     orderBy: isOrderBy(orderByValue) ? orderByValue : "LIKES_COUNT",
@@ -67,7 +84,28 @@ export function parseTagPageQuery(searchParams: URLSearchParams): TagPageQuery {
         ? rating
         : TAG_PAGE_DEFAULT_RATING,
     hasPrompt: searchParams.get("prompt") === "1",
+    period: period === "week" || period === "month" ? period : null,
+    workType: (TAG_PAGE_WORK_TYPES as (string | null)[]).includes(workType)
+      ? (workType as TagPageWorkType)
+      : null,
   }
+}
+
+/**
+ * 期間・種類で絞った一覧か。件数を数えると重い（タグの全作品を読む）ので、絞った一覧は件数を出さず、
+ * 番号のページ送りの代わりに「もっと見る」だけにする
+ */
+export const isTagPageNarrowed = (query: TagPageQuery) =>
+  query.period !== null || query.workType !== null
+
+/**
+ * 期間の始まりの日（日本時間の日付 YYYY-MM-DD）。
+ * API は並べた結果を条件ごとに数時間使い回すので、時刻まで入れると毎回別の条件になって使い回せない。日付で丸める
+ */
+export function toPeriodStartDate(period: TagPagePeriod, now = Date.now()) {
+  const jst = new Date(now + 9 * 60 * 60 * 1000)
+  jst.setUTCDate(jst.getUTCDate() - TAG_PAGE_PERIOD_DAYS[period])
+  return jst.toISOString().slice(0, 10)
 }
 
 /**
@@ -79,7 +117,8 @@ export const isTagPageDefaultView = (query: TagPageQuery) =>
   query.orderBy === "LIKES_COUNT" &&
   query.sort === "DESC" &&
   query.rating === TAG_PAGE_DEFAULT_RATING &&
-  !query.hasPrompt
+  !query.hasPrompt &&
+  !isTagPageNarrowed(query)
 
 export function toRatings(
   rating: TagPageRating,
@@ -102,6 +141,8 @@ export function toTagPageSearch(query: Partial<TagPageQuery>): string {
     params.set("rating", query.rating)
   }
   if (query.hasPrompt) params.set("prompt", "1")
+  if (query.period) params.set("period", query.period)
+  if (query.workType) params.set("type", query.workType)
   if (query.page && query.page > 0) params.set("page", String(query.page))
   const search = params.toString()
   return search ? `?${search}` : ""
