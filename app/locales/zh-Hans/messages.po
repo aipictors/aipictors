@@ -38504,7 +38504,7 @@ msgstr "相关页面"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
-msgstr ""
+msgstr "全部移除"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42617,7 +42617,7 @@ msgstr "放置人偶并摆好姿势，转动相机决定构图。"
 #. placeholder {0}: filter.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{0}」の絞り込みを外す"
-msgstr ""
+msgstr "移除筛选 “{0}”"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts

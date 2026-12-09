@@ -38506,7 +38506,7 @@ msgstr "Pagine utili"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
-msgstr ""
+msgstr "Rimuovi tutto"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42619,7 +42619,7 @@ msgstr "Posiziona e metti in posa i manichini, poi ruota la fotocamera per inqua
 #. placeholder {0}: filter.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{0}」の絞り込みを外す"
-msgstr ""
+msgstr "Rimuovi filtro: {0}"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts

@@ -38505,7 +38505,7 @@ msgstr "Trang chi tiết"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
-msgstr ""
+msgstr "Bỏ chọn tất cả"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42618,7 +42618,7 @@ msgstr "Đặt hình nhân, tạo dáng và xoay camera để căn chỉnh khung
 #. placeholder {0}: filter.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{0}」の絞り込みを外す"
-msgstr ""
+msgstr "Bỏ lọc “{0}”"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts

@@ -38503,7 +38503,7 @@ msgstr "자세한 안내 페이지"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
-msgstr ""
+msgstr "모두 해제"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42616,7 +42616,7 @@ msgstr "인형을 놓고 포즈를 준 뒤, 카메라를 돌려 구도를 정해
 #. placeholder {0}: filter.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{0}」の絞り込みを外す"
-msgstr ""
+msgstr "‘{0}’ 필터 해제"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts

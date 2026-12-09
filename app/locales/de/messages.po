@@ -38504,7 +38504,7 @@ msgstr "Hilfreiche Seiten"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
-msgstr ""
+msgstr "Alle abwählen"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42617,7 +42617,7 @@ msgstr "Platziere und posiere Figuren, bewege dann die Kamera für den perfekten
 #. placeholder {0}: filter.label
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{0}」の絞り込みを外す"
-msgstr ""
+msgstr "Filter „{0}“ entfernen"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
