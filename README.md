@@ -117,7 +117,7 @@ flowchart LR
 | `app/locales/` | Lingui catalogs for 16 languages. Japanese is the source; new strings are machine-translated by CI |
 | `app/graphql-env.d.ts` | Generated from `schema.graphql` — never edit by hand |
 | `functions/[[path]].ts` | Request entry: caching, critical CSS, API bindings |
-| `worker-entry.ts` | The Worker itself (cache purge, cron jobs) |
+| `worker-entry.ts` | The Worker itself (cache purge, hourly IndexNow submission) |
 | `public/` | Files served as-is (Pictor-chan lives in `public/images/pictor-chan/` and `public/images/help-manga/`) |
 | `docs/` | Design notes and specs ([index](docs/README.md), in Japanese) |
 
