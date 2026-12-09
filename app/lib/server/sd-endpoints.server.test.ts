@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { mergeSdEndpoints } from "./sd-endpoints.server"
+import { mergeSdEndpoints, parseExtraEndpoints } from "./sd-endpoints.server"
 
 const FREE = "https://free-8000.proxy.runpod.net"
 const PAID = "https://paid-8000.proxy.runpod.net"
@@ -74,5 +74,32 @@ describe("mergeSdEndpoints", () => {
         fifth: FIFTH,
       }),
     ).toEqual([FREE, PAID, NIGHT, FOURTH, FIFTH])
+  })
+
+  test("台数の自動調整の 6 台目から先も数える", () => {
+    const SIXTH = "https://sixth-8000.proxy.runpod.net"
+    expect(
+      mergeSdEndpoints([FREE, PAID], {
+        night: NIGHT,
+        free: null,
+        extra: [SIXTH],
+      }),
+    ).toEqual([FREE, PAID, NIGHT, SIXTH])
+  })
+})
+
+describe("parseExtraEndpoints", () => {
+  test("RunPod の URL だけ通す", () => {
+    expect(
+      parseExtraEndpoints(
+        JSON.stringify([
+          "https://abc123-8000.proxy.runpod.net/",
+          "https://evil.example/",
+          3,
+        ]),
+      ),
+    ).toEqual(["https://abc123-8000.proxy.runpod.net"])
+    expect(parseExtraEndpoints(null)).toEqual([])
+    expect(parseExtraEndpoints("{")).toEqual([])
   })
 })
