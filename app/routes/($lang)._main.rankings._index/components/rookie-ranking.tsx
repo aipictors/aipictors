@@ -76,7 +76,7 @@ type Props = {
 }
 
 /**
- * ルーキーランキング: 新しいクリエイターと、まだ通常のランキングに入ったことがないクリエイターだけの毎日のランキング
+ * ルーキーランキング: 初めて作品を投稿してから ROOKIE_DAYS 日以内のクリエイターだけの毎日のランキング（対象は aipictors-cron の cron-update-ranking が決める）
  */
 export function RookieRanking(props: Props) {
   const { t: tl, i18n } = useLingui()
@@ -102,7 +102,7 @@ export function RookieRanking(props: Props) {
                   : tl`ルーキーランキング`}
               </h1>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                {tl`登録から${ROOKIE_DAYS}日以内のクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。`}
+                {tl`初めて作品を投稿してから${ROOKIE_DAYS}日以内のクリエイターの作品だけで競う、毎日のランキングです。前日のいいね数で、1人1作品まで選ばれます。`}
               </p>
             </div>
           </div>
