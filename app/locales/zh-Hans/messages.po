@@ -5497,6 +5497,10 @@ msgstr "发布后再输入 URL。"
 msgid "設定を削除する"
 msgstr "删除设置"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "全年齢の作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインは生成できた枚数の分だけ使われます。「生成失敗」の履歴には「0でリトライ」ボタンがあり、コインを使わずに同じ条件で作り直せます（参照画像付きの一部の履歴を除く）。コインの出入りは 設定 → コイン の利用履歴で確かめられます。履歴と合わないときは、チャットサポートか Discord で知らせてください。"
 msgstr "只有实际生成成功的图片才会消耗金币。记录中失败的条目有“0 金币重试”按钮，可以用相同设置免费重新生成（部分带参考图片的条目除外）。可在“设置 → 金币”中查看金币收支。如有不符，请通过聊天客服或 Discord 告诉我们。"

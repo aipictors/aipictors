@@ -5497,6 +5497,10 @@ msgstr "에서 게시한 뒤 URL을 입력해 주세요."
 msgid "設定を削除する"
 msgstr "설정 삭제"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "全年齢の作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインは生成できた枚数の分だけ使われます。「生成失敗」の履歴には「0でリトライ」ボタンがあり、コインを使わずに同じ条件で作り直せます（参照画像付きの一部の履歴を除く）。コインの出入りは 設定 → コイン の利用履歴で確かめられます。履歴と合わないときは、チャットサポートか Discord で知らせてください。"
 msgstr "코인은 실제로 생성된 장수만큼만 사용돼요. ‘생성 실패’ 기록에는 같은 조건으로 코인 없이 다시 생성하는 ‘0코인으로 재시도’ 버튼이 있어요 (참조 이미지가 있는 일부 기록 제외). 코인 사용 내역은 설정 → 코인에서 확인할 수 있어요. 내역이 맞지 않으면 채팅 지원이나 Discord로 알려 주세요."

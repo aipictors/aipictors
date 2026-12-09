@@ -5497,6 +5497,10 @@ msgstr "först, och ange sedan URL:en."
 msgid "設定を削除する"
 msgstr "Ta bort inställningar"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "全年齢の作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインは生成できた枚数の分だけ使われます。「生成失敗」の履歴には「0でリトライ」ボタンがあり、コインを使わずに同じ条件で作り直せます（参照画像付きの一部の履歴を除く）。コインの出入りは 設定 → コイン の利用履歴で確かめられます。履歴と合わないときは、チャットサポートか Discord で知らせてください。"
 msgstr "Mynt används bara för bilder som faktiskt genererades. Misslyckade poster i din historik har knappen ”Försök igen för 0” som genererar om med samma inställningar gratis (förutom vissa poster med referensbilder). Kontrollera myntaktiviteten under Inställningar → Mynt. Om det inte stämmer, meddela oss via chattsupport eller Discord."

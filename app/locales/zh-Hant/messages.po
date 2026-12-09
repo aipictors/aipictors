@@ -5497,6 +5497,10 @@ msgstr "發布後再填入 URL。"
 msgid "設定を削除する"
 msgstr "刪除設定"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "全年齢の作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインは生成できた枚数の分だけ使われます。「生成失敗」の履歴には「0でリトライ」ボタンがあり、コインを使わずに同じ条件で作り直せます（参照画像付きの一部の履歴を除く）。コインの出入りは 設定 → コイン の利用履歴で確かめられます。履歴と合わないときは、チャットサポートか Discord で知らせてください。"
 msgstr "金幣只會依實際生成成功的張數消耗。「生成失敗」的紀錄中有「以 0 重試」按鈕，可在不消耗金幣的情況下以相同條件重新生成（部分附參考圖片的紀錄除外）。金幣的收支可在 設定 → 金幣 的使用紀錄中確認。若與紀錄不符，請透過聊天客服或 Discord 告訴我們。"

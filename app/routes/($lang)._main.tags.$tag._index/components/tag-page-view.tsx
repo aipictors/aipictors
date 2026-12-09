@@ -581,7 +581,8 @@ export function TagPageView(props: Props) {
               R18
             </Link>
           </nav>
-          <dl className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
+          {/* 切り替えの横に並べる（スマホで切り替えだけの行ができて一覧が下がっていた） */}
+          <dl className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
             <div className="flex items-baseline gap-1">
               <dt className="sr-only">{tl`作品数`}</dt>
               <dd>
@@ -831,6 +832,15 @@ export function TagPageView(props: Props) {
               </Link>
             </Button>
           )}
+          {/* R18 に作品がないタグは、全年齢のこのタグへ戻れるように */}
+          {props.isSensitive &&
+            !(query.hasPrompt || isRatingFiltered || isNarrowed) && (
+              <Button asChild variant="outline" className="rounded-full">
+                <Link to={`/tags/${encodeURIComponent(props.tag)}`}>
+                  {tl`全年齢の作品を見る`}
+                </Link>
+              </Button>
+            )}
         </div>
       )}
 
