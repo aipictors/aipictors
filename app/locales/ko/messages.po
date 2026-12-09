@@ -564,7 +564,7 @@ msgstr "플랜 해지"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タイトル・説明から探す（{0}件）"
-msgstr ""
+msgstr "제목 및 설명에서 찾기({0}건)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
@@ -7560,7 +7560,7 @@ msgstr "한 번에 4장씩 생성하도록 설정했습니다."
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "絞り込みを解除して探す"
-msgstr ""
+msgstr "필터 해제하고 찾기"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
@@ -11128,7 +11128,7 @@ msgstr "접수 중…"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の日付"
-msgstr ""
+msgstr "예약 게시 날짜"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17045,7 +17045,7 @@ msgstr "최근 업데이트순"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タグ「{query}」で探す（{0}件）"
-msgstr ""
+msgstr "태그 ‘{query}’로 찾기({0}건)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -22998,7 +22998,7 @@ msgstr "프리미엄 코인 구매"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」の作品は見つかりませんでした"
-msgstr ""
+msgstr "‘{query}’에 해당하는 작품을 찾을 수 없습니다"
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
@@ -34135,7 +34135,7 @@ msgstr "추첨은 1회씩 독립적으로 서버에서 진행해요. 표시된 �
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "別の言葉で検索"
-msgstr ""
+msgstr "다른 단어로 검색"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -37022,7 +37022,7 @@ msgstr "성운이 흐르는 테두리에, 모서리의 행성과 작은 백금 �
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
-msgstr ""
+msgstr "‘{query}’로 이미지 생성하기"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
@@ -39416,7 +39416,7 @@ msgstr "이 작품의 프롬프트를 넣었어요. ‘생성하기’를 누르
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の時刻"
-msgstr ""
+msgstr "예약 게시 시간"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43580,7 +43580,7 @@ msgstr "다크"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
-msgstr ""
+msgstr "검색어를 짧게 하거나 다른 표현으로 바꾸면 검색 결과가 나올 수 있습니다."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"

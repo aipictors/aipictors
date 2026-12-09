@@ -564,7 +564,7 @@ msgstr "Annuler l'offre"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タイトル・説明から探す（{0}件）"
-msgstr ""
+msgstr "Rechercher dans les titres et descriptions ({0})"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
@@ -7561,7 +7561,7 @@ msgstr "Réglé sur 4 images par génération."
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "絞り込みを解除して探す"
-msgstr ""
+msgstr "Effacer les filtres et rechercher"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
@@ -11129,7 +11129,7 @@ msgstr "Envoi en cours…"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の日付"
-msgstr ""
+msgstr "Date de publication programmée"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17047,7 +17047,7 @@ msgstr "Récemment mis à jour"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タグ「{query}」で探す（{0}件）"
-msgstr ""
+msgstr "Rechercher le tag « {query} » ({0})"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -23000,7 +23000,7 @@ msgstr "Achat de pièces premium"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」の作品は見つかりませんでした"
-msgstr ""
+msgstr "Aucune œuvre trouvée pour « {query} »"
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
@@ -34137,7 +34137,7 @@ msgstr "Chaque tirage est effectué indépendamment sur le serveur. Les taux aff
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "別の言葉で検索"
-msgstr ""
+msgstr "Rechercher avec d'autres mots"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -37024,7 +37024,7 @@ msgstr "Bordure de nébuleuse fluide avec une planète dans le coin et une petit
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
-msgstr ""
+msgstr "Générer une image pour « {query} »"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
@@ -39418,7 +39418,7 @@ msgstr "Le prompt de cette œuvre a été ajouté. Appuyez sur « Générer » p
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の時刻"
-msgstr ""
+msgstr "Heure de publication programmée"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43582,7 +43582,7 @@ msgstr "Sombre"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
-msgstr ""
+msgstr "Essayez de raccourcir les mots, de changer l'orthographe ou d'utiliser une autre formulation pour obtenir des résultats."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"

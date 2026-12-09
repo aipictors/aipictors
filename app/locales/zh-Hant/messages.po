@@ -564,7 +564,7 @@ msgstr "取消方案"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タイトル・説明から探す（{0}件）"
-msgstr ""
+msgstr "從標題與說明中搜尋（{0} 件）"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
@@ -7560,7 +7560,7 @@ msgstr "已設定為每次生成 4 張。"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "絞り込みを解除して探す"
-msgstr ""
+msgstr "清除篩選條件後搜尋"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
@@ -11128,7 +11128,7 @@ msgstr "受理中…"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の日付"
-msgstr ""
+msgstr "預約發布日期"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17045,7 +17045,7 @@ msgstr "最近更新"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タグ「{query}」で探す（{0}件）"
-msgstr ""
+msgstr "以標籤「{query}」搜尋（{0} 件）"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -22999,7 +22999,7 @@ msgstr "購買進階金幣"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」の作品は見つかりませんでした"
-msgstr ""
+msgstr "找不到「{query}」的相關作品"
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
@@ -34136,7 +34136,7 @@ msgstr "每次抽獎皆為獨立進行，並由伺服器處理。顯示的機率
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "別の言葉で検索"
-msgstr ""
+msgstr "使用其他關鍵字搜尋"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -37023,7 +37023,7 @@ msgstr "流動星雲邊緣，角落的行星與小巧的白金王冠"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
-msgstr ""
+msgstr "使用「{query}」生成圖片"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
@@ -39417,7 +39417,7 @@ msgstr "已填入此作品的提示詞。按下「生成」即可生成（也可
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の時刻"
-msgstr ""
+msgstr "預約發布時間"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43581,7 +43581,7 @@ msgstr "深色"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
-msgstr ""
+msgstr "嘗試縮短關鍵字、更改拼法或換個說法，也許就能找到結果。"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"

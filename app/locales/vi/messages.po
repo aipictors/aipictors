@@ -564,7 +564,7 @@ msgstr "Hủy gói đăng ký"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タイトル・説明から探す（{0}件）"
-msgstr ""
+msgstr "Tìm kiếm theo tiêu đề và mô tả ({0} tác phẩm)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
@@ -7561,7 +7561,7 @@ msgstr "Đã đặt tạo 4 ảnh mỗi lần."
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "絞り込みを解除して探す"
-msgstr ""
+msgstr "Xóa bộ lọc và tìm kiếm"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
@@ -11129,7 +11129,7 @@ msgstr "Đang tiếp nhận…"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の日付"
-msgstr ""
+msgstr "Ngày đăng hẹn trước"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17047,7 +17047,7 @@ msgstr "Cập nhật mới nhất"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タグ「{query}」で探す（{0}件）"
-msgstr ""
+msgstr "Tìm kiếm thẻ \"{query}\" ({0} tác phẩm)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -23000,7 +23000,7 @@ msgstr "Đã mua xu premium"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」の作品は見つかりませんでした"
-msgstr ""
+msgstr "Không tìm thấy tác phẩm nào cho \"{query}\""
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
@@ -34137,7 +34137,7 @@ msgstr "Mỗi lần quay đều độc lập và thực hiện trên máy chủ.
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "別の言葉で検索"
-msgstr ""
+msgstr "Tìm kiếm bằng từ khóa khác"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -37024,7 +37024,7 @@ msgstr "Viền tinh vân đang chảy với một hành tinh ở góc và vươn
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
-msgstr ""
+msgstr "Tạo ảnh từ \"{query}\""
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
@@ -39418,7 +39418,7 @@ msgstr "Đã thêm prompt của tác phẩm này. Nhấn \"Tạo\" để tạo �
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の時刻"
-msgstr ""
+msgstr "Giờ đăng hẹn trước"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43582,7 +43582,7 @@ msgstr "Tối"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
-msgstr ""
+msgstr "Bạn có thể tìm thấy kết quả nếu rút ngắn từ khóa, thay đổi cách viết hoặc sử dụng từ ngữ khác."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"

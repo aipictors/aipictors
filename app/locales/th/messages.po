@@ -564,7 +564,7 @@ msgstr "ยกเลิกแพ็กเกจ"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タイトル・説明から探す（{0}件）"
-msgstr ""
+msgstr "ค้นหาจากชื่อเรื่องและคำอธิบาย ({0} รายการ)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
@@ -7561,7 +7561,7 @@ msgstr "ตั้งค่าให้สร้างครั้งละ 4 ร
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "絞り込みを解除して探す"
-msgstr ""
+msgstr "ล้างตัวกรองแล้วลองใหม่"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
@@ -11129,7 +11129,7 @@ msgstr "กำลังรับคำขอ…"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の日付"
-msgstr ""
+msgstr "วันที่โพสต์ล่วงหน้า"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17047,7 +17047,7 @@ msgstr "อัปเดตล่าสุด"
 #. placeholder {0}: otherMode.count.toLocaleString()
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "タグ「{query}」で探す（{0}件）"
-msgstr ""
+msgstr "ค้นหาแท็ก \"{query}\" ({0} รายการ)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -23001,7 +23001,7 @@ msgstr "ซื้อเหรียญพรีเมียม"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」の作品は見つかりませんでした"
-msgstr ""
+msgstr "ไม่พบผลงานสำหรับ \"{query}\""
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
@@ -34138,7 +34138,7 @@ msgstr "การสุ่มแต่ละครั้งเป็นอิส
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "別の言葉で検索"
-msgstr ""
+msgstr "ค้นหาด้วยคำอื่น"
 
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
@@ -37025,7 +37025,7 @@ msgstr "ขอบเนบิวลาที่ไหลลื่น พร้�
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
-msgstr ""
+msgstr "สร้างรูปภาพจาก \"{query}\""
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
@@ -39419,7 +39419,7 @@ msgstr "ใส่พรอมต์ของผลงานนี้แล้ว
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
 msgid "予約投稿の時刻"
-msgstr ""
+msgstr "เวลาโพสต์ล่วงหน้า"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43583,7 +43583,7 @@ msgstr "มืด"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
-msgstr ""
+msgstr "ลองใช้คำที่สั้นลง เปลี่ยนการสะกด หรือใช้คำอื่นในการค้นหาดูอีกครั้ง"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"
