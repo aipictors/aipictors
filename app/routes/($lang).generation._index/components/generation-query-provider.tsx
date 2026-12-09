@@ -4,6 +4,7 @@ import { startTransition, useContext, useEffect, useMemo, useRef } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { useFocusTimeout } from "~/hooks/use-focus-timeout"
 import { useIsWaitingForViewer } from "~/hooks/use-is-waiting-for-viewer"
+import { toStableViewerValue } from "~/routes/($lang).generation._index/components/stable-viewer-value"
 import {
   ControlNetCategoryContextFragment,
   CurrentPassContextFragment,
@@ -54,25 +55,55 @@ export function GenerationQueryProvider(props: Props) {
     fetchPolicy: "cache-and-network",
   })
 
-  const currentPass = readFragment(
-    CurrentPassContextFragment,
-    currentPassQueryResult?.viewer?.currentPass,
-  )
+  // 別の問い合わせのエラーで viewer が一瞬 null になっても、プランを「無料」に戻さない
+  const isViewerPresent =
+    !authContext.isNotLoggedIn && currentPassQueryResult?.viewer != null
+  const stableViewerRef = useRef<{
+    currentPass: ResultOf<typeof CurrentPassContextFragment> | null
+    user: ResultOf<typeof ImageGenerationUserContextFragment> | null
+    liteDayTrial: ResultOf<typeof LiteDayTrialContextFragment> | null
+  }>({ currentPass: null, user: null, liteDayTrial: null })
+  if (authContext.isNotLoggedIn) {
+    stableViewerRef.current = {
+      currentPass: null,
+      user: null,
+      liteDayTrial: null,
+    }
+  }
+
+  const currentPass = toStableViewerValue({
+    latest: readFragment(
+      CurrentPassContextFragment,
+      currentPassQueryResult?.viewer?.currentPass,
+    ),
+    isViewerPresent,
+    previous: stableViewerRef.current.currentPass,
+  })
 
   const engineStatus = readFragment(
     ImageGenerationEngineStatusContextFragment,
     statusQueryResult?.imageGenerationEngineStatus,
   )
 
-  const user = readFragment(
-    ImageGenerationUserContextFragment,
-    currentPassQueryResult?.viewer?.user,
-  )
+  const user = toStableViewerValue({
+    latest: readFragment(
+      ImageGenerationUserContextFragment,
+      currentPassQueryResult?.viewer?.user,
+    ),
+    isViewerPresent,
+    previous: stableViewerRef.current.user,
+  })
 
-  const liteDayTrial = readFragment(
-    LiteDayTrialContextFragment,
-    currentPassQueryResult?.viewer?.liteDayTrial,
-  )
+  const liteDayTrial = toStableViewerValue({
+    latest: readFragment(
+      LiteDayTrialContextFragment,
+      currentPassQueryResult?.viewer?.liteDayTrial,
+    ),
+    isViewerPresent,
+    previous: stableViewerRef.current.liteDayTrial,
+  })
+
+  stableViewerRef.current = { currentPass, user, liteDayTrial }
 
   const userStatus = readFragment(
     ImageGenerationUserStatusContextFragment,
