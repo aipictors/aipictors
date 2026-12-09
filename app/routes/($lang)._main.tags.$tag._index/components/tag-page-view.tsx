@@ -438,7 +438,8 @@ export function TagPageView(props: Props) {
             alt=""
             aria-hidden
             decoding="async"
-            className="pointer-events-none absolute inset-0 size-full scale-110 object-cover opacity-25 blur-2xl"
+            // スマホでは出さない（今週の人気の帯で一覧が画面の下に移り、この飾りが LCP になっていた）
+            className="pointer-events-none absolute inset-0 hidden size-full scale-110 object-cover opacity-25 blur-2xl md:block"
           />
         )}
         <div className="relative flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center md:gap-6 md:p-6">
@@ -632,7 +633,7 @@ export function TagPageView(props: Props) {
                   >
                     <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
                       <img
-                        // 一覧の画像より小さい帯なので優先しない（一覧の画像を先に読む）
+                        // スマホでは帯が一覧より上で最初に見える画像（LCP）になるので、先頭の数枚は遅らせずに読む
                         src={toResizedImageUrl(
                           work.smallThumbnailImageURL,
                           240,
@@ -640,7 +641,8 @@ export function TagPageView(props: Props) {
                         alt={title}
                         width={work.smallThumbnailImageWidth}
                         height={work.smallThumbnailImageHeight}
-                        loading="lazy"
+                        loading={index < 4 ? "eager" : "lazy"}
+                        fetchPriority={index < 2 ? "high" : undefined}
                         decoding="async"
                         className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
                       />
