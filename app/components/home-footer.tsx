@@ -236,7 +236,7 @@ export function HomeFooter(): React.ReactNode {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground text-sm">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground text-sm [&>a]:inline-flex [&>a]:min-h-6 [&>a]:items-center">
               <Link className="hover:text-foreground" to="/terms">
                 {t({ message: `利用規約`, context: "Terms of Use" })}
               </Link>

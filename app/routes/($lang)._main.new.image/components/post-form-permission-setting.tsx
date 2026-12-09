@@ -42,7 +42,10 @@ export function PostFormPermissionSetting(props: Props) {
             id="tag-editable"
             checked={!isTagEditableChecked}
           />
-          <label className="text-sm" htmlFor="tag-editable">
+          <label
+            className="inline-flex min-h-6 items-center text-sm"
+            htmlFor="tag-editable"
+          >
             {t`タグの編集を許可しない`}
           </label>
         </div>
@@ -55,7 +58,10 @@ export function PostFormPermissionSetting(props: Props) {
             id="comments-editable"
             checked={!isCommentsEditableChecked}
           />
-          <label className="text-sm" htmlFor="comments-editable">
+          <label
+            className="inline-flex min-h-6 items-center text-sm"
+            htmlFor="comments-editable"
+          >
             {t`コメントを許可しない`}
           </label>
         </div>

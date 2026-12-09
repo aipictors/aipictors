@@ -45,7 +45,10 @@ export function PostFormItemTheme(props: Props) {
             id="theme"
             checked={props.isChecked}
           />
-          <label className="text-sm" htmlFor="theme">
+          <label
+            className="inline-flex min-h-6 items-center text-sm"
+            htmlFor="theme"
+          >
             {t`お題「${matchingTitles.join(", ")}」に参加する`}
           </label>
         </div>
