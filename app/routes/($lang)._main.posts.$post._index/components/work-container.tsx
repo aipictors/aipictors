@@ -525,7 +525,7 @@ export function WorkContainer(props: Props) {
                   </h2>
                   <Link
                     to={`/tags/${encodeURIComponent(randomTag)}`}
-                    className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
+                    className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
                   >
                     {tl`すべて見る`}
                     <ChevronRightIcon className="size-4" />

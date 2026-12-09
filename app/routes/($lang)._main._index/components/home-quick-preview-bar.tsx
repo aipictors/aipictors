@@ -127,7 +127,7 @@ export function HomeQuickPreviewBar(props: Props) {
   const cardClass =
     "min-w-0 rounded-xl border bg-card px-2.5 py-2 shadow-sm md:px-3"
   const headLinkClass =
-    "group inline-flex min-w-0 items-center gap-1 font-semibold text-xs hover:text-foreground"
+    "group inline-flex min-h-6 min-w-0 items-center gap-1 font-semibold text-xs hover:text-foreground"
 
   return (
     <div data-home-notice-bar="" className="grid grid-cols-2 gap-2">

@@ -176,7 +176,7 @@ export function HelpFaqItem(props: {
       {section && (
         <Link
           to={helpSectionPath(section)}
-          className="mt-2 inline-flex items-center gap-1 text-orange-600 text-xs hover:underline dark:text-orange-300"
+          className="mt-2 inline-flex min-h-6 items-center gap-1 text-orange-600 text-xs hover:underline dark:text-orange-300"
         >
           {section.emoji} {tl`${sectionTitle} の章を読む`}
           <ChevronRightIcon aria-hidden className="size-3" />

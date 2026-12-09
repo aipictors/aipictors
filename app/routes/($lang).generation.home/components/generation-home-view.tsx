@@ -468,7 +468,7 @@ export function GenerationHomeView(props: Props) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={tl`作品を見る`}
-                  className="shrink-0 rounded p-0.5 text-muted-foreground hover:text-foreground"
+                  className="-my-1.5 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded text-muted-foreground hover:text-foreground"
                 >
                   <ExternalLinkIcon className="size-3.5" />
                 </Link>

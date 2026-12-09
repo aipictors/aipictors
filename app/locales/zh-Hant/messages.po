@@ -561,6 +561,11 @@ msgstr "功能"
 msgid "サブスクをキャンセルする"
 msgstr "取消方案"
 
+#. placeholder {0}: otherMode.count.toLocaleString()
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "タイトル・説明から探す（{0}件）"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
 msgstr "年齡分級（全年齡、R-15、R-18、R-18G）指南"
@@ -7553,6 +7558,10 @@ msgstr "請指定 {customGenerationSizeMin}～{customGenerationSizeMax} 範圍�
 msgid "1回の生成で4枚まとめて作る設定にしました。"
 msgstr "已設定為每次生成 4 張。"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "絞り込みを解除して探す"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
 msgstr "逆光"
@@ -9274,6 +9283,7 @@ msgid "R18 のページだけに、別のヘッダー画像・紹介文・Fantia
 msgstr "可以只在 R18 頁面顯示不同的頁首圖片、自我介紹及 Fantia / FANBOX / FANZA 等連結。不會出現在全年齡頁面上。"
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "人気のタグから探す"
 msgstr "瀏覽熱門標籤"
 
@@ -11115,6 +11125,10 @@ msgstr "搜尋模型"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "受け付けています…"
 msgstr "受理中…"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
+msgid "予約投稿の日付"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17027,6 +17041,11 @@ msgstr "系統內部發生錯誤。"
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "更新が新しい順"
 msgstr "最近更新"
+
+#. placeholder {0}: otherMode.count.toLocaleString()
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "タグ「{query}」で探す（{0}件）"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -22978,6 +22997,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "購買進階金幣"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "「{query}」の作品は見つかりませんでした"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
 msgstr "無法載入趨勢"
@@ -24344,6 +24367,7 @@ msgstr "點擊即可在已套用提示詞的狀態下生成！"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -34110,6 +34134,10 @@ msgstr "收到新的委託{title}"
 msgid "抽選は 1 回ずつ独立して、サーバーで行います。表示の割合は小数第 3 位あたりで丸めています。"
 msgstr "每次抽獎皆為獨立進行，並由伺服器處理。顯示的機率四捨五入至小數點後第 3 位左右。"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "別の言葉で検索"
+msgstr ""
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
 msgstr "重新整理紀錄"
@@ -36993,6 +37021,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "流動星雲邊緣，角落的行星與小巧的白金王冠"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "「{query}」で画像を生成する"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
 msgstr "關閉此功能"
@@ -39382,6 +39414,10 @@ msgstr "系列"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "この作品のプロンプトを入れました。「生成する」を押すと作れます（書きかえてもOK）"
 msgstr "已填入此作品的提示詞。按下「生成」即可生成（也可以修改）"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
+msgid "予約投稿の時刻"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43543,6 +43579,10 @@ msgstr "來設定你的頁面吧。只要決定名稱就好，其他的之後再
 msgid "ダーク"
 msgstr "深色"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"
 msgid "ロビーへ"
@@ -44920,8 +44960,8 @@ msgid "ヘッダー画像（任意）"
 msgstr "封面圖片（選填）"
 
 #: app/routes/($lang)._main.search/components/search-results.tsx
-msgid "該当する作品が見つかりませんでした"
-msgstr "找不到符合的作品"
+#~ msgid "該当する作品が見つかりませんでした"
+#~ msgstr "找不到符合的作品"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "まずは無料で試してみてね"

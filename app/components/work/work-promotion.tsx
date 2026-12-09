@@ -207,7 +207,7 @@ export function PromotionWorkCard(props: {
           {href ? (
             <Link
               to={href}
-              className="line-clamp-2 font-bold text-sm hover:underline"
+              className="line-clamp-2 min-h-6 font-bold text-sm hover:underline"
             >
               {props.title}
             </Link>
@@ -220,7 +220,7 @@ export function PromotionWorkCard(props: {
                 <Link
                   to={`/users/${props.userLogin}`}
                   className={cn(
-                    "flex min-w-0 flex-1 items-center gap-1.5 text-muted-foreground hover:text-foreground",
+                    "flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-muted-foreground hover:text-foreground",
                     props.isPlain
                       ? "text-xs"
                       : "font-medium text-foreground text-xs sm:text-sm",
@@ -444,7 +444,7 @@ export function HomePromotionWorksSection(props: {
         </div>
         <Link
           to="/promotion"
-          className="flex shrink-0 items-center gap-1 text-muted-foreground text-xs underline-offset-2 hover:text-foreground hover:underline"
+          className="flex min-h-6 shrink-0 items-center gap-1 text-muted-foreground text-xs underline-offset-2 hover:text-foreground hover:underline"
         >
           <MegaphoneIcon className="size-3.5" />
           {tl`あなたの作品も宣伝できます`}

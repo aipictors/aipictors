@@ -53,7 +53,7 @@ export function PostFormItemRating(props: Props) {
           <Link
             target="_blank"
             to="/help/ratings"
-            className="text-blue-500 text-xs underline"
+            className="inline-flex min-h-6 items-center text-blue-500 text-xs underline"
           >
             {tl`区分の決め方・気をつけること`}
           </Link>

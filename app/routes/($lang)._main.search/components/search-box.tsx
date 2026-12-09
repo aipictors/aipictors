@@ -156,7 +156,10 @@ export function SearchBox(props: Props) {
           className={cn(
             "flex min-w-0 flex-1 items-center gap-2 rounded-full border-[1.5px] bg-muted pr-1 transition-colors",
             props.isCompact ? "h-10 pl-3.5" : "h-12 pl-4",
-            isOpen ? "border-[#0170C8]/60 bg-background" : "border-transparent",
+            // 候補が出ないとき（Tab で入ったときなど）も、入力中だと分かる枠を出す
+            isOpen
+              ? "border-[#0170C8]/60 bg-background"
+              : "border-transparent focus-within:border-[#0170C8]/60 focus-within:bg-background",
           )}
         >
           <SearchIcon

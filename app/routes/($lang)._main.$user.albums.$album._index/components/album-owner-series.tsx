@@ -74,7 +74,7 @@ export function AlbumOwnerSeries(props: Props) {
             </h2>
             <Link
               to={`${props.isAdultSeries ? "/r" : ""}/users/${props.ownerLogin}/albums`}
-              className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
+              className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
             >
               {t`すべて見る`}
               <ChevronRightIcon className="size-4" aria-hidden="true" />

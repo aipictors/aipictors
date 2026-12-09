@@ -24,6 +24,7 @@ export function PostFormItemDate(props: Props) {
         <div className="flex flex-col gap-2 md:flex-row">
           <Input
             type="date"
+            aria-label={t`予約投稿の日付`}
             value={props.date ?? ""}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
               props.setDate(event.target.value || null)
@@ -32,6 +33,7 @@ export function PostFormItemDate(props: Props) {
           />
           <Input
             type="time"
+            aria-label={t`予約投稿の時刻`}
             value={props.time ?? ""}
             onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
               props.setTime(event.target.value || null)

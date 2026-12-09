@@ -12,6 +12,7 @@ import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { Link } from "~/lib/app/locale-router"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
+import { SearchNoResults } from "~/routes/($lang)._main.search/components/search-no-results"
 import type { SearchLoaderData } from "~/routes/($lang)._main.search/search-loader.server"
 import type { SearchFilterChange } from "~/routes/($lang)._main.search/utils/search-filters"
 import {
@@ -97,7 +98,7 @@ export function SearchResults(props: {
       <div className="mt-2 flex items-start justify-between gap-2">
         <Link
           to={`${pagePrefix}/posts/${work.id}`}
-          className="line-clamp-2 flex-1 font-semibold text-sm leading-snug hover:underline"
+          className="line-clamp-2 min-h-6 flex-1 font-semibold text-sm leading-snug hover:underline"
           onClick={(event) => onClickWorkLink(event, work.id)}
         >
           {t.workTitle(work.title, work.enTitle, work)}
@@ -208,11 +209,11 @@ export function SearchResults(props: {
         )}
       </>
     ) : (
-      <div className="rounded-md border bg-muted/20 px-6 py-16 text-center">
-        <p className="text-lg text-muted-foreground">
-          {tl`該当する作品が見つかりませんでした`}
-        </p>
-      </div>
+      <SearchNoResults
+        data={data}
+        navigateToSearch={navigateToSearch}
+        pagePrefix={pagePrefix}
+      />
     )
   ) : (
     <section className="rounded-2xl border bg-muted/20 p-5 md:p-7">

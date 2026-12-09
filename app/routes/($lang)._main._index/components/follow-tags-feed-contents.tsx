@@ -319,7 +319,7 @@ export function FollowTagsFeedContents({
             <h2 className="truncate font-bold text-lg">#{selectedTag}</h2>
             <Link
               to={`/tags/${encodeURIComponent(selectedTag)}`}
-              className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
+              className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
             >
               {tl`タグのページへ`}
               <ChevronRightIcon className="size-4" />

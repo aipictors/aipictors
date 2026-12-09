@@ -136,7 +136,7 @@ export function AppMobileTabBar() {
                 }
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex h-full flex-col items-center justify-center gap-0.5 font-medium text-[10px] leading-none transition-colors active:scale-95 motion-reduce:transition-none",
+                  "flex h-full flex-col items-center justify-center gap-0.5 font-medium text-[11px] leading-none transition-colors active:scale-95 motion-reduce:transition-none",
                   isActive ? "text-foreground" : "text-muted-foreground",
                 )}
               >

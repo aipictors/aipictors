@@ -30,7 +30,7 @@ function SectionHeader(props: { title: string; to?: string }) {
       {props.to && (
         <Link
           to={props.to}
-          className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
+          className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
         >
           {t`すべて見る`}
           <ChevronRightIcon className="size-4" />

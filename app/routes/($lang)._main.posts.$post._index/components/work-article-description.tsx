@@ -57,7 +57,7 @@ export function WorkArticleDescription(props: {
       {isDescriptionLong && (
         <button
           type="button"
-          className="font-medium text-muted-foreground text-sm hover:text-foreground"
+          className="min-h-6 font-medium text-muted-foreground text-sm hover:text-foreground"
           onClick={() => setIsDescriptionExpanded((value) => !value)}
         >
           {isDescriptionExpanded

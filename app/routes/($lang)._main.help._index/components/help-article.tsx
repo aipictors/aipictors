@@ -191,7 +191,7 @@ export function HelpArticle() {
               </h2>
               <Link
                 to="/help/faq"
-                className="text-orange-600 text-sm hover:underline dark:text-orange-300"
+                className="inline-flex min-h-6 items-center text-orange-600 text-sm hover:underline dark:text-orange-300"
               >
                 {tl`すべての質問を見る`} →
               </Link>

@@ -68,7 +68,7 @@ function RankingUserLine(props: {
     <Link
       to={`/users/${props.user.id}`}
       className={cn(
-        "relative z-10 flex min-w-0 items-center gap-1.5 text-muted-foreground hover:text-foreground",
+        "relative z-10 flex min-h-6 min-w-0 items-center gap-1.5 text-muted-foreground hover:text-foreground",
         props.className,
       )}
     >

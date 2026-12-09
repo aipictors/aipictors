@@ -399,7 +399,8 @@ function HomeHeader(props: Props) {
     <AppHeader isSmallLeftPadding={isSpecialPage} isBrandAligned={hasOwnBrand}>
       <div
         className={cn(
-          "flex min-w-0 items-center gap-x-0.5",
+          // 左（メニュー・ロゴ）は縮めない。縮むと 320px で右の切り替えの下に隠れて押せなかった
+          "flex shrink-0 items-center gap-x-0.5",
           hasOwnBrand ? "md:gap-x-1" : "md:gap-x-2",
           props.alwaysShowTitle ? "" : "lg:hidden",
         )}
@@ -447,7 +448,8 @@ function HomeHeader(props: Props) {
             to={getSensitiveLink("/")}
             onClick={() => setSearchText("")}
             aria-label={t`ホーム`}
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg md:hidden"
+            // 360px 未満は幅が足りないので出さない（ホームは画面下のタブとメニューから行ける）
+            className="flex size-10 shrink-0 items-center justify-center rounded-lg max-[359px]:hidden md:hidden"
           >
             <img
               src="/icon.svg"
@@ -637,7 +639,10 @@ function HomeHeader(props: Props) {
           </div>
         )}
         {/* 言語の切り替え（日本語が読めない人が最初に探す地球のアイコン。ログインの有無に関係なく出す） */}
-        {!isSearchFormOpen && <LocaleSwitcherIconButton />}
+        {/* 360px 未満はメニューの下の言語の切り替えを使う（ヘッダーに入りきらない） */}
+        {!isSearchFormOpen && (
+          <LocaleSwitcherIconButton className="max-[359px]:hidden" />
+        )}
         {/* お知らせアイコンとプロフィールアイコン */}
         {!isSearchFormOpen &&
           (authContext.isLoading ? (
@@ -671,7 +676,7 @@ function HomeHeader(props: Props) {
               <div className="hidden md:contents">
                 <HomeHeaderNotLoggedInMenu />
               </div>
-              <LoginDialogButton className="h-10 px-4" />
+              <LoginDialogButton className="h-10 px-4 max-[359px]:px-3" />
             </div>
           ))}
 

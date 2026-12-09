@@ -132,7 +132,7 @@ export function FollowedTagList(props: Props) {
           <h2 className="font-bold">{t`登録中のタグ`}</h2>
           <Link
             to="/follow-tag-works"
-            className="flex shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
+            className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm hover:text-foreground"
           >
             {t`新着を見る`}
             <ChevronRightIcon className="size-4" />

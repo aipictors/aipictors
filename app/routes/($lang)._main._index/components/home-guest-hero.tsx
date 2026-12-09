@@ -43,23 +43,24 @@ export function HomeGuestHero() {
         <p className="mt-2 hidden max-w-xl text-muted-foreground text-sm leading-relaxed md:block">
           {t`プロンプト付きの作品を眺めて、気に入った設定でそのまま生成。登録は無料です。`}
         </p>
+        {/* 360px 未満はアイコンを消して文字を入れる（「人気の作品を見る」が枠の右にはみ出していた） */}
         <div className="mt-3 flex gap-2 md:mt-4">
           <Button
             asChild
-            className="flex-1 gap-1.5 rounded-full px-2 font-bold md:flex-none md:px-6"
+            className="min-w-0 flex-1 gap-1.5 rounded-full px-2 font-bold md:flex-none md:px-6"
           >
             <Link to="/generation">
-              <WandSparklesIcon className="size-4" />
+              <WandSparklesIcon className="size-4 max-[359px]:hidden" />
               {t`無料で生成する`}
             </Link>
           </Button>
           <Button
             asChild
             variant="outline"
-            className="flex-1 gap-1.5 rounded-full bg-background/70 px-2 font-bold md:flex-none md:px-6"
+            className="min-w-0 flex-1 gap-1.5 rounded-full bg-background/70 px-2 font-bold md:flex-none md:px-6"
           >
             <Link to="/rankings">
-              <ImagesIcon className="size-4" />
+              <ImagesIcon className="size-4 max-[359px]:hidden" />
               {t`人気の作品を見る`}
             </Link>
           </Button>

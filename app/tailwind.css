@@ -141,6 +141,10 @@ html[data-aip-hide-list-likes] [data-list-like-count] {
   html:has(.aip-tabbar) body {
     padding-bottom: var(--aip-tabbar-h);
   }
+  /* タブの上に浮かぶ案内（Aipictors+ など）が出ている間は、ページの最後が案内の下に隠れないよう余白を足す */
+  html:has(.aip-tabbar):has(.aip-floating-notice) body {
+    padding-bottom: calc(var(--aip-tabbar-h) + 3.5rem);
+  }
   /* 画面下に固定する送信欄（生成画面）。タブのすぐ上に置き、端末の下の余白はタブが取る */
   html:has(.aip-tabbar) .aip-above-tabbar {
     bottom: var(--aip-tabbar-h);

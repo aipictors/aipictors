@@ -696,13 +696,14 @@ export function PostImageFormUploader(props: Props) {
             )}
         </div>
       )}
-      <div className="flex justify-end">
+      {/* 幅が足りないときは折り返す（320px で左のボタンが画面の外に切れていた） */}
+      <div className="flex flex-wrap justify-end gap-2">
         {props.mediaType === "image" && (
           <>
             <Button
               variant={"secondary"}
               onClick={onInputPngInfo}
-              className="mr-2 block"
+              className="block"
             >
               {tl`画像から生成情報のみ反映`}
             </Button>

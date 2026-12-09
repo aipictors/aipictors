@@ -561,6 +561,11 @@ msgstr "Fonction"
 msgid "サブスクをキャンセルする"
 msgstr "Annuler l'offre"
 
+#. placeholder {0}: otherMode.count.toLocaleString()
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "タイトル・説明から探す（{0}件）"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
 msgstr "Guide des catégories d'âge (Tout public, R-15, R-18, R-18G)"
@@ -7554,6 +7559,10 @@ msgstr "Veuillez spécifier entre {customGenerationSizeMin} et {customGeneration
 msgid "1回の生成で4枚まとめて作る設定にしました。"
 msgstr "Réglé sur 4 images par génération."
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "絞り込みを解除して探す"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
 msgstr "Contre-jour"
@@ -9275,6 +9284,7 @@ msgid "R18 のページだけに、別のヘッダー画像・紹介文・Fantia
 msgstr "Affichez une image d'en-tête, une présentation et des liens (Fantia, FANBOX, FANZA...) différents uniquement sur votre page R18. Ils n'apparaîtront pas sur la page tout public."
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "人気のタグから探す"
 msgstr "Parcourir les tags populaires"
 
@@ -11116,6 +11126,10 @@ msgstr "Rechercher des modèles"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "受け付けています…"
 msgstr "Envoi en cours…"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
+msgid "予約投稿の日付"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17029,6 +17043,11 @@ msgstr "Une erreur système interne est survenue."
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "更新が新しい順"
 msgstr "Récemment mis à jour"
+
+#. placeholder {0}: otherMode.count.toLocaleString()
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "タグ「{query}」で探す（{0}件）"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -22979,6 +22998,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "Achat de pièces premium"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "「{query}」の作品は見つかりませんでした"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
 msgstr "Impossible de charger l'évolution"
@@ -24345,6 +24368,7 @@ msgstr "Cliquez pour générer avec le prompt défini !"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -34111,6 +34135,10 @@ msgstr "Vous avez reçu une nouvelle commande {title}"
 msgid "抽選は 1 回ずつ独立して、サーバーで行います。表示の割合は小数第 3 位あたりで丸めています。"
 msgstr "Chaque tirage est effectué indépendamment sur le serveur. Les taux affichés sont arrondis à la troisième décimale."
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "別の言葉で検索"
+msgstr ""
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
 msgstr "Actualiser l'historique"
@@ -36994,6 +37022,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "Bordure de nébuleuse fluide avec une planète dans le coin et une petite couronne en platine"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "「{query}」で画像を生成する"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
 msgstr "Désactiver cette fonctionnalité"
@@ -39383,6 +39415,10 @@ msgstr "Série"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "この作品のプロンプトを入れました。「生成する」を押すと作れます（書きかえてもOK）"
 msgstr "Le prompt de cette œuvre a été ajouté. Appuyez sur « Générer » pour la créer (vous pouvez aussi le modifier)."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
+msgid "予約投稿の時刻"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43544,6 +43580,10 @@ msgstr "Créons votre page. Choisissez un nom, le reste peut attendre."
 msgid "ダーク"
 msgstr "Sombre"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"
 msgid "ロビーへ"
@@ -44921,8 +44961,8 @@ msgid "ヘッダー画像（任意）"
 msgstr "Image d'en-tête (optionnel)"
 
 #: app/routes/($lang)._main.search/components/search-results.tsx
-msgid "該当する作品が見つかりませんでした"
-msgstr "Aucune œuvre correspondante trouvée"
+#~ msgid "該当する作品が見つかりませんでした"
+#~ msgstr "Aucune œuvre correspondante trouvée"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "まずは無料で試してみてね"

@@ -88,12 +88,15 @@ export function WorkAction(props: Props) {
   return (
     <div
       className={
-        props.mode === "dialogLikeOnly" ? "w-full" : "flex justify-end"
+        props.mode === "dialogLikeOnly" ? "w-full" : "flex min-w-0 justify-end"
       }
     >
       <div
         className={
-          props.mode === "dialogLikeOnly" ? "w-full" : "flex space-x-2"
+          // 幅が足りないときは折り返す（320px で いいね の左が画面の外に切れていた）
+          props.mode === "dialogLikeOnly"
+            ? "w-full"
+            : "flex min-w-0 flex-wrap justify-end gap-2"
         }
       >
         {props.mode === "dialogLikeOnly" ? (

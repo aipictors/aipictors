@@ -561,6 +561,11 @@ msgstr "기능"
 msgid "サブスクをキャンセルする"
 msgstr "플랜 해지"
 
+#. placeholder {0}: otherMode.count.toLocaleString()
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "タイトル・説明から探す（{0}件）"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
 msgstr "연령 구분(전체 이용가·R-15·R-18·R-18G) 가이드"
@@ -7553,6 +7558,10 @@ msgstr "{customGenerationSizeMin}~{customGenerationSizeMax} 범위로 지정하�
 msgid "1回の生成で4枚まとめて作る設定にしました。"
 msgstr "한 번에 4장씩 생성하도록 설정했습니다."
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "絞り込みを解除して探す"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "逆光"
 msgstr "역광"
@@ -9274,6 +9283,7 @@ msgid "R18 のページだけに、別のヘッダー画像・紹介文・Fantia
 msgstr "R18 페이지에만 별도의 헤더 이미지, 소개글, Fantia / FANBOX / FANZA 등의 링크를 표시할 수 있어요. 전체 이용가 페이지에는 표시되지 않아요."
 
 #: app/components/genre-works/genre-works-config.ts
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "人気のタグから探す"
 msgstr "인기 태그 둘러보기"
 
@@ -11115,6 +11125,10 @@ msgstr "모델 검색"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "受け付けています…"
 msgstr "접수 중…"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
+msgid "予約投稿の日付"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調からセミリアルまで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
@@ -17027,6 +17041,11 @@ msgstr "시스템 내부에서 오류가 발생했습니다."
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "更新が新しい順"
 msgstr "최근 업데이트순"
+
+#. placeholder {0}: otherMode.count.toLocaleString()
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "タグ「{query}」で探す（{0}件）"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
@@ -22977,6 +22996,10 @@ msgctxt "Purchased premium coins"
 msgid "プレミアムコインを購入"
 msgstr "프리미엄 코인 구매"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "「{query}」の作品は見つかりませんでした"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "推移を読み込めませんでした"
 msgstr "추이를 불러오지 못했어요"
@@ -24343,6 +24366,7 @@ msgstr "클릭하면 프롬프트가 설정된 상태로 생성할 수 있어요
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang)._main.releases._index/route.tsx
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -34109,6 +34133,10 @@ msgstr "새 의뢰 {title}이(가) 도착했어요"
 msgid "抽選は 1 回ずつ独立して、サーバーで行います。表示の割合は小数第 3 位あたりで丸めています。"
 msgstr "추첨은 1회씩 독립적으로 서버에서 진행해요. 표시된 비율은 소수점 셋째 자리에서 반올림했어요."
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "別の言葉で検索"
+msgstr ""
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を更新"
 msgstr "내역 새로고침"
@@ -36992,6 +37020,10 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "성운이 흐르는 테두리에, 모서리의 행성과 작은 백금 왕관"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "「{query}」で画像を生成する"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
 msgstr "이 기능 끄기"
@@ -39381,6 +39413,10 @@ msgstr "시리즈"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "この作品のプロンプトを入れました。「生成する」を押すと作れます（書きかえてもOK）"
 msgstr "이 작품의 프롬프트를 넣었어요. ‘생성하기’를 누르면 만들 수 있어요(수정해도 OK)"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-date.tsx
+msgid "予約投稿の時刻"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "動画を再生"
@@ -43542,6 +43578,10 @@ msgstr "내 페이지를 만들어 봐요. 이름만 정하면 나머지는 나�
 msgid "ダーク"
 msgstr "다크"
 
+#: app/routes/($lang)._main.search/components/search-no-results.tsx
+msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgctxt "Go to lobby"
 msgid "ロビーへ"
@@ -44919,8 +44959,8 @@ msgid "ヘッダー画像（任意）"
 msgstr "헤더 이미지(선택)"
 
 #: app/routes/($lang)._main.search/components/search-results.tsx
-msgid "該当する作品が見つかりませんでした"
-msgstr "해당하는 작품을 찾을 수 없어요"
+#~ msgid "該当する作品が見つかりませんでした"
+#~ msgstr "해당하는 작품을 찾을 수 없어요"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "まずは無料で試してみてね"

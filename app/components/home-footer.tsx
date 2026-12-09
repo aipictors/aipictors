@@ -77,7 +77,7 @@ export function HomeFooter(): React.ReactNode {
             <p className="whitespace-nowrap font-medium text-sm">
               {t`コンテンツ`}
             </p>
-            <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
+            <div className="flex flex-col gap-y-1 text-muted-foreground text-sm [&>a]:flex [&>a]:min-h-6 [&>a]:items-center">
               <Link className="hover:text-foreground" to="/posts">
                 {t`すべての作品`}
               </Link>
@@ -119,7 +119,7 @@ export function HomeFooter(): React.ReactNode {
 
           <div className="space-y-3">
             <p className="whitespace-nowrap font-medium text-sm">{t`検索`}</p>
-            <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
+            <div className="flex flex-col gap-y-1 text-muted-foreground text-sm [&>a]:flex [&>a]:min-h-6 [&>a]:items-center">
               <Link className="hover:text-foreground" to="/search">
                 {t`作品を検索`}
               </Link>
@@ -145,7 +145,7 @@ export function HomeFooter(): React.ReactNode {
             <p className="whitespace-nowrap font-medium text-sm">
               {t`ランキング`}
             </p>
-            <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
+            <div className="flex flex-col gap-y-1 text-muted-foreground text-sm [&>a]:flex [&>a]:min-h-6 [&>a]:items-center">
               <Link
                 className="hover:text-foreground"
                 to={createLink("/rankings")}
@@ -177,7 +177,7 @@ export function HomeFooter(): React.ReactNode {
             <p className="whitespace-nowrap font-medium text-sm">
               {t`投稿企画・コンテスト`}
             </p>
-            <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
+            <div className="flex flex-col gap-y-1 text-muted-foreground text-sm [&>a]:flex [&>a]:min-h-6 [&>a]:items-center">
               <Link className="hover:text-foreground" to="/events/posts">
                 {t`企画・コンテスト一覧`}
               </Link>
@@ -203,7 +203,7 @@ export function HomeFooter(): React.ReactNode {
             <p className="whitespace-nowrap font-medium text-sm">
               {t`サイトについて`}
             </p>
-            <div className="flex flex-col gap-y-2 text-muted-foreground text-sm">
+            <div className="flex flex-col gap-y-1 text-muted-foreground text-sm [&>a]:flex [&>a]:min-h-6 [&>a]:items-center">
               <Link className="hover:text-foreground" to="/about">
                 {t`Aipictorsとは`}
               </Link>
