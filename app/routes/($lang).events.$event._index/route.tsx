@@ -1093,7 +1093,8 @@ export default function EventDetailPage() {
                   {countdown.label}
                 </span>
                 {countdown.number !== null ? (
-                  <span className="font-black text-3xl tabular-nums leading-tight">
+                  // 360px 未満は「日」が次の行に落ちていたので、1 行に収めて少し小さくする
+                  <span className="whitespace-nowrap font-black text-3xl tabular-nums leading-tight max-[359px]:text-2xl">
                     {countdown.number}
                     <span className="ml-0.5 font-bold text-sm">{tl`日`}</span>
                   </span>
@@ -1107,7 +1108,7 @@ export default function EventDetailPage() {
                 <span className="font-bold text-[11px] opacity-80">
                   {tl`参加作品`}
                 </span>
-                <span className="font-black text-3xl tabular-nums leading-tight">
+                <span className="font-black text-3xl tabular-nums leading-tight max-[359px]:text-2xl">
                   {event.worksCount.toLocaleString()}
                 </span>
               </div>
@@ -1115,7 +1116,7 @@ export default function EventDetailPage() {
                 <span className="font-bold text-[11px] opacity-80">
                   {tl({ message: `参加者`, context: "Creators" })}
                 </span>
-                <span className="font-black text-3xl tabular-nums leading-tight">
+                <span className="font-black text-3xl tabular-nums leading-tight max-[359px]:text-2xl">
                   {participantCount > 0
                     ? participantCount.toLocaleString()
                     : "—"}
