@@ -15965,6 +15965,10 @@ msgstr "今すぐ作るなら1枚プレミアムコイン{0}枚（約{yenPerImag
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "作品を投稿する（使い方ガイド）"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "このプランを続けて{loyaltyMonths}か月目です"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42071,6 +42075,10 @@ msgstr "公式モデル・みんなのモデル・自分のモデルをまとめ
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

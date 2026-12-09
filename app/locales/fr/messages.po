@@ -15966,6 +15966,10 @@ msgstr "Pour continuer maintenant, chaque image utilise {0} pièces premium (env
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "Publier une œuvre (guide d'utilisation)"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "Vous êtes abonné à cette offre depuis {loyaltyMonths} mois"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42072,6 +42076,10 @@ msgstr "Trouvez, téléversez et organisez les modèles officiels, les modèles 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "Depuis l'option « Utiliser ce prompt » sur un exemple de cette page, vous pouvez ouvrir l'écran de génération avec le prompt de cette œuvre déjà renseigné. Dans notre collection de prompts R18, vous pouvez trouver des prompts populaires par genre."
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Icône d'abonnement Aipictors ({loyaltyMonths} mois consécutifs)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

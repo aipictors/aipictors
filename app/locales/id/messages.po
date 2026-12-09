@@ -15966,6 +15966,10 @@ msgstr "Jika Anda ingin langsung buat sekarang, diperlukan {0} koin premium per 
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "Memposting karya (Panduan penggunaan)"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "Anda telah berlangganan paket ini selama {loyaltyMonths} bulan"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42072,6 +42076,10 @@ msgstr "Temukan, unggah, dan atur model resmi, model komunitas, dan model Anda s
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "Anda bisa membuka layar pembuatan dengan prompt yang sudah terisi melalui \"Gunakan prompt ini\" pada contoh karya. Pada kumpulan prompt R18, Anda dapat mencari prompt populer berdasarkan genre."
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Ikon langganan Aipictors (durasi {loyaltyMonths} bulan)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

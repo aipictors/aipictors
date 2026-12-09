@@ -15972,6 +15972,10 @@ msgstr "To keep going now, each image uses {0} premium coins (about ¥{yenPerIma
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "Posting a work (Usage guide)"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "You have been on this plan for {loyaltyMonths} months"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42078,6 +42082,10 @@ msgstr "Find, upload and organize models for image generation"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "Tap “Use this prompt” on an example to open the generator with that prompt filled in. The NSFW prompt collections let you browse popular prompts by genre."
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Aipictors subscription icon ({loyaltyMonths} month streak)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

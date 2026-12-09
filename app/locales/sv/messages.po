@@ -15966,6 +15966,10 @@ msgstr "För att fortsätta nu kostar varje bild {0} premiummynt (ca {yenPerImag
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "Publicera ett verk (användarguide)"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "Du har haft detta abonnemang i {loyaltyMonths} månader"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42072,6 +42076,10 @@ msgstr "Hitta, ladda upp och organisera officiella modeller, communitymodeller o
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "Tryck på \"Använd denna prompt\" på ett exempel för att öppna generatorn med den prompten ifylld. Vår samling av R18-prompter låter dig hitta populära prompter per genre."
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Aipictors-abonnemangsikon ({loyaltyMonths} månaders streak)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

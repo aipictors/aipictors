@@ -15965,6 +15965,10 @@ msgstr "立即生成每张消耗{0}枚高级金币（约{yenPerImage}日元。�
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "发布作品（使用指南）"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "已连续订阅此方案 {loyaltyMonths} 个月"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42071,6 +42075,10 @@ msgstr "查找、上传和整理用于图片生成的模型"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "通过点击页面中作品示例的“使用此提示词”，即可在填入该作品提示词的状态下打开生成页面。在 R18 提示词合集中，可以按分类搜索热门提示词。"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Aipictors 订阅图标（已连续订阅 {loyaltyMonths} 个月）"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"

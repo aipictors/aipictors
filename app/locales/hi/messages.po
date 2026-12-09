@@ -15965,6 +15965,10 @@ msgstr "अभी जारी रखने के लिए, प्रत्य
 msgid "作品を投稿する（使い方ガイド）"
 msgstr "कृति पोस्ट करना (उपयोग गाइड)"
 
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "このプランを続けて{loyaltyMonths}か月目です"
+msgstr "आप इस प्लान का उपयोग {loyaltyMonths} महीनों से कर रहे हैं"
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "募集中"
@@ -42070,6 +42074,10 @@ msgstr "इमेज जनरेशन के लिए मॉडल खोज�
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "このページの作例の「この呪文で作る」から、その作品の呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
 #~ msgstr "इस पेज के उदाहरणों में \"इस प्रॉम्प्ट के साथ बनाएँ\" दबाकर आप उस कृति के प्रॉम्प्ट के साथ जनरेशन स्क्रीन खोल सकते हैं। R18 प्रॉम्प्ट कलेक्शन में आप लोकप्रियता के आधार पर शैलियाँ ढूँढ सकते हैं।"
+
+#: app/routes/($lang)._main.users.$user._index/components/user-subscription-icon.tsx
+msgid "Aipictorsサブスクアイコン（継続{loyaltyMonths}か月目）"
+msgstr "Aipictors सब्सक्रिप्शन आइकॉन ({loyaltyMonths} महीने की स्ट्रीक)"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "選択した画像を削除"
