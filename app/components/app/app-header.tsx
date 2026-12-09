@@ -29,7 +29,8 @@ export function AppHeader(props: Props): React.ReactNode {
 
   return (
     <>
-      <header className="fixed z-50 w-full max-w-[100vw] overflow-x-clip">
+      {/* スマホは画面の左端から置く（親の余白の分だけ右へずれ、右端のアイコンが画面の端に付いていた） */}
+      <header className="fixed z-50 w-full max-w-[100vw] overflow-x-clip max-md:left-0">
         <div
           className={cn(
             // スマホは高さ 56px。スクロールすると作品の上に重なるので背景を付ける（PC はこれまでどおり）
