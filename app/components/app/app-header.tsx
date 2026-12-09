@@ -14,7 +14,7 @@ export function AppHeader(props: Props): React.ReactNode {
   const sidebarContext = useContext(SidebarContext)
 
   const leftPaddingClass = (() => {
-    if (props.isBrandAligned) return "pl-5 md:pl-7"
+    if (props.isBrandAligned) return "pl-5 max-[359px]:pl-2 md:pl-7"
     if (props.isSmallLeftPadding) return "md:pl-4 lg:pl-8"
 
     const sidebarState = sidebarContext?.sidebarState
@@ -33,7 +33,7 @@ export function AppHeader(props: Props): React.ReactNode {
         <div
           className={cn(
             // スマホは高さ 56px。スクロールすると作品の上に重なるので背景を付ける（PC はこれまでどおり）
-            "flex w-full min-w-0 flex-wrap items-center justify-between gap-2 bg-background/95 px-3 py-2 backdrop-blur-md md:flex-nowrap md:gap-4 md:bg-transparent md:px-4 md:py-4 md:backdrop-blur-none",
+            "flex w-full min-w-0 flex-wrap items-center justify-between gap-2 bg-background/95 px-3 py-2 max-[359px]:gap-1 max-[359px]:px-2 backdrop-blur-md md:flex-nowrap md:gap-4 md:bg-transparent md:px-4 md:py-4 md:backdrop-blur-none",
             "pl-3",
             leftPaddingClass,
           )}

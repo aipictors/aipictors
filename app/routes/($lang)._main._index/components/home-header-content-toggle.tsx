@@ -147,7 +147,7 @@ export function HomeHeaderContentToggle(props: { className?: string }) {
   // 描画前は head のスクリプトが html に data-aip-mode を入れる（閲覧ページは hydration を操作まで待つので、その間もずれない）
   const segment = (isActive: boolean) =>
     cn(
-      "flex h-9 min-w-11 items-center justify-center rounded-full px-3 font-semibold max-[399px]:px-2 text-[13px] transition-colors md:h-7 md:min-w-0 md:font-medium md:text-xs",
+      "flex h-9 min-w-11 items-center justify-center rounded-full px-3 font-semibold max-[399px]:px-2 max-[359px]:min-w-9 max-[359px]:text-xs text-[13px] transition-colors md:h-7 md:min-w-0 md:font-medium md:text-xs",
       isActive
         ? "bg-background text-foreground shadow-sm"
         : "text-foreground/70 hover:text-foreground",

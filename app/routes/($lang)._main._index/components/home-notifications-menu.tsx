@@ -84,7 +84,7 @@ export function HomeNotificationsMenu(props: Props) {
           variant="ghost"
           aria-label={total > 0 ? t`通知（未読 ${total} 件）` : t`通知`}
           onPointerEnter={prefetch}
-          className="relative size-10 shrink-0 rounded-full"
+          className="relative size-10 shrink-0 rounded-full max-[359px]:size-9"
         >
           {/* スマホはヘッダーのほかのアイコン（検索）と同じ大きさ */}
           <BellIcon className="size-[22px] md:size-5" />
