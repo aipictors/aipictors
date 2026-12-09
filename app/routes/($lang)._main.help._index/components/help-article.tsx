@@ -145,7 +145,7 @@ export function HelpArticle() {
           {matchedFaqs.length > MAX_FAQ_RESULTS && (
             <Link
               to={`/help/faq?q=${encodeURIComponent(query.trim())}`}
-              className="inline-block text-orange-600 text-sm hover:underline dark:text-orange-300"
+              className="inline-flex min-h-6 items-center text-orange-600 text-sm hover:underline dark:text-orange-300"
             >
               {tl`ほかに ${matchedFaqs.length - MAX_FAQ_RESULTS} 件の質問`} →
             </Link>
@@ -258,7 +258,7 @@ export function HelpArticle() {
               </ul>
               <Link
                 to="/releases"
-                className="inline-block text-orange-600 text-sm hover:underline dark:text-orange-300"
+                className="inline-flex min-h-6 items-center text-orange-600 text-sm hover:underline dark:text-orange-300"
               >
                 {tl`お知らせ一覧`} →
               </Link>

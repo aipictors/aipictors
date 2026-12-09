@@ -177,7 +177,7 @@ export function SeoHubIndexView(props: Props) {
     <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 pb-12">
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to={prefix || "/"} className="hover:text-foreground">

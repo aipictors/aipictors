@@ -199,7 +199,7 @@ export default function UserLayout() {
               </h2>
               <Link
                 to={`${basePath}/models`}
-                className="text-muted-foreground text-sm hover:text-foreground"
+                className="inline-flex min-h-6 items-center text-muted-foreground text-sm hover:text-foreground"
               >
                 {t`すべて見る`}
               </Link>

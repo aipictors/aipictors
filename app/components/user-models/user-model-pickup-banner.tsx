@@ -108,7 +108,10 @@ export function UserModelPickupBanner(props: Props) {
             </span>
           </p>
           <h2 className="line-clamp-2 font-bold text-lg leading-snug md:text-xl">
-            <Link to={`/models/u/${model.id}`} className="hover:underline">
+            <Link
+              to={`/models/u/${model.id}`}
+              className="inline-flex min-h-6 items-center hover:underline"
+            >
               {model.name}
             </Link>
           </h2>

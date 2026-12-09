@@ -102,7 +102,7 @@ function UserSupportRankingSectionContent(props: Props) {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             to={`/users/${props.targetUserLogin}/supports`}
-            className="flex shrink-0 items-center text-muted-foreground text-sm transition-colors hover:text-foreground"
+            className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm transition-colors hover:text-foreground"
           >
             {t({ message: `もっと見る`, context: "See more" })}
             <ChevronRightIcon className="size-4" />

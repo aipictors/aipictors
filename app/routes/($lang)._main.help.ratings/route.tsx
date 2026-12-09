@@ -155,7 +155,7 @@ export default function HelpRatingsPage() {
       />
 
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="text-muted-foreground text-xs"
       >
         <Link to="/help" className="hover:underline">

@@ -406,7 +406,7 @@ function WorkAuthor(props: { work: Work }) {
   return (
     <Link
       to={`/users/${user.login}`}
-      className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground"
+      className="flex min-h-6 min-w-0 items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground"
     >
       {user.iconUrl && (
         <img

@@ -150,7 +150,10 @@ export function UserSearchList() {
               checked={hasWorksFilter}
               onCheckedChange={handleHasWorksFilterChange}
             />
-            <label htmlFor={hasWorksFilterId} className="text-sm">
+            <label
+              htmlFor={hasWorksFilterId}
+              className="inline-flex min-h-6 items-center text-sm"
+            >
               {t`作品を投稿しているユーザーのみ`}
             </label>
           </div>

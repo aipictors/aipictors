@@ -88,7 +88,7 @@ export default function Terms() {
         <CardContent>
           <Link
             to="/terms/r18"
-            className="font-medium text-pink-700 text-sm underline underline-offset-4 hover:text-pink-800 dark:text-pink-300 dark:hover:text-pink-200"
+            className="inline-flex min-h-6 items-center font-medium text-pink-700 text-sm underline underline-offset-4 hover:text-pink-800 dark:text-pink-300 dark:hover:text-pink-200"
           >
             {tl`R18コンテンツ利用規約（投稿ガイドライン）を見る`}
           </Link>

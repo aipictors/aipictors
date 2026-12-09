@@ -315,7 +315,7 @@ function SquareAlbumWorkGrid(props: {
           </div>
           <Link
             to={`/posts/${work.id}`}
-            className="mt-2 flex min-w-0 items-baseline gap-1.5 text-sm hover:underline"
+            className="mt-2 flex min-h-6 min-w-0 items-baseline gap-1.5 text-sm hover:underline"
           >
             {props.firstNumber !== null && (
               <span className="shrink-0 font-bold text-muted-foreground tabular-nums">

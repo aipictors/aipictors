@@ -302,7 +302,7 @@ function FanWorkGroupList(props: {
         >
           <Link
             to={props.tagPath(group.mainTag)}
-            className="flex items-baseline justify-between gap-2 hover:underline"
+            className="flex min-h-6 items-baseline justify-between gap-2 hover:underline"
           >
             <span className="min-w-0 truncate font-bold text-[15px]">
               {group.title}

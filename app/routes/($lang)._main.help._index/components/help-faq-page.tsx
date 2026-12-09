@@ -124,7 +124,7 @@ export function HelpFaqPage() {
             </h2>
             <Link
               to={helpSectionPath(section)}
-              className="text-orange-600 text-sm hover:underline dark:text-orange-300"
+              className="inline-flex min-h-6 items-center text-orange-600 text-sm hover:underline dark:text-orange-300"
             >
               {tl`章を読む`} →
             </Link>

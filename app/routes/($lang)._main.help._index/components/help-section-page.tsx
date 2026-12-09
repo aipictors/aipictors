@@ -146,7 +146,7 @@ export function HelpSectionPage(props: { section: HelpSection }) {
             </div>
             <Link
               to="/help/faq"
-              className="inline-block text-orange-600 text-sm hover:underline dark:text-orange-300"
+              className="inline-flex min-h-6 items-center text-orange-600 text-sm hover:underline dark:text-orange-300"
             >
               {tl`ほかの質問も見る`} →
             </Link>

@@ -72,7 +72,7 @@ export function PublicAlbumCard(props: {
         </div>
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-3">
-        <Link to={href} className="block space-y-1">
+        <Link to={href} className="block min-h-6 space-y-1">
           <h3 className="line-clamp-2 font-bold text-sm leading-snug md:text-base">
             {album.title}
           </h3>

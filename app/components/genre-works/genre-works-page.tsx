@@ -391,7 +391,7 @@ function GenreHero(props: {
         )}
       >
         <div className="min-w-0 space-y-4">
-          <nav aria-label={tl`パンくずリスト`}>
+          <nav data-breadcrumb aria-label={tl`パンくずリスト`}>
             <ol className="flex items-center gap-1 text-muted-foreground text-xs">
               <li>
                 <Link

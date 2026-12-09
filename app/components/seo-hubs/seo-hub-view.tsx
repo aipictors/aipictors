@@ -248,7 +248,7 @@ export function SeoHubView(props: Props) {
     <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-8 pb-12">
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        aria-label={tl`パンくずリスト`}
+        data-breadcrumb aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to={prefix || "/"} className="hover:text-foreground">
@@ -385,7 +385,7 @@ export function SeoHubView(props: Props) {
                     <h3 className="truncate font-semibold">
                       <Link
                         to={`${prefix}/posts/${example.workId}`}
-                        className="hover:underline"
+                        className="inline-block min-h-6 max-w-full truncate align-bottom leading-6 hover:underline"
                       >
                         {t.workTitle(example.title, example.enTitle, example)}
                       </Link>
@@ -471,7 +471,7 @@ export function SeoHubView(props: Props) {
           action={
             <Link
               to={listPath}
-              className="text-muted-foreground text-sm hover:text-foreground"
+              className="inline-flex min-h-6 items-center text-muted-foreground text-sm hover:text-foreground"
             >
               {tl`すべて見る`}
             </Link>

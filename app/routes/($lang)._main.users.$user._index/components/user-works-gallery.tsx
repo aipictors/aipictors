@@ -176,7 +176,7 @@ export function UserWorksSection(props: {
         {props.link && (
           <Link
             to={props.link}
-            className="flex shrink-0 items-center text-muted-foreground text-sm transition-colors hover:text-foreground"
+            className="flex min-h-6 shrink-0 items-center text-muted-foreground text-sm transition-colors hover:text-foreground"
           >
             {t`すべて見る`}
             <ChevronRightIcon className="size-4" />

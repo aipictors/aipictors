@@ -95,7 +95,7 @@ export function UserSubscriptionIcon(props: Props) {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="inline-flex shrink-0 cursor-pointer items-center gap-0.5"
+          className="inline-flex min-h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center gap-0.5"
           aria-label={
             hasLoyalty
               ? t`Aipictorsサブスクアイコン（継続${loyaltyMonths}か月目）`

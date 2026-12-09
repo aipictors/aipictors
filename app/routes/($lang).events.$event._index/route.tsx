@@ -974,7 +974,7 @@ export default function EventDetailPage() {
         jsonLd={createEventJsonLd({ event, lang: params.lang })}
       />
       <nav
-        aria-label={tl`パンくずリスト`}
+        data-breadcrumb aria-label={tl`パンくずリスト`}
         className="flex min-w-0 items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="shrink-0 hover:text-foreground hover:underline">
@@ -1006,7 +1006,8 @@ export default function EventDetailPage() {
         <div className="absolute inset-0 bg-linear-to-b from-black/10 via-black/30 to-black/70" />
         <div
           className={cn(
-            "relative grid",
+            // 列の幅を中身に合わせない（参加ボタンの長い 1 行で、320px で右へはみ出していた）
+            "relative grid grid-cols-1",
             heroImageUrl && "lg:grid-cols-[minmax(0,1.45fr)_minmax(360px,1fr)]",
           )}
         >
@@ -1182,9 +1183,9 @@ export default function EventDetailPage() {
               {!isEnded && (
                 <Link
                   to={postUrl}
-                  className="flex h-14 items-center justify-center gap-2 rounded-full bg-linear-to-r from-rose-500 via-fuchsia-500 to-violet-600 whitespace-nowrap px-4 font-black text-[15px] text-white sm:text-base shadow-[0_10px_30px_-8px_rgba(217,70,239,0.7)] transition hover:brightness-110 active:scale-[0.98] motion-reduce:transition-none"
+                  className="flex min-h-14 items-center justify-center gap-2 rounded-full bg-linear-to-r from-rose-500 via-fuchsia-500 to-violet-600 px-4 py-2 text-center font-black text-[15px] text-white leading-tight sm:text-base shadow-[0_10px_30px_-8px_rgba(217,70,239,0.7)] transition hover:brightness-110 active:scale-[0.98] motion-reduce:transition-none"
                 >
-                  <PenLine className="size-5" aria-hidden="true" />
+                  <PenLine className="size-5 shrink-0" aria-hidden="true" />
                   {hasJoined
                     ? tl`もう1作品投稿する`
                     : tl`このイベントに参加する（投稿する）`}
@@ -1435,7 +1436,7 @@ export default function EventDetailPage() {
                   {work.user && (
                     <Link
                       to={`/users/${work.user.login ?? work.user.id}`}
-                      className="flex max-w-full items-center gap-1 text-muted-foreground text-xs"
+                      className="flex min-h-6 max-w-full items-center gap-1 text-muted-foreground text-xs"
                     >
                       <Avatar className="size-5">
                         <AvatarImage

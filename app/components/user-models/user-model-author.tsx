@@ -51,7 +51,10 @@ export function UserModelAuthor(props: Props) {
 
   if (props.linked && user?.login) {
     return (
-      <Link to={`/users/${user.login}`} className="min-w-0 hover:underline">
+      <Link
+        to={`/users/${user.login}`}
+        className="flex min-h-6 min-w-0 items-center hover:underline"
+      >
         {content}
       </Link>
     )

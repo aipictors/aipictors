@@ -125,7 +125,7 @@ export function ReadingRecommendShelves(props: Props) {
       )}
       <Link
         to={seriesPath}
-        className="flex items-center gap-1 font-medium text-sm hover:underline"
+        className="flex min-h-6 items-center gap-1 font-medium text-sm hover:underline"
       >
         {props.kind === "novel"
           ? t`小説のシリーズを見る`

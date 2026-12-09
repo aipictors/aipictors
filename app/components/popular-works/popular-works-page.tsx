@@ -131,7 +131,7 @@ export function PopularWorksPage(props: Props) {
 
           <Link
             to={props.isSensitive ? "/r/rankings" : "/rankings"}
-            className="text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
+            className="inline-flex min-h-6 items-center text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
           >
             {tl`ランキングを見る`}
           </Link>

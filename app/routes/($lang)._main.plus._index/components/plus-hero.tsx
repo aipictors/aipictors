@@ -64,7 +64,7 @@ export function PlusHero() {
     <section className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-violet-500/15 via-fuchsia-500/5 to-sky-500/15 px-4 py-5 md:px-10 md:py-12">
       <div className="-top-24 -right-20 pointer-events-none absolute size-72 rounded-full bg-violet-500/25 blur-3xl" />
       <div className="-bottom-24 -left-16 pointer-events-none absolute size-72 rounded-full bg-sky-500/20 blur-3xl" />
-      <div className="relative grid gap-4 md:gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+      <div className="relative grid grid-cols-1 gap-4 md:gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <div>
           <p className="inline-flex items-center gap-1 rounded-full border bg-background/70 px-3 py-1 font-bold text-xs backdrop-blur">
             <SparklesIcon className="size-3.5 text-violet-500" />
@@ -134,7 +134,7 @@ export function PlusHero() {
           {/* 生成しない人にも特典があることを最初の画面で伝える */}
           <a
             href="#coin-uses"
-            className="mt-3 flex flex-wrap items-center gap-1.5 text-xs md:mt-4"
+            className="mt-3 flex min-h-6 flex-wrap items-center gap-1.5 text-xs md:mt-4"
           >
             <span className="text-muted-foreground">
               {tl`生成しなくても：`}

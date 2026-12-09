@@ -450,7 +450,7 @@ export function UserModelDetail(props: Props) {
   return (
     <div className="mx-auto w-full max-w-(--breakpoint-xl) px-3 py-4 md:px-6 md:py-6">
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="mb-4 flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">

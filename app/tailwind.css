@@ -131,6 +131,20 @@ html[data-aip-hide-list-likes] [data-list-like-count] {
 }
 
 /*
+ * パンくずのリンクは文字が小さいので、押せる高さを 24px 取る（WCAG 2.5.8）。
+ * 各ページの nav に data-breadcrumb、shadcn の Breadcrumb は aria-label="breadcrumb"
+ */
+@layer base {
+  /* base に置き、各リンクの hidden・truncate などのクラスを優先する */
+  [data-breadcrumb] a,
+  nav[aria-label="breadcrumb"] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+  }
+}
+
+/*
  * スマホの下のタブ（app/components/app/app-mobile-tab-bar.tsx）の高さ。
  * タブがあるときだけ本文の下に余白を取り、画面下に重ねる案内・ページ送りをタブの上に出す
  */

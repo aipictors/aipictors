@@ -84,7 +84,7 @@ export function HelpBreadcrumbNav(props: {
 }) {
   const { t } = useLingui()
   return (
-    <nav aria-label={t`パンくずリスト`}>
+    <nav data-breadcrumb aria-label={t`パンくずリスト`}>
       <ol className="flex flex-wrap items-center gap-1 text-muted-foreground text-sm">
         <li>
           <Link to="/help" className="hover:text-foreground hover:underline">
@@ -196,7 +196,7 @@ export function HelpContactSection() {
       action: (
         <Link
           to="/support/chat"
-          className="font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
+          className="inline-flex min-h-6 items-center font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
         >
           {t`チャットで聞く`} →
         </Link>
@@ -210,7 +210,7 @@ export function HelpContactSection() {
           href={HELP_DISCORD_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
+          className="inline-flex min-h-6 items-center gap-1 font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
         >
           {t`Discord に参加`}
           <ExternalLinkIcon aria-hidden className="size-3.5" />
@@ -223,7 +223,7 @@ export function HelpContactSection() {
       action: (
         <Link
           to="/help/safety"
-          className="font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
+          className="inline-flex min-h-6 items-center font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
         >
           {t`通報とブロック`} →
         </Link>
@@ -238,14 +238,14 @@ export function HelpContactSection() {
             href={HELP_STATUS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
+            className="inline-flex min-h-6 items-center gap-1 font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
           >
             {t`稼働状況`}
             <ExternalLinkIcon aria-hidden className="size-3.5" />
           </a>
           <Link
             to="/releases"
-            className="font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
+            className="inline-flex min-h-6 items-center font-medium text-orange-600 text-sm hover:underline dark:text-orange-300"
           >
             {t`お知らせ`} →
           </Link>

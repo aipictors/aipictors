@@ -80,14 +80,14 @@ export function GenreWorkCard(props: Props) {
           />
         </span>
       </Link>
-      <Link to={props.to} className="block truncate font-bold text-sm">
+      <Link to={props.to} className="block min-h-6 truncate font-bold text-sm">
         {t.workTitle(work.title, work.enTitle, work)}
       </Link>
       <div className="flex items-center justify-between gap-2">
         {work.user ? (
           <Link
             to={props.userTo}
-            className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground"
+            className="flex min-h-6 min-w-0 items-center gap-1.5 text-muted-foreground text-xs hover:text-foreground"
           >
             <img
               src={toResizedImageUrl(

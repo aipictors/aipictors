@@ -201,7 +201,7 @@ export function RecommendedCreators(props: Props) {
                         </span>
                       )}
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-bold text-sm">
+                        <span className="block min-h-6 truncate font-bold text-sm">
                           {creator.name}
                         </span>
                         <span className="block text-muted-foreground text-xs tabular-nums">

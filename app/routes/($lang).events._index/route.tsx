@@ -585,7 +585,7 @@ export default function EventsIndexPage() {
         })}
       />
       <nav
-        aria-label={tl`パンくずリスト`}
+        data-breadcrumb aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground hover:underline">

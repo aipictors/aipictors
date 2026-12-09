@@ -74,12 +74,13 @@ export default function Contact() {
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
-            <Link to="/support/chat">
-              <Button size="lg" className="w-full">
+            {/* リンクの中にボタンを入れない（押せる場所がリンクの 1 行分だけになっていた） */}
+            <Button asChild size="lg" className="w-full">
+              <Link to="/support/chat">
                 <MessageCircleIcon className="mr-2 h-4 w-4" />
                 {t`チャットで問い合わせる`}
-              </Button>
-            </Link>
+              </Link>
+            </Button>
             <p className="mt-2 text-muted-foreground text-sm">
               {t`ログインが必要です`}
             </p>
@@ -133,7 +134,7 @@ export default function Contact() {
               </h3>
               <Link
                 to="/help"
-                className="text-blue-600 text-sm hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                className="inline-flex min-h-6 items-center text-blue-600 text-sm hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 {t`使い方ガイドを確認`} →
               </Link>
@@ -142,7 +143,7 @@ export default function Contact() {
               <h3 className="mb-2 font-semibold text-sm">{t`利用規約`}</h3>
               <Link
                 to="/terms"
-                className="text-blue-600 text-sm hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                className="inline-flex min-h-6 items-center text-blue-600 text-sm hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
               >
                 {t`利用規約を確認`} →
               </Link>

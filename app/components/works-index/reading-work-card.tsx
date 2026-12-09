@@ -89,7 +89,7 @@ export function ReadingWorkCard(props: Props) {
       </Link>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <h3 className="font-bold text-sm leading-snug md:text-base">
-          <Link to={props.to} className="line-clamp-2 hover:underline">
+          <Link to={props.to} className="line-clamp-2 min-h-6 hover:underline">
             {t.workTitle(work.title, work.enTitle, work)}
           </Link>
         </h3>
@@ -102,7 +102,7 @@ export function ReadingWorkCard(props: Props) {
           {work.user ? (
             <Link
               to={props.userTo}
-              className="flex min-w-0 items-center gap-1.5 hover:text-foreground"
+              className="flex min-h-6 min-w-0 items-center gap-1.5 hover:text-foreground"
             >
               <img
                 src={toResizedImageUrl(

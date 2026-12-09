@@ -76,7 +76,7 @@ export function StickerArticle(props: Props) {
   return (
     <article className="flex flex-col gap-4">
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/stickers" className="shrink-0 hover:text-foreground">

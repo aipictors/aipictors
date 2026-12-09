@@ -304,7 +304,7 @@ export default function EventsUserEventsIndexRoute() {
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 md:gap-5">
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground hover:underline">

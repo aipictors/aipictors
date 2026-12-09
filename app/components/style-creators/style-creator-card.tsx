@@ -172,7 +172,7 @@ export function StyleCreatorCard(props: Props) {
             src={toIconImageUrl(user.iconUrl)}
           />
           <span className="min-w-0">
-            <span className="block truncate font-bold text-sm">
+            <span className="block min-h-6 truncate font-bold text-sm">
               {user.name}
             </span>
             <span className="flex items-start gap-1 text-[11px] text-muted-foreground leading-tight">
@@ -209,7 +209,7 @@ export function StyleCreatorCard(props: Props) {
               <li key={id}>
                 <Link
                   to={`${prefix}/styles/${encodeURIComponent(id)}`}
-                  className="block rounded-full bg-primary/10 px-2 py-0.5 font-medium text-[11px] text-primary hover:bg-primary/20"
+                  className="block rounded-full bg-primary/10 px-2 py-1 font-medium text-[11px] text-primary hover:bg-primary/20"
                 >
                   {i18n._(name)}
                 </Link>
@@ -220,7 +220,7 @@ export function StyleCreatorCard(props: Props) {
             <li key={tag} className="min-w-0">
               <Link
                 to={`${prefix}/tags/${encodeURIComponent(tag)}`}
-                className="block max-w-32 truncate rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
+                className="block max-w-32 truncate rounded-full bg-muted px-2 py-1 text-[11px] text-muted-foreground hover:text-foreground"
               >
                 #{tag}
               </Link>

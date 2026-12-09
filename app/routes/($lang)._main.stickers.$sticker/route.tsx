@@ -160,7 +160,7 @@ export default function Sticker() {
           <h2 className="font-bold text-base">{t`人気のスタンプ`}</h2>
           <Link
             to="/stickers?sort=popular"
-            className="shrink-0 text-muted-foreground text-xs hover:text-foreground"
+            className="inline-flex min-h-6 shrink-0 items-center text-muted-foreground text-xs hover:text-foreground"
           >
             {t({ message: `もっと見る`, context: "See more" })}
           </Link>

@@ -56,7 +56,7 @@ export function CollectionHeader(props: Props) {
   return (
     <div className="flex flex-col gap-3 pt-2">
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="shrink-0 hover:text-foreground">

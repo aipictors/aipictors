@@ -139,7 +139,7 @@ export function GuideArticleView(props: { article: GuideArticle }) {
     >
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        aria-label={t`パンくずリスト`}
+        data-breadcrumb aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">

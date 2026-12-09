@@ -134,7 +134,7 @@ export function StylesPage(props: { data: StylesPageData }) {
           {t`自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。`}
         </p>
         <p className="text-xs sm:text-sm">
-          <Link to="/style-gallery" className="text-primary underline">
+          <Link to="/style-gallery" className="inline-flex min-h-6 items-center text-primary underline">
             {t`AIイラストのスタイル見本ギャラリー（同じ構図でスタイルを比べる）`}
           </Link>
         </p>

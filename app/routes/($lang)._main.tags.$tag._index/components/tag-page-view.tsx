@@ -323,7 +323,7 @@ export function TagPageView(props: Props) {
 
       {/* パンくず */}
       <nav
-        aria-label={tl`パンくずリスト`}
+        data-breadcrumb aria-label={tl`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to={pagePrefix || "/"} className="hover:text-foreground">
