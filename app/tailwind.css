@@ -140,6 +140,8 @@ html[data-aip-hide-list-likes] [data-list-like-count] {
   nav[aria-label="breadcrumb"] a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
     min-height: 1.5rem;
   }
 }

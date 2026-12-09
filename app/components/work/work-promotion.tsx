@@ -215,12 +215,13 @@ export function PromotionWorkCard(props: {
             <p className="line-clamp-2 font-bold text-sm">{props.title}</p>
           )}
           {props.userName && (
-            <div className="flex min-w-0 items-center gap-2">
+            {/* 狭い幅（320px・ログイン中の「フォロー中」）では作者が 12px まで縮んでいたので、入らなければフォローを次の行へ */}
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
               {href && props.userLogin ? (
                 <Link
                   to={`/users/${props.userLogin}`}
                   className={cn(
-                    "flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-muted-foreground hover:text-foreground",
+                    "flex min-h-6 min-w-6 flex-1 items-center gap-1.5 text-muted-foreground hover:text-foreground",
                     props.isPlain
                       ? "text-xs"
                       : "font-medium text-foreground text-xs sm:text-sm",

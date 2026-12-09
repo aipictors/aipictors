@@ -24,7 +24,7 @@ export function CrossPlatformTooltip(props: Props): React.ReactNode {
       <PopoverTrigger asChild>
         {/* 見た目は 16px のまま、押せる範囲を上下左右 4px 広げて 24px にする */}
         <HelpCircleIcon
-          className="-m-1 box-content size-4 p-1"
+          className="-m-1 box-content size-4 shrink-0 p-1"
           role="button"
           aria-label={t`ヘルプ`}
         />
