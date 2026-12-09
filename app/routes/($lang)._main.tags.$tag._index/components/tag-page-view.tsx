@@ -8,14 +8,15 @@ import {
   HeartIcon,
   Loader2Icon,
   PlusIcon,
+  SlidersHorizontalIcon,
   SparklesIcon,
+  XIcon,
 } from "lucide-react"
 import { useContext, useEffect, useMemo, useState } from "react"
 import type { BreadcrumbList, CollectionPage, WithContext } from "schema-dts"
 import { AdSlot } from "~/components/ads/ad-slot"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import {
-  appFilterChipClassName,
   appPillRowClassName,
   appPillTabClassName,
 } from "~/components/app/app-pill-tab"
@@ -24,6 +25,11 @@ import { GridLayoutToggle } from "~/components/grid-layout-toggle"
 import { LinkPagination } from "~/components/link-pagination"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "~/components/ui/popover"
 import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
@@ -38,6 +44,7 @@ import type { loader } from "~/routes/($lang)._main.tags.$tag._index/route"
 import { TAG_WEEKLY_LIMIT } from "~/routes/($lang)._main.tags.$tag._index/tag-page-data"
 import {
   isTagPageNarrowed,
+  TAG_PAGE_DEFAULT_RATING,
   TAG_PAGE_MAX_PAGE,
   TAG_PAGE_SIZE,
   type TagPageOrderBy,
@@ -69,44 +76,6 @@ const viewerFollowedTagsQuery = graphql(
     }
   }`,
 )
-
-function Chip(props: {
-  to: string
-  isActive?: boolean
-  children: React.ReactNode
-  className?: string
-  replace?: boolean
-  /** リンクではなくボタンにする（クローラーにたどらせない並び替え・絞り込み） */
-  asButton?: boolean
-}) {
-  const className = cn(
-    appFilterChipClassName(props.isActive ?? false),
-    props.className,
-  )
-  if (props.asButton) {
-    return (
-      <NavButton
-        to={props.to}
-        replace={props.replace}
-        aria-pressed={props.isActive ?? false}
-        className={className}
-      >
-        {props.children}
-      </NavButton>
-    )
-  }
-  return (
-    <Link
-      to={props.to}
-      preventScrollReset
-      replace={props.replace}
-      aria-current={props.isActive ? "true" : undefined}
-      className={className}
-    >
-      {props.children}
-    </Link>
-  )
-}
 
 /**
  * タグページ（/tags/:tag、/r/tags/:tag）
@@ -167,6 +136,68 @@ function Segmented<T extends string>(props: {
         )
       })}
     </fieldset>
+  )
+}
+
+/**
+ * 年齢・期間・種類・プロンプトの絞り込みをまとめて開くボタン。選んでいる数を出す
+ */
+function TagPageFilterButton(props: {
+  activeCount: number
+  label: string
+  children: React.ReactNode
+}) {
+  const [isOpen, setIsOpen] = useState(false)
+  return (
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          className={cn(
+            "inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-3 font-bold text-sm transition-colors",
+            props.activeCount > 0
+              ? "border-foreground text-foreground"
+              : "bg-background text-foreground/75 hover:text-foreground",
+          )}
+        >
+          <SlidersHorizontalIcon className="size-4" />
+          <span className="max-sm:sr-only">{props.label}</span>
+          {props.activeCount > 0 && (
+            <span className="flex size-5 items-center justify-center rounded-full bg-foreground font-bold text-[11px] text-background tabular-nums">
+              {props.activeCount}
+            </span>
+          )}
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        collisionPadding={8}
+        className="w-[min(22rem,calc(100vw-1rem))] space-y-3 p-3"
+        // 選んだら閉じて一覧を見せる
+        onClickCapture={(event) => {
+          if ((event.target as HTMLElement).closest("button[aria-pressed]")) {
+            setIsOpen(false)
+          }
+        }}
+      >
+        {props.children}
+      </PopoverContent>
+    </Popover>
+  )
+}
+
+function FilterGroup(props: {
+  label: string
+  className?: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className={cn("space-y-1.5", props.className)}>
+      <p className="font-semibold text-muted-foreground text-xs">
+        {props.label}
+      </p>
+      {props.children}
+    </div>
   )
 }
 
@@ -261,9 +292,6 @@ export function TagPageView(props: Props) {
     ) ?? false
 
   // 上の枠のモザイク（人気の上位 5 作品: 大きな 1 枚と小さな 4 枚）
-  const coverWorks = props.works.slice(0, 5)
-  const isMosaic = coverWorks.length === 5
-  const cover = coverWorks[0]
 
   const orderLabels: Record<TagPageOrderBy, string> = {
     LIKES_COUNT: tl`人気`,
@@ -292,6 +320,50 @@ export function TagPageView(props: Props) {
     { value: "WORK", label: tl({ message: "画像", context: "Images" }) },
     { value: "VIDEO", label: tl({ message: "動画", context: "Videos" }) },
     { value: "NOVEL", label: tl({ message: "小説", context: "Novels" }) },
+  ]
+
+  // 選んでいる絞り込み（既定と違うもの）。下にチップで出し、押すとその絞り込みだけ外す
+  const activeFilters: { key: string; label: string; clearTo: string }[] = [
+    ...(!props.isSensitive && query.rating !== TAG_PAGE_DEFAULT_RATING
+      ? [
+          {
+            key: "rating",
+            label: ratingLabels[query.rating],
+            clearTo: hrefWith({ rating: TAG_PAGE_DEFAULT_RATING }),
+          },
+        ]
+      : []),
+    ...(query.period
+      ? [
+          {
+            key: "period",
+            label:
+              periodItems.find((item) => item.value === query.period)?.label ??
+              "",
+            clearTo: hrefWith({ period: null }),
+          },
+        ]
+      : []),
+    ...(query.workType
+      ? [
+          {
+            key: "workType",
+            label:
+              workTypeItems.find((item) => item.value === query.workType)
+                ?.label ?? "",
+            clearTo: hrefWith({ workType: null }),
+          },
+        ]
+      : []),
+    ...(query.hasPrompt
+      ? [
+          {
+            key: "hasPrompt",
+            label: tl`プロンプトあり`,
+            clearTo: hrefWith({ hasPrompt: false }),
+          },
+        ]
+      : []),
   ]
 
   const pagePrefix = props.isSensitive ? "/r" : ""
@@ -428,72 +500,26 @@ export function TagPageView(props: Props) {
         <span className="truncate text-foreground">{tagLabel}</span>
       </nav>
 
-      {/* ヘッダー */}
-      <header className="relative overflow-hidden rounded-2xl border bg-card">
-        {cover && (
-          <img
-            // 強くぼかした背景なので、48px の縮小版で十分（元の画像だと、ただの飾りが一番大きい画像＝LCP として
-            // 一覧の画像より先に読まれていた。情報量の少ない画像はブラウザが LCP の対象から外す）
-            src={toResizedImageUrl(cover.smallThumbnailImageURL, 48)}
-            alt=""
-            aria-hidden
-            decoding="async"
-            // スマホでは出さない（今週の人気の帯で一覧が画面の下に移り、この飾りが LCP になっていた）
-            className="pointer-events-none absolute inset-0 hidden size-full scale-110 object-cover opacity-25 blur-2xl md:block"
-          />
-        )}
-        <div className="relative flex flex-col gap-4 p-4 sm:p-5 md:flex-row md:items-center md:gap-6 md:p-6">
-          {coverWorks.length > 0 && (
-            // 人気の上位作品のモザイク（PC だけ）。1 枚は一覧の画像より小さくして、一覧の画像を LCP のままにする
-            <div
-              className={cn(
-                "hidden shrink-0 gap-1.5 md:grid",
-                isMosaic
-                  ? "grid-cols-[auto_auto_auto] grid-rows-2"
-                  : "grid-flow-col",
-              )}
-            >
-              {coverWorks.map((work, index) => (
-                <Link
-                  key={work.id}
-                  to={`${pagePrefix}/posts/${work.id}`}
-                  onClick={(event) => onClickCoverLink(event, work.id)}
-                  className={cn(
-                    "block overflow-hidden rounded-xl bg-muted ring-1 ring-black/5 transition-opacity hover:opacity-90 dark:ring-white/10",
-                    isMosaic
-                      ? index === 0
-                        ? "row-span-2 h-[164px] w-28 lg:w-32"
-                        : "size-20"
-                      : "size-24",
-                  )}
-                >
-                  <img
-                    // PC だけで見える小さな表紙（160px 以下）。スマホで優先して読むと一覧の画像（LCP）が遅れるので優先しない
-                    src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
-                    alt={t.workTitle(work.title, work.enTitle, work)}
-                    width={work.smallThumbnailImageWidth}
-                    height={work.smallThumbnailImageHeight}
-                    decoding="async"
-                    className="size-full object-cover"
-                  />
-                </Link>
-              ))}
-            </div>
-          )}
-          <div className="min-w-0 flex-1 space-y-2">
-            <p className="flex items-center gap-1 font-medium text-muted-foreground text-xs">
-              <HashIcon className="size-3.5" />
-              {tl({ message: "タグ", context: "Tag" })}
-            </p>
-            <h1 className="break-words font-bold text-2xl leading-tight tracking-tight md:text-3xl">
-              {props.enTagName ?? props.tag}
-              {props.enTagName && (
-                <span className="ml-2 font-normal text-lg text-muted-foreground">
-                  {props.tag}
-                </span>
-              )}
+      {/* 見出し（タグ名・数字・お気に入り登録）
+          以前は上の作品のモザイクとぼかした背景の大きな枠で、関連タグ・今週の人気・2 段の絞り込みと重なって
+          作品一覧が PC で 760px 下、スマホでは最初の画面に 1 枚も入らなかった。細い 1 段にまとめる */}
+      <header className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="flex min-w-0 items-baseline gap-1.5 break-words font-bold text-2xl leading-tight tracking-tight md:text-3xl">
+              <HashIcon
+                aria-hidden
+                className="size-5 shrink-0 self-center text-muted-foreground md:size-6"
+              />
+              <span className="min-w-0">
+                {props.enTagName ?? props.tag}
+                {props.enTagName && (
+                  <span className="ml-2 font-normal text-base text-muted-foreground">
+                    {props.tag}
+                  </span>
+                )}
+              </span>
             </h1>
-            {/* 数字（作品数・今週の新着・よく使われるモデル）。取れたものだけ出す */}
             <dl className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-muted-foreground text-sm">
               <div className="flex items-baseline gap-1">
                 <dt className="sr-only">{tl`作品数`}</dt>
@@ -530,8 +556,7 @@ export function TagPageView(props: Props) {
               )}
             </dl>
           </div>
-          {/* スマホは横いっぱい（お気に入り登録を広く）、PC は右にまとめる */}
-          <div className="flex w-full shrink-0 items-center gap-2 md:w-auto">
+          <div className="flex shrink-0 items-center gap-2">
             {props.promptHubPath && (
               // 380px 未満はアイコンだけ（並びのお気に入り登録の文字が 2 行に折れていた）
               <Button
@@ -551,200 +576,168 @@ export function TagPageView(props: Props) {
               </Button>
             )}
             <TagFollowButton
-              className="min-w-0 flex-1 md:w-40 md:flex-none"
+              className="w-auto shrink-0 px-4 max-sm:h-9"
               tag={props.tag}
               isFollow={isFollowedTag}
             />
             <TagActionOther tag={props.tag} />
           </div>
         </div>
+        {/* 関連タグ（見出しは読み上げだけ。1 行で横にスクロール） */}
+        {relatedTags.length > 0 && (
+          <section aria-labelledby="related-tags-heading">
+            <h2 id="related-tags-heading" className="sr-only">
+              {tl`関連タグ`}
+            </h2>
+            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {relatedTags.map((related) => (
+                // 左はそのタグのページ（リンク）、右の「+」はこのタグと両方が付いた作品の検索（組み合わせなのでボタン）
+                <div
+                  key={related.name}
+                  className="inline-flex h-9 shrink-0 items-stretch overflow-hidden rounded-full border bg-background text-muted-foreground text-sm"
+                >
+                  <Link
+                    to={tagHref(related.name)}
+                    className="inline-flex items-center gap-1 whitespace-nowrap pr-2 pl-3 font-medium transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <span className="text-muted-foreground/70">#</span>
+                    {related.label}
+                  </Link>
+                  <NavButton
+                    to={comboSearchHref(related.name)}
+                    aria-label={tl`「${tagLabel}」と「${related.label}」の両方が付いた作品を探す`}
+                    title={tl`「${tagLabel}」と「${related.label}」の両方が付いた作品を探す`}
+                    className="inline-flex w-8 items-center justify-center border-l transition-colors hover:bg-muted hover:text-foreground"
+                  >
+                    <PlusIcon className="size-3.5" />
+                  </NavButton>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </header>
 
-      {/* 関連タグ */}
-      {relatedTags.length > 0 && (
-        <section aria-labelledby="related-tags-heading" className="space-y-2">
-          <h2
-            id="related-tags-heading"
-            className="font-semibold text-muted-foreground text-xs"
+      {/* 並び順と絞り込み（1 行）。年齢・期間・種類・プロンプトは「絞り込み」の中にまとめ、
+          選んでいるときだけ外せるチップを下に出す */}
+      <div className="flex flex-col gap-2 border-b pb-3">
+        <div className="flex items-center gap-2">
+          <TagPageFilterButton
+            activeCount={activeFilters.length}
+            label={tl`絞り込み`}
           >
-            {tl`関連タグ`}
-          </h2>
-          <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {relatedTags.map((related) => (
-              // 左はそのタグのページ（リンク）、右の「+」はこのタグと両方が付いた作品の検索（組み合わせなのでボタン）
-              <div
-                key={related.name}
-                className="inline-flex h-9 shrink-0 items-stretch overflow-hidden rounded-full border bg-background text-muted-foreground text-sm"
+            {!props.isSensitive && (
+              <FilterGroup label={tl`年齢区分`}>
+                <Segmented
+                  legend={tl`年齢区分`}
+                  active={query.rating}
+                  items={(Object.keys(ratingLabels) as TagPageRating[]).map(
+                    (rating) => ({
+                      value: rating,
+                      label: ratingLabels[rating],
+                      to: hrefWith({ rating }),
+                    }),
+                  )}
+                />
+              </FilterGroup>
+            )}
+            <FilterGroup label={tl`期間`}>
+              <Segmented
+                legend={tl`期間`}
+                active={query.period ?? "all"}
+                items={periodItems.map((item) => ({
+                  ...item,
+                  to: hrefWith({
+                    period: item.value === "all" ? null : item.value,
+                  }),
+                }))}
+              />
+            </FilterGroup>
+            <FilterGroup label={tl`作品の種類`}>
+              <Segmented
+                legend={tl`作品の種類`}
+                active={query.workType ?? "all"}
+                items={workTypeItems.map((item) => ({
+                  ...item,
+                  to: hrefWith({
+                    workType: item.value === "all" ? null : item.value,
+                  }),
+                }))}
+              />
+            </FilterGroup>
+            <FilterGroup label={tl`プロンプト`}>
+              <NavButton
+                to={hrefWith({ hasPrompt: !query.hasPrompt })}
+                replace
+                aria-pressed={query.hasPrompt}
+                className={cn(
+                  "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
+                  query.hasPrompt
+                    ? "border-foreground bg-foreground text-background"
+                    : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                )}
               >
-                <Link
-                  to={tagHref(related.name)}
-                  className="inline-flex items-center gap-1 whitespace-nowrap pr-2 pl-3 font-medium transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <span className="text-muted-foreground/70">#</span>
-                  {related.label}
-                </Link>
-                <NavButton
-                  to={comboSearchHref(related.name)}
-                  aria-label={tl`「${tagLabel}」と「${related.label}」の両方が付いた作品を探す`}
-                  title={tl`「${tagLabel}」と「${related.label}」の両方が付いた作品を探す`}
-                  className="inline-flex w-8 items-center justify-center border-l transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <PlusIcon className="size-3.5" />
-                </NavButton>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* 今週の人気（この 1 週間に投稿された作品のいいね順）。3 件以上あるときだけ */}
-      {props.weeklyWorks.length >= 3 && (
-        <section aria-labelledby="tag-weekly-heading" className="space-y-2">
-          <div className="flex items-end justify-between gap-3">
-            <div className="min-w-0">
-              <h2 id="tag-weekly-heading" className="font-bold text-base">
-                {tl({ message: "今週の人気", context: "Popular this week" })}
-              </h2>
-              <p className="hidden text-muted-foreground text-xs sm:block">
-                {tl`この1週間に投稿された作品のいいね順`}
-              </p>
-            </div>
-            <NavButton
-              to={hrefWith({
-                period: "week",
-                orderBy: "LIKES_COUNT",
-                sort: "DESC",
-              })}
-              className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-full px-2 font-medium text-muted-foreground text-xs hover:bg-muted hover:text-foreground"
-            >
-              {tl`もっと見る`}
-              <ChevronRightIcon className="size-3.5" />
-            </NavButton>
-          </div>
-          <ol className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] [scrollbar-width:none] sm:gap-3 [&::-webkit-scrollbar]:hidden">
-            {props.weeklyWorks.map((work, index) => {
-              const title = t.workTitle(work.title, work.enTitle, work)
+                <SparklesIcon className="size-3.5" />
+                {tl`プロンプトあり`}
+              </NavButton>
+            </FilterGroup>
+            <FilterGroup label={tl`サムネイルの並べ方`} className="sm:hidden">
+              <GridLayoutToggle className="[&_button]:h-8" />
+            </FilterGroup>
+          </TagPageFilterButton>
+          <div
+            role="tablist"
+            aria-label={tl`並び順`}
+            className={cn(appPillRowClassName, "min-w-0 flex-1")}
+          >
+            {(Object.keys(orderLabels) as TagPageOrderBy[]).map((orderBy) => {
+              const isActive = query.orderBy === orderBy
               return (
-                <li key={work.id} className="w-24 shrink-0 sm:w-36">
-                  <Link
-                    to={`${pagePrefix}/posts/${work.id}`}
-                    onClick={(event) => onClickCoverLink(event, work.id)}
-                    className="group block space-y-1.5"
-                  >
-                    <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
-                      <img
-                        // スマホでは帯が一覧より上で最初に見える画像（LCP）になるので、先頭の数枚は遅らせずに読む
-                        src={toResizedImageUrl(
-                          work.smallThumbnailImageURL,
-                          240,
-                        )}
-                        alt={title}
-                        width={work.smallThumbnailImageWidth}
-                        height={work.smallThumbnailImageHeight}
-                        loading={index < 4 ? "eager" : "lazy"}
-                        fetchPriority={index < 2 ? "high" : undefined}
-                        decoding="async"
-                        className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
-                      />
-                      <span className="absolute top-1.5 left-1.5 flex size-6 items-center justify-center rounded-full bg-background/90 font-bold text-[11px] text-foreground tabular-nums shadow-sm">
-                        {index + 1}
-                      </span>
-                    </div>
-                    <p className="truncate font-medium text-xs">{title}</p>
-                    <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
-                      <span className="min-w-0 truncate">
-                        {work.user?.name}
-                      </span>
-                      <HeartIcon className="ml-auto size-3 shrink-0" />
-                      <span className="tabular-nums">{work.likesCount}</span>
-                    </p>
-                  </Link>
-                </li>
+                <NavButton
+                  key={orderBy}
+                  role="tab"
+                  aria-selected={isActive}
+                  to={hrefWith({ orderBy, sort: "DESC" })}
+                  replace
+                  className={appPillTabClassName(isActive)}
+                >
+                  {orderLabels[orderBy]}
+                </NavButton>
               )
             })}
-          </ol>
-        </section>
-      )}
-
-      {/* 並び順・絞り込み
-          並び順は丸いタブ（トップ・検索と同じ）、絞り込みは小さな切り替え（年齢・プロンプト・並べ方）にして見分けやすくする。
-          以前は全部が同じ大きさの黒いボタンで 1 列に並び、選んでいるもの（人気と全年齢）が 2 つ黒く並んで分かりにくく、
-          PC でも右の「元の比率」が切れていた。スマホは絞り込みを 1 行に収める */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          role="tablist"
-          aria-label={tl`並び順`}
-          className={cn(appPillRowClassName, "min-w-0")}
-        >
-          {(Object.keys(orderLabels) as TagPageOrderBy[]).map((orderBy) => {
-            const isActive = query.orderBy === orderBy
-            return (
+          </div>
+          <GridLayoutToggle className="hidden shrink-0 sm:inline-flex [&_button]:h-8" />
+        </div>
+        {activeFilters.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            {activeFilters.map((filter) => (
               <NavButton
-                key={orderBy}
-                role="tab"
-                aria-selected={isActive}
-                to={hrefWith({ orderBy, sort: "DESC" })}
+                key={filter.key}
+                to={filter.clearTo}
                 replace
-                className={appPillTabClassName(isActive)}
+                aria-label={tl`「${filter.label}」の絞り込みを外す`}
+                className="inline-flex h-8 items-center gap-1 rounded-full bg-muted px-3 font-medium text-xs hover:bg-muted/70"
               >
-                {orderLabels[orderBy]}
+                {filter.label}
+                <XIcon className="size-3.5 text-muted-foreground" />
               </NavButton>
-            )
-          })}
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
-          {!props.isSensitive && (
-            <Segmented
-              legend={tl`年齢区分`}
-              active={query.rating}
-              items={(Object.keys(ratingLabels) as TagPageRating[]).map(
-                (rating) => ({
-                  value: rating,
-                  label: ratingLabels[rating],
-                  to: hrefWith({ rating }),
-                }),
-              )}
-            />
-          )}
-          <NavButton
-            to={hrefWith({ hasPrompt: !query.hasPrompt })}
-            replace
-            aria-pressed={query.hasPrompt}
-            className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 font-medium text-xs transition-colors sm:px-3",
-              query.hasPrompt
-                ? "border-foreground bg-foreground text-background"
-                : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
-            )}
-          >
-            <SparklesIcon className="size-3.5" />
-            {tl`プロンプトあり`}
-          </NavButton>
-          <GridLayoutToggle className="ml-auto shrink-0 [&_button]:h-8" />
-        </div>
-      </div>
-      {/* 期間・種類（件数を数えないので、絞ると番号のページ送りの代わりに「もっと見る」になる） */}
-      <div className="-mt-2 flex flex-wrap items-center gap-1.5 border-b pb-3 sm:gap-2">
-        <Segmented
-          legend={tl`期間`}
-          active={query.period ?? "all"}
-          items={periodItems.map((item) => ({
-            ...item,
-            to: hrefWith({
-              period: item.value === "all" ? null : item.value,
-            }),
-          }))}
-        />
-        <Segmented
-          legend={tl`作品の種類`}
-          active={query.workType ?? "all"}
-          items={workTypeItems.map((item) => ({
-            ...item,
-            to: hrefWith({
-              workType: item.value === "all" ? null : item.value,
-            }),
-          }))}
-        />
+            ))}
+            <NavButton
+              to={hrefWith({
+                rating: props.isSensitive
+                  ? query.rating
+                  : TAG_PAGE_DEFAULT_RATING,
+                period: null,
+                workType: null,
+                hasPrompt: false,
+              })}
+              replace
+              className="inline-flex h-8 items-center rounded-full px-2 font-medium text-muted-foreground text-xs hover:text-foreground"
+            >
+              {tl`すべて外す`}
+            </NavButton>
+          </div>
+        )}
       </div>
 
       {props.isR18Fallback && (
@@ -852,6 +845,74 @@ export function TagPageView(props: Props) {
             />
           )}
         </div>
+      )}
+
+      {/* 今週の人気（この 1 週間に投稿された作品のいいね順）。3 件以上あるときだけ。
+          一覧より上に置くと一覧が画面の下へ押し出されていたので、一覧の後に置く */}
+      {props.weeklyWorks.length >= 3 && (
+        <section aria-labelledby="tag-weekly-heading" className="space-y-2">
+          <div className="flex items-end justify-between gap-3">
+            <div className="min-w-0">
+              <h2 id="tag-weekly-heading" className="font-bold text-base">
+                {tl({ message: "今週の人気", context: "Popular this week" })}
+              </h2>
+              <p className="hidden text-muted-foreground text-xs sm:block">
+                {tl`この1週間に投稿された作品のいいね順`}
+              </p>
+            </div>
+            <NavButton
+              to={hrefWith({
+                period: "week",
+                orderBy: "LIKES_COUNT",
+                sort: "DESC",
+              })}
+              className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-full px-2 font-medium text-muted-foreground text-xs hover:bg-muted hover:text-foreground"
+            >
+              {tl`もっと見る`}
+              <ChevronRightIcon className="size-3.5" />
+            </NavButton>
+          </div>
+          <ol className="-mx-1 flex gap-2.5 overflow-x-auto px-1 pb-1 [mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] [scrollbar-width:none] sm:gap-3 [&::-webkit-scrollbar]:hidden">
+            {props.weeklyWorks.map((work, index) => {
+              const title = t.workTitle(work.title, work.enTitle, work)
+              return (
+                <li key={work.id} className="w-24 shrink-0 sm:w-36">
+                  <Link
+                    to={`${pagePrefix}/posts/${work.id}`}
+                    onClick={(event) => onClickCoverLink(event, work.id)}
+                    className="group block space-y-1.5"
+                  >
+                    <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
+                      <img
+                        src={toResizedImageUrl(
+                          work.smallThumbnailImageURL,
+                          240,
+                        )}
+                        alt={title}
+                        width={work.smallThumbnailImageWidth}
+                        height={work.smallThumbnailImageHeight}
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+                      />
+                      <span className="absolute top-1.5 left-1.5 flex size-6 items-center justify-center rounded-full bg-background/90 font-bold text-[11px] text-foreground tabular-nums shadow-sm">
+                        {index + 1}
+                      </span>
+                    </div>
+                    <p className="truncate font-medium text-xs">{title}</p>
+                    <p className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <span className="min-w-0 truncate">
+                        {work.user?.name}
+                      </span>
+                      <HeartIcon className="ml-auto size-3 shrink-0" />
+                      <span className="tabular-nums">{work.likesCount}</span>
+                    </p>
+                  </Link>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
       )}
 
       {/* このタグについて（作品の傾向をまとめた説明） */}

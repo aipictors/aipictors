@@ -6942,6 +6942,7 @@ msgstr "Modelos que reproduzem pessoas reais não podem ser enviados."
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -22404,6 +22405,7 @@ msgid "トップの「おすすめ作品」での見え方（プレビュー）"
 msgstr "Prévia em “Obras recomendadas” na página inicial"
 
 #: app/components/grid-layout-toggle.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "サムネイルの並べ方"
 msgstr "Layout das miniaturas"
 
@@ -25406,7 +25408,6 @@ msgid "今週の記録を見る"
 msgstr "Ver os registros desta semana"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).settings.muted.tags/components/muted-tag-list.tsx
 msgctxt "Tag"
 msgid "タグ"
@@ -37650,6 +37651,7 @@ msgstr "Dormindo"
 
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絞り込み"
 msgstr "Filtros"
 
@@ -38499,6 +38501,10 @@ msgstr "Novo"
 #: app/components/coin-help-content.tsx
 msgid "詳しい画面"
 msgstr "Páginas úteis"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "すべて外す"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42607,6 +42613,11 @@ msgstr "2 anos"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "Posicione bonecos, aplique poses e gire a câmera para definir a composição."
+
+#. placeholder {0}: filter.label
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "「{0}」の絞り込みを外す"
+msgstr ""
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts

@@ -6943,6 +6943,7 @@ msgstr "Modeller som återskapar verkliga personer kan inte laddas upp."
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -22405,6 +22406,7 @@ msgid "トップの「おすすめ作品」での見え方（プレビュー）"
 msgstr "Förhandsgranskning i ”Rekommenderade verk” på startsidan"
 
 #: app/components/grid-layout-toggle.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "サムネイルの並べ方"
 msgstr "Miniatyrlayout"
 
@@ -25407,7 +25409,6 @@ msgid "今週の記録を見る"
 msgstr "Se veckans rekord"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).settings.muted.tags/components/muted-tag-list.tsx
 msgctxt "Tag"
 msgid "タグ"
@@ -37651,6 +37652,7 @@ msgstr "Sover"
 
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絞り込み"
 msgstr "Filtrera"
 
@@ -38500,6 +38502,10 @@ msgstr "Nytt"
 #: app/components/coin-help-content.tsx
 msgid "詳しい画面"
 msgstr "Användbara sidor"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "すべて外す"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "引用"
@@ -42608,6 +42614,11 @@ msgstr "2 år"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形を置いてポーズを付け、カメラを回して構図を決めます。"
 msgstr "Placera och posera figurer, rotera sedan kameran för att bestämma kompositionen."
+
+#. placeholder {0}: filter.label
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "「{0}」の絞り込みを外す"
+msgstr ""
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
