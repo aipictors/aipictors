@@ -66,6 +66,7 @@ import {
   EventAwardWorkList,
   EventAwardWorkListItemFragment,
 } from "~/routes/($lang).events.$event._index/components/event-award-work-list"
+import { EventRatingSegment } from "~/routes/($lang).events.$event._index/components/event-rating-segment"
 import {
   EventWorkList,
   EventWorkListItemFragment,
@@ -1473,16 +1474,6 @@ export default function EventDetailPage() {
               {tl`${worksCountText}件`}
             </span>
           </h2>
-          {event.slug && (
-            <SensitiveToggle
-              variant="compact"
-              targetUrl={
-                isSensitivePage
-                  ? `/events/${event.slug}`
-                  : `/r/events/${event.slug}`
-              }
-            />
-          )}
         </div>
 
         {event.works.length === 0 && data.page === 0 ? (
@@ -1525,6 +1516,23 @@ export default function EventDetailPage() {
                 WorkOrderby: orderBy,
                 worksOrderDeskAsc: "DESC",
               })
+            }
+            toolbarStart={
+              event.slug ? (
+                <SensitiveToggle
+                  targetUrl={
+                    isSensitivePage
+                      ? `/events/${event.slug}`
+                      : `/r/events/${event.slug}`
+                  }
+                  renderTrigger={({ isR18Mode, onToggle }) => (
+                    <EventRatingSegment
+                      isR18Mode={isR18Mode}
+                      onToggle={onToggle}
+                    />
+                  )}
+                />
+              ) : undefined
             }
             toolbarEnd={
               canContainSensitiveWorks ? (

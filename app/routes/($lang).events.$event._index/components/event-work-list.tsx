@@ -64,6 +64,8 @@ type Props = {
   sortVariant?: "dropdown" | "chips"
   onChangeOrderBy?: (orderBy: IntrospectionEnum<"WorkOrderBy">) => void
   /** 並び替えの右側に置く要素（モザイク切り替えなど） */
+  /** 並び替えの行の右側の先頭に出すもの（全年齢・R18 の切り替え） */
+  toolbarStart?: ReactNode
   toolbarEnd?: ReactNode
   /** チップで出す並び順（省略時は新着・いいね・ブックマーク・閲覧数・コメント） */
   chipSortTypes?: {
@@ -186,7 +188,8 @@ export function EventWorkList(props: Props) {
               )
             })}
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-2 md:gap-3">
+            {props.toolbarStart}
             <ViewerRatingToggle
               mode={props.isSensitivePage ? "sensitive" : "normal"}
               divider={props.toolbarEnd ? "end" : undefined}
