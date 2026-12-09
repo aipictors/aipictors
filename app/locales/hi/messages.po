@@ -2392,6 +2392,10 @@ msgstr "कृपया शेड्यूल्ड पोस्ट का स�
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "पाठक इसे पहले देखते हैं, जैसे प्रस्तावना या सामग्री से जुड़ी सूचना। बंद होने पर यह टेक्स्ट के बाद दिखता है।"
 
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "マイページへ"
+msgstr "मेरी प्रोफ़ाइल पर जाएँ"
+
 #: app/components/cross-platform-tooltip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
@@ -39119,6 +39123,11 @@ msgstr "चौकोर थंबनेल"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
 msgstr "गुलाबी छोटे बाल"
+
+#. placeholder {0}: props.ownerName ?? ""
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "{0}さんのページへ"
+msgstr "{0} की प्रोफ़ाइल पर जाएँ"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"

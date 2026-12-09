@@ -2392,6 +2392,10 @@ msgstr "Укажите время отложенной публикации"
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "Отображается перед текстом как предисловие или примечание. Если выключено, появится после текста."
 
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "マイページへ"
+msgstr "В мой профиль"
+
 #: app/components/cross-platform-tooltip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
@@ -39119,6 +39123,11 @@ msgstr "Квадратные миниатюры"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
 msgstr "Розовые короткие волосы"
+
+#. placeholder {0}: props.ownerName ?? ""
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "{0}さんのページへ"
+msgstr "На страницу пользователя {0}"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"

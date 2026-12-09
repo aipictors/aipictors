@@ -2392,6 +2392,10 @@ msgstr "예약 게시 시간을 입력해 주세요"
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "머리말이나 주의 사항처럼 독자가 먼저 읽게 돼요. 끄면 본문 뒤에 표시돼요."
 
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "マイページへ"
+msgstr "내 페이지로"
+
 #: app/components/cross-platform-tooltip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
@@ -39119,6 +39123,11 @@ msgstr "정사각형 썸네일"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
 msgstr "핑크색 단발머리"
+
+#. placeholder {0}: props.ownerName ?? ""
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "{0}さんのページへ"
+msgstr "{0}님의 페이지로"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"

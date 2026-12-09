@@ -2392,6 +2392,10 @@ msgstr "Inserisci un orario per la pubblicazione programmata"
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "I lettori lo vedono per primo, come una prefazione o un avviso sui contenuti. Quando è disattivato, appare dopo il testo."
 
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "マイページへ"
+msgstr "Vai alla mia pagina"
+
 #: app/components/cross-platform-tooltip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
@@ -39122,6 +39126,11 @@ msgstr "Miniature quadrate"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
 msgstr "Capelli corti rosa"
+
+#. placeholder {0}: props.ownerName ?? ""
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "{0}さんのページへ"
+msgstr "Vai alla pagina di {0}"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"

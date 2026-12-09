@@ -2392,6 +2392,10 @@ msgstr "請輸入排程發布的時間"
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "可作為前言或注意事項，讓讀者在內文之前先讀到。關閉時會顯示在內文之後（後記）"
 
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "マイページへ"
+msgstr "前往我的個人頁面"
+
 #: app/components/cross-platform-tooltip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
@@ -39120,6 +39124,11 @@ msgstr "裁切為正方形顯示"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
 msgstr "粉色短髮"
+
+#. placeholder {0}: props.ownerName ?? ""
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "{0}さんのページへ"
+msgstr "前往 {0} 的個人頁面"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"

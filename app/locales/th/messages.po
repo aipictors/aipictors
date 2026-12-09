@@ -2392,6 +2392,10 @@ msgstr "กรุณาระบุเวลาสำหรับโพสต์
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "ผู้อ่านจะเห็นส่วนนี้ก่อน เช่น คำนำหรือคำเตือนเนื้อหา เมื่อปิดใช้งาน ส่วนนี้จะแสดงหลังเนื้อหา"
 
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "マイページへ"
+msgstr "ไปที่หน้าของฉัน"
+
 #: app/components/cross-platform-tooltip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "ヘルプ"
@@ -39122,6 +39126,11 @@ msgstr "ภาพตัวอย่างสี่เหลี่ยมจัต
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
 msgstr "ผมสั้นสีชมพู"
+
+#. placeholder {0}: props.ownerName ?? ""
+#: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+msgid "{0}さんのページへ"
+msgstr "ไปที่หน้าของคุณ {0}"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像の大きさ"
