@@ -9326,6 +9326,7 @@ msgstr "कृपया शीर्षक, विवरण या टैग म
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).events.$event._index/components/event-rating-segment.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -34499,6 +34500,10 @@ msgstr "अभी एक नई कृति पोस्ट की है!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークに追加しました。"
 msgstr "बुकमार्क में जोड़ दिया गया।"
+
+#: app/routes/($lang).events.$event._index/components/event-rating-segment.tsx
+msgid "参加作品の年齢区分"
+msgstr "भाग लेने वाली कृतियों की आयु सीमा"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "ホームへ"

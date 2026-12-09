@@ -9327,6 +9327,7 @@ msgstr "Veuillez ne pas utiliser de mots trop explicites dans les titres, descri
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).events.$event._index/components/event-rating-segment.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
@@ -34501,6 +34502,10 @@ msgstr "Nouvelle œuvre publiée !"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークに追加しました。"
 msgstr "Ajouté aux favoris."
+
+#: app/routes/($lang).events.$event._index/components/event-rating-segment.tsx
+msgid "参加作品の年齢区分"
+msgstr "Restriction d'âge des œuvres participantes"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "ホームへ"
