@@ -214,8 +214,8 @@ export function PromotionWorkCard(props: {
           ) : (
             <p className="line-clamp-2 font-bold text-sm">{props.title}</p>
           )}
+          {/* 狭い幅（320px・ログイン中の「フォロー中」）では作者が 12px まで縮んでいたので、入らなければフォローを次の行へ */}
           {props.userName && (
-            {/* 狭い幅（320px・ログイン中の「フォロー中」）では作者が 12px まで縮んでいたので、入らなければフォローを次の行へ */}
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
               {href && props.userLogin ? (
                 <Link
