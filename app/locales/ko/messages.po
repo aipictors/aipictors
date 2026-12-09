@@ -25849,6 +25849,10 @@ msgstr "이 스티커 보내기"
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "로그인하면 다음 단계를 안내해 드릴게요!"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "作者が説明欄に書いたルール"
+msgstr "작성자가 설명란에 기재한 규칙"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "目"
@@ -34549,6 +34553,10 @@ msgstr "그 외 {0}개의 제안"
 #: app/routes/($lang).settings.profile/components/header-frame-setting.tsx
 msgid "ガチャを見る"
 msgstr "가챠 보기"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "日本語は自動の翻訳です。正確な内容は原文（英語など）を確認してください"
+msgstr "일본어는 자동 번역된 내용입니다. 정확한 내용은 원문(영어 등)을 확인해 주세요."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "お尻を向けて振り返る"
@@ -44349,6 +44357,10 @@ msgstr "자동화 도구를 이용한 부정 이용"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "LoRA の学習は有料プランの方だけ使えます"
 msgstr "LoRA 학습은 유료 플랜 이용자만 사용할 수 있습니다."
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "説明欄には条件付きの商用利用の制限（編集していない画像は商用不可など）が書かれていますが、Civitai の設定では生成した画像の販売が認められています。下の「作者が説明欄に書いたルール」を確認してください。"
+msgstr "설명란에 조건부 상업적 이용 제한(편집하지 않은 이미지는 상업적 이용 불가 등)이 기재되어 있으나, Civitai 설정상 생성된 이미지의 판매는 허용되어 있습니다. 아래의 '작성자가 설명란에 기재한 규칙'을 확인해 주세요."
 
 #: app/routes/($lang)._main._index/components/home-quick-links.tsx
 msgid "ランキングとプラン"
