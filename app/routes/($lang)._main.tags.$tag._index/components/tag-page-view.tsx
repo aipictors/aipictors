@@ -532,10 +532,20 @@ export function TagPageView(props: Props) {
           {/* スマホは横いっぱい（お気に入り登録を広く）、PC は右にまとめる */}
           <div className="flex w-full shrink-0 items-center gap-2 md:w-auto">
             {props.promptHubPath && (
-              <Button asChild variant="outline" className="rounded-full">
-                <Link to={props.promptHubPath}>
-                  <SparklesIcon className="mr-1 size-4" />
-                  {tl({ message: "呪文まとめ", context: "Prompts" })}
+              // 380px 未満はアイコンだけ（並びのお気に入り登録の文字が 2 行に折れていた）
+              <Button
+                asChild
+                variant="outline"
+                className="shrink-0 rounded-full max-[379px]:w-10 max-[379px]:px-0"
+              >
+                <Link
+                  to={props.promptHubPath}
+                  aria-label={tl({ message: "呪文まとめ", context: "Prompts" })}
+                >
+                  <SparklesIcon className="size-4 min-[380px]:mr-1" />
+                  <span className="max-[379px]:sr-only">
+                    {tl({ message: "呪文まとめ", context: "Prompts" })}
+                  </span>
                 </Link>
               </Button>
             )}
