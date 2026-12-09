@@ -39,7 +39,6 @@ import { Link, useNavigate } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
-import { TagActionOther } from "~/routes/($lang)._main.tags._index/components/tag-action-other"
 import type { loader } from "~/routes/($lang)._main.tags.$tag._index/route"
 import { TAG_WEEKLY_LIMIT } from "~/routes/($lang)._main.tags.$tag._index/tag-page-data"
 import {
@@ -511,7 +510,7 @@ export function TagPageView(props: Props) {
                 aria-hidden
                 className="size-5 shrink-0 self-center text-muted-foreground md:size-6"
               />
-              <span className="min-w-0">
+              <span className="min-w-0 [word-break:auto-phrase]">
                 {props.enTagName ?? props.tag}
                 {props.enTagName && (
                   <span className="ml-2 font-normal text-base text-muted-foreground">
@@ -522,30 +521,11 @@ export function TagPageView(props: Props) {
             </h1>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            {props.promptHubPath && (
-              // 380px 未満はアイコンだけ（並びのお気に入り登録の文字が 2 行に折れていた）
-              <Button
-                asChild
-                variant="outline"
-                className="shrink-0 rounded-full max-[379px]:w-10 max-[379px]:px-0"
-              >
-                <Link
-                  to={props.promptHubPath}
-                  aria-label={tl({ message: "呪文まとめ", context: "Prompts" })}
-                >
-                  <SparklesIcon className="size-4 min-[380px]:mr-1" />
-                  <span className="max-[379px]:sr-only">
-                    {tl({ message: "呪文まとめ", context: "Prompts" })}
-                  </span>
-                </Link>
-              </Button>
-            )}
             <TagFollowButton
-              className="w-auto shrink-0 px-4 max-sm:h-9 max-sm:px-3 max-sm:text-xs"
+              className="w-auto shrink-0 whitespace-nowrap px-4 max-sm:h-9 max-sm:px-3 max-sm:text-xs"
               tag={props.tag}
               isFollow={isFollowedTag}
             />
-            <TagActionOther tag={props.tag} />
           </div>
         </div>
         {/* 数字（作品数・今週の新着・よく使われるモデル）。スマホでタイトルの横に入れるとボタンに押されて 3 行に折れていたので、横いっぱいの行にする */}
@@ -617,6 +597,16 @@ export function TagPageView(props: Props) {
               </div>
             )}
           </dl>
+          {/* 呪文まとめ（タグ名の横に置くとタグ名が折れていたので、数字の行の最後に） */}
+          {props.promptHubPath && (
+            <Link
+              to={props.promptHubPath}
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border px-3 font-medium text-xs transition-colors hover:bg-muted"
+            >
+              <SparklesIcon className="size-3.5 text-violet-500" />
+              {tl({ message: "呪文まとめ", context: "Prompts" })}
+            </Link>
+          )}
         </div>
         {/* 関連タグ（見出しは読み上げだけ。1 行で横にスクロール） */}
         {relatedTags.length > 0 && (

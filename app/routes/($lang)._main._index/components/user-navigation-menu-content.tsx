@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { type ApolloClient, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
@@ -22,6 +22,7 @@ import {
 import { useContext, useEffect, useState } from "react"
 import { CoinIcon } from "~/components/coin-icon"
 import { ListLikeCountMenuItem } from "~/components/list-like-count-menu-item"
+import { LocaleDropdownSub } from "~/components/locale-switcher"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { useTheme } from "~/components/theme-provider"
 import {
@@ -38,7 +39,6 @@ import {
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
-import { LocaleDropdownSub } from "~/components/locale-switcher"
 import { Link } from "~/lib/app/locale-router"
 import {
   getViewerRequestHeaders,
@@ -172,7 +172,6 @@ function UserNavigationMenuContent(props: Props) {
     setTheme(newTheme)
   }
 
-
   const setMode = (theme: string) => {
     if (theme === "system" || theme === "light" || theme === "dark") {
       return theme
@@ -211,7 +210,7 @@ function UserNavigationMenuContent(props: Props) {
   const coinLabel = (
     <span className="inline-flex items-center gap-1">
       <CoinIcon className="h-4 w-4 shrink-0" />
-      <span>{t({ message: `フリーコイン`, context: "Free Coins" })}</span>
+      <span>{t({ message: "フリーコイン", context: "Free Coins" })}</span>
     </span>
   )
 
@@ -290,26 +289,23 @@ function UserNavigationMenuContent(props: Props) {
         </div>
         <Link
           to="/settings/points"
-          className="mt-5 flex flex-col items-start gap-2 hover:underline"
+          // 数字の列の幅を 2 行でそろえ、ラベルの書き出しを合わせる（数字の桁で「フリーコイン」「プレミアムコイン」の位置がずれていた）
+          className="mt-5 grid w-fit grid-cols-[20px_auto_auto] items-center gap-x-2 gap-y-1.5 hover:underline"
         >
-          <div className="flex items-center gap-2">
-            <CoinIcon className="h-5 w-5 shrink-0" />
-            <span className={userNavigationStyles.followCount}>
-              {freeCoinBalance ?? "-"}
-            </span>
-            <span className={userNavigationStyles.followLabel}>
-              {t({ message: `フリーコイン`, context: "Free Coins" })}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <PremiumCoinIcon className="h-5 w-5 shrink-0" />
-            <span className={userNavigationStyles.followCount}>
-              {premiumCoinBalance ?? "-"}
-            </span>
-            <span className={userNavigationStyles.followLabel}>
-              {t({ message: `プレミアムコイン`, context: "Premium Coins" })}
-            </span>
-          </div>
+          <CoinIcon className="h-5 w-5 shrink-0" />
+          <span className="text-right font-bold text-lg tabular-nums leading-7">
+            {freeCoinBalance ?? "-"}
+          </span>
+          <span className="whitespace-nowrap text-muted-foreground text-xs">
+            {t({ message: "フリーコイン", context: "Free Coins" })}
+          </span>
+          <PremiumCoinIcon className="h-5 w-5 shrink-0" />
+          <span className="text-right font-bold text-lg tabular-nums leading-7">
+            {premiumCoinBalance ?? "-"}
+          </span>
+          <span className="whitespace-nowrap text-muted-foreground text-xs">
+            {t({ message: "プレミアムコイン", context: "Premium Coins" })}
+          </span>
         </Link>
       </div>
 
