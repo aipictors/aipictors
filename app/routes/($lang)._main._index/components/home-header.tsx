@@ -676,7 +676,7 @@ function HomeHeader(props: Props) {
               <div className="hidden md:contents">
                 <HomeHeaderNotLoggedInMenu />
               </div>
-              <LoginDialogButton className="h-10 px-4 max-[359px]:px-3" />
+              <LoginDialogButton className="h-10 px-4 max-[399px]:px-3" />
             </div>
           ))}
 

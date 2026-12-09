@@ -32,7 +32,7 @@ export function HomeHeaderAuthPlaceholder() {
         <div className="hidden md:block md:size-10" />
         <Link
           to="/login"
-          className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 font-medium text-primary-foreground text-sm max-[359px]:px-3"
+          className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 font-medium text-primary-foreground text-sm max-[399px]:px-3"
         >
           {t({ message: `ログイン`, context: "Login" })}
         </Link>
