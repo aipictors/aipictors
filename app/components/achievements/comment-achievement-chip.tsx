@@ -83,7 +83,7 @@ export function CommentAchievementChip(props: Props) {
   return (
     <Popover>
       <PopoverTrigger
-        className="inline-flex size-[22px] shrink-0 items-center justify-center rounded-full transition hover:scale-110 hover:bg-muted"
+        className="inline-flex size-6 shrink-0 items-center justify-center rounded-full transition hover:scale-110 hover:bg-muted"
         aria-label={tl`実績レベル ${level}（${tierName}）`}
         title={tl`Lv.${level} ${tierName}`}
       >

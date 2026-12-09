@@ -182,7 +182,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                     </button>
                   ) : (
                     <Link
-                      className="min-w-0 font-bold hover:underline"
+                      className="flex min-h-6 min-w-0 items-center font-bold hover:underline"
                       to={`/posts/${work.id}`}
                     >
                       <p className="truncate text-sm">
@@ -191,7 +191,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                     </Link>
                   )}
                   <div className="flex min-w-0 items-center justify-between gap-2">
-                    <Link className="min-w-0" to={`/users/${work.user?.id}`}>
+                    <Link className="flex min-h-6 min-w-0 items-center" to={`/users/${work.user?.id}`}>
                       <div className="flex min-w-0 items-center gap-1.5">
                         <UserAvatarWithFrame
                           alt={work.user?.name ?? ""}
@@ -370,7 +370,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                       </button>
                     ) : (
                       <Link
-                        className="min-w-0 font-bold hover:underline"
+                        className="flex min-h-6 min-w-0 items-center font-bold hover:underline"
                         to={`/posts/${work.id}`}
                       >
                         <p className="truncate text-sm">
@@ -379,7 +379,7 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                       </Link>
                     )}
                     <div className="flex min-w-0 items-center justify-between gap-2">
-                      <Link className="min-w-0" to={`/users/${work.user?.id}`}>
+                      <Link className="flex min-h-6 min-w-0 items-center" to={`/users/${work.user?.id}`}>
                         <div className="flex min-w-0 items-center gap-1.5">
                           <UserAvatarWithFrame
                             alt={work.user?.name ?? ""}

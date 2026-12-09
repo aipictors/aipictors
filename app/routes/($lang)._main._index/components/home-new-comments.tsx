@@ -43,7 +43,7 @@ export function HomeNewCommentsSection(props: Props) {
         <h2 className="font-bold text-sm">{tl`新規コメント`}</h2>
         <Link
           to={`${props.isSensitive ? "/r" : ""}/comments/new`}
-          className="flex shrink-0 items-center text-muted-foreground text-xs hover:text-foreground"
+          className="flex min-h-6 shrink-0 items-center text-muted-foreground text-xs hover:text-foreground"
         >
           {tl({ message: `もっと見る`, context: "View More" })}
           <ChevronRightIcon className="size-3.5" />

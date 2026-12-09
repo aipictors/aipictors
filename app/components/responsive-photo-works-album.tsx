@@ -220,7 +220,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                       </button>
                     ) : (
                       <Link
-                        className="min-w-0 font-bold hover:underline"
+                        className="flex min-h-6 min-w-0 items-center font-bold hover:underline"
                         to={`/posts/${workItem.id}`}
                         onClick={(event) => onClickWorkLink(event, workItem.id)}
                       >
@@ -236,7 +236,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                     {workItem.user && (
                       <div className="flex min-w-0 items-center justify-between gap-2">
                         <Link
-                          className="min-w-0"
+                          className="flex min-h-6 min-w-0 items-center"
                           to={`${props.userLinkPrefix || "/users"}/${workItem.user.id}`}
                         >
                           <div className="flex min-w-0 items-center gap-1.5">
@@ -481,7 +481,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                         </button>
                       ) : (
                         <Link
-                          className="min-w-0 font-bold hover:underline"
+                          className="flex min-h-6 min-w-0 items-center font-bold hover:underline"
                           to={`/posts/${work.id}`}
                           onClick={(event) => onClickWorkLink(event, work.id)}
                         >
@@ -493,7 +493,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                       {work.user && (
                         <div className="flex min-w-0 items-center justify-between gap-2">
                           <Link
-                            className="min-w-0"
+                            className="flex min-h-6 min-w-0 items-center"
                             to={`${props.userLinkPrefix || "/users"}/${work.user.id}`}
                           >
                             <div className="flex min-w-0 items-center gap-1.5">

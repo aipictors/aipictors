@@ -258,7 +258,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
               </div>
 
               <LocaleSwitcherButton className="self-start" />
-              <div className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground text-xs">
+              <div className="flex flex-wrap gap-x-3 text-muted-foreground text-xs [&>a]:inline-flex [&>a]:min-h-6 [&>a]:items-center">
                 <Link className="hover:text-foreground" to="/contact">
                   {tl`お問い合わせ`}
                 </Link>
