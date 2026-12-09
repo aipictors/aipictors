@@ -465,7 +465,7 @@ export function TagPageView(props: Props) {
             )
           })}
         </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
           {!props.isSensitive && (
             <fieldset className="relative inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5">
               <legend className="sr-only">{tl`年齢区分`}</legend>
@@ -478,7 +478,7 @@ export function TagPageView(props: Props) {
                     replace
                     aria-pressed={isActive}
                     className={cn(
-                      "flex h-8 items-center whitespace-nowrap rounded-full px-3 font-medium text-xs transition-colors",
+                      "flex h-8 items-center whitespace-nowrap rounded-full px-2.5 font-medium text-xs transition-colors sm:px-3",
                       isActive
                         ? "bg-background text-foreground shadow-sm"
                         : "text-muted-foreground hover:text-foreground",
@@ -495,7 +495,7 @@ export function TagPageView(props: Props) {
             replace
             aria-pressed={query.hasPrompt}
             className={cn(
-              "inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
+              "inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 font-medium text-xs transition-colors sm:px-3",
               query.hasPrompt
                 ? "border-foreground bg-foreground text-background"
                 : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
