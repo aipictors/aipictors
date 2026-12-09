@@ -448,8 +448,9 @@ function HomeHeader(props: Props) {
             to={getSensitiveLink("/")}
             onClick={() => setSearchText("")}
             aria-label={t`ホーム`}
-            // 360px 未満は幅が足りないので出さない（ホームは画面下のタブとメニューから行ける）
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg max-[359px]:hidden md:hidden"
+            // 380px 未満は幅が足りないので出さない（ホームは画面下のタブとメニューから行ける）。
+            // 右の部品は左へはみ出して重なるので、英語・ログイン中（通知とアイコンが並ぶ）でも入る幅で切る
+            className="flex size-10 shrink-0 items-center justify-center rounded-lg max-[379px]:hidden md:hidden"
           >
             <img
               src="/icon.svg"
@@ -639,9 +640,9 @@ function HomeHeader(props: Props) {
           </div>
         )}
         {/* 言語の切り替え（日本語が読めない人が最初に探す地球のアイコン。ログインの有無に関係なく出す） */}
-        {/* 360px 未満はメニューの下の言語の切り替えを使う（ヘッダーに入りきらない） */}
+        {/* 400px 未満はメニューの下の言語の切り替えを使う（ヘッダーに入りきらない） */}
         {!isSearchFormOpen && (
-          <LocaleSwitcherIconButton className="max-[359px]:hidden" />
+          <LocaleSwitcherIconButton className="max-[399px]:hidden" />
         )}
         {/* お知らせアイコンとプロフィールアイコン */}
         {!isSearchFormOpen &&
