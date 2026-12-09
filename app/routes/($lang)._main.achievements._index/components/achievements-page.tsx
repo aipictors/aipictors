@@ -7,12 +7,14 @@ import { graphql, type ResultOf } from "gql.tada"
 import {
   CalendarCheckIcon,
   CheckIcon,
+  ChevronRightIcon,
   CrownIcon,
   FlameIcon,
   Loader2Icon,
   ShareIcon,
   SparklesIcon,
   TrophyIcon,
+  UserRoundIcon,
 } from "lucide-react"
 import { useContext, useEffect, useMemo, useRef, useState } from "react"
 import { AchievementBadge } from "~/components/achievements/achievement-badge"
@@ -101,7 +103,9 @@ export function AchievementsPage() {
     return <AchievementsLoggedOut />
   }
 
-  if (loading && achievements.length === 0) {
+  // ログインの確認中（問い合わせを止めている間）や読み込み中は、まだ結果が無いので待つ
+  // （以前はこの間に「表示しない設定にしています」が一瞬出ていた）
+  if ((loading || data === undefined) && achievements.length === 0) {
     return (
       <div className="flex min-h-[462px] items-center justify-center">
         <Loader2Icon className="size-8 animate-spin text-border" />
@@ -110,7 +114,7 @@ export function AchievementsPage() {
   }
 
   // 本人が他の人に見せない設定にしている
-  if (!isViewer && !loading && summary === null) {
+  if (!isViewer && !loading && data !== undefined && summary === null) {
     return (
       <div className="mx-auto max-w-xl space-y-2 py-24 text-center">
         <p className="font-bold text-lg">
@@ -135,6 +139,13 @@ export function AchievementsPage() {
         summary={summary}
         isViewer={isViewer}
         ownerName={data?.owner?.name ?? null}
+        profilePath={
+          isViewer
+            ? authContext.userId
+              ? `/users/${authContext.userId}`
+              : null
+            : `/users/${userParam}`
+        }
         onSelect={(key) =>
           setSelected(achievements.find((item) => item.key === key) ?? null)
         }
@@ -329,6 +340,8 @@ function AchievementHero(props: {
   summary: Summary | null
   isViewer: boolean
   ownerName: string | null
+  /** マイページ（他の人ならその人のページ）へのリンク先 */
+  profilePath: string | null
   onSelect: (key: string) => void
   /** 自分のときだけ（シェアカード） */
   onShare?: () => void
@@ -359,6 +372,19 @@ function AchievementHero(props: {
             <p className="text-muted-foreground text-sm">
               {tl`創作・応援・毎日の訪問がバッジになります`}
             </p>
+            {props.profilePath && (
+              <Link
+                to={props.profilePath}
+                className="inline-flex items-center gap-1 rounded-full border bg-background/80 px-3 py-1 font-semibold text-xs hover:bg-muted"
+                data-testid="achievements-profile-link"
+              >
+                <UserRoundIcon className="size-3.5" />
+                {props.isViewer
+                  ? tl`マイページへ`
+                  : tl`${props.ownerName ?? ""}さんのページへ`}
+                <ChevronRightIcon className="size-3.5" />
+              </Link>
+            )}
             {props.onShare && (
               <button
                 type="button"
