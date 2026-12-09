@@ -24,6 +24,26 @@ const MIN_REFETCH_GAP_MS = 20_000
 /** 画面の中で置き場所が替わって付け直しても、前回の値をすぐ出して取り直しを省く */
 let lastStatus: ServerStatus | null = null
 let lastRequestedAt = 0
+/** 取りに行っている途中の分。同じ画面に印が 2 つ出るとき（PC・スマホの枠）は、あとの方も同じ結果を待つ */
+let pendingStatus: Promise<ServerStatus | null> | null = null
+
+const fetchServerStatus = (): Promise<ServerStatus | null> => {
+  if (pendingStatus) return pendingStatus
+  lastRequestedAt = Date.now()
+  pendingStatus = fetch("/api/generation/status")
+    .then(async (response) => {
+      if (!response.ok) return null
+      const body = (await response.json()) as { data: ServerStatus | null }
+      if (body.data) lastStatus = body.data
+      return body.data
+    })
+    // 取れなければ前回の表示のまま
+    .catch(() => null)
+    .finally(() => {
+      pendingStatus = null
+    })
+  return pendingStatus
+}
 
 type Level = "stopped" | "partial" | "busy" | "normal" | "free"
 
@@ -59,20 +79,15 @@ export function GenerationServerStatusBadge(props: { className?: string }) {
     let isCancelled = false
     const load = async () => {
       if (document.visibilityState === "hidden") return
-      if (Date.now() - lastRequestedAt < MIN_REFETCH_GAP_MS) {
+      if (
+        pendingStatus === null &&
+        Date.now() - lastRequestedAt < MIN_REFETCH_GAP_MS
+      ) {
         if (lastStatus !== null) setStatus(lastStatus)
         return
       }
-      lastRequestedAt = Date.now()
-      try {
-        const response = await fetch("/api/generation/status")
-        if (!response.ok) return
-        const body = (await response.json()) as { data: ServerStatus | null }
-        if (body.data) lastStatus = body.data
-        if (!isCancelled && body.data) setStatus(body.data)
-      } catch {
-        // 取れなければ前回の表示のまま
-      }
+      const value = await fetchServerStatus()
+      if (!isCancelled && value) setStatus(value)
     }
     load()
     const intervalId = setInterval(load, REFRESH_INTERVAL_MS)

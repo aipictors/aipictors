@@ -1,4 +1,4 @@
-import { getAuth, getIdToken } from "firebase/auth"
+import { getAuth, getIdToken, type User } from "firebase/auth"
 import { useEffect, useState } from "react"
 
 /**
@@ -76,9 +76,43 @@ export const LOYALTY_MILESTONE_MONTHS = [2, 3, 6, 12, 18, 24, 36] as const
 /** 3 か月目から保護できる枚数に足す数（aipictors-system の LOYALTY_PROTECT_BONUS と同じ） */
 export const LOYALTY_PROTECT_BONUS = 50
 
-const loyaltyCache: { userId: string | null; value: LoyaltyStatus | null } = {
+const loyaltyCache: {
+  userId: string | null
+  value: LoyaltyStatus | null
+  /** 取りに行っている途中の分（生成画面では 2〜3 か所が同時に呼び、同じ要求が並んでいた） */
+  pending: { userId: string; promise: Promise<LoyaltyStatus | null> } | null
+} = {
   userId: null,
   value: null,
+  pending: null,
+}
+
+const fetchLoyaltyStatus = (user: User): Promise<LoyaltyStatus | null> => {
+  if (loyaltyCache.pending?.userId === user.uid) {
+    return loyaltyCache.pending.promise
+  }
+  const promise = (async () => {
+    try {
+      const token = await getIdToken(user)
+      const response = await fetch("/api/stripe/subscription-loyalty", {
+        headers: { authorization: `Bearer ${token}` },
+      })
+      if (!response.ok) return null
+      const json = (await response.json()) as { data: LoyaltyStatus | null }
+      if (json.data) {
+        loyaltyCache.userId = user.uid
+        loyaltyCache.value = json.data
+      }
+      return json.data
+    } catch {
+      // 表示が出ないだけ
+      return null
+    } finally {
+      loyaltyCache.pending = null
+    }
+  })()
+  loyaltyCache.pending = { userId: user.uid, promise }
+  return promise
 }
 
 /**
@@ -98,20 +132,8 @@ export function useLoyaltyStatus(enabled = true) {
         setStatus(loyaltyCache.value)
         return
       }
-      try {
-        const token = await getIdToken(user)
-        const response = await fetch("/api/stripe/subscription-loyalty", {
-          headers: { authorization: `Bearer ${token}` },
-        })
-        if (!response.ok) return
-        const json = (await response.json()) as { data: LoyaltyStatus | null }
-        if (isCancelled || !json.data) return
-        loyaltyCache.userId = user.uid
-        loyaltyCache.value = json.data
-        setStatus(json.data)
-      } catch {
-        // 表示が出ないだけ
-      }
+      const value = await fetchLoyaltyStatus(user)
+      if (!isCancelled && value) setStatus(value)
     }
     void load()
     const unsubscribe = getAuth().onAuthStateChanged(() => void load())
