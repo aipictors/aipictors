@@ -316,7 +316,8 @@ export function SettingAdvertisementsForm() {
 
   return (
     <div className="w-full space-y-4">
-      <div className="flex justify-between">
+      {/* 狭い幅では 2 つのボタンを折り返す（320px で右のボタンが画面の外に切れていた） */}
+      <div className="flex flex-wrap justify-between gap-2">
         <Button
           disabled={viewMode === "list"}
           onClick={() => handleModeSwitch("list")}
@@ -336,9 +337,10 @@ export function SettingAdvertisementsForm() {
               {t`エラーが発生しました`}: {error.message}
             </p>
           )}
-          <div className="flex items-center space-x-2">
-            <p className="w-24">{t`配信月`}：</p>
+          <div className="flex items-center gap-2">
+            <p className="w-24 shrink-0">{t`配信月`}：</p>
             <Input
+              className="min-w-0"
               type="month"
               value={date ? format(date, "yyyy-MM") : ""}
               onChange={(event) => {

@@ -99,7 +99,7 @@ export function ModerationReportsContainer(_props: Props) {
   ]
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-4">
+    <div className="mx-auto w-full min-w-0 max-w-3xl space-y-4 p-4">
       <div className="space-y-1">
         <h1 className="font-bold text-xl">{t`運営からのお知らせ`}</h1>
         <p className="text-muted-foreground text-sm">
