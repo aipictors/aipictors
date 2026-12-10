@@ -315,7 +315,7 @@ function UserNavigationMenuContent(props: Props) {
           ].map((row) => (
             <div
               key={row.key}
-              className="flex min-h-[28px] items-center px-1.5"
+              className="flex min-h-[28px] items-center"
               title={row.value?.toLocaleString()}
             >
               {row.icon}
