@@ -100,6 +100,7 @@ const SERIES_COLORS: Record<string, [string, string]> = {
   series: ["#a5b4fc", "#3730a3"],
   "stickers-created": ["#f0abfc", "#a21caf"],
   "bookmarks-received": ["#fcd34d", "#92400e"],
+  "comments-received": ["#5eead4", "#0f766e"],
   "post-days": ["#86efac", "#166534"],
   "post-streak": ["#fda4af", "#be123c"],
   "achievements-unlocked": ["#fbbf24", "#78350f"],
