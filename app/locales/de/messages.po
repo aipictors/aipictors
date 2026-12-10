@@ -540,6 +540,11 @@ msgstr "Wird gelesen"
 msgid "SGM Uniform"
 msgstr "SGM Uniform"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "アニメ絵で実写を避ける"
+msgstr ""
+
 #: app/lib/requests-api.ts
 msgid "このユーザーにはリクエストできません"
 msgstr "Du kannst diesem Nutzer keinen Auftrag erteilen"
@@ -899,6 +904,11 @@ msgstr "Sticker erstellen"
 msgid "{imageCount, plural, other {{imageCount}枚}}"
 msgstr "{imageCount, plural, one {{imageCount} Bild} other {{imageCount} Bilder}}"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "実写で絵を避ける"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "光をしっかり反映"
 msgstr "Licht präzise reflektieren"
@@ -1008,6 +1018,7 @@ msgid "報酬: クリエイター報酬に参加すると、あなたへの推�
 msgstr "Belohnungen: Nimm an den Creator-Belohnungen teil, um für gekaufte Premium-Münzen, die du als Unterstützung erhältst, Auszahlungen auf dein Bankkonto zu bekommen (¥500 pro 1.000 Münzen; Creator, die R18- / R18G-Werke veröffentlichen, sind ausgeschlossen). Der Umtausch in Amazon-Gutscheine wurde eingestellt."
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "夕焼け"
 msgstr "Sonnenuntergang"
@@ -1163,6 +1174,7 @@ msgid "チェックすると、公開から7日間、トップの「おすすめ
 msgstr "Wenn aktiviert, wird dein Werk nach der Veröffentlichung 7 Tage lang oben in den „Empfohlenen Werken“ auf der Startseite mit einer PR-Markierung angezeigt. Deine Werk-Seite erhält ein Werbebanner und einen Button zum zugehörigen Link, und Thumbnails erhalten eine PR-Markierung."
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "ファンタジー"
 msgstr "Fantasy"
@@ -1674,6 +1686,7 @@ msgstr "Generiere kostenlos Anime-KI-Kunst und teile sie mit Leuten, die sie lie
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-categories-dialog-content.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "完了"
@@ -2088,6 +2101,11 @@ msgstr "{0} kostet {1} Münzen. Dein aktuelles Guthaben ist {2} Münzen. Du kann
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
 msgstr "z. B. Haare wehen im Wind, die Kamera nähert sich langsam"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "Pony 系の品質"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -2594,6 +2612,10 @@ msgstr "Speichern fehlgeschlagen."
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お試しの開始を確認しています…"
 msgstr "Kostenloser Test wird bestätigt …"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "選択中 {trayCount}"
+msgstr ""
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "2022年からの仲間に贈る実績です"
@@ -3343,6 +3365,7 @@ msgstr "Datum auswählen"
 
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "最近使った"
 msgstr "Kürzlich verwendet"
 
@@ -3609,6 +3632,11 @@ msgstr "Anzug"
 msgid "昨日のライト体験、いかがでしたか？"
 msgstr "Wie war dein Lite-Tagespass gestern?"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "低品質"
+msgstr ""
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "採用済み"
@@ -3802,6 +3830,11 @@ msgstr "Willst du abbrechen?"
 #: app/components/work/work-auto-moderation.tsx
 msgid "年齢区分を「{0}」から「{1}」に変更しました。"
 msgstr "Die Altersfreigabe wurde von „{0}“ in „{1}“ geändert."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "モチーフ・動物・食べ物"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -4404,6 +4437,10 @@ msgstr "Brauner Pferdeschwanz"
 msgid "参加タグ: {0}"
 msgstr "Teilnahme-Tag: {0}"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "いまはありません"
+msgstr ""
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "全年齢の作品"
 msgstr "Werke für alle Altersgruppen"
@@ -4828,6 +4865,7 @@ msgid "FANZA の販売作品"
 msgstr "Werke auf FANZA"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "髪色"
 msgstr "Haarfarbe"
@@ -5584,6 +5622,11 @@ msgstr "Kostenlos registrieren und Münzen für die KI-Bildgenerierung erhalten"
 #: app/components/rating-illustrations.tsx
 msgid "流血・損壊など、強いグロテスク表現"
 msgstr "Starke groteske Darstellungen wie Blut oder Verstümmelungen"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "背景・場所"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.models/route.tsx
@@ -6455,6 +6498,11 @@ msgctxt "server-error"
 msgid "ユーザのプロフィールの更新に失敗しました。"
 msgstr "Fehler beim Aktualisieren des Nutzerprofils."
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "体の崩れ"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Sticker-Platz durchsuchen"
@@ -6537,6 +6585,10 @@ msgstr "Entfernen"
 #: app/routes/($lang)._main.logout/components/auto-logout-form.tsx
 msgid "ログアウト済みです、数秒後にトップページへ遷移します"
 msgstr "Du bist bereits abgemeldet. In wenigen Sekunden wirst du zur Startseite weitergeleitet"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "選んだキーワードはここに並び、× で外せます"
+msgstr ""
 
 #: app/utils/image-filter-utils.ts
 msgid "マゼンタ"
@@ -6817,6 +6869,11 @@ msgstr "Suche nach <0>„{fullText}“</0>"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
 msgstr "Spam oder Werbung"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "夜景・ネオン"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "場所・背景（例: classroom, sunset）"
@@ -7919,6 +7976,7 @@ msgid "新着の{typeLabel}"
 msgstr "Neue {typeLabel}"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "カテゴリ"
 msgstr "Kategorie"
@@ -8270,6 +8328,11 @@ msgstr "{0} Münzen (einmal täglich, nur bei der ersten Ziehung, zum halben Pre
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章を読む"
 msgstr "Kapitel lesen"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "人物・人数"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user.stickers/components/user-sticker-list.tsx
 msgid "公開しているスタンプはありません"
@@ -9355,6 +9418,11 @@ msgstr "Im App Store herunterladen"
 msgid "成人体型の人形に切り替えました"
 msgstr "Zu einer Puppe mit Erwachsenenmaßen gewechselt"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "アクセサリー・小物"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
 msgstr "Bitte verwende keine allzu expliziten Begriffe in Titeln, Beschreibungen oder Tags und wähle Tags, die den Inhalt korrekt wiedergeben."
@@ -9516,6 +9584,7 @@ msgid "{0} 回まで"
 msgstr "Bis zu {0}"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "和風"
 msgstr "Japanischer Stil"
@@ -12597,6 +12666,11 @@ msgstr "Das Stummschalten des Tags ist fehlgeschlagen."
 msgid "LoRA の学習（毎月の無料枠）"
 msgstr "LoRA-Training (monatliches kostenloses Kontingent)"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "高品質の基本"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
 msgstr "Ausrichtung von Handgelenk/Fußgelenk/Daumen etc. (numerisch)"
@@ -13318,6 +13392,10 @@ msgstr "Vorheriges Werk"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "通報の理由を書いてください"
 msgstr "Bitte gib den Grund für die Meldung an"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "毎日のお題のキーワードです"
+msgstr ""
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my/components/my-contents.tsx
@@ -14570,6 +14648,10 @@ msgstr "Wakiaiai Halloween-Event"
 msgid "Aipictors のAI画像生成・投稿サイトの有料プラン。1回のクリックで4枚生成、毎日のフリーコインで1日最大200枚、広告の非表示、画像から生成など。"
 msgstr "Kostenpflichtige Tarife für Aipictors, die KI-Bildgenerierungs- und Beitragsseite: 4 Bilder pro Klick, bis zu 200 Bilder am Tag mit täglichen Gratis-Münzen, keine Werbung, Bild-zu-Bild und mehr."
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "よく一緒に使うキーワードをまとめて入れます。もう一度押すと外れます"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "ギャラリーのページを開く"
 msgstr "Galerieseite öffnen"
@@ -15357,6 +15439,10 @@ msgstr "Wörter, die anstelle von {0} hinzugefügt werden"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調から写真のようなリアル調まで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
 msgstr "Browserbasierte KI-Bildgenerierung mit R18-Unterstützung. Erstelle kostenlos erotische KI-Illustrationen und Bilder in Stilen von Anime bis hin zu fotorealistisch (ab 18 Jahren)."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "{total}個を入れる"
+msgstr ""
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
@@ -16430,6 +16516,10 @@ msgstr "Das beliebteste Werk diese Woche ist „{weeklyTopTitle}“."
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
 msgstr "Wenn du einen Vorschlag annimmst, erhält diese Person die Belohnung (abzüglich Gebühr). Wenn du bis zum Abgabetermin keinen auswählst, wird automatisch der Vorschlag mit den meisten Likes angenommen."
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "日本語・英語で探す"
+msgstr ""
+
 #. placeholder {0}: formatGachaRate(GACHA_RATES.UR)
 #. placeholder {1}: GACHA_POOL.length
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
@@ -16680,6 +16770,10 @@ msgstr "Im Werk ansehen"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールのリンクを開くと、そのメールアドレスでログインできるようになります。ログイン用のアドレスはプロフィールには公開されません。"
 msgstr "Öffne den Link in der Bestätigungs-E-Mail, um die Anmeldung mit dieser E-Mail-Adresse zu aktivieren. Deine Anmelde-E-Mail wird nie in deinem Profil angezeigt."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "あと{missing}個"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "お題「{themeLabel}」の作品"
@@ -17171,6 +17265,10 @@ msgstr "Erstellen des Stickers fehlgeschlagen"
 msgid "モデルや LoRA を選んで「生成」"
 msgstr "Wähle ein Modell und LoRA und klicke auf Generieren"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "対応するモデルでだけ効きます（EasyNegative は SD1.5、negativeXL_D は SDXL など）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信できませんでした"
 msgstr "Konnte nicht gesendet werden"
@@ -17335,6 +17433,11 @@ msgstr "🏆 Ranking ansehen"
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "画像や文章から、音つきのAI動画を作れるブラウザのサービス。日本語のプロンプトでOK、毎月の無料枠あり。"
 msgstr "Ein browserbasierter Dienst, mit dem du aus Bildern oder Text KI-Videos mit Ton erstellen kannst. Japanische Prompts funktionieren, monatliches Gratis-Kontingent verfügbar."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "夏の海"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -17503,6 +17606,11 @@ msgstr "Beliebt"
 msgctxt "meta"
 msgid "AI動画生成｜画像から動画を無料で作れる（日本語OK）"
 msgstr "KI-Videogenerierung | Kostenlos Videos aus Bildern erstellen (Japanisch möglich)"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "画風・テイスト"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。"
@@ -17680,6 +17788,11 @@ msgstr "Ranking ansehen"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ライト（480円）で続ける"
 msgstr "Mit Lite (480 JPY) fortfahren"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "文字・ロゴ"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -18147,6 +18260,11 @@ msgstr "Ein automatisches Mosaik wurde auf {0} Bild(er) angewendet. Die automati
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
 msgstr "Bildgenerierung durch ChatGPT, Gemini etc."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "冬の雪景色"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成しない人にも、うれしい特典があります。"
@@ -19012,6 +19130,11 @@ msgstr "KI-Bildgenerierung ausprobieren"
 msgid "内容を書いてください"
 msgstr "Bitte gib einen Inhalt ein"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "ポートレート"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "手を振る"
@@ -19133,6 +19256,11 @@ msgstr "Ziehe ein Bild oder nutze ◀ ▶, um es einzeln zu verschieben. Scrolle
 msgctxt "meta"
 msgid "チャットでAipictorsのサポートにお問い合わせいただけます。"
 msgstr "Kontaktiere den Support über die Chat-Funktion mit dem Aipictors-Team"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "文字やロゴを消す"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19487,6 +19615,11 @@ msgctxt "prompt-keyword"
 msgid "性別"
 msgstr "Geschlecht"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "全身の立ち絵"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
 msgstr "Deine Vorschläge"
@@ -19645,6 +19778,11 @@ msgctxt "Back to first page"
 msgid "最初のページへ"
 msgstr "Zur ersten Seite"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "構図・カメラ"
+msgstr ""
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
 msgstr "Willkommen bei Aipictors!"
@@ -19766,6 +19904,10 @@ msgstr "Neue Kommentare"
 msgctxt "meta"
 msgid "月間ランキング"
 msgstr "Monatliches Ranking"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "「{rawTag}」をそのまま入れる"
+msgstr ""
 
 #: app/components/model-library/model-library-items.tsx
 msgid "種類の違うモデルを選んでいるため、このLoRAは効きません"
@@ -19930,6 +20072,10 @@ msgstr "Benachrichtigungen (Kommentare, Likes, Push-Benachrichtigungen) und Anon
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "モデルを通報するにはログインしてください"
 msgstr "Bitte melde dich an, um ein Modell zu melden."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "キーワードを探す"
+msgstr ""
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "2Dは線と塗りのイラスト、3Dは写真のようなリアルな表現が中心です。2.5Dはその間で、イラストの雰囲気を残しながら立体感や質感を強めた作品です。"
@@ -23485,6 +23631,7 @@ msgstr "Noch {0} Münzen benötigt (du hast {1})"
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "検索をクリア"
 msgstr "Suche löschen"
 
@@ -23994,6 +24141,10 @@ msgstr "Quellbild"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "Häufig gestellte Fragen"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "押すと入り、もう一度押すと外れます"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ワンタップで送れる！"
@@ -25340,6 +25491,11 @@ msgstr "Geburtstag"
 msgid "修正をお願いしました"
 msgstr "Überarbeitung angefordert"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "手と指の崩れ"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "カフェ"
@@ -25358,6 +25514,10 @@ msgstr "Rückgängig gemacht: {0}"
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "親指"
 msgstr "Daumen"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "ネガティブ埋め込み"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "書体"
@@ -25930,6 +26090,7 @@ msgid "作者が説明欄に書いたルール"
 msgstr "Vom Autor in der Beschreibung festgelegte Regeln"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "目"
 msgstr "Augen"
@@ -26681,6 +26842,11 @@ msgstr "KI-Illustrationen"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの生成設定（任意）"
 msgstr "Empfohlene Generierungs-Einstellungen (optional)"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "センシティブを避ける"
+msgstr ""
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
@@ -29323,6 +29489,11 @@ msgstr "Ich möchte ein neues Konto erstellen"
 msgid "ジャンプ"
 msgstr "Springen"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "避けたい内容"
+msgstr ""
+
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
 msgstr "Veröffentlichungsdatum"
@@ -29611,6 +29782,10 @@ msgctxt "server-error"
 msgid "この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
 msgstr "Dieser App-Store-Kauf ist mit einem anderen Aipictors-Konto verknüpft und kann nicht für dieses Konto verwendet werden."
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "キャラクターによっては対応するモデルや LoRA が要ります"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
 msgstr "Lege Icon, Header und Bio in den Profileinstellungen fest. Eine öffentliche Kontakt-E-Mail ist optional und unabhängig von deiner Anmelde-E-Mail."
@@ -29882,6 +30057,7 @@ msgstr "Jeder (einschließlich nicht angemeldeter Personen)"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgctxt "Pick keywords"
 msgid "キーワードから選ぶ"
 msgstr "Keywords auswählen"
@@ -30048,6 +30224,10 @@ msgstr "Erstelle ein kostenloses Konto, um noch mehr von Aipictors zu haben"
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "暴力的な表現"
 msgstr "Gewalttätige Inhalte"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "入っています"
+msgstr ""
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換できます！"
@@ -30933,6 +31113,10 @@ msgstr "Wenn du auf „Aktualisieren“ klickst, wird das Team automatisch benac
 #: app/routes/($lang).settings.blocked.users/components/blocked-user-list.tsx
 msgid "ブロックしているユーザはいません"
 msgstr "Keine blockierten Nutzer"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "「{label}」を外す"
+msgstr ""
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "運営に確認してもらう"
@@ -32240,6 +32424,10 @@ msgstr "Jüngere Schwester"
 msgid "スタンプ作成ツール"
 msgstr "Sticker-Erstellungstool"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "ネガティブのキーワードから選ぶ"
+msgstr ""
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "別の Discord アカウントと連携済みです。解除してからやり直してください"
 msgstr "Bereits mit einem anderen Discord-Konto verknüpft. Bitte zuerst trennen"
@@ -32247,6 +32435,11 @@ msgstr "Bereits mit einem anderen Discord-Konto verknüpft. Bitte zuerst trennen
 #: app/routes/($lang).settings.muted.tags/components/muted-tag-list.tsx
 msgid "ミュートしているタグはありません"
 msgstr "Keine stummgeschalteten Tags"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "品質"
+msgstr ""
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -32524,6 +32717,11 @@ msgstr "Auswahl aufheben"
 #: app/components/work/work-viewer-dialog.tsx
 msgid "↑ ↓（J / K）キーで前後の作品"
 msgstr "↑ ↓ (J / K) Tasten für vorheriges/nächstes Werk"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "Illustrious 系の品質"
+msgstr ""
 
 #: app/components/login-dialog-content.tsx
 msgid "メールを送れませんでした。"
@@ -32853,6 +33051,7 @@ msgid "ドラゴン"
 msgstr "Drache"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "服装"
 msgstr "Kleidung"
@@ -33339,6 +33538,10 @@ msgstr "Aus der Liste entfernen"
 msgid "続ける"
 msgstr "Tarif behalten"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "履歴を消す"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "デイリー入賞"
@@ -33533,6 +33736,7 @@ msgid "1回の生成で作る枚数です。モデルの読み込みが1回で�
 msgstr "Wähle die Anzahl der Bilder, die gleichzeitig generiert werden sollen. Da das Modell nur einmal geladen werden muss, sind ab dem 2. Bild 20% Rabatt enthalten. Teste deinen Prompt mit einem Bild und nutze die Batch-Generierung, um Münzen zu sparen."
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "髪型"
 msgstr "Frisur"
@@ -35133,6 +35337,11 @@ msgctxt "Tags"
 msgid "タグ一覧"
 msgstr "Tags"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "ポーズ・動作"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "プランで4枚まで"
 msgstr "Bis zu 4 mit Tarif"
@@ -36637,6 +36846,11 @@ msgctxt "SemiReal"
 msgid "セミリアル"
 msgstr "Semi-Real"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "水彩の絵本風"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "マイスタンプから外す"
 msgstr "Aus meinen Stickern entfernen"
@@ -38123,6 +38337,11 @@ msgstr "Ein Freund generiert oder veröffentlicht ein Werk zum ersten Mal"
 msgid "お問い合わせを開く"
 msgstr "Kontaktiere uns"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "光・色調"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "カバー画像を1枚以上入れてください"
 msgstr "Füge mindestens ein Titelbild hinzu"
@@ -38470,10 +38689,20 @@ msgstr "Aller Zeiten"
 msgid "登録済みのファイルでした"
 msgstr "Bereits registriert"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "基本のネガティブ"
+msgstr ""
+
 #. placeholder {0}: formatExpiresAt(props.expiresAt)
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "今の期限（{0}）"
 msgstr "Aktuell ({0})"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "天気・時間・季節"
+msgstr ""
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "フォローしたタグの作品をホームに出します"
@@ -39824,6 +40053,11 @@ msgstr "Lesezeichen"
 msgid "通報とブロック"
 msgstr "Melden und Blockieren"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "映画のワンシーン"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "いいね"
@@ -40098,6 +40332,11 @@ msgstr "Bitte wähle mindestens ein Werk aus"
 msgctxt "Premium coin terms"
 msgid "プレミアムコイン規約"
 msgstr "Bedingungen für Premium-Münzen"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "表情"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -41856,6 +42095,10 @@ msgstr "Community-Richtlinien"
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "たたむ"
 msgstr "Einklappen"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "「{trimmedQuery}」に合うキーワードはありません"
+msgstr ""
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors+の詳細"
@@ -43899,6 +44142,11 @@ msgstr "¥{yearlyPrice}/Jahr (inkl. MwSt.) {usd} · nach Kündigung bis zum Verl
 msgid "シリーズ名、説明、表示レーティングを更新します。"
 msgstr "Aktualisiere Serientitel, Beschreibung und sichtbare Altersfreigabe."
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "構図・画面"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
 msgid "作品を作成"
 msgstr "Werk erstellen"
@@ -45138,6 +45386,11 @@ msgstr "Milchfarbener Rand mit Erdbeeren und weißen Blumen in den Ecken sowie o
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "2本指で拡大・ダブルタップで拡大／戻す"
 msgstr "Zum Zoomen zusammenziehen oder doppeltippen"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "桜の春"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "②の場面を選んでください"
@@ -47845,6 +48098,11 @@ msgstr "Lieblingsessen"
 msgid "デルタもんについて"
 msgstr "Über Deltamon"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "雨の街"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "Überspringen"
@@ -48433,6 +48691,10 @@ msgstr "ausgezahlt"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"
 msgstr "Ausgeblendet. Du kannst es in den Einstellungen wieder einblenden."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "おすすめセット"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Questions, answered"

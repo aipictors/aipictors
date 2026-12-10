@@ -540,6 +540,11 @@ msgstr "Đang đọc"
 msgid "SGM Uniform"
 msgstr "SGM Uniform"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "アニメ絵で実写を避ける"
+msgstr ""
+
 #: app/lib/requests-api.ts
 msgid "このユーザーにはリクエストできません"
 msgstr "Bạn không thể gửi yêu cầu đặt hàng cho người dùng này"
@@ -899,6 +904,11 @@ msgstr "Tạo sticker"
 msgid "{imageCount, plural, other {{imageCount}枚}}"
 msgstr "{imageCount, plural, other {{imageCount} ảnh}}"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "実写で絵を避ける"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "光をしっかり反映"
 msgstr "Phản chiếu ánh sáng chính xác"
@@ -1008,6 +1018,7 @@ msgid "報酬: クリエイター報酬に参加すると、あなたへの推�
 msgstr "Phần thưởng: Khi tham gia phần thưởng nhà sáng tạo, phần xu premium trả phí từ sự ủng hộ dành cho bạn sẽ được chuyển vào tài khoản ngân hàng của bạn dưới dạng phần thưởng (500 Yên cho mỗi 1.000 xu. Những người đăng tác phẩm R18/R18G không đủ điều kiện). Việc quy đổi sang thẻ quà tặng Amazon đã kết thúc."
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "夕焼け"
 msgstr "Hoàng hôn"
@@ -1163,6 +1174,7 @@ msgid "チェックすると、公開から7日間、トップの「おすすめ
 msgstr "Khi chọn, tác phẩm của bạn sẽ xuất hiện đầu tiên trong danh sách \"Tác phẩm đề xuất\" ở trang chủ với dấu PR trong 7 ngày sau khi đăng. Trang tác phẩm sẽ có dải quảng bá và nút dẫn đến liên kết liên quan, hình thu nhỏ cũng có dấu PR."
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "ファンタジー"
 msgstr "Giả tưởng"
@@ -1674,6 +1686,7 @@ msgstr "Tạo nghệ thuật AI phong cách anime miễn phí và chia sẻ vớ
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-categories-dialog-content.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "完了"
@@ -2088,6 +2101,11 @@ msgstr "{0} có giá {1} xu. Số dư hiện tại của bạn là {2} xu. Bạn
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
 msgstr "Ví dụ: tóc bay trong gió, máy quay từ từ tiến lại gần"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "Pony 系の品質"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -2594,6 +2612,10 @@ msgstr "Không thể lưu."
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お試しの開始を確認しています…"
 msgstr "Đang xác nhận dùng thử…"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "選択中 {trayCount}"
+msgstr ""
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "2022年からの仲間に贈る実績です"
@@ -3343,6 +3365,7 @@ msgstr "Chọn ngày"
 
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "最近使った"
 msgstr "Sử dụng gần đây"
 
@@ -3609,6 +3632,11 @@ msgstr "Bộ vest"
 msgid "昨日のライト体験、いかがでしたか？"
 msgstr "Trải nghiệm gói Lite hôm qua của bạn thế nào?"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "低品質"
+msgstr ""
+
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "採用済み"
@@ -3802,6 +3830,11 @@ msgstr "Nếu bạn muốn hủy"
 #: app/components/work/work-auto-moderation.tsx
 msgid "年齢区分を「{0}」から「{1}」に変更しました。"
 msgstr "Đã thay đổi phân loại độ tuổi từ “{0}” thành “{1}”."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "モチーフ・動物・食べ物"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -4404,6 +4437,10 @@ msgstr "Tóc đuôi ngựa nâu"
 msgid "参加タグ: {0}"
 msgstr "Thẻ tham gia: {0}"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "いまはありません"
+msgstr ""
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "全年齢の作品"
 msgstr "Tác phẩm mọi lứa tuổi"
@@ -4828,6 +4865,7 @@ msgid "FANZA の販売作品"
 msgstr "Tác phẩm bán trên FANZA"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "髪色"
 msgstr "Màu tóc"
@@ -5584,6 +5622,11 @@ msgstr "Đăng ký miễn phí và nhận xu để tạo ảnh"
 #: app/components/rating-illustrations.tsx
 msgid "流血・損壊など、強いグロテスク表現"
 msgstr "Các nội dung kinh dị mạnh như máu me, tổn thương cơ thể"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "背景・場所"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.models/route.tsx
@@ -6456,6 +6499,11 @@ msgctxt "server-error"
 msgid "ユーザのプロフィールの更新に失敗しました。"
 msgstr "Không thể cập nhật hồ sơ người dùng."
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "体の崩れ"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Khám phá Quảng trường Sticker"
@@ -6538,6 +6586,10 @@ msgstr "Tháo"
 #: app/routes/($lang)._main.logout/components/auto-logout-form.tsx
 msgid "ログアウト済みです、数秒後にトップページへ遷移します"
 msgstr "Bạn đã đăng xuất. Sẽ chuyển đến trang chủ trong vài giây"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "選んだキーワードはここに並び、× で外せます"
+msgstr ""
 
 #: app/utils/image-filter-utils.ts
 msgid "マゼンタ"
@@ -6818,6 +6870,11 @@ msgstr "Tìm kiếm với <0>\"{fullText}\"</0>"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 msgid "宣伝・勧誘・スパム"
 msgstr "Quảng cáo, dụ dỗ, spam"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "夜景・ネオン"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "場所・背景（例: classroom, sunset）"
@@ -7920,6 +7977,7 @@ msgid "新着の{typeLabel}"
 msgstr "{typeLabel} mới"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "カテゴリ"
 msgstr "Danh mục"
@@ -8271,6 +8329,11 @@ msgstr "{0} xu (chỉ lần đầu mỗi ngày được giảm nửa giá còn {
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章を読む"
 msgstr "Đọc chương"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "人物・人数"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user.stickers/components/user-sticker-list.tsx
 msgid "公開しているスタンプはありません"
@@ -9356,6 +9419,11 @@ msgstr "Tải về trên App Store"
 msgid "成人体型の人形に切り替えました"
 msgstr "Đã chuyển sang búp bê kích thước người lớn"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "アクセサリー・小物"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
 msgstr "Vui lòng không sử dụng từ ngữ quá thô tục trong tiêu đề, mô tả hoặc thẻ, và hãy gắn các thẻ phản ánh đúng nội dung."
@@ -9517,6 +9585,7 @@ msgid "{0} 回まで"
 msgstr "Tối đa {0} lần"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "和風"
 msgstr "Phong cách Nhật Bản"
@@ -12598,6 +12667,11 @@ msgstr "Tắt thông báo thẻ không thành công."
 msgid "LoRA の学習（毎月の無料枠）"
 msgstr "Huấn luyện LoRA (lượt miễn phí hàng tháng)"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "高品質の基本"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
 msgstr "Hướng cổ tay, cổ chân, ngón cái, v.v. (số)"
@@ -13319,6 +13393,10 @@ msgstr "Tác phẩm trước"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "通報の理由を書いてください"
 msgstr "Vui lòng nhập lý do báo cáo"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "毎日のお題のキーワードです"
+msgstr ""
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my/components/my-contents.tsx
@@ -14571,6 +14649,10 @@ msgstr "Sự kiện Wakiaiai Halloween"
 msgid "Aipictors のAI画像生成・投稿サイトの有料プラン。1回のクリックで4枚生成、毎日のフリーコインで1日最大200枚、広告の非表示、画像から生成など。"
 msgstr "Gói trả phí của Aipictors - trang web tạo và đăng ảnh AI. Mỗi lần nhấp tạo 4 ảnh, tối đa 200 ảnh mỗi ngày bằng xu miễn phí hàng ngày, không có quảng cáo, tạo ảnh từ hình ảnh và nhiều hơn thế nữa."
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "よく一緒に使うキーワードをまとめて入れます。もう一度押すと外れます"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "ギャラリーのページを開く"
 msgstr "Mở trang thư viện"
@@ -15358,6 +15440,10 @@ msgstr "Từ ngữ thêm vào thay cho {0}"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "ブラウザで使えるR18対応のAI画像生成。アニメ・イラスト調から写真のようなリアル調まで、エロ画像・えっちなAIイラストを無料で作れます（18歳以上）。"
 msgstr "Công cụ tạo ảnh AI hỗ trợ R18 trên trình duyệt. Bạn có thể tạo ảnh người lớn và ảnh minh họa AI gợi cảm miễn phí với phong cách từ anime/minh họa đến thực tế (dành cho người từ 18 tuổi trở lên)."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "{total}個を入れる"
+msgstr ""
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
@@ -16432,6 +16518,10 @@ msgstr "Tác phẩm phổ biến nhất tuần này là “{weeklyTopTitle}”."
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
 msgstr "Khi bạn chọn một đề xuất ưng ý, phần thưởng (đã trừ phí) sẽ được gửi đến người đó. Nếu bạn không chọn trước khi hết hạn, đề xuất có nhiều lượt thích nhất sẽ tự động được chọn."
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "日本語・英語で探す"
+msgstr ""
+
 #. placeholder {0}: formatGachaRate(GACHA_RATES.UR)
 #. placeholder {1}: GACHA_POOL.length
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
@@ -16682,6 +16772,10 @@ msgstr "Xem trên tác phẩm"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールのリンクを開くと、そのメールアドレスでログインできるようになります。ログイン用のアドレスはプロフィールには公開されません。"
 msgstr "Khi mở liên kết trong email xác nhận, bạn sẽ có thể đăng nhập bằng địa chỉ email đó. Địa chỉ dùng để đăng nhập sẽ không bị công khai trên hồ sơ."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "あと{missing}個"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "お題「{themeLabel}」の作品"
@@ -17173,6 +17267,10 @@ msgstr "Tạo sticker thất bại"
 msgid "モデルや LoRA を選んで「生成」"
 msgstr "Chọn mô hình và LoRA, sau đó nhấn “Tạo”"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "対応するモデルでだけ効きます（EasyNegative は SD1.5、negativeXL_D は SDXL など）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信できませんでした"
 msgstr "Không thể gửi"
@@ -17337,6 +17435,11 @@ msgstr "🏆 Xem bảng xếp hạng"
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "画像や文章から、音つきのAI動画を作れるブラウザのサービス。日本語のプロンプトでOK、毎月の無料枠あり。"
 msgstr "Dịch vụ trên trình duyệt cho phép bạn tạo video AI có âm thanh từ hình ảnh hoặc văn bản. Có thể dùng prompt bằng tiếng Nhật, có hạn mức miễn phí hàng tháng."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "夏の海"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -17505,6 +17608,11 @@ msgstr "Phổ biến"
 msgctxt "meta"
 msgid "AI動画生成｜画像から動画を無料で作れる（日本語OK）"
 msgstr "Tạo video AI | Tạo video miễn phí từ hình ảnh (hỗ trợ tiếng Nhật)"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "画風・テイスト"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。"
@@ -17682,6 +17790,11 @@ msgstr "Xem bảng xếp hạng"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ライト（480円）で続ける"
 msgstr "Tiếp tục với Lite (480 Yên)"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "文字・ロゴ"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -18149,6 +18262,11 @@ msgstr "Đã tự động áp dụng che mờ cho {0} ảnh. Tự động nhận
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
 msgstr "Tạo hình ảnh qua ChatGPT, Gemini, v.v."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "冬の雪景色"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成しない人にも、うれしい特典があります。"
@@ -19014,6 +19132,11 @@ msgstr "Thử tạo ảnh bằng AI"
 msgid "内容を書いてください"
 msgstr "Vui lòng viết chi tiết"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "ポートレート"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "手を振る"
@@ -19135,6 +19258,11 @@ msgstr "Kéo hình ảnh hoặc dùng ◀ ▶ để di chuyển từng ảnh. H�
 msgctxt "meta"
 msgid "チャットでAipictorsのサポートにお問い合わせいただけます。"
 msgstr "Liên hệ hỗ trợ qua tính năng trò chuyện với đội ngũ Aipictors."
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "文字やロゴを消す"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19489,6 +19617,11 @@ msgctxt "prompt-keyword"
 msgid "性別"
 msgstr "Giới tính"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "全身の立ち絵"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
 msgstr "Đề xuất của bạn"
@@ -19647,6 +19780,11 @@ msgctxt "Back to first page"
 msgid "最初のページへ"
 msgstr "Về trang đầu"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "構図・カメラ"
+msgstr ""
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
 msgstr "Chào mừng đến với Aipictors!"
@@ -19768,6 +19906,10 @@ msgstr "Danh sách bình luận mới"
 msgctxt "meta"
 msgid "月間ランキング"
 msgstr "Bảng xếp hạng Hàng tháng"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "「{rawTag}」をそのまま入れる"
+msgstr ""
 
 #: app/components/model-library/model-library-items.tsx
 msgid "種類の違うモデルを選んでいるため、このLoRAは効きません"
@@ -19932,6 +20074,10 @@ msgstr "Thông báo (bình luận, lượt thích, thông báo đẩy) và lư�
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "モデルを通報するにはログインしてください"
 msgstr "Vui lòng đăng nhập để báo cáo mô hình."
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "キーワードを探す"
+msgstr ""
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "2Dは線と塗りのイラスト、3Dは写真のようなリアルな表現が中心です。2.5Dはその間で、イラストの雰囲気を残しながら立体感や質感を強めた作品です。"
@@ -23486,6 +23632,7 @@ msgstr "Còn thiếu {0} xu (đang có {1})"
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "検索をクリア"
 msgstr "Xóa tìm kiếm"
 
@@ -23995,6 +24142,10 @@ msgstr "Hình ảnh gốc"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "Câu hỏi thường gặp"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "押すと入り、もう一度押すと外れます"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ワンタップで送れる！"
@@ -25341,6 +25492,11 @@ msgstr "Sinh nhật"
 msgid "修正をお願いしました"
 msgstr "Đã yêu cầu chỉnh sửa"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "手と指の崩れ"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "カフェ"
@@ -25359,6 +25515,10 @@ msgstr "Đã hoàn tác: {0}"
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "親指"
 msgstr "Ngón cái"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "ネガティブ埋め込み"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "書体"
@@ -25931,6 +26091,7 @@ msgid "作者が説明欄に書いたルール"
 msgstr "Các quy định được tác giả viết trong phần mô tả"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "目"
 msgstr "Mắt"
@@ -26682,6 +26843,11 @@ msgstr "Hình ảnh AI"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "おすすめの生成設定（任意）"
 msgstr "Cài đặt tạo ảnh được đề xuất (tùy chọn)"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "センシティブを避ける"
+msgstr ""
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
@@ -29324,6 +29490,11 @@ msgstr "Tôi muốn tạo lại tài khoản"
 msgid "ジャンプ"
 msgstr "Nhảy"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "避けたい内容"
+msgstr ""
+
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
 msgstr "Ngày đăng"
@@ -29612,6 +29783,10 @@ msgctxt "server-error"
 msgid "この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません"
 msgstr "Giao dịch mua từ App Store này đã được liên kết với một tài khoản Aipictors khác và không thể áp dụng cho tài khoản này"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "キャラクターによっては対応するモデルや LoRA が要ります"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
 msgstr "Thiết lập ảnh đại diện, ảnh bìa và giới thiệu bản thân trong cài đặt hồ sơ. Email công khai là tùy chọn và tách biệt với email đăng nhập."
@@ -29883,6 +30058,7 @@ msgstr "Bất kỳ ai (kể cả người chưa đăng nhập)"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgctxt "Pick keywords"
 msgid "キーワードから選ぶ"
 msgstr "Chọn từ khóa"
@@ -30049,6 +30225,10 @@ msgstr "Tạo tài khoản miễn phí để trải nghiệm Aipictors thú vị
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "暴力的な表現"
 msgstr "Nội dung bạo lực"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "入っています"
+msgstr ""
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換できます！"
@@ -30934,6 +31114,10 @@ msgstr "Khi bạn nhấn “Cập nhật”, ban quản trị sẽ tự động 
 #: app/routes/($lang).settings.blocked.users/components/blocked-user-list.tsx
 msgid "ブロックしているユーザはいません"
 msgstr "Không có người dùng bị chặn"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "「{label}」を外す"
+msgstr ""
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "運営に確認してもらう"
@@ -32241,6 +32425,10 @@ msgstr "Em gái"
 msgid "スタンプ作成ツール"
 msgstr "Công cụ tạo sticker"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "ネガティブのキーワードから選ぶ"
+msgstr ""
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "別の Discord アカウントと連携済みです。解除してからやり直してください"
 msgstr "Đã liên kết với một tài khoản Discord khác. Vui lòng hủy liên kết rồi thử lại"
@@ -32248,6 +32436,11 @@ msgstr "Đã liên kết với một tài khoản Discord khác. Vui lòng hủy
 #: app/routes/($lang).settings.muted.tags/components/muted-tag-list.tsx
 msgid "ミュートしているタグはありません"
 msgstr "Không có thẻ nào bị ẩn"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "品質"
+msgstr ""
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -32525,6 +32718,11 @@ msgstr "Xóa lựa chọn"
 #: app/components/work/work-viewer-dialog.tsx
 msgid "↑ ↓（J / K）キーで前後の作品"
 msgstr "Phím ↑ ↓ (J / K) để xem tác phẩm trước/sau"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "Illustrious 系の品質"
+msgstr ""
 
 #: app/components/login-dialog-content.tsx
 msgid "メールを送れませんでした。"
@@ -32854,6 +33052,7 @@ msgid "ドラゴン"
 msgstr "Rồng"
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "服装"
 msgstr "Trang phục"
@@ -33340,6 +33539,10 @@ msgstr "Xóa khỏi danh sách"
 msgid "続ける"
 msgstr "Tiếp tục"
 
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "履歴を消す"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "デイリー入賞"
@@ -33534,6 +33737,7 @@ msgid "1回の生成で作る枚数です。モデルの読み込みが1回で�
 msgstr "Số lượng ảnh tạo trong một lần. Vì mô hình chỉ cần tải một lần, nên từ ảnh thứ 2 trở đi sẽ được giảm 20% xu. Hãy tạo 1 ảnh để thử prompt và tạo hàng loạt khi bạn đã sẵn sàng để tiết kiệm xu."
 
 #: app/lib/prompt-keyword-labels.ts
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "髪型"
 msgstr "Kiểu tóc"
@@ -35134,6 +35338,11 @@ msgctxt "Tags"
 msgid "タグ一覧"
 msgstr "Danh sách thẻ"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "ポーズ・動作"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "プランで4枚まで"
 msgstr "Tối đa 4 ảnh với gói đăng ký"
@@ -36638,6 +36847,11 @@ msgctxt "SemiReal"
 msgid "セミリアル"
 msgstr "SemiReal"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "水彩の絵本風"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "マイスタンプから外す"
 msgstr "Xóa khỏi sticker của tôi"
@@ -38124,6 +38338,11 @@ msgstr "Bạn bè tạo ảnh hoặc đăng tác phẩm lần đầu"
 msgid "お問い合わせを開く"
 msgstr "Liên hệ chúng tôi"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "光・色調"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "カバー画像を1枚以上入れてください"
 msgstr "Vui lòng thêm ít nhất một ảnh bìa"
@@ -38471,10 +38690,20 @@ msgstr "Mọi thời đại"
 msgid "登録済みのファイルでした"
 msgstr "Tệp đã được đăng ký"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "基本のネガティブ"
+msgstr ""
+
 #. placeholder {0}: formatExpiresAt(props.expiresAt)
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "今の期限（{0}）"
 msgstr "Thời hạn hiện tại ({0})"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "天気・時間・季節"
+msgstr ""
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "フォローしたタグの作品をホームに出します"
@@ -39825,6 +40054,11 @@ msgstr "Dấu trang"
 msgid "通報とブロック"
 msgstr "Báo cáo và chặn"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "映画のワンシーン"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "いいね"
@@ -40099,6 +40333,11 @@ msgstr "Vui lòng chọn ít nhất một tác phẩm"
 msgctxt "Premium coin terms"
 msgid "プレミアムコイン規約"
 msgstr "Điều khoản xu premium"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "表情"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -41857,6 +42096,10 @@ msgstr "Hướng dẫn cộng đồng"
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "たたむ"
 msgstr "Thu gọn"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "「{trimmedQuery}」に合うキーワードはありません"
+msgstr ""
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors+の詳細"
@@ -43900,6 +44143,11 @@ msgstr "¥{yearlyPrice}/năm (đã bao gồm thuế) {usd} · nếu hủy bạn 
 msgid "シリーズ名、説明、表示レーティングを更新します。"
 msgstr "Cập nhật tên series, mô tả và giới hạn độ tuổi hiển thị."
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "構図・画面"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
 msgid "作品を作成"
 msgstr "Tạo tác phẩm"
@@ -45139,6 +45387,11 @@ msgstr "Viền màu sữa với dâu tây và hoa trắng ở các góc, phía t
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "2本指で拡大・ダブルタップで拡大／戻す"
 msgstr "Chụm 2 ngón tay để phóng to, chạm đúp để phóng to/thu nhỏ"
+
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "桜の春"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "②の場面を選んでください"
@@ -47846,6 +48099,11 @@ msgstr "Thức ăn yêu thích"
 msgid "デルタもんについて"
 msgstr "Về Deltamon"
 
+#: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
+msgctxt "prompt-keyword"
+msgid "雨の街"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "Bỏ qua"
@@ -48434,6 +48692,10 @@ msgstr "Đã thanh toán"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"
 msgstr "Đã ẩn nút chuyển đổi (có thể khôi phục từ Cài đặt > Nội dung hiển thị)"
+
+#: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
+msgid "おすすめセット"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Questions, answered"

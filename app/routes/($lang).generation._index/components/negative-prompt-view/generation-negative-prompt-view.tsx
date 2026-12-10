@@ -4,47 +4,13 @@ import { useBoolean } from "usehooks-ts"
 import { Button } from "~/components/ui/button"
 import { Dialog, DialogTrigger } from "~/components/ui/dialog"
 import { GenerationViewCard } from "~/routes/($lang).generation._index/components/generation-view-card"
-import { NegativePromptsDialogContent } from "~/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content"
+import { PromptKeywordPicker } from "~/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker"
 import { PromptTagTextarea } from "~/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
-import { removeEmptyPromptParts as formatPromptTextForKeyWord } from "~/routes/($lang).generation._index/utils/format-prompt-text"
 import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/utils/get-default-negative-prompt"
 
 export function GenerationNegativePromptView() {
   const context = useGenerationContext()
-
-  const formattedNegativePromptText = formatPromptTextForKeyWord(
-    context.config.negativePromptText,
-  )
-
-  const categoryNegativePrompts = context.negativePromptCategories.flatMap(
-    (category) => {
-      return category.prompts
-    },
-  )
-
-  const onSelectPromptId = (promptId: string) => {
-    const categoryNegativePrompt = categoryNegativePrompts.find((prompt) => {
-      return prompt.id === promptId
-    })
-    const promptText = categoryNegativePrompt?.words.join(",") ?? ""
-    const draftPromptText = formattedNegativePromptText.includes(promptText)
-      ? formattedNegativePromptText.replaceAll(promptText, "")
-      : [formattedNegativePromptText, promptText].join(",")
-    const draftFormattedNegativePromptText =
-      formatPromptTextForKeyWord(draftPromptText)
-    context.updateNegativePrompt(draftFormattedNegativePromptText)
-  }
-
-  const currentNegativePrompts = categoryNegativePrompts.filter((prompt) => {
-    return (
-      context.config.negativePromptText.indexOf(prompt.words.join(",")) !== -1
-    )
-  })
-
-  const selectedNegativePromptIds = currentNegativePrompts.map(
-    (prompt) => prompt.id,
-  )
 
   const { value, setTrue, setFalse } = useBoolean()
 
@@ -75,7 +41,7 @@ export function GenerationNegativePromptView() {
     >
       <GenerationViewCard
         title={t({
-          message: `ネガティブプロンプト`,
+          message: "ネガティブプロンプト",
           context: "Negative Prompts",
         })}
         tooltip={t`生成したくないイラストを英単語で書いてください。初期値は高品質なイラストの生成に役立つ値が入力されています。`}
@@ -118,12 +84,7 @@ export function GenerationNegativePromptView() {
             </Button>
           </DialogTrigger>
 
-          <NegativePromptsDialogContent
-            selectedNegativePromptIds={selectedNegativePromptIds}
-            onClose={setFalse}
-            negativePromptCategories={context.negativePromptCategories}
-            onSelect={onSelectPromptId}
-          />
+          {value && <PromptKeywordPicker type="negative" onClose={setFalse} />}
         </div>
       </GenerationViewCard>
     </Dialog>
