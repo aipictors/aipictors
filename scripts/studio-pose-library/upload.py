@@ -14,9 +14,12 @@
 
 import argparse
 import glob
+import gzip
 import os
 import re
+import shutil
 import subprocess
+import tempfile
 
 BUCKET = "assets"
 ORIGIN = "https://assets.aipictors.com"
@@ -37,6 +40,20 @@ KINDS = {
     # 番号の名前（ハッシュなし）。作り直すときは v2 にする
     "thumbs": ("generation/studio/poses/v1/thumbs", [("*/*.webp", "image/webp")], None),
 }
+# bin / json は gzip 済みで置く（Content-Encoding: gzip。octet-stream は Cloudflare の自動圧縮の対象外なので、こちらで圧縮する）。
+# 名前（ハッシュ）は元の中身のままなので URL は変わらない。webp は圧縮済みなのでそのまま
+GZIP_KINDS = {"poses", "motions"}
+
+
+def gzip_copy(src_dir: str, patterns, dst_dir: str):
+    """patterns に合うファイルを gzip して dst_dir に同じ相対パスで置く（mtime=0 で毎回同じバイト列）。"""
+    for pattern, _ in patterns:
+        for path in glob.glob(os.path.join(src_dir, pattern)):
+            dst = os.path.join(dst_dir, os.path.relpath(path, src_dir))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(path, "rb") as f, open(dst, "wb") as out:
+                with gzip.GzipFile(fileobj=out, mode="wb", compresslevel=9, mtime=0) as gz:
+                    shutil.copyfileobj(f, gz)
 
 
 def read_env(path: str) -> dict:
@@ -70,11 +87,19 @@ def main():
         RCLONE_CONFIG_R2_ENDPOINT=env["R2_ENDPOINT"],
     )
     rclone = os.path.expanduser("~/.local/bin/rclone")
+    src_dir = args.dir
+    tmp = None
+    extra = []
+    if args.kind in GZIP_KINDS:
+        tmp = tempfile.mkdtemp(prefix="pose-upload-")
+        gzip_copy(args.dir, patterns, tmp)
+        src_dir = tmp
+        extra = ["--header-upload", "Content-Encoding: gzip", "--no-check-dest", "--ignore-times"]
     for pattern, content_type in patterns:
         cmd = [
             rclone,
             "copy",
-            args.dir,
+            src_dir,
             f"r2:{BUCKET}/{prefix}",
             "--include",
             pattern,
@@ -92,11 +117,14 @@ def main():
             "20",
             "--stats-log-level",
             "NOTICE",
+            *extra,
         ]
         if args.dry:
             cmd.append("--dry-run")
         subprocess.run(cmd, check=True, env=rc_env)
         print("uploaded", pattern)
+    if tmp:
+        shutil.rmtree(tmp, ignore_errors=True)
     if not url_name:
         return
     url = f"{ORIGIN}/{prefix}/{os.path.basename(manifest[0])}"
