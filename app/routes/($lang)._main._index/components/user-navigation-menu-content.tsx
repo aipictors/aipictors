@@ -254,7 +254,7 @@ function UserNavigationMenuContent(props: Props) {
       </div>
 
       {/* ユーザー情報セクション */}
-      <div className="px-2 pb-2">
+      <div className="px-2">
         {" "}
         {/* パディングを削減 */}
         <h3 className={userNavigationStyles.userName}>
@@ -292,7 +292,7 @@ function UserNavigationMenuContent(props: Props) {
           to="/settings/points"
           // 下のメニュー（マイページ など）と同じ左の位置・アイコンの大きさ・文字の大きさにそろえる。
           // 数字は大きい桁を「9.5万」「95K」のように縮めて、ラベルに重ならないようにする
-          className="mt-4 block space-y-1 border-t px-0.5 pt-3 hover:opacity-80"
+          className="mt-4 block border-t px-0.5 pt-3 hover:opacity-80"
         >
           {[
             {
