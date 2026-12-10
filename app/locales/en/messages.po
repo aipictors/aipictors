@@ -1170,6 +1170,10 @@ msgstr "{weekDayText}, {month}/{day}"
 msgid "あおり"
 msgstr "Low"
 
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
+msgid "オフのあいだは、奥行き・骨格・書き出しの画像に写りません（編集の画面だけの目安です）。不透明度・位置・回転・大きさは上のスライダーで変えられます"
+msgstr "While off, it will not appear in depth, skeleton, or line art images (this is just a guide for the editing screen). Opacity, position, rotation, and size can be changed using the sliders above."
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "日本"
@@ -1777,6 +1781,7 @@ msgid "コメントにいいね"
 msgstr "Like comment"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "両手"
 msgstr "Both hands"
@@ -6146,6 +6151,10 @@ msgstr "When there are 2 or more people, apply only to this person's range"
 msgid "自動で受け取り完了"
 msgstr "Auto-completes"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "猫（立つ）"
+msgstr "Cat (standing)"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールを送信しました。メール内のリンクを開くとメールログインが有効になります。"
 msgstr "Verification email sent. Open the link in the email to enable email login."
@@ -6295,6 +6304,10 @@ msgstr "Protected"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
 msgstr "Impersonation"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "−5cm"
+msgstr "-5cm"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形の骨格（棒人間）で、ポーズと配置を固定します。"
@@ -7291,6 +7304,10 @@ msgstr "Page break: a line with only ［改ページ］ starts a new page in the
 msgid "あと {shortageText} コイン必要です（購入する）"
 msgstr "You need {shortageText} more coins (buy)"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "犬（座る）"
+msgstr "Dog (sitting)"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "今日だけライトで続ける（無料）"
 msgstr "Keep creating — free today"
@@ -8207,6 +8224,10 @@ msgstr "Block Users Settings"
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Only upload models for which you have rights (and can redistribute). Models that recreate real people cannot be used. <0>Terms of use</0>"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "参考画像の板"
+msgstr "Reference image board"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "あなたに関われないようにしたユーザー"
 msgstr "Users who can't interact with you"
@@ -8640,6 +8661,10 @@ msgstr "Everyday scenes"
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "Your coins are held until the request ends. If you don't have enough, you can buy more right there."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "ひじ・ひざの向き"
+msgstr "Elbow/Knee direction"
+
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "コインが足りません（AIで構図は1回{0}コイン）"
@@ -8720,6 +8745,11 @@ msgstr "This is the section of Aipictors for people aged 18 and over. Some works
 msgctxt "Basic Information"
 msgid "基本情報"
 msgstr "Basic Information"
+
+#. placeholder {0}: link.download
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "{0} を保存しました"
+msgstr "{0} saved"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -9684,6 +9714,10 @@ msgstr "Does my plan change my place in the queue?"
 msgid "背面へ"
 msgstr "Move to back"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "左ひざ"
+msgstr "Left knee"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "テイスト・構図"
 msgstr "Taste & composition"
@@ -9988,6 +10022,10 @@ msgstr "Hug"
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "大きく編集"
 msgstr "Expand"
+
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
+msgid "この手"
+msgstr "This hand"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "全年齢の枠"
@@ -10824,6 +10862,10 @@ msgstr "Transparent color"
 #: app/utils/leave-survey.ts
 msgid "画面が崩れる・ボタンが反応しない"
 msgstr "The page breaks or buttons don't respond"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "外側"
+msgstr "Outward"
 
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -13695,6 +13737,10 @@ msgstr "{userLeft} left"
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
 msgstr "Restore with {planLabel}"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "犬（伏せる）"
+msgstr "Dog (lying down)"
 
 #: app/components/style-creators/style-names.ts
 msgid "白黒・線画"
@@ -17292,6 +17338,10 @@ msgstr "Wedding"
 msgid "オリジナルのAIイラスト"
 msgstr "Original AI illustrations"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "右ひざ"
+msgstr "Right knee"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "自作スタンプではありません"
@@ -17616,6 +17666,7 @@ msgstr "Sample Image 1"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/user-models/use-image-uploader.ts
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像を読み込めませんでした"
@@ -18986,6 +19037,10 @@ msgstr "Constellation Ring"
 msgid "統合しました"
 msgstr "Merged"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "3D 画面の腰の丸をドラッグすると、位置も動かせます"
+msgstr "Drag the circle at the waist in the 3D view to move its position."
+
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
 msgid "AI動画"
@@ -19900,6 +19955,10 @@ msgstr "Background color"
 #: app/components/gallery-header.tsx
 msgid "作品・タグ・ユーザー名を検索..."
 msgstr "Search artworks, tags, or usernames..."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "左右反転・コピー"
+msgstr "Flip/Copy horizontally"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22008,12 +22067,13 @@ msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "Soap bubbles circling a pastel ring"
 
-#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
-msgid "次のコマ"
-msgstr "Next frame"
 #: app/components/guides/guide-parts.tsx
 msgid "Aipictorsの使い方"
 msgstr "Using Aipictors"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "次のコマ"
+msgstr "Next frame"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
@@ -22086,6 +22146,10 @@ msgstr "Yes. The eye button at the bottom right blurs all work images, and the s
 msgid "UUR は取られた枠が抜け、残りの枠で合計 {0} を分けます（全部取られたら 0% で、N は {1}）。いまの割合は提供割合のページで見られます"
 msgstr "Taken UUR slots are removed, and the remaining slots share a total of {0} (if all are taken, it is 0%, and N is {1}). You can see the current rates on the drop rate page."
 
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
+msgid "参考画像を選ぶ"
+msgstr "Select reference image"
+
 #: app/utils/notify-rejected-files.ts
 msgid "一度に選べる数を超えています"
 msgstr "Too many files selected."
@@ -22101,6 +22165,10 @@ msgstr "Fast mode"
 #: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "学校"
 msgstr "School"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "法線"
+msgstr "Normal"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -25878,6 +25946,10 @@ msgstr "Collection"
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "Our team will review it. Events reported by several people are hidden until reviewed."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "左ひじ"
+msgstr "Left elbow"
+
 #: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "元の画像は残ります（透過版は新しい履歴になります）"
 msgstr "The original image will be preserved (the transparent version will appear as a new history item)."
@@ -26969,6 +27041,10 @@ msgstr "English text (optional)"
 msgid "ログイン用のメールアドレスはこちら"
 msgstr "Manage your login email"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "右ひじ"
+msgstr "Right elbow"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "三つ葉の輪のてっぺんに、四つ葉がひとつ"
@@ -27859,6 +27935,11 @@ msgstr "Character not found."
 msgid "削除されたか、URL が間違っている可能性があります"
 msgstr "It may have been deleted, or the URL may be wrong"
 
+#. placeholder {0}: other.name
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "このポーズを「{0}」に"
+msgstr "Apply this pose to {0}"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "メカ娘"
@@ -28460,6 +28541,10 @@ msgstr "Free covers 10 images a day. A plan lets you keep going right now."
 msgid "次回更新日 {nextDateText} 以降は、年額 {renewalLocalPrice} で継続されます。"
 msgstr "From the next renewal date {nextDateText}, it will continue at {renewalLocalPrice} per year."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "そのまま"
+msgstr "As is"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は依頼した人がキャンセルしました"
 msgstr "Request {title} was canceled by the requester"
@@ -28644,6 +28729,10 @@ msgstr "Browse {count} AI illustrations and images tagged \"{tag}\" on Aipictors
 msgctxt "meta"
 msgid "シリーズ一覧"
 msgstr "Series List"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "内側"
+msgstr "Inward"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプを作成する"
@@ -30807,6 +30896,10 @@ msgstr "{coinCost} coins · about {generationSeconds}s per image"
 msgctxt "Share my achievement card"
 msgid "実績カードをシェア"
 msgstr "Share my achievement card"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "腰・ひじひざ・コピー"
+msgstr "Waist, elbow/knee, copy"
 
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "キーワードを入力するか、人気のタグから選んでください"
@@ -33781,6 +33874,10 @@ msgstr "Gun"
 msgid "{0}件の作品"
 msgstr "{0} works"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "反転して"
+msgstr "Flip and"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前・後ろ"
 msgstr "Forward / back"
@@ -34101,6 +34198,10 @@ msgstr "In titles {textCount}"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
 msgstr "e.g. A cat walking along a beach at sunset, anime style"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "+5cm"
+msgstr "+5cm"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分ガイド"
@@ -34467,6 +34568,10 @@ msgstr "New here? {TRIAL_DAYS} days free"
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 msgid "{periodLabel}ランキングを 200 位まで見る"
 msgstr "See the full {periodLabel} ranking"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "猫（座る）"
+msgstr "Cat (sitting)"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -35167,6 +35272,10 @@ msgstr "Views"
 msgid "背景を変える"
 msgstr "Change background"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "深度"
+msgstr "Depth"
+
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "誤操作防止のため複数の確認が必要です"
 msgstr "Multiple confirmations are required"
@@ -35298,6 +35407,10 @@ msgstr "Columns"
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "Step 2：以下のいずれかで投稿"
 msgstr "Step 2: Submit Your Entry"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "制御画像を PNG で保存"
+msgstr "Save control image as PNG"
 
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{pageNumber} ページ目"
@@ -36318,6 +36431,10 @@ msgstr "Business Description"
 msgid "ロビー {0}人"
 msgstr "{0} in the lobby"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "犬（立つ）"
+msgstr "Dog (standing)"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ベージュのスカート"
 msgstr "Beige skirt"
@@ -36367,6 +36484,7 @@ msgstr "Is there anything I must not make?"
 msgid "よく使われる呪文"
 msgstr "Popular prompts"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "しゃがむ"
 msgstr "Crouch"
@@ -36574,6 +36692,7 @@ msgstr "All"
 msgctxt "meta"
 msgid "立つ・歩く・ダンス・格闘・感情表現など{count}種類のポーズを、カテゴリやキーワードで探せるポーズ資料集。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
 msgstr "A pose reference library of {count} poses — standing, walking, dancing, fighting, emotions and more — searchable by category or keyword. Apply any pose to a figure in the 3D Studio and use it for your AI illustration composition. Comes with tags you can add to your prompt."
+
 #. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
 #. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
@@ -37517,6 +37636,7 @@ msgstr "(\"Not correct\")."
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "Right hand"
@@ -38784,6 +38904,11 @@ msgstr "Promotions"
 #: app/components/support-button.tsx
 msgid "フリーコインがありません"
 msgstr "You have no free coins"
+
+#. placeholder {0}: studioHandGestures.length
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
+msgid "手の形の一覧（{0} 種）"
+msgstr "List of hand shapes ({0})"
 
 #. placeholder {0}: balance.toLocaleString()
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
@@ -41679,6 +41804,7 @@ msgstr "New messages ↓"
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "Left hand"
@@ -41718,6 +41844,10 @@ msgstr "Popular Illustration Tags"
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "プランを選び直す"
 msgstr "Back to plans"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "腰の高さ（足は床のまま）"
+msgstr "Waist height (feet remain on floor)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品はどう扱われますか？"
@@ -42115,6 +42245,10 @@ msgstr "This includes R18 works. Are you 18 or older?"
 msgid "ひねり"
 msgstr "Twist"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "線画（Canny）"
+msgstr "Line art (Canny)"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会の手続きに進む"
 msgstr "Continue to delete my account"
@@ -42233,6 +42367,10 @@ msgstr "Gemini images on free coins, per week"
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
 msgstr "Exposure of chest/genitals (genitals, etc., must be edited)"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "このポーズを左右反転"
+msgstr "Flip this pose horizontally"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "全画面を閉じる"
@@ -43235,6 +43373,10 @@ msgstr "Posted today"
 msgid "終了"
 msgstr "Ended"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "動物のポーズ"
+msgstr "Animal poses"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "コタツ"
@@ -43677,6 +43819,10 @@ msgstr "Retry"
 msgctxt "meta"
 msgid "新着のAIイラスト・AI画像"
 msgstr "New AI illustrations and images"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "ほかの人物がいると、このポーズをコピーできます"
+msgstr "If there are other characters, you can copy this pose to them."
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -45476,6 +45622,10 @@ msgstr "Fine for most models"
 msgid "プロンプトが公開されている作品では、使われたモデルや生成の設定も確認できます。"
 msgstr "Works with public prompts also show the model and generation settings."
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "OpenPose"
+msgstr "OpenPose"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "色反転"
 msgstr "Invert colors"
@@ -45751,6 +45901,7 @@ msgstr "Weekly contribution pt"
 msgid "ログイン日数"
 msgstr "Days visited"
 
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).video-generation._index/components/video-image-stage.tsx
 msgid "画像を変える"
@@ -47115,6 +47266,10 @@ msgstr "Tap an image or video to open the original file (you can save it)"
 msgid "生成サービスの提供はベストエフォートです。待ち時間により上限まで生成することに時間がかかることがあります。"
 msgstr "The provision of the generation service is on a best-effort basis. It may take time to reach the upper limit of generation due to wait times."
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "猫（伏せる）"
+msgstr "Cat (lying down)"
+
 #: app/components/album/public-album-list.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "いいねを取り消す"
@@ -47677,6 +47832,10 @@ msgstr "IP address verification failed"
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "手や指など、気になるところだけ描き直せます"
 msgstr "Redraw just the part you want, like hands"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "画像を作れませんでした"
+msgstr "Failed to generate image"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "表示できるイベントはありません"
@@ -48353,6 +48512,10 @@ msgstr "We couldn't reactivate your account. Please try again in a moment."
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 msgid "3Dランゲーム"
 msgstr "3D Run Game"
+
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
+msgid "生成の制御画像に入れる"
+msgstr "Include in generation control image"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "素材"

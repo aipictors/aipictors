@@ -345,7 +345,7 @@ msgstr "잘못된 플랜입니다."
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgctxt "meta"
 msgid "ポーズ資料集（{count}種類）"
-msgstr ""
+msgstr "포즈 자료집 ({count}종류)"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
@@ -378,7 +378,7 @@ msgstr "Other"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "モーションを読み込めませんでした。時間をおいて開き直してください"
-msgstr ""
+msgstr "모션을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
 
 #. placeholder {0}: data.q
 #. placeholder {1}: data.totalCount
@@ -903,7 +903,7 @@ msgstr "완성된 질감이 조금 달라져요. 보통은 ‘자동’ 그대�
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "{count} 種類"
-msgstr ""
+msgstr "{count} 종류"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "④ 位置と大きさ"
@@ -1162,6 +1162,10 @@ msgstr "{month}월 {day}일 ({weekDayText})"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "あおり"
 msgstr "로우 앵글"
+
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
+msgid "オフのあいだは、奥行き・骨格・書き出しの画像に写りません（編集の画面だけの目安です）。不透明度・位置・回転・大きさは上のスライダーで変えられます"
+msgstr "끄기 상태일 때는 깊이·골격·선화 이미지에 나타나지 않습니다(편집 화면용 가이드입니다). 불투명도·위치·회전·크기는 위 슬라이더로 조절할 수 있습니다."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -1770,6 +1774,7 @@ msgid "コメントにいいね"
 msgstr "댓글 좋아요"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "両手"
 msgstr "양손"
@@ -2285,7 +2290,7 @@ msgstr "아이콘 프레임을 사거나 한정 프레임 가챠를 돌리거나
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
-msgstr ""
+msgstr "이전 프레임"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt "meta"
@@ -4550,7 +4555,7 @@ msgstr "AI 일러스트 일간 랭킹 정보"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgctxt "meta"
 msgid "{category}のポーズ資料（{count}種類）"
-msgstr ""
+msgstr "{category} 포즈 자료 ({count}종류)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "生成しない人にも"
@@ -4586,7 +4591,7 @@ msgstr "벽치기"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "このコマで決める"
-msgstr ""
+msgstr "이 프레임으로 결정"
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -6139,6 +6144,10 @@ msgstr "2명 이상일 때, 이 인물의 범위에만 적용합니다"
 msgid "自動で受け取り完了"
 msgstr "자동 수령 완료"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "猫（立つ）"
+msgstr "고양이(서 있음)"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "確認メールを送信しました。メール内のリンクを開くとメールログインが有効になります。"
 msgstr "인증 메일을 보냈어요. 메일 속 링크를 열면 이메일 로그인이 활성화돼요."
@@ -6288,6 +6297,10 @@ msgstr "보호됨"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
 msgstr "사칭"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "−5cm"
+msgstr "-5cm"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "人形の骨格（棒人間）で、ポーズと配置を固定します。"
@@ -6536,7 +6549,7 @@ msgstr "이미지 {0} 확대"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」のポーズ（{resultCount} 件）"
-msgstr ""
+msgstr "‘{query}’ 포즈 ({resultCount}건)"
 
 #: app/components/sensitive/sensitive-blur.tsx
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
@@ -7017,7 +7030,7 @@ msgstr "{0}({1}년)"
 
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{categoryName}のポーズ"
-msgstr ""
+msgstr "{categoryName} 포즈"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。"
@@ -7284,6 +7297,10 @@ msgstr "페이지 나누기: ‘［改ページ］’만 있는 줄부터 책처
 msgid "あと {shortageText} コイン必要です（購入する）"
 msgstr "{shortageText}코인이 더 필요해요(구매하기)"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "犬（座る）"
+msgstr "개(앉아 있음)"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "今日だけライトで続ける（無料）"
 msgstr "오늘만 Lite로 계속하기(무료)"
@@ -7479,7 +7496,7 @@ msgstr "라이트 모드"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "ポーズ資料集"
-msgstr ""
+msgstr "포즈 자료집"
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "R-15 作品のいいねを匿名にする"
@@ -8200,6 +8217,10 @@ msgstr "사용자 차단 설정"
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "자신이 권리를 가진(재배포할 수 있는) 모델만 업로드해 주세요. 실존 인물을 재현하는 모델은 사용할 수 없어요. <0>이용 약관</0>"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "参考画像の板"
+msgstr "참고 이미지 보드"
+
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "あなたに関われないようにしたユーザー"
 msgstr "나와 상호작용할 수 없게 한 사용자"
@@ -8633,6 +8654,10 @@ msgstr "일상의 한 장면"
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "코인은 일단 보관돼요. 부족하면 그 자리에서 구매할 수 있어요."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "ひじ・ひざの向き"
+msgstr "팔꿈치·무릎 방향"
+
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "コインが足りません（AIで構図は1回{0}コイン）"
@@ -8713,6 +8738,11 @@ msgstr "Aipictors(AI 픽터즈)의 18세 이상 이용자를 위한 AI 일러스
 msgctxt "Basic Information"
 msgid "基本情報"
 msgstr "기본 정보"
+
+#. placeholder {0}: link.download
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "{0} を保存しました"
+msgstr "{0} 저장 완료"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -9367,7 +9397,7 @@ msgstr "수수료(10%)"
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "ポーズを検索"
-msgstr ""
+msgstr "포즈 검색"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "カテゴリを選ぶか、言葉で探してください。選んでいる人物にポーズを付けます"
@@ -9677,6 +9707,10 @@ msgstr "플랜에 따라 생성 대기 순서가 달라지나요?"
 msgid "背面へ"
 msgstr "뒤로 보내기"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "左ひざ"
+msgstr "왼쪽 무릎"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 msgid "テイスト・構図"
 msgstr "테이스트·구도"
@@ -9982,6 +10016,10 @@ msgstr "포옹"
 msgid "大きく編集"
 msgstr "크게 편집"
 
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
+msgid "この手"
+msgstr "이 손"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "全年齢の枠"
 msgstr "전체 이용가 슬롯"
@@ -10033,7 +10071,7 @@ msgstr "에 참여 중이면 유료 코인분은 보상(엔)으로 전환돼요)
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ポーズ集のポーズを人物に当てました"
-msgstr ""
+msgstr "포즈 자료집의 포즈를 인물에 적용했습니다."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプのページを開く"
@@ -10739,7 +10777,7 @@ msgstr "응원 랭킹과 기여도 랭킹이란?"
 #. placeholder {0}: clips.length - limit
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "もっと見る（残り {0} 件）"
-msgstr ""
+msgstr "더 보기 (남은 {0}건)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "Aipictors+ でできること"
@@ -10817,6 +10855,10 @@ msgstr "투명화할 색상"
 #: app/utils/leave-survey.ts
 msgid "画面が崩れる・ボタンが反応しない"
 msgstr "화면이 깨진다·버튼이 반응하지 않는다"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "外側"
+msgstr "바깥쪽"
 
 #: app/components/user-models/user-model-report-dialog.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -12599,7 +12641,7 @@ msgstr "글머리 기호 목록"
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "スタジオ"
-msgstr ""
+msgstr "스튜디오"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12658,7 +12700,7 @@ msgstr "FANZA 서클은 FANZA(dmm.co.jp)의 서클 페이지 URL로 입력해 �
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "例: 座る 腕組み / jump arms up"
-msgstr ""
+msgstr "예: 앉기 팔짱 / jump arms up"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "生成の準備ができませんでした。もう一度お試しください。"
@@ -13689,6 +13731,10 @@ msgstr "앞으로 {userLeft}회"
 msgid "{planLabel}で復活"
 msgstr "{planLabel}(으)로 복구"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "犬（伏せる）"
+msgstr "개(엎드림)"
+
 #: app/components/style-creators/style-names.ts
 msgid "白黒・線画"
 msgstr "흑백·선화"
@@ -13935,7 +13981,7 @@ msgstr "AI 일러스트 스타일 샘플 갤러리(같은 구도로 스타일 �
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」に合うポーズはありませんでした"
-msgstr ""
+msgstr "‘{query}’에 맞는 포즈가 없습니다."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "LoRAモデル"
@@ -15561,7 +15607,7 @@ msgstr "Aipictors를 이용해 주셔서 감사해요."
 #. placeholder {1}: seconds(item.frames)
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "{0} コマ・{1} 秒"
-msgstr ""
+msgstr "{0} 프레임 · {1}초"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
@@ -17285,6 +17331,10 @@ msgstr "결혼식"
 msgid "オリジナルのAIイラスト"
 msgstr "오리지널 AI 일러스트"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "右ひざ"
+msgstr "오른쪽 무릎"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "自作スタンプではありません"
@@ -17609,6 +17659,7 @@ msgstr "샘플 이미지 1"
 
 #: app/components/mosaic-editor.tsx
 #: app/components/user-models/use-image-uploader.ts
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像を読み込めませんでした"
@@ -17844,7 +17895,7 @@ msgstr "무료 코인이나 프리미엄 코인 중 한 가지로만 결제돼�
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "モーションを探す（例: 歩く、jump、ダンス）"
-msgstr ""
+msgstr "모션 검색 (예: 걷기, jump, 댄스)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "コインはどういう仕組みですか？"
@@ -18979,6 +19030,10 @@ msgstr "별자리 고리"
 msgid "統合しました"
 msgstr "통합했어요"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "3D 画面の腰の丸をドラッグすると、位置も動かせます"
+msgstr "3D 화면의 허리 원을 드래그하면 위치를 옮길 수 있습니다."
+
 #: app/routes/($lang)._main.posts.$post._index/utils/work-meta-description.ts
 msgctxt "meta"
 msgid "AI動画"
@@ -19540,7 +19595,7 @@ msgstr "공원"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "モーションキャプチャの動きから、好きなコマをポーズとして選べます。決めたあとも部位を曲げて直せます"
-msgstr ""
+msgstr "모션 캡처 동작에서 원하는 프레임을 포즈로 선택할 수 있습니다. 결정 후에도 부위를 구부려 수정할 수 있습니다."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
@@ -19893,6 +19948,10 @@ msgstr "배경 색상"
 #: app/components/gallery-header.tsx
 msgid "作品・タグ・ユーザー名を検索..."
 msgstr "작품, 태그, 사용자 이름 검색..."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "左右反転・コピー"
+msgstr "좌우 반전·복사"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21468,7 +21527,7 @@ msgstr "호박 랜턴과 고리를 도는 작은 유령"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "コマ"
-msgstr ""
+msgstr "프레임"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "本サイトについて"
@@ -22000,12 +22059,13 @@ msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "파스텔 고리를 도는 비눗방울"
 
-#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
-msgid "次のコマ"
-msgstr ""
 #: app/components/guides/guide-parts.tsx
 msgid "Aipictorsの使い方"
 msgstr "Aipictors 이용 방법"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "次のコマ"
+msgstr "다음 프레임"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
@@ -22078,6 +22138,10 @@ msgstr "네. 오른쪽 아래 눈 버튼을 누르면 모든 작품 이미지가
 msgid "UUR は取られた枠が抜け、残りの枠で合計 {0} を分けます（全部取られたら 0% で、N は {1}）。いまの割合は提供割合のページで見られます"
 msgstr "UUR은 획득된 슬롯이 제외되며, 남은 슬롯으로 총 {0}을(를) 나눠요(전부 획득되면 0%가 되며, N은 {1}이에요). 현재 비율은 제공 비율 페이지에서 볼 수 있어요."
 
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
+msgid "参考画像を選ぶ"
+msgstr "참고 이미지 선택"
+
 #: app/utils/notify-rejected-files.ts
 msgid "一度に選べる数を超えています"
 msgstr "한 번에 선택할 수 있는 개수를 초과했어요"
@@ -22093,6 +22157,10 @@ msgstr "고속 생성 모드"
 #: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "学校"
 msgstr "학교"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "法線"
+msgstr "법선"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -22472,7 +22540,7 @@ msgstr "단색 채우기"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgctxt "meta"
 msgid "「{query}」のポーズ"
-msgstr ""
+msgstr "‘{query}’ 포즈"
 
 #: app/routes/($lang).settings.restriction/route.tsx
 #~ msgid "表示するコンテンツ"
@@ -24175,7 +24243,7 @@ msgstr "제작 실적에서 제외했어요"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーション"
-msgstr ""
+msgstr "모션"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -24287,7 +24355,7 @@ msgstr "예를 들어"
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "タグをコピー: {name}"
-msgstr ""
+msgstr "태그 복사: {name}"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "マージなどの派生モデル"
@@ -25870,6 +25938,10 @@ msgstr "컬렉션"
 msgid "運営が確認します。複数の方から通報があったお題は、確認するまで非表示になります。"
 msgstr "운영팀이 확인할게요. 여러 명에게 신고된 기획은 확인이 끝날 때까지 숨겨져요."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "左ひじ"
+msgstr "왼쪽 팔꿈치"
+
 #: app/routes/($lang).generation._index/components/generation-cutout-button.tsx
 msgid "元の画像は残ります（透過版は新しい履歴になります）"
 msgstr "원본 이미지는 유지됩니다 (투명화 버전은 새로운 기록으로 생성됩니다)."
@@ -26961,6 +27033,10 @@ msgstr "영어 표기(선택)"
 msgid "ログイン用のメールアドレスはこちら"
 msgstr "로그인용 이메일 주소는 여기에서"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "右ひじ"
+msgstr "오른쪽 팔꿈치"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "三つ葉の輪のてっぺんに、四つ葉がひとつ"
@@ -27851,6 +27927,11 @@ msgstr "캐릭터를 찾을 수 없습니다."
 msgid "削除されたか、URL が間違っている可能性があります"
 msgstr "삭제되었거나 URL이 잘못되었을 수 있어요"
 
+#. placeholder {0}: other.name
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "このポーズを「{0}」に"
+msgstr "이 포즈를 ‘{0}’에"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "メカ娘"
@@ -28452,6 +28533,10 @@ msgstr "무료는 하루 10장까지예요. 플랜이면 지금 바로 계속 �
 msgid "次回更新日 {nextDateText} 以降は、年額 {renewalLocalPrice} で継続されます。"
 msgstr "다음 갱신일 {nextDateText} 이후부터는 연 {renewalLocalPrice}로 계속됩니다."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "そのまま"
+msgstr "그대로"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は依頼した人がキャンセルしました"
 msgstr "의뢰 {title}을(를) 의뢰자가 취소했어요"
@@ -28636,6 +28721,10 @@ msgstr "‘{tag}’ 태그의 AI 일러스트·AI 이미지가 {count}건 게시
 msgctxt "meta"
 msgid "シリーズ一覧"
 msgstr "시리즈 목록"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "内側"
+msgstr "안쪽"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "スタンプを作成する"
@@ -29307,7 +29396,7 @@ msgstr "가벼운 성적 표현, 출혈 표현 있음"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "ポーズ資料集を読み込めませんでした。時間をおいてもう一度開いてください。"
-msgstr ""
+msgstr "포즈 자료집을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."
 
 #. placeholder {0}: activeLayer.fontWeight
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
@@ -30169,7 +30258,7 @@ msgstr "홍보 슬롯 안내"
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "このポーズでスタジオを開く: {name}"
-msgstr ""
+msgstr "이 포즈로 스튜디오 열기: {name}"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま使えます。"
@@ -30799,6 +30888,10 @@ msgstr "1장 {coinCost}코인 · 약 {generationSeconds}초"
 msgctxt "Share my achievement card"
 msgid "実績カードをシェア"
 msgstr "내 업적 카드 공유하기"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "腰・ひじひざ・コピー"
+msgstr "허리·팔꿈치/무릎·복사"
 
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "キーワードを入力するか、人気のタグから選んでください"
@@ -32819,7 +32912,7 @@ msgstr "공개하면 ‘커뮤니티 모델’에 표시되며, 모든 사용자
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "ポーズは下のモーションキャプチャのデータから、Aipictors が3D人形の関節の角度に変換・間引き・分類して作りました（元のデータから改変しています）。サムネも Aipictors が描いたものです。"
-msgstr ""
+msgstr "포즈는 아래 모션 캡처 데이터로부터 Aipictors가 3D 인형 관절 각도로 변환·간략화·분류하여 제작했습니다(원본 데이터에서 수정됨). 썸네일도 Aipictors가 렌더링한 것입니다."
 
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
@@ -33773,6 +33866,10 @@ msgstr "총"
 msgid "{0}件の作品"
 msgstr "작품 {0}개"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "反転して"
+msgstr "반전하고"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前・後ろ"
 msgstr "앞·뒤"
@@ -34094,6 +34191,10 @@ msgstr "제목·설명에서 {textCount}건"
 msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
 msgstr "예: 노을 진 해변을 걷는 고양이, 애니메이션풍"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "+5cm"
+msgstr "+5cm"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "年齢区分ガイド"
 msgstr "등급 가이드"
@@ -34390,7 +34491,7 @@ msgstr "Prompts"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "カテゴリから探す"
-msgstr ""
+msgstr "카테고리별 검색"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータスを更新しました"
@@ -34459,6 +34560,10 @@ msgstr "처음이신가요? {TRIAL_DAYS}일 무료"
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 msgid "{periodLabel}ランキングを 200 位まで見る"
 msgstr "{periodLabel} 랭킹 200위까지 보기"
+
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "猫（座る）"
+msgstr "고양이(앉아 있음)"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -35061,7 +35166,7 @@ msgstr "Pictor-chan 페이지"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgctxt "meta"
 msgid "{category}のポーズ{count}種類の一覧（{page}ページ目）。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
-msgstr ""
+msgstr "{category} 포즈 {count}종류 목록 ({page}페이지). 마음에 드는 포즈는 3D 스튜디오 인물에 적용해 AI 일러스트 구도로 활용할 수 있습니다. 프롬프트에 추가할 수 있는 태그 포함."
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -35095,7 +35200,7 @@ msgstr "Standard"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ポーズを読み込めませんでした"
-msgstr ""
+msgstr "포즈를 불러오지 못했습니다."
 
 #: app/routes/($lang).ip._index/route.tsx
 msgctxt "meta"
@@ -35158,6 +35263,10 @@ msgstr "조회수"
 #: app/components/pictor-run/pictor-run-chat.tsx
 msgid "背景を変える"
 msgstr "배경 바꾸기"
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "深度"
+msgstr "깊이"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "誤操作防止のため複数の確認が必要です"
@@ -35291,9 +35400,13 @@ msgstr "칼럼"
 msgid "Step 2：以下のいずれかで投稿"
 msgstr "Step 2: 다음 중 하나로 게시"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "制御画像を PNG で保存"
+msgstr "제어 이미지를 PNG로 저장"
+
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{pageNumber} ページ目"
-msgstr ""
+msgstr "{pageNumber} 페이지"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 msgid "コメントの並べ替え"
@@ -36310,6 +36423,10 @@ msgstr "사업 내용"
 msgid "ロビー {0}人"
 msgstr "로비에 {0}명"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "犬（立つ）"
+msgstr "개(서 있음)"
+
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ベージュのスカート"
 msgstr "베이지 스커트"
@@ -36359,6 +36476,7 @@ msgstr "만들면 안 되는 것이 있나요?"
 msgid "よく使われる呪文"
 msgstr "인기 프롬프트"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "しゃがむ"
 msgstr "쪼그려 앉기"
@@ -36496,7 +36614,7 @@ msgstr "고객지원"
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーションを読み込み中…"
-msgstr ""
+msgstr "모션 불러오는 중…"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "加入中"
@@ -36565,7 +36683,8 @@ msgstr "전체"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgctxt "meta"
 msgid "立つ・歩く・ダンス・格闘・感情表現など{count}種類のポーズを、カテゴリやキーワードで探せるポーズ資料集。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
-msgstr ""
+msgstr "서기·걷기·댄스·격투·감정 표현 등 {count}종류의 포즈를 카테고리나 키워드로 찾을 수 있는 포즈 자료집입니다. 마음에 드는 포즈는 3D 스튜디오 인물에 바로 적용해 AI 일러스트 구도로 활용할 수 있습니다. 프롬프트에 추가할 수 있는 태그 포함."
+
 #. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
 #. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
@@ -37509,6 +37628,7 @@ msgstr "의 ‘판정이 잘못됨’에서 운영팀에 알려 주세요."
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "右手"
 msgstr "오른손"
@@ -38250,7 +38370,7 @@ msgstr "이 장면을 열어 포즈 충실도는 ‘매우 충실함’을 유�
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "モーションのカテゴリ"
-msgstr ""
+msgstr "모션 카테고리"
 
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
@@ -38777,6 +38897,11 @@ msgstr "홍보 슬롯 안내"
 msgid "フリーコインがありません"
 msgstr "무료 코인이 없어요"
 
+#. placeholder {0}: studioHandGestures.length
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
+msgid "手の形の一覧（{0} 種）"
+msgstr "손 모양 목록({0}개)"
+
 #. placeholder {0}: balance.toLocaleString()
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "残り{0}コイン"
@@ -38951,7 +39076,7 @@ msgstr "이동·회전"
 #. placeholder {1}: clip.frameCount
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "コマ {0} / {1}"
-msgstr ""
+msgstr "프레임 {0} / {1}"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "毎日{dailyFreeCoins}フリーコイン（1日{dailyImages}枚まで）"
@@ -41462,7 +41587,7 @@ msgstr "예:\n"
 
 #: app/components/pose-library/pose-library-parts.tsx
 msgid "タグをコピーしました"
-msgstr ""
+msgstr "태그를 복사했습니다"
 
 #: app/config.ts
 msgctxt "meta"
@@ -41671,6 +41796,7 @@ msgstr "새 메시지 ↓"
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
+#: app/routes/($lang).generation_.studio/components/studio-hand-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "左手"
 msgstr "왼손"
@@ -41710,6 +41836,10 @@ msgstr "인기 일러스트 태그"
 #: app/routes/($lang)._main.plus.cancel/route.tsx
 msgid "プランを選び直す"
 msgstr "플랜 다시 선택"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "腰の高さ（足は床のまま）"
+msgstr "허리 높이(발은 바닥에 고정)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "R18 の作品はどう扱われますか？"
@@ -42107,6 +42237,10 @@ msgstr "R18 작품이 포함되어 있어요. 만 18세 이상인가요?"
 msgid "ひねり"
 msgstr "비틀기"
 
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "線画（Canny）"
+msgstr "선화(Canny)"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会の手続きに進む"
 msgstr "탈퇴 절차로 진행"
@@ -42225,6 +42359,10 @@ msgstr "무료 코인으로 만드는 Gemini 이미지(주당)"
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
 msgstr "가슴·음부 노출(성기 등은 수정 필수)"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "このポーズを左右反転"
+msgstr "이 포즈를 좌우 반전"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "全画面を閉じる"
@@ -43227,6 +43365,10 @@ msgstr "오늘 게시"
 msgid "終了"
 msgstr "종료"
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "動物のポーズ"
+msgstr "동물 포즈"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "コタツ"
@@ -43669,6 +43811,10 @@ msgstr "다시 하기"
 msgctxt "meta"
 msgid "新着のAIイラスト・AI画像"
 msgstr "신규 AI 일러스트 및 AI 이미지"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
+msgid "ほかの人物がいると、このポーズをコピーできます"
+msgstr "다른 인물이 있으면 이 포즈를 복사할 수 있습니다"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -45426,7 +45572,7 @@ msgstr "R-18의 경우, 성기·성기를 연상시키는 부위·결합 부위�
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "モーションキャプチャから作った {total} 種類のポーズをカテゴリやキーワードで探せます。「スタジオ」で3Dスタジオの人物にそのまま当てて、AIイラストの構図に使えます。「タグ」でプロンプトに足せるタグをコピーできます。"
-msgstr ""
+msgstr "모션 캡처로 만든 {total} 종류의 포즈를 카테고리나 키워드로 찾을 수 있습니다. ‘스튜디오’에서 3D 스튜디오의 인물에게 바로 적용하여 AI 일러스트 구도로 사용할 수 있습니다. ‘태그’를 통해 프롬프트에 추가할 수 있는 태그를 복사할 수 있습니다."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -45467,6 +45613,10 @@ msgstr "일반적인 모델은 이걸로 충분해요"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "プロンプトが公開されている作品では、使われたモデルや生成の設定も確認できます。"
 msgstr "프롬프트가 공개된 작품에서는 사용된 모델과 생성 설정도 확인할 수 있어요."
+
+#: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+msgid "OpenPose"
+msgstr "OpenPose"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "色反転"
@@ -45743,6 +45893,7 @@ msgstr "주간 기여 pt"
 msgid "ログイン日数"
 msgstr "방문 일수"
 
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).video-generation._index/components/video-image-stage.tsx
 msgid "画像を変える"
@@ -47107,6 +47258,10 @@ msgstr "이미지·동영상을 탭하면 원본 파일로 열려요(저장할 �
 msgid "生成サービスの提供はベストエフォートです。待ち時間により上限まで生成することに時間がかかることがあります。"
 msgstr "생성 서비스는 최선의 노력(베스트 에포트) 방식으로 제공돼요. 대기 시간으로 인해 생성 한도에 도달하기까지 시간이 걸릴 수 있어요."
 
+#: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+msgid "猫（伏せる）"
+msgstr "고양이(엎드림)"
+
 #: app/components/album/public-album-list.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "いいねを取り消す"
@@ -47670,6 +47825,10 @@ msgstr "IP 주소 검증에 실패했습니다"
 msgid "手や指など、気になるところだけ描き直せます"
 msgstr "손이나 손가락 등 신경 쓰이는 부분만 다시 그릴 수 있어요"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "画像を作れませんでした"
+msgstr "이미지를 생성하지 못했습니다"
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "表示できるイベントはありません"
 msgstr "표시할 이벤트가 없어요"
@@ -47868,7 +48027,7 @@ msgstr "상태 설정"
 
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{categoryName}のポーズ {count} 種類。「スタジオ」で3Dスタジオの人物にそのまま当てて、AIイラストの構図に使えます。「タグ」でプロンプトに足せるタグをコピーできます。"
-msgstr ""
+msgstr "{categoryName} 포즈 {count} 종류. ‘스튜디오’에서 3D 스튜디오의 인물에게 바로 적용하여 AI 일러스트 구도로 사용할 수 있습니다. ‘태그’를 통해 프롬프트에 추가할 수 있는 태그를 복사할 수 있습니다."
 
 #. placeholder {0}: studioCost.coins
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
@@ -48345,6 +48504,10 @@ msgstr "계정을 다시 활성화하지 못했어요. 잠시 후 다시 시도�
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 msgid "3Dランゲーム"
 msgstr "3D 달리기 게임"
+
+#: app/routes/($lang).generation_.studio/components/studio-board-controls.tsx
+msgid "生成の制御画像に入れる"
+msgstr "생성 제어 이미지에 추가"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "素材"
