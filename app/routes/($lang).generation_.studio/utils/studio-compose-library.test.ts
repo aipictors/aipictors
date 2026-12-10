@@ -4,7 +4,11 @@ import {
   type StudioComposeLibraryItem,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose-library"
 
-const item = (id: string, ja: string, aliases: string[]): StudioComposeLibraryItem => ({
+const item = (
+  id: string,
+  ja: string,
+  aliases: string[],
+): StudioComposeLibraryItem => ({
   id,
   ja,
   en: ja,
@@ -22,7 +26,9 @@ const items = [
 
 describe("selectStudioComposeLibrary", () => {
   test("「犬」だけならブロック風の犬は渡さない", () => {
-    const ids = selectStudioComposeLibrary("犬と散歩する男の子", items).map((i) => i.id)
+    const ids = selectStudioComposeLibrary("犬と散歩する男の子", items).map(
+      (i) => i.id,
+    )
     expect(ids).toContain("animal/corgi")
     expect(ids).not.toContain("animal/dog-cube")
   })

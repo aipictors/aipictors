@@ -116,7 +116,14 @@ function StudioAzimuthDial(props: {
       }}
       data-testid="studio-azimuth-dial"
     >
-      <circle cx={c} cy={c} r={r} fill="none" stroke="white" strokeOpacity={0.5} />
+      <circle
+        cx={c}
+        cy={c}
+        r={r}
+        fill="none"
+        stroke="white"
+        strokeOpacity={0.5}
+      />
       {ticks.map((deg) => {
         const t = (deg * Math.PI) / 180
         const major = deg % 90 === 0
@@ -135,21 +142,50 @@ function StudioAzimuthDial(props: {
       })}
       {/* 人物（真上から見た印。前＝下） */}
       <circle cx={c} cy={c} r={7} fill="#e879f9" />
-      <path d={`M${c - 4} ${c + 8} L${c} ${c + 14} L${c + 4} ${c + 8}Z`} fill="#e879f9" />
+      <path
+        d={`M${c - 4} ${c + 8} L${c} ${c + 14} L${c + 4} ${c + 8}Z`}
+        fill="#e879f9"
+      />
       <text x={c} y={c + r - 12} textAnchor="middle" fontSize={9} fill="white">
         {props.labels.front}
       </text>
       <text x={c} y={c - r + 18} textAnchor="middle" fontSize={9} fill="white">
         {props.labels.back}
       </text>
-      <text x={c - r + 11} y={c + 3} textAnchor="middle" fontSize={9} fill="white">
+      <text
+        x={c - r + 11}
+        y={c + 3}
+        textAnchor="middle"
+        fontSize={9}
+        fill="white"
+      >
         {props.labels.right}
       </text>
-      <text x={c + r - 11} y={c + 3} textAnchor="middle" fontSize={9} fill="white">
+      <text
+        x={c + r - 11}
+        y={c + 3}
+        textAnchor="middle"
+        fontSize={9}
+        fill="white"
+      >
         {props.labels.left}
       </text>
-      <line x1={c} y1={c} x2={handle.x} y2={handle.y} stroke="#e879f9" strokeOpacity={0.6} />
-      <circle cx={handle.x} cy={handle.y} r={7} fill="#fff" stroke="#d946ef" strokeWidth={3} />
+      <line
+        x1={c}
+        y1={c}
+        x2={handle.x}
+        y2={handle.y}
+        stroke="#e879f9"
+        strokeOpacity={0.6}
+      />
+      <circle
+        cx={handle.x}
+        cy={handle.y}
+        r={7}
+        fill="#fff"
+        stroke="#d946ef"
+        strokeWidth={3}
+      />
     </svg>
   )
 }
@@ -228,8 +264,7 @@ export function StudioCameraControls(props: Props) {
     <div
       className={cn(
         "flex flex-col items-start gap-2",
-        !props.asPanel &&
-          "pointer-events-none absolute left-2 z-10 gap-1.5",
+        !props.asPanel && "pointer-events-none absolute left-2 z-10 gap-1.5",
         !props.asPanel && (props.isCompact ? "bottom-36" : "bottom-2"),
       )}
       data-testid="studio-camera-controls"

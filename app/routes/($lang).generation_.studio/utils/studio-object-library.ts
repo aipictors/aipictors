@@ -12,7 +12,9 @@ import { useSyncExternalStore } from "react"
  * public/generation/studio/LICENSES.md
  */
 
+/** VITE_STUDIO_OBJECTS_BASE_URL は新しい素材を公開前に preview で確かめるときだけ使う（objects/v2-next など） */
 export const studioLibraryBaseUrl =
+  import.meta.env?.VITE_STUDIO_OBJECTS_BASE_URL ||
   "https://assets.aipictors.com/generation/studio/objects/v2"
 
 export type StudioLibraryCategoryId =

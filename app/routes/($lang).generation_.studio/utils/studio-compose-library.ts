@@ -32,6 +32,7 @@ export const studioComposeCoreIds = [
   "town/house-suburban-a",
   "furniture/bench",
   "props/umbrella-closed",
+  "props/umbrella-open",
   "season/christmas-tree",
   "food/cup-coffee",
 ]
@@ -48,7 +49,8 @@ const normalize = (text: string) =>
 export const isBlockyLibraryId = (id: string) => /-(cube|blocky)$/.test(id)
 
 /** ブロック風・デフォルメの指定（これが無いときは写実的な素材だけを渡す。「犬」でキューブの犬を出さない） */
-const deformPattern = /ちび|チビ|ブロック|キューブ|かわいい|可愛い|カワイイ|デフォルメ|立方体|ボクセル|block|cube|chibi|cute|kawaii|voxel|deformed|low.?poly/i
+const deformPattern =
+  /ちび|チビ|ブロック|キューブ|かわいい|可愛い|カワイイ|デフォルメ|立方体|ボクセル|block|cube|chibi|cute|kawaii|voxel|deformed|low.?poly/i
 
 export const wantsDeformedStyle = (text: string) =>
   deformPattern.test(text.normalize("NFKC"))

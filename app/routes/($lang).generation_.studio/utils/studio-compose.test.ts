@@ -706,7 +706,15 @@ describe("言及された物が画面に入る", () => {
   test("腰上でも足元の小物が入る（ショットを広げる）", () => {
     const { scene, mentionedIds } = build({
       objects: [
-        { id: "small-plant", x: 0.5, y: 0, z: 0.2, rotation: 0, scale: 1, inFrame: true },
+        {
+          id: "small-plant",
+          x: 0.5,
+          y: 0,
+          z: 0.2,
+          rotation: 0,
+          scale: 1,
+          inFrame: true,
+        },
       ],
       people: [stand],
       camera: { angle: "eye", shot: "waist", azimuth: 0, subject: 0 },
@@ -715,7 +723,11 @@ describe("言及された物が画面に入る", () => {
     const cat = objectsOf(scene).find((layer) => layer.id === mentionedIds[0])
     if (cat === undefined) throw new Error("small-plant")
     const to = project(scene, 0.75)
-    const q = to({ x: cat.transform.position.x, y: 0.3, z: cat.transform.position.z })
+    const q = to({
+      x: cat.transform.position.x,
+      y: 0.3,
+      z: cat.transform.position.z,
+    })
     expect(q.x).toBeGreaterThan(0)
     expect(q.x).toBeLessThan(1)
     expect(q.y).toBeLessThan(1)
@@ -724,7 +736,15 @@ describe("言及された物が画面に入る", () => {
   test("遠い物は人物の近くへ寄せる", () => {
     const { scene } = build({
       objects: [
-        { id: "books", x: 2.3, y: 0, z: -1.5, rotation: 0, scale: 1, inFrame: true },
+        {
+          id: "books",
+          x: 2.3,
+          y: 0,
+          z: -1.5,
+          rotation: 0,
+          scale: 1,
+          inFrame: true,
+        },
       ],
       people: [stand],
       camera: { angle: "eye", shot: "waist", azimuth: 0, subject: 0 },

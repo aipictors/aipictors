@@ -589,7 +589,8 @@ const isPullableObject = (
   const object = findStudioObject(layer.objectId)
   if (object === null) return false
   if (layer.objectId === "wall" || layer.objectId === "window") return false
-  if (object.placement === "wall" || object.placement === "ceiling") return false
+  if (object.placement === "wall" || object.placement === "ceiling")
+    return false
   if (findStudioSeatSpec(layer.objectId) !== null || seatUsers.has(layer)) {
     return false
   }
@@ -1042,7 +1043,11 @@ export const createSceneFromBlueprint = (props: {
         [b, dirBA],
       ] as const) {
         const pose = poseById.get(person.id) ?? "stand"
-        if (lyingPoses.has(pose) || floorPoses.has(pose) || pose === "look-back")
+        if (
+          lyingPoses.has(pose) ||
+          floorPoses.has(pose) ||
+          pose === "look-back"
+        )
           continue
         const current = person.transform.rotation.y
         if (Math.abs(normalizeAngle(target - current)) <= 50) continue
@@ -1211,7 +1216,10 @@ export const createSceneFromBlueprint = (props: {
     notes.push("waist/knee → full (floor pose)")
   }
   const elevation = angleElevation[camera.angle] ?? angleElevation.eye
-  const tallest = people.reduce((max, person) => Math.max(max, person.height), 0)
+  const tallest = people.reduce(
+    (max, person) => Math.max(max, person.height),
+    0,
+  )
   // 言及された物（壁・窓は部屋の飾りなので除く）。画面の外に出ないように画角を広げる
   const mentioned = [...inFrame].filter(
     (layer) => layer.objectId !== "wall" && layer.objectId !== "window",

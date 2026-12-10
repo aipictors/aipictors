@@ -98,7 +98,10 @@ export const snapToSurface = (
   if (!moved) return next
   let top = 0
   for (const support of supportsOf(scene.layers, layer.id)) {
-    if (support.top > top && isOver(support, next.position.x, next.position.z, 0)) {
+    if (
+      support.top > top &&
+      isOver(support, next.position.x, next.position.z, 0)
+    ) {
       top = support.top
     }
   }
@@ -123,7 +126,8 @@ export const placeOnNearestSurface = (
     const over = isOver(support, position.x, position.z, 0)
     if (!over && distance > 1.5) continue
     const score = over ? -1 : distance
-    if (best === null || score < best.distance) best = { support, distance: score }
+    if (best === null || score < best.distance)
+      best = { support, distance: score }
   }
   if (best === null) return { ...position, y: 0 }
   const target = best.support

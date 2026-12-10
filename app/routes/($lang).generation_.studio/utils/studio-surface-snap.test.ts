@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import {
   placeOnNearestSurface,
   snapToSurface,
@@ -24,10 +24,16 @@ describe("snapToSurface", () => {
     expect(snapToSurface(scene, laptop, next).position.y).toBe(0)
   })
   it("机を回しても向きに合わせて判定する", () => {
-    const turned = createObjectLayer({ name: "机", objectId: "desk", rotationY: 90 })
+    const turned = createObjectLayer({
+      name: "机",
+      objectId: "desk",
+      rotationY: 90,
+    })
     const laptop = createObjectLayer({ name: "PC", objectId: "laptop" })
     const near = { ...laptop.transform, position: { x: 0, y: 0, z: 0.45 } }
-    expect(snapToSurface({ layers: [turned] }, laptop, near).position.y).toBeCloseTo(0.72)
+    expect(
+      snapToSurface({ layers: [turned] }, laptop, near).position.y,
+    ).toBeCloseTo(0.72)
     const far = { ...laptop.transform, position: { x: 0.45, y: 0, z: 0 } }
     expect(snapToSurface({ layers: [turned] }, laptop, far).position.y).toBe(0)
   })
@@ -40,7 +46,11 @@ describe("snapToSurface", () => {
 
 describe("placeOnNearestSurface", () => {
   it("近くの机の上に置く", () => {
-    expect(placeOnNearestSurface(scene, "books", { x: 1.0, z: 0 })).toEqual({ x: 0, y: 0.72, z: 0 })
+    expect(placeOnNearestSurface(scene, "books", { x: 1.0, z: 0 })).toEqual({
+      x: 0,
+      y: 0.72,
+      z: 0,
+    })
   })
   it("遠ければ床", () => {
     expect(placeOnNearestSurface(scene, "books", { x: 4, z: 0 }).y).toBe(0)
