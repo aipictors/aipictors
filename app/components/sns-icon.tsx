@@ -6,7 +6,7 @@ import {
   RiInstagramLine,
   RiTwitterXLine,
 } from "@remixicon/react"
-import { MailIcon } from "lucide-react"
+import { GlobeIcon, MailIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
 
 type Props = {
@@ -56,24 +56,8 @@ export function SnsIconLink(props: Props): React.ReactNode {
     if (props.url.includes("mailto")) {
       return <MailIcon className={iconClassName} />
     }
-    // その他
-    return (
-      // biome-ignore lint/a11y/noSvgWithoutTitle: generic icon
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        className={iconClassName}
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M22 12h-4l-3 9L9 3l-3 9H2"
-        />
-      </svg>
-    )
+    // その他（Webサイトなど）
+    return <GlobeIcon className={iconClassName} />
   }
 
   if (variant === "plain") {

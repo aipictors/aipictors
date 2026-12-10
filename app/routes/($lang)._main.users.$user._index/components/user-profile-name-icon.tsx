@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { toProfileWebsiteUrl } from "~/utils/to-profile-website-url"
 import { type FragmentOf, graphql, readFragment } from "gql.tada"
 import {
   CheckIcon,
@@ -98,6 +99,13 @@ export function UserProfileNameIcon(props: Props) {
           key: "github",
           url: `https://github.com/${user.githubAccountId}`,
           label: "GitHub",
+        }
+      : null,
+    toProfileWebsiteUrl(user.siteURL)
+      ? {
+          key: "website",
+          url: toProfileWebsiteUrl(user.siteURL) as string,
+          label: tl`Webサイト`,
         }
       : null,
     user.mailAddress
@@ -432,6 +440,7 @@ export const UserProfileIconFragment = graphql(
     twitterAccountId
     instagramAccountId
     githubAccountId
+    siteURL
     mailAddress
     pass {
       id
