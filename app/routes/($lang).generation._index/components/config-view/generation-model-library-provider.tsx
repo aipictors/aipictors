@@ -351,7 +351,7 @@ export function GenerationModelLibraryProvider(props: Props) {
       ? isTriggerRemoved
         ? t`プロンプトから「${words}」も外しました`
         : undefined
-      : !isUsable
+      : isUsable === false
         ? t`今のモデルでは効きません。LoRA 欄から合うモデルに切り替えられます`
         : words !== ""
           ? t`プロンプトに「${words}」を足しました`
@@ -363,7 +363,8 @@ export function GenerationModelLibraryProvider(props: Props) {
         revealLoraSection()
       },
     }
-    if (isAdded && !isUsable) {
+    // 相性が分からない（null。その他のベースモデルや Z-Image Turbo など）ときは警告しない
+    if (isAdded && isUsable === false) {
       toast.warning(t`LoRA「${itemName}」を追加しました`, {
         description,
         action: showSection,
