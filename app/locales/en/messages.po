@@ -44645,6 +44645,10 @@ msgctxt "prompt-keyword"
 msgid "ロング"
 msgstr "Long"
 
+#: app/lib/user-models/lora-compat.ts
+msgid "Z-Image"
+msgstr "Z-Image"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "水玉リング"

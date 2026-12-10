@@ -35,6 +35,8 @@ export const USER_MODEL_BASE_MODELS: {
   { value: "SD1.5", label: "SD 1.5" },
   // チェックポイントだけ（LoRA は生成で使えない）
   { value: "MOSS", label: "MOSS Image" },
+  // LoRA だけ（Z-Image Turbo で効く。チェックポイントは生成で使えない）
+  { value: "ZIMAGE", label: "Z-Image" },
   { value: "OTHER", label: msg({ message: "その他", context: "Other" }) },
 ]
 
@@ -110,11 +112,11 @@ export const userModelMaxBytes = (
     : USER_MODEL_MAX_BYTES[kind]
 
 /**
- * ベースモデルの候補（MOSS Image はチェックポイントだけ）
+ * ベースモデルの候補（MOSS Image はチェックポイントだけ、Z-Image は LoRA だけ）
  */
 export const userModelBaseModelsFor = (kind: UserModelKind) =>
-  USER_MODEL_BASE_MODELS.filter(
-    (item) => kind === "CHECKPOINT" || item.value !== "MOSS",
+  USER_MODEL_BASE_MODELS.filter((item) =>
+    kind === "CHECKPOINT" ? item.value !== "ZIMAGE" : item.value !== "MOSS",
   )
 
 /**

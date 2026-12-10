@@ -49,10 +49,9 @@ export const imageModelLoraFamily = (model: {
   name: string
 }): CheckpointLoraFamily | null => {
   const ditLabel = findDitModelLabel(model.name)
-  // Z-Image は Z-Image 用の LoRA（みんなのモデル）が効く（生成サーバーの AipictorsDiTLoraLoader）。
-  // 「LoRA 非対応」として外すよう勧めると効く LoRA まで外されていた。DB の type は SDXL だが SDXL の LoRA は効かないので、
-  // 系統は分からない扱い（null＝警告しない）にする
-  if (isLoraCapableDit(ditLabel)) return null
+  // Z-Image は Z-Image 用の LoRA（みんなのモデル、ベースモデル ZIMAGE）だけが効く（生成サーバーの AipictorsDiTLoraLoader）。
+  // DB の type は SDXL だが SDXL・SD1.5 の LoRA は効かないので、独立した系統として扱う
+  if (isLoraCapableDit(ditLabel)) return "ZIMAGE"
   return officialCheckpointLoraFamily({
     type: model.type,
     isDit: ditLabel !== null,

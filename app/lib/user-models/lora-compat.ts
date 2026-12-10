@@ -4,9 +4,10 @@ import type { UserModelBaseModel } from "~/lib/user-models/types"
 
 /**
  * LoRA が効くモデルの系統。SD1.5 の LoRA は SD1.5 のモデルだけ、SDXL の LoRA は SDXL 系
- * （SDXL・Illustrious・NoobAI・Pony）のモデルだけで効く。合わない組み合わせは生成サーバーが黙って無視する
+ * （SDXL・Illustrious・NoobAI・Pony）のモデルだけ、Z-Image の LoRA は Z-Image Turbo だけで効く。
+ * 合わない組み合わせは生成サーバーが黙って無視する
  */
-export type LoraFamily = "SD1" | "SDXL"
+export type LoraFamily = "SD1" | "SDXL" | "ZIMAGE"
 
 /**
  * モデル側の系統。NONE は LoRA を使えないモデル（Gemini・FLUX・Z-Image などの DiT）
@@ -38,6 +39,7 @@ export const userModelLoraFamily = (
 ): LoraFamily | null => {
   if (!baseModel || baseModel === "OTHER" || baseModel === "MOSS") return null
   if (baseModel === "SD1.5") return "SD1"
+  if (baseModel === "ZIMAGE") return "ZIMAGE"
   return "SDXL"
 }
 
@@ -87,5 +89,6 @@ export const loraFamilyLabel = (
 ): MessageDescriptor => {
   if (family === "SD1") return msg`SD1.5`
   if (family === "SDXL") return msg`SDXL系`
+  if (family === "ZIMAGE") return msg`Z-Image`
   return msg`LoRA非対応`
 }

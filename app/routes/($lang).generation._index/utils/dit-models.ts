@@ -3,7 +3,7 @@
  * 生成サーバー（ComfyUI 版）が名前で見分け、ステップ数・CFG・サンプラーは推奨値に固定する。
  * LoRA（SD 用）・ControlNet は使えない。Z-Image だけは Z-Image 用の LoRA が効く（isLoraCapableDit）
  */
-const DIT_MODELS = [
+export const DIT_MODELS = [
   { pattern: /^z[_-]?image[_-]?turbo$/i, label: "Z-Image Turbo" },
   // MOSS Image（OpenMOSS）と派生の Jib Mix Moss（Civitai）
   { pattern: /^moss[_-]image$/i, label: "MOSS Image" },

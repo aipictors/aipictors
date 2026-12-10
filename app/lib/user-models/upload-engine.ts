@@ -126,9 +126,22 @@ export const isMossCheckpointKeys = (keys: string[]) => {
   )
 }
 
+/**
+ * Z-Image（Tongyi の DiT）用の LoRA のキー（API の isZImageLoraHeader と同じ）。
+ * kohya 形式は lora_unet_layers_0_attention_to_k、diffusers 形式は diffusion_model.layers.0.attention.to_k
+ */
+const Z_IMAGE_LORA_KEY =
+  /(^|[._])layers[._]\d+[._](attention[._]to_(q|k|v|out)|feed_forward[._]w[123])/
+
+export const isZImageLoraKeys = (keys: string[]) =>
+  keys.some((key) => Z_IMAGE_LORA_KEY.test(key)) &&
+  !keys.some((key) => /input_blocks|down_blocks|lora_te2?_/.test(key))
+
 const toBaseModel = (text: string): UserModelBaseModel | null => {
   const value = text.toLowerCase()
   if (value.includes("moss")) return "MOSS"
+  // 「z_image_de_turbo」などは xl を含まないが、SDXL の判定より先に見る
+  if (/z[\s_-]?image/.test(value)) return "ZIMAGE"
   if (value.includes("pony")) return "PONY"
   if (value.includes("illustrious")) return "ILLUSTRIOUS"
   if (value.includes("noob")) return "NOOBAI"
@@ -182,6 +195,7 @@ export const parseSafetensorsHeader = (
 
   const baseModel = (() => {
     if (isMoss) return "MOSS" as const
+    if (isLora && isZImageLoraKeys(keys)) return "ZIMAGE" as const
     const candidates = [
       metadata["modelspec.architecture"],
       metadata.ss_base_model_version,

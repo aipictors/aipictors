@@ -44,6 +44,12 @@ describe("officialBaseModel", () => {
     )
     expect(officialBaseModel({ type: "SDXL", name: "animagine" })).toBe("SDXL")
     expect(officialBaseModel({ type: "FLUX", name: "flux.1 pro" })).toBeNull()
+    // DiT は DB の type が SDXL でも SDXL 系として出さない
+    expect(officialBaseModel({ type: "SDXL", name: "z_image_turbo" })).toBe(
+      "ZIMAGE",
+    )
+    expect(officialBaseModel({ type: "SDXL", name: "moss_image" })).toBe("MOSS")
+    expect(officialBaseModel({ type: "SDXL", name: "anima" })).toBeNull()
   })
 })
 

@@ -13,6 +13,7 @@ import {
 } from "~/lib/model-genre"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
+import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-models"
 import type { UserModel, UserModelBaseModel } from "~/lib/user-models/types"
 
 /**
@@ -22,6 +23,11 @@ export const officialBaseModel = (
   model: Pick<OfficialCheckpoint, "type" | "name">,
 ): UserModelBaseModel | null => {
   if (model.type === "SD1") return "SD1.5"
+  // DiT（Z-Image・MOSS・Anima）は DB の type が SDXL でも SDXL 系ではない
+  const ditLabel = findDitModelLabel(model.name)
+  if (ditLabel === "Z-Image Turbo") return "ZIMAGE"
+  if (ditLabel === "MOSS Image" || ditLabel === "Jib Mix Moss") return "MOSS"
+  if (ditLabel !== null) return null
   if (model.type !== "SDXL") return null
   const name = model.name.toLowerCase()
   if (name.includes("pony")) return "PONY"

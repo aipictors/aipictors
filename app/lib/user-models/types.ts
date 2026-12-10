@@ -10,6 +10,7 @@ export type UserModelBaseModel =
   | "ILLUSTRIOUS"
   | "NOOBAI"
   | "MOSS"
+  | "ZIMAGE"
   | "OTHER"
 
 export type UserModelRating = "G" | "R15" | "R18" | "R18G"

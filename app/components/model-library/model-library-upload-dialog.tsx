@@ -222,9 +222,12 @@ export function ModelLibraryUploadDialog(props: Props) {
                       setDraft((current) => ({
                         ...current,
                         kind: kind.value,
-                        // MOSS Image の LoRA は使えないので、LoRA に切り替えたらベースモデルを戻す
+                        // MOSS Image の LoRA・Z-Image のチェックポイントは使えないので、切り替えたらベースモデルを戻す
                         baseModel:
-                          kind.value === "LORA" && current.baseModel === "MOSS"
+                          (kind.value === "LORA" &&
+                            current.baseModel === "MOSS") ||
+                          (kind.value === "CHECKPOINT" &&
+                            current.baseModel === "ZIMAGE")
                             ? "OTHER"
                             : current.baseModel,
                       }))
