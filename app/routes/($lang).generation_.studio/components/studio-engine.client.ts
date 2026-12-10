@@ -2611,7 +2611,7 @@ export const createStudioEngine = (
       const dy = event.clientY - drag.y
       cameraState.azimuth = normalizeDegrees(cameraState.azimuth - dx * 0.4)
       cameraState.elevation = Math.min(
-        80,
+        89,
         Math.max(-60, cameraState.elevation + dy * 0.3),
       )
       drag = { ...drag, x: event.clientX, y: event.clientY }

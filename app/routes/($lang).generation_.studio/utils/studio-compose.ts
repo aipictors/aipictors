@@ -457,7 +457,8 @@ const angleElevation: Record<StudioComposeAngle, number> = {
   eye: 5,
   high: 35,
   low: -18,
-  top: 80,
+  // 真上（ちょうど 90° だと向きが決まらないので 89°）
+  top: 89,
 }
 
 /** 映すところに合う焦点距離（mm） */
@@ -574,6 +575,81 @@ export const fitStudioCameraToPoints = (props: {
   }
 }
 
+/** 人物の近くへ寄せてよい物か（持ち物・動物・木など。座る家具・机・壁・建物は動かさない） */
+const isPullableObject = (
+  layer: StudioObjectLayer,
+  objects: (StudioObjectLayer | null)[],
+  seatUsers: Map<StudioObjectLayer, number>,
+  people: StudioPersonLayer[],
+) => {
+  const object = findStudioObject(layer.objectId)
+  if (object === null) return false
+  if (layer.objectId === "wall" || layer.objectId === "window") return false
+  if (object.placement === "wall" || object.placement === "ceiling") return false
+  if (findStudioSeatSpec(layer.objectId) !== null || seatUsers.has(layer)) {
+    return false
+  }
+  if (isFacingTarget(layer.objectId)) return false
+  // 建物・橋のような大きな物は動かさない（木・低木・看板・車などは寄せてよい）
+  const box = findObjectBox(layer)
+  if (Math.max(box.halfX, box.halfZ) > 1.5) return false
+  // 人物のすぐ近くの物（座った人の前など）は動かさない。机の上の小物は机と一緒に（机が動かないので）そのまま
+  const resting = objects.some(
+    (other) =>
+      other !== null &&
+      other !== layer &&
+      !isFindSmall(other) &&
+      Math.abs(other.transform.position.x - layer.transform.position.x) < 0.5 &&
+      Math.abs(other.transform.position.z - layer.transform.position.z) < 0.5 &&
+      layer.transform.position.y > 0.2,
+  )
+  return !resting && people.length > 0
+}
+
+const isFindSmall = (layer: StudioObjectLayer) =>
+  findObjectBox(layer).height < 0.3
+
+/** 言及された物が画面に入っているか */
+export const isStudioObjectInFrame = (
+  camera: StudioCamera,
+  aspect: number,
+  layer: StudioObjectLayer,
+  tallest: number,
+) => {
+  const e = camera.elevation * deg
+  const a = camera.azimuth * deg
+  const t = camera.target
+  const back = {
+    x: Math.cos(e) * Math.sin(a),
+    y: Math.sin(e),
+    z: Math.cos(e) * Math.cos(a),
+  }
+  const eye = {
+    x: t.x + camera.distance * back.x,
+    y: t.y + camera.distance * back.y,
+    z: t.z + camera.distance * back.z,
+  }
+  const right = { x: Math.cos(a), y: 0, z: -Math.sin(a) }
+  const up = {
+    x: back.y * right.z - back.z * right.y,
+    y: back.z * right.x - back.x * right.z,
+    z: back.x * right.y - back.y * right.x,
+  }
+  const tanV = Math.tan((camera.fov * deg) / 2)
+  const box = findObjectBox(layer)
+  const p = layer.transform.position
+  const height = Math.min(box.height, Math.max(tallest, 0.5) * 1.05)
+  // 物の上面の真ん中（腰上で机の天板だけ見える・背の高い木は人物の背丈まで、を入っている扱いにする）
+  const rel = { x: p.x - eye.x, y: p.y + height - eye.y, z: p.z - eye.z }
+  const depth = -(rel.x * back.x + rel.y * back.y + rel.z * back.z)
+  if (depth <= 0.05) return false
+  const u = rel.x * up.x + rel.y * up.y + rel.z * up.z
+  const r = rel.x * right.x + rel.y * right.y + rel.z * right.z
+  const sx = 0.5 + r / depth / (tanV * aspect) / 2
+  const sy = 0.5 - u / depth / tanV / 2
+  return sx >= 0.03 && sx <= 0.97 && sy >= 0.03 && sy <= 0.97
+}
+
 /** 2 つの範囲が重なるか（床の上、xz の円で見る） */
 const isNear = (
   a: { x: number; z: number },
@@ -585,6 +661,8 @@ export type StudioComposeResult = {
   scene: StudioScene
   /** 直した点（崩れの確認・ログ用） */
   notes: string[]
+  /** 文章で言及された物（画面に入れる物）のレイヤー id */
+  mentionedIds: string[]
 }
 
 /**
@@ -666,6 +744,7 @@ export const createSceneFromBlueprint = (props: {
   const backSeated = new Set<string>()
   /** 床に座る・しゃがむ・寝ころぶ人（上下に短い） */
   const compactPeople = new Set<string>()
+  const poseById = new Map<string, string>()
   const people: StudioPersonLayer[] = []
   ;(blueprint.people ?? []).slice(0, 5).forEach((item, index) => {
     let model: StudioDollCharacterId = isDollId(item.model)
@@ -893,6 +972,7 @@ export const createSceneFromBlueprint = (props: {
       )
     }
     if (floorPoses.has(poseId)) compactPeople.add(person.id)
+    poseById.set(person.id, poseId)
     people.push(person)
   })
   // 座っていない人どうしが重なっていたら、横に離す
@@ -916,6 +996,113 @@ export const createSceneFromBlueprint = (props: {
         }
         notes.push(`people ${i + 1}/${j + 1} overlapped`)
       }
+    }
+  }
+
+  // 向き合う 2 人（設計図の向きが互いの方を向いている）: 体を相手の方へ向ける。正面を向いたまま（同じベンチに並んで座る人など）だと向き合って見えない。
+  // 相手の方向から 50° 以内で、カメラに近い側へ（顔が見えるように）
+  const blueprintPeople = (blueprint.people ?? []).slice(0, 5)
+  for (let i = 0; i < people.length; i++) {
+    for (let j = i + 1; j < people.length; j++) {
+      const a = people[i]
+      const b = people[j]
+      const distance = Math.hypot(
+        a.transform.position.x - b.transform.position.x,
+        a.transform.position.z - b.transform.position.z,
+      )
+      if (distance > 2.2) continue
+      const dirAB =
+        Math.atan2(
+          b.transform.position.x - a.transform.position.x,
+          b.transform.position.z - a.transform.position.z,
+        ) / deg
+      const dirBA = normalizeAngle(dirAB + 180)
+      const wantA = blueprintPeople[i]?.facing ?? 0
+      const wantB = blueprintPeople[j]?.facing ?? 0
+      if (
+        Math.abs(normalizeAngle(wantA - dirAB)) > 70 ||
+        Math.abs(normalizeAngle(wantB - dirBA)) > 70
+      ) {
+        continue
+      }
+      for (const [person, target] of [
+        [a, dirAB],
+        [b, dirBA],
+      ] as const) {
+        const pose = poseById.get(person.id) ?? "stand"
+        if (lyingPoses.has(pose) || floorPoses.has(pose) || pose === "look-back")
+          continue
+        const current = person.transform.rotation.y
+        if (Math.abs(normalizeAngle(target - current)) <= 50) continue
+        const candidates = [target - 50, target + 50].map(normalizeAngle)
+        const best = candidates.sort(
+          (p, q) =>
+            Math.abs(normalizeAngle(p - azimuth)) -
+            Math.abs(normalizeAngle(q - azimuth)),
+        )[0]
+        person.transform.rotation = {
+          ...person.transform.rotation,
+          y: round(best),
+        }
+        notes.push(`${person.name}: turned toward the partner`)
+      }
+    }
+  }
+
+  // 言及された小さな物（猫・傘・こたつの上のみかんなど）が人物から遠いときは、人物の近くへ寄せる（遠い物のために画角を広げすぎない）
+  if (people.length > 0 && inFrame.size > 0) {
+    const subjectIndex =
+      Number.isInteger(camera.subject) &&
+      camera.subject >= 0 &&
+      camera.subject < people.length
+        ? camera.subject
+        : -1
+    const targets = subjectIndex === -1 ? people : [people[subjectIndex]]
+    // 人物から物までの許す距離（縦長の画面ほど横が狭いので短く）
+    const reach =
+      (camera.shot === "face" || camera.shot === "waist"
+        ? 1.0
+        : camera.shot === "knee"
+          ? 1.3
+          : 1.5) * clamp(aspect / 0.8, 0.7, 1.2)
+    for (const layer of inFrame) {
+      if (!isPullableObject(layer, objectLayers, seatUsers, people)) continue
+      const position = layer.transform.position
+      let nearest = targets[0]
+      let nearestDistance = Number.POSITIVE_INFINITY
+      for (const person of targets) {
+        const distance = Math.hypot(
+          position.x - person.transform.position.x,
+          position.z - person.transform.position.z,
+        )
+        if (distance < nearestDistance) {
+          nearest = person
+          nearestDistance = distance
+        }
+      }
+      const box = findObjectBox(layer)
+      const limit = reach + Math.max(box.halfX, box.halfZ)
+      if (nearestDistance <= limit) continue
+      const origin = nearest.transform.position
+      const ratio = limit / nearestDistance
+      layer.transform.position = {
+        ...position,
+        x: round(
+          clamp(
+            origin.x + (position.x - origin.x) * ratio,
+            bounds.minX,
+            bounds.maxX,
+          ),
+        ),
+        z: round(
+          clamp(
+            origin.z + (position.z - origin.z) * ratio,
+            bounds.minZ,
+            bounds.maxZ,
+          ),
+        ),
+      }
+      notes.push(`${layer.objectId} pulled toward the person`)
     }
   }
 
@@ -1011,70 +1198,71 @@ export const createSceneFromBlueprint = (props: {
     shot = "full"
     notes.push("waist/knee → full (floor pose)")
   }
-  const framed = shot === "full" || subject === -1 ? people : [people[subject]]
-  const points: StudioVector[] = []
-  let tallest = 0
-  for (const person of framed) {
-    const body = findPersonPoints(person)
-    const indexes = shotKeypoints[shot]
-    const keypoints =
-      indexes === null
-        ? body.keypoints
-        : indexes.map((index) => body.keypoints[index])
-    // 上げた手（手首が腰より上）は腰上・膝上でも入れる
-    const hipY = (body.keypoints[8].y + body.keypoints[11].y) / 2
-    const raised =
-      indexes === null
-        ? []
-        : [body.keypoints[4], body.keypoints[7]].filter(
-            (point) => point.y > hipY,
-          )
-    // 棒の骨格は人形より頭が低め（座る・床のポーズで 1 割ほど）。頭の上は多めに空ける
-    const isChibi = person.characterId === "doll-chibi"
-    const headroom = {
-      ...body.headTop,
-      y:
-        body.headTop.y +
-        (isChibi ? person.height * 0.06 : body.headRadius * 1.2),
-    }
-    points.push(...keypoints, ...raised, body.headTop, headroom)
-    if (shot === "full") points.push(...body.toes)
-    if (shot === "face") {
-      // ちびの人形は頭が大きい（身長の 4 割ほど）ので、頭のてっぺんから下へ測る
-      const c = body.headCenter
-      const top = isChibi
-        ? body.headTop.y + person.height * 0.04
-        : c.y + body.headRadius * 1.9
-      const chin = isChibi
-        ? body.headTop.y - person.height * 0.5
-        : c.y - body.headRadius * 2
-      points.push({ x: c.x, y: top, z: c.z }, { x: c.x, y: chin, z: c.z })
-    }
-    tallest = Math.max(tallest, person.height)
-  }
   const elevation = angleElevation[camera.angle] ?? angleElevation.eye
-  const fov = toFov(shotFocalLength[shot])
-  const margin = shot === "face" ? 1.05 : 1.1
-  const peopleFit = fitStudioCameraToPoints({
-    points,
-    azimuth,
-    elevation,
-    fov,
-    aspect,
-    margin,
-  })
-  // 一緒に映す物（人物の近くのものだけ。高さは人物の背丈まで。木などで人物が小さくなりすぎないように）
-  if (shot !== "face") {
-    for (const layer of inFrame) {
+  const tallest = people.reduce((max, person) => Math.max(max, person.height), 0)
+  // 言及された物（壁・窓は部屋の飾りなので除く）。画面の外に出ないように画角を広げる
+  const mentioned = [...inFrame].filter(
+    (layer) => layer.objectId !== "wall" && layer.objectId !== "window",
+  )
+
+  /** そのショットのカメラ（人物 + 言及された物がすべて入る距離。物が遠すぎて人物が小さくなるときは 2.4 倍まで） */
+  const buildCamera = (current: StudioComposeShot): StudioCamera => {
+    const framed =
+      current === "full" || subject === -1 ? people : [people[subject]]
+    const points: StudioVector[] = []
+    for (const person of framed) {
+      const body = findPersonPoints(person)
+      const indexes = shotKeypoints[current]
+      const keypoints =
+        indexes === null
+          ? body.keypoints
+          : indexes.map((index) => body.keypoints[index])
+      // 上げた手（手首が腰より上）は腰上・膝上でも入れる
+      const hipY = (body.keypoints[8].y + body.keypoints[11].y) / 2
+      const raised =
+        indexes === null
+          ? []
+          : [body.keypoints[4], body.keypoints[7]].filter(
+              (point) => point.y > hipY,
+            )
+      // 棒の骨格は人形より頭が低め（座る・床のポーズで 1 割ほど）。頭の上は多めに空ける
+      const isChibi = person.characterId === "doll-chibi"
+      const headroom = {
+        ...body.headTop,
+        y:
+          body.headTop.y +
+          (isChibi ? person.height * 0.06 : body.headRadius * 1.2),
+      }
+      points.push(...keypoints, ...raised, body.headTop, headroom)
+      if (current === "full") points.push(...body.toes)
+      if (current === "face") {
+        // ちびの人形は頭が大きい（身長の 4 割ほど）ので、頭のてっぺんから下へ測る
+        const c = body.headCenter
+        const top = isChibi
+          ? body.headTop.y + person.height * 0.04
+          : c.y + body.headRadius * 1.9
+        const chin = isChibi
+          ? body.headTop.y - person.height * 0.5
+          : c.y - body.headRadius * 2
+        points.push({ x: c.x, y: top, z: c.z }, { x: c.x, y: chin, z: c.z })
+      }
+    }
+    const fov = toFov(shotFocalLength[current])
+    const margin = current === "face" ? 1.05 : 1.1
+    const peopleFit = fitStudioCameraToPoints({
+      points,
+      azimuth,
+      elevation,
+      fov,
+      aspect,
+      margin,
+    })
+    // 一緒に映す物。高さは人物の背丈まで（木などで人物が小さくなりすぎないように）。腰上は物の上の面だけ（机の上・こたつ・抱えた猫が入る。床まで引かない）
+    for (const layer of mentioned) {
       const p = layer.transform.position
-      const isNearPerson = framed.some((person) =>
-        isNear(person.transform.position, p, shot === "waist" ? 1.2 : 1.8),
-      )
-      if (!isNearPerson) continue
       const box = findObjectBox(layer)
       const height = Math.min(box.height, tallest * 1.05)
-      // 腰上は物の上の面だけ（机の上・こたつ・抱えた猫が入るように。床まで引かない）
-      const bottom = shot === "waist" ? p.y + height : p.y
+      const bottom = current === "waist" ? p.y + height : p.y
       for (const dx of [-box.halfX, box.halfX]) {
         for (const dz of [-box.halfZ, box.halfZ]) {
           points.push({ x: p.x + dx, y: bottom, z: p.z + dz })
@@ -1082,27 +1270,49 @@ export const createSceneFromBlueprint = (props: {
         }
       }
     }
+    const allFit = fitStudioCameraToPoints({
+      points,
+      azimuth,
+      elevation,
+      fov,
+      aspect,
+      margin,
+    })
+    const fitting =
+      allFit.distance > peopleFit.distance * 2.4
+        ? {
+            target: {
+              x: round((peopleFit.target.x + allFit.target.x) / 2),
+              y: round((peopleFit.target.y + allFit.target.y) / 2),
+              z: round((peopleFit.target.z + allFit.target.z) / 2),
+            },
+            distance: round(peopleFit.distance * 2.4),
+          }
+        : allFit
+    return {
+      azimuth,
+      elevation,
+      distance: fitting.distance,
+      fov,
+      roll: 0,
+      target: fitting.target,
+    }
   }
-  const allFit = fitStudioCameraToPoints({
-    points,
-    azimuth,
-    elevation,
-    fov,
-    aspect,
-    margin,
-  })
-  // 物を入れても人物の距離の 1.5 倍まで（人物が画面の 4 割より小さくならない）
-  const fitting =
-    allFit.distance > peopleFit.distance * 1.5
-      ? { target: peopleFit.target, distance: round(peopleFit.distance * 1.5) }
-      : allFit
-  const nextCamera: StudioCamera = {
-    azimuth,
-    elevation,
-    distance: fitting.distance,
-    fov,
-    roll: 0,
-    target: fitting.target,
+
+  // 言及された物が画面に入らないショットは、1 段広げる（顔 → 腰上 → 膝上 → 全身）
+  const shotOrder: StudioComposeShot[] = ["face", "waist", "knee", "full"]
+  let nextCamera = buildCamera(shot)
+  for (
+    let index = shotOrder.indexOf(shot) + 1;
+    index < shotOrder.length &&
+    !mentioned.every((layer) =>
+      isStudioObjectInFrame(nextCamera, aspect, layer, tallest),
+    );
+    index++
+  ) {
+    notes.push(`${shot} → ${shotOrder[index]} (mentioned object out of frame)`)
+    shot = shotOrder[index]
+    nextCamera = buildCamera(shot)
   }
   return {
     scene: {
@@ -1114,5 +1324,6 @@ export const createSceneFromBlueprint = (props: {
       presetId: preset?.id ?? null,
     },
     notes,
+    mentionedIds: mentioned.map((layer) => layer.id),
   }
 }

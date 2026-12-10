@@ -161,13 +161,13 @@ export const studioCameraNudges = {
   zoom: 1.15,
 } as const
 
-const clampElevation = (value: number) => Math.max(-60, Math.min(80, value))
+const clampElevation = (value: number) => Math.max(-60, Math.min(89, value))
 const clampDistance = (value: number) => Math.max(0.5, Math.min(30, value))
 
 const quickPresets: { id: string; camera: Partial<StudioCamera> }[] = [
   { id: "front", camera: { azimuth: 0, elevation: 5, roll: 0 } },
   { id: "side", camera: { azimuth: 90, elevation: 5, roll: 0 } },
-  { id: "top", camera: { azimuth: 0, elevation: 80, roll: 0 } },
+  { id: "top", camera: { azimuth: 0, elevation: 89, roll: 0 } },
   { id: "low", camera: { azimuth: 15, elevation: -25, roll: 0 } },
   { id: "high", camera: { azimuth: 25, elevation: 40, roll: 0 } },
 ]
@@ -278,7 +278,7 @@ export function StudioCameraControls(props: Props) {
           <input
             type="range"
             min={-60}
-            max={80}
+            max={89}
             step={1}
             value={camera.elevation}
             onChange={(event) =>

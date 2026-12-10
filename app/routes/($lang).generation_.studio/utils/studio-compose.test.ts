@@ -633,7 +633,7 @@ describe("createSceneFromBlueprint", () => {
       ["eye", 5],
       ["high", 35],
       ["low", -18],
-      ["top", 80],
+      ["top", 89],
     ] as const) {
       for (const shot of ["full", "knee", "waist", "face"] as const) {
         const aspect = 0.75
@@ -687,5 +687,75 @@ describe("createSceneFromBlueprint", () => {
     })
     expect(far.distance).toBeGreaterThan(near.distance)
     expect(near.target.y).toBeCloseTo(0.8, 1)
+  })
+})
+
+describe("言及された物が画面に入る", () => {
+  const stand = {
+    model: "doll",
+    gender: "girl" as const,
+    pose: "stand",
+    x: 0,
+    z: 0,
+    facing: 0,
+    lift: 0,
+    sitOn: -1,
+    tags: "",
+  }
+
+  test("腰上でも足元の小物が入る（ショットを広げる）", () => {
+    const { scene, mentionedIds } = build({
+      objects: [
+        { id: "small-plant", x: 0.5, y: 0, z: 0.2, rotation: 0, scale: 1, inFrame: true },
+      ],
+      people: [stand],
+      camera: { angle: "eye", shot: "waist", azimuth: 0, subject: 0 },
+    })
+    expect(mentionedIds.length).toBe(1)
+    const cat = objectsOf(scene).find((layer) => layer.id === mentionedIds[0])
+    if (cat === undefined) throw new Error("small-plant")
+    const to = project(scene, 0.75)
+    const q = to({ x: cat.transform.position.x, y: 0.3, z: cat.transform.position.z })
+    expect(q.x).toBeGreaterThan(0)
+    expect(q.x).toBeLessThan(1)
+    expect(q.y).toBeLessThan(1)
+  })
+
+  test("遠い物は人物の近くへ寄せる", () => {
+    const { scene } = build({
+      objects: [
+        { id: "books", x: 2.3, y: 0, z: -1.5, rotation: 0, scale: 1, inFrame: true },
+      ],
+      people: [stand],
+      camera: { angle: "eye", shot: "waist", azimuth: 0, subject: 0 },
+    })
+    const books = objectsOf(scene).find((layer) => layer.objectId === "books")
+    const p = books?.transform.position
+    expect(Math.hypot(p?.x ?? 9, p?.z ?? 9)).toBeLessThan(1.4)
+  })
+})
+
+describe("向き合う 2 人", () => {
+  test("設計図が互いの方を向いているなら、体を相手へ向ける（正面のままにしない）", () => {
+    const person = (x: number, facing: number) => ({
+      model: "doll",
+      gender: "girl" as const,
+      pose: "stand",
+      x,
+      z: 0,
+      facing,
+      lift: 0,
+      sitOn: -1,
+      tags: "",
+    })
+    const { scene } = build({
+      people: [person(-0.6, 50), person(0.6, -50)],
+    })
+    const [a, b] = peopleOf(scene).sort(
+      (p, q) => p.transform.position.x - q.transform.position.x,
+    )
+    // a は右（+90°）の相手へ、b は左（-90°）の相手へ。50° 以内に近づく
+    expect(a.transform.rotation.y).toBeGreaterThan(35)
+    expect(b.transform.rotation.y).toBeLessThan(-35)
   })
 })
