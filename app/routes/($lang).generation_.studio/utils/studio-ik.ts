@@ -5,6 +5,7 @@ import {
   type PoseJoint,
   type ScenePerson,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import type { StudioPersonLayer } from "~/routes/($lang).generation_.studio/utils/studio-state"
 import {
   clampJointRotation,
   studioJointLimits,
@@ -345,3 +346,56 @@ export const setPoleAngle = (
   const pole = rotateAround(natural, axis, angle * deg * sign)
   return solveLimb(person, limb, end, pole, 0.4)
 }
+
+// ---------- 人物のレイヤーに当てる ----------
+
+/** 人物のレイヤーを、骨格の計算（scene-3d の computeSkeleton）に渡す形にする */
+export const toIkPerson = (layer: StudioPersonLayer): ScenePerson => ({
+  id: layer.id,
+  x: layer.transform.position.x,
+  z: layer.transform.position.z,
+  yaw: layer.transform.rotation.y,
+  height: layer.height * layer.transform.scale.y,
+  pose: layer.pose,
+})
+
+/** 腰を世界の向きに delta（メートル）動かす。足を床に付けたままにする設定（無ければ付ける）なら足を付け直す */
+export const moveLayerHip = (
+  layer: StudioPersonLayer,
+  delta: { x: number; y: number; z: number },
+): StudioPersonLayer => {
+  const result = moveHip(toIkPerson(layer), new Vector3(delta.x, delta.y, delta.z), {
+    keepFeet: layer.poseOptions?.groundFeet !== false,
+  })
+  return {
+    ...layer,
+    pose: result.pose,
+    transform: {
+      ...layer.transform,
+      position: {
+        ...layer.transform.position,
+        x: layer.transform.position.x + result.dx,
+        z: layer.transform.position.z + result.dz,
+      },
+    },
+  }
+}
+
+/** 足を床に付けたまま腰の高さを今から drop メートル下げる（負で上げる） */
+export const crouchLayer = (
+  layer: StudioPersonLayer,
+  drop: number,
+): StudioPersonLayer => ({
+  ...layer,
+  pose: crouch(toIkPerson(layer), drop),
+})
+
+/** ひじ・ひざの向きを指定する */
+export const setLayerPole = (
+  layer: StudioPersonLayer,
+  limb: StudioLimb,
+  angle: number,
+): StudioPersonLayer => ({
+  ...layer,
+  pose: setPoleAngle(toIkPerson(layer), limb, angle),
+})

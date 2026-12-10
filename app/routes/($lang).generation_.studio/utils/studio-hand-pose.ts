@@ -110,6 +110,9 @@ const fistBend: Record<StudioFingerName, StudioFingerBend> = {
   little: [92, 100, 62],
 }
 
+/** 手の形の一覧（studio-hand-library）が使う、曲げ 1 のときの関節の角度 */
+export const studioBendTypes = { default: defaultBend, fist: fistBend }
+
 export const studioHandPresets: {
   id: StudioHandPresetId
   label: MessageDescriptor

@@ -137,6 +137,7 @@ import { setJointRotationOn } from "~/routes/($lang).generation_.studio/utils/st
 import { StudioCameraControls } from "~/routes/($lang).generation_.studio/components/studio-camera-controls"
 import { StudioGuideMode } from "~/routes/($lang).generation_.studio/components/studio-guide-mode"
 import { StudioOnboarding } from "~/routes/($lang).generation_.studio/components/studio-onboarding"
+import { moveLayerHip } from "~/routes/($lang).generation_.studio/utils/studio-ik"
 import { StudioPosePanel } from "~/routes/($lang).generation_.studio/components/studio-pose-panel"
 import { StudioPersonPanel } from "~/routes/($lang).generation_.studio/components/studio-person-panel"
 import { StudioRecentResults } from "~/routes/($lang).generation_.studio/components/studio-recent-results"
@@ -889,6 +890,15 @@ function StudioWorkspace() {
                   }
                 }),
               { mergeKey: `bend:${id}:${dragKey ?? rotatedJoint}` },
+            )
+          },
+          onMoveHip: (id, delta, dragKey) => {
+            update(
+              (current) =>
+                updateLayer(current, id, (layer) =>
+                  layer.kind === "person" ? moveLayerHip(layer, delta) : layer,
+                ),
+              { mergeKey: `hip:${id}:${dragKey}` },
             )
           },
           onLoadingChange: setLoadingCount,

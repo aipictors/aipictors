@@ -153,6 +153,12 @@ export type StudioEngineCallbacks = {
     /** 1 回のドラッグの印（手首・足首で 2 つの関節を曲げても、履歴は 1 回分にまとめる） */
     dragKey?: string,
   ) => void
+  /** 腰のハンドルをドラッグした（足は床に付けたまま、腰を世界の向きに delta メートル動かす） */
+  onMoveHip?: (
+    layerId: string,
+    delta: { x: number; y: number; z: number },
+    dragKey: string,
+  ) => void
   /** 読み込み中の数が変わった */
   onLoadingChange: (count: number) => void
   onFrameChange: (rect: StudioFrameRect) => void
@@ -363,6 +369,8 @@ type EditHandle = {
   chain: { joint: PoseJoint; tip: PoseJoint; weight: number }[]
   /** タップで開く関節 */
   joint: PoseJoint
+  /** 腰のハンドル: ドラッグで腰の位置・高さを動かす（足は床に付けたまま） */
+  isHip?: boolean
 }
 
 const editHandles = (skeleton: PersonSkeleton): EditHandle[] => {
@@ -416,9 +424,16 @@ const editHandles = (skeleton: PersonSkeleton): EditHandle[] => {
       joint: "head",
     },
     {
-      point: skeleton.pelvis,
+      // 上半身は背骨の途中、腰（骨盤）は腰のハンドルで別に動かす
+      point: mid(k[1], skeleton.pelvis),
       chain: [{ joint: "torso", tip: "torso", weight: 1 }],
       joint: "torso",
+    },
+    {
+      point: skeleton.pelvis,
+      chain: [],
+      joint: "body",
+      isHip: true,
     },
     ...arm("right"),
     ...arm("left"),
@@ -2033,6 +2048,8 @@ export const createStudioEngine = (
         startX: number
         startY: number
         moved: boolean
+        /** 腰のハンドル: カメラに向いた面の上で指を追う */
+        hip?: { plane: Plane; last: Vector3 }
       }
     | { kind: "hair"; id: string; tuftId: string; index: number; plane: Plane }
     | { kind: "pinch"; distance: number; midX: number; midY: number }
@@ -2398,12 +2415,24 @@ export const createStudioEngine = (
         event.pointerType,
       )
       if (handle !== null) {
+        let hip: { plane: Plane; last: Vector3 } | undefined
+        if (handle.handle.isHip === true) {
+          const normal = new Vector3()
+          camera.getWorldDirection(normal)
+          const plane = new Plane().setFromNormalAndCoplanarPoint(
+            normal,
+            handle.handle.point,
+          )
+          const start = planePoint(event.clientX, event.clientY, plane)
+          if (start !== null) hip = { plane, last: start }
+        }
         drag = {
           kind: "bend",
           serial: ++bendSerial,
           id: handle.id,
           joint: handle.handle.joint,
           chain: handle.handle.chain,
+          hip,
           x: event.clientX,
           y: event.clientY,
           startX: event.clientX,
@@ -2537,6 +2566,25 @@ export const createStudioEngine = (
         !drag.moved &&
         Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 6
       ) {
+        return
+      }
+      if (drag.hip !== undefined) {
+        const point = planePoint(event.clientX, event.clientY, drag.hip.plane)
+        if (point !== null) {
+          const delta = point.clone().sub(drag.hip.last)
+          callbacks.onMoveHip?.(
+            entry.layer.id,
+            { x: delta.x, y: delta.y, z: delta.z },
+            `hip${drag.serial}`,
+          )
+          drag = {
+            ...drag,
+            x: event.clientX,
+            y: event.clientY,
+            moved: true,
+            hip: { plane: drag.hip.plane, last: point },
+          }
+        }
         return
       }
       const dx = event.clientX - drag.x

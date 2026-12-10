@@ -4,6 +4,7 @@ import { useRef, useState } from "react"
 import { useLocalStorage } from "usehooks-ts"
 import { Slider } from "~/components/ui/slider"
 import { cn } from "~/lib/utils"
+import { StudioHandLibrary } from "~/routes/($lang).generation_.studio/components/studio-hand-library"
 import {
   applyHandPreset,
   findFingerJointAngle,
@@ -247,6 +248,7 @@ export function StudioHandEditor(props: Props) {
       {sideTabs}
       {modeTabs}
       {presets}
+      <StudioHandLibrary layer={props.layer} side={side} onChange={props.onChange} />
       {mode === "simple" ? (
         <div className="space-y-3">
           <div className="space-y-1">
