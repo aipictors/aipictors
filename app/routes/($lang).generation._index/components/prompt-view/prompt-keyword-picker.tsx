@@ -81,8 +81,14 @@ export function PromptKeywordPicker(props: Props) {
   const recent = useRecentPromptKeywords(props.type)
   const searchRef = useRef<HTMLInputElement>(null)
   const trayRef = useRef<HTMLDivElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState("")
   const [activeTab, setActiveTab] = useState(PRESETS_TAB)
+
+  // タブや検索語を変えたら、前のスクロール位置のままにせず一覧の先頭から見せる
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 })
+  }, [activeTab, query])
 
   const categories = isNegative
     ? NEGATIVE_KEYWORD_CATEGORIES
@@ -629,7 +635,10 @@ export function PromptKeywordPicker(props: Props) {
             ))}
           </nav>
         )}
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
+        <div
+          ref={bodyRef}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5"
+        >
           {renderBody()}
         </div>
       </div>
