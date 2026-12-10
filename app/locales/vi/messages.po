@@ -4616,6 +4616,10 @@ msgstr "Giọt pha lê lấp lánh rủ xuống từ vòng bạc"
 msgid "このページにスタンプはありません"
 msgstr "Không có sticker trên trang này"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "Tại hầu hết các quốc gia, màn hình thanh toán của Stripe sẽ hiển thị số tiền bằng đơn vị tiền tệ của quốc gia bạn và bạn có thể thanh toán bằng đơn vị tiền tệ đó (số tiền này đã bao gồm phí được quy đổi theo tỷ giá của Stripe). Bạn cũng có thể chọn thanh toán bằng Yên Nhật (JPY, đã bao gồm thuế), trong trường hợp đó số tiền sẽ được quy đổi theo tỷ giá của công ty thẻ tín dụng của bạn và có thể phát sinh thêm phí giao dịch quốc tế. Các số tiền không phải là Yên Nhật trên trang này chỉ mang tính tham khảo và có thể hơi khác so với số tiền thực tế trên màn hình thanh toán."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "Nếu báo cáo về việc đăng lại không phép, quyền riêng tư hoặc quyền hình ảnh cá nhân, vui lòng ghi rõ nguồn gốc hoặc thông tin người bị xâm phạm."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "Thanh toán được tính bằng Yên Nhật. Số tiền Đô la trên màn hình tiếng Anh chỉ là ước tính."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "Thanh toán được tính bằng Yên Nhật. Số tiền Đô la trên màn hình tiếng Anh chỉ là ước tính."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21935,8 +21939,8 @@ msgid "お題ページを見る"
 msgstr "Xem trang chủ đề"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "Tiền Yên Nhật (JPY, đã bao gồm thuế). Số tiền Đô la trên trang này là ước tính với tỷ giá 1 USD = khoảng ¥{yenPerUsd}. Tổ chức phát hành thẻ của bạn sẽ tự quy đổi và có thể tính thêm phí giao dịch nước ngoài, vì vậy số tiền trên bảng sao kê có thể hơi khác một chút."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "Tiền Yên Nhật (JPY, đã bao gồm thuế). Số tiền Đô la trên trang này là ước tính với tỷ giá 1 USD = khoảng ¥{yenPerUsd}. Tổ chức phát hành thẻ của bạn sẽ tự quy đổi và có thể tính thêm phí giao dịch nước ngoài, vì vậy số tiền trên bảng sao kê có thể hơi khác một chút."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40841,6 +40845,10 @@ msgstr "Hình ảnh đã thêm"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "Còn {2} ngày nữa đến phần thưởng tháng thứ {1} của {0}"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Giá được tính bằng Yên Nhật (đã bao gồm thuế), các số tiền bằng ngoại tệ chỉ mang tính tham khảo. Tại nhiều quốc gia, bạn có thể thanh toán bằng đơn vị tiền tệ địa phương ở màn hình thanh toán. Gói trả phí theo tháng có thể hủy bất cứ lúc nào, và gói trả phí theo năm giúp bạn tiết kiệm chi phí tương đương 2 tháng sử dụng."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Đã rút lại đề xuất"
@@ -45737,6 +45745,10 @@ msgstr "Kemono / Furry"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "Xóa sở thích đã lưu"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "Giá được ấn định bằng Yên Nhật. Số tiền bằng đơn vị tiền tệ khác chỉ mang tính tham khảo; tại nhiều quốc gia, bạn có thể thanh toán bằng đơn vị tiền tệ địa phương ở màn hình thanh toán (được quy đổi theo tỷ giá của Stripe)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

@@ -4616,6 +4616,10 @@ msgstr "Gotas de cristal brilhantes penduradas em um anel de prata"
 msgid "このページにスタンプはありません"
 msgstr "Não há figurinhas nesta página"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "Na maioria dos países, a tela de pagamento do Stripe exibirá o valor na moeda do seu país, e você poderá pagar nessa moeda (este valor inclui taxas convertidas pela taxa do Stripe). Você também pode optar por pagar em ienes japoneses (JPY, com impostos incluídos), caso em que o valor será convertido pela taxa da administradora do seu cartão, podendo haver cobrança de taxas de transação internacional. Valores diferentes de ienes nesta página são estimativas e podem diferir ligeiramente do valor na tela de pagamento."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "Se a denúncia for por repostagem não autorizada, privacidade ou violação de direito de imagem, informe a fonte original ou a pessoa afetada."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "As cobranças são em Ienes (JPY); os valores em dólares são estimativas."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "As cobranças são em Ienes (JPY); os valores em dólares são estimativas."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21934,8 +21938,8 @@ msgid "お題ページを見る"
 msgstr "Abrir o tema"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "Iene japonês (JPY), com impostos inclusos. Os valores em dólares nesta página são estimativas em aproximadamente US$ 1 = ¥{yenPerUsd}. A administradora do seu cartão converte a cobrança com a própria taxa de câmbio e pode adicionar taxas de transação internacional, então o valor na fatura pode ser um pouco diferente."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "Iene japonês (JPY), com impostos inclusos. Os valores em dólares nesta página são estimativas em aproximadamente US$ 1 = ¥{yenPerUsd}. A administradora do seu cartão converte a cobrança com a própria taxa de câmbio e pode adicionar taxas de transação internacional, então o valor na fatura pode ser um pouco diferente."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40840,6 +40844,10 @@ msgstr "Imagens já adicionadas"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "{2} dias para os benefícios de {1} meses do {0}"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Os preços estão em JPY (impostos incluídos); valores em outras moedas são apenas referência. Em muitos países, você pode pagar na sua moeda local no checkout. Planos mensais podem ser cancelados a qualquer momento, e planos anuais oferecem 2 meses de economia."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Proposta retirada"
@@ -45736,6 +45744,10 @@ msgstr "Kemono / Furry"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "Limpar preferências salvas"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "Os preços são definidos em JPY. Valores em outras moedas são apenas referência; em muitos países, você pode pagar na sua moeda local no checkout (convertidos pela taxa de câmbio do Stripe)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { ALBUM_WORKS_LIMIT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
@@ -9,7 +10,6 @@ import {
   type PlanKey,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { RETENTION_DAYS } from "~/routes/($lang).generation._index/utils/generation-retention"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 
 const toNumber = (value: number) => value.toLocaleString("en-US")
 
@@ -18,11 +18,12 @@ const toNumber = (value: number) => value.toLocaleString("en-US")
  */
 export function HelpQuickFacts() {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // 英語の文だけにあるドルの目安（日本語の文では空）
   const toUsd = (yen: number) =>
-    isDefaultLocale ? "" : toApproxUsdText(yen, i18n.locale)
+    isDefaultLocale ? "" : toApproxText(yen, i18n.locale)
 
   const retentionText = (plan: PlanKey) => {
     const days = RETENTION_DAYS[plan]

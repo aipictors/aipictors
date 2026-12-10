@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
 import { GiftIcon } from "lucide-react"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { useLocale } from "~/hooks/use-locale"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
 
 type Props = {
@@ -20,9 +20,10 @@ type Props = {
 export function TrialStatusBanner(props: Props) {
   const locale = useLocale()
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const date = toTrialDateText(props.trialEnd, locale)
   const usd =
-    i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxText(480, i18n.locale)
 
   return (
     <div className="mb-4 rounded-2xl border border-violet-500/40 bg-violet-500/5 p-4 md:p-5">

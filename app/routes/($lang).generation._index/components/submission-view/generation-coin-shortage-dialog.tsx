@@ -12,16 +12,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { useLocale } from "~/hooks/use-locale"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { COIN_CAMPAIGN, isCoinCampaignActive } from "~/lib/premium-coins"
 import { cn } from "~/lib/utils"
 import { LiteDayTrialCard } from "~/routes/($lang).generation._index/components/submission-view/lite-day-trial-card"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 type Props = {
@@ -95,11 +95,11 @@ const toNextGrantText = () => {
  */
 export function GenerationCoinShortageDialog(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const locale = useLocale()
   /** 英語などで添えるドルの目安（日本語では出さない） */
-  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
-  const coinUsd =
-    locale === DEFAULT_LOCALE ? "" : toApproxUsdText(80, i18n.locale)
+  const usd = locale === DEFAULT_LOCALE ? "" : toApproxText(480, i18n.locale)
+  const coinUsd = locale === DEFAULT_LOCALE ? "" : toApproxText(80, i18n.locale)
   const litePrice = LITE.price
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)

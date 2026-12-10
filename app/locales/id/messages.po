@@ -4616,6 +4616,10 @@ msgstr "Tetesan kristal bercahaya yang menggantung dari cincin perak"
 msgid "このページにスタンプはありません"
 msgstr "Tidak ada stiker di halaman ini"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "Di banyak negara, layar pembayaran Stripe akan menampilkan jumlah dalam mata uang lokal Anda, dan Anda dapat membayar menggunakan mata uang tersebut (jumlah ini sudah termasuk biaya yang dikonversi sesuai kurs Stripe). Anda juga dapat memilih untuk membayar dalam Yen Jepang (JPY, termasuk pajak), di mana jumlahnya akan dikonversi sesuai kurs perusahaan kartu kredit Anda, dan biaya transaksi luar negeri mungkin akan dikenakan. Jumlah selain Yen di halaman ini adalah estimasi dan mungkin sedikit berbeda dari jumlah di layar pembayaran."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "Jika melaporkan postingan ulang tanpa izin, pelanggaran privasi, atau hak cipta, harap sertakan detail sumber asli atau orang yang terdampak."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "Tagihan dalam JPY; jumlah dalam dolar hanya perkiraan."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "Tagihan dalam JPY; jumlah dalam dolar hanya perkiraan."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21935,8 +21939,8 @@ msgid "お題ページを見る"
 msgstr "Lihat halaman tema"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "Yen Jepang (JPY, termasuk pajak). Jumlah dolar di halaman ini adalah perkiraan dengan kurs sekitar ¥{yenPerUsd} per 1 USD. Penerbit kartu Anda mengonversi dengan kurs mereka sendiri dan mungkin mengenakan biaya transaksi luar negeri, sehingga jumlah pada tagihan bisa sedikit berbeda."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "Yen Jepang (JPY, termasuk pajak). Jumlah dolar di halaman ini adalah perkiraan dengan kurs sekitar ¥{yenPerUsd} per 1 USD. Penerbit kartu Anda mengonversi dengan kurs mereka sendiri dan mungkin mengenakan biaya transaksi luar negeri, sehingga jumlah pada tagihan bisa sedikit berbeda."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40841,6 +40845,10 @@ msgstr "Sudah ditambahkan"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "{2} hari lagi menuju hadiah {1} bulan {0}"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Harga dalam JPY (termasuk pajak), nominal dalam mata uang lain hanyalah perkiraan. Di banyak negara, Anda dapat membayar menggunakan mata uang lokal saat pembayaran. Paket bulanan dapat dibatalkan kapan saja, dan paket tahunan lebih hemat 2 bulan biaya."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Entri ditarik"
@@ -45737,6 +45745,10 @@ msgstr "Kemono / Furry"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "Hapus preferensi yang tersimpan"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "Harga ditetapkan dalam JPY. Nominal dalam mata uang lain hanyalah perkiraan; di banyak negara, Anda dapat membayar menggunakan mata uang lokal saat pembayaran (dihitung menggunakan kurs Stripe)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, MinusIcon } from "lucide-react"
 import { useState } from "react"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import {
   getPlanSpec,
@@ -10,7 +11,6 @@ import {
   type PlanKey,
   type PlanSpec,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 
 type Row = {
@@ -30,6 +30,7 @@ const MOBILE_ROWS = 10
  */
 export function PlusComparisonTable() {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // スマホでは 4 プランを横に並べると読めないので、無料と選んだプランの 2 つを並べる
@@ -44,9 +45,7 @@ export function PlusComparisonTable() {
       value: (spec) => {
         const price = toMoneyNumberText(spec.price)
         if (spec.price <= 0) return `¥${price}`
-        const usd = isDefaultLocale
-          ? ""
-          : toApproxUsdText(spec.price, i18n.locale)
+        const usd = isDefaultLocale ? "" : toApproxText(spec.price, i18n.locale)
         return tl`¥${price}${usd}`
       },
     },

@@ -5,24 +5,25 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "~/components/ui/accordion"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   GENERATION_COIN_COST,
   getPlanSpec,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { toApproxUsdText, USD_PER_JPY } from "~/utils/to-approx-usd-text"
 
 /**
  * プランのよくある質問
  */
 export function PlusFaq() {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
 
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const usd = isDefaultLocale ? "" : toApproxUsdText(480, i18n.locale)
+  const usd = isDefaultLocale ? "" : toApproxText(480, i18n.locale)
   const trialItem = {
     id: "trial",
     question: tl`7日間の無料お試しはどういう仕組みですか？`,
@@ -100,7 +101,6 @@ export function PlusFaq() {
 
   // 日本語以外の表示では、海外の人が最初に知りたいこと（海外のカード・請求の通貨・解約・英語で使えるか・R18）を上に置き、
   // 日本だけの支払い方法（PayPay・コンビニ払い）は出さない
-  const yenPerUsd = Math.round(1 / USD_PER_JPY)
   const internationalItems = [
     {
       id: "international",
@@ -110,7 +110,7 @@ export function PlusFaq() {
     {
       id: "currency",
       question: tl`どの通貨で請求されますか？`,
-      answer: tl`日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥${yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。`,
+      answer: tl`多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。`,
     },
     trialItem,
     {
@@ -175,6 +175,19 @@ export function PlusFaq() {
         </Link>
         {tl`からどうぞ。`}
       </p>
+      {!isDefaultLocale && (
+        // 為替レートの取得元（ExchangeRate-API の無料 API）の利用条件で、帰属表示が必要
+        <p className="text-muted-foreground text-xs">
+          <a
+            href="https://www.exchangerate-api.com"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Rates By Exchange Rate API
+          </a>
+        </p>
+      )}
     </section>
   )
 }

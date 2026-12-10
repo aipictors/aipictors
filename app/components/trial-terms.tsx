@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { Check } from "lucide-react"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { useLocale } from "~/hooks/use-locale"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { TRIAL_DAYS, TRIAL_PRICE_YEN_AFTER } from "~/lib/trial-api"
 import { cn } from "~/lib/utils"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 
 type Props = {
   /** 未ログインの人には、対象（はじめての方）を添える */
@@ -21,12 +21,11 @@ type Props = {
  */
 export function TrialTerms(props: Props) {
   const { t: tl } = useLingui()
+  const toApproxText = useApproxPriceText()
   const locale = useLocale()
   /** 英語などで添えるドルの目安（日本語では出さない） */
   const usd =
-    locale === DEFAULT_LOCALE
-      ? ""
-      : toApproxUsdText(TRIAL_PRICE_YEN_AFTER, locale)
+    locale === DEFAULT_LOCALE ? "" : toApproxText(TRIAL_PRICE_YEN_AFTER, locale)
   const days = TRIAL_DAYS
   const price = TRIAL_PRICE_YEN_AFTER
 

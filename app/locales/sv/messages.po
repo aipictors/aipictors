@@ -4616,6 +4616,10 @@ msgstr "Lysande kristalldroppar som hänger från en silverring"
 msgid "このページにスタンプはありません"
 msgstr "Inga klistermärken på den här sidan"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "I de flesta länder visar Stripes betalningssida beloppet i din lokala valuta, och du kan betala i den valutan (beloppet inkluderar avgifter konverterade enligt Stripes växelkurs). Du kan även välja att betala i japanska yen (JPY, inkl. moms). I så fall sker konverteringen enligt din kortutgivares växelkurs, och avgifter för utlandstransaktioner kan tillkomma. Belopp på denna sida i andra valutor än yen är endast uppskattningar och kan skilja sig något från det slutgiltiga beloppet på betalningssidan."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "Vid rapportering av olovlig publicering, integritets- eller bildrättsbrott, vänligen ange information om den ursprungliga källan eller den berörda personen."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "Avgifter debiteras i JPY; belopp i dollar är endast uppskattningar."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "Avgifter debiteras i JPY; belopp i dollar är endast uppskattningar."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21935,8 +21939,8 @@ msgid "お題ページを見る"
 msgstr "Öppna temat"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "Japanska yen (JPY), inklusive moms. Dollarbeloppen på den här sidan är en uppskattning på cirka ¥{yenPerUsd} per 1 USD. Din kortutgivare konverterar avgiften enligt sin egen växelkurs och kan lägga till ett valutaväxlingspåslag, så beloppet på ditt kontoutdrag kan skilja sig något."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "Japanska yen (JPY), inklusive moms. Dollarbeloppen på den här sidan är en uppskattning på cirka ¥{yenPerUsd} per 1 USD. Din kortutgivare konverterar avgiften enligt sin egen växelkurs och kan lägga till ett valutaväxlingspåslag, så beloppet på ditt kontoutdrag kan skilja sig något."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40841,6 +40845,10 @@ msgstr "Redan tillagda"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "{2} dagar kvar till {0} {1}-månadersförmån"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Priserna anges i JPY (inklusive moms), belopp i andra valutor är endast vägledande. I många länder kan du betala med din lokala valuta i kassan. Månadsabonnemang kan när som helst sägas upp, och årsabonnemang sparar dig motsvarande 2 månaders avgift."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Förslag tillbakadraget"
@@ -45737,6 +45745,10 @@ msgstr "Kemono / Furry"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "Rensa sparade inställningar"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "Priserna är fastställda i JPY. Belopp i andra valutor visas endast som referens. I många länder kan du betala med din lokala valuta i kassan (omräknat enligt Stripes växelkurser)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

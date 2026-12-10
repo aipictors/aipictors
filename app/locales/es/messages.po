@@ -4616,6 +4616,10 @@ msgstr "Gotas de cristal brillante colgando de un anillo plateado"
 msgid "このページにスタンプはありません"
 msgstr "No hay stickers en esta página"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "En la mayoría de los países, la pantalla de pago de Stripe mostrará el importe en tu moneda local y podrás pagar en dicha moneda (este importe incluye las comisiones convertidas según la tasa de Stripe). También puedes elegir pagar en yenes japoneses (JPY, impuestos incluidos), en cuyo caso el importe se convertirá según la tasa de tu compañía de tarjeta de crédito y podrían aplicarse comisiones por transacciones internacionales. Los importes en esta página que no están en yenes son estimaciones y pueden diferir ligeramente del importe que aparecerá en la pantalla de pago."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "Si reportas una republicación no autorizada o una violación de privacidad o de derechos de imagen, indica los datos de la fuente original o de la persona afectada."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "Los cobros son en JPY; los montos en dólares son estimados."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "Los cobros son en JPY; los montos en dólares son estimados."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21933,8 +21937,8 @@ msgid "お題ページを見る"
 msgstr "Abrir el tema"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "Yenes japoneses (JPY), impuestos incluidos. Los importes en dólares en esta página son aproximados (1 USD = ¥{yenPerUsd} aprox.). El emisor de tu tarjeta aplicará su propio tipo de cambio y puede cobrar comisiones por transacción extranjera, por lo que el importe en tu extracto puede ser ligeramente diferente."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "Yenes japoneses (JPY), impuestos incluidos. Los importes en dólares en esta página son aproximados (1 USD = ¥{yenPerUsd} aprox.). El emisor de tu tarjeta aplicará su propio tipo de cambio y puede cobrar comisiones por transacción extranjera, por lo que el importe en tu extracto puede ser ligeramente diferente."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40839,6 +40843,10 @@ msgstr "Ya añadida"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "Faltan {2} días para la recompensa de {1} meses de {0}"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Los precios están en JPY (impuestos incluidos); los importes en otras monedas son orientativos. En muchos países, puedes pagar con tu moneda local al finalizar la compra. Los planes mensuales pueden cancelarse en cualquier momento y los planes anuales te ahorran el equivalente a 2 meses."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Propuesta retirada"
@@ -45735,6 +45743,10 @@ msgstr "Kemono / Furry"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "Borrar preferencias guardadas"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "Los precios están establecidos en JPY. Los importes en otras monedas son orientativos; en muchos países puedes pagar con tu moneda local al finalizar la compra (calculado según la tasa de cambio de Stripe)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

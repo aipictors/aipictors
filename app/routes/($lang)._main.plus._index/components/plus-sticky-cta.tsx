@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { TrialTerms } from "~/components/trial-terms"
 import { Button } from "~/components/ui/button"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
@@ -15,7 +16,6 @@ import {
   type BillingInterval,
   getPlanSpec,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 import { trackGrowthEventOnce } from "~/utils/track-growth-event"
 
@@ -38,6 +38,7 @@ const PLANS: PaidPlan[] = ["LITE", "STANDARD", "PREMIUM"]
  */
 export function PlusStickyCta(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const liteOffer = useLiteOffer()
   // お試しの対象の人には、最初からライト（7 日間無料）を選んでおく。それ以外はおすすめのスタンダード
@@ -78,7 +79,7 @@ export function PlusStickyCta(props: Props) {
   const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(spec.price))
   const usd = isDefaultLocale
     ? ""
-    : toApproxUsdText(isYearly ? spec.yearlyPrice : spec.price, i18n.locale)
+    : toApproxText(isYearly ? spec.yearlyPrice : spec.price, i18n.locale)
   const priceText = isYearly
     ? tl`¥${yearlyPrice}/年（税込）${usd}・解約すると更新日まで使えます`
     : isFirstMonthOffer

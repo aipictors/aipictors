@@ -4,10 +4,10 @@ import { ImagesIcon, SparklesIcon, WandSparklesIcon } from "lucide-react"
 import { useContext } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
-import { getPathLocale } from "~/utils/locale-path"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { getPathLocale } from "~/utils/locale-path"
 
 /**
  * 日本語以外の言語で初めて来た人への入口（ログインしていない人だけ）。
@@ -23,6 +23,7 @@ export function HomeInternationalHero() {
   const { pathname } = useLocation()
   const authContext = useContext(AuthContext)
   const { t } = useLingui()
+  const toApproxText = useApproxPriceText()
   const locale = getPathLocale(pathname)
 
   if (locale === DEFAULT_LOCALE || authContext.isLoggedIn) {
@@ -35,7 +36,7 @@ export function HomeInternationalHero() {
     { value: t`70万+`, label: t`投稿作品` },
     { value: t`20万+`, label: t`登録ユーザー` },
   ]
-  const price = toApproxUsdText(480, locale)
+  const price = toApproxText(480, locale)
 
   return (
     <section className="hidden overflow-hidden rounded-2xl border bg-linear-to-br from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-3 py-2.5 md:p-8 [html[data-aip-auth=out]_&]:block">

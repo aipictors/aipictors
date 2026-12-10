@@ -11,13 +11,14 @@ import { useEffect, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { TrialTerms } from "~/components/trial-terms"
 import { Button } from "~/components/ui/button"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import {
   type BillingInterval,
@@ -25,7 +26,6 @@ import {
   type PlanKey,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { toPassFeatures } from "~/routes/($lang)._main.plus._index/utils/to-pass-features"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 
 type Props = {
@@ -70,6 +70,7 @@ export const planCtaClassName =
  */
 export function PassPlanDescription(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const spec = getPlanSpec(props.plan)
   const planName = isDefaultLocale ? spec.name : spec.enName
@@ -77,10 +78,10 @@ export function PassPlanDescription(props: Props) {
   const targetPlan = isDefaultLocale ? "" : spec.enName
   const price = toMoneyNumberText(spec.price)
   const yearlyPrice = toMoneyNumberText(spec.yearlyPrice)
-  const usd = isDefaultLocale ? "" : toApproxUsdText(spec.price, i18n.locale)
+  const usd = isDefaultLocale ? "" : toApproxText(spec.price, i18n.locale)
   const yearlyUsd = isDefaultLocale
     ? ""
-    : toApproxUsdText(spec.yearlyPrice, i18n.locale)
+    : toApproxText(spec.yearlyPrice, i18n.locale)
   const { imagesPerRequest } = spec
   const isFree = props.plan === "FREE"
   const isButtonVisible = props.isHide !== true

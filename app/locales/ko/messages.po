@@ -4616,6 +4616,10 @@ msgstr "은빛 고리에서 떨어지는 빛나는 크리스털 물방울"
 msgid "このページにスタンプはありません"
 msgstr "이 페이지에 스티커가 없어요"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "대부분의 국가에서는 Stripe 결제 화면에 거주 국가의 통화로 금액이 표시되며 해당 통화로 결제할 수 있습니다(Stripe 환율로 환산된 수수료 포함 금액입니다). 일본 엔화(JPY·세금 포함)를 선택하여 결제할 수도 있으며, 이 경우 카드사 환율로 환산되어 해외 결제 수수료가 발생할 수 있습니다. 이 페이지의 엔화 외 금액은 참고용이며, 결제 화면의 금액과 다소 차이가 있을 수 있습니다."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "무단 전재, 사생활, 초상권에 관한 신고라면 원본 출처나 침해당한 인물의 정보를 적어 주세요"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "요금은 엔화로 청구되며, 달러 금액은 참고용이에요."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "요금은 엔화로 청구되며, 달러 금액은 참고용이에요."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21933,8 +21937,8 @@ msgid "お題ページを見る"
 msgstr "주제 페이지 보기"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "일본 엔(JPY, 세금 포함)으로 청구돼요. 이 페이지의 달러 금액은 1달러 = 약 ¥{yenPerUsd} 기준의 참고 금액이에요. 카드사가 자체 환율로 환산하고 해외 결제 수수료가 부과될 수 있어서, 명세서 금액은 조금 다를 수 있어요."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "일본 엔(JPY, 세금 포함)으로 청구돼요. 이 페이지의 달러 금액은 1달러 = 약 ¥{yenPerUsd} 기준의 참고 금액이에요. 카드사가 자체 환율로 환산하고 해외 결제 수수료가 부과될 수 있어서, 명세서 금액은 조금 다를 수 있어요."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40839,6 +40843,10 @@ msgstr "이미 추가됨"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "{0} {1}개월째 혜택까지 앞으로 {2}일"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "요금은 엔화(세금 포함) 기준이며, 엔화 외의 금액은 참고용입니다. 많은 국가에서 결제 화면을 통해 현지 통화로 지불할 수 있습니다. 월간 결제는 언제든지 해지할 수 있으며, 연간 결제는 2개월분을 할인받을 수 있습니다."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "제안을 철회했어요"
@@ -45735,6 +45743,10 @@ msgstr "케모노·수인"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "저장된 취향 삭제"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "요금은 엔화로 고정되어 있습니다. 영어 등 다른 언어 화면에 표시되는 엔화 외의 금액은 참고용이며, 많은 국가에서 결제 화면을 통해 현지 통화로 지불할 수 있습니다(Stripe 환율 적용)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

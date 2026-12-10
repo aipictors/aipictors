@@ -1,18 +1,18 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "~/lib/app/locale-router"
 import { CheckIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { TrialTerms } from "~/components/trial-terms"
+import { Button } from "~/components/ui/button"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { Button } from "~/components/ui/button"
+import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 import {
   trackGrowthEvent,
@@ -37,14 +37,13 @@ type Props = {
  */
 export function PlusUpsellCard(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const lite = getPlanSpec("LITE")
   const litePrice = toMoneyNumberText(lite.price)
   const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(lite.price))
   // 英語の文だけにある円とドルの目安（日本語の文では空）
   const usd =
-    i18n.locale === DEFAULT_LOCALE
-      ? ""
-      : toApproxUsdText(lite.price, i18n.locale)
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxText(lite.price, i18n.locale)
   const premium = getPlanSpec("PREMIUM")
   const free = getPlanSpec("FREE")
   const isCreateLead = props.lead === "create"

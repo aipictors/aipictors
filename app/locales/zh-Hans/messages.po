@@ -4616,6 +4616,10 @@ msgstr "从银色圆环垂下的闪耀水晶水滴"
 msgid "このページにスタンプはありません"
 msgstr "此页面没有贴纸"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+msgstr "在大多数国家，Stripe 支付页面会以当地货币显示金额，并支持使用该货币支付（此金额为包含手续费并按 Stripe 汇率转换后的金额）。你也可以选择使用日元（JPY，含税）进行支付，此时将按信用卡公司的汇率进行转换，并可能会产生海外交易手续费。本页面显示的非日元金额仅供参考，可能与支付页面显示的金额略有差异。"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -6079,8 +6083,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "如果举报未经授权的转载、隐私或肖像权侵权，请提供转载来源或受侵权人的信息"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "以日元收费；美元金额仅为估算。"
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "以日元收费；美元金额仅为估算。"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -21934,8 +21938,8 @@ msgid "お題ページを見る"
 msgstr "查看主题页面"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "日元（JPY，含税）。本页显示的美元金额是以1美元≈¥{yenPerUsd}计算的估算值。由于发卡机构会使用自己的汇率进行换算，且可能会收取境外交易手续费，因此账单上的实际金额可能会略有不同。"
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "日元（JPY，含税）。本页显示的美元金额是以1美元≈¥{yenPerUsd}计算的估算值。由于发卡机构会使用自己的汇率进行换算，且可能会收取境外交易手续费，因此账单上的实际金额可能会略有不同。"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -40840,6 +40844,10 @@ msgstr "已添加"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "距离获得 {0} 第 {1} 个月奖励还剩 {2} 天"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "费用以日元（含税）为单位，日元以外的金额仅供参考。在许多国家，你可以在支付页面使用当地货币进行支付。月付方案可随时取消，年付方案可优惠 2 个月的费用。"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "已撤回提案"
@@ -45736,6 +45744,10 @@ msgstr "兽人"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "清除已保存的偏好记录"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "费用以日元为准。英文等页面中显示的非日元金额仅供参考，在许多国家，你可以在支付页面使用当地货币进行支付（按 Stripe 汇率折算）。"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"

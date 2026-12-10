@@ -1,16 +1,16 @@
 import { useLingui } from "@lingui/react/macro"
 import { ImagesIcon, SparklesIcon, WalletIcon, ZapIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
+import { useApproxPriceText } from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { planCtaClassName } from "~/routes/($lang)._main.plus._index/components/pass-plan-description"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 
 const sampleImages = [
@@ -25,14 +25,13 @@ const sampleImages = [
  */
 export function PlusHero() {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const lite = getPlanSpec("LITE")
   const premium = getPlanSpec("PREMIUM")
   const { imagesPerRequest } = lite
   const { dailyFreeCoins, dailyImages } = premium
   const usd =
-    i18n.locale === DEFAULT_LOCALE
-      ? ""
-      : toApproxUsdText(lite.price, i18n.locale)
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxText(lite.price, i18n.locale)
   const liteOffer = useLiteOffer()
   const isTrial = liteOffer.offer === "trial"
   // 確認中は、お試しとも初月半額とも書かない
