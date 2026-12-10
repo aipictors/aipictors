@@ -20,7 +20,10 @@ import {
 import type { UserModelBaseModel } from "~/lib/user-models/types"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
-import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-models"
+import {
+  findDitModelLabel,
+  isLoraCapableDit,
+} from "~/routes/($lang).generation._index/utils/dit-models"
 
 export type SelectedLoraCompat = {
   /** プロンプトの <lora:NAME:..> の NAME */
@@ -45,9 +48,14 @@ export const imageModelLoraFamily = (model: {
   type: string
   name: string
 }): CheckpointLoraFamily | null => {
+  const ditLabel = findDitModelLabel(model.name)
+  // Z-Image は Z-Image 用の LoRA（みんなのモデル）が効く（生成サーバーの AipictorsDiTLoraLoader）。
+  // 「LoRA 非対応」として外すよう勧めると効く LoRA まで外されていた。DB の type は SDXL だが SDXL の LoRA は効かないので、
+  // 系統は分からない扱い（null＝警告しない）にする
+  if (isLoraCapableDit(ditLabel)) return null
   return officialCheckpointLoraFamily({
     type: model.type,
-    isDit: findDitModelLabel(model.name) !== null,
+    isDit: ditLabel !== null,
   })
 }
 

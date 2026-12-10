@@ -63,3 +63,17 @@ describe("MOSS Image のみんなのモデル", () => {
     expect(userModelLoraFamily("MOSS")).toBe(null)
   })
 })
+
+describe("Z-Image の LoRA", () => {
+  test("Z-Image Turbo は LoRA 非対応として扱わない（Z-Image 用の LoRA が効く）", async () => {
+    const { imageModelLoraFamily } = await import(
+      "~/routes/($lang).generation._index/hooks/use-lora-compatibility"
+    )
+    expect(
+      imageModelLoraFamily({ type: "SDXL", name: "z_image_turbo.safetensors" }),
+    ).toBeNull()
+    expect(imageModelLoraFamily({ type: "SDXL", name: "moss_image" })).toBe(
+      "NONE",
+    )
+  })
+})
