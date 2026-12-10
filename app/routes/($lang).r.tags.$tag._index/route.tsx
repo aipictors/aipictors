@@ -5,12 +5,14 @@ import type {
 } from "@remix-run/cloudflare"
 import { type ShouldRevalidateFunction, useLoaderData } from "@remix-run/react"
 import { config, META } from "~/config"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { findHubTag, toHubTagPath } from "~/lib/seo-hubs/seo-hub-catalog.server"
 import { TagPageView } from "~/routes/($lang)._main.tags.$tag._index/components/tag-page-view"
 import {
   collectCreators,
   collectRelatedTags,
-  fetchTagWorks,
   fetchTagWeeklyWorks,
+  fetchTagWorks,
   fetchTagWorksCount,
   TAG_WEEKLY_LIMIT,
   toTagHighlights,
@@ -21,8 +23,6 @@ import {
   parseTagPageQuery,
   TAG_PAGE_DEFAULT_RATING,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { findHubTag, toHubTagPath } from "~/lib/seo-hubs/seo-hub-catalog.server"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import {
   isFeaturableSensitiveTag,
@@ -53,32 +53,38 @@ export async function loader(props: LoaderFunctionArgs) {
   }
   const ratings: ("R18" | "R18G")[] = ["R18", "R18G"]
 
-  const [works, worksCount, weeklyWorks] = await Promise.all([
-    fetchTagWorks({
-      tagName: decodedTag,
-      page: query.page,
-      orderBy: query.orderBy,
-      sort: query.sort,
-      ratings,
-      hasPrompt: query.hasPrompt,
-      isSensitive: true,
-      period: query.period,
-      workType: query.workType,
-    }),
-    fetchTagWorksCount(decodedTag, ratings),
-    query.page === 0 && !isTagPageNarrowed(query)
-      ? fetchTagWeeklyWorks({
-          tagName: decodedTag,
-          ratings,
-          isSensitive: true,
-        }).catch(() => [])
-      : Promise.resolve([]),
-  ])
+  const [works, worksCount, weeklyWorks, allAgesWorksCount] = await Promise.all(
+    [
+      fetchTagWorks({
+        tagName: decodedTag,
+        page: query.page,
+        orderBy: query.orderBy,
+        sort: query.sort,
+        ratings,
+        hasPrompt: query.hasPrompt,
+        isSensitive: true,
+        period: query.period,
+        workType: query.workType,
+      }),
+      fetchTagWorksCount(decodedTag, ratings),
+      query.page === 0 && !isTagPageNarrowed(query)
+        ? fetchTagWeeklyWorks({
+            tagName: decodedTag,
+            ratings,
+            isSensitive: true,
+          }).catch(() => [])
+        : Promise.resolve([]),
+      // 全年齢 / R18 の切り替えに出す全年齢の件数
+      fetchTagWorksCount(decodedTag, ["G"]).catch(() => null),
+    ],
+  )
 
   return {
     tag: decodedTag,
     works: toListWorks(works),
     worksCount,
+    allAgesWorksCount,
+    r18WorksCount: worksCount,
     query,
     isR18Fallback: false,
     // 関連タグはリンクとして勧めるので、ガイドラインに触れそうな語を除く。R-18 はここでは全部に付くので出さない

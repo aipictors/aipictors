@@ -53,6 +53,7 @@ import {
   type TagPageWorkType,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import { ALL_AGES_SWITCH_LINK_ATTRIBUTE } from "~/utils/content-mode"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
@@ -538,6 +539,8 @@ export function TagPageView(props: Props) {
             <Link
               to={`/tags/${encodeURIComponent(props.tag)}`}
               aria-current={props.isSensitive ? undefined : "page"}
+              // R18 で見ている間はリンクが /r に置き換わる（ContentModeGuard）。押したら全年齢に戻す印
+              {...{ [ALL_AGES_SWITCH_LINK_ATTRIBUTE]: "" }}
               className={cn(
                 "flex h-8 items-center rounded-full px-3.5 font-bold text-xs transition-colors",
                 props.isSensitive
@@ -546,6 +549,11 @@ export function TagPageView(props: Props) {
               )}
             >
               {tl`全年齢`}
+              {props.allAgesWorksCount != null && (
+                <span className="ml-1 font-medium tabular-nums opacity-70">
+                  ({props.allAgesWorksCount.toLocaleString()})
+                </span>
+              )}
             </Link>
             <Link
               to={`/r/tags/${encodeURIComponent(props.tag)}`}
@@ -559,6 +567,11 @@ export function TagPageView(props: Props) {
               )}
             >
               R18
+              {props.r18WorksCount != null && (
+                <span className="ml-1 font-medium tabular-nums opacity-70">
+                  ({props.r18WorksCount.toLocaleString()})
+                </span>
+              )}
             </Link>
           </nav>
           {/* 切り替えの横に並べる（スマホで切り替えだけの行ができて一覧が下がっていた） */}

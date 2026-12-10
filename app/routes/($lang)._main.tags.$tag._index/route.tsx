@@ -1,6 +1,4 @@
 import { msg } from "@lingui/core/macro"
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
-import { loaderClient } from "~/lib/loader-client"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -10,6 +8,17 @@ import { useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import { config, META } from "~/config"
+import { createContentText } from "~/hooks/use-content-text"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  LOCALES,
+  toLocaleFromLang,
+  usesEnglishContent,
+} from "~/lib/i18n/locales"
+import { loaderClient } from "~/lib/loader-client"
+import { findHubTag, toHubTagPath } from "~/lib/seo-hubs/seo-hub-catalog.server"
 import { TagPageView } from "~/routes/($lang)._main.tags.$tag._index/components/tag-page-view"
 import {
   collectCreators,
@@ -27,19 +36,10 @@ import {
   TAG_PAGE_DEFAULT_RATING,
   toRatings,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
-import { findHubTag, toHubTagPath } from "~/lib/seo-hubs/seo-hub-catalog.server"
-import { createContentText } from "~/hooks/use-content-text"
+import { getIndexedTagLocales } from "~/utils/content-locale-index"
 import { createMeta } from "~/utils/create-meta"
 import { isMinorRelatedTag } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"
-import {
-  DEFAULT_LOCALE,
-  INTERNATIONAL_LOCALE,
-  LOCALES,
-  toLocaleFromLang,
-  usesEnglishContent,
-} from "~/lib/i18n/locales"
-import { getIndexedTagLocales } from "~/utils/content-locale-index"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.tag === undefined) {
@@ -58,25 +58,31 @@ export async function loader(props: LoaderFunctionArgs) {
   const isNarrowed = isTagPageNarrowed(query)
 
   // 選んだ年齢区分（既定は全年齢だけ）の作品と件数、1 ページ目は今週の人気も同時に取る
-  const [generalWorks, generalCount, weeklyWorks] = await Promise.all([
-    fetchTagWorks({
-      tagName,
-      page: query.page,
-      orderBy: query.orderBy,
-      sort: query.sort,
-      ratings,
-      hasPrompt: query.hasPrompt,
-      isSensitive: false,
-      period: query.period,
-      workType: query.workType,
-    }),
-    fetchTagWorksCount(tagName, ratings),
-    query.page === 0 && !isNarrowed
-      ? fetchTagWeeklyWorks({ tagName, ratings, isSensitive: false }).catch(
-          () => [],
-        )
-      : Promise.resolve([]),
-  ])
+  // 全年齢 / R18 の切り替えに出す件数。全年齢は既定（全年齢だけ）の件数、R18 は R18・R18G の件数
+  const [generalWorks, generalCount, weeklyWorks, allAgesCount, r18Count] =
+    await Promise.all([
+      fetchTagWorks({
+        tagName,
+        page: query.page,
+        orderBy: query.orderBy,
+        sort: query.sort,
+        ratings,
+        hasPrompt: query.hasPrompt,
+        isSensitive: false,
+        period: query.period,
+        workType: query.workType,
+      }),
+      fetchTagWorksCount(tagName, ratings),
+      query.page === 0 && !isNarrowed
+        ? fetchTagWeeklyWorks({ tagName, ratings, isSensitive: false }).catch(
+            () => [],
+          )
+        : Promise.resolve([]),
+      query.rating === TAG_PAGE_DEFAULT_RATING
+        ? null
+        : fetchTagWorksCount(tagName, ["G"]).catch(() => null),
+      fetchTagWorksCount(tagName, ["R18", "R18G"]).catch(() => null),
+    ])
 
   let works = generalWorks
   let worksCount = generalCount
@@ -91,7 +97,7 @@ export async function loader(props: LoaderFunctionArgs) {
       (query.rating === TAG_PAGE_DEFAULT_RATING &&
         (await fetchTagWorksCount(tagName, ["R15"])) === 0))
   if (shouldShowR18) {
-    const [r18Works, r18Count] = await Promise.all([
+    const [r18Works, r18FallbackCount] = await Promise.all([
       fetchTagWorks({
         tagName,
         page: 0,
@@ -101,11 +107,11 @@ export async function loader(props: LoaderFunctionArgs) {
         hasPrompt: query.hasPrompt,
         isSensitive: true,
       }),
-      fetchTagWorksCount(tagName, ["R18", "R18G"]),
+      r18Count ?? fetchTagWorksCount(tagName, ["R18", "R18G"]),
     ])
     if (r18Works.length > 0) {
       works = r18Works
-      worksCount = r18Count
+      worksCount = r18FallbackCount
       isR18Fallback = true
     }
   }
@@ -151,6 +157,9 @@ export async function loader(props: LoaderFunctionArgs) {
         }),
     works: toListWorks(works),
     worksCount,
+    allAgesWorksCount:
+      query.rating === TAG_PAGE_DEFAULT_RATING ? generalCount : allAgesCount,
+    r18WorksCount: r18Count,
     query,
     isR18Fallback,
     relatedTags: isR18Fallback ? [] : collectRelatedTags(works, tagName),

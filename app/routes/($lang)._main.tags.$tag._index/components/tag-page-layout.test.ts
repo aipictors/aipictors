@@ -22,3 +22,11 @@ test("年齢・期間・種類・プロンプトの絞り込みは 1 つのボ�
     expect(index).toBeLessThan(list)
   }
 })
+
+test("全年齢 / R18 の切り替えの全年齢は、R18 で見ていても全年齢に戻す印を付ける（付けないと /r に置き換わって切り替わらない）", () => {
+  const nav = source.indexOf("aria-label={tl`年齢区分の切り替え`}")
+  const mark = source.indexOf("[ALL_AGES_SWITCH_LINK_ATTRIBUTE]", nav)
+  expect(nav).toBeGreaterThan(0)
+  expect(mark).toBeGreaterThan(nav)
+  expect(mark - nav).toBeLessThan(800)
+})
