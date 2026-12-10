@@ -18747,6 +18747,10 @@ msgstr "เสื้อเชิ้ตสีมิ้นต์"
 msgid "日本の銀行口座（円）と日本の住所で登録できます"
 msgstr "สมัครด้วยบัญชีธนาคารญี่ปุ่น (เยน) และที่อยู่ในญี่ปุ่นได้"
 
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "棒をタップすると数が見られます"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（ライトは{TRIAL_DAYS}日間無料）"
 msgstr "เลือกแพ็กเกจ (Lite ใช้ฟรี {TRIAL_DAYS} วัน)"
