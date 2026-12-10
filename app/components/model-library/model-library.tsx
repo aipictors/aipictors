@@ -53,6 +53,7 @@ import {
   mergeOfficialAndCommunity,
   pushRecentEntry,
   readRecentEntries,
+  hideUnusableLoras,
   sortUsableLorasFirst,
   useModelLibraryViewMode,
 } from "~/components/model-library/model-library-utils"
@@ -279,6 +280,8 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const [editing, setEditing] = useState<UserModel | null>(null)
   const [deleting, setDeleting] = useState<UserModel | null>(null)
   const [recentVersion, setRecentVersion] = useState(0)
+  // 今のモデルに合わない LoRA は隠す。「表示する」を押したときだけ下に並べて出す
+  const [isShowingUnusableLoras, setIsShowingUnusableLoras] = useState(false)
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const dragDepthRef = useRef(0)
@@ -464,10 +467,34 @@ export function ModelLibrary(props: ModelLibraryProps) {
     return communityItems
   }
 
-  const items = sortUsableLorasFirst(
-    listItems(),
-    filters.sort === "popular" ? props.isUsableWithCurrentModel : undefined,
-  )
+  const listedItems = listItems()
+  const { items: usableItems, hiddenCount: hiddenUnusableCount } =
+    hideUnusableLoras(
+      listedItems,
+      props.isUsableWithCurrentModel,
+      props.selectedKeys ?? [],
+    )
+  const items = isShowingUnusableLoras
+    ? sortUsableLorasFirst(listedItems, props.isUsableWithCurrentModel)
+    : usableItems
+
+  const unusableLorasNotice =
+    hiddenUnusableCount > 0 || isShowingUnusableLoras ? (
+      <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg bg-muted/60 px-3 py-2 text-muted-foreground text-xs">
+        <span>
+          {isShowingUnusableLoras
+            ? t`今のモデルに合わない LoRA も表示しています（選んでも効きません）`
+            : t`今のモデルに合わない LoRA を ${hiddenUnusableCount} 件隠しています`}
+        </span>
+        <button
+          type="button"
+          className="font-medium text-primary hover:underline"
+          onClick={() => setIsShowingUnusableLoras((value) => !value)}
+        >
+          {isShowingUnusableLoras ? t`隠す` : t`表示する`}
+        </button>
+      </div>
+    ) : null
 
   const isLoading =
     (section === "community" && community.isLoading) ||
@@ -714,6 +741,23 @@ export function ModelLibrary(props: ModelLibraryProps) {
       )
     }
 
+    if (items.length === 0 && hiddenUnusableCount > 0) {
+      return (
+        <EmptyState
+          icon={SearchIcon}
+          title={t`今のモデルに合う LoRA はありません`}
+          description={t`合わない LoRA を ${hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。`}
+        >
+          <Button
+            variant="outline"
+            onClick={() => setIsShowingUnusableLoras(true)}
+          >
+            {t`合わない LoRA も表示する`}
+          </Button>
+        </EmptyState>
+      )
+    }
+
     if (items.length === 0) {
       if (hasFilters) {
         return (
@@ -808,6 +852,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
     return (
       <>
+        {unusableLorasNotice}
         {viewMode === "grid" ? (
           <div className="grid @3xl:grid-cols-4 @5xl:grid-cols-5 @7xl:grid-cols-6 @lg:grid-cols-3 grid-cols-2 gap-3">
             {items.map((item) => (

@@ -33,3 +33,42 @@ describe("sortUsableLorasFirst", () => {
     expect(sortUsableLorasFirst(items, () => null)).toBe(items)
   })
 })
+
+describe("hideUnusableLoras", () => {
+  test("効かない LoRA だけを隠し、選択中のもの・チェックポイント・相性不明は残す", async () => {
+    const { hideUnusableLoras } = await import(
+      "~/components/model-library/model-library-utils"
+    )
+    const items = [
+      item("sd15-a", "LORA"),
+      item("il-a", "LORA"),
+      item("ckpt", "CHECKPOINT"),
+      item("sd15-selected", "LORA"),
+      item("other", "LORA"),
+    ]
+    const result = hideUnusableLoras(
+      items,
+      (target) =>
+        target.key === "other" ? null : !target.key.startsWith("sd15"),
+      ["sd15-selected"],
+    )
+    expect(result.items.map((target) => target.key)).toEqual([
+      "il-a",
+      "ckpt",
+      "sd15-selected",
+      "other",
+    ])
+    expect(result.hiddenCount).toBe(1)
+  })
+
+  test("判定がないときはそのまま", async () => {
+    const { hideUnusableLoras } = await import(
+      "~/components/model-library/model-library-utils"
+    )
+    const items = [item("a", "LORA")]
+    expect(hideUnusableLoras(items, undefined)).toEqual({
+      items,
+      hiddenCount: 0,
+    })
+  })
+})

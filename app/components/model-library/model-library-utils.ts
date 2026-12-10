@@ -306,3 +306,25 @@ export const sortUsableLorasFirst = (
   }
   return unusable.length === 0 ? items : [...usable, ...unusable]
 }
+
+/**
+ * 今のモデルで効かない LoRA を一覧から外す（選択中のものは外せるよう残す）。
+ * 相性が分からない（null）ものは外さない
+ */
+export const hideUnusableLoras = (
+  items: ModelLibraryItem[],
+  isUsable: ((item: ModelLibraryItem) => boolean | null) | undefined,
+  keepKeys: string[] = [],
+): { items: ModelLibraryItem[]; hiddenCount: number } => {
+  if (!isUsable) return { items, hiddenCount: 0 }
+  const visible = items.filter(
+    (item) =>
+      item.kind !== "LORA" ||
+      keepKeys.includes(item.key) ||
+      isUsable(item) !== false,
+  )
+  return {
+    items: visible.length === items.length ? items : visible,
+    hiddenCount: items.length - visible.length,
+  }
+}
