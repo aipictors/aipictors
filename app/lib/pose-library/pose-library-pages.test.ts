@@ -109,7 +109,9 @@ describe("ポーズ資料集の URL", () => {
     expect(byLang.get("ja")).toBe(
       "https://www.aipictors.com/generation/poses/walk?page=2",
     )
-    expect(byLang.get("x-default")).toBe(byLang.get("en"))
+    expect(byLang.get("x-default")).toBe(
+      "https://www.aipictors.com/en/generation/poses/walk?page=2",
+    )
   })
 })
 

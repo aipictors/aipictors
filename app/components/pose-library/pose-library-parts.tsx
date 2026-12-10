@@ -97,7 +97,8 @@ export function PoseThumb(props: {
       height={POSE_THUMB_SIZE}
       loading={props.isEager ? "eager" : "lazy"}
       decoding="async"
-      className={`aspect-square w-full bg-muted object-contain ${props.className ?? ""}`}
+      // 読めないときに alt の文字を重ねない（読み上げには alt が残る）
+      className={`aspect-square w-full bg-muted object-contain text-transparent ${props.className ?? ""}`}
     />
   )
 }
@@ -190,7 +191,7 @@ export function PoseCardItem(props: {
 
 export function PoseCardGrid(props: { children: React.ReactNode }) {
   return (
-    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 md:gap-3 lg:grid-cols-5 xl:grid-cols-6">
+    <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:gap-3 lg:grid-cols-4 2xl:grid-cols-5">
       {props.children}
     </ul>
   )
@@ -218,7 +219,7 @@ export function PoseCredits(props: { credits: PoseCredit[] }) {
               href={credit.url}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="font-medium text-foreground underline"
+              className="inline-block py-1 font-medium text-foreground underline"
             >
               {credit.name}
             </a>
@@ -227,7 +228,7 @@ export function PoseCredits(props: { credits: PoseCredit[] }) {
               href={credit.licenseUrl}
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="underline"
+              className="inline-block py-1 underline"
             >
               {credit.license}
             </a>
