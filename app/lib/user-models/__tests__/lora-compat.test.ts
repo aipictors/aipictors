@@ -77,3 +77,15 @@ describe("Z-Image の LoRA", () => {
     )
   })
 })
+
+describe("系統が分からない LoRA（その他）", () => {
+  test("どのモデルでも「効かない」とは判定しない（null＝警告しない）", async () => {
+    const { isLoraUsableWith, userModelLoraFamily } = await import(
+      "~/lib/user-models/lora-compat"
+    )
+    const family = userModelLoraFamily("OTHER")
+    expect(isLoraUsableWith(family, null)).toBeNull()
+    expect(isLoraUsableWith(family, "SDXL")).toBeNull()
+    expect(isLoraUsableWith("SDXL", "SD1")).toBe(false)
+  })
+})
