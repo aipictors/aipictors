@@ -320,14 +320,17 @@ function UserNavigationMenuContent(props: Props) {
           ].map((row) => (
             <div
               key={row.key}
-              className="flex min-h-[30px] items-center gap-3"
+              className="flex min-h-[30px] items-center gap-2 md:gap-3"
               title={row.value?.toLocaleString()}
             >
-              <span className="flex min-w-0 flex-1 items-center gap-2">
+              <span className="flex min-w-0 flex-1 items-center gap-1.5 md:gap-2">
                 {row.icon}
-                <span className="truncate text-sm">{row.label}</span>
+                {/* スマホはメニューが狭いので「プレミアムコイン」が省略されないよう文字を少し小さく */}
+                <span className="truncate text-[13px] md:text-sm">
+                  {row.label}
+                </span>
               </span>
-              <span className="shrink-0 text-right font-semibold text-[15px] tabular-nums">
+              <span className="shrink-0 text-right font-semibold text-sm tabular-nums md:text-[15px]">
                 {row.value === null ? "-" : formatCoinBalance(row.value)}
               </span>
             </div>

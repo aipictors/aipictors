@@ -5,7 +5,7 @@
 
 export const userNavigationStyles = {
   // コンテナの幅（スマホ対応を最優先に調整）
-  container: "w-[200px] sm:w-[240px] md:w-[280px]", // スマホでは200px、タブレットでは240px、PCでは280px
+  container: "w-[232px] sm:w-[240px] md:w-[280px]", // スマホでは232px（コイン残高を省略せずに出すため）、タブレットでは240px、PCでは280px
 
   // メニュー全体（画面の高さを超えるときはメニュー内でスクロールし、下のログアウトまで届くようにする）
   menuContent:
