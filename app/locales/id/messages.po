@@ -6499,6 +6499,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのデイリーランキングです。その日に人気だった作品を順位で見られます。"
 msgstr "Peringkat harian ilustrasi AI dewasa untuk usia 18 tahun ke atas. Anda dapat melihat karya populer hari itu."
 
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合わない LoRA も表示しています（選んでも効きません）"
+msgstr "Juga menampilkan LoRA yang tidak cocok dengan model saat ini (tidak akan berfungsi jika dipilih)"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Choose tags you like"
@@ -14331,6 +14335,10 @@ msgstr "Keuntungan pembuatan"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "人物のモデル"
 msgstr "Model karakter"
+
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合う LoRA はありません"
+msgstr "Tidak ada LoRA yang cocok dengan model saat ini"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
@@ -22436,6 +22444,7 @@ msgstr "Tidak dapat menambahkan model saat ini"
 msgid "透過後"
 msgstr "Transparan"
 
+#: app/components/model-library/model-library.tsx
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
@@ -31178,6 +31187,10 @@ msgstr "Ditolak/kedaluwarsa, koin akan kembali sepenuhnya"
 msgid "コード"
 msgstr "Kode"
 
+#: app/components/model-library/model-library.tsx
+msgid "合わない LoRA も表示する"
+msgstr "Tampilkan juga LoRA yang tidak cocok"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}の納期が近づいています"
 msgstr "Tenggat waktu komisi {title} sudah dekat"
@@ -31943,6 +31956,10 @@ msgstr "Komposisi AI telah dibuat. Anda bisa menggerakkan orang dan furnitur den
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
 msgstr "Belum ada entri. Jadilah yang pertama!"
+
+#: app/components/model-library/model-library.tsx
+msgid "合わない LoRA を {hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。"
+msgstr "Menyembunyikan {hiddenUnusableCount} LoRA yang tidak cocok. Beralihlah ke model lain untuk melihat LoRA yang dapat digunakan."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "大きく開ける"
@@ -36195,6 +36212,10 @@ msgstr "Lainnya"
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "AIイラスト・AIフォト・AI動画・AI小説が集まっています。ジャンルから入るか、下の一覧から眺めてみてください。"
 msgstr "Ilustrasi AI, foto AI, video AI, dan novel AI semuanya ada di sini. Mulai dari genre atau telusuri daftar di bawah ini."
+
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合わない LoRA を {hiddenUnusableCount} 件隠しています"
+msgstr "Menyembunyikan {hiddenUnusableCount} LoRA yang tidak cocok dengan model saat ini"
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
@@ -47542,6 +47563,7 @@ msgstr "Dibuat (publik)"
 msgid "最優先"
 msgstr "Prioritas utama"
 
+#: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "隠す"

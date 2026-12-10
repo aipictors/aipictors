@@ -6498,6 +6498,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのデイリーランキングです。その日に人気だった作品を順位で見られます。"
 msgstr "18 साल और उससे ज़्यादा उम्र के लोगों के लिए वयस्क AI इलस्ट्रेशन की दैनिक रैंकिंग।"
 
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合わない LoRA も表示しています（選んでも効きません）"
+msgstr "ऐसे LoRA भी दिखा रहे हैं जो मौजूदा मॉडल के साथ काम नहीं करते (इन्हें चुनने पर भी ये असर नहीं करेंगे)"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Choose tags you like"
@@ -14330,6 +14334,10 @@ msgstr "जनरेशन के फ़ायदे"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "人物のモデル"
 msgstr "कैरेक्टर मॉडल"
+
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合う LoRA はありません"
+msgstr "मौजूदा मॉडल के लिए कोई LoRA उपलब्ध नहीं है"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
@@ -22434,6 +22442,7 @@ msgstr "अभी मॉडल नहीं जोड़ा जा सकता"
 msgid "透過後"
 msgstr "पारदर्शी"
 
+#: app/components/model-library/model-library.tsx
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
@@ -31176,6 +31185,10 @@ msgstr "अस्वीकार या देरी? कॉइन पूरे 
 msgid "コード"
 msgstr "कोड"
 
+#: app/components/model-library/model-library.tsx
+msgid "合わない LoRA も表示する"
+msgstr "असंगत LoRA भी दिखाएं"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}の納期が近づいています"
 msgstr "कमीशन {title} की देय तिथि नज़दीक आ रही है"
@@ -31941,6 +31954,10 @@ msgstr "AI कंपोज़िशन तैयार है। आप लो�
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
 msgstr "अभी कोई एंट्री नहीं। पहली एंट्री करें!"
+
+#: app/components/model-library/model-library.tsx
+msgid "合わない LoRA を {hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。"
+msgstr "असंगत {hiddenUnusableCount} LoRA छिपाए गए हैं। मॉडल बदलने पर इस्तेमाल करने योग्य LoRA दिखाई देंगे।"
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "大きく開ける"
@@ -36193,6 +36210,10 @@ msgstr "और देखें"
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "AIイラスト・AIフォト・AI動画・AI小説が集まっています。ジャンルから入るか、下の一覧から眺めてみてください。"
 msgstr "AI इलस्ट्रेशन, फ़ोटो, वीडियो और कहानियाँ, सब एक ही जगह। किसी शैली से शुरुआत करें या नीचे दी गई सूची को ब्राउज़ करें।"
+
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合わない LoRA を {hiddenUnusableCount} 件隠しています"
+msgstr "मौजूदा मॉडल के साथ काम न करने वाले {hiddenUnusableCount} LoRA छिपाए गए हैं"
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
@@ -47540,6 +47561,7 @@ msgstr "बनाया गया (सार्वजनिक)"
 msgid "最優先"
 msgstr "सबसे पहले"
 
+#: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "隠す"

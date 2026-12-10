@@ -6498,6 +6498,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのデイリーランキングです。その日に人気だった作品を順位で見られます。"
 msgstr "Rankings diarios de ilustraciones IA para adultos, para mayores de 18 años."
 
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合わない LoRA も表示しています（選んでも効きません）"
+msgstr "También se muestran LoRAs que no coinciden con el modelo actual (si los seleccionas, no funcionarán)."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Choose tags you like"
@@ -14330,6 +14334,10 @@ msgstr "Beneficios de generación"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "人物のモデル"
 msgstr "Modelo de personaje"
+
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合う LoRA はありません"
+msgstr "No hay LoRAs que coincidan con el modelo actual."
 
 #: app/components/user/follow-relation-view.tsx
 msgid "フォローされたのが古い順"
@@ -22434,6 +22442,7 @@ msgstr "No se pueden añadir modelos en este momento"
 msgid "透過後"
 msgstr "Transparente"
 
+#: app/components/model-library/model-library.tsx
 #: app/components/sensitive/sensitive-toggle.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
@@ -31176,6 +31185,10 @@ msgstr "¿Rechazado o vencido? Las monedas se reembolsan por completo"
 msgid "コード"
 msgstr "Código"
 
+#: app/components/model-library/model-library.tsx
+msgid "合わない LoRA も表示する"
+msgstr "Mostrar LoRAs incompatibles"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}の納期が近づいています"
 msgstr "Se acerca la fecha de entrega del encargo {title}"
@@ -31941,6 +31954,10 @@ msgstr "Composición por IA creada. Puedes mover libremente a las personas y los
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
 msgstr "Aún no hay propuestas. ¡Sé el primero!"
+
+#: app/components/model-library/model-library.tsx
+msgid "合わない LoRA を {hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "大きく開ける"
@@ -36193,6 +36210,10 @@ msgstr "Más"
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "AIイラスト・AIフォト・AI動画・AI小説が集まっています。ジャンルから入るか、下の一覧から眺めてみてください。"
 msgstr "Ilustraciones, fotos, videos y relatos con IA, todo en un solo lugar. Empieza por un género o explora la lista de abajo."
+
+#: app/components/model-library/model-library.tsx
+msgid "今のモデルに合わない LoRA を {hiddenUnusableCount} 件隠しています"
+msgstr ""
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
@@ -47540,6 +47561,7 @@ msgstr "Creado (público)"
 msgid "最優先"
 msgstr "Primero"
 
+#: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "隠す"
