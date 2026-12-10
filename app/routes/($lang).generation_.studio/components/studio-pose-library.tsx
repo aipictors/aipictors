@@ -28,6 +28,7 @@ import {
   type StudioLibraryPose,
   type StudioPoseManifest,
 } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-data"
+import type { StudioMotionFrame } from "~/routes/($lang).generation_.studio/utils/studio-motion-library-data"
 import {
   type StudioPosePreset,
   studioPosePresets,
@@ -41,8 +42,15 @@ const StudioPoseLibraryBrowser = lazy(() =>
   ).then((module) => ({ default: module.StudioPoseLibraryBrowser })),
 )
 
+/** モーション集も開いたときに読む（JS も分ける） */
+const StudioMotionLibraryBrowser = lazy(() =>
+  import(
+    "~/routes/($lang).generation_.studio/components/studio-motion-library-browser"
+  ).then((module) => ({ default: module.StudioMotionLibraryBrowser })),
+)
+
 type Rating = "all" | "r18"
-type Kind = "single" | "pair" | "library"
+type Kind = "single" | "pair" | "library" | "motion"
 
 /** サイトの年齢確認（ヘッダーの切り替え）と同じキー */
 const AGE_CONFIRMED_KEY = "ageConfirmed"
@@ -116,6 +124,10 @@ type Props = {
   onSelectLibraryPose?: (pose: StudioLibraryPose) => void
   /** 選んだポーズのタグを、その人物のプロンプトに足す */
   onAddPoseTags?: (tags: string[]) => void
+  /** モーションのコマを一時的に当てる（null で元に戻す）。無ければモーションのタブを出さない */
+  onPreviewMotionFrame?: (frame: StudioMotionFrame | null) => void
+  /** モーションのコマでポーズを決める */
+  onCommitMotionFrame?: (frame: StudioMotionFrame) => void
 }
 
 /**
@@ -139,7 +151,8 @@ export function StudioPoseLibrary(props: Props) {
       return
     }
     // ポーズ集はモーションキャプチャ由来の全年齢だけ
-    if (next === "r18" && kind === "library") setKind("single")
+    if (next === "r18" && (kind === "library" || kind === "motion"))
+      setKind("single")
     setRating(next)
   }
 
@@ -213,6 +226,20 @@ export function StudioPoseLibrary(props: Props) {
             {t`ポーズ集 7,000+`}
           </button>
         )}
+        {props.onPreviewMotionFrame &&
+          props.onCommitMotionFrame &&
+          rating === "all" && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={kind === "motion"}
+              onClick={() => setKind("motion")}
+              className={tabClass(kind === "motion")}
+              data-testid="studio-pose-kind-motion"
+            >
+              {t`モーション`}
+            </button>
+          )}
       </div>
       {rating === "r18" && (
         <p className="rounded-md bg-rose-500/10 px-2 py-1 text-[11px] text-rose-700 leading-snug dark:text-rose-300">
@@ -221,7 +248,20 @@ export function StudioPoseLibrary(props: Props) {
             : t`R18 のポーズは成人体型の人形だけに使えます。選ぶと、成人体型の人形に切り替わります`}
         </p>
       )}
-      {kind === "library" && props.onSelectLibraryPose ? (
+      {kind === "motion" &&
+      props.onPreviewMotionFrame &&
+      props.onCommitMotionFrame ? (
+        <Suspense
+          fallback={
+            <p className="text-muted-foreground text-xs">{t`モーションを読み込み中…`}</p>
+          }
+        >
+          <StudioMotionLibraryBrowser
+            onPreview={props.onPreviewMotionFrame}
+            onCommit={props.onCommitMotionFrame}
+          />
+        </Suspense>
+      ) : kind === "library" && props.onSelectLibraryPose ? (
         <Suspense
           fallback={
             <p className="text-muted-foreground text-xs">{t`ポーズ集を読み込み中…`}</p>

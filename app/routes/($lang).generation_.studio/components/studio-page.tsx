@@ -3109,6 +3109,15 @@ function StudioWorkspace() {
             mergeKey,
           )
         }
+        onPreview={(updater) =>
+          update(
+            (current) =>
+              updateLayer(current, selected.id, (layer) =>
+                layer.kind === "person" ? updater(layer) : layer,
+              ),
+            { isTransient: true },
+          )
+        }
         onApplyPair={applyPair}
         pair={
           pairState === null

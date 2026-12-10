@@ -63,9 +63,13 @@ describe("モーションのクリップの復号", () => {
     frames.forEach((frame, index) => {
       const decoded = decodeStudioMotionFrame(clip, index)
       expect(
-        Math.abs(decoded.pose.rightUpperArm.roll - frame.pose.rightUpperArm.roll),
+        Math.abs(
+          decoded.pose.rightUpperArm.roll - frame.pose.rightUpperArm.roll,
+        ),
       ).toBeLessThanOrEqual(1.5)
-      expect(Math.abs(decoded.pose.head.yaw - frame.pose.head.yaw)).toBeLessThanOrEqual(1.5)
+      expect(
+        Math.abs(decoded.pose.head.yaw - frame.pose.head.yaw),
+      ).toBeLessThanOrEqual(1.5)
       expect(decoded.liftY).toBe(frame.liftY)
       expect(decoded.isFist).toBe(frame.isFist)
       expect(decoded.isSeated).toBe(false)
@@ -113,7 +117,10 @@ describe("コマ選択", () => {
 
 describe("一覧の絞り込み", () => {
   test("カテゴリ・日本語・英語・タグで絞れる", () => {
-    const all = filterStudioMotionClips(manifest, { categoryId: null, query: "" })
+    const all = filterStudioMotionClips(manifest, {
+      categoryId: null,
+      query: "",
+    })
     expect(all.length).toBe(manifest.clips.length)
     const dance = filterStudioMotionClips(manifest, {
       categoryId: "dance",
@@ -121,12 +128,16 @@ describe("一覧の絞り込み", () => {
     })
     expect(dance.every((clip) => clip.cat === "dance")).toBe(true)
     expect(
-      filterStudioMotionClips(manifest, { categoryId: null, query: "ジャンプ" })
-        .map((clip) => clip.id),
+      filterStudioMotionClips(manifest, {
+        categoryId: null,
+        query: "ジャンプ",
+      }).map((clip) => clip.id),
     ).toContain("jump/0")
     expect(
-      filterStudioMotionClips(manifest, { categoryId: null, query: "WAVE hand" })
-        .map((clip) => clip.id),
+      filterStudioMotionClips(manifest, {
+        categoryId: null,
+        query: "WAVE hand",
+      }).map((clip) => clip.id),
     ).toEqual(["gesture/0"])
     // タグの「_」は空白と同じ
     expect(
@@ -157,7 +168,10 @@ describe("読んだクリップのキャッシュ", () => {
 describe("プレビューと確定", () => {
   const original = (): StudioPersonLayer => {
     const person = createPersonLayer({ name: "A" })
-    return { ...person, transform: { ...person.transform, position: { x: 1, y: 0.4, z: 0 } } }
+    return {
+      ...person,
+      transform: { ...person.transform, position: { x: 1, y: 0.4, z: 0 } },
+    }
   }
 
   test("プレビューは元の人物から作る（浮きがたまらない、地面の高さは元のまま）", () => {
