@@ -342,6 +342,11 @@ msgctxt "server-error"
 msgid "対象プランが不正です。"
 msgstr "Plano inválido."
 
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgctxt "meta"
+msgid "ポーズ資料集（{count}種類）"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
 msgstr "Novos criadores"
@@ -891,6 +896,10 @@ msgstr "o criador"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scheduler.tsx
 msgid "仕上がりの質感が少し変わります。ふつうは「自動」のままで大丈夫です。"
 msgstr "Muda ligeiramente o acabamento. “Automático” é suficiente na maioria dos casos."
+
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgid "{count} 種類"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "④ 位置と大きさ"
@@ -4495,6 +4504,11 @@ msgctxt "meta"
 msgid "AI illustration daily ranking information"
 msgstr "Ver informações do ranking diário de ilustrações de IA"
 
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
+msgctxt "meta"
+msgid "{category}のポーズ資料（{count}種類）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "生成しない人にも"
 msgstr "Mesmo que você não gere"
@@ -6453,6 +6467,10 @@ msgstr "Apenas usuários com 18 anos ou mais podem publicar obras R-18 e R-18G."
 msgid "{0}枚目を拡大して確認"
 msgstr "Ampliar imagem {0}"
 
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgid "「{query}」のポーズ（{resultCount} 件）"
+msgstr ""
+
 #: app/components/sensitive/sensitive-blur.tsx
 #: app/routes/($lang).r._index/components/sensitive-display-settings.tsx
 msgid "作品をぼかす"
@@ -6918,6 +6936,10 @@ msgstr "Carregando comentários..."
 msgid "{0}（{1}年）"
 msgstr "{0} ({1} ano(s))"
 
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
+msgid "{categoryName}のポーズ"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "アニメーション画像（GIF / APNG / WebP）・動画（mp4 / webm / mov、32MBまで）も、そのままの形式で納品できます。"
 msgstr "Imagens animadas (GIF / APNG / WebP) e vídeos (mp4 / webm / mov, até 32MB) são entregues em seu formato original."
@@ -7366,6 +7388,11 @@ msgstr "Selecione o histórico para baixar"
 #: app/routes/($lang).settings.color/route.tsx
 msgid "ライトモード"
 msgstr "Modo claro"
+
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
+msgid "ポーズ資料集"
+msgstr ""
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "R-15 作品のいいねを匿名にする"
@@ -7995,6 +8022,7 @@ msgstr "Máx."
 msgid "新着の{typeLabel}"
 msgstr "{typeLabel} recentes"
 
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -9234,6 +9262,10 @@ msgstr "Solte uma imagem ou toque para escolher"
 msgid "手数料（10%）"
 msgstr "Taxa (10%)"
 
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "ポーズを検索"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "カテゴリを選ぶか、言葉で探してください。選んでいる人物にポーズを付けます"
 msgstr "Escolha uma categoria ou pesquise por palavras. A pose é aplicada à pessoa selecionada."
@@ -9891,6 +9923,10 @@ msgstr "Primeira função (nome à esquerda)"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
 msgstr ", a parte em moedas pagas se torna uma recompensa em ienes)."
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "ポーズ集のポーズを人物に当てました"
+msgstr ""
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプのページを開く"
@@ -12106,6 +12142,7 @@ msgid "キャラクターを覚えさせます。同じキャラをいろいろ�
 msgstr "Ensina um personagem. Utilize imagens do mesmo personagem com diversas expressões, poses e cenários."
 
 #: app/components/achievements/achievement-share-dialog.tsx
+#: app/components/pose-library/pose-library-parts.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
@@ -12436,6 +12473,10 @@ msgstr "Comentários"
 msgid "箇条書き"
 msgstr "Lista com marcadores"
 
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "スタジオ"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "お知らせ一覧"
@@ -12490,6 +12531,10 @@ msgstr "A encomenda {title} foi cancelada automaticamente porque passou do prazo
 msgctxt "server-error"
 msgid "FANZA のサークルは、FANZA（dmm.co.jp）のサークルのページの URL で入力してください。"
 msgstr "Para círculos do FANZA, insira a URL da página do círculo no FANZA (dmm.co.jp)."
+
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "例: 座る 腕組み / jump arms up"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "生成の準備ができませんでした。もう一度お試しください。"
@@ -13755,6 +13800,10 @@ msgstr "Eles assinam um plano pela primeira vez"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "AIイラストのスタイル見本ギャラリー（同じ構図でスタイルを比べる）"
 msgstr "Galeria de exemplos de estilo de ilustração de IA (compare estilos com a mesma composição)"
+
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgid "「{query}」に合うポーズはありませんでした"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "LoRAモデル"
@@ -16913,6 +16962,8 @@ msgstr "Líder de torcida"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -22211,6 +22262,11 @@ msgstr "Salvo"
 msgid "塗りつぶします"
 msgstr "Preenchimento sólido"
 
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgctxt "meta"
+msgid "「{query}」のポーズ"
+msgstr ""
+
 #: app/routes/($lang).settings.restriction/route.tsx
 #~ msgid "表示するコンテンツ"
 #~ msgstr "Conteúdo exibido"
@@ -24006,6 +24062,10 @@ msgstr "{typeLabel} de #{0}"
 msgid "たとえば"
 msgstr "Por exemplo"
 
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "タグをコピー: {name}"
+msgstr ""
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "マージなどの派生モデル"
 #~ msgstr "Modelos derivados, como mesclagens"
@@ -24702,6 +24762,7 @@ msgstr "Clique para gerar com o prompt configurado!"
 #: app/components/app/app-not-found-page.tsx
 #: app/components/gallery-search-filters.tsx
 #: app/components/home-footer.tsx
+#: app/components/pose-library/pose-library-parts.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -26494,6 +26555,7 @@ msgstr "Título"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/home-footer.tsx
+#: app/components/pose-library/pose-library-parts.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -28564,6 +28626,7 @@ msgctxt "participation theme"
 msgid "参加お題"
 msgstr "tema em que participa"
 
+#: app/components/pose-library/pose-library-parts.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
@@ -28998,6 +29061,10 @@ msgstr "As encomendas abertas estão pausadas no momento"
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "軽度な性的表現、血流表現あり"
 msgstr "Conteúdo sexual leve e presença de sangue"
+
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgid "ポーズ資料集を読み込めませんでした。時間をおいてもう一度開いてください。"
+msgstr ""
 
 #. placeholder {0}: activeLayer.fontWeight
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
@@ -29844,6 +29911,10 @@ msgstr "Roupas, pose e itens"
 msgctxt "About promotion"
 msgid "宣伝枠について"
 msgstr "Sobre o espaço de divulgação"
+
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "このポーズでスタジオを開く: {name}"
+msgstr ""
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま使えます。"
@@ -32466,6 +32537,10 @@ msgstr "Você também pode gostar"
 msgid "公開すると「みんなのモデル」に表示され、全員が生成に使えるようになります。公開したあとは非公開に戻せません。"
 msgstr "Ao publicar, ele aparecerá em \"Modelos da comunidade\" e todos poderão usá-lo para geração. Depois de publicado, não é possível torná-lo privado novamente."
 
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "ポーズは下のモーションキャプチャのデータから、Aipictors が3D人形の関節の角度に変換・間引き・分類して作りました（元のデータから改変しています）。サムネも Aipictors が描いたものです。"
+msgstr ""
+
 #. placeholder {0}: GACHA_PRICES.premiumSingle.toLocaleString()
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "{0} 枚"
@@ -34033,6 +34108,10 @@ msgstr "Comentários feitos"
 msgid "Prompts"
 msgstr "Prompts"
 
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgid "カテゴリから探す"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "ステータスを更新しました"
 msgstr "Status atualizado"
@@ -34695,6 +34774,11 @@ msgstr "Comparar planos"
 msgid "ぴくたーちゃんのページ"
 msgstr "Página da Pictor-chan"
 
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
+msgctxt "meta"
+msgid "{category}のポーズ{count}種類の一覧（{page}ページ目）。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
 msgstr "Novidades das suas tags favoritas"
@@ -34724,6 +34808,10 @@ msgstr "Imagens animadas são adicionadas como estão (não é possível recorta
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "スタンダード"
 msgstr "Standard"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "ポーズを読み込めませんでした"
+msgstr ""
 
 #: app/routes/($lang).ip._index/route.tsx
 msgctxt "meta"
@@ -34918,6 +35006,10 @@ msgstr "Colunas"
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "Step 2：以下のいずれかで投稿"
 msgstr "Passo 2: Publique usando uma das opções abaixo"
+
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
+msgid "{pageNumber} ページ目"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 msgid "コメントの並べ替え"
@@ -36172,6 +36264,11 @@ msgstr "Qualidade"
 msgctxt "All"
 msgid "すべて"
 msgstr "Todos"
+
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgctxt "meta"
+msgid "立つ・歩く・ダンス・格闘・感情表現など{count}種類のポーズを、カテゴリやキーワードで探せるポーズ資料集。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
+msgstr ""
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
@@ -41035,6 +41132,10 @@ msgstr "Ex.:\n"
 #~ msgid "毎日のコイン +10%"
 #~ msgstr "+10% de moedas diárias"
 
+#: app/components/pose-library/pose-library-parts.tsx
+msgid "タグをコピーしました"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 週間ランキング"
@@ -43081,6 +43182,8 @@ msgstr "Gerar vídeo com o mesmo prompt"
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang)._main.guides._index/route.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -44587,6 +44690,7 @@ msgstr "Uso de armazenamento de modelos deste mês"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/guides/guide-article-view.tsx
+#: app/components/pose-library/pose-library-parts.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
@@ -44970,6 +45074,10 @@ msgstr "Este botão aparece no topo de listas como Novas e Recomendadas. Clicar 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "R-18では、性器・性器を連想させる部位・結合部位を、拡大しても形が分からないように修正（モザイク・黒塗りなど）してください。薄いぼかし・半透明・小さすぎる修正や、AIが自動で入れた不十分な修正は、修正と認められないことがあります。"
 msgstr "Para R-18, edite genitais, partes sugestivas ou áreas de penetração (usando mosaicos, barras pretas, etc.) para que a forma não seja reconhecível mesmo com zoom. Desfoques leves, semitransparência, edições mínimas ou edições insuficientes geradas por IA podem não ser aceitas como edições válidas."
+
+#: app/routes/($lang)._main.generation.poses._index/route.tsx
+msgid "モーションキャプチャから作った {total} 種類のポーズをカテゴリやキーワードで探せます。「スタジオ」で3Dスタジオの人物にそのまま当てて、AIイラストの構図に使えます。「タグ」でプロンプトに足せるタグをコピーできます。"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -47392,6 +47500,10 @@ msgstr "Próximo treinamento"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを付ける"
 msgstr "Definir status"
+
+#: app/routes/($lang)._main.generation.poses.$category/route.tsx
+msgid "{categoryName}のポーズ {count} 種類。「スタジオ」で3Dスタジオの人物にそのまま当てて、AIイラストの構図に使えます。「タグ」でプロンプトに足せるタグをコピーできます。"
+msgstr ""
 
 #. placeholder {0}: studioCost.coins
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx

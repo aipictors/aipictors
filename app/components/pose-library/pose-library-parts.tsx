@@ -115,6 +115,7 @@ export function PoseCardItem(props: {
 }) {
   const { t } = useLingui()
   const { card } = props
+  const name = card.name
   const copyTags = async () => {
     try {
       await navigator.clipboard.writeText(card.tags.join(", "))
@@ -165,7 +166,7 @@ export function PoseCardItem(props: {
               size="sm"
               className="h-8 flex-1 gap-1 px-2 text-xs"
               onClick={copyTags}
-              aria-label={t`タグをコピー: ${card.name}`}
+              aria-label={t`タグをコピー: ${name}`}
             >
               <Copy className="size-3.5" aria-hidden="true" />
               {t`タグ`}
@@ -175,7 +176,7 @@ export function PoseCardItem(props: {
             <Link
               to={toStudioHref(card.categoryId, card.index)}
               rel="nofollow"
-              aria-label={t`このポーズでスタジオを開く: ${card.name}`}
+              aria-label={t`このポーズでスタジオを開く: ${name}`}
             >
               <Sparkles className="size-3.5" aria-hidden="true" />
               {t`スタジオ`}

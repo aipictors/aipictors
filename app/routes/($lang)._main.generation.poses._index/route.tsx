@@ -146,6 +146,8 @@ export default function PoseLibraryIndex() {
   }
 
   const categoryById = new Map(data.categories.map((item) => [item.id, item]))
+  const query = data.query
+  const resultCount = data.results?.length ?? 0
   const total = data.total.toLocaleString("en-US")
   const description = t`モーションキャプチャから作った ${total} 種類のポーズをカテゴリやキーワードで探せます。「スタジオ」で3Dスタジオの人物にそのまま当てて、AIイラストの構図に使えます。「タグ」でプロンプトに足せるタグをコピーできます。`
 
@@ -175,8 +177,8 @@ export default function PoseLibraryIndex() {
         <section className="flex flex-col gap-3" aria-live="polite">
           <h2 className="font-semibold text-lg">
             {data.results.length === 0
-              ? t`「${data.query}」に合うポーズはありませんでした`
-              : t`「${data.query}」のポーズ（${data.results.length} 件）`}
+              ? t`「${query}」に合うポーズはありませんでした`
+              : t`「${query}」のポーズ（${resultCount} 件）`}
           </h2>
           {data.results.length > 0 && (
             <PoseCardGrid>
