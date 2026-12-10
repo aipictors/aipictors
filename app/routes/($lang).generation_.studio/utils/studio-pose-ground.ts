@@ -65,14 +65,16 @@ export const measureStudioPoseGround = (pose: Pose): StudioPoseGround => {
 export const studioPoseLowerMax = 0.1
 
 /**
- * 床に立って見えるか（つま先立ちで体が前に倒れた「飛び出す」形や、片足で浮いた形は除く）
+ * 床に立って見えるか（つま先立ちで体が前に倒れた「飛び出す」形や、片足を高く上げて浮いた形は除く）
  * 空中の文章が無い人物（立つ・歩く・走る）に使う
  */
 export const isStudioPoseGrounded = (ground: StudioPoseGround) =>
   ground.gapMin <= studioPoseLowerMax &&
   ground.contactHeel <= 0.1 &&
   (ground.gapMax - ground.gapMin <= 0.12 ||
-    (ground.contactHeel <= 0.08 && ground.offset <= 0.22))
+    (ground.contactHeel <= 0.08 &&
+      ground.offset <= 0.22 &&
+      ground.gapMax - ground.gapMin <= 0.3))
 
 /**
  * 文章（人物の説明タグ・ポーズの説明タグ、人物が 1 人ならシーンの文章）に、空中の動きの言葉があるか。

@@ -112,6 +112,7 @@ describe("足が床に着くポーズ", () => {
     expect(isStudioPoseGrounded(base)).toBe(true)
     expect(isStudioPoseGrounded({ ...base, contactHeel: 0.12 })).toBe(false)
     expect(isStudioPoseGrounded({ ...base, gapMax: 0.3 })).toBe(true)
+    expect(isStudioPoseGrounded({ ...base, gapMax: 0.45 })).toBe(false)
     expect(
       isStudioPoseGrounded({ ...base, gapMax: 0.3, contactHeel: 0.09 }),
     ).toBe(false)
