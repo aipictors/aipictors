@@ -7,6 +7,10 @@ import {
   isAdultDoll,
   toAdultDoll,
 } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+import {
+  appendStudioPromptTags,
+  applyStudioLibraryPose,
+} from "~/routes/($lang).generation_.studio/utils/studio-pose-library-apply"
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import { snapSeatedPerson } from "~/routes/($lang).generation_.studio/utils/studio-seat"
 import type {
@@ -107,6 +111,22 @@ export function StudioPosePanel(props: Props) {
           setPoseId(null)
           props.onApplyPair(id, { swap })
         }}
+        onSelectLibraryPose={(item) => {
+          setPoseId(item.id)
+          props.onClearPair()
+          props.onChange((current) => {
+            const posed = applyStudioLibraryPose(current, item)
+            return item.isSeated
+              ? snapSeatedPerson(posed, props.objects)
+              : posed
+          })
+        }}
+        onAddPoseTags={(tags) =>
+          props.onChange((current) => ({
+            ...current,
+            prompt: appendStudioPromptTags(current.prompt, tags),
+          }))
+        }
       />
       {pairId !== null && (
         <button

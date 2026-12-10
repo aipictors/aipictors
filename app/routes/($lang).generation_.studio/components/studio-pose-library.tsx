@@ -1,6 +1,12 @@
 import { useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
-import { useContext, useState, useSyncExternalStore } from "react"
+import {
+  lazy,
+  Suspense,
+  useContext,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,15 +21,28 @@ import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
 import { userBasicSettingQuery } from "~/routes/($lang)._main._index/components/user-navigation-queries"
 import { StudioPoseThumb } from "~/routes/($lang).generation_.studio/components/studio-pose-thumb"
+import { studioPairPresets } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+import {
+  findStudioPoseTags,
+  formatStudioPoseName,
+  type StudioLibraryPose,
+  type StudioPoseManifest,
+} from "~/routes/($lang).generation_.studio/utils/studio-pose-library-data"
 import {
   type StudioPosePreset,
   studioPosePresets,
   studioR18PosePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
-import { studioPairPresets } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+
+/** ポーズ集（7,000 種）の一覧は開いたときに読む（JS も分ける） */
+const StudioPoseLibraryBrowser = lazy(() =>
+  import(
+    "~/routes/($lang).generation_.studio/components/studio-pose-library-browser"
+  ).then((module) => ({ default: module.StudioPoseLibraryBrowser })),
+)
 
 type Rating = "all" | "r18"
-type Kind = "single" | "pair"
+type Kind = "single" | "pair" | "library"
 
 /** サイトの年齢確認（ヘッダーの切り替え）と同じキー */
 const AGE_CONFIRMED_KEY = "ageConfirmed"
@@ -93,6 +112,10 @@ type Props = {
   /** 選んでいる人物が役 B か（false で役 A） */
   isSwapped: boolean
   onChangeSwapped: (isSwapped: boolean) => void
+  /** ポーズ集（モーションキャプチャの 7,000 種）から選んだ。無ければポーズ集のタブを出さない */
+  onSelectLibraryPose?: (pose: StudioLibraryPose) => void
+  /** 選んだポーズのタグを、その人物のプロンプトに足す */
+  onAddPoseTags?: (tags: string[]) => void
 }
 
 /**
@@ -100,8 +123,12 @@ type Props = {
  * 既定は全年齢。R18 は明示的に切り替えたときだけ出す（未確認なら年齢の確認を挟む）
  */
 export function StudioPoseLibrary(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
   const access = useR18Access()
+  const [libraryPick, setLibraryPick] = useState<{
+    pose: StudioLibraryPose
+    manifest: StudioPoseManifest
+  } | null>(null)
   const [rating, setRating] = useState<Rating>("all")
   const [kind, setKind] = useState<Kind>("single")
   const [isConfirmOpen, setIsConfirmOpen] = useState(false)
@@ -111,6 +138,8 @@ export function StudioPoseLibrary(props: Props) {
       setIsConfirmOpen(true)
       return
     }
+    // ポーズ集はモーションキャプチャ由来の全年齢だけ
+    if (next === "r18" && kind === "library") setKind("single")
     setRating(next)
   }
 
@@ -172,6 +201,18 @@ export function StudioPoseLibrary(props: Props) {
         >
           {t`ふたり`}
         </button>
+        {props.onSelectLibraryPose && rating === "all" && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={kind === "library"}
+            onClick={() => setKind("library")}
+            className={tabClass(kind === "library")}
+            data-testid="studio-pose-kind-library"
+          >
+            {t`ポーズ集 7,000+`}
+          </button>
+        )}
       </div>
       {rating === "r18" && (
         <p className="rounded-md bg-rose-500/10 px-2 py-1 text-[11px] text-rose-700 leading-snug dark:text-rose-300">
@@ -180,7 +221,38 @@ export function StudioPoseLibrary(props: Props) {
             : t`R18 のポーズは成人体型の人形だけに使えます。選ぶと、成人体型の人形に切り替わります`}
         </p>
       )}
-      {kind === "single" ? (
+      {kind === "library" && props.onSelectLibraryPose ? (
+        <Suspense
+          fallback={
+            <p className="text-muted-foreground text-xs">{t`ポーズ集を読み込み中…`}</p>
+          }
+        >
+          <StudioPoseLibraryBrowser
+            selectedId={libraryPick?.pose.id ?? null}
+            onSelect={(pose, manifest) => {
+              setLibraryPick({ pose, manifest })
+              props.onSelectLibraryPose?.(pose)
+            }}
+          />
+          {libraryPick !== null && props.onAddPoseTags && (
+            <LibraryPickTags
+              name={formatStudioPoseName(
+                libraryPick.manifest,
+                libraryPick.pose,
+                i18n.locale,
+              )}
+              tags={findStudioPoseTags(libraryPick.manifest, {
+                categoryIndex: libraryPick.manifest.categories.findIndex(
+                  (item) => item.id === libraryPick.pose.categoryId,
+                ),
+                term: libraryPick.pose.term,
+                mods: libraryPick.pose.mods,
+              })}
+              onAdd={props.onAddPoseTags}
+            />
+          )}
+        </Suspense>
+      ) : kind === "single" ? (
         <div
           className="grid grid-cols-4 gap-1.5"
           data-testid="studio-pose-presets"
@@ -211,42 +283,42 @@ export function StudioPoseLibrary(props: Props) {
         >
           {pairs.map((preset) => (
             <div key={preset.id} className="relative flex">
-            <button
-              type="button"
-              onClick={() => props.onSelectPair(preset.id, props.isSwapped)}
-              className={cn(
-                "flex flex-col items-center gap-0.5 rounded-lg border bg-background p-1 text-[10px] leading-tight transition-colors hover:border-fuchsia-400",
-                props.pairId === preset.id &&
-                  "border-fuchsia-500 bg-fuchsia-500/10",
-              )}
-              data-testid={`studio-pair-${preset.id}`}
-            >
-              <span className="flex aspect-[4/3] w-full overflow-hidden rounded-md bg-muted/60">
-                <StudioPoseThumb pose={preset.a.pose} className="size-full" />
-                <StudioPoseThumb pose={preset.b.pose} className="size-full" />
-              </span>
-              {t(preset.label)}
-              <span
-                className="text-[9px] text-muted-foreground"
-                data-testid={`studio-pair-roles-${preset.id}`}
-              >
-                {props.isSwapped
-                  ? `${t(preset.roles[1])} / ${t(preset.roles[0])}`
-                  : `${t(preset.roles[0])} / ${t(preset.roles[1])}`}
-              </span>
-            </button>
-            {props.pairId === preset.id && (
               <button
                 type="button"
-                onClick={() => props.onChangeSwapped(!props.isSwapped)}
-                title={t`役を入れ替え`}
-                aria-label={t`役を入れ替え`}
-                className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-fuchsia-600 text-white text-xs shadow hover:bg-fuchsia-500"
-                data-testid={`studio-pair-swap-badge-${preset.id}`}
+                onClick={() => props.onSelectPair(preset.id, props.isSwapped)}
+                className={cn(
+                  "flex flex-col items-center gap-0.5 rounded-lg border bg-background p-1 text-[10px] leading-tight transition-colors hover:border-fuchsia-400",
+                  props.pairId === preset.id &&
+                    "border-fuchsia-500 bg-fuchsia-500/10",
+                )}
+                data-testid={`studio-pair-${preset.id}`}
               >
-                ⇄
+                <span className="flex aspect-[4/3] w-full overflow-hidden rounded-md bg-muted/60">
+                  <StudioPoseThumb pose={preset.a.pose} className="size-full" />
+                  <StudioPoseThumb pose={preset.b.pose} className="size-full" />
+                </span>
+                {t(preset.label)}
+                <span
+                  className="text-[9px] text-muted-foreground"
+                  data-testid={`studio-pair-roles-${preset.id}`}
+                >
+                  {props.isSwapped
+                    ? `${t(preset.roles[1])} / ${t(preset.roles[0])}`
+                    : `${t(preset.roles[0])} / ${t(preset.roles[1])}`}
+                </span>
               </button>
-            )}
+              {props.pairId === preset.id && (
+                <button
+                  type="button"
+                  onClick={() => props.onChangeSwapped(!props.isSwapped)}
+                  title={t`役を入れ替え`}
+                  aria-label={t`役を入れ替え`}
+                  className="absolute top-1 right-1 flex size-6 items-center justify-center rounded-full bg-fuchsia-600 text-white text-xs shadow hover:bg-fuchsia-500"
+                  data-testid={`studio-pair-swap-badge-${preset.id}`}
+                >
+                  ⇄
+                </button>
+              )}
             </div>
           ))}
         </div>
@@ -271,7 +343,9 @@ export function StudioPoseLibrary(props: Props) {
               )}
               data-testid={`studio-pair-role-${isSwapped ? "b" : "a"}`}
             >
-              {isSwapped ? t`あとの役（右側の名前）` : t`はじめの役（左側の名前）`}
+              {isSwapped
+                ? t`あとの役（右側の名前）`
+                : t`はじめの役（左側の名前）`}
             </button>
           ))}
         </div>
@@ -279,7 +353,9 @@ export function StudioPoseLibrary(props: Props) {
       <p className="text-[11px] text-muted-foreground leading-snug">
         {kind === "pair"
           ? t`選ぶと 2 人の人物を置いて、姿勢・位置・向きを合わせます（足りなければ人物を足します）`
-          : t`選んでいる人物にポーズを付けます`}
+          : kind === "library"
+            ? t`カテゴリを選ぶか、言葉で探してください。選んでいる人物にポーズを付けます`
+            : t`選んでいる人物にポーズを付けます`}
       </p>
       <AlertDialog open={isConfirmOpen} onOpenChange={setIsConfirmOpen}>
         <AlertDialogContent data-testid="studio-r18-confirm">
@@ -302,6 +378,32 @@ export function StudioPoseLibrary(props: Props) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
+  )
+}
+
+/** 選んだポーズの名前とタグ（プロンプトに足すボタン） */
+function LibraryPickTags(props: {
+  name: string
+  tags: string[]
+  onAdd: (tags: string[]) => void
+}) {
+  const { t } = useLingui()
+  return (
+    <div
+      className="flex flex-col gap-1 rounded-md border bg-muted/40 p-2 text-[11px]"
+      data-testid="studio-pose-library-pick"
+    >
+      <span className="font-semibold">{props.name}</span>
+      <span className="text-muted-foreground">{props.tags.join(", ")}</span>
+      <button
+        type="button"
+        onClick={() => props.onAdd(props.tags)}
+        className="h-7 self-start rounded-md border bg-background px-2 text-[11px] hover:bg-muted"
+        data-testid="studio-pose-library-add-tags"
+      >
+        {t`タグをプロンプトに足す`}
+      </button>
     </div>
   )
 }

@@ -4113,6 +4113,10 @@ msgstr "Normale Generierung"
 msgid "詳しく（関節・向き・大きさ・生成への反映方法）"
 msgstr "Details (Gelenke, Ausrichtung, Größe und Anwendung auf die Generierung)"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "タグをプロンプトに足す"
+msgstr "Tags zum Prompt hinzufügen"
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
 msgid "画像生成はメンテナンス中です"
@@ -5436,6 +5440,10 @@ msgstr "Zu {nextName} wechseln"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "FLUXモデルはControlNetを使用できません。"
 msgstr "FLUX-Modelle können ControlNet nicht verwenden."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズ集を読み込めませんでした。時間をおいて開き直してください"
+msgstr "Die Pose-Bibliothek konnte nicht geladen werden. Bitte später erneut öffnen."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "選んだタグやクリエイターの新しい作品が、ホームに届きます。"
@@ -9225,6 +9233,10 @@ msgstr "Bild hierher ziehen oder antippen"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "Gebühr (10 %)"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "カテゴリを選ぶか、言葉で探してください。選んでいる人物にポーズを付けます"
+msgstr "Wähle eine Kategorie oder suche mit Wörtern. Die Pose wird der ausgewählten Person zugewiesen."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "性別"
@@ -19384,6 +19396,11 @@ msgstr "Alle"
 msgid "{sectionTitle} の章を読む"
 msgstr "{sectionTitle} lesen"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズ集を読み込み中…"
+msgstr "Pose-Bibliothek wird geladen…"
+
 #: app/components/images-preview.tsx
 msgid "ボタンを隠す（画像を押すと戻ります）"
 msgstr "Schaltflächen ausblenden (tippe auf das Bild, um sie wieder anzuzeigen)"
@@ -24660,6 +24677,10 @@ msgctxt "meta"
 msgid "{date}の毎日のお題と、お題に沿って投稿されたAIイラストの一覧です。Aipictorsでは毎日0時にお題が変わります。"
 msgstr "Die Tagesthemen im {date} und die dazu geposteten KI-Illustrationen. Auf Aipictors wechselt das Thema jeden Tag um Mitternacht (JST)."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズのカテゴリ"
+msgstr "Pose-Kategorien"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
 msgstr "Einstellungen öffnen"
@@ -28544,6 +28565,7 @@ msgid "参加お題"
 msgstr "Teilnahme-Thema"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
 msgstr "Namensnennung"
 
@@ -31596,6 +31618,11 @@ msgstr "Zurück zu den Einstellungen"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #~ msgid "{0}件のR18 AIイラスト"
 #~ msgstr "{0} R18 KI-Illustrationen"
+
+#. placeholder {0}: manifest.total.toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "モーションキャプチャから作った {0} 種のポーズです。選んだあとも部位を曲げて直せます"
+msgstr "{0} Posen aus Motion-Capture. Nach der Auswahl kannst du Körperteile weiter anpassen."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
@@ -38403,6 +38430,7 @@ msgstr "Das Speichern der FANZA-Verkaufsseite ist fehlgeschlagen. Das Werk wurde
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
 msgstr "Nicht gefunden"
@@ -39439,7 +39467,9 @@ msgid "戻す（Ctrl+Z）"
 msgstr "Rückgängig (Strg+Z)"
 
 #. placeholder {0}: items.length
+#. placeholder {0}: results.length
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "{0} 件"
 msgstr "{0} Einträge"
 
@@ -44703,6 +44733,10 @@ msgstr "Sticker-Platz"
 msgid "保存日"
 msgstr "Speicherdatum"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズ集 7,000+"
+msgstr "Bibliothek 7.000+"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "伸ばす"
 msgstr "Strecken"
@@ -48612,6 +48646,10 @@ msgstr "Alle Reservierungen stornieren"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "このまま生成する"
 msgstr "Trotzdem generieren"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズを探す（例: 座る 腕組み、jump、ダンス）"
+msgstr "Posen suchen (z. B. sitzen verschränkte Arme, jump, Tanz)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ログインしなくても作品を見られる"

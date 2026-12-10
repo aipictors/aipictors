@@ -4113,6 +4113,10 @@ msgstr "การสร้างทั่วไป"
 msgid "詳しく（関節・向き・大きさ・生成への反映方法）"
 msgstr "รายละเอียด (ข้อต่อ ทิศทาง ขนาด และวิธีนำไปใช้กับการสร้าง)"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "タグをプロンプトに足す"
+msgstr "เพิ่มแท็กในพรอมต์"
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
 msgid "画像生成はメンテナンス中です"
@@ -5436,6 +5440,10 @@ msgstr "เปลี่ยนเป็น {nextName}"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "FLUXモデルはControlNetを使用できません。"
 msgstr "โมเดล FLUX ไม่สามารถใช้ ControlNet ได้"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズ集を読み込めませんでした。時間をおいて開き直してください"
+msgstr "โหลดคลังท่าทางไม่ได้ โปรดลองเปิดใหม่ภายหลัง"
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "選んだタグやクリエイターの新しい作品が、ホームに届きます。"
@@ -9226,6 +9234,10 @@ msgstr "วางรูปภาพที่นี่ หรือแตะเ�
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "ค่าธรรมเนียม (10%)"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "カテゴリを選ぶか、言葉で探してください。選んでいる人物にポーズを付けます"
+msgstr "เลือกหมวดหมู่หรือค้นหาด้วยคำ ท่าทางจะใช้กับบุคคลที่เลือกอยู่"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "性別"
@@ -19386,6 +19398,11 @@ msgstr "ทุกคน"
 msgid "{sectionTitle} の章を読む"
 msgstr "อ่านบท {sectionTitle}"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズ集を読み込み中…"
+msgstr "กำลังโหลดคลังท่าทาง…"
+
 #: app/components/images-preview.tsx
 msgid "ボタンを隠す（画像を押すと戻ります）"
 msgstr "ซ่อนปุ่ม (แตะที่รูปภาพเพื่อแสดงอีกครั้ง)"
@@ -24662,6 +24679,10 @@ msgctxt "meta"
 msgid "{date}の毎日のお題と、お題に沿って投稿されたAIイラストの一覧です。Aipictorsでは毎日0時にお題が変わります。"
 msgstr "หัวข้อประจำวันของ {date} และภาพประกอบ AI ที่โพสต์ตามหัวข้อ บน Aipictors หัวข้อจะเปลี่ยนทุกวันตอนเที่ยงคืน (JST)"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズのカテゴリ"
+msgstr "หมวดหมู่ท่าทาง"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
 msgstr "ดูการตั้งค่า"
@@ -28546,6 +28567,7 @@ msgid "参加お題"
 msgstr "หัวข้อที่เข้าร่วม"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
 msgstr "แหล่งที่มา"
 
@@ -31598,6 +31620,11 @@ msgstr "กลับไปที่การตั้งค่า"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #~ msgid "{0}件のR18 AIイラスト"
 #~ msgstr "ภาพวาด AI R18 จำนวน {0} ชิ้น"
+
+#. placeholder {0}: manifest.total.toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "モーションキャプチャから作った {0} 種のポーズです。選んだあとも部位を曲げて直せます"
+msgstr "ท่าทาง {0} แบบที่สร้างจากโมชันแคปเจอร์ เลือกแล้วยังงอส่วนต่าง ๆ ปรับได้"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
@@ -38405,6 +38432,7 @@ msgstr "บันทึกหน้าขายของ FANZA ไม่สำ�
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
 msgstr "ไม่พบข้อมูล"
@@ -39441,7 +39469,9 @@ msgid "戻す（Ctrl+Z）"
 msgstr "เลิกทำ (Ctrl+Z)"
 
 #. placeholder {0}: items.length
+#. placeholder {0}: results.length
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "{0} 件"
 msgstr "{0} รายการ"
 
@@ -44705,6 +44735,10 @@ msgstr "ลานสติกเกอร์"
 msgid "保存日"
 msgstr "วันที่บันทึก"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズ集 7,000+"
+msgstr "คลังท่าทาง 7,000+"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "伸ばす"
 msgstr "เหยียด"
@@ -48614,6 +48648,10 @@ msgstr "ยกเลิกการจองทั้งหมด"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "このまま生成する"
 msgstr "สร้างต่อไป"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズを探す（例: 座る 腕組み、jump、ダンス）"
+msgstr "ค้นหาท่าทาง (เช่น sitting crossed arms, jump, dance)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ログインしなくても作品を見られる"

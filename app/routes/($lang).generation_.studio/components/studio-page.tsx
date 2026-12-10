@@ -283,6 +283,7 @@ import {
   type StudioComposeBlueprint,
   studioComposeBlueprintKey,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose"
+import { resolveComposeLibraryPoses } from "~/routes/($lang).generation_.studio/utils/studio-compose-poses"
 import {
   loadCurrentStudioScene,
   saveCurrentStudioScene,
@@ -2092,14 +2093,19 @@ function StudioWorkspace() {
   /** 設計図からシーンを作る（追加の素材が入っていれば、先にそのカテゴリの一覧を読む） */
   const buildComposedScene = useCallback(
     async (blueprint: StudioComposeBlueprint) => {
-      await loadStudioLibraryForIds(
-        (blueprint.objects ?? []).map((item) => item.id),
-      )
+      // 物の一覧と、ポーズ集から選ぶポーズ（説明タグに合うもの。読めなければプリセットのまま）を並べて読む
+      const [, libraryPoses] = await Promise.all([
+        loadStudioLibraryForIds(
+          (blueprint.objects ?? []).map((item) => item.id),
+        ),
+        resolveComposeLibraryPoses(blueprint).catch(() => ({})),
+      ])
       return createSceneFromBlueprint({
         blueprint,
         translate,
         aspect,
         locale: i18n.locale,
+        libraryPoses,
       }).scene
     },
     [translate, aspect, i18n.locale],

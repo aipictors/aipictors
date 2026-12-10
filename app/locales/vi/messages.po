@@ -4113,6 +4113,10 @@ msgstr "Tạo bình thường"
 msgid "詳しく（関節・向き・大きさ・生成への反映方法）"
 msgstr "Chi tiết (Khớp, hướng, kích thước, cách áp dụng vào ảnh)"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "タグをプロンプトに足す"
+msgstr "Thêm thẻ vào prompt"
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
 msgid "画像生成はメンテナンス中です"
@@ -5436,6 +5440,10 @@ msgstr "Đổi sang {nextName}"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "FLUXモデルはControlNetを使用できません。"
 msgstr "Mô hình FLUX không thể sử dụng ControlNet."
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズ集を読み込めませんでした。時間をおいて開き直してください"
+msgstr "Không tải được thư viện tư thế. Vui lòng mở lại sau."
 
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "選んだタグやクリエイターの新しい作品が、ホームに届きます。"
@@ -9226,6 +9234,10 @@ msgstr "Thả ảnh vào đây hoặc chạm để chọn"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "Phí (10%)"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "カテゴリを選ぶか、言葉で探してください。選んでいる人物にポーズを付けます"
+msgstr "Chọn danh mục hoặc tìm bằng từ khóa. Tư thế sẽ áp dụng cho nhân vật đang chọn."
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "性別"
@@ -19386,6 +19398,11 @@ msgstr "Mọi người"
 msgid "{sectionTitle} の章を読む"
 msgstr "Đọc phần {sectionTitle}"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズ集を読み込み中…"
+msgstr "Đang tải thư viện tư thế…"
+
 #: app/components/images-preview.tsx
 msgid "ボタンを隠す（画像を押すと戻ります）"
 msgstr "Ẩn nút (nhấn vào hình ảnh để hiển thị lại)"
@@ -24661,6 +24678,10 @@ msgctxt "meta"
 msgid "{date}の毎日のお題と、お題に沿って投稿されたAIイラストの一覧です。Aipictorsでは毎日0時にお題が変わります。"
 msgstr "Các chủ đề ngày của {date} và tranh minh họa AI được đăng theo từng chủ đề. Trên Aipictors, chủ đề đổi mỗi ngày lúc 0 giờ (JST)."
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズのカテゴリ"
+msgstr "Danh mục tư thế"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "設定を見る"
 msgstr "Xem cài đặt"
@@ -28545,6 +28566,7 @@ msgid "参加お題"
 msgstr "Chủ đề tham gia"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
 msgstr "Nguồn"
 
@@ -31597,6 +31619,11 @@ msgstr "Quay lại cài đặt"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #~ msgid "{0}件のR18 AIイラスト"
 #~ msgstr "{0} hình ảnh AI R18"
+
+#. placeholder {0}: manifest.total.toLocaleString()
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "モーションキャプチャから作った {0} 種のポーズです。選んだあとも部位を曲げて直せます"
+msgstr "{0} tư thế tạo từ motion capture. Sau khi chọn vẫn có thể uốn các bộ phận."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
@@ -38404,6 +38431,7 @@ msgstr "Lưu trang bán hàng FANZA thất bại. Tác phẩm đã được lưu
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
 msgstr "Không tìm thấy"
@@ -39440,7 +39468,9 @@ msgid "戻す（Ctrl+Z）"
 msgstr "Hoàn tác (Ctrl+Z)"
 
 #. placeholder {0}: items.length
+#. placeholder {0}: results.length
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "{0} 件"
 msgstr "{0} mục"
 
@@ -44704,6 +44734,10 @@ msgstr "Quảng trường sticker"
 msgid "保存日"
 msgstr "Ngày lưu"
 
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "ポーズ集 7,000+"
+msgstr "Thư viện 7.000+"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "伸ばす"
 msgstr "Duỗi"
@@ -48613,6 +48647,10 @@ msgstr "Hủy tất cả đặt trước"
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "このまま生成する"
 msgstr "Vẫn tạo"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
+msgid "ポーズを探す（例: 座る 腕組み、jump、ダンス）"
+msgstr "Tìm tư thế (vd: sitting crossed arms, jump, dance)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ログインしなくても作品を見られる"

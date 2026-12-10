@@ -17,11 +17,14 @@ import {
   mirrorPose,
   type PoseJoint,
 } from "~/routes/($lang).generation._index/utils/scene-3d"
+import { StudioBodyMap } from "~/routes/($lang).generation_.studio/components/studio-body-map"
 import {
   StudioBodyPanel,
   StudioHandsPanel,
 } from "~/routes/($lang).generation_.studio/components/studio-doll-panel"
 import { StudioExpressionIcon } from "~/routes/($lang).generation_.studio/components/studio-expression-icon"
+import { StudioHandEditor } from "~/routes/($lang).generation_.studio/components/studio-hand-editor"
+import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
 import { studioCharacterModels } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import {
   findExpressionWord,
@@ -43,13 +46,14 @@ import {
   type StudioToePose,
   type StudioWristRotation,
 } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
-import { StudioHandEditor } from "~/routes/($lang).generation_.studio/components/studio-hand-editor"
-import { StudioBodyMap } from "~/routes/($lang).generation_.studio/components/studio-body-map"
-import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
 import {
   isAdultDoll,
   toAdultDoll,
 } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+import {
+  appendStudioPromptTags,
+  applyStudioLibraryPose,
+} from "~/routes/($lang).generation_.studio/utils/studio-pose-library-apply"
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import { snapSeatedPerson } from "~/routes/($lang).generation_.studio/utils/studio-seat"
 import {
@@ -297,7 +301,9 @@ export function StudioPersonPanel(props: Props) {
                   : posed
               }
               // R18 のポーズは大人の体型の人形だけ（そうでなければ切り替える）
-              const adult = isAdultDoll(current) ? current : toAdultDoll(current)
+              const adult = isAdultDoll(current)
+                ? current
+                : toAdultDoll(current)
               if (adult !== current) toast(t`成人体型の人形に切り替えました`)
               return applyPosePreset(adult, preset.id)
             })
@@ -312,6 +318,22 @@ export function StudioPersonPanel(props: Props) {
             setPoseId(null)
             props.onApplyPair(id, { swap })
           }}
+          onSelectLibraryPose={(item) => {
+            setPoseId(item.id)
+            props.onClearPair()
+            props.onChange((current) => {
+              const posed = applyStudioLibraryPose(current, item)
+              return item.isSeated
+                ? snapSeatedPerson(posed, props.objects)
+                : posed
+            })
+          }}
+          onAddPoseTags={(tags) =>
+            props.onChange((current) => ({
+              ...current,
+              prompt: appendStudioPromptTags(current.prompt, tags),
+            }))
+          }
         />
         {pairId !== null && (
           <button

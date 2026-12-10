@@ -12,6 +12,8 @@ import {
   createStandardBody,
   studioDollHeights,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import { applyStudioLibraryPose } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-apply"
+import type { StudioLibraryPose } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-data"
 import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
@@ -73,6 +75,8 @@ export type StudioComposeBlueprint = {
     lift: number
     sitOn: number
     tags: string
+    /** ポーズの説明タグ（ポーズ集から一番合うポーズを選ぶ。前の設計図には無い） */
+    poseTags?: string
   }[]
   camera: {
     angle: StudioComposeAngle
@@ -241,6 +245,25 @@ const upperBodyPoses = new Set([
   "stretch",
   "selfie",
 ])
+
+export type StudioComposeLibraryPose = Pick<
+  StudioLibraryPose,
+  "id" | "pose" | "liftY" | "isFist" | "isSeated" | "isLying" | "isFloor"
+>
+
+/**
+ * ポーズ集のポーズが、プリセットのポーズと同じ形（椅子に座る・床・寝る・立つ・ジャンプ）か
+ */
+export const isComposeLibraryPoseFit = (
+  poseId: string,
+  item: Pick<StudioLibraryPose, "liftY" | "isSeated" | "isLying" | "isFloor">,
+) => {
+  if (seatedPoses.has(poseId)) return item.isSeated
+  if (lyingPoses.has(poseId)) return item.isLying
+  if (floorPoses.has(poseId)) return item.isFloor && !item.isLying
+  if (item.isSeated || item.isLying || item.isFloor) return false
+  return poseId === "jump" ? item.liftY > 0 : item.liftY === 0
+}
 
 /** 座る家具の前に置く机・テーブル */
 const tableIds = new Set(["desk", "table-round", "side-table"])
@@ -544,6 +567,8 @@ export const createSceneFromBlueprint = (props: {
   aspect: number
   /** 追加の素材の名前の言語（ja 以外は英語） */
   locale?: string
+  /** 人物の番号 → ポーズ集から選んだポーズ（studio-compose-poses の resolveComposeLibraryPoses） */
+  libraryPoses?: Record<number, StudioComposeLibraryPose>
 }): StudioComposeResult => {
   const { blueprint, translate } = props
   const locale = props.locale ?? "ja"
@@ -668,6 +693,16 @@ export const createSceneFromBlueprint = (props: {
       yaw: round(normalizeAngle(item.facing ?? 0)),
     })
     person = applyPosePreset(person, poseId)
+    // ポーズ集のポーズ（説明タグに合うもの）。座る・寝るなどの形がプリセットと同じときだけ（座面・ベッドの合わせはそのまま効く）
+    const libraryPose = props.libraryPoses?.[index]
+    if (
+      libraryPose !== undefined &&
+      !(isUpper && seatLayer !== null) &&
+      isComposeLibraryPoseFit(poseId, libraryPose)
+    ) {
+      person = applyStudioLibraryPose(person, libraryPose)
+      notes.push(`person ${index + 1}: ${poseId} → library ${libraryPose.id}`)
+    }
     // 男性の人形は、言葉に男性と書いていなければ足す（女性向けのモデルだと女性になりやすい）
     const tags = (item.tags ?? "").slice(0, 300)
     const prompt =
