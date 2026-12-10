@@ -45,7 +45,7 @@ describe("スタジオの ?pose=", () => {
       people[0].kind === "person" && people[0].pose.leftUpperArm.roll,
     ).toBe(80)
     // 2 人目はそのまま
-    expect(people[1]).toBe(scene.layers[1])
+    expect(people[1] === scene.layers[1]).toBe(true)
     expect(next.selectedId).toBe(scene.layers[0].id)
   })
 
