@@ -386,6 +386,10 @@ const orientSeat = (props: {
 const isDollId = (id: string): id is StudioDollCharacterId =>
   id in studioDollHeights
 
+/** 説明タグの「振り返る」（英語） */
+const lookBackPattern =
+  /look(?:ing)? back|over (?:the |her |his |their )?shoulder|turn(?:ing|ed)? (?:her |his |their )?(?:head |body )?(?:back|around)|glanc\w* back/i
+
 /** 部屋のテンプレートの壁の内側に収める範囲 */
 const roomBounds = { minX: -2.4, maxX: 2.4, minZ: -2.0, maxZ: 1.8 }
 
@@ -760,6 +764,14 @@ export const createSceneFromBlueprint = (props: {
         : null
     const isSeat = seat !== null && findStudioSeatSpec(seat.objectId) !== null
     let poseId = studioComposePoseNotes[item.pose] ? item.pose : "stand"
+    // 「振り返る」が説明タグ・外見のタグにあるのに立つ・座るポーズなら、振り返るポーズにする（顔をカメラへ向ける処理が効く）
+    if (
+      (poseId === "stand" || poseId === "chair" || poseId === "walk") &&
+      lookBackPattern.test(`${item.tags ?? ""} ${item.poseTags ?? ""}`)
+    ) {
+      notes.push(`person ${index + 1}: ${poseId} → look-back (tags)`)
+      poseId = "look-back"
+    }
     // 座る家具があるのに立ちポーズ・床のポーズなら座るポーズにする（寝ころぶはそのまま）。
     // 上半身のポーズ（振り返る・手を振るなど）は腕・上体をそのままにして脚だけ座らせる
     const isUpper = upperBodyPoses.has(poseId)
@@ -1312,6 +1324,44 @@ export const createSceneFromBlueprint = (props: {
   ) {
     notes.push(`${shot} → ${shotOrder[index]} (mentioned object out of frame)`)
     shot = shotOrder[index]
+    nextCamera = buildCamera(shot)
+  }
+  // それでも入らない物（画角を広げる上限に当たった）は、人物のほうへ 3 割ずつ寄せて撮り直す
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const outside = mentioned.filter(
+      (layer) => !isStudioObjectInFrame(nextCamera, aspect, layer, tallest),
+    )
+    let moved = false
+    for (const layer of outside) {
+      if (!isPullableObject(layer, objectLayers, seatUsers, people)) continue
+      const position = layer.transform.position
+      let nearest = people[0]
+      let nearestDistance = Number.POSITIVE_INFINITY
+      for (const person of people) {
+        const distance = Math.hypot(
+          position.x - person.transform.position.x,
+          position.z - person.transform.position.z,
+        )
+        if (distance < nearestDistance) {
+          nearest = person
+          nearestDistance = distance
+        }
+      }
+      const box = findObjectBox(layer)
+      const floor = 0.7 + Math.max(box.halfX, box.halfZ) * 0.5
+      if (nearestDistance <= floor) continue
+      const target = Math.max(floor, nearestDistance * 0.7)
+      const ratio = target / nearestDistance
+      const origin = nearest.transform.position
+      layer.transform.position = {
+        ...position,
+        x: round(origin.x + (position.x - origin.x) * ratio),
+        z: round(origin.z + (position.z - origin.z) * ratio),
+      }
+      notes.push(`${layer.objectId} pulled closer (out of frame)`)
+      moved = true
+    }
+    if (!moved) break
     nextCamera = buildCamera(shot)
   }
   return {

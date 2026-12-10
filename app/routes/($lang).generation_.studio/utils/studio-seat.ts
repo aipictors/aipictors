@@ -44,6 +44,8 @@ export const studioSeatSpecs: Record<string, StudioSeatSpec> = {
   },
   sofa: { seatY: 0.45, backZ: -0.22, frontZ: 0.4, halfX: 0.95, minZ: -0.4 },
   bed: { seatY: 0.44, backZ: null, frontZ: 0.96, halfX: 0.5, minZ: -0.78 },
+  // ブランコ（座板 1 枚。フレームの奥行きではなく座板の位置で座る）
+  "town/swing": { seatY: 0.48, backZ: null, frontZ: 0.1, halfX: 0.25, minZ: -0.1 },
   "bed-double": {
     seatY: 0.46,
     backZ: null,
