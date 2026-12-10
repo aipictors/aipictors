@@ -1,13 +1,15 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { getJpyRates } from "~/lib/server/jpy-rates.server"
 import {
+  isLocalPricingCountry,
   toApproxCurrency,
   toApproxCurrencyCode,
 } from "~/utils/approx-local-price"
 
 /**
  * 料金の目安に使う通貨（見ている人の国の通貨）と 1 円あたりのレート
- * GET /api/approx-currency → { country, currency, rate, isLive }
+ * GET /api/approx-currency → { country, currency, rate, isLive, isLocal }
+ * isLocal: 料金を円を出さずに現地通貨だけで見せる国（Adaptive Pricing の対象で、その通貨のレートがある）
  *
  * ページの HTML は国に関係なく全世界の拠点で共有してキャッシュしている（edge-page-cache）ので、
  * 国ごとの通貨は HTML に入れず、画面からこれを呼んで出す（use-approx-price-text）。
@@ -44,6 +46,7 @@ export async function loader(props: LoaderFunctionArgs) {
       currency: approx.currency,
       rate: approx.rate,
       isLive: rates?.[approx.currency] !== undefined,
+      isLocal: isLocalPricingCountry(country) && approx.currency === currency,
     }),
     {
       headers: {

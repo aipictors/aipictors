@@ -3,7 +3,10 @@ import { CheckIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { TrialTerms } from "~/components/trial-terms"
 import { Button } from "~/components/ui/button"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
@@ -38,8 +41,12 @@ type Props = {
 export function PlusUpsellCard(props: Props) {
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const lite = getPlanSpec("LITE")
   const litePrice = toMoneyNumberText(lite.price)
+  const liteLocalPrice = lp.price(lite.price)
+  const firstMonthLocalPrice = lp.price(toFirstMonthPrice(lite.price))
   const firstMonthPrice = toMoneyNumberText(toFirstMonthPrice(lite.price))
   // 英語の文だけにある円とドルの目安（日本語の文では空）
   const usd =
@@ -115,9 +122,13 @@ export function PlusUpsellCard(props: Props) {
       </ul>
       {isTrial && <TrialTerms isGuest={liteOffer.isGuest} />}
       <p className={cn("text-muted-foreground text-xs", isTrial && "hidden")}>
-        {isFirstMonthOffer
-          ? tl`ライトは初月¥${firstMonthPrice}、2か月目から¥${litePrice}/月。いつでも解約できます${usd}`
-          : tl`ライトは¥${litePrice}/月。いつでも解約できます${usd}`}
+        {lp.isLocalOnly
+          ? isFirstMonthOffer
+            ? tl`ライトは初月${firstMonthLocalPrice}、2か月目から${liteLocalPrice}/月。いつでも解約できます`
+            : tl`ライトは${liteLocalPrice}/月。いつでも解約できます`
+          : isFirstMonthOffer
+            ? tl`ライトは初月¥${firstMonthPrice}、2か月目から¥${litePrice}/月。いつでも解約できます${usd}`
+            : tl`ライトは¥${litePrice}/月。いつでも解約できます${usd}`}
       </p>
       {isCreateLead && (
         <Button

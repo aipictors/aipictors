@@ -2,9 +2,11 @@ import { describe, expect, test } from "bun:test"
 import { parseJpyRates } from "~/lib/server/jpy-rates.server"
 import {
   FALLBACK_RATES_PER_JPY,
+  isLocalPricingCountry,
   toApproxCurrency,
   toApproxCurrencyCode,
   toApproxPriceText,
+  toLocalPriceText,
 } from "~/utils/approx-local-price"
 
 describe("toApproxCurrencyCode", () => {
@@ -92,5 +94,33 @@ describe("parseJpyRates", () => {
       parseJpyRates({ result: "success", base_code: "USD", rates: { EUR: 1 } }),
     ).toBeNull()
     expect(parseJpyRates(null)).toBeNull()
+  })
+})
+
+describe("isLocalPricingCountry", () => {
+  test("Adaptive Pricing の対象の国は現地通貨だけで見せる", () => {
+    expect(isLocalPricingCountry("DE")).toBe(true)
+    expect(isLocalPricingCountry("kr")).toBe(true)
+    expect(isLocalPricingCountry("US")).toBe(true)
+    expect(isLocalPricingCountry("GB")).toBe(true)
+  })
+
+  test("日本・対象外・わからない国は円のまま", () => {
+    expect(isLocalPricingCountry("JP")).toBe(false)
+    expect(isLocalPricingCountry("NG")).toBe(false)
+    expect(isLocalPricingCountry("XX")).toBe(false)
+    expect(isLocalPricingCountry(null)).toBe(false)
+  })
+})
+
+describe("toLocalPriceText", () => {
+  test("記号つきの金額だけ（about・≈ を付けない）", () => {
+    const eur = { currency: "EUR", rate: 0.006 }
+    expect(toLocalPriceText(480, eur, "en")).toBe("€2.9")
+    expect(toLocalPriceText(480, eur, "de")).toBe("2,9\u00a0€")
+    expect(toLocalPriceText(0, eur, "en")).toBe("€0")
+    expect(toLocalPriceText(480, { currency: "KRW", rate: 9.2 }, "ko")).toBe(
+      "₩4,400",
+    )
   })
 })

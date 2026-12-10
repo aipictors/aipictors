@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { BrushIcon, CheckIcon, HeartIcon, ImageUpIcon } from "lucide-react"
 import { useState } from "react"
 import { Button } from "~/components/ui/button"
+import { useLocalPrice } from "~/hooks/use-approx-price-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { planCtaClassName } from "~/routes/($lang)._main.plus._index/components/pass-plan-description"
@@ -21,6 +22,8 @@ type PersonaId = "create" | "post" | "fan"
  */
 export function PlusPersonaBenefits() {
   const { t: tl, i18n } = useLingui()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const [persona, setPersona] = useState<PersonaId>("create")
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
@@ -98,6 +101,7 @@ export function PlusPersonaBenefits() {
   const plan = getPlanSpec(current.recommended)
   // 1 か月を 30 日として 1 日あたりの目安
   const perDay = Math.round(plan.price / 30)
+  const perDayPrice = lp.price(plan.price / 30)
   const planName = i18n.locale === DEFAULT_LOCALE ? plan.name : plan.enName
 
   return (
@@ -160,13 +164,15 @@ export function PlusPersonaBenefits() {
           </p>
           <p className="font-extrabold text-xl">{planName}</p>
           <p className="mt-1 font-bold text-2xl tabular-nums">
-            {`¥${toMoneyNumberText(plan.price)}`}
+            {lp.price(plan.price)}
             <span className="font-normal text-muted-foreground text-xs">
               {tl`/月`}
             </span>
           </p>
           <p className="text-muted-foreground text-xs">
-            {tl`1日あたり約${perDay}円`}
+            {lp.isLocalOnly
+              ? tl`1日あたり約${perDayPrice}`
+              : tl`1日あたり約${perDay}円`}
           </p>
           <Button
             asChild

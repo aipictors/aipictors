@@ -4,7 +4,10 @@ import { useEffect, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { TrialTerms } from "~/components/trial-terms"
 import { Button } from "~/components/ui/button"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
@@ -39,6 +42,8 @@ const PLANS: PaidPlan[] = ["LITE", "STANDARD", "PREMIUM"]
 export function PlusStickyCta(props: Props) {
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const liteOffer = useLiteOffer()
   // お試しの対象の人には、最初からライト（7 日間無料）を選んでおく。それ以外はおすすめのスタンダード
@@ -80,11 +85,20 @@ export function PlusStickyCta(props: Props) {
   const usd = isDefaultLocale
     ? ""
     : toApproxText(isYearly ? spec.yearlyPrice : spec.price, i18n.locale)
-  const priceText = isYearly
-    ? tl`¥${yearlyPrice}/年（税込）${usd}・解約すると更新日まで使えます`
-    : isFirstMonthOffer
-      ? tl`初月¥${firstMonthPrice}・2か月目から¥${price}/月${usd}・いつでも解約OK`
-      : tl`¥${price}/月（税込）${usd}・いつでも解約OK`
+  const localYearlyPrice = lp.price(spec.yearlyPrice)
+  const localPrice = lp.price(spec.price)
+  const localFirstMonthPrice = lp.price(toFirstMonthPrice(spec.price))
+  const priceText = lp.isLocalOnly
+    ? isYearly
+      ? tl`${localYearlyPrice}/年・解約すると更新日まで使えます`
+      : isFirstMonthOffer
+        ? tl`初月${localFirstMonthPrice}・2か月目から${localPrice}/月・いつでも解約OK`
+        : tl`${localPrice}/月・いつでも解約OK`
+    : isYearly
+      ? tl`¥${yearlyPrice}/年（税込）${usd}・解約すると更新日まで使えます`
+      : isFirstMonthOffer
+        ? tl`初月¥${firstMonthPrice}・2か月目から¥${price}/月${usd}・いつでも解約OK`
+        : tl`¥${price}/月（税込）${usd}・いつでも解約OK`
 
   const buttonClassName =
     "h-11 min-w-[6.5rem] shrink-0 rounded-xl bg-gradient-to-r from-violet-600 to-sky-500 px-4 font-bold text-white shadow-lg shadow-violet-500/25 active:scale-[0.98] dark:text-white"

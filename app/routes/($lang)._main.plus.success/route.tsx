@@ -17,7 +17,10 @@ import { useContext, useEffect, useState } from "react"
 import { InviteLinkRow } from "~/components/invite-link-row"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { clearTrialStatusCache } from "~/hooks/use-lite-offer"
 import { useLocale } from "~/hooks/use-locale"
 import { viewerPlusStatusQuery } from "~/hooks/use-plus-status"
@@ -49,6 +52,9 @@ export default function PlusSuccess() {
 
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const trialMonthlyPrice = lp.price(480)
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const locale = useLocale()
   const { intlLocale } = getLocaleConfig(locale)
@@ -237,7 +243,9 @@ export default function PlusSuccess() {
                   {tl`その後の料金`}
                 </dt>
                 <dd className="font-bold">
-                  {tl`${date} から ¥480/月（税込）${usd}`}
+                  {lp.isLocalOnly
+                    ? tl`${date} から ${trialMonthlyPrice}/月`
+                    : tl`${date} から ¥480/月（税込）${usd}`}
                 </dd>
               </div>
             </dl>

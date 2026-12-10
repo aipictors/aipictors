@@ -1,7 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, ChevronDownIcon, MinusIcon } from "lucide-react"
 import { useState } from "react"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
@@ -31,6 +34,8 @@ const MOBILE_ROWS = 10
 export function PlusComparisonTable() {
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // スマホでは 4 プランを横に並べると読めないので、無料と選んだプランの 2 つを並べる
@@ -41,8 +46,11 @@ export function PlusComparisonTable() {
 
   const rows: Row[] = [
     {
-      label: tl({ message: `月額（税込）`, context: "Monthly price" }),
+      label: lp.isLocalOnly
+        ? tl({ message: "月額", context: "Monthly price" })
+        : tl({ message: `月額（税込）`, context: "Monthly price" }),
       value: (spec) => {
+        if (lp.isLocalOnly) return lp.price(spec.price)
         const price = toMoneyNumberText(spec.price)
         if (spec.price <= 0) return `¥${price}`
         const usd = isDefaultLocale ? "" : toApproxText(spec.price, i18n.locale)
@@ -51,10 +59,15 @@ export function PlusComparisonTable() {
     },
     {
       label: tl`年払い（1か月あたり）`,
-      value: (spec) =>
-        spec.yearlyPrice > 0
-          ? tl`¥${toMoneyNumberText(Math.round(spec.yearlyPrice / 12))}（年¥${toMoneyNumberText(spec.yearlyPrice)}）`
-          : "—",
+      value: (spec) => {
+        if (spec.yearlyPrice <= 0) return "—"
+        if (lp.isLocalOnly) {
+          const perMonth = lp.price(Math.round(spec.yearlyPrice / 12))
+          const yearTotal = lp.price(spec.yearlyPrice)
+          return tl`${perMonth}（年${yearTotal}）`
+        }
+        return tl`¥${toMoneyNumberText(Math.round(spec.yearlyPrice / 12))}（年¥${toMoneyNumberText(spec.yearlyPrice)}）`
+      },
     },
     {
       label: tl`生成画像の保存期間`,

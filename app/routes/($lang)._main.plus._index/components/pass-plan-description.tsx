@@ -11,7 +11,10 @@ import { useEffect, useState } from "react"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { TrialTerms } from "~/components/trial-terms"
 import { Button } from "~/components/ui/button"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
@@ -71,6 +74,8 @@ export const planCtaClassName =
 export function PassPlanDescription(props: Props) {
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国（Adaptive Pricing の対象）では円を出さない（lp.price が現地通貨の金額を返す）
+  const lp = useLocalPrice()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const spec = getPlanSpec(props.plan)
   const planName = isDefaultLocale ? spec.name : spec.enName
@@ -117,6 +122,11 @@ export function PassPlanDescription(props: Props) {
     if (!props.isLoading) setIsPending(false)
   }, [props.isLoading])
 
+  // 現地通貨だけで見せるときの文に入れる金額（円の文は今まで通り）
+  const savingPrice = lp.price(spec.price * 12 - spec.yearlyPrice)
+  const yearlyTotalPrice = lp.price(spec.yearlyPrice)
+  const monthlyPrice = lp.price(spec.price)
+  const firstMonthPriceText = lp.price(firstMonthPrice)
   const priceNote = "mt-1 text-muted-foreground text-xs leading-relaxed"
 
   return (
@@ -144,7 +154,9 @@ export function PassPlanDescription(props: Props) {
           <>
             <p>
               <span className="inline-block whitespace-nowrap rounded-md bg-fuchsia-600/10 px-1.5 py-0.5 font-bold text-fuchsia-700 text-xs dark:text-fuchsia-300">
-                {tl`¥${toMoneyNumberText(spec.price * 12 - spec.yearlyPrice)}おトク`}
+                {lp.isLocalOnly
+                  ? tl`${savingPrice}おトク`
+                  : tl`¥${toMoneyNumberText(spec.price * 12 - spec.yearlyPrice)}おトク`}
               </span>
             </p>
             {/* 月払いと比べやすいよう、1 か月あたりを大きく出して年額を添える */}
@@ -153,14 +165,16 @@ export function PassPlanDescription(props: Props) {
             </p>
             <p className="flex flex-wrap items-baseline gap-x-1.5">
               <span className="font-extrabold text-3xl tracking-tight">
-                {`¥${toMoneyNumberText(yearlyPerMonth)}`}
+                {lp.price(yearlyPerMonth)}
               </span>
               <span className="text-muted-foreground text-sm line-through">
-                {`¥${toMoneyNumberText(spec.price)}`}
+                {lp.price(spec.price)}
               </span>
             </p>
             <p className={priceNote}>
-              {tl`年 ¥${yearlyPrice}（税込）をまとめてお支払い${yearlyUsd}`}
+              {lp.isLocalOnly
+                ? tl`年 ${yearlyTotalPrice}をまとめてお支払い`
+                : tl`年 ¥${yearlyPrice}（税込）をまとめてお支払い${yearlyUsd}`}
             </p>
           </>
         ) : isTrialOffer ? (
@@ -177,7 +191,9 @@ export function PassPlanDescription(props: Props) {
               </span>
             </p>
             <p className={cn(priceNote, "text-foreground/80")}>
-              {tl`その後 ¥${price}/月（税込）${usd}`}
+              {lp.isLocalOnly
+                ? tl`その後 ${monthlyPrice}/月`
+                : tl`その後 ¥${price}/月（税込）${usd}`}
             </p>
           </>
         ) : isFirstMonthOffer ? (
@@ -191,28 +207,34 @@ export function PassPlanDescription(props: Props) {
             </p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
               <span className="font-extrabold text-3xl text-fuchsia-600 tracking-tight dark:text-fuchsia-300">
-                {`¥${toMoneyNumberText(firstMonthPrice)}`}
+                {lp.price(firstMonthPrice)}
               </span>
               <span className="text-muted-foreground text-sm line-through">
-                {`¥${toMoneyNumberText(spec.price)}`}
+                {lp.price(spec.price)}
               </span>
             </p>
             <p className={priceNote}>
-              {tl`2か月目から ¥${price}/月（税込）${usd}`}
+              {lp.isLocalOnly
+                ? tl`2か月目から ${monthlyPrice}/月`
+                : tl`2か月目から ¥${price}/月（税込）${usd}`}
             </p>
           </>
         ) : (
           <>
             <p className="flex flex-wrap items-baseline gap-x-1">
               <span className="font-extrabold text-3xl tracking-tight">
-                {`¥${toMoneyNumberText(spec.price)}`}
+                {lp.price(spec.price)}
               </span>
               <span className="text-muted-foreground text-xs">
-                {isFree ? "" : tl`/月（税込）`}
+                {isFree ? "" : lp.isLocalOnly ? tl`/月` : tl`/月（税込）`}
               </span>
             </p>
             <p className={priceNote}>
-              {isFree ? tl`ずっと無料` : tl`毎月自動で更新${usd}`}
+              {isFree
+                ? tl`ずっと無料`
+                : lp.isLocalOnly
+                  ? tl`毎月自動で更新`
+                  : tl`毎月自動で更新${usd}`}
             </p>
           </>
         )}
@@ -227,7 +249,7 @@ export function PassPlanDescription(props: Props) {
           <span className="block">
             {tl`年払いなら月あたり `}
             <span className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
-              {`¥${toMoneyNumberText(yearlyPerMonth)}`}
+              {lp.price(yearlyPerMonth)}
             </span>
             {isDefaultLocale ? null : tl`/月`}
           </span>
@@ -315,7 +337,11 @@ export function PassPlanDescription(props: Props) {
               ) : isTrialOffer ? (
                 tl`${TRIAL_DAYS}日間無料で試す`
               ) : isFirstMonthOffer ? (
-                tl`初月¥${toMoneyNumberText(firstMonthPrice)}ではじめる`
+                lp.isLocalOnly ? (
+                  tl`初月${firstMonthPriceText}ではじめる`
+                ) : (
+                  tl`初月¥${toMoneyNumberText(firstMonthPrice)}ではじめる`
+                )
               ) : (
                 tl`${planName}に登録する`
               )}

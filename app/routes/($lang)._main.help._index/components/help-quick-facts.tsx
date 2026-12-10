@@ -1,5 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { ALBUM_WORKS_LIMIT } from "~/routes/($lang)._main.help._index/components/help-guide-meta"
@@ -19,6 +22,8 @@ const toNumber = (value: number) => value.toLocaleString("en-US")
 export function HelpQuickFacts() {
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // 英語の文だけにあるドルの目安（日本語の文では空）
@@ -36,10 +41,13 @@ export function HelpQuickFacts() {
 
   const planRows: Array<{ label: string; value: (plan: PlanKey) => string }> = [
     {
-      label: tl`月額（税込）`,
+      label: lp.isLocalOnly
+        ? tl({ message: "月額", context: "Monthly price" })
+        : tl`月額（税込）`,
       value: (plan) => {
         const price = getPlanSpec(plan).price
         const priceText = toNumber(price)
+        if (lp.isLocalOnly) return price === 0 ? tl`無料` : lp.price(price)
         const usd = toUsd(price)
         return price === 0 ? tl`無料` : tl`${priceText}円${usd}`
       },

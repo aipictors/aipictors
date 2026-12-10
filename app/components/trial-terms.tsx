@@ -1,6 +1,9 @@
 import { useLingui } from "@lingui/react/macro"
 import { Check } from "lucide-react"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { useLocale } from "~/hooks/use-locale"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { TRIAL_DAYS, TRIAL_PRICE_YEN_AFTER } from "~/lib/trial-api"
@@ -22,6 +25,10 @@ type Props = {
 export function TrialTerms(props: Props) {
   const { t: tl } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const monthlyPrice = lp.price(TRIAL_PRICE_YEN_AFTER)
+  const zeroPrice = lp.price(0)
   const locale = useLocale()
   /** 英語などで添えるドルの目安（日本語では出さない） */
   const usd =
@@ -29,7 +36,12 @@ export function TrialTerms(props: Props) {
   const days = TRIAL_DAYS
   const price = TRIAL_PRICE_YEN_AFTER
 
-  const points = [tl`今日のお支払いは ¥0`, tl`お試し中に解約すれば請求なし`]
+  const points = [
+    lp.isLocalOnly
+      ? tl`今日のお支払いは ${zeroPrice}`
+      : tl`今日のお支払いは ¥0`,
+    tl`お試し中に解約すれば請求なし`,
+  ]
 
   return (
     <div
@@ -51,9 +63,13 @@ export function TrialTerms(props: Props) {
           (props.compact
             ? tl`はじめての方が対象・`
             : tl`はじめてプランに入る方が対象です。`)}
-        {props.compact
-          ? tl`カードの登録が必要（今日は請求なし）・${days}日後から ¥${price}/月（税込）${usd}で自動更新`
-          : tl`カードの登録が必要です（今日は請求されません）。${days}日後から ¥${price}/月（税込）${usd}で自動更新。解約はプランのページからいつでもできます。`}
+        {lp.isLocalOnly
+          ? props.compact
+            ? tl`カードの登録が必要（今日は請求なし）・${days}日後から ${monthlyPrice}/月で自動更新`
+            : tl`カードの登録が必要です（今日は請求されません）。${days}日後から ${monthlyPrice}/月で自動更新。解約はプランのページからいつでもできます。`
+          : props.compact
+            ? tl`カードの登録が必要（今日は請求なし）・${days}日後から ¥${price}/月（税込）${usd}で自動更新`
+            : tl`カードの登録が必要です（今日は請求されません）。${days}日後から ¥${price}/月（税込）${usd}で自動更新。解約はプランのページからいつでもできます。`}
       </p>
     </div>
   )

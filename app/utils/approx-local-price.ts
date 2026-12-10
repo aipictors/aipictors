@@ -148,6 +148,17 @@ export const toApproxCurrencyCode = (
   return COUNTRY_TO_CURRENCY[code] ?? "USD"
 }
 
+/**
+ * 料金を現地通貨だけで見せる国か（Stripe の Adaptive Pricing で決済画面もその通貨になる国）。
+ * 日本・対象外・わからない国は false（決済は円なので、円の料金に米ドルの目安を添える）
+ */
+export const isLocalPricingCountry = (
+  country: string | null | undefined,
+): boolean => {
+  const code = country?.trim().toUpperCase() ?? ""
+  return code !== "JP" && COUNTRY_TO_CURRENCY[code] !== undefined
+}
+
 /** 為替 API の結果（1 円あたり）から目安を作る。取れなかった通貨は予備のレート、それもなければ米ドル */
 export const toApproxCurrency = (
   currency: string,
@@ -216,11 +227,10 @@ const isZeroDecimal = (currency: string) => {
 }
 
 /**
- * 円の額を目安の通貨の文にする（例: en は「about €2.9」、ほかの言語は「≈ 2,9 €」）。
- * 英語以外の言語では言葉を使わずに「≈」だけ（訳の文に埋め込むので、英語の about が混ざらないように）。
- * 書式（記号の位置・区切り）は表示言語に合わせる
+ * 円の額を目安の通貨の金額にする（例: en は「€2.9」、de は「2,9 €」）。書式（記号の位置・区切り）は表示言語に合わせる。
+ * 現地通貨だけで料金を見せる国（isLocal）では、これを円の代わりに出す
  */
-export const toApproxPriceText = (
+export const toLocalPriceText = (
   yen: number,
   approx: ApproxCurrency = USD_APPROX,
   locale = "en",
@@ -231,6 +241,18 @@ export const toApproxPriceText = (
     yen * approx.rate,
     isZeroDecimal(approx.currency) ? 0 : fractionDigits,
   )
-  const text = formatter.format(amount)
+  return formatter.format(amount)
+}
+
+/**
+ * 円の額を目安の通貨の文にする（例: en は「about €2.9」、ほかの言語は「≈ 2,9 €」）。
+ * 英語以外の言語では言葉を使わずに「≈」だけ（訳の文に埋め込むので、英語の about が混ざらないように）
+ */
+export const toApproxPriceText = (
+  yen: number,
+  approx: ApproxCurrency = USD_APPROX,
+  locale = "en",
+): string => {
+  const text = toLocalPriceText(yen, approx, locale)
   return locale === "en" ? `about ${text}` : `≈ ${text}`
 }

@@ -1,9 +1,10 @@
 import { useLingui } from "@lingui/react"
-import { useCallback, useEffect, useSyncExternalStore } from "react"
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   type ApproxCurrency,
   toApproxPriceText,
+  toLocalPriceText,
   USD_APPROX,
 } from "~/utils/approx-local-price"
 
@@ -12,13 +13,19 @@ import {
  *
  * ページの HTML は全世界で共有してキャッシュしているので、サーバーの描画と最初の表示は米ドルの目安にし、
  * 表示のあとで /api/approx-currency から国の通貨を取って差し替える。
- * 取った通貨は端末に半日覚えておき、次のページからは最初から（描画の直後に）その通貨で出す
+ * 取った通貨は端末に半日覚えておき、次のページからは最初から（描画の直後に）その通貨で出す。
+ * Adaptive Pricing の対象の国（isLocal）では、円を出さずに現地通貨だけで料金を見せる（useLocalPrice）
  */
 
-const STORAGE_KEY = "aipictors:approx-currency:v1"
+/** 目安の通貨と、現地通貨だけで料金を見せる国か */
+type ApproxState = ApproxCurrency & { isLocal: boolean }
+
+const USD_STATE: ApproxState = { ...USD_APPROX, isLocal: false }
+
+const STORAGE_KEY = "aipictors:approx-currency:v2"
 const STORAGE_TTL_MS = 12 * 60 * 60 * 1000
 
-let current: ApproxCurrency = USD_APPROX
+let current: ApproxState = USD_STATE
 let loaded = false
 let loading: Promise<void> | null = null
 const listeners = new Set<() => void>()
@@ -31,8 +38,22 @@ const isApproxCurrency = (value: unknown): value is ApproxCurrency =>
   typeof (value as ApproxCurrency).rate === "number" &&
   (value as ApproxCurrency).rate > 0
 
-const setCurrent = (next: ApproxCurrency) => {
-  if (next.currency === current.currency && next.rate === current.rate) return
+const toState = (
+  value: ApproxCurrency & { isLocal?: unknown },
+): ApproxState => ({
+  currency: value.currency,
+  rate: value.rate,
+  isLocal: value.isLocal === true,
+})
+
+const setCurrent = (next: ApproxState) => {
+  if (
+    next.currency === current.currency &&
+    next.rate === current.rate &&
+    next.isLocal === current.isLocal
+  ) {
+    return
+  }
   current = next
   for (const listener of listeners) listener()
 }
@@ -43,11 +64,14 @@ const getCountryOverride = () =>
     ? null
     : new URLSearchParams(window.location.search).get("__country")
 
-const readStored = (): ApproxCurrency | null => {
+const readStored = (): ApproxState | null => {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (raw === null) return null
-    const value = JSON.parse(raw) as ApproxCurrency & { savedAt?: number }
+    const value = JSON.parse(raw) as ApproxCurrency & {
+      savedAt?: number
+      isLocal?: unknown
+    }
     if (
       !isApproxCurrency(value) ||
       typeof value.savedAt !== "number" ||
@@ -55,7 +79,7 @@ const readStored = (): ApproxCurrency | null => {
     ) {
       return null
     }
-    return { currency: value.currency, rate: value.rate }
+    return toState(value)
   } catch {
     return null
   }
@@ -78,7 +102,7 @@ const loadApproxCurrency = () => {
     .then((response) => (response.ok ? response.json() : null))
     .then((body: unknown) => {
       if (!isApproxCurrency(body)) return
-      const next = { currency: body.currency, rate: body.rate }
+      const next = toState(body)
       loaded = true
       setCurrent(next)
       if (override === null) {
@@ -104,10 +128,10 @@ const subscribe = (listener: () => void) => {
 }
 
 const getSnapshot = () => current
-const getServerSnapshot = () => USD_APPROX
+const getServerSnapshot = () => USD_STATE
 
 /** 今の目安の通貨（サーバーの描画と、取れるまでは米ドル） */
-export const useApproxCurrency = (): ApproxCurrency => {
+export const useApproxCurrency = (): ApproxState => {
   const { i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   useEffect(() => {
@@ -125,5 +149,33 @@ export const useApproxPriceText = () => {
   return useCallback(
     (yen: number, locale?: string) => toApproxPriceText(yen, approx, locale),
     [approx],
+  )
+}
+
+/**
+ * 料金の出し方（円か現地通貨か）をまとめたもの。
+ * - isLocalOnly: 日本語以外の表示で、Adaptive Pricing の対象の国。円は出さずに現地通貨だけ（目安は添えない）
+ * - price(yen): その人に見せる金額（現地通貨だけの国は「€2.9」、ほかは「¥480」）
+ * - approx(yen): 円の横に添える目安（日本語の表示と現地通貨だけの国では空）
+ */
+export const useLocalPrice = () => {
+  const { i18n } = useLingui()
+  const approx = useApproxCurrency()
+  const locale = i18n.locale
+  const isDefaultLocale = locale === DEFAULT_LOCALE
+  const isLocalOnly = !isDefaultLocale && approx.isLocal
+  return useMemo(
+    () => ({
+      isLocalOnly,
+      price: (yen: number) =>
+        isLocalOnly
+          ? toLocalPriceText(yen, approx, locale)
+          : `¥${yen.toLocaleString("en-US")}`,
+      approx: (yen: number) =>
+        isDefaultLocale || isLocalOnly
+          ? ""
+          : toApproxPriceText(yen, approx, locale),
+    }),
+    [approx, isDefaultLocale, isLocalOnly, locale],
   )
 }

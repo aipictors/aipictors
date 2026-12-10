@@ -85,7 +85,11 @@ const rememberViewerStatus = (userId: string, status: TrialStatus) => {
   try {
     window.localStorage.setItem(
       VIEWER_STORAGE_KEY,
-      JSON.stringify({ userId, status, until: Date.now() + VIEWER_REMEMBER_MS }),
+      JSON.stringify({
+        userId,
+        status,
+        until: Date.now() + VIEWER_REMEMBER_MS,
+      }),
     )
   } catch (_error) {
     // 覚えられなければ次のページでまた聞く
@@ -136,7 +140,11 @@ export function useLiteOffer(): {
   const authContext = useContext(AuthContext)
   const status = usePlusStatus()
   const key =
-    status === "guest" ? "guest" : status === "unknown" ? null : authContext.userId
+    status === "guest"
+      ? "guest"
+      : status === "unknown"
+        ? null
+        : authContext.userId
 
   const [, setVersion] = useState(0)
   const [guestOpen, setGuestOpen] = useState<boolean | null>(null)
@@ -181,7 +189,8 @@ export function useLiteOffer(): {
         : value === "failed"
           ? false
           : isTrialOpenForGuest(value))
-    if (open === null) return { offer: "unknown", isGuest: true, latestTrial: null }
+    if (open === null)
+      return { offer: "unknown", isGuest: true, latestTrial: null }
     return { offer: open ? "trial" : "half", isGuest: true, latestTrial: null }
   }
 
@@ -189,11 +198,13 @@ export function useLiteOffer(): {
     value !== undefined && value !== "failed" ? value.latestTrial : null
 
   if (status === "member") return { offer: "none", isGuest: false, latestTrial }
-  if (value === undefined) return { offer: "unknown", isGuest: false, latestTrial }
+  if (value === undefined)
+    return { offer: "unknown", isGuest: false, latestTrial }
   // 判定を取れなかったときは、これまでどおり初月半額を案内する（お試しにできるかは決済のときにサーバーが決める）
   if (value === "failed") return { offer: "half", isGuest: false, latestTrial }
   return {
-    offer: value.eligible === true && isTrialAsAdvertised(value) ? "trial" : "half",
+    offer:
+      value.eligible === true && isTrialAsAdvertised(value) ? "trial" : "half",
     isGuest: false,
     latestTrial,
   }

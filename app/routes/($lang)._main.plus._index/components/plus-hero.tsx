@@ -1,7 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { ImagesIcon, SparklesIcon, WalletIcon, ZapIcon } from "lucide-react"
 import { Button } from "~/components/ui/button"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import {
   toFirstMonthPrice,
   useFirstMonthOffer,
@@ -26,7 +29,11 @@ const sampleImages = [
 export function PlusHero() {
   const { t: tl, i18n } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const lite = getPlanSpec("LITE")
+  const fromPrice = lp.price(lite.price)
+  const firstMonthFromPrice = lp.price(toFirstMonthPrice(lite.price))
   const premium = getPlanSpec("PREMIUM")
   const { imagesPerRequest } = lite
   const { dailyFreeCoins, dailyImages } = premium
@@ -53,8 +60,10 @@ export function PlusHero() {
     },
     {
       icon: WalletIcon,
-      label: tl`月額${usd}`,
-      value: tl`¥${toMoneyNumberText(lite.price)}〜`,
+      label: lp.isLocalOnly ? tl`月額` : tl`月額${usd}`,
+      value: lp.isLocalOnly
+        ? tl`${fromPrice}〜`
+        : tl`¥${toMoneyNumberText(lite.price)}〜`,
     },
   ]
 
@@ -116,9 +125,11 @@ export function PlusHero() {
               <a href="#plans">
                 {isTrial
                   ? tl`プランを選ぶ（ライトは${TRIAL_DAYS}日間無料）`
-                  : isFirstMonthOffer
-                    ? tl`プランを選ぶ（初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}〜）`
-                    : tl`プランを選ぶ`}
+                  : isFirstMonthOffer && lp.isLocalOnly
+                    ? tl`プランを選ぶ（初月${firstMonthFromPrice}〜）`
+                    : isFirstMonthOffer
+                      ? tl`プランを選ぶ（初月¥${toMoneyNumberText(toFirstMonthPrice(lite.price))}〜）`
+                      : tl`プランを選ぶ`}
               </a>
             </Button>
             <Button
