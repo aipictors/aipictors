@@ -4,6 +4,8 @@ import { findGuideArticle } from "~/lib/guides/guide-articles"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import type { SupportedLocale } from "~/lib/i18n/locales"
 import { LEGAL_PAGES } from "~/lib/legal-pages"
+import { POSE_LIBRARY_PATH } from "~/lib/pose-library/pose-library-paths"
+import { loadPoseSitemapPages } from "~/lib/pose-library/pose-library.server"
 import { isR18OnlyModelName } from "~/lib/model-genre"
 import {
   HUB_MIN_INDEX_WORKS,
@@ -214,6 +216,27 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
       ),
       ONE_DAY,
     )
+  }
+
+  // ポーズ資料集（入口とカテゴリの全ページ）。日本語・英語のファイルにはサムネも載せる（画像の検索）
+  if (name === "poses.xml" || name === "poses-intl.xml") {
+    return withEdgeCache(request, waitUntil, async () => {
+      const pages = await loadPoseSitemapPages(context)
+      const isIntl = name === "poses-intl.xml"
+      return xmlResponse(
+        toUrlSetXml(
+          pages.map((page) => ({
+            loc: `${SITE_URL}${page.path}`,
+            changefreq: "weekly" as const,
+            priority: page.path === POSE_LIBRARY_PATH ? 0.7 : 0.5,
+            images: isIntl ? undefined : page.images,
+          })),
+          { locales: isIntl ? INTL_SITEMAP_LOCALES : PRIMARY_SITEMAP_LOCALES },
+        ),
+        // データを置く前は空なので短く持つ
+        pages.length === 0 ? ONE_HOUR : ONE_DAY,
+      )
+    })
   }
 
   if (name === "tags.xml" || name === "tags-intl.xml") {

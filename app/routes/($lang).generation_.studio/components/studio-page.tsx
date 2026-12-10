@@ -275,6 +275,11 @@ import {
   toDirectionPosition,
   toLightingPrompt,
 } from "~/routes/($lang).generation._index/utils/scene-light"
+import { loadStudioLibraryPose } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-data"
+import {
+  applyStudioPoseToScene,
+  parseStudioPoseParam,
+} from "~/routes/($lang).generation_.studio/utils/studio-pose-url"
 import { createRandomScene } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import { loadStudioLibraryForIds } from "~/routes/($lang).generation_.studio/utils/studio-object-library"
 import { StudioAiComposeButton } from "~/routes/($lang).generation_.studio/components/studio-ai-compose"
@@ -1656,6 +1661,38 @@ function StudioWorkspace() {
           ? t`構成のURLから、シーンと生成設定を読み込みました`
           : t`構成のURLから、生成設定を読み込みました`,
       )
+    })()
+    return () => {
+      isCancelled = true
+    }
+  }, [])
+
+  // ポーズ一覧ページ（/generation/poses）の「このポーズでスタジオを開く」（?pose=lib:<カテゴリ>/<番号>）。
+  // 今のシーン（保存していたシーン・プリセット）の最初の人物に当てる。?recipe= のときは構成を優先する
+  useEffect(() => {
+    const id = parseStudioPoseParam(window.location.search)
+    if (id === null) return
+    let isCancelled = false
+    void (async () => {
+      const item = await loadStudioLibraryPose(id).catch(() => null)
+      if (isCancelled) return
+      const nextUrl = new URL(window.location.href)
+      nextUrl.searchParams.delete("pose")
+      window.history.replaceState(window.history.state, "", nextUrl)
+      if (item === null) {
+        toast(t`ポーズを読み込めませんでした`)
+        return
+      }
+      update((current) =>
+        applyStudioPoseToScene(current, item, (base) =>
+          createPersonLayer({
+            name: `${t`人物`} 1`,
+            position: { x: base.camera.target.x, z: base.camera.target.z },
+            gender: findCharacterModel("vroid-sample-girl").gender,
+          }),
+        ),
+      )
+      toast(t`ポーズ集のポーズを人物に当てました`)
     })()
     return () => {
       isCancelled = true

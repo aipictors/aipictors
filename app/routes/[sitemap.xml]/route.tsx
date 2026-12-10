@@ -21,6 +21,8 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       { loc: `${SITE_URL}/sitemaps/tags-intl.xml` },
       { loc: `${SITE_URL}/sitemaps/sensitive-tags.xml` },
       { loc: `${SITE_URL}/sitemaps/models.xml` },
+      { loc: `${SITE_URL}/sitemaps/poses.xml` },
+      { loc: `${SITE_URL}/sitemaps/poses-intl.xml` },
       { loc: `${SITE_URL}/sitemaps/users.xml` },
       ...dates.map((date) => ({
         loc: `${SITE_URL}/sitemaps/works-${date}.xml`,
