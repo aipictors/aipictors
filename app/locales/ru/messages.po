@@ -21607,8 +21607,8 @@ msgid "元"
 msgstr "Оригинал"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
-msgstr "Списание средств будет произведено в {dialogBillingCode} по курсу Stripe на момент оплаты. Указанная выше сумма является ориентировочной, основанной на курсе предыдущего платежа."
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "Списание средств будет произведено в {dialogBillingCode} по курсу Stripe на момент оплаты. Указанная выше сумма является ориентировочной, основанной на курсе предыдущего платежа."
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -48988,6 +48988,10 @@ msgstr "Дополнительные теги"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "выплачено"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "Списание средств производится в сумме, эквивалентной сумме в иенах по курсу Stripe на момент транзакции в валюте {dialogBillingCode}. Значение (≈) является приблизительным и рассчитано по курсу вашего последнего платежа."
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"
