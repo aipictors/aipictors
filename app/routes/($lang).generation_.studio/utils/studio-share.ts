@@ -1,3 +1,4 @@
+import { isStudioLibraryId } from "~/routes/($lang).generation_.studio/utils/studio-object-library"
 import { maxSceneLights } from "~/routes/($lang).generation._index/utils/scene-light"
 import {
   studioCharacterModels,
@@ -141,7 +142,11 @@ const isKnownLayer = (layer: StudioLayer) => {
   if (layer.kind === "person") {
     return knownCharacterIds.has(layer.characterId)
   }
-  if (layer.kind === "object") return knownObjectIds.has(layer.objectId)
+  if (layer.kind === "object") {
+    return (
+      knownObjectIds.has(layer.objectId) || isStudioLibraryId(layer.objectId)
+    )
+  }
   return true
 }
 

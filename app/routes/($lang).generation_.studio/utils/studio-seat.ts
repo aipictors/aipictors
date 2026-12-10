@@ -3,6 +3,7 @@ import {
   type StudioBodyShape,
   toDollDimensions,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import { findStudioObject } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import type {
   StudioObjectLayer,
   StudioPersonLayer,
@@ -52,7 +53,26 @@ export const studioSeatSpecs: Record<string, StudioSeatSpec> = {
   },
 }
 
-export const isStudioSeat = (objectId: string) => objectId in studioSeatSpecs
+/**
+ * 座面（前からの家具は実測の値、追加の素材は manifest の座面の高さと大きさから作る。背もたれは無い扱いで前の縁に座る）
+ */
+export const findStudioSeatSpec = (objectId: string): StudioSeatSpec | null => {
+  const own = studioSeatSpecs[objectId]
+  if (own) return own
+  const object = findStudioObject(objectId)
+  if (!object?.seat || !object.dims) return null
+  const [x, y, z] = object.dims
+  return {
+    seatY: object.surfaceHeight && object.surfaceHeight > 0 ? object.surfaceHeight : Math.min(0.45, y),
+    backZ: null,
+    frontZ: z / 2,
+    halfX: x / 2,
+    minZ: -z / 2,
+  }
+}
+
+export const isStudioSeat = (objectId: string) =>
+  findStudioSeatSpec(objectId) !== null
 
 const deg = Math.PI / 180
 
@@ -109,8 +129,8 @@ export const fitSeatedPerson = (
   person: Pick<StudioPersonLayer, "height" | "body" | "characterId">,
   object: Pick<StudioObjectLayer, "objectId" | "transform">,
 ): StudioSeatedFit | null => {
-  const spec = studioSeatSpecs[object.objectId]
-  if (spec === undefined) return null
+  const spec = findStudioSeatSpec(object.objectId)
+  if (spec === null) return null
   const t = object.transform
   const seatY = t.position.y + spec.seatY * t.scale.y
   const legs = sittingLegs(person.body, person.height, person.characterId)
@@ -202,8 +222,8 @@ export const findNearestSeat = (
   let best: StudioObjectLayer | null = null
   let bestDistance = maxDistance
   for (const object of objects) {
-    const spec = studioSeatSpecs[object.objectId]
-    if (spec === undefined || !object.isVisible) continue
+    const spec = findStudioSeatSpec(object.objectId)
+    if (spec === null || !object.isVisible) continue
     const t = object.transform
     const dx = person.transform.position.x - t.position.x
     const dz = person.transform.position.z - t.position.z

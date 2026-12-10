@@ -2545,6 +2545,7 @@ msgid "投稿者が投稿時に選んだテイスト（イラスト・セミリ�
 msgstr "By the taste the creator selects when posting (Illustration, Semi-real or Real). Works marked Illustration appear here."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "リビング"
 msgstr "Living room"
 
@@ -9156,6 +9157,10 @@ msgstr "Compare all {0} features"
 msgid "生成中..."
 msgstr "Generating..."
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "季節・イベント"
+msgstr "Seasonal & Events"
+
 #: app/components/coin-help-content.tsx
 msgid "フリーコインは、主に毎日の付与やキャンペーンで受け取る無料コインです。画像生成に使えるほか、ユーザーを応援する用途にも使えます。"
 msgstr "Free coins are complimentary coins mainly granted daily or through campaigns. They can be used for image generation and also for supporting users."
@@ -10364,6 +10369,10 @@ msgstr "Invalid image URL."
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "サムネイル画像を設定してください"
 msgstr "Please set a thumbnail image"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "＊は出典の表示が要る素材（CC BY）です。"
+msgstr "* indicates materials requiring attribution (CC BY)."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "本人確認や口座の登録がうまくいかないときは？"
@@ -11833,6 +11842,10 @@ msgstr "Pictor-chan, the 3D mascot of Aipictors"
 msgid "切り抜く"
 msgstr "Crop"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "お風呂・洗面"
+msgstr "Bath & Washroom"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 msgid "現在の設定をメモする"
 msgstr "Save current settings"
@@ -12048,6 +12061,10 @@ msgstr "Data that is deleted"
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "GitHubで確認"
 msgstr "Check on GitHub"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "キッチン・家電"
+msgstr "Kitchen & Appliances"
 
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -12880,6 +12897,10 @@ msgstr "Change chat background"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "有料プラン（Aipictors+）"
 msgstr "Paid plans (Aipictors+)"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "動物"
+msgstr "Animals"
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18作品の表示"
@@ -14129,6 +14150,7 @@ msgid "点数だけ"
 msgstr "Score only"
 
 #: app/components/app/app-not-found-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 #: app/utils/user-avatar-frame.ts
 msgid "ファンタジー"
@@ -15719,6 +15741,10 @@ msgstr "Support with purchased premium coins becomes creator rewards (see the ne
 msgid "この構成で生成（3Dスタジオのシーンごと）"
 msgstr "Generate with this composition (including 3D Studio scene)"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材を探す（例: 猫、傘、ピアノ）"
+msgstr "Search materials (e.g., cat, umbrella, piano)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "You've reached this month's limit. You can add more when your quota resets on {resetText}, or by changing your plan. Registered models can't be deleted."
@@ -16610,6 +16636,10 @@ msgstr "You've already cancelled. You can keep using your plan until the renewal
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "一括選択、解除できます"
 msgstr "Bulk select or deselect"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "オフィス"
+msgstr "Office"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
@@ -18201,6 +18231,10 @@ msgstr "Extend your pass (ends {0})"
 msgctxt "server-error"
 msgid "日付の形式が不正です"
 msgstr "Invalid date format"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材の一覧を読み込めませんでした"
+msgstr "Failed to load the list of materials"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。"
@@ -20782,6 +20816,7 @@ msgid "ひとり"
 msgstr "One person"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "寝室"
 msgstr "Bedroom"
 
@@ -21345,6 +21380,10 @@ msgstr "Copy user agent"
 msgid "解約する前に、理由を教えてください"
 msgstr "Before you go, could you tell us why?"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材の一覧を読み込んでいます…"
+msgstr "Loading material list..."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねは匿名にもできる"
 msgstr "Likes can be anonymous"
@@ -21660,6 +21699,10 @@ msgstr "Your comment"
 msgid "{label} ×{count}枚"
 msgstr "{label} ×{count}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "街・建物"
+msgstr "City & Buildings"
+
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "英語のキャプションは6000文字以内で入力してください"
 msgstr "English caption must be 6000 characters or less"
@@ -21779,6 +21822,10 @@ msgstr "Your profile, works and comments are now hidden from others. Your data i
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高速生成モード"
 msgstr "Fast mode"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "学校"
+msgstr "School"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -24184,6 +24231,10 @@ msgstr "New drawing layer"
 msgid "生成モデルを変える"
 msgstr "Change generation model"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "スポーツ"
+msgstr "Sports"
+
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "元にした画像"
 msgstr "Source image"
@@ -25991,6 +26042,7 @@ msgid "2025年（7〜12月）"
 msgstr "2025 (Jul–Dec)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "小物"
 msgstr "Props"
 
@@ -28497,6 +28549,10 @@ msgstr "Recommended tags"
 msgctxt "participation theme"
 msgid "参加お題"
 msgstr "participation theme"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "出典"
+msgstr "Attribution"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プロバイダー"
@@ -34600,6 +34656,10 @@ msgstr "{plan} 1-year pass {price} (no auto-renewal)"
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "Works with shared prompts make great hints for your own!"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材のライセンス"
+msgstr "Material License"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このユーザーは現在アカウントを一時停止しています。"
@@ -35103,6 +35163,10 @@ msgctxt "server-error"
 msgid "Bot採点のリクエストに失敗しました"
 msgstr "Failed to request Bot evaluation"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "和風"
+msgstr "Japanese Style"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紅・金・白の水引を編んだ輪と、てっぺんの結び"
@@ -35542,6 +35606,10 @@ msgstr "Repeated identical comments, irrelevant promotions, bot activities"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "Aipictors の無料AI画像生成について"
 msgstr "About Aipictors' free AI image generator"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "乗り物"
+msgstr "Vehicles"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "休憩中"
@@ -36673,6 +36741,7 @@ msgid "最近使用"
 msgstr "Recently used"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "家具"
 msgstr "Furniture"
 
@@ -38340,6 +38409,7 @@ msgstr "Failed to save FANZA sales page. The work has been saved."
 
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
 msgstr "Not found"
@@ -42635,6 +42705,10 @@ msgctxt "Comment"
 msgid "コメント"
 msgstr "Comment"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "食べ物・飲み物"
+msgstr "Food & Drink"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "1 回引きと、10 連の 1〜9 枠目は「通常」の割合です。"
 msgstr "Single pulls and the 1st to 9th slots of a 10-pull use the \"normal\" rates."
@@ -44055,6 +44129,10 @@ msgstr "Let's set up your page. Just pick a name; the rest can wait."
 msgid "ダーク"
 msgstr "Dark"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "楽器"
+msgstr "Musical Instruments"
+
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
 msgstr "Try shorter words, a different spelling, or another way of saying it."
@@ -45021,6 +45099,10 @@ msgstr "A guide to Aipictors' rating system (All Ages, R-15, R-18, R-18G). Inclu
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "Listed in the Square. Anyone can add and use them."
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材を探す"
+msgstr "Search materials"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "無料枠は戻しました"
 msgstr "Free slot has been restored."
@@ -45848,6 +45930,7 @@ msgstr "Use all-ages header"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 #: app/utils/user-avatar-frame.ts
 msgid "自然"
 msgstr "Nature"

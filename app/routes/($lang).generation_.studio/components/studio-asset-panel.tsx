@@ -2,14 +2,16 @@ import { useLingui } from "@lingui/react/macro"
 import {
   BoxIcon,
   ImagePlusIcon,
+  Loader2Icon,
   type LucideIcon,
   MountainIcon,
   PencilIcon,
+  SearchIcon,
   SunIcon,
   UserRoundIcon,
   WandSparklesIcon,
 } from "lucide-react"
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import {
@@ -19,6 +21,18 @@ import {
   studioObjects,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
+import {
+  listStudioLibraryEntries,
+  loadAllStudioLibrary,
+  loadStudioLibraryCategory,
+  type StudioLibraryCategoryId,
+  type StudioLibraryEntry,
+  searchStudioLibrary,
+  studioLibraryCategories,
+  toStudioLibraryName,
+  toStudioLibraryUrl,
+  useStudioLibraryVersion,
+} from "~/routes/($lang).generation_.studio/utils/studio-object-library"
 import {
   maxStudioPeople,
   type StudioCharacterId,
@@ -45,11 +59,64 @@ type Props = {
  * 素材（シーン・人物・オブジェクト・カスタム）。押すと 3D の画面に置く
  */
 export function StudioAssetPanel(props: Props) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const [ownTab, setTab] = useState<AssetTab>("scene")
   const tab = props.section ?? ownTab
-  const [category, setCategory] = useState<StudioObjectCategory>("furniture")
+  const [category, setCategory] = useState<
+    StudioObjectCategory | StudioLibraryCategoryId
+  >("furniture")
+  const [query, setQuery] = useState("")
+  const [libraryState, setLibraryState] = useState<
+    "idle" | "loading" | "error"
+  >("idle")
+  // 一覧を読んだら描き直す
+  useStudioLibraryVersion()
+  const isLibraryCategory = studioLibraryCategories.some(
+    (item) => item.id === category,
+  )
+
+  // 追加の素材: タブを開いたときにそのカテゴリの一覧だけ読む（最初の表示を重くしない）
+  useEffect(() => {
+    if (tab !== "object" || !isLibraryCategory) return
+    let isCancelled = false
+    setLibraryState("loading")
+    loadStudioLibraryCategory(category as StudioLibraryCategoryId)
+      .then(() => !isCancelled && setLibraryState("idle"))
+      .catch(() => !isCancelled && setLibraryState("error"))
+    return () => {
+      isCancelled = true
+    }
+  }, [tab, category, isLibraryCategory])
+
+  // 検索: はじめて書いたときに全部のカテゴリの一覧を読む（1 回だけ）
+  useEffect(() => {
+    if (tab !== "object" || query.trim() === "") return
+    let isCancelled = false
+    setLibraryState("loading")
+    void loadAllStudioLibrary().then(
+      () => !isCancelled && setLibraryState("idle"),
+    )
+    return () => {
+      isCancelled = true
+    }
+  }, [tab, query])
+
+  const searchText = query.trim()
+  const ownMatches =
+    searchText === ""
+      ? []
+      : studioObjects.filter((item) =>
+          `${t(item.label)} ${item.tag}`
+            .toLowerCase()
+            .includes(searchText.toLowerCase()),
+        )
+  const libraryItems: StudioLibraryEntry[] =
+    searchText !== ""
+      ? searchStudioLibrary(searchText)
+      : isLibraryCategory
+        ? listStudioLibraryEntries(category as StudioLibraryCategoryId)
+        : []
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const tabs: { id: AssetTab; label: string; icon: LucideIcon }[] = [
@@ -140,38 +207,123 @@ export function StudioAssetPanel(props: Props) {
 
       {tab === "object" && (
         <div className="flex min-h-0 flex-col gap-2">
-          <div className="flex gap-1 overflow-x-auto">
-            {studioObjectCategories.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setCategory(item.id)}
-                className={configChipClass({
-                  isSelected: category === item.id,
-                  className: "h-8 shrink-0 px-3 text-xs",
-                })}
-              >
-                {t(item.label)}
-              </button>
-            ))}
-          </div>
-          <div className="grid grid-cols-3 gap-1.5">
-            {studioObjects
-              .filter((item) => item.category === category)
-              .map((item) => (
+          <label className="flex h-9 items-center gap-1.5 rounded-lg border bg-background px-2">
+            <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
+            <input
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={t`素材を探す（例: 猫、傘、ピアノ）`}
+              aria-label={t`素材を探す`}
+              className="h-full min-w-0 flex-1 bg-transparent text-base outline-none md:text-xs"
+              data-testid="studio-object-search"
+            />
+          </label>
+          {searchText === "" && (
+            <div
+              className="flex gap-1 overflow-x-auto pb-1"
+              data-testid="studio-object-categories"
+            >
+              {studioObjectCategories.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={tileClass}
-                  onClick={() => props.onAddObject(item.id)}
+                  onClick={() => setCategory(item.id)}
+                  className={configChipClass({
+                    isSelected: category === item.id,
+                    className: "h-8 shrink-0 px-3 text-xs",
+                  })}
                 >
-                  <span className="text-xl" aria-hidden="true">
-                    {item.icon}
-                  </span>
                   {t(item.label)}
                 </button>
               ))}
+              {studioLibraryCategories.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setCategory(item.id)}
+                  className={configChipClass({
+                    isSelected: category === item.id,
+                    className: "h-8 shrink-0 gap-1 px-2.5 text-xs",
+                  })}
+                  data-testid={`studio-library-tab-${item.id}`}
+                >
+                  <span aria-hidden="true">{item.icon}</span>
+                  {t(item.label)}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="grid grid-cols-3 gap-1.5">
+            {(searchText !== ""
+              ? ownMatches
+              : isLibraryCategory
+                ? []
+                : studioObjects.filter((item) => item.category === category)
+            ).map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={tileClass}
+                onClick={() => props.onAddObject(item.id)}
+              >
+                <span className="text-xl" aria-hidden="true">
+                  {item.icon}
+                </span>
+                {t(item.label)}
+              </button>
+            ))}
+            {libraryItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={cn(tileClass, "gap-0.5 p-1")}
+                onClick={() => props.onAddObject(item.id)}
+                title={item.credit ?? undefined}
+                data-testid="studio-library-item"
+              >
+                <img
+                  src={toStudioLibraryUrl(item.thumb)}
+                  alt=""
+                  loading="lazy"
+                  width={64}
+                  height={64}
+                  className="size-14 object-contain"
+                />
+                <span className="line-clamp-2 leading-tight">
+                  {toStudioLibraryName(item, i18n.locale)}
+                  {item.credit ? "＊" : ""}
+                </span>
+              </button>
+            ))}
           </div>
+          {libraryState === "loading" && libraryItems.length === 0 && (
+            <p className="flex items-center gap-1.5 text-muted-foreground text-xs">
+              <Loader2Icon className="size-3.5 animate-spin" />
+              {t`素材の一覧を読み込んでいます…`}
+            </p>
+          )}
+          {libraryState === "error" && (
+            <p className="text-destructive text-xs">{t`素材の一覧を読み込めませんでした`}</p>
+          )}
+          {(isLibraryCategory || searchText !== "") && (
+            <p className="text-[10px] text-muted-foreground">
+              {t`＊は出典の表示が要る素材（CC BY）です。`}{" "}
+              <a
+                href="/generation/studio/LICENSES.md"
+                target="_blank"
+                rel="noreferrer"
+                className="underline"
+              >
+                {t`素材のライセンス`}
+              </a>
+            </p>
+          )}
+          {searchText !== "" &&
+            libraryState === "idle" &&
+            libraryItems.length === 0 &&
+            ownMatches.length === 0 && (
+              <p className="text-muted-foreground text-xs">{t`見つかりませんでした`}</p>
+            )}
         </div>
       )}
 

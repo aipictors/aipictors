@@ -15,6 +15,12 @@ import {
   fitSeatedPerson,
 } from "~/routes/($lang).generation_.studio/utils/studio-seat"
 import {
+  findStudioLibraryEntry,
+  type StudioLibraryCategoryId,
+  type StudioLibraryEntry,
+  toStudioLibraryUrl,
+} from "~/routes/($lang).generation_.studio/utils/studio-object-library"
+import {
   addLayer,
   createBackgroundLayer,
   createDefaultCamera,
@@ -131,7 +137,7 @@ export type StudioProceduralShape = "cup" | "curtain" | "box" | "cylinder"
 export type StudioObject = {
   id: string
   label: MessageDescriptor
-  category: StudioObjectCategory
+  category: StudioObjectCategory | StudioLibraryCategoryId
   /** GLB のファイル。無ければ procedural の形を作る */
   file: string | null
   procedural: StudioProceduralShape | null
@@ -146,6 +152,15 @@ export type StudioObject = {
   icon: string
   /** 形を作るときの色 */
   color?: string
+  /** 追加の素材（studio-object-library）の日英の名前。あれば label より先に使う */
+  names?: { ja: string; en: string }
+  /** 追加の素材のサムネ */
+  thumb?: string
+  /** 追加の素材の実寸（m） */
+  dims?: [number, number, number]
+  /** 追加の素材: 座れる（座面の高さ = surfaceHeight） */
+  seat?: boolean
+  surfaceHeight?: number
 }
 
 const kenney = (
@@ -466,8 +481,51 @@ export const studioObjects: StudioObject[] = [
   },
 ]
 
-export const findStudioObject = (id: string) =>
-  studioObjects.find((item) => item.id === id) ?? null
+const libraryObjects = new Map<string, StudioObject>()
+
+const toLibraryObject = (entry: StudioLibraryEntry): StudioObject => {
+  const cached = libraryObjects.get(entry.id)
+  if (cached) return cached
+  const object: StudioObject = {
+    id: entry.id,
+    label: { id: entry.id, message: entry.ja },
+    category: entry.category,
+    file: toStudioLibraryUrl(entry.file),
+    procedural: null,
+    fit: entry.fit,
+    tag: entry.tag,
+    icon: "",
+    names: { ja: entry.ja, en: entry.en },
+    thumb: toStudioLibraryUrl(entry.thumb),
+    dims: entry.dims,
+    seat: entry.seat,
+    surfaceHeight: entry.surfaceHeight,
+  }
+  libraryObjects.set(entry.id, object)
+  return object
+}
+
+/**
+ * 素材を id で引く。前からある素材のほか、追加の素材（読み込み済みのカテゴリだけ）も引ける
+ */
+export const findStudioObject = (id: string) => {
+  const own = studioObjects.find((item) => item.id === id)
+  if (own) return own
+  const entry = findStudioLibraryEntry(id)
+  return entry ? toLibraryObject(entry) : null
+}
+
+/** 素材の表示名（追加の素材は日本語の画面で日本語、ほかは英語。前からの素材は翻訳） */
+export const toStudioObjectName = (
+  object: StudioObject,
+  translate: StudioTranslate,
+  locale = "ja",
+) =>
+  object.names
+    ? locale === "ja"
+      ? object.names.ja
+      : object.names.en
+    : translate(object.label)
 
 /** レイヤーの名前に使う翻訳（画面の言語で付ける） */
 export type StudioTranslate = (descriptor: MessageDescriptor) => string

@@ -1,3 +1,7 @@
+import {
+  findStudioLibraryEntry,
+  isStudioLibraryId,
+} from "~/routes/($lang).generation_.studio/utils/studio-object-library"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -689,7 +693,15 @@ export function StudioLayerDetail(props: Props) {
             }
           />
           {layer.kind === "object" &&
-            findStudioObject(layer.objectId) === null && (
+            findStudioLibraryEntry(layer.objectId)?.credit && (
+              <p className="text-[11px] text-muted-foreground">
+                {t`出典`}: {findStudioLibraryEntry(layer.objectId)?.credit}
+                {" "}(CC BY 3.0)
+              </p>
+            )}
+          {layer.kind === "object" &&
+            findStudioObject(layer.objectId) === null &&
+            !isStudioLibraryId(layer.objectId) && (
               <p className="text-destructive text-xs">{t`この素材は見つかりませんでした`}</p>
             )}
         </div>

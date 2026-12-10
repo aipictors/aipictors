@@ -2538,6 +2538,7 @@ msgid "投稿者が投稿時に選んだテイスト（イラスト・セミリ�
 msgstr "क्रिएटर पोस्ट करते समय जो शैली चुनते हैं (इलस्ट्रेशन, सेमी-रियल या रियल) उसके आधार पर। “इलस्ट्रेशन” चुनी गई कृतियाँ यहाँ दिखती हैं।"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "リビング"
 msgstr "लिविंग रूम"
 
@@ -9149,6 +9150,10 @@ msgstr "सभी {0} फ़ीचर की तुलना करें"
 msgid "生成中..."
 msgstr "जनरेट हो रहा है..."
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "季節・イベント"
+msgstr "सीज़नल और इवेंट्स"
+
 #: app/components/coin-help-content.tsx
 msgid "フリーコインは、主に毎日の付与やキャンペーンで受け取る無料コインです。画像生成に使えるほか、ユーザーを応援する用途にも使えます。"
 msgstr "फ़्री कॉइन मुफ़्त कॉइन हैं जो मुख्य रूप से रोज़ाना या कैंपेन के ज़रिए मिलते हैं। इन्हें इमेज जनरेशन और यूज़र्स को सपोर्ट करने, दोनों में इस्तेमाल किया जा सकता है।"
@@ -10357,6 +10362,10 @@ msgstr "अमान्य इमेज URL"
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "サムネイル画像を設定してください"
 msgstr "कृपया एक थंबनेल इमेज सेट करें"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "＊は出典の表示が要る素材（CC BY）です。"
+msgstr "* इंगित करता है कि सामग्री के लिए क्रेडिट (CC BY) आवश्यक है।"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "本人確認や口座の登録がうまくいかないときは？"
@@ -11826,6 +11835,10 @@ msgstr "Pictor-chan, Aipictors की 3D मैस्कॉट"
 msgid "切り抜く"
 msgstr "क्रॉप करें"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "お風呂・洗面"
+msgstr "बाथ और वॉशरूम"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 msgid "現在の設定をメモする"
 msgstr "मौजूदा सेटिंग्स सेव करें"
@@ -12041,6 +12054,10 @@ msgstr "डिलीट होने वाला डेटा"
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "GitHubで確認"
 msgstr "GitHub पर देखें"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "キッチン・家電"
+msgstr "किचन और उपकरण"
 
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -12873,6 +12890,10 @@ msgstr "चैट का बैकग्राउंड बदलें"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "有料プラン（Aipictors+）"
 msgstr "पेड प्लान (Aipictors+)"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "動物"
+msgstr "पशु"
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18作品の表示"
@@ -14122,6 +14143,7 @@ msgid "点数だけ"
 msgstr "सिर्फ़ स्कोर"
 
 #: app/components/app/app-not-found-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 #: app/utils/user-avatar-frame.ts
 msgid "ファンタジー"
@@ -15712,6 +15734,10 @@ msgstr "खरीदे गए प्रीमियम कॉइन से स�
 msgid "この構成で生成（3Dスタジオのシーンごと）"
 msgstr "इस कंपोज़िशन के साथ जनरेट करें (3D स्टूडियो सीन सहित)"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材を探す（例: 猫、傘、ピアノ）"
+msgstr "सामग्री खोजें (उदाहरण: बिल्ली, छाता, पियानो)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "आप इस महीने की लिमिट तक पहुँच गए हैं। आप {resetText} को कोटा रीसेट होने पर या अपना प्लान बदलकर और जोड़ सकते हैं। रजिस्टर किए गए मॉडल को डिलीट नहीं किया जा सकता।"
@@ -16603,6 +16629,10 @@ msgstr "आप पहले ही रद्द कर चुके हैं।
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "一括選択、解除できます"
 msgstr "एक साथ चुनें या चयन रद्द करें"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "オフィス"
+msgstr "ऑफ़िस"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
@@ -18194,6 +18224,10 @@ msgstr "अपना पास बढ़ाएँ ({0} को खत्म ह�
 msgctxt "server-error"
 msgid "日付の形式が不正です"
 msgstr "अमान्य तिथि फ़ॉर्मेट"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材の一覧を読み込めませんでした"
+msgstr "सामग्री की सूची लोड करने में विफल"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。"
@@ -20774,6 +20808,7 @@ msgid "ひとり"
 msgstr "एक व्यक्ति"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "寝室"
 msgstr "बेडरूम"
 
@@ -21337,6 +21372,10 @@ msgstr "यूज़र एजेंट कॉपी करें"
 msgid "解約する前に、理由を教えてください"
 msgstr "जाने से पहले, क्या आप हमें वजह बता सकते हैं?"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材の一覧を読み込んでいます…"
+msgstr "सामग्री की सूची लोड हो रही है..."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねは匿名にもできる"
 msgstr "लाइक गुमनाम हो सकते हैं"
@@ -21652,6 +21691,10 @@ msgstr "आपका कमेंट"
 msgid "{label} ×{count}枚"
 msgstr "{label} ×{count}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "街・建物"
+msgstr "शहर और इमारतें"
+
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "英語のキャプションは6000文字以内で入力してください"
 msgstr "अंग्रेज़ी कैप्शन 6000 कैरेक्टर या उससे कम का होना चाहिए"
@@ -21771,6 +21814,10 @@ msgstr "आपकी प्रोफ़ाइल, कृतियाँ और �
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高速生成モード"
 msgstr "फ़ास्ट मोड"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "学校"
+msgstr "स्कूल"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -24176,6 +24223,10 @@ msgstr "नई ड्राइंग लेयर"
 msgid "生成モデルを変える"
 msgstr "जनरेशन मॉडल बदलें"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "スポーツ"
+msgstr "स्पोर्ट्स"
+
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "元にした画像"
 msgstr "मूल इमेज"
@@ -25983,6 +26034,7 @@ msgid "2025年（7〜12月）"
 msgstr "2025 (जुलाई-दिसंबर)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "小物"
 msgstr "प्रॉप्स"
 
@@ -28489,6 +28541,10 @@ msgstr "सुझाए गए टैग"
 msgctxt "participation theme"
 msgid "参加お題"
 msgstr "भाग लेने की थीम"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "出典"
+msgstr "क्रेडिट"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プロバイダー"
@@ -34592,6 +34648,10 @@ msgstr "{plan} 1 साल का पास {price} (ऑटो-रिन्य�
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "पब्लिश किए गए प्रॉम्प्ट वाली कृतियाँ आपके जनरेशन के लिए बेहतरीन सुझाव हैं!"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材のライセンス"
+msgstr "सामग्री लाइसेंस"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このユーザーは現在アカウントを一時停止しています。"
@@ -35095,6 +35155,10 @@ msgctxt "server-error"
 msgid "Bot採点のリクエストに失敗しました"
 msgstr "बॉट मूल्यांकन के लिए अनुरोध विफल रहा"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "和風"
+msgstr "जापानी शैली"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紅・金・白の水引を編んだ輪と、てっぺんの結び"
@@ -35534,6 +35598,10 @@ msgstr "एक जैसे कमेंट बार-बार करना, �
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "Aipictors の無料AI画像生成について"
 msgstr "Aipictors के फ़्री AI इमेज जनरेटर के बारे में"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "乗り物"
+msgstr "वाहन"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "休憩中"
@@ -36665,6 +36733,7 @@ msgid "最近使用"
 msgstr "हाल ही में इस्तेमाल किए गए"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "家具"
 msgstr "फ़र्नीचर"
 
@@ -38332,6 +38401,7 @@ msgstr "FANZA सेल्स पेज को सेव करने में 
 
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
 msgstr "नहीं मिला"
@@ -42627,6 +42697,10 @@ msgctxt "Comment"
 msgid "コメント"
 msgstr "कमेंट"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "食べ物・飲み物"
+msgstr "भोजन और पेय"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "1 回引きと、10 連の 1〜9 枠目は「通常」の割合です。"
 msgstr "सिंगल पुल और 10-पुल के पहले से 9वें स्लॉट में \"सामान्य\" दरों का उपयोग होता है।"
@@ -44047,6 +44121,10 @@ msgstr "चलिए आपका पेज सेट करते हैं। 
 msgid "ダーク"
 msgstr "डार्क"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "楽器"
+msgstr "वाद्य यंत्र"
+
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
 msgstr "छोटे शब्दों का उपयोग करके, स्पेलिंग बदलकर या किसी अन्य तरीके से खोजकर देखें, शायद परिणाम मिल जाए।"
@@ -45013,6 +45091,10 @@ msgstr "Aipictors की रेटिंग प्रणाली (सभी उ
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "स्क्वायर में सूचीबद्ध। कोई भी उन्हें जोड़ और उपयोग कर सकता है।"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材を探す"
+msgstr "सामग्री खोजें"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "無料枠は戻しました"
 msgstr "फ़्री स्लॉट वापस कर दिया गया है"
@@ -45840,6 +45922,7 @@ msgstr "सभी उम्र वाला हेडर इस्तेमा�
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 #: app/utils/user-avatar-frame.ts
 msgid "自然"
 msgstr "प्रकृति"

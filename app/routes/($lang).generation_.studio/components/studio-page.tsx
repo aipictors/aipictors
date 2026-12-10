@@ -191,6 +191,7 @@ import {
   findCharacterModel,
   studioCharacterModels,
   findStudioObject,
+  toStudioObjectName,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import {
@@ -275,6 +276,7 @@ import {
   toLightingPrompt,
 } from "~/routes/($lang).generation._index/utils/scene-light"
 import { createRandomScene } from "~/routes/($lang).generation_.studio/utils/studio-random"
+import { loadStudioLibraryForIds } from "~/routes/($lang).generation_.studio/utils/studio-object-library"
 import { StudioAiComposeButton } from "~/routes/($lang).generation_.studio/components/studio-ai-compose"
 import {
   createSceneFromBlueprint,
@@ -1114,7 +1116,7 @@ function StudioWorkspace() {
       addLayer(
         current,
         createObjectLayer({
-          name: translate(object.label),
+          name: toStudioObjectName(object, translate, i18n.locale),
           objectId,
           // 注視点の少し横（人物と重ならないように）
           position: {
@@ -2087,13 +2089,25 @@ function StudioWorkspace() {
     [update, undo, t],
   )
 
+  /** 設計図からシーンを作る（追加の素材が入っていれば、先にそのカテゴリの一覧を読む） */
+  const buildComposedScene = useCallback(
+    async (blueprint: StudioComposeBlueprint) => {
+      await loadStudioLibraryForIds(
+        (blueprint.objects ?? []).map((item) => item.id),
+      )
+      return createSceneFromBlueprint({
+        blueprint,
+        translate,
+        aspect,
+        locale: i18n.locale,
+      }).scene
+    },
+    [translate, aspect, i18n.locale],
+  )
+
   /** スタジオの「AIで構図」: 今のシーンに人物・物があれば、置き換える前に確認する */
-  const applyBlueprint = (blueprint: StudioComposeBlueprint) => {
-    const next = createSceneFromBlueprint({
-      blueprint,
-      translate,
-      aspect,
-    }).scene
+  const applyBlueprint = async (blueprint: StudioComposeBlueprint) => {
+    const next = await buildComposedScene(blueprint)
     const hasContent = scene.layers.some(
       (layer) => layer.kind === "person" || layer.kind === "object",
     )
@@ -2109,17 +2123,17 @@ function StudioWorkspace() {
     const json = sessionStorage.getItem(studioComposeBlueprintKey)
     if (!json) return
     sessionStorage.removeItem(studioComposeBlueprintKey)
-    try {
-      const blueprint = JSON.parse(json) as StudioComposeBlueprint
-      applyComposedScene(
-        createSceneFromBlueprint({ blueprint, translate, aspect }).scene,
-      )
-    } catch {
-      toast(
-        t`構図を作れませんでした。少し書き方を変えるか、時間をおいてもう一度お試しください`,
-      )
-    }
-  }, [applyComposedScene, translate, aspect, t])
+    void (async () => {
+      try {
+        const blueprint = JSON.parse(json) as StudioComposeBlueprint
+        applyComposedScene(await buildComposedScene(blueprint))
+      } catch {
+        toast(
+          t`構図を作れませんでした。少し書き方を変えるか、時間をおいてもう一度お試しください`,
+        )
+      }
+    })()
+  }, [applyComposedScene, buildComposedScene, t])
 
   // ---------- 浮かぶツールバー ----------
 

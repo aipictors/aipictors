@@ -39,6 +39,11 @@ import {
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js"
 import { type GLTF, GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"
 import {
+  loadStudioLibraryCategory,
+  toStudioLibraryCategory,
+} from "~/routes/($lang).generation_.studio/utils/studio-object-library"
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js"
+import {
   computeSkeleton,
   drawOpenpose,
   findVisibleKeypoints,
@@ -679,6 +684,8 @@ export const createStudioEngine = (
 
   const gltfLoader = new GLTFLoader()
   gltfLoader.register((parser) => new VRMLoaderPlugin(parser))
+  // 追加の素材（R2）はメッシュを meshopt で縮めてある
+  gltfLoader.setMeshoptDecoder(MeshoptDecoder)
   const objectCache = new Map<string, Promise<GLTF>>()
   let isHandKeypoints = true
   /** デッサン人形の元の形（読みこんだら全員で使う） */
@@ -864,7 +871,25 @@ export const createStudioEngine = (
     const layer = entry.layer
     if (layer.kind === "object") {
       const object = findStudioObject(layer.objectId)
-      if (object === null) return
+      if (object === null) {
+        // 追加の素材はカテゴリの一覧を読んでから置く（保存したシーン・AIで構図）
+        const category = toStudioLibraryCategory(layer.objectId)
+        if (category === null) return
+        entry.isLoading = true
+        changeLoading(1)
+        loadStudioLibraryCategory(category)
+          .then(() => {
+            if (isDisposed || entries.get(layer.id) !== entry) return
+            if (findStudioObject(layer.objectId) !== null) loadEntry(entry)
+          })
+          .catch(() => callbacks.onError(layer.objectId))
+          .finally(() => {
+            entry.isLoading = false
+            changeLoading(-1)
+            requestRender()
+          })
+        return
+      }
       if (object.file === null) {
         const mesh = createProceduralMesh(object)
         fitObject(mesh, object.fit)

@@ -6,6 +6,7 @@ import {
   findStudioObject,
   studioObjects,
   studioScenePresets,
+  toStudioObjectName,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import {
   createStandardBody,
@@ -15,8 +16,8 @@ import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/stu
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
   applySeatedFit,
+  findStudioSeatSpec,
   fitSeatedPerson,
-  studioSeatSpecs,
 } from "~/routes/($lang).generation_.studio/utils/studio-seat"
 import {
   addLayer,
@@ -165,7 +166,8 @@ const objectNote = (id: string) => {
   const object = findStudioObject(id)
   if (object === null) return ""
   const size = `${object.fit.size}m ${object.fit.axis === "y" ? "tall" : "long"}`
-  const seat = id in studioSeatSpecs ? ", seat (people can sit on it)" : ""
+  const seat =
+    findStudioSeatSpec(id) !== null ? ", seat (people can sit on it)" : ""
   return `${objectNotes[id] ?? object.tag}, ${size}${seat}`
 }
 
@@ -540,8 +542,11 @@ export const createSceneFromBlueprint = (props: {
   blueprint: StudioComposeBlueprint
   translate: (descriptor: MessageDescriptor) => string
   aspect: number
+  /** 追加の素材の名前の言語（ja 以外は英語） */
+  locale?: string
 }): StudioComposeResult => {
   const { blueprint, translate } = props
+  const locale = props.locale ?? "ja"
   const aspect = clamp(props.aspect, 0.4, 2.5)
   const notes: string[] = []
   const preset =
@@ -564,7 +569,7 @@ export const createSceneFromBlueprint = (props: {
       continue
     }
     const layer = createObjectLayer({
-      name: translate(object.label),
+      name: toStudioObjectName(object, translate, locale),
       objectId: object.id,
       position: {
         x: round(clamp(item.x, bounds.minX, bounds.maxX)),
@@ -573,8 +578,8 @@ export const createSceneFromBlueprint = (props: {
       },
       rotationY: round(normalizeAngle(item.rotation ?? 0)),
       scale: round(clamp(item.scale || 1, 0.5, 2)),
-      // 言葉は背景のプロンプトにまとめる
-      prompt: "",
+      // 前からの家具の言葉は背景のプロンプトにまとめる。追加の素材（猫・傘など）はその名前を足す
+      prompt: object.names ? object.tag : "",
     })
     // 壁・窓は部屋の壁に沿わせる（奥の壁・左の壁の近くなら、壁の位置にそろえる）
     if (isRoom && (item.id === "window" || item.id === "wall")) {
@@ -619,7 +624,7 @@ export const createSceneFromBlueprint = (props: {
       Number.isInteger(item.sitOn) && item.sitOn >= 0
         ? (objectLayers[item.sitOn] ?? null)
         : null
-    const isSeat = seat !== null && seat.objectId in studioSeatSpecs
+    const isSeat = seat !== null && findStudioSeatSpec(seat.objectId) !== null
     let poseId = studioComposePoseNotes[item.pose] ? item.pose : "stand"
     // 座る家具があるのに立ちポーズ・床のポーズなら座るポーズにする（寝ころぶはそのまま）。
     // 上半身のポーズ（振り返る・手を振るなど）は腕・上体をそのままにして脚だけ座らせる
@@ -640,7 +645,7 @@ export const createSceneFromBlueprint = (props: {
         objectLayers.find(
           (layer) =>
             layer !== null &&
-            layer.objectId in studioSeatSpecs &&
+            findStudioSeatSpec(layer.objectId) !== null &&
             !seatUsers.has(layer) &&
             isNear(layer.transform.position, item, 1.2),
         ) ?? null
@@ -675,7 +680,7 @@ export const createSceneFromBlueprint = (props: {
     const hasSupport = objectLayers.some(
       (layer) =>
         layer !== null &&
-        !(layer.objectId in studioSeatSpecs) &&
+        findStudioSeatSpec(layer.objectId) === null &&
         isNear(layer.transform.position, person.transform.position, 0.8),
     )
     if (
@@ -750,7 +755,7 @@ export const createSceneFromBlueprint = (props: {
         person.transform.position = {
           x: seat.transform.position.x,
           y: round(
-            (studioSeatSpecs[seat.objectId]?.seatY ?? 0.45) *
+            (findStudioSeatSpec(seat.objectId)?.seatY ?? 0.45) *
               seat.transform.scale.y,
           ),
           z: seat.transform.position.z,
@@ -776,7 +781,7 @@ export const createSceneFromBlueprint = (props: {
         }
         // 同じ家具に 2 人目以降が座るときは、座面の横にずらす（ソファ・ベッド）
         const used = seatUsers.get(seatLayer) ?? 0
-        const spec = studioSeatSpecs[seatLayer.objectId]
+        const spec = findStudioSeatSpec(seatLayer.objectId) ?? undefined
         if (used > 0 && spec !== undefined && spec.halfX >= 0.45) {
           const offset =
             (used % 2 === 1 ? 1 : -1) * Math.min(0.45, spec.halfX * 0.55)

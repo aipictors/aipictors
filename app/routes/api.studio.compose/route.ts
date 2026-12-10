@@ -23,6 +23,33 @@ import {
   createStudioComposeCatalog,
   studioComposeMaxText,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose"
+import {
+  type StudioComposeLibraryItem,
+  selectStudioComposeLibrary,
+  toStudioComposeLibraryNote,
+} from "~/routes/($lang).generation_.studio/utils/studio-compose-library"
+import { studioLibraryBaseUrl } from "~/routes/($lang).generation_.studio/utils/studio-object-library"
+
+/** 追加の素材の短い一覧（R2 の compose.json）。isolate の中で 10 分使い回す */
+let libraryCache: { at: number; items: StudioComposeLibraryItem[] } | null =
+  null
+
+const loadComposeLibrary = async (): Promise<StudioComposeLibraryItem[]> => {
+  if (libraryCache && Date.now() - libraryCache.at < 10 * 60 * 1000) {
+    return libraryCache.items
+  }
+  try {
+    const response = await fetch(`${studioLibraryBaseUrl}/compose.json`, {
+      cf: { cacheTtl: 600, cacheEverything: true },
+    } as RequestInit)
+    if (!response.ok) return libraryCache?.items ?? []
+    const items = (await response.json()) as StudioComposeLibraryItem[]
+    libraryCache = { at: Date.now(), items }
+    return items
+  } catch {
+    return libraryCache?.items ?? []
+  }
+}
 
 const findViewer = async (
   request: Request,
@@ -97,6 +124,16 @@ export async function action({
     )
   }
   const aspect = Number(body?.aspect)
+  // 前からの素材に、文章に合う追加の素材（猫・傘など）を足す
+  const catalog = createStudioComposeCatalog()
+  const library = selectStudioComposeLibrary(text, await loadComposeLibrary())
+  catalog.objects = [
+    ...catalog.objects,
+    ...library.map((item) => ({
+      id: item.id,
+      note: toStudioComposeLibraryNote(item),
+    })),
+  ]
   try {
     const response = await fetch(
       `${getApiBaseUrl(context)}/internal/studio/compose`,
@@ -108,7 +145,7 @@ export async function action({
           text,
           locale: typeof body?.locale === "string" ? body.locale : "ja",
           aspect: Number.isFinite(aspect) ? aspect : 1,
-          catalog: createStudioComposeCatalog(),
+          catalog,
         }),
       },
     )

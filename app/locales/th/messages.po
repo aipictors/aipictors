@@ -2538,6 +2538,7 @@ msgid "投稿者が投稿時に選んだテイスト（イラスト・セミリ�
 msgstr "แบ่งตามสไตล์ที่ครีเอเตอร์เลือกตอนโพสต์ (ภาพวาด, กึ่งสมจริง หรือสมจริง) ผลงานที่เลือก “ภาพวาด” จะแสดงในหน้านี้"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "リビング"
 msgstr "ห้องนั่งเล่น"
 
@@ -9150,6 +9151,10 @@ msgstr "ดูรายการทั้งหมด (รวม {0} ราย�
 msgid "生成中..."
 msgstr "กำลังสร้าง..."
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "季節・イベント"
+msgstr "ฤดูกาลและอีเวนต์"
+
 #: app/components/coin-help-content.tsx
 msgid "フリーコインは、主に毎日の付与やキャンペーンで受け取る無料コインです。画像生成に使えるほか、ユーザーを応援する用途にも使えます。"
 msgstr "เหรียญฟรีคือเหรียญที่คุณได้รับฟรีจากการแจกประจำวันหรือผ่านแคมเปญต่างๆ สามารถใช้สร้างรูปภาพและสนับสนุนผู้ใช้คนอื่นได้"
@@ -10358,6 +10363,10 @@ msgstr "URL รูปภาพไม่ถูกต้อง"
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "サムネイル画像を設定してください"
 msgstr "กรุณาตั้งค่ารูปขนาดย่อ"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "＊は出典の表示が要る素材（CC BY）です。"
+msgstr "* หมายถึงวัสดุที่ต้องให้เครดิต (CC BY)"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "本人確認や口座の登録がうまくいかないときは？"
@@ -11827,6 +11836,10 @@ msgstr "Pictor-chan 3D"
 msgid "切り抜く"
 msgstr "ครอบตัด"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "お風呂・洗面"
+msgstr "ห้องน้ำและห้องชำระล้าง"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-operation-parts.tsx
 msgid "現在の設定をメモする"
 msgstr "บันทึกการตั้งค่าปัจจุบัน"
@@ -12042,6 +12055,10 @@ msgstr "ข้อมูลที่จะถูกลบ"
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "GitHubで確認"
 msgstr "ดูบน GitHub"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "キッチン・家電"
+msgstr "ครัวและเครื่องใช้ไฟฟ้า"
 
 #. placeholder {0}: props.query
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
@@ -12874,6 +12891,10 @@ msgstr "เปลี่ยนพื้นหลังแช็ต"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "有料プラン（Aipictors+）"
 msgstr "แพ็กเกจแบบชำระเงิน (Aipictors+)"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "動物"
+msgstr "สัตว์"
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18作品の表示"
@@ -14123,6 +14144,7 @@ msgid "点数だけ"
 msgstr "เฉพาะคะแนน"
 
 #: app/components/app/app-not-found-page.tsx
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 #: app/utils/user-avatar-frame.ts
 msgid "ファンタジー"
@@ -15713,6 +15735,10 @@ msgstr "การสนับสนุนด้วยเหรียญพรี
 msgid "この構成で生成（3Dスタジオのシーンごと）"
 msgstr "สร้างด้วยโครงสร้างนี้ (รวมฉากใน 3D Studio)"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材を探す（例: 猫、傘、ピアノ）"
+msgstr "ค้นหาวัสดุ (เช่น แมว, ร่ม, เปียโน)"
+
 #: app/components/model-library/model-library-usage-meter.tsx
 msgid "今月の上限に達しています。{resetText} に枠が戻るか、プランを変えると追加できます。登録したモデルは削除できません。"
 msgstr "ถึงขีดจำกัดของเดือนนี้แล้ว คุณสามารถเพิ่มได้อีกเมื่อโควตารีเซ็ตในวันที่ {resetText} หรือเมื่อเปลี่ยนแพ็กเกจ โมเดลที่ลงทะเบียนแล้วจะไม่สามารถลบได้"
@@ -16605,6 +16631,10 @@ msgstr "ยกเลิกแพ็กเกจแล้ว สามารถ�
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "一括選択、解除できます"
 msgstr "เลือกหรือยกเลิกการเลือกทั้งหมดได้"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "オフィス"
+msgstr "สำนักงาน"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿・交流"
@@ -18196,6 +18226,10 @@ msgstr "ต่ออายุพาส (หมดเขต {0})"
 msgctxt "server-error"
 msgid "日付の形式が不正です"
 msgstr "รูปแบบวันที่ไม่ถูกต้อง"
+
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材の一覧を読み込めませんでした"
+msgstr "ไม่สามารถโหลดรายการวัสดุได้"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18 / R18G作品の投稿・公開には専用の追加ルールがあります。必ずR18専用利用規約をご確認ください。"
@@ -20777,6 +20811,7 @@ msgid "ひとり"
 msgstr "คนเดียว"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "寝室"
 msgstr "ห้องนอน"
 
@@ -21340,6 +21375,10 @@ msgstr "คัดลอก user agent"
 msgid "解約する前に、理由を教えてください"
 msgstr "ก่อนยกเลิก ช่วยบอกเหตุผลเราหน่อย"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材の一覧を読み込んでいます…"
+msgstr "กำลังโหลดรายการวัสดุ..."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねは匿名にもできる"
 msgstr "ถูกใจแบบไม่ระบุตัวตนได้"
@@ -21655,6 +21694,10 @@ msgstr "ความคิดเห็นของคุณ"
 msgid "{label} ×{count}枚"
 msgstr "{label} ×{count}"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "街・建物"
+msgstr "เมืองและอาคาร"
+
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
 msgid "英語のキャプションは6000文字以内で入力してください"
 msgstr "กรุณาระบุแคปชันภาษาอังกฤษไม่เกิน 6000 ตัวอักษร"
@@ -21774,6 +21817,10 @@ msgstr "โปรไฟล์ ผลงาน และความคิดเ�
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "高速生成モード"
 msgstr "โหมดสร้างเร็ว"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "学校"
+msgstr "โรงเรียน"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampling-presets.tsx
 msgid "「{presetName}」にしました"
@@ -24179,6 +24226,10 @@ msgstr "เลเยอร์การวาดใหม่"
 msgid "生成モデルを変える"
 msgstr "เปลี่ยนโมเดลการสร้าง"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "スポーツ"
+msgstr "กีฬา"
+
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "元にした画像"
 msgstr "รูปภาพต้นฉบับ"
@@ -25986,6 +26037,7 @@ msgid "2025年（7〜12月）"
 msgstr "2025 (ก.ค.–ธ.ค.)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "小物"
 msgstr "พร็อพ"
 
@@ -28492,6 +28544,10 @@ msgstr "แท็กแนะนำ"
 msgctxt "participation theme"
 msgid "参加お題"
 msgstr "หัวข้อที่เข้าร่วม"
+
+#: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+msgid "出典"
+msgstr "แหล่งที่มา"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プロバイダー"
@@ -34595,6 +34651,10 @@ msgstr "พาส {plan} 1 ปี {price} (ไม่ต่ออายุอั�
 msgid "プロンプトが公開されている作品は、生成のヒントになりますよ！"
 msgstr "ผลงานที่เปิดเผยพรอมต์จะเป็นไอเดียในการสร้างได้นะ!"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材のライセンス"
+msgstr "ใบอนุญาตของวัสดุ"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このユーザーは現在アカウントを一時停止しています。"
@@ -35098,6 +35158,10 @@ msgctxt "server-error"
 msgid "Bot採点のリクエストに失敗しました"
 msgstr "ขอประเมินโดยบอตไม่สำเร็จ"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "和風"
+msgstr "สไตล์ญี่ปุ่น"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "紅・金・白の水引を編んだ輪と、てっぺんの結び"
@@ -35537,6 +35601,10 @@ msgstr "ส่งความคิดเห็นเดิมซ้ำๆ โ�
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "Aipictors の無料AI画像生成について"
 msgstr "เกี่ยวกับการสร้างรูปภาพ AI ฟรีของ Aipictors"
+
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "乗り物"
+msgstr "ยานพาหนะ"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "休憩中"
@@ -36668,6 +36736,7 @@ msgid "最近使用"
 msgstr "ใช้ล่าสุด"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "家具"
 msgstr "เฟอร์นิเจอร์"
 
@@ -38335,6 +38404,7 @@ msgstr "บันทึกหน้าขายของ FANZA ไม่สำ�
 
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
 msgstr "ไม่พบข้อมูล"
@@ -42630,6 +42700,10 @@ msgctxt "Comment"
 msgid "コメント"
 msgstr "ความคิดเห็น"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "食べ物・飲み物"
+msgstr "อาหารและเครื่องดื่ม"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "1 回引きと、10 連の 1〜9 枠目は「通常」の割合です。"
 msgstr "การสุ่ม 1 ครั้ง และสล็อตที่ 1-9 ของการสุ่ม 10 ครั้ง จะใช้อัตรา “ปกติ”"
@@ -44050,6 +44124,10 @@ msgstr "มาสร้างหน้าโปรไฟล์ของคุณ
 msgid "ダーク"
 msgstr "มืด"
 
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
+msgid "楽器"
+msgstr "เครื่องดนตรี"
+
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "言葉を短くする・ひらがなやカタカナに変える・別の言い方にすると見つかることがあります。"
 msgstr "ลองใช้คำที่สั้นลง เปลี่ยนการสะกด หรือใช้คำอื่นในการค้นหาดูอีกครั้ง"
@@ -45016,6 +45094,10 @@ msgstr "สรุปแนวทางระดับอายุของ Aipic
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "อยู่ในจัตุรัส ทุกคนสามารถเพิ่มและใช้งานได้"
 
+#: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+msgid "素材を探す"
+msgstr "ค้นหาวัสดุ"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "無料枠は戻しました"
 msgstr "โควตาฟรีได้รับการคืนให้แล้ว"
@@ -45843,6 +45925,7 @@ msgstr "กลับไปใช้เฮดเดอร์เหมือนท
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 #: app/utils/user-avatar-frame.ts
 msgid "自然"
 msgstr "ธรรมชาติ"
