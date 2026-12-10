@@ -346,7 +346,7 @@ export function GenerationConfigView(props: Props) {
   if (props.part === "model") {
     return (
       <GenerationModelLibraryProvider>
-        <div className="flex flex-col gap-y-5">
+        <div className="flex min-w-0 flex-col gap-y-5">
           <GenerationModelSection
             onClickSearchModelWorks={(id: string, name: string) => {
               context.updateSearchWorksModelIdAndName(id, name)
