@@ -49,7 +49,10 @@ import {
   readMaintenanceFlag,
   SITE_MAINTENANCE_KV_KEY,
 } from "~/lib/maintenance-mode"
-import { replayPendingClick } from "~/lib/replay-pending-click"
+import {
+  replayPendingClick,
+  replayPendingLogin,
+} from "~/lib/replay-pending-click"
 import { cn } from "~/lib/utils"
 import { GENERATION_ENTRY_REDIRECT_SCRIPT } from "~/routes/($lang).generation._index/utils/generation-simple-entry"
 import styles from "~/tailwind.css?url"
@@ -924,6 +927,7 @@ export default function App(): React.ReactNode {
   useEffect(() => {
     setIsMounted(true)
     replayPendingClick()
+    replayPendingLogin()
   }, [])
 
   if (loaderData.isMaintenance) {

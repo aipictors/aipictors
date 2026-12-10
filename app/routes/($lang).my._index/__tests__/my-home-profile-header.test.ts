@@ -14,7 +14,12 @@ describe("マイページホームのプロフィール欄", () => {
     )
     expect(source).toContain('<div className="flex items-end gap-3">')
     expect(source).toContain(
-      '<div className="-mt-10 size-20 shrink-0 overflow-hidden rounded-full border-4 border-card bg-muted md:-mt-12 md:size-24">',
+      '<div className="relative z-10 -mt-10 size-20 shrink-0 overflow-hidden rounded-full border-4 border-card bg-muted md:-mt-12 md:size-24">',
     )
+  })
+
+  test("アイコンはヘッダー画像（relative / absolute）より前に描かれる", () => {
+    // relative を付けないと、位置指定のないアイコンがヘッダー画像の下に隠れる
+    expect(source).toContain('className="relative z-10 -mt-10 size-20')
   })
 })

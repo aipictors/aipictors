@@ -1,8 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { GiftIcon } from "lucide-react"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { useLocale } from "~/hooks/use-locale"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { toTrialDateText } from "~/utils/to-trial-date-text"
 
 type Props = {
@@ -20,9 +23,13 @@ type Props = {
 export function TrialStatusBanner(props: Props) {
   const locale = useLocale()
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const monthlyPrice = lp.price(480)
   const date = toTrialDateText(props.trialEnd, locale)
   const usd =
-    i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxText(480, i18n.locale)
 
   return (
     <div className="mb-4 rounded-2xl border border-violet-500/40 bg-violet-500/5 p-4 md:p-5">
@@ -48,7 +55,9 @@ export function TrialStatusBanner(props: Props) {
                 {tl`その後の料金`}
               </dt>
               <dd className="font-bold">
-                {tl`${date} から ¥480/月（税込）${usd}`}
+                {lp.isLocalOnly
+                  ? tl`${date} から ${monthlyPrice}/月`
+                  : tl`${date} から ¥480/月（税込）${usd}`}
               </dd>
             </div>
           </dl>

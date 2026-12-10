@@ -1,7 +1,7 @@
 /**
  * 拡散モデル・テキストエンコーダー・VAE が別ファイルの新しい世代のモデル（Z-Image など）。
  * 生成サーバー（ComfyUI 版）が名前で見分け、ステップ数・CFG・サンプラーは推奨値に固定する。
- * LoRA（SD 用）・ControlNet は使えない
+ * LoRA（SD 用）・ControlNet は使えない。Z-Image だけは Z-Image 用の LoRA が効く（isLoraCapableDit）
  */
 const DIT_MODELS = [
   { pattern: /^z[_-]?image[_-]?turbo$/i, label: "Z-Image Turbo" },
@@ -36,3 +36,9 @@ export const toDitCheckModelName = (props: {
   props.userCheckpointBaseModel === "MOSS"
     ? "moss_image"
     : props.officialModelName
+
+/**
+ * Z-Image 用の LoRA が効く DiT（生成サーバーが拡散モデルに LoRA を掛ける。SD 用の LoRA は効かない）
+ */
+export const isLoraCapableDit = (label: string | null): boolean =>
+  label === "Z-Image Turbo"

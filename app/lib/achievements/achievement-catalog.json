@@ -1512,6 +1512,96 @@
     "isHidden": false
   },
   {
+    "key": "comments-received-1",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 1,
+    "icon": "message-square-heart",
+    "threshold": 1,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-10",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 1,
+    "icon": "message-square-heart",
+    "threshold": 10,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-30",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 2,
+    "icon": "message-square-heart",
+    "threshold": 30,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-100",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 3,
+    "icon": "message-square-heart",
+    "threshold": 100,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-300",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 4,
+    "icon": "message-square-heart",
+    "threshold": 300,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-1000",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 4,
+    "icon": "message-square-heart",
+    "threshold": 1000,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-3000",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 5,
+    "icon": "message-square-heart",
+    "threshold": 3000,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-10000",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 6,
+    "icon": "message-square-heart",
+    "threshold": 10000,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-30000",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 7,
+    "icon": "message-square-heart",
+    "threshold": 30000,
+    "isHidden": false
+  },
+  {
+    "key": "comments-received-100000",
+    "category": "CREATE",
+    "series": "comments-received",
+    "tier": 7,
+    "icon": "message-square-heart",
+    "threshold": 100000,
+    "isHidden": false
+  },
+  {
     "key": "likes-given-1",
     "category": "COMMUNITY",
     "series": "likes-given",

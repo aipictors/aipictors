@@ -19,7 +19,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
 
-  const graphqlEndpoint = getServerEnvValue(context, "VITE_GRAPHQL_ENDPOINT_REMIX")
+  const graphqlEndpoint = getServerEnvValue(
+    context,
+    "VITE_GRAPHQL_ENDPOINT_REMIX",
+  )
   if (!graphqlEndpoint) {
     return toJsonResponse(
       { error: "VITE_GRAPHQL_ENDPOINT_REMIX is not configured", data: null },
@@ -60,7 +63,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const apiBaseUrl =
     getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
     "https://backend.aipictors.com"
-  const internalToken = getServerEnvValue(context, "AIPICTORS_API_INTERNAL_TOKEN")
+  const internalToken = getServerEnvValue(
+    context,
+    "AIPICTORS_API_INTERNAL_TOKEN",
+  )
   const cfAccessClientId = getServerEnvValue(
     context,
     "AIPICTORS_API_CF_ACCESS_CLIENT_ID",
@@ -118,6 +124,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
               firstMonthYen: number
               regularYen: number
             } | null
+            billing?: { currency: string; ratePerJpy: number | null } | null
           } | null
         }
       } catch {
@@ -150,6 +157,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
           interval: apiJson?.data?.interval ?? "month",
           // ライト → スタンダードの初月割引を当てるとき（請求日がその日に変わる）
           upgradeOffer: apiJson?.data?.upgradeOffer ?? null,
+          // 実際に請求される通貨（円か Adaptive Pricing の現地通貨）。確認の画面でその通貨の金額を出す
+          billing: apiJson?.data?.billing ?? null,
         },
       },
       200,
@@ -158,7 +167,9 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse(
       {
         error:
-          error instanceof Error ? error.message : "Failed to preview plan change",
+          error instanceof Error
+            ? error.message
+            : "Failed to preview plan change",
         data: null,
       },
       502,

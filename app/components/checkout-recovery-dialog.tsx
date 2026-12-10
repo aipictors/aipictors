@@ -11,6 +11,10 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { usePrepaidPass } from "~/hooks/use-prepaid-pass"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
@@ -28,7 +32,6 @@ import {
   markCheckoutRecoveryResumed,
   shouldCheckCheckoutRecovery,
 } from "~/utils/checkout-recovery-storage"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { trackFunnelEvent } from "~/utils/track-funnel-event"
 
 type Props = {
@@ -106,6 +109,9 @@ function CheckoutRecoveryDialogContent(props: {
   onDone: () => void
 }) {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
   const checkout = usePassCheckout()
   const prepaid = usePrepaidPass()
   const [isOpen, setIsOpen] = useState(true)
@@ -133,10 +139,11 @@ function CheckoutRecoveryDialogContent(props: {
 
   // 英語などのページでは、ドルの目安を添える（請求は円）
   const toPriceText = (yen: number) => {
+    if (lp.isLocalOnly) return lp.price(yen)
     const price = `¥${yen.toLocaleString("ja-JP")}`
     return i18n.locale === DEFAULT_LOCALE
       ? price
-      : `${price} (${toApproxUsdText(yen, i18n.locale)})`
+      : `${price} (${toApproxText(yen, i18n.locale)})`
   }
 
   const plan = planName(recovery.passType)

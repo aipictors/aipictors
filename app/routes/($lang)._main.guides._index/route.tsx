@@ -1,96 +1,97 @@
 import { useLingui } from "@lingui/react/macro"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
-import { BookOpenIcon, ChevronRightIcon } from "lucide-react"
+import { useLoaderData } from "@remix-run/react"
+import { ChevronRightIcon } from "lucide-react"
+import { GuideCardLink } from "~/components/guides/guide-parts"
 import { config, META } from "~/config"
 import { Link } from "~/lib/app/locale-router"
-import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
+import {
+  getGuidesIndexText,
+  listGuideCards,
+} from "~/lib/guides/guide-content"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
 import { seoHubHeaders } from "~/lib/seo-hubs/seo-hub-route"
 import { createMeta } from "~/utils/create-meta"
-import { usesEnglishContent } from "~/lib/i18n/locales"
 
 /**
- * 解説記事の一覧（日本語のみ）
+ * 解説記事の一覧。記事ごとにその言語の版（なければ英語か日本語）を出す
+ * （canonical・hreflang は app/utils/locale-path.ts）
  */
-export async function loader(_props: LoaderFunctionArgs) {
-  return {}
+export async function loader(props: LoaderFunctionArgs) {
+  const locale = toLocaleFromLang(props.params.lang)
+  return {
+    text: getGuidesIndexText(locale),
+    guides: listGuideCards(locale),
+  }
 }
 
 export const headers = seoHubHeaders
 
-export const meta: MetaFunction = (props) =>
-  createMeta(
-    { ...META.TAGS, isIndex: !usesEnglishContent(props.params.lang) },
+export const meta: MetaFunction<typeof loader> = (props) => {
+  const text = props.data?.text
+  if (!text) return []
+  const locale = toLocaleFromLang(props.params.lang)
+  return createMeta(
+    { ...META.TAGS, isIndex: text.locale === locale },
     {
-      title: "AIイラストの作り方ガイド｜呪文・モデル・投稿のしかた",
-      enTitle: "AIイラストの作り方ガイド",
-      description:
-        "AIイラストの呪文（プロンプト）の書き方、ネガティブプロンプト、モデルの選び方、キャラクターを安定させるコツ、Aipictors で生成して投稿する手順をまとめた解説記事です。",
-      enDescription:
-        "AIイラストの呪文（プロンプト）の書き方やモデルの選び方をまとめた解説記事です。",
+      title: text.title,
+      enTitle: text.title,
+      description: text.description,
+      enDescription: text.description,
       url: config.defaultOgpImageUrl,
     },
-    "ja",
+    text.locale,
   )
+}
 
 export default function GuidesIndexPage() {
   const { t } = useLingui()
+  const { text, guides } = useLoaderData<typeof loader>()
   return (
-    <div
-      className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12"
-      lang="ja"
-    >
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 pb-16">
       <nav
-        data-breadcrumb aria-label={t`パンくずリスト`}
+        data-breadcrumb
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
           {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3" />
-        <span className="text-foreground">{t`作り方ガイド`}</span>
+        <span className="text-foreground">{text.heading}</span>
       </nav>
-      <header className="space-y-2">
+      <header className="max-w-3xl space-y-2" lang={text.locale}>
         <h1 className="font-bold text-2xl tracking-tight md:text-3xl">
-          {t`AIイラストの作り方ガイド`}
+          {text.heading}
         </h1>
-        <p className="text-muted-foreground text-sm leading-relaxed">
-          {t`呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。`}
+        <p className="text-muted-foreground leading-relaxed">
+          {text.description}
         </p>
       </header>
-      <ul className="flex flex-col gap-3">
-        {GUIDE_SUMMARIES.map((guide) => (
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {guides.map((guide) => (
           <li key={guide.slug}>
-            <Link
-              to={`/guides/${guide.slug}`}
-              className="flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-foreground/40"
-            >
-              <BookOpenIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-              <span className="space-y-1">
-                <span className="block font-semibold">{guide.title}</span>
-                <span className="block text-muted-foreground text-sm">
-                  {guide.description}
-                </span>
-              </span>
-            </Link>
+            <GuideCardLink
+              guide={guide}
+              sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, calc(100vw - 32px)"
+            />
           </li>
         ))}
-        <li>
-          <Link
-            to="/prompts"
-            className="flex items-start gap-3 rounded-xl border bg-card p-4 hover:border-foreground/40"
-          >
-            <ChevronRightIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-            <span className="space-y-1">
-              <span className="block font-semibold">
-                {t`AIイラストの呪文（プロンプト）まとめ`}
-              </span>
-              <span className="block text-muted-foreground text-sm">
-                {t`キャラクター・タグ・モデルごとに、人気作品の呪文を集計しています`}
-              </span>
-            </span>
-          </Link>
-        </li>
       </ul>
+      <Link
+        to="/prompts"
+        className="flex items-center justify-between gap-3 rounded-2xl border bg-card p-4 hover:border-foreground/30"
+      >
+        <span className="space-y-1">
+          <span className="block font-semibold">
+            {t`AIイラストの呪文（プロンプト）まとめ`}
+          </span>
+          <span className="block text-muted-foreground text-sm">
+            {t`キャラクター・タグ・モデルごとに、人気作品の呪文を集計しています`}
+          </span>
+        </span>
+        <ChevronRightIcon className="size-5 shrink-0 text-muted-foreground" />
+      </Link>
     </div>
   )
 }

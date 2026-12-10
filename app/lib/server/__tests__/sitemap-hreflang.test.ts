@@ -11,7 +11,9 @@ const locs = (xml: string) =>
 
 const hreflangsOfFirstUrl = (xml: string) =>
   [
-    ...(xml.match(/<url>.*?<\/url>/)?.[0] ?? "").matchAll(/hreflang="([^"]+)"/g),
+    ...(xml.match(/<url>.*?<\/url>/)?.[0] ?? "").matchAll(
+      /hreflang="([^"]+)"/g,
+    ),
   ].map((match) => match[1])
 
 describe("toUrlSetXml", () => {
@@ -61,13 +63,20 @@ describe("toUrlSetXml", () => {
   test("R18・日本語だけのページは日本語の URL だけ", () => {
     const xml = toUrlSetXml([
       { loc: `${SITE_URL}/r/rankings` },
-      { loc: `${SITE_URL}/guides/prompt-basics` },
+      { loc: `${SITE_URL}/events/wakiaiai4` },
     ])
     expect(locs(xml)).toEqual([
       `${SITE_URL}/r/rankings`,
-      `${SITE_URL}/guides/prompt-basics`,
+      `${SITE_URL}/events/wakiaiai4`,
     ])
     expect(xml).not.toContain("hreflang")
+  })
+
+  test("解説記事は版のある言語の URL を全部載せる", () => {
+    const xml = toUrlSetXml([{ loc: `${SITE_URL}/guides/prompt-basics` }])
+    expect(locs(xml)).toHaveLength(16)
+    expect(locs(xml)).toContain(`${SITE_URL}/ko/guides/prompt-basics`)
+    expect(hreflangsOfFirstUrl(xml)).toHaveLength(17)
   })
 
   test("XML として読める", () => {

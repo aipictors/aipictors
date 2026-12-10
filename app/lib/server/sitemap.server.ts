@@ -8,6 +8,7 @@ import {
 import {
   buildLocaleAlternates,
   buildLocalePath,
+  getFixedIndexedLocales,
   isJaOnlyPath,
   isWorkDetailPath,
   parseLocalePath,
@@ -87,6 +88,8 @@ const toLocalizedUrls = (
   fileLocales: readonly SupportedLocale[],
 ) => {
   const path = url.loc.slice(SITE_URL.length) || "/"
+  // 英語版のある解説記事は日本語と英語だけ
+  const urlLocales = url.locales ?? getFixedIndexedLocales(path)
   const jaOnly = fileLocales.includes(DEFAULT_LOCALE)
     ? [{ url, loc: url.loc, alternates: "" }]
     : []
@@ -95,14 +98,14 @@ const toLocalizedUrls = (
   if (
     parseLocalePath(path).isSensitive ||
     isJaOnlyPath(path) ||
-    (isWorkDetailPath(path) && url.locales === undefined)
+    (isWorkDetailPath(path) && urlLocales === undefined)
   ) {
     return jaOnly
   }
   const locales = LOCALES.filter(
     (locale) =>
       locale.isIndexed &&
-      (url.locales === undefined || url.locales.includes(locale.code)),
+      (urlLocales === undefined || urlLocales.includes(locale.code)),
   ).map((locale) => locale.code)
   if (locales.length <= 1) {
     return locales.includes(DEFAULT_LOCALE) ? jaOnly : []
@@ -515,7 +518,10 @@ async function fetchTagNameTranslations(
           )
           .join("")} }`
         const data = await graphqlRequest<
-          Record<string, { nameTranslations: { locale: string; text: string }[] } | null>
+          Record<
+            string,
+            { nameTranslations: { locale: string; text: string }[] } | null
+          >
         >(query, variables)
         batch.forEach((name, position) => {
           translations.set(name, data?.[`t${position}`]?.nameTranslations ?? [])

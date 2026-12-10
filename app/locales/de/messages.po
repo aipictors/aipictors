@@ -1382,6 +1382,10 @@ msgctxt "Load more"
 msgid "もっと見る"
 msgstr "Mehr laden"
 
+#: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
+msgid "{date} から {monthlyPrice}/月"
+msgstr "{date} ab {monthlyPrice}/Monat"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "問題のある投稿や行為の報告"
 msgstr "Problematische Beiträge oder Verhalten melden"
@@ -1791,6 +1795,10 @@ msgstr "Kreative KI-Fotos"
 msgid "前後"
 msgstr "Z"
 
+#: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+msgid "毎月自動で更新"
+msgstr "Automatische monatliche Verlängerung"
+
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "への字"
 msgstr "Mundwinkel nach unten"
@@ -1876,6 +1884,10 @@ msgstr "Einige Dateien konnten nicht hochgeladen werden"
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "AIランキング {rank}位"
 msgstr "KI-Ranking #{rank}"
+
+#: app/components/guides/guide-features.tsx
+msgid "お題・ランキング・イベントで作品を見てもらう"
+msgstr "Präsentiere dein Werk in Themen, Rankings und Events"
 
 #: app/components/pictor-run/pictor-run-game.client.ts
 #: app/components/pictor-run/pictor-run-overlay.tsx
@@ -2840,6 +2852,10 @@ msgstr "Ausgewählt (#{0})"
 msgid "指定なし"
 msgstr "Beliebig"
 
+#: app/components/guides/guide-features.tsx
+msgid "画像や文章から、音付きのAI動画"
+msgstr "KI-Videos mit Sound aus Bildern oder Text erstellen"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "無料枠を使う"
 msgstr "Gratis-Kontingent nutzen"
@@ -2851,6 +2867,10 @@ msgstr "Deine 7-tägige kostenlose Testphase hat begonnen"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "models"
 msgstr "Modelle"
+
+#: app/components/plus-upsell-card.tsx
+msgid "ライトは初月{firstMonthLocalPrice}、2か月目から{liteLocalPrice}/月。いつでも解約できます"
+msgstr "Lite kostet {firstMonthLocalPrice} im ersten Monat und {liteLocalPrice}/Monat ab dem zweiten Monat. Du kannst jederzeit kündigen"
 
 #: app/hooks/use-follow-nudge.ts
 msgid "フォローできませんでした"
@@ -3181,6 +3201,10 @@ msgstr "Die Bewerbung von Inhalten, die auf der Seite verboten sind, ist untersa
 msgid "コイン・pt・推しとは"
 msgstr "Über Münzen, pt und Unterstützung"
 
+#: app/components/guides/guide-features.tsx
+msgid "機能と料金のまとめ"
+msgstr "Funktionen und Preise im Überblick"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "Delivery"
 msgid "納期"
@@ -3267,6 +3291,10 @@ msgstr ","
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
 msgid "ここから使う"
 msgstr "Gehe zu"
+
+#: app/components/guides/guide-parts.tsx
+msgid "{minutes}分で読めます"
+msgstr "{minutes} Min. Lesezeit"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
@@ -3455,6 +3483,10 @@ msgstr "Generierung ist langsam oder die Wartezeit ist lang"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
 msgstr "Laufen"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。お支払いは円で、目安の額は見ている国の通貨です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Die Preise verstehen sich monatlich. Die Abrechnung erfolgt in Yen; der ungefähre Betrag in deiner Landeswährung wird angezeigt. Bei jährlicher Zahlung sparst du den Betrag von 2 Monaten. Jederzeit kündbar."
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "ヘルプ内を検索"
@@ -3881,10 +3913,8 @@ msgstr "Etwas ausgelastet"
 msgid "みんなのモデル"
 msgstr "Community-Modelle"
 
-#: app/components/guides/guide-article-view.tsx
 #: app/components/home-footer.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "作り方ガイド"
 msgstr "Anleitungen (Japanisch)"
 
@@ -3959,7 +3989,6 @@ msgstr "KI-Modell auswählen"
 
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "AIイラストの作り方ガイド"
 msgstr "Leitfaden zur Erstellung von KI-Illustrationen"
 
@@ -4456,6 +4485,10 @@ msgstr "Sortiert nach Tags von Werken, die du auf diesem Gerät angesehen hast (
 msgid "お題提案を通報する"
 msgstr "Themenvorschlag melden"
 
+#: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
+msgid "初月{localFirstMonthPrice}・2か月目から{localPrice}/月・いつでも解約OK"
+msgstr "{localFirstMonthPrice} im ersten Monat, {localPrice}/Monat ab dem zweiten Monat. Jederzeit kündbar"
+
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "茶髪ポニーテール"
 msgstr "Brauner Pferdeschwanz"
@@ -4538,6 +4571,10 @@ msgstr "Wird auf dem Abschlussbildschirm angezeigt, nachdem dich jemand unterst�
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "ずっと使うなら：ライト {TRIAL_DAYS}日間無料"
 msgstr "Zum Behalten: Lite, {TRIAL_DAYS} Tage kostenlos"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（月額{liteLocalPrice}）に変えるのはいかがですか？"
+msgstr "Wie wäre es mit einem Wechsel zu Lite ({liteLocalPrice}/Monat)?"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "まだ報酬はありません"
@@ -4654,6 +4691,10 @@ msgstr "Glänzende Kristalltropfen hängen an einem silbernen Ring"
 msgid "このページにスタンプはありません"
 msgstr "Keine Sticker auf dieser Seite"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+#~ msgid "多くの国では、Stripe の決済画面にお住まいの国の通貨で金額が表示され、その通貨で支払えます（Stripe のレートで換算した、手数料込みの金額です）。日本円（JPY・税込）を選んで払うこともでき、その場合はカード会社のレートで換算され、海外事務手数料がかかることがあります。このページの円以外の金額は目安で、決済画面の金額とは少し違うことがあります。"
+#~ msgstr "In den meisten Ländern zeigt der Stripe-Zahlungsbildschirm den Betrag in deiner Landeswährung an, in der du auch bezahlen kannst (dieser Betrag enthält Gebühren, die zum Stripe-Kurs umgerechnet wurden). Du kannst auch in japanischen Yen (JPY, inkl. MwSt.) bezahlen; in diesem Fall erfolgt die Umrechnung zum Kurs deines Kreditkartenanbieters, wobei ggf. Gebühren für Auslandstransaktionen anfallen. Beträge in anderen Währungen als Yen auf dieser Seite sind Schätzwerte und können leicht vom Betrag auf dem Zahlungsbildschirm abweichen."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "青目"
@@ -4691,6 +4732,10 @@ msgstr "Die letzte Nachricht stammt nicht von einem Nutzer"
 msgctxt "gacha-prize"
 msgid "宝石の首飾り"
 msgstr "Juwelenhalskette"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "読んだ内容を、生成画面で試してみましょう"
+msgstr "Probiere das Gelesene direkt auf der Generierungsseite aus"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
@@ -4738,6 +4783,10 @@ msgstr "Tagesthema für {day}.{0}.: {title}"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "メールアドレスを入力してください"
 msgstr "Gib deine E-Mail-Adresse ein"
+
+#: app/routes/($lang)._main.plus.success/route.tsx
+msgid "{date} から {trialMonthlyPrice}/月"
+msgstr "{date} ab {trialMonthlyPrice}/Monat"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -5364,6 +5413,10 @@ msgstr "Pausiert bleiben und abmelden"
 #: app/routes/($lang).generation._index/components/task-view/star-rating.tsx
 msgid "お気に入り {starNumber}"
 msgstr "Favorit {starNumber}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の決済額は {chargedNowLocalPrice} です（{currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 {upgradeRegularLocalPrice} で継続されます。"
+msgstr "Der zu zahlende Betrag für dieses Mal beträgt {chargedNowLocalPrice} (abzüglich der verbleibenden Tage für {currentPassName}). Ein neuer einmonatiger Zeitraum beginnt heute, danach wird das Abonnement für monatlich {upgradeRegularLocalPrice} fortgesetzt."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "横座り"
@@ -6123,8 +6176,8 @@ msgid "無断転載、プライバシー、肖像権についての報告の場�
 msgstr "Wenn du unautorisierte Reposts, Datenschutz- oder Bildrechtsverletzungen meldest, gib bitte Details zur Originalquelle oder der betroffenen Person an."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
-msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
-msgstr "Die Abrechnung erfolgt in JPY; die Dollarbeträge sind Schätzungen."
+#~ msgid "料金の請求は円です。英語の画面のドルの額は目安です。"
+#~ msgstr "Die Abrechnung erfolgt in JPY; die Dollarbeträge sind Schätzungen."
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
@@ -6555,6 +6608,10 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "Anatomische Fehler"
 
+#: app/components/guides/guide-parts.tsx
+msgid "基本"
+msgstr "Grundlagen"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Sticker-Platz durchsuchen"
@@ -6721,6 +6778,10 @@ msgstr "Eine Link-Schaltfläche führt zu deinem Portfolio oder Shop"
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18コンテンツ利用規約（投稿ガイドライン）を見る"
 msgstr "R18-Nutzungsbedingungen (Richtlinien zur Veröffentlichung) ansehen"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額（税込）です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Die Preise verstehen sich monatlich (inkl. MwSt.). Bei jährlicher Zahlung sparst du den Betrag von 2 Monaten. Jederzeit kündbar."
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "今日のお題に参加する"
@@ -6905,6 +6966,10 @@ msgstr "10 pro Tag"
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
 msgstr "Warum nicht durch kreative Aktivitäten mit Deltamon den Spaß an der KI-Kreation entdecken?"
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（100コイン{coinPrice}〜）"
+msgstr "Nur Münzen kaufen (ab 100 Münzen für {coinPrice})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{count}枚"
 msgstr "{count}"
@@ -6979,6 +7044,10 @@ msgstr "Genitalien, Penetration und Ähnliches müssen unkenntlich gemacht werde
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "Deine Werk-Seite erhält ein Werbebanner und Vorschaubilder bekommen eine PR-Markierung"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "作例の「この呪文で生成する」から、同じモデルと呪文で始められます。"
+msgstr "Über „Mit diesem Prompt generieren“ bei einem Beispiel kannst du direkt mit demselben Modell und Prompt starten."
+
 #: app/components/home-footer.tsx
 msgid "個人情報保護方針"
 msgstr "Datenschutzerklärung"
@@ -7046,6 +7115,10 @@ msgstr "Basis-Zeitplan"
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea.tsx
 msgid "オフにする"
 msgstr "Ausschalten"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライトの方だけの初月 {upgradeFirstMonthLocalPrice} が適用されます。"
+msgstr "Der Preis von {upgradeFirstMonthLocalPrice} für den ersten Monat gilt nur für Lite."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
 msgid "VAE（色・線の仕上げ）"
@@ -7412,6 +7485,10 @@ msgstr ""
 msgid "R-15 作品のいいねを匿名にする"
 msgstr "Likes bei R15-Werken anonymisieren"
 
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Die Preise verstehen sich monatlich. Bei jährlicher Zahlung sparst du den Betrag von 2 Monaten. Jederzeit kündbar."
+
 #. placeholder {0}: sticker.title
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "スタンプ「{0}」を送信"
@@ -7739,6 +7816,10 @@ msgstr "Intensität: {intensity}%"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 のページ（年齢確認のあと）だけに出します。全年齢のページには出ません。空の項目は全年齢のプロフィールがそのまま出ます。アイコンと名前は共通です。"
 msgstr "Wird nur auf deiner R18-Seite (nach der Altersbestätigung) angezeigt, niemals auf der Seite für alle Altersgruppen. Leere Felder übernehmen die Daten aus deinem Profil für alle Altersgruppen. Avatar und Name sind für beide gleich."
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは¥{litePrice}/月から。いつでも解約できます{usd}"
+msgstr "Bezahlte Tarife ab ¥{litePrice}/Monat. Jederzeit kündbar ({usd})"
 
 #: app/utils/leave-survey.ts
 msgid "作りたかった絵と、実際の仕上がりの違いを教えてください"
@@ -8647,6 +8728,10 @@ msgctxt "meta"
 msgid "今日のR18人気作品"
 msgstr "Beliebte R18-Werke von heute"
 
+#: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+msgid "{savingPrice}おトク"
+msgstr "{savingPrice} gespart"
+
 #: app/components/style-creators/style-names.ts
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "イラスト・アニメ調"
@@ -8672,6 +8757,10 @@ msgstr "Stile suchen"
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "追加しています"
 msgstr "Wird hinzugefügt"
+
+#: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
+msgid "{fromPrice}〜"
+msgstr "Ab {fromPrice}"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "今週の人気 AIフォト"
@@ -9341,6 +9430,10 @@ msgstr "Sichtbarkeit"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しのクリエイターをフォロー♪"
 msgstr "Folge deinen Lieblings-Creators♪"
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "1日あたり約{perDayPrice}"
+msgstr "Ca. {perDayPrice} pro Tag"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "一覧に戻る"
@@ -10982,6 +11075,10 @@ msgstr "Bitte melde dich an, um dieses Werk zu liken"
 msgid "確認メールを送る"
 msgstr "Link senden"
 
+#: app/components/plus-upsell-card.tsx
+msgid "ライトは{liteLocalPrice}/月。いつでも解約できます"
+msgstr "Lite kostet {liteLocalPrice}/Monat. Du kannst jederzeit kündigen"
+
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
 msgid "非公開（アーカイブ）"
 msgstr "Privat (Archiviert)"
@@ -12020,6 +12117,10 @@ msgstr "Beiträge: beliebig"
 msgid "呪文を公開している人気作品で使われたモデルです。"
 msgstr "Modelle, die bei beliebten Werken mit öffentlichen Prompts verwendet wurden."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（{liteLocalPrice}）で続ける"
+msgstr "Mit Lite fortfahren ({liteLocalPrice})"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推し（応援）"
 msgstr "Creator unterstützen"
@@ -12321,6 +12422,10 @@ msgstr "Gib den Namen eines Creators ein, den du finden möchtest. Ein Teil des 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "24時間以内に確認"
 msgstr "Innerhalb von 24 Stunden geprüft"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
+msgstr "Keine Kreditkarte erforderlich. Tarife ab {fromPrice}/Monat, der erste Monat zum halben Preis."
 
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
@@ -12810,6 +12915,10 @@ msgstr "URL konnte nicht erstellt werden. Bitte warte einen Moment und versuche 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "生成例{0}"
 msgstr "Beispiel {0}"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{derivedPrice} を Stripe で支払う"
+msgstr "{derivedPrice} via Stripe bezahlen"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
@@ -13687,6 +13796,10 @@ msgstr "Stil/Komposition"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "箱"
 msgstr "Box"
+
+#: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+msgid "その後 {monthlyPrice}/月"
+msgstr "Danach {monthlyPrice}/Monat"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "「R18」に切り替えたときの一覧で、設定でR-18Gもオンにしている人にだけ"
@@ -16096,11 +16209,13 @@ msgstr "Weiser"
 #~ msgid "AI動画生成（画像から・文章から）"
 #~ msgstr "KI-Videoerstellung (aus Bild oder Text)"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/plan-upsell/member-limit-upsell.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
 msgid "/月"
 msgstr "/Monat"
@@ -16521,6 +16636,10 @@ msgstr "Jetzt sind auch Größen über 2048×2048 möglich. Ändern über „Eig
 #: app/components/genre-works/genre-works-config.ts
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
 msgstr "Öffne den Generator, wähle ein Anime-Modell und beschreibe, was du möchtest. Prompts, die bei anderen Werken geteilt wurden, sind ein guter Ausgangspunkt."
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の即時決済額は {chargedNowLocalPrice} です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。"
+msgstr "Der sofort fällige Betrag beträgt {chargedNowLocalPrice}. Dies wird via Stripe als anteilige Differenz unter Berücksichtigung des ungenutzten Zeitraums abgerechnet."
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "所在地の地図"
@@ -17278,6 +17397,10 @@ msgstr "Es erscheint in der Eventliste und ist für jeden sichtbar."
 msgctxt "Deselect"
 msgid "解除"
 msgstr "Abwählen"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "その後 {litePrice}/月"
+msgstr "Danach {litePrice}/Monat"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "修正内容"
@@ -18119,6 +18242,10 @@ msgstr "Auf alle Bildebenen anwenden"
 msgid "今日のR18人気作品"
 msgstr "Beliebte R18-Werke von heute"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{chargedNowLocalPrice} を決済して変更する"
+msgstr "{chargedNowLocalPrice} bezahlen und wechseln"
+
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 msgid "コレクションは、好きな作品を集めてまとめたものです"
 msgstr "Eine Sammlung fasst deine Lieblingswerke an einem Ort zusammen"
@@ -18720,6 +18847,10 @@ msgstr "{0} Mal"
 msgid "{sec}秒"
 msgstr "{sec} Sek."
 
+#: app/components/guides/guide-article-view.tsx
+msgid "使った呪文とモデルを見る"
+msgstr "Verwendete Prompts und Modelle anzeigen"
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
 msgstr "Wenn du auf andere reagierst, schauen sie sich eher auch deine Werke an"
@@ -18908,6 +19039,10 @@ msgstr "Mintgrünes Hemd"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "日本の銀行口座（円）と日本の住所で登録できます"
 msgstr "Ich habe ein japanisches Bankkonto (JPY) und eine japanische Adresse"
+
+#: app/routes/($lang).my._index/components/my-stats-timeline.tsx
+msgid "棒をタップすると数が見られます"
+msgstr "Tippe auf einen Balken, um die Anzahl zu sehen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（ライトは{TRIAL_DAYS}日間無料）"
@@ -19908,6 +20043,10 @@ msgstr "Nur mit R18-Erlaubnis"
 msgid "イベント・今日のお題"
 msgstr "Events & Tagesthemen"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedPrice}を決済しました。次回以降は月額{renewalPrice}です。"
+msgstr "Tarifänderung abgeschlossen. Du wurdest sofort auf {nextPassName} umgestellt und {chargedPrice} wurden berechnet. Zukünftige Verlängerungen kosten monatlich {renewalPrice}."
+
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 msgid "コレクションはまだありません"
@@ -20026,6 +20165,10 @@ msgstr "Die Aipictors-Videogenerierung ist ein reiner Browserdienst, mit dem du 
 msgid "左の足首"
 msgstr "Linker Knöchel"
 
+#: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
+msgid "{localPrice}/月・いつでも解約OK"
+msgstr "{localPrice}/Monat, jederzeit kündbar"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ローズゴールドのハートのふちと、右下のぴくたーちゃん"
@@ -20111,6 +20254,10 @@ msgstr "Bild mit KI bearbeiten (50 Münzen)"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "推しポイント・貢献度"
 msgstr "Unterstützungs- & Beitragspunkte"
+
+#: app/components/guides/guide-features.tsx
+msgid "1日{dailyImages}枚まで・1回{perRequest}枚"
+msgstr "Bis zu {dailyImages} pro Tag · {perRequest} pro Durchgang"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "上下の角度"
@@ -20397,8 +20544,8 @@ msgid "大量のアカウント作成"
 msgstr "Erstellung vieler Konten"
 
 #: app/components/guides/guide-article-view.tsx
-msgid "読んだ内容は、生成画面ですぐに試せます。"
-msgstr "Du kannst das Gelesene direkt auf der Generierungs-Seite ausprobieren."
+#~ msgid "読んだ内容は、生成画面ですぐに試せます。"
+#~ msgstr "Du kannst das Gelesene direkt auf der Generierungs-Seite ausprobieren."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Generation Information"
@@ -20436,6 +20583,10 @@ msgstr "Anleitung (3 Schritte)"
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "傘をたたんで空を見上げている"
 msgstr "Regenschirm zusammenklappen und in den Himmel schauen"
+
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "{perMonth}（年{yearTotal}）"
+msgstr "{perMonth} ({yearTotal} pro Jahr)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決済みにしました。ご利用ありがとうございました"
@@ -21130,6 +21281,10 @@ msgctxt "server-error"
 msgid "プランに加入中のため、ライト1日体験は使えません"
 msgstr "Du kannst die 1-tägige Lite-Testversion nicht nutzen, während du bereits einen Tarif abonniert hast"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額{renewalPrice}です。"
+msgstr "Tarifänderung abgeschlossen. Du wurdest auf {nextPassName} umgestellt. Es erfolgt keine sofortige Abbuchung; zukünftige Verlängerungen kosten monatlich {renewalPrice}."
+
 #: app/components/app/app-development-page.tsx
 msgid "このページは開発中です。"
 msgstr "Diese Seite befindet sich in der Entwicklung."
@@ -21634,6 +21789,10 @@ msgstr "Du nutzt einen einmaligen Pass (keine automatische Verlängerung)"
 msgid "元"
 msgstr "Original"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "Die Abrechnung erfolgt in {dialogBillingCode} und wird zum Stripe-Wechselkurs zum Zeitpunkt der Abrechnung umgerechnet. Der oben genannte Betrag ist ein Schätzwert basierend auf dem Wechselkurs der letzten Zahlung."
+
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
 msgstr "Kostenlos registrieren"
@@ -21845,6 +22004,9 @@ msgstr "Seifenblasen, die um einen Pastellring kreisen"
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "次のコマ"
 msgstr ""
+#: app/components/guides/guide-parts.tsx
+msgid "Aipictorsの使い方"
+msgstr "Nutzung von Aipictors"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
@@ -21874,6 +22036,10 @@ msgstr "Hinzugefügte Prompts anzeigen"
 #: app/components/album/albums-index-page.tsx
 msgid "作成が新しい順"
 msgstr "Zuletzt erstellt"
+
+#: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+msgid "年 {yearlyTotalPrice}をまとめてお支払い"
+msgstr "Jährliche Zahlung von {yearlyTotalPrice}"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインで出すときは、無料のフリーコインは使えません。宣伝のルールは案内ページで確認してください。"
@@ -22125,8 +22291,8 @@ msgid "お題ページを見る"
 msgstr "Tagesthema öffnen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
-msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
-msgstr "Japanische Yen (JPY), inkl. MwSt. Die Dollarbeträge auf dieser Seite sind Schätzungen zu etwa ¥{yenPerUsd} pro 1 US-Dollar. Dein Kartenherausgeber rechnet die Belastung zu seinem eigenen Kurs um und erhebt möglicherweise eine Auslandseinsatzgebühr, daher kann der Betrag auf deinem Auszug leicht abweichen."
+#~ msgid "日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥{yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。"
+#~ msgstr "Japanische Yen (JPY), inkl. MwSt. Die Dollarbeträge auf dieser Seite sind Schätzungen zu etwa ¥{yenPerUsd} pro 1 US-Dollar. Dein Kartenherausgeber rechnet die Belastung zu seinem eigenen Kurs um und erhebt möglicherweise eine Auslandseinsatzgebühr, daher kann der Betrag auf deinem Auszug leicht abweichen."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22373,6 +22539,10 @@ msgstr "Digitale Welt"
 #~ msgid "応援コイン受け取り"
 #~ msgstr "Erhaltene Unterstützungs-Münzen"
 
+#: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+msgid "初月{firstMonthPriceText}ではじめる"
+msgstr "Für {firstMonthPriceText} im ersten Monat starten"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しの枚数が多いほど、推しの色（ランキングなど）が目立つ色になります。作品のコメントはふつうのコメントとして書けます（推しは付けられません）。"
 msgstr "Je größer die Unterstützung, desto auffälliger wird die Farbe der Unterstützung (in Rankings usw.). Kommentare zu Werken können als normale Kommentare verfasst werden (Unterstützung kann hier nicht angehängt werden)."
@@ -22547,6 +22717,10 @@ msgstr "Vorteil des Werbeplatzes"
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "Der Prompt sowie die Namen der verwendeten Modelle oder LoRAs sind für jeden sichtbar, der die URL öffnet."
+
+#: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
+msgid "2か月目から {monthlyPrice}/月"
+msgstr "{monthlyPrice}/Monat ab dem zweiten Monat"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "スタンダードなら週20枚（Nano Banana 2 も）"
@@ -23380,6 +23554,10 @@ msgstr "Abonnieren"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "描き込みが増える、基本のノイズ法"
 msgstr "Grundlegende Noise-Methode für mehr Details"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{unpaidPassName}（{unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。"
+msgstr "Dein Tarif ist derzeit pausiert, da die Verlängerungszahlung für {unpaidPassName} ({unpaidLocalPrice}) nicht verarbeitet werden konnte."
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "キャラクターセリフ風"
@@ -24694,6 +24872,10 @@ msgstr "Zeitlich begrenzte Erfolge"
 msgctxt "meta"
 msgid "二次創作と収益化についての運営の考え方"
 msgstr "Fan-Werke und Einnahmen: Unsere Position"
+
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要（今日は請求なし）・{days}日後から {monthlyPrice}/月で自動更新"
+msgstr "Kreditkarte erforderlich (heute keine Gebühr). Automatische Verlängerung nach {days} Tagen für {monthlyPrice}/Monat"
 
 #: app/components/search/sensitive-keyword-warning.tsx
 msgid "「{keyword}」はセンシティブなキーワードとして検出されました。"
@@ -26740,6 +26922,10 @@ msgstr "Premium-Münzen abgelaufen"
 msgid "作った画像はどうなりますか？"
 msgstr "Was passiert mit den Bildern, die ich mache?"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "この呪文で生成する"
+msgstr "Mit diesem Prompt generieren"
+
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
@@ -26872,6 +27058,7 @@ msgstr "Kompositionen mit Figuren erstellen"
 msgid "みんなが楽しく使うために"
 msgstr "Damit es allen Spaß macht"
 
+#: app/components/guides/guide-features.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsでできること"
 msgstr "Was du auf Aipictors tun kannst"
@@ -27529,6 +27716,7 @@ msgstr "Die generierten Bilder konnten nicht geladen werden. Bitte versuche es g
 msgid "保護した理由など（自分だけに表示）"
 msgstr "Grund für den Schutz usw. (nur für dich sichtbar)"
 
+#: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "ネガティブ"
@@ -28260,6 +28448,10 @@ msgstr "Laden fehlgeschlagen"
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "無料は1日10枚までです。プランなら、このまま続けて作れます。"
 msgstr "Kostenlos sind bis zu 10 Bilder pro Tag. Mit einem Tarif kannst du direkt weiter generieren."
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、年額 {renewalLocalPrice} で継続されます。"
+msgstr "Ab dem nächsten Verlängerungsdatum {nextDateText} wird das Abonnement für jährlich {renewalLocalPrice} fortgesetzt."
 
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は依頼した人がキャンセルしました"
@@ -29026,6 +29218,10 @@ msgstr "Zurück"
 msgid "作成日"
 msgstr "Erstellt am"
 
+#: app/components/guides/guide-features.tsx
+msgid "無料で毎日{freeImages}枚、AIで画像を生成"
+msgstr "Täglich {freeImages} KI-Bilder kostenlos generieren"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "数十万の作品から好きな絵が見つかるよ"
 msgstr "Finde deine Favoriten unter Hunderttausenden von Werken"
@@ -29227,6 +29423,10 @@ msgctxt "gacha-prize"
 msgid "オーロラ"
 msgstr "Aurora"
 
+#: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
+msgid "プランを選ぶ（初月{firstMonthFromPrice}〜）"
+msgstr "Tarif wählen (ab {firstMonthFromPrice} im ersten Monat)"
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "キャラクター・服装・ポーズ・背景・用途（アイコン・壁紙など）を具体的に書くと伝わりやすいです"
 msgstr "Beschreibe Charakter, Outfit, Pose, Hintergrund und Zweck (Avatar, Wallpaper usw.) genau, damit es klar verständlich ist"
@@ -29414,6 +29614,10 @@ msgstr "Folge Nutzern und setze Lesezeichen, um später zurückzukehren"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "公開できませんでした"
 msgstr "Veröffentlichung fehlgeschlagen"
+
+#: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
+msgid "月額"
+msgstr "Monatlich"
 
 #: app/components/images-preview.tsx
 msgid "キャプションを隠す"
@@ -29731,6 +29935,10 @@ msgctxt "prompt-keyword"
 msgid "避けたい内容"
 msgstr "Zu vermeidende Inhalte"
 
+#: app/components/guides/guide-parts.tsx
+msgid "テクニック"
+msgstr "Techniken"
+
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
 msgstr "Veröffentlichungsdatum"
@@ -29971,6 +30179,10 @@ msgstr "Ja. Nach dem Anmelden bekommst du jeden Tag 100 Gratis-Münzen – genug
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
 msgstr "Vorabend des 4. Jubiläums"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、月額 {renewalLocalPrice} で継続されます。"
+msgstr "Ab dem nächsten Verlängerungsdatum {nextDateText} wird das Abonnement für monatlich {renewalLocalPrice} fortgesetzt."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "R18のモザイクを外す"
@@ -30652,6 +30864,10 @@ msgstr "Bitte lege mindestens ein Tag fest."
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です（読み込み中は全部残っているときの値）。"
 msgstr "Die Tabelle oben zeigt die tatsächliche Rate mit der aktuellen Anzahl verbleibender UUR ({remaining} / {total}) (während des Ladens wird angenommen, dass alle übrig sind)."
 
+#: app/components/guides/guide-features.tsx
+msgid "LoRAの学習とアップロード（自分のキャラクターや画風）"
+msgstr "LoRA trainieren und hochladen (eigene Charaktere oder Kunststile)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "今のモデルは LoRA に対応していません"
 msgstr "Dieses Modell unterstützt kein LoRA"
@@ -30983,6 +31199,10 @@ msgstr "Charakter entfernen"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "Nano Banana 2・予約生成"
 msgstr "Nano Banana 2, geplante Generierung"
+
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+msgid "100 枚 {coinLocalPrice} から。1,000 枚以上は 1 割おまけ"
+msgstr "Ab {coinLocalPrice} für 100 Münzen. 10 % Bonus ab 1.000 Münzen."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り幅"
@@ -31330,6 +31550,10 @@ msgstr "Welche Prompts sollte ich schreiben?"
 msgid "{modelName}（{modelKind}・{modelBaseModel}）"
 msgstr "{modelName} ({modelKind}, {modelBaseModel})"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "毎日コインが届いて、広告も消える。月額{fromPrice}から、いつでも解約できます。"
+msgstr "Erhalte täglich Münzen und schalte Werbung aus. Ab {fromPrice}/Monat, jederzeit kündbar."
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の作品として投稿できます。性器などにはモザイクが必要で、投稿画面にはモザイクをかける場所をおすすめする機能があります。"
 msgstr "Du kannst sie als R18-Werk veröffentlichen. Geschlechtsteile müssen zensiert werden; die Veröffentlichungsmaske bietet eine Funktion, die Stellen zur Zensur vorschlägt."
@@ -31405,6 +31629,10 @@ msgstr "Bitte füge ein Bild unter {maxSizeLabel} ein"
 msgctxt "meta"
 msgid "Aipictorsに投稿されたAI小説の一覧です。AIと一緒に書かれた物語や、AIイラストの挿絵つきの小説を、新着順・人気順で読めます。"
 msgstr "Durchstöbere auf Aipictors veröffentlichte KI-Geschichten. Lese Geschichten, die mit KI geschrieben und mit KI-Kunst illustriert wurden, sortiert nach neuesten oder beliebtesten."
+
+#: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
+msgid "{localYearlyPrice}/年・解約すると更新日まで使えます"
+msgstr "{localYearlyPrice}/Jahr. Nach einer Kündigung kannst du den Dienst bis zum Ende des Abrechnungszeitraums weiter nutzen"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4年間でつくったもの"
@@ -32141,6 +32369,10 @@ msgstr "Es fühlt sich toll an, Reaktionen zu bekommen!"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "順位"
 msgstr "Rang"
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは{liteLocalPrice}/月から。いつでも解約できます"
+msgstr "Bezahlte Tarife ab {liteLocalPrice}/Monat. Jederzeit kündbar."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34498,8 +34730,8 @@ msgid "上位作品"
 msgstr "Top-Werke"
 
 #: app/routes/($lang)._main.guides._index/route.tsx
-msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
-msgstr "Wir haben zusammengefasst, was du beim Erstellen von KI-Illustrationen wissen musst, wie das Schreiben von Prompts und die Auswahl von Modellen. In den Prompt-Zusammenfassungen kannst du sehen, welche Prompts für echte Werke verwendet wurden."
+#~ msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
+#~ msgstr "Wir haben zusammengefasst, was du beim Erstellen von KI-Illustrationen wissen musst, wie das Schreiben von Prompts und die Auswahl von Modellen. In den Prompt-Zusammenfassungen kannst du sehen, welche Prompts für echte Werke verwendet wurden."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "応募期間"
@@ -34818,6 +35050,10 @@ msgstr "Dieses Benutzerkonto ist derzeit gesperrt."
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランを比べる"
 msgstr "Tarife vergleichen"
+
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "多くの国では、お住まいの国の通貨で表示・お支払いできます。正確な通貨と金額は決済画面に表示されます。"
+msgstr "In den meisten Ländern werden Preise und Zahlungen in deiner Landeswährung angezeigt. Die genaue Währung und der Betrag werden an der Kasse angezeigt."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ぴくたーちゃんのページ"
@@ -35338,6 +35574,10 @@ msgctxt "meta"
 msgid "受けたリクエスト・出したリクエストの管理"
 msgstr "Aufträge verwalten"
 
+#: app/components/trial-terms.tsx
+msgid "カードの登録が必要です（今日は請求されません）。{days}日後から {monthlyPrice}/月で自動更新。解約はプランのページからいつでもできます。"
+msgstr "Kreditkarte erforderlich (heute keine Gebühr). Automatische Verlängerung nach {days} Tagen für {monthlyPrice}/Monat. Du kannst jederzeit über die Tarifseite kündigen."
+
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 msgid "新しいユーザー ID"
 msgstr "Neue Nutzer-ID"
@@ -35616,6 +35856,10 @@ msgstr "Unsere Empfehlung"
 #: app/routes/events.wakiaiai/route.tsx
 msgid "東海地方で初かもしれない、生成AIを利用したイラストの展示やグッズ等の展示即売会"
 msgstr "Möglicherweise das erste Event in der Tokai-Region mit Ausstellungen und Verkauf von KI-generierten Illustrationen und Merchandise."
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "2か月目から{litePrice}/月"
+msgstr "{litePrice}/Monat ab dem zweiten Monat"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
@@ -36323,6 +36567,11 @@ msgstr "Alle"
 msgctxt "meta"
 msgid "立つ・歩く・ダンス・格闘・感情表現など{count}種類のポーズを、カテゴリやキーワードで探せるポーズ資料集。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
 msgstr ""
+#. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
+#. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{MIN_CUSTOM_COINS} 枚から。100 枚あたり {per100Price}、{0} 枚以上で {1}% おまけ"
+msgstr "Ab {MIN_CUSTOM_COINS}. {per100Price} pro 100, ab {0} Münzen {1}% Bonus."
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
@@ -37641,6 +37890,11 @@ msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "Fließender Nebelrand mit einem Planeten in der Ecke und einer kleinen Platinkrone"
 
+#. placeholder {0}: Math.round(COIN_CAMPAIGN.rate * 100)
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（{coinPrice}〜・いま{0}%増量）"
+msgstr "Nur Münzen kaufen (ab {coinPrice}・derzeit {0} % Bonus)"
+
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
 msgstr "Bild mit „{query}“ generieren"
@@ -38306,6 +38560,10 @@ msgstr "Wähle eine Altersfreigabe: für alle Altersgruppen, R15, R18 oder R18G.
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績レベルを上げる"
 msgstr "Dein Level erhöhen"
+
+#: app/components/trial-terms.tsx
+msgid "今日のお支払いは {zeroPrice}"
+msgstr "Heutige Zahlung beträgt {zeroPrice}"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Aipictorsの公式マスコットキャラクターです。AI画像生成の世界を案内する可愛らしいキャラクターとして親しまれています。"
@@ -41175,6 +41433,10 @@ msgstr "Bereits hinzugefügt"
 msgid "{0}の{1}か月目の特典まで、あと{2}日"
 msgstr "Noch {2} Tag(e) bis zu den Vorteilen für den {1}. Monat bei {0}"
 
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Die Preise sind in JPY (inkl. MwSt.); Beträge in anderen Währungen dienen nur zur Orientierung. In vielen Ländern kannst du an der Kasse in deiner Landeswährung bezahlen. Monatliche Abos sind jederzeit kündbar, und bei jährlichen Abos sparst du die Kosten für 2 Monate."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案を取り下げました"
 msgstr "Vorschlag zurückgezogen"
@@ -41924,6 +42186,7 @@ msgid "画像生成の利用規約"
 msgstr "Nutzungsbedingungen für Bildgenerierung"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/components/guides/guide-article-view.tsx
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "目次"
 msgstr "Inhalt"
@@ -42097,6 +42360,7 @@ msgstr "Die Beschreibung und die Nutzungsbedingungen widersprechen sich. Bitte p
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "Die Seite zum Ändern deiner Zahlungsmethode konnte nicht geöffnet werden."
 
+#: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
@@ -43193,6 +43457,10 @@ msgctxt "meta"
 msgid "「{title}」のAIイラストスタンプ"
 msgstr "KI-Illustrations-Sticker für „{title}“"
 
+#: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
+msgid "これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から {monthlyPrice}/月で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。"
+msgstr "Wenn du noch nie einen kostenpflichtigen Tarif abonniert hast, kannst du Lite (monatlich) 7 Tage lang kostenlos testen (einmalig pro Person). Zur Anmeldung ist eine Kreditkarte erforderlich. Während der 7 Tage fallen keine Gebühren an; ab dem 8. Tag verlängert sich das Abo automatisch für {monthlyPrice}/Monat. Wenn du während des Testzeitraums über diese Seite kündigst, fallen keine Gebühren an und du kannst den Dienst bis zum Ende der Testphase weiter nutzen. Das Angebot gilt nur einmal pro Karte; ein zweiter Versuch wird storniert und es fallen keine Kosten an. Für Nutzer, die bereits einen Tarif abonniert hatten, sowie für die monatlichen Standard- und Premium-Tarife, ist der erste Monat zum halben Preis erhältlich."
+
 #: app/components/requests/request-ui.tsx
 msgid "{deliveryDays, plural, other {{deliveryDays}日}}"
 msgstr "{deliveryDays, plural, one {{deliveryDays} Tag} other {{deliveryDays} Tage}}"
@@ -43983,6 +44251,7 @@ msgstr "3D-Objekt"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "Willkommen zurück! Und falls du neu bist, willkommen bei Aipictors!"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/home-international-hero.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
@@ -44004,6 +44273,10 @@ msgstr "Willkommen zurück! Und falls du neu bist, willkommen bei Aipictors!"
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "プランを見る"
 msgstr "Tarife ansehen"
+
+#: app/components/guides/guide-features.tsx
+msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
+msgstr "Komposition mit einer posierbaren Puppe und Kamera im 3D-Studio festlegen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"
@@ -44437,6 +44710,12 @@ msgstr "Benachrichtigungen erhält nur der zuletzt eingestellte Browser. Wechsle
 msgid "コインと推し（応援）"
 msgstr "Münzen & Unterstützung"
 
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgctxt "Monthly price"
+msgid "月額"
+msgstr "Monatlich"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "お問い合わせ"
@@ -44714,6 +44993,10 @@ msgstr "Vollbild beenden"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "詳細"
 msgstr "Details"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "お支払い時の通貨・金額は決済画面で確定します。"
+msgstr "Die Währung und der Betrag zum Zeitpunkt der Zahlung werden auf dem Bezahlbildschirm bestätigt."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "おすすめ設定を使用中"
@@ -45894,6 +46177,10 @@ msgstr "Nur gekaufte Premium-Münzen können für Belohnungen verwendet werden (
 msgid "作品のぼかしを解除"
 msgstr "Unschärfe entfernen"
 
+#: app/components/guides/guide-features.tsx
+msgid "70万件以上の作品の呪文を、そのまま使って生成"
+msgstr "Prompts von über 700.000 Werken direkt übernehmen und generieren"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "出し方は2つ"
 msgstr "Zwei Möglichkeiten zum Bewerben"
@@ -46121,6 +46408,10 @@ msgstr "Kemono / Furry"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
 msgstr "Gespeicherte Vorlieben löschen"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "料金は円で決まっています。英語などの画面の円以外の額は目安で、多くの国では決済画面でお住まいの国の通貨で払えます（Stripe のレートで換算）。"
+msgstr "Die Preise sind in JPY festgelegt. Beträge in anderen Währungen dienen nur zur Orientierung; in vielen Ländern kannst du an der Kasse in deiner Landeswährung bezahlen (umgerechnet zum Stripe-Wechselkurs)."
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ピンクのシャツ"
@@ -46498,6 +46789,10 @@ msgstr "Alle Modelle"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家"
 msgstr "KI-Künstler für {style}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "スタンダードに変更する（初月{standardFirstMonthLocalPrice}）"
+msgstr "Zu Standard wechseln (erster Monat {standardFirstMonthLocalPrice})"
 
 #: app/utils/leave-survey.ts
 msgid "ときどき"
@@ -46922,6 +47217,10 @@ msgstr "Du kannst von den Modellen und Prompts lernen, die Creator geteilt haben
 msgctxt "prompt-keyword"
 msgid "大人な男性"
 msgstr "Erwachsener Mann"
+
+#: app/routes/($lang)._main.plus._index/route.tsx
+msgid "お支払い時の通貨・金額は決済画面で確定します。月払いはいつでも解約でき、年払いは2か月分おトクです。"
+msgstr "Währung und Betrag werden an der Kasse bestätigt. Monatliche Tarife sind jederzeit kündbar; bei jährlichen Tarifen sparst du zwei Monatsbeiträge."
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "記念作品を投稿する"
@@ -49087,6 +49386,10 @@ msgstr "Zusätzliche Tags"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "ausgezahlt"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "Die Abrechnung erfolgt in Yen und wird zum Zeitpunkt der Rechnungsstellung zum Stripe-Wechselkurs in {dialogBillingCode} umgerechnet. (≈) ist ein Schätzwert basierend auf dem Wechselkurs der letzten Zahlung."
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"

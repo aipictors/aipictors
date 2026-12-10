@@ -4,10 +4,13 @@ import { ImagesIcon, SparklesIcon, WandSparklesIcon } from "lucide-react"
 import { useContext } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
-import { getPathLocale } from "~/utils/locale-path"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { getPathLocale } from "~/utils/locale-path"
 
 /**
  * 日本語以外の言語で初めて来た人への入口（ログインしていない人だけ）。
@@ -23,6 +26,10 @@ export function HomeInternationalHero() {
   const { pathname } = useLocation()
   const authContext = useContext(AuthContext)
   const { t } = useLingui()
+  const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const fromPrice = lp.price(480)
   const locale = getPathLocale(pathname)
 
   if (locale === DEFAULT_LOCALE || authContext.isLoggedIn) {
@@ -35,7 +42,7 @@ export function HomeInternationalHero() {
     { value: t`70万+`, label: t`投稿作品` },
     { value: t`20万+`, label: t`登録ユーザー` },
   ]
-  const price = toApproxUsdText(480, locale)
+  const price = toApproxText(480, locale)
 
   return (
     <section className="hidden overflow-hidden rounded-2xl border bg-linear-to-br from-violet-500/10 via-fuchsia-500/10 to-sky-500/10 px-3 py-2.5 md:p-8 [html[data-aip-auth=out]_&]:block">
@@ -100,7 +107,9 @@ export function HomeInternationalHero() {
         ))}
       </ul>
       <p className="mt-3 hidden text-muted-foreground text-xs md:block">
-        {t`クレジットカードは不要です。プランは月 480 円（${price}）から、最初の月は半額です。`}{" "}
+        {lp.isLocalOnly
+          ? t`クレジットカードは不要です。プランは月 ${fromPrice} から、最初の月は半額です。`
+          : t`クレジットカードは不要です。プランは月 480 円（${price}）から、最初の月は半額です。`}{" "}
         <Link to="/plus" className="underline underline-offset-2">
           {t`プランを見る`}
         </Link>

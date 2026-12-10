@@ -60,14 +60,8 @@ describe("検索（古い形も転送せずに描画する）", () => {
   })
 })
 
-describe("日本語だけのページ（解説記事）", () => {
-  test("英語の URL でも canonical は日本語にし、hreflang を出さない", () => {
-    const urls = buildAlternateLocaleUrls("/en/guides/prompt-basics", SITE_URL)
-    expect(urls.isJaOnly).toBe(true)
-    expect(urls.canonical).toBe(`${SITE_URL}/guides/prompt-basics`)
-  })
-
-  test("過去のイベントの特設ページも日本語だけ", () => {
+describe("日本語だけのページ（過去のイベントの特設ページ）", () => {
+  test("ほかの言語の URL でも canonical は日本語にし、hreflang を出さない", () => {
     for (const path of [
       "/es/events/aipictors-3rd-anniversary",
       "/en/events/wakiaiai4",
@@ -76,9 +70,7 @@ describe("日本語だけのページ（解説記事）", () => {
       const urls = buildAlternateLocaleUrls(path, SITE_URL)
       expect(urls.isJaOnly).toBe(true)
       expect(urls.hasLocaleAlternates).toBe(false)
-      expect(urls.canonical).toBe(
-        `${SITE_URL}${path.replace(/^\/[^/]+/, "")}`,
-      )
+      expect(urls.canonical).toBe(`${SITE_URL}${path.replace(/^\/[^/]+/, "")}`)
     }
     expect(
       buildAlternateLocaleUrls("/es/events/aipictors-4th-anniversary", SITE_URL)
@@ -90,6 +82,33 @@ describe("日本語だけのページ（解説記事）", () => {
     const urls = buildAlternateLocaleUrls("/en/prompts/tags/猫耳", SITE_URL)
     expect(urls.isJaOnly).toBe(false)
     expect(urls.canonical).toBe(`${SITE_URL}/en/prompts/tags/猫耳`)
+  })
+})
+
+describe("解説記事（版のある言語どうし）", () => {
+  test("版のある言語の URL は canonical を自分にし、hreflang は版のある全言語と x-default（英語）", () => {
+    for (const path of [
+      "/ko/guides/prompt-basics",
+      "/en/guides/generate-and-post",
+      "/zh-hant/guides",
+      "/guides/danbooru-tags",
+    ]) {
+      const urls = buildAlternateLocaleUrls(path, SITE_URL)
+      expect(urls.isJaOnly).toBe(false)
+      expect(urls.canonical).toBe(`${SITE_URL}${path}`)
+      expect(urls.hasLocaleAlternates).toBe(true)
+      expect(urls.alternates).toHaveLength(17)
+      expect(urls.alternates.at(-1)).toEqual({
+        hreflang: "x-default",
+        href: `${SITE_URL}/en${path.replace(/^\/(?:ko|en|zh-hant)/, "")}`,
+      })
+    }
+  })
+
+  test("ない記事は日本語だけ扱い", () => {
+    const urls = buildAlternateLocaleUrls("/ko/guides/no-such-guide", SITE_URL)
+    expect(urls.isJaOnly).toBe(true)
+    expect(urls.canonical).toBe(`${SITE_URL}/guides/no-such-guide`)
   })
 })
 
@@ -146,14 +165,16 @@ describe("作品の詳細ページ（訳のある言語版だけ検索に載せ�
   })
 
   test("作品の一覧などは全言語の hreflang を出す", () => {
-    for (const path of ["/posts", "/posts/2d", "/en", "/tags/猫", "/es/rankings"]) {
+    for (const path of [
+      "/posts",
+      "/posts/2d",
+      "/en",
+      "/tags/猫",
+      "/es/rankings",
+    ]) {
       const urls = buildAlternateLocaleUrls(path, SITE_URL)
       expect(urls.hasLocaleAlternates).toBe(true)
       expect(urls.alternates).toHaveLength(17)
     }
-    expect(
-      buildAlternateLocaleUrls("/guides/prompt-basics", SITE_URL)
-        .hasLocaleAlternates,
-    ).toBe(false)
   })
 })

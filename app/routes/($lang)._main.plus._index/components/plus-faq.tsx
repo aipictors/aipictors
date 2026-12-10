@@ -5,28 +5,37 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "~/components/ui/accordion"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {
   GENERATION_COIN_COST,
   getPlanSpec,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { toApproxUsdText, USD_PER_JPY } from "~/utils/to-approx-usd-text"
 
 /**
  * プランのよくある質問
  */
 export function PlusFaq() {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const monthlyPrice = lp.price(480)
   const free = getPlanSpec("FREE")
   const lite = getPlanSpec("LITE")
 
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
-  const usd = isDefaultLocale ? "" : toApproxUsdText(480, i18n.locale)
+  const usd = isDefaultLocale ? "" : toApproxText(480, i18n.locale)
   const trialItem = {
     id: "trial",
     question: tl`7日間の無料お試しはどういう仕組みですか？`,
-    answer: tl`これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）${usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。`,
+    answer: lp.isLocalOnly
+      ? tl`これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ${monthlyPrice}/月で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。`
+      : tl`これまで一度も有料プランに入ったことがない方は、ライト（月払い）を7日間無料で試せます（お1人1回）。申込みにはカードの登録が必要です。7日間は料金がかからず、8日目から ¥480/月（税込）${usd}で自動更新されます。お試し中にこのページから解約すれば料金はかからず、お試しの終わりまではそのまま使えます。同じカードでのお試しは1回だけで、2回目は申込みが取り消され、料金は発生しません。以前プランに入っていた方と、スタンダード・プレミアムの月払いは初月半額です。`,
   }
 
   const items = [
@@ -100,7 +109,6 @@ export function PlusFaq() {
 
   // 日本語以外の表示では、海外の人が最初に知りたいこと（海外のカード・請求の通貨・解約・英語で使えるか・R18）を上に置き、
   // 日本だけの支払い方法（PayPay・コンビニ払い）は出さない
-  const yenPerUsd = Math.round(1 / USD_PER_JPY)
   const internationalItems = [
     {
       id: "international",
@@ -110,7 +118,7 @@ export function PlusFaq() {
     {
       id: "currency",
       question: tl`どの通貨で請求されますか？`,
-      answer: tl`日本円（JPY・税込）です。このページのドルの金額は、1 米ドル＝約 ¥${yenPerUsd} での目安です。カード会社が自社のレートで換算し、海外事務手数料がかかることもあるため、明細の金額は少し違うことがあります。`,
+      answer: tl`多くの国では、お住まいの国の通貨で表示・お支払いできます。正確な通貨と金額は決済画面に表示されます。`,
     },
     trialItem,
     {
@@ -175,6 +183,19 @@ export function PlusFaq() {
         </Link>
         {tl`からどうぞ。`}
       </p>
+      {!isDefaultLocale && (
+        // 為替レートの取得元（ExchangeRate-API の無料 API）の利用条件で、帰属表示が必要
+        <p className="text-muted-foreground text-xs">
+          <a
+            href="https://www.exchangerate-api.com"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Rates By Exchange Rate API
+          </a>
+        </p>
+      )}
     </section>
   )
 }

@@ -1,11 +1,11 @@
 import { useLingui } from "@lingui/react/macro"
 import { Loader2 } from "lucide-react"
 import { Button } from "~/components/ui/button"
+import { useLocalPrice } from "~/hooks/use-approx-price-text"
 import { usePrepaidPass } from "~/hooks/use-prepaid-pass"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { toDateText } from "~/utils/to-date-text"
-import { toMoneyNumberText } from "~/utils/to-money-number-text"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 type Props = {
@@ -23,6 +23,8 @@ const PASS_TYPES = ["LITE", "STANDARD", "PREMIUM"] as const
 export function PrepaidPassPanel(props: Props) {
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
 
   const prepaid = usePrepaidPass()
 
@@ -76,7 +78,9 @@ export function PrepaidPassPanel(props: Props) {
                     <Loader2 className="size-3 animate-spin" />
                   ) : (
                     <span className="font-bold">
-                      {`¥${toMoneyNumberText(interval === "year" ? spec.yearlyPrice : spec.price)}`}
+                      {lp.price(
+                        interval === "year" ? spec.yearlyPrice : spec.price,
+                      )}
                     </span>
                   )}
                 </Button>

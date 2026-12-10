@@ -12,16 +12,19 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
-import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { useLocale } from "~/hooks/use-locale"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { Link } from "~/lib/app/locale-router"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { COIN_CAMPAIGN, isCoinCampaignActive } from "~/lib/premium-coins"
 import { cn } from "~/lib/utils"
 import { LiteDayTrialCard } from "~/routes/($lang).generation._index/components/submission-view/lite-day-trial-card"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 type Props = {
@@ -41,31 +44,30 @@ type Props = {
   onLiteDayTrialStarted?: () => void
 }
 
-const PLANS = [
+/** 円の金額。画面では useLocalPrice で円か現地通貨にする */
+const PLAN_PRICES = [
   {
     type: "LITE",
     name: msg({ message: `ライト`, context: "Lite" }),
-    price: "¥480",
-    firstMonth: "¥240",
+    priceYen: 480,
+    firstMonthYen: 240,
     perDay: 50,
   },
   {
     type: "STANDARD",
     name: msg`スタンダード`,
-    price: "¥1,980",
-    firstMonth: "¥990",
+    priceYen: 1980,
+    firstMonthYen: 990,
     perDay: 100,
   },
   {
     type: "PREMIUM",
     name: msg`プレミアム`,
-    price: "¥3,980",
-    firstMonth: "¥1,990",
+    priceYen: 3980,
+    firstMonthYen: 1990,
     perDay: 200,
   },
 ] as const
-
-const LITE = PLANS[0]
 
 const isMemberPassType = (
   value: string | null,
@@ -95,12 +97,21 @@ const toNextGrantText = () => {
  */
 export function GenerationCoinShortageDialog(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
   const locale = useLocale()
   /** 英語などで添えるドルの目安（日本語では出さない） */
-  const usd = locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
-  const coinUsd =
-    locale === DEFAULT_LOCALE ? "" : toApproxUsdText(80, i18n.locale)
+  const usd = locale === DEFAULT_LOCALE ? "" : toApproxText(480, i18n.locale)
+  const coinUsd = locale === DEFAULT_LOCALE ? "" : toApproxText(80, i18n.locale)
+  // 現地通貨だけで見せる国では円を出さない（lp.price が現地通貨の金額を返す）
+  const lp = useLocalPrice()
+  const PLANS = PLAN_PRICES.map((plan) => ({
+    ...plan,
+    price: lp.price(plan.priceYen),
+    firstMonth: lp.price(plan.firstMonthYen),
+  }))
+  const LITE = PLANS[0]
   const litePrice = LITE.price
+  const coinPrice = lp.price(80)
 
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
 
@@ -257,11 +268,17 @@ export function GenerationCoinShortageDialog(props: Props) {
                     </span>
                   )}
                   <span className="text-foreground/80 text-xs">
-                    {isTrial
-                      ? tl`その後 ${litePrice}/月（税込）${usd}`
-                      : isHalf
-                        ? tl`2か月目から${litePrice}/月（税込）${usd}`
-                        : tl`/月（税込）${usd}`}
+                    {lp.isLocalOnly
+                      ? isTrial
+                        ? tl`その後 ${litePrice}/月`
+                        : isHalf
+                          ? tl`2か月目から${litePrice}/月`
+                          : tl`/月`
+                      : isTrial
+                        ? tl`その後 ${litePrice}/月（税込）${usd}`
+                        : isHalf
+                          ? tl`2か月目から${litePrice}/月（税込）${usd}`
+                          : tl`/月（税込）${usd}`}
                   </span>
                 </p>
                 <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs">
@@ -396,8 +413,12 @@ export function GenerationCoinShortageDialog(props: Props) {
                 className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
                 {isCoinCampaignActive()
-                  ? tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
-                  : tl`コインだけ買う（100コイン80円〜）${coinUsd}`}
+                  ? lp.isLocalOnly
+                    ? tl`コインだけ買う（${coinPrice}〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
+                    : tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
+                  : lp.isLocalOnly
+                    ? tl`コインだけ買う（100コイン${coinPrice}〜）`
+                    : tl`コインだけ買う（100コイン80円〜）${coinUsd}`}
               </button>
             </div>
             <p className="flex items-center justify-center gap-1 text-muted-foreground text-xs">

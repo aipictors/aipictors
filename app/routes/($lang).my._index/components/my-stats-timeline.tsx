@@ -14,6 +14,8 @@ import {
   type StatsTimelineUnit,
   sumMetric,
   sumSupportPt,
+  toAxisMax,
+  toAxisTicks,
   toBarRatios,
 } from "~/routes/($lang).my._index/utils/stats-timeline"
 
@@ -25,6 +27,8 @@ export function MyStatsTimeline(props: { skip: boolean }) {
   const { t: tl } = useLingui()
   const [unit, setUnit] = useState<StatsTimelineUnit>("day")
   const [metric, setMetric] = useState<StatsTimelineMetric>("views")
+  // タップした棒（スマホでは title が出ないので、日付と数をグラフの上に出す）
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
 
   const { data, loading, error } = useQuery(statsTimelineQuery, {
     skip: props.skip,
@@ -44,7 +48,11 @@ export function MyStatsTimeline(props: { skip: boolean }) {
   ]
   const current = metrics.find((item) => item.key === metric) ?? metrics[0]
   const values = points.map((point) => metricValue(point, metric))
-  const ratios = toBarRatios(values)
+  const axisMax = toAxisMax(values)
+  const ticks = toAxisTicks(axisMax)
+  const ratios = toBarRatios(values, axisMax)
+  const selectedPoint =
+    selectedIndex === null ? undefined : points[selectedIndex]
   const total = sumMetric(points, metric)
   const isEmpty = points.length > 0 && total === 0
   const supportPtTotal = sumSupportPt(points).toLocaleString()
@@ -62,7 +70,10 @@ export function MyStatsTimeline(props: { skip: boolean }) {
               key={item}
               type="button"
               aria-pressed={unit === item}
-              onClick={() => setUnit(item)}
+              onClick={() => {
+                setUnit(item)
+                setSelectedIndex(null)
+              }}
               className={cn(
                 "rounded-full px-3 py-1 font-medium transition-colors",
                 unit === item
@@ -123,25 +134,70 @@ export function MyStatsTimeline(props: { skip: boolean }) {
         <Skeleton className="h-40 w-full rounded-xl" />
       ) : (
         <div>
-          <div
-            role="img"
-            aria-label={`${current?.label ?? ""} ${total.toLocaleString()}`}
-            className="flex h-40 items-end gap-px"
-          >
-            {points.map((point, index) => (
+          <p className="mb-1 h-4 text-muted-foreground text-xs tabular-nums">
+            {selectedPoint
+              ? `${formatBucketLabel(selectedPoint.date, unit)}: ${(values[selectedIndex ?? 0] ?? 0).toLocaleString()}`
+              : points.length > 0 && !isEmpty
+                ? tl`棒をタップすると数が見られます`
+                : ""}
+          </p>
+          <div className="flex gap-1.5">
+            {ticks.length > 0 && (
               <div
-                key={point.date}
-                title={`${point.date}: ${values[index]?.toLocaleString() ?? 0}`}
-                className="flex h-full min-w-0 flex-1 items-end"
+                aria-hidden
+                className="relative h-40 shrink-0 text-right text-muted-foreground text-[10px] tabular-nums leading-none"
               >
-                <div
-                  className="w-full rounded-t-sm bg-primary/70"
-                  style={{
-                    height: `${Math.max((ratios[index] ?? 0) * 100, values[index] ? 2 : 0)}%`,
-                  }}
-                />
+                {/* 幅をいちばん長い目盛りに合わせる */}
+                <span className="invisible">{axisMax.toLocaleString()}</span>
+                {ticks.map((tick, index) => (
+                  <span
+                    key={tick}
+                    className="absolute right-0 -translate-y-1/2"
+                    style={{ top: `${(index / (ticks.length - 1)) * 100}%` }}
+                  >
+                    {tick.toLocaleString()}
+                  </span>
+                ))}
               </div>
-            ))}
+            )}
+            <div className="relative min-w-0 flex-1">
+              {ticks.map((tick, index) => (
+                <div
+                  key={tick}
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 border-muted-foreground/20 border-t border-dashed"
+                  style={{ top: `${(index / (ticks.length - 1)) * 100}%` }}
+                />
+              ))}
+              <div
+                role="img"
+                aria-label={`${current?.label ?? ""} ${total.toLocaleString()}`}
+                className="relative flex h-40 items-end gap-px"
+              >
+                {points.map((point, index) => (
+                  <button
+                    key={point.date}
+                    type="button"
+                    title={`${point.date}: ${values[index]?.toLocaleString() ?? 0}`}
+                    aria-label={`${formatBucketLabel(point.date, unit)}: ${values[index]?.toLocaleString() ?? 0}`}
+                    onClick={() =>
+                      setSelectedIndex(selectedIndex === index ? null : index)
+                    }
+                    className="flex h-full min-w-0 flex-1 items-end"
+                  >
+                    <div
+                      className={cn(
+                        "w-full rounded-t-sm",
+                        selectedIndex === index ? "bg-primary" : "bg-primary/70",
+                      )}
+                      style={{
+                        height: `${Math.max((ratios[index] ?? 0) * 100, values[index] ? 2 : 0)}%`,
+                      }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           {points.length > 0 && (
             <div className="mt-1 flex justify-between text-muted-foreground text-xs tabular-nums">

@@ -5,8 +5,11 @@ import type { DailyPostBonusStatus } from "~/routes/api.daily-post-bonus.status/
 
 /** 画面を移るたびに読み直さないよう、同じ状態を 60 秒使い回す（投稿直後の読み直し = reloadKey が 0 でないときは使わない） */
 const CACHE_MS = 60_000
-let cache: { userId: string | null; at: number; data: DailyPostBonusStatus } | null =
-  null
+let cache: {
+  userId: string | null
+  at: number
+  data: DailyPostBonusStatus
+} | null = null
 
 /**
  * 毎日の投稿ボーナスの状態（今日の達成・連続日数）
@@ -60,7 +63,12 @@ export function useDailyPostBonus(reloadKey = 0) {
     return () => {
       isCancelled = true
     }
-  }, [authContext.isLoading, authContext.isNotLoggedIn, authContext.userId, reloadKey])
+  }, [
+    authContext.isLoading,
+    authContext.isNotLoggedIn,
+    authContext.userId,
+    reloadKey,
+  ])
 
   return status
 }

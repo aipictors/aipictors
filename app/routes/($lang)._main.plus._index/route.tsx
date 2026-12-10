@@ -1,5 +1,3 @@
-import { useLoyaltyStatus } from "~/lib/loyalty-perks"
-import { PlusLoyaltyPerks } from "~/routes/($lang)._main.plus._index/components/plus-loyalty-perks"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -17,10 +15,15 @@ import { InviteLinkRow } from "~/components/invite-link-row"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePlusStatus } from "~/hooks/use-plus-status"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { useLoyaltyStatus } from "~/lib/loyalty-perks"
 import { PlusAbout } from "~/routes/($lang)._main.plus._index/components/plus-about"
 import { PlusBatchDiscount } from "~/routes/($lang)._main.plus._index/components/plus-batch-discount"
 import { PlusBenefitHighlights } from "~/routes/($lang)._main.plus._index/components/plus-benefit-highlights"
@@ -31,12 +34,12 @@ import { PlusFaq } from "~/routes/($lang)._main.plus._index/components/plus-faq"
 import { PlusForm } from "~/routes/($lang)._main.plus._index/components/plus-form"
 import { PlusFrameShowcase } from "~/routes/($lang)._main.plus._index/components/plus-frame-showcase"
 import { PlusHero } from "~/routes/($lang)._main.plus._index/components/plus-hero"
+import { PlusLoyaltyPerks } from "~/routes/($lang)._main.plus._index/components/plus-loyalty-perks"
 import { PlusNoteList } from "~/routes/($lang)._main.plus._index/components/plus-note-list"
 import { PlusPersonaBenefits } from "~/routes/($lang)._main.plus._index/components/plus-persona-benefits"
 import { PlusPromotionShowcase } from "~/routes/($lang)._main.plus._index/components/plus-promotion-showcase"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { createMeta } from "~/utils/create-meta"
-import { toApproxUsdText } from "~/utils/to-approx-usd-text"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 /**
@@ -96,12 +99,16 @@ export const headers: HeadersFunction = () => ({
  */
 export default function Plus() {
   const { t: tl, i18n } = useLingui()
+  const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const fromPrice = lp.price(480)
   const authContext = useContext(AuthContext)
   const plusStatus = usePlusStatus()
   const isNotMember = plusStatus === "guest" || plusStatus === "free"
   const loyaltyStatus = useLoyaltyStatus(authContext.isLoggedIn && !isNotMember)
   const usd =
-    i18n.locale === DEFAULT_LOCALE ? "" : toApproxUsdText(480, i18n.locale)
+    i18n.locale === DEFAULT_LOCALE ? "" : toApproxText(480, i18n.locale)
 
   // プランのページが開かれた回数（未ログイン・プランなし・加入中に分けて数える）
   useEffect(() => {
@@ -132,7 +139,13 @@ export default function Plus() {
             {tl({ message: "プランを選ぶ", context: "Choose your plan" })}
           </h2>
           <p className="text-muted-foreground text-sm">
-            {tl`すべて税込です。月払いはいつでも解約でき、年払いは2か月分おトクです。`}
+            {i18n.locale === DEFAULT_LOCALE
+              ? tl`すべて税込です。月払いはいつでも解約でき、年払いは2か月分おトクです。`
+              : lp.isLocalOnly
+                ? // 現地通貨の金額は目安なので、確定は決済画面と 1 か所だけ書く（カードごとには書かない）
+                  tl`お支払い時の通貨・金額は決済画面で確定します。月払いはいつでも解約でき、年払いは2か月分おトクです。`
+                : // 海外の人向け: 円以外は目安で、多くの国は決済画面で現地通貨で払える（Stripe の Adaptive Pricing）
+                  tl`料金は円（税込）で、円以外の金額は目安です。多くの国では決済画面でお住まいの国の通貨で払えます。月払いはいつでも解約でき、年払いは2か月分おトクです。`}
             <span className="hidden md:inline">
               {tl`上位プランへの変更は日割りの差額だけで切り替わります。`}
             </span>
@@ -173,7 +186,9 @@ export default function Plus() {
           {tl`生成も、推しも、ガチャも。`}
         </p>
         <p className="mt-2 text-sm text-white/90">
-          {tl`毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。${usd}`}
+          {lp.isLocalOnly
+            ? tl`毎日コインが届いて、広告も消える。月額${fromPrice}から、いつでも解約できます。`
+            : tl`毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。${usd}`}
         </p>
         <div className="mt-5 flex flex-col justify-center gap-2 sm:flex-row">
           <Button

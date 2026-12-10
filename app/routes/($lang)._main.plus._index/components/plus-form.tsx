@@ -27,7 +27,13 @@ import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
+import { useApproxCurrency } from "~/hooks/use-approx-price-text"
 import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
+import {
+  isForeignBilling,
+  type SubscriptionBilling,
+  toBillingPriceText,
+} from "~/utils/billing-price"
 import { cn } from "~/lib/utils"
 import { PassBenefitList } from "~/routes/($lang)._main.plus._index/components/pass-benefit-list"
 import { PassImageGenerationBenefitList } from "~/routes/($lang)._main.plus._index/components/pass-image-generation-benefit-list"
@@ -91,6 +97,8 @@ async function parseActionResponse<T>(response: Response): Promise<{
 export function PlusForm() {
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  // この画面の金額は Stripe の決済画面を通らずに請求するので、実際に請求される通貨で出す（toBillingPriceText）
+  const approx = useApproxCurrency()
   const locale = useLocale()
   const { intlLocale } = getLocaleConfig(locale)
   const toDate = (time: number) => toTrialDateText(time, locale)
@@ -144,7 +152,28 @@ export function PlusForm() {
     prorationDate: number | null
     // ライト → スタンダードの初月割引（請求日がその日に変わる）
     upgradeOffer?: { firstMonthYen: number; regularYen: number } | null
+    // 実際に請求される通貨（API が取れなければ null）
+    billing?: SubscriptionBilling | null
   } | null>(null)
+  // 契約中の自動更新が請求される通貨（次回の請求などの行に使う）
+  const [billing, setBilling] = useState<SubscriptionBilling | null>(null)
+  /**
+   * 請求される通貨での金額の文。日本語の表示で円の契約（または不明）なら null（今まで通り「◯円」の文を使う）
+   * 確認の画面はプレビューの通貨（その時点の契約）、ほかの行は契約の通貨
+   */
+  const toBillText = (
+    yen: number,
+    target: SubscriptionBilling | null,
+    isYenFirst = false,
+  ) =>
+    toBillingPriceText({
+      isYenFirst,
+      yen,
+      billing: target,
+      locale: i18n.locale,
+      isDefaultLocale,
+      approx,
+    })
   const { data } = useSuspenseQuery<{
     viewer: {
       id: string
@@ -499,7 +528,16 @@ export function PlusForm() {
       const chargedNowAmountJpy = json.data.chargedNowAmountJpy ?? 0
       const renewalAmountJpy = json.data.renewalAmountJpy ?? null
 
-      if (chargedNowAmountJpy > 0) {
+      const toastBilling = planChangePreview?.billing ?? billing
+      const renewalPrice = toBillText(renewalAmountJpy ?? 0, toastBilling)
+      const chargedPrice = toBillText(chargedNowAmountJpy, toastBilling)
+      if (renewalPrice !== null && chargedPrice !== null) {
+        toast(
+          chargedNowAmountJpy > 0
+            ? tl`プラン変更が完了しました。${nextPassName}に即時変更し、今回 ${chargedPrice}を決済しました。次回以降は月額${renewalPrice}です。`
+            : tl`プラン変更が完了しました。${nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額${renewalPrice}です。`,
+        )
+      } else if (chargedNowAmountJpy > 0) {
         toast(
           tl`プラン変更が完了しました。${nextPassName}に即時変更し、今回 ${chargedNowAmountJpy}円を決済しました。次回以降は月額${renewalAmountJpy}円です。`,
         )
@@ -600,6 +638,36 @@ export function PlusForm() {
       )
     : ""
   const unpaidAmount = unpaidInvoice?.amount.toLocaleString() ?? ""
+  // 請求される通貨での金額（日本語の表示で円の契約なら使わず、今まで通りの「◯円」の文）
+  const dialogBilling = planChangePreview?.billing ?? billing
+  const isDialogBillText = toBillText(0, dialogBilling) !== null
+  const isBillText = toBillText(0, billing) !== null
+  const isDialogForeign = isForeignBilling(dialogBilling)
+  const dialogBillingCode = dialogBilling?.currency.toUpperCase() ?? ""
+  const unpaidLocalPrice = toBillText(unpaidInvoice?.amount ?? 0, billing) ?? ""
+  const currentLocalPrice = toBillText(currentPass?.price ?? 0, billing) ?? ""
+  // 確認の画面の今お支払いする額・更新時の額は、確定している円を主に出して現地通貨の目安を添える
+  const renewalLocalPrice = toBillText(renewalAmount, dialogBilling, true) ?? ""
+  const chargedNowLocalPrice =
+    toBillText(
+      planChangePreview?.chargedNowAmountJpy ?? 0,
+      dialogBilling,
+      true,
+    ) ?? ""
+  const upgradeFirstMonthLocalPrice =
+    toBillText(
+      planChangePreview?.upgradeOffer?.firstMonthYen ?? 0,
+      dialogBilling,
+    ) ?? ""
+  const upgradeRegularLocalPrice =
+    toBillText(
+      planChangePreview?.upgradeOffer?.regularYen ?? 0,
+      dialogBilling,
+      true,
+    ) ?? ""
+  const standardFirstMonthLocalPrice =
+    toBillText(standardUpgradeOffer?.firstMonthYen ?? 0, billing) ?? ""
+  const liteLocalPrice = toBillText(480, billing) ?? ""
 
   // 更新のたびに付く継続ボーナス（プレミアムコイン）
   const loyaltyCoins =
@@ -655,6 +723,30 @@ export function PlusForm() {
 
     loadUnpaidInvoice()
   }, [])
+
+  // 契約中の自動更新が請求される通貨（円の契約なら円、Adaptive Pricing の契約ならその通貨で金額を出す）
+  const hasStripeSubscription =
+    currentPass !== null && !isAppStorePass && !isPrepaidPass
+  useEffect(() => {
+    if (!hasStripeSubscription) return
+    const loadBilling = async () => {
+      try {
+        const headers = await withAuthHeader()
+        const response = await fetch(
+          "/api/stripe/subscription-billing-currency",
+          { method: "POST", headers },
+        )
+        const { ok, json } = await parseActionResponse<{
+          error: string | null
+          data: SubscriptionBilling | null
+        }>(response)
+        if (ok && !json?.error && json?.data) setBilling(json.data)
+      } catch {
+        // 取れなければ円に目安を添えて出す
+      }
+    }
+    loadBilling()
+  }, [hasStripeSubscription])
 
   useEffect(() => {
     const loadCancellationStatus = async () => {
@@ -745,6 +837,7 @@ export function PlusForm() {
                 trackGrowthEvent("retention_pause", currentPass.type)
                 void onPauseSubscription(cancelReason)
               }}
+              litePriceText={isBillText ? liteLocalPrice : null}
               onDowngrade={() => {
                 trackGrowthEvent("retention_lite", currentPass.type)
                 setIsRetentionOpen(false)
@@ -802,25 +895,46 @@ export function PlusForm() {
                   {planChangePreview?.upgradeOffer ? (
                     <>
                       <p className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
-                        {tl`ライトの方だけの初月 ¥${upgradeFirstMonthPrice} が適用されます。`}
+                        {isDialogBillText
+                          ? tl`ライトの方だけの初月 ${upgradeFirstMonthLocalPrice} が適用されます。`
+                          : tl`ライトの方だけの初月 ¥${upgradeFirstMonthPrice} が適用されます。`}
                       </p>
                       <p>
-                        {tl`今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`}
+                        {isDialogBillText
+                          ? tl`今回の決済額は ${chargedNowLocalPrice} です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${upgradeRegularLocalPrice} で継続されます。`
+                          : tl`今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`}
                       </p>
+                      {isDialogForeign && (
+                        <p className="text-muted-foreground text-xs">
+                          {tl`ご請求は円の額を請求時の Stripe のレートで ${dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。`}
+                        </p>
+                      )}
                     </>
                   ) : (
                     <>
                       <p>
                         {planChangePreview?.chargedNowAmountJpy &&
                         planChangePreview.chargedNowAmountJpy > 0
-                          ? tl`今回の即時決済額は ${planChangePreview.chargedNowAmountJpy}円 です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
+                          ? isDialogBillText
+                            ? tl`今回の即時決済額は ${chargedNowLocalPrice} です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
+                            : tl`今回の即時決済額は ${planChangePreview.chargedNowAmountJpy}円 です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
                           : tl`今回は即時請求は発生しません。`}
                       </p>
                       <p>
-                        {planChangePreview?.interval === "year"
-                          ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalAmount}円 で継続されます。`
-                          : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalAmount}円 で継続されます。`}
+                        {isDialogBillText
+                          ? planChangePreview?.interval === "year"
+                            ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalLocalPrice} で継続されます。`
+                            : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalLocalPrice} で継続されます。`
+                          : planChangePreview?.interval === "year"
+                            ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalAmount}円 で継続されます。`
+                            : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalAmount}円 で継続されます。`}
                       </p>
+                      {isDialogForeign && (
+                        // 現地通貨の契約は、請求のたびに Stripe がそのときのレートで換算するので、前もって正確な額は出せない
+                        <p className="text-muted-foreground text-xs">
+                          {tl`ご請求は円の額を請求時の Stripe のレートで ${dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。`}
+                        </p>
+                      )}
                     </>
                   )}
                 </>
@@ -854,7 +968,9 @@ export function PlusForm() {
             >
               {planChangePreview?.chargedNowAmountJpy &&
               planChangePreview.chargedNowAmountJpy > 0
-                ? tl`${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`
+                ? isDialogBillText
+                  ? tl`${chargedNowLocalPrice} を決済して変更する`
+                  : tl`${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`
                 : tl`この内容で変更する`}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -947,7 +1063,11 @@ export function PlusForm() {
                     <span className="mr-2 mb-2 rounded-full bg-gray-200 px-3 py-1 font-semibold text-gray-700 text-sm dark:bg-gray-700 dark:text-gray-200">
                       {tl`次回の請求額`}
                     </span>
-                    <p>{tl`${currentPassPrice}円（税込）`}</p>
+                    <p>
+                      {isBillText
+                        ? currentLocalPrice
+                        : tl`${currentPassPrice}円（税込）`}
+                    </p>
                   </div>
                 )}
                 {!isCancelScheduled && !isManagedElsewhere && (
@@ -1051,7 +1171,9 @@ export function PlusForm() {
                         }}
                         disabled={isSubmitting}
                       >
-                        {tl`ライト（480円）で続ける`}
+                        {isBillText
+                          ? tl`ライト（${liteLocalPrice}）で続ける`
+                          : tl`ライト（480円）で続ける`}
                       </Button>
                     )}
                   {!isCancelScheduled && currentPass.type === "LITE" && (
@@ -1063,7 +1185,9 @@ export function PlusForm() {
                       disabled={isSubmitting}
                     >
                       {standardUpgradeOffer && !isManagedElsewhere
-                        ? tl`スタンダードに変更する（初月¥${standardFirstMonthPrice}）`
+                        ? isBillText
+                          ? tl`スタンダードに変更する（初月${standardFirstMonthLocalPrice}）`
+                          : tl`スタンダードに変更する（初月¥${standardFirstMonthPrice}）`
                         : tl`スタンダードに変更する`}
                     </Button>
                   )}
@@ -1161,7 +1285,9 @@ export function PlusForm() {
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
             <p>
-              {tl`${unpaidPassName}（${unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。`}
+              {isBillText
+                ? tl`${unpaidPassName}（${unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。`
+                : tl`${unpaidPassName}（${unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。`}
             </p>
             <p>
               {tl`下のボタンからお支払いいただくと、すぐにプランが再開されます。カードの残高不足の場合は、別のカードを入力してお支払いいただけます。`}
@@ -1258,8 +1384,11 @@ function RetentionSuggestion(props: {
   isSubmitting: boolean
   onPause: () => void
   onDowngrade: () => void
+  /** ライトの月額を請求される通貨で（日本語の表示で円の契約なら null で「480円」の文） */
+  litePriceText: string | null
 }) {
   const { t } = useLingui()
+  const liteLocalPrice = props.litePriceText ?? ""
   const canDowngrade =
     props.passType === "STANDARD" || props.passType === "PREMIUM"
 
@@ -1290,7 +1419,9 @@ function RetentionSuggestion(props: {
   const downgradeCard = canDowngrade ? (
     <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
       <p className="font-bold">
-        {t`ライト（月額480円）に変えるのはいかがですか？`}
+        {props.litePriceText !== null
+          ? t`ライト（月額${liteLocalPrice}）に変えるのはいかがですか？`
+          : t`ライト（月額480円）に変えるのはいかがですか？`}
       </p>
       <p className="mt-1 text-muted-foreground text-xs">
         {t`毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。`}
