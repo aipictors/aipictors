@@ -45,6 +45,7 @@ import {
   hasViewerRequestSession,
 } from "~/lib/viewer-request-headers"
 import { MenuItemLink } from "~/routes/($lang)._main._index/components/menu-item-link"
+import { toCompactCoin } from "~/utils/compact-coin"
 import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { userNavigationStyles } from "./user-navigation-styles"
@@ -142,7 +143,7 @@ function UserNavigationMenuContent(props: Props) {
 
   const { theme, setTheme } = useTheme()
   const location = useLocation()
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
 
   const followerCount = data?.viewer?.user?.followersCount ?? 0
   const followCount = data?.viewer?.user?.followCount ?? 0
@@ -289,27 +290,45 @@ function UserNavigationMenuContent(props: Props) {
         </div>
         <Link
           to="/settings/points"
-          // 区切り線の下に、アイコン・ラベルを左、数字を右端にそろえた 2 行（数字の桁が違っても右端がそろう）
-          className="mt-4 block space-y-3 border-t pt-4 hover:opacity-80"
+          // 下のメニュー（マイページ など）と同じ左の位置・アイコンの大きさ・文字の大きさにそろえる。
+          // 数字は大きい桁を「9.5万」「95K」のように縮めて、ラベルに重ならないようにする
+          className="mt-4 block space-y-1 border-t px-0.5 pt-3 hover:opacity-80"
         >
-          <div className="flex items-center gap-2.5">
-            <CoinIcon className="h-5 w-5 shrink-0" />
-            <span className="min-w-0 flex-1 whitespace-nowrap font-bold text-sm">
-              {t({ message: "フリーコイン", context: "Free Coins" })}
-            </span>
-            <span className="shrink-0 font-bold text-base tabular-nums">
-              {freeCoinBalance?.toLocaleString() ?? "-"}
-            </span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <PremiumCoinIcon className="h-5 w-5 shrink-0" />
-            <span className="min-w-0 flex-1 whitespace-nowrap font-bold text-sm">
-              {t({ message: "プレミアムコイン", context: "Premium Coins" })}
-            </span>
-            <span className="shrink-0 font-bold text-base tabular-nums">
-              {premiumCoinBalance?.toLocaleString() ?? "-"}
-            </span>
-          </div>
+          {[
+            {
+              key: "free",
+              icon: <CoinIcon className={userNavigationStyles.menuIcon} />,
+              label: t({ message: "フリーコイン", context: "Free Coins" }),
+              value: freeCoinBalance,
+            },
+            {
+              key: "premium",
+              icon: (
+                <PremiumCoinIcon className={userNavigationStyles.menuIcon} />
+              ),
+              label: t({
+                message: "プレミアムコイン",
+                context: "Premium Coins",
+              }),
+              value: premiumCoinBalance,
+            },
+          ].map((row) => (
+            <div
+              key={row.key}
+              className="flex min-h-[28px] items-center px-1.5"
+              title={row.value?.toLocaleString()}
+            >
+              {row.icon}
+              <span className="min-w-0 flex-1 truncate text-sm">
+                {row.label}
+              </span>
+              <span className="ml-2 shrink-0 font-semibold text-sm tabular-nums">
+                {row.value === null
+                  ? "-"
+                  : toCompactCoin(row.value, i18n.locale)}
+              </span>
+            </div>
+          ))}
         </Link>
       </div>
 
