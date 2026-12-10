@@ -371,6 +371,10 @@ msgstr "AI इलस्ट्रेशन पोस्ट और जनरेट
 msgid "Other"
 msgstr "अन्य"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションを読み込めませんでした。時間をおいて開き直してください"
+msgstr ""
+
 #. placeholder {0}: data.q
 #. placeholder {1}: data.totalCount
 #: app/routes/($lang)._main.releases._index/route.tsx
@@ -2258,6 +2262,10 @@ msgstr "आवेदन करने के लिए अपनी कृति�
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "अवतार फ़्रेम खरीदें या फ़्रेम गाचा खेलें"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "前のコマ"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt "meta"
 msgid "Aipictors 4周年記念祭"
@@ -3131,6 +3139,7 @@ msgstr "पास खत्म होने की तारीख"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -3675,6 +3684,7 @@ msgid "ぴくたーちゃんの 3D モデルも用意しています。個人・
 msgstr "Pictor-chan का 3D मॉडल भी उपलब्ध है, निजी और कमर्शियल इस्तेमाल के लिए मुफ़्त।"
 
 #: app/components/model-library/model-library.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -4522,6 +4532,10 @@ msgstr "अभी तक कोई रिवॉर्ड नहीं"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "वॉल पिन"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "このコマで決める"
+msgstr ""
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -10593,6 +10607,11 @@ msgstr "क्या यह स्मार्टफ़ोन पर काम �
 msgid "推しランキング・貢献度ランキングとは"
 msgstr "सपोर्ट और योगदान रैंकिंग क्या हैं?"
 
+#. placeholder {0}: clips.length - limit
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "もっと見る（残り {0} 件）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "Aipictors+ でできること"
 msgstr "Aipictors+ के साथ आप क्या कर सकते हैं"
@@ -15376,6 +15395,12 @@ msgstr "मोड़ें (Bend)"
 msgid "この度はAipictorsをご利用いただき、誠にありがとうございます。"
 msgstr "Aipictors इस्तेमाल करने के लिए धन्यवाद।"
 
+#. placeholder {0}: item.frames
+#. placeholder {1}: seconds(item.frames)
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "{0} コマ・{1} 秒"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "इस कृति को प्रमोट करें"
@@ -17643,6 +17668,10 @@ msgstr "डिलीट करें"
 msgid "フリーコインかプレミアムコインのどちらか一方で支払われます（混ぜて支払うことはできません）。フリーコインの分はフリーコインで受け取ります。"
 msgstr "भुगतान या तो फ़्री कॉइन या प्रीमियम कॉइन से किया जाता है, दोनों मिलाकर नहीं। फ़्री कॉइन के कमीशन फ़्री कॉइन के रूप में मिलते हैं।"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションを探す（例: 歩く、jump、ダンス）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "コインはどういう仕組みですか？"
 msgstr "कॉइन कैसे काम करते हैं?"
@@ -19322,6 +19351,10 @@ msgstr "पत्तों वाली रिंग पर खिलते स�
 msgctxt "prompt-keyword"
 msgid "公園"
 msgstr "पार्क"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションキャプチャの動きから、好きなコマをポーズとして選べます。決めたあとも部位を曲げて直せます"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
@@ -21227,6 +21260,10 @@ msgctxt "gacha-prize"
 msgid "かぼちゃのランタンと、輪をめぐる小さなおばけ"
 msgstr "जैक-ओ-लैंटर्न और एक रिंग के चारों ओर घूमता हुआ छोटा भूत"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "コマ"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "本サイトについて"
 msgstr "इस साइट के बारे में"
@@ -21753,6 +21790,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "एक पेस्टल रिंग के चारों ओर घूमते हुए साबुन के बुलबुले"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "次のコマ"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
 msgstr "मॉडरेटर्स द्वारा सेट की गई रेटिंग"
@@ -21907,6 +21948,7 @@ msgstr "पिछले इवेंट"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "読み込み中…"
 msgstr "लोड हो रहा है…"
@@ -23896,6 +23938,10 @@ msgstr "खड़े होने की स्थिति में रीस�
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "実績から外しました"
 msgstr "आपकी कृतियों से हटा दिया गया"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "モーション"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -26909,6 +26955,7 @@ msgstr "{0} के स्टिकर"
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
@@ -28564,6 +28611,7 @@ msgid "参加お題"
 msgstr "भाग लेने की थीम"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
 msgstr "क्रेडिट"
@@ -30381,6 +30429,7 @@ msgstr "बर्फ़ का गाँव"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "रोकें"
 
@@ -36108,6 +36157,11 @@ msgstr "कॉइन कट गए लेकिन कोई इमेज नह
 msgid "サポート"
 msgstr "सपोर्ट"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "モーションを読み込み中…"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "加入中"
 msgstr "आपका मौजूदा प्लान"
@@ -37843,6 +37897,10 @@ msgstr "व्यक्ति"
 msgid "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
 msgstr "इस सीन को खोलें और पोज़ की सटीकता को 'बहुत सटीक' रखते हुए, सीड (Seed) बदलकर जनरेट करें। इसमें {0} कॉइन लगेंगे"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションのカテゴリ"
+msgstr ""
+
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "おすすめ: {0}枚にモザイク"
@@ -38429,6 +38487,7 @@ msgstr "FANZA सेल्स पेज को सेव करने में 
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
@@ -38532,6 +38591,12 @@ msgstr "बिल्कुल शुरुआत से"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "移動・回転"
 msgstr "मूव/रोटेट"
+
+#. placeholder {0}: frameIndex + 1
+#. placeholder {1}: clip.frameCount
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "コマ {0} / {1}"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "毎日{dailyFreeCoins}フリーコイン（1日{dailyImages}枚まで）"
@@ -39465,9 +39530,11 @@ msgstr "सोचना"
 msgid "戻す（Ctrl+Z）"
 msgstr "पहले जैसा करें (Ctrl+Z)"
 
+#. placeholder {0}: clips.length
 #. placeholder {0}: items.length
 #. placeholder {0}: results.length
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "{0} 件"
 msgstr "{0} आइटम"
@@ -42162,9 +42229,9 @@ msgstr "यह इमेज इस्तेमाल नहीं की जा 
 msgid "口座や本人確認の情報は、世界中のネットショップで使われている送金サービス Stripe が管理します。Aipictors は口座番号を保存しません。"
 msgstr "आपके बैंक खाते और पहचान की जानकारी Stripe द्वारा प्रबंधित की जाती है, जो दुनिया भर की ऑनलाइन दुकानों में उपयोग की जाने वाली एक पेमेंट सर्विस है। Aipictors कभी भी आपका खाता नंबर सेव नहीं करता है।"
 
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-#~ msgid "再生"
-#~ msgstr "चलाएँ"
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "再生"
+msgstr "चलाएँ"
 
 #: app/components/verification-dialog.tsx
 msgid "毎日無料10枚生成が解放されました。"

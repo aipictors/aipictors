@@ -371,6 +371,10 @@ msgstr "AI 插畫、AI 圖片發布與生成網站"
 msgid "Other"
 msgstr "Other"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションを読み込めませんでした。時間をおいて開き直してください"
+msgstr ""
+
 #. placeholder {0}: data.q
 #. placeholder {1}: data.totalCount
 #: app/routes/($lang)._main.releases._index/route.tsx
@@ -2258,6 +2262,10 @@ msgstr "參加方式：請加上「!和気あいAIハロウィン企画」標籤
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "購買頭像框或抽頭像框轉蛋"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "前のコマ"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt "meta"
 msgid "Aipictors 4周年記念祭"
@@ -3131,6 +3139,7 @@ msgstr "通行證到期日"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -3675,6 +3684,7 @@ msgid "ぴくたーちゃんの 3D モデルも用意しています。個人・
 msgstr "我們也提供 Pictor-chan 的 3D 模型，不論個人或法人、是否商業用途皆可使用。"
 
 #: app/components/model-library/model-library.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -4522,6 +4532,10 @@ msgstr "目前還沒有獎勵"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "壁咚"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "このコマで決める"
+msgstr ""
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -10593,6 +10607,11 @@ msgstr "手機也能使用嗎？"
 msgid "推しランキング・貢献度ランキングとは"
 msgstr "什麼是應援排行榜與貢獻排行榜？"
 
+#. placeholder {0}: clips.length - limit
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "もっと見る（残り {0} 件）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "Aipictors+ でできること"
 msgstr "Aipictors+ 的功能"
@@ -15376,6 +15395,12 @@ msgstr "彎曲"
 msgid "この度はAipictorsをご利用いただき、誠にありがとうございます。"
 msgstr "感謝你使用 Aipictors。"
 
+#. placeholder {0}: item.frames
+#. placeholder {1}: seconds(item.frames)
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "{0} コマ・{1} 秒"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "宣傳此作品"
@@ -17643,6 +17668,10 @@ msgstr "刪除"
 msgid "フリーコインかプレミアムコインのどちらか一方で支払われます（混ぜて支払うことはできません）。フリーコインの分はフリーコインで受け取ります。"
 msgstr "只能以免費金幣或進階金幣其中一種支付（不能混合支付）。以免費金幣支付的部分會以免費金幣領取。"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションを探す（例: 歩く、jump、ダンス）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "コインはどういう仕組みですか？"
 msgstr "金幣是怎麼運作的？"
@@ -19322,6 +19351,10 @@ msgstr "葉圈上綻放的向日葵"
 msgctxt "prompt-keyword"
 msgid "公園"
 msgstr "公園"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションキャプチャの動きから、好きなコマをポーズとして選べます。決めたあとも部位を曲げて直せます"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
@@ -21228,6 +21261,10 @@ msgctxt "gacha-prize"
 msgid "かぼちゃのランタンと、輪をめぐる小さなおばけ"
 msgstr "南瓜燈與環繞著光環的小幽靈"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "コマ"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "本サイトについて"
 msgstr "關於本站"
@@ -21754,6 +21791,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "環繞粉彩光環的泡泡"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "次のコマ"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
 msgstr "營運確認後設定分級"
@@ -21908,6 +21949,7 @@ msgstr "已結束的活動／企劃"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "読み込み中…"
 msgstr "載入中…"
@@ -23897,6 +23939,10 @@ msgstr "恢復站姿"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "実績から外しました"
 msgstr "已從實績中移除"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "モーション"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -26910,6 +26956,7 @@ msgstr "{0} 的貼圖"
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
@@ -28565,6 +28612,7 @@ msgid "参加お題"
 msgstr "參加的主題"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
 msgstr "出處"
@@ -30382,6 +30430,7 @@ msgstr "雪之村"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "暫停"
 
@@ -36109,6 +36158,11 @@ msgstr "金幣被扣了卻沒有出圖"
 msgid "サポート"
 msgstr "客服"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "モーションを読み込み中…"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "加入中"
 msgstr "目前的方案"
@@ -37844,6 +37898,10 @@ msgstr "人物"
 msgid "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
 msgstr "打開此場景，在保持姿勢忠實度為「非常忠實」的情況下，改變構圖（Seed）進行生成。需消耗 {0} 金幣"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションのカテゴリ"
+msgstr ""
+
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "おすすめ: {0}枚にモザイク"
@@ -38430,6 +38488,7 @@ msgstr "儲存 FANZA 銷售頁面失敗。作品已儲存。"
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
@@ -38533,6 +38592,12 @@ msgstr "最初的夥伴"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "移動・回転"
 msgstr "移動／旋轉"
+
+#. placeholder {0}: frameIndex + 1
+#. placeholder {1}: clip.frameCount
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "コマ {0} / {1}"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "毎日{dailyFreeCoins}フリーコイン（1日{dailyImages}枚まで）"
@@ -39466,9 +39531,11 @@ msgstr "思考"
 msgid "戻す（Ctrl+Z）"
 msgstr "復原（Ctrl+Z）"
 
+#. placeholder {0}: clips.length
 #. placeholder {0}: items.length
 #. placeholder {0}: results.length
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "{0} 件"
 msgstr "{0} 件"
@@ -42163,9 +42230,9 @@ msgstr "無法使用這張圖片 請換一張試試"
 msgid "口座や本人確認の情報は、世界中のネットショップで使われている送金サービス Stripe が管理します。Aipictors は口座番号を保存しません。"
 msgstr "銀行帳戶與身分證明資料由全球網路商店使用的金流服務 Stripe 管理。Aipictors 不會保存你的銀行帳號。"
 
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-#~ msgid "再生"
-#~ msgstr "播放"
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "再生"
+msgstr "播放"
 
 #: app/components/verification-dialog.tsx
 msgid "毎日無料10枚生成が解放されました。"
