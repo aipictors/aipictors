@@ -543,7 +543,7 @@ msgstr "SGM Uniform"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "アニメ絵で実写を避ける"
-msgstr ""
+msgstr "在动漫风格中避免照片感"
 
 #: app/lib/requests-api.ts
 msgid "このユーザーにはリクエストできません"
@@ -907,7 +907,7 @@ msgstr "{imageCount, plural, other {{imageCount}张}}"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "実写で絵を避ける"
-msgstr ""
+msgstr "在照片风格中避免绘画感"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "光をしっかり反映"
@@ -2105,7 +2105,7 @@ msgstr "例：头发随风摆动、镜头慢慢靠近"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "Pony 系の品質"
-msgstr ""
+msgstr "Pony 系列品质"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -2615,7 +2615,7 @@ msgstr "正在确认开始试用…"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "選択中 {trayCount}"
-msgstr ""
+msgstr "已选择 {trayCount}"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "2022年からの仲間に贈る実績です"
@@ -3635,7 +3635,7 @@ msgstr "昨天的 Lite 体验如何？"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "低品質"
-msgstr ""
+msgstr "低品质"
 
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -3834,7 +3834,7 @@ msgstr "年龄分级已从 {0} 更改为 {1}。"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "モチーフ・動物・食べ物"
-msgstr ""
+msgstr "主题、动物、食物"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -4439,7 +4439,7 @@ msgstr "参与标签：{0}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "いまはありません"
-msgstr ""
+msgstr "目前没有内容"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "全年齢の作品"
@@ -5626,7 +5626,7 @@ msgstr "流血、损毁等强烈的血腥表现"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "背景・場所"
-msgstr ""
+msgstr "背景、地点"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.models/route.tsx
@@ -6501,7 +6501,7 @@ msgstr "更新用户个人资料失败。"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "体の崩れ"
-msgstr ""
+msgstr "身体畸变"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -6588,7 +6588,7 @@ msgstr "已退出登录，几秒后将跳转至首页"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "選んだキーワードはここに並び、× で外せます"
-msgstr ""
+msgstr "选中的提示词会在此排列，点击 × 可移除。"
 
 #: app/utils/image-filter-utils.ts
 msgid "マゼンタ"
@@ -6873,7 +6873,7 @@ msgstr "宣传、推销、垃圾信息"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "夜景・ネオン"
-msgstr ""
+msgstr "夜景、霓虹灯"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "場所・背景（例: classroom, sunset）"
@@ -8332,7 +8332,7 @@ msgstr "阅读章节"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "人物・人数"
-msgstr ""
+msgstr "人物、人数"
 
 #: app/routes/($lang)._main.users.$user.stickers/components/user-sticker-list.tsx
 msgid "公開しているスタンプはありません"
@@ -9421,7 +9421,7 @@ msgstr "已切换至成年体型人偶"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "アクセサリー・小物"
-msgstr ""
+msgstr "饰品、小物件"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
@@ -12669,7 +12669,7 @@ msgstr "LoRA 训练（每月免费额度）"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "高品質の基本"
-msgstr ""
+msgstr "高质量基础"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -13395,7 +13395,7 @@ msgstr "请填写举报理由"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "毎日のお題のキーワードです"
-msgstr ""
+msgstr "每日主题的提示词"
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my/components/my-contents.tsx
@@ -14650,7 +14650,7 @@ msgstr "Aipictors AI图片生成与发布网站的付费方案。单击一次生
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "よく一緒に使うキーワードをまとめて入れます。もう一度押すと外れます"
-msgstr ""
+msgstr "一键添加常用提示词组合。再次点击可移除。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "ギャラリーのページを開く"
@@ -15442,7 +15442,7 @@ msgstr "浏览器内即可使用的 R18 AI 图片生成功能。从动画、插�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "{total}個を入れる"
-msgstr ""
+msgstr "添加 {total} 个"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
@@ -16518,7 +16518,7 @@ msgstr "采纳喜欢的提案后，扣除手续费的报酬将发放给该用户
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "日本語・英語で探す"
-msgstr ""
+msgstr "使用日语或英语搜索"
 
 #. placeholder {0}: formatGachaRate(GACHA_RATES.UR)
 #. placeholder {1}: GACHA_POOL.length
@@ -16773,7 +16773,7 @@ msgstr "打开确认邮件的链接后，即可使用该邮箱地址登录。登
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "あと{missing}個"
-msgstr ""
+msgstr "再选 {missing} 个"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "お題「{themeLabel}」の作品"
@@ -17267,7 +17267,7 @@ msgstr "选择模型和 LoRA，然后点击“生成”"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "対応するモデルでだけ効きます（EasyNegative は SD1.5、negativeXL_D は SDXL など）"
-msgstr ""
+msgstr "仅在对应模型中有效（例如 EasyNegative 用于 SD1.5，negativeXL_D 用于 SDXL 等）"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信できませんでした"
@@ -17437,7 +17437,7 @@ msgstr "一个可以通过图片或文本制作带声音的 AI 视频的网页�
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "夏の海"
-msgstr ""
+msgstr "夏日海滩"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -17610,7 +17610,7 @@ msgstr "AI 视频生成｜免费通过图片制作视频（支持日语）"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "画風・テイスト"
-msgstr ""
+msgstr "画风、格调"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。"
@@ -17792,7 +17792,7 @@ msgstr "以 Lite（480 日元）继续"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "文字・ロゴ"
-msgstr ""
+msgstr "文字、Logo"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -18264,7 +18264,7 @@ msgstr "ChatGPT、Gemini 等图片生成"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "冬の雪景色"
-msgstr ""
+msgstr "冬日雪景"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成しない人にも、うれしい特典があります。"
@@ -19133,7 +19133,7 @@ msgstr "请填写详情"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "ポートレート"
-msgstr ""
+msgstr "肖像"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
@@ -19260,7 +19260,7 @@ msgstr "通过聊天功能联系 Aipictors 团队"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "文字やロゴを消す"
-msgstr ""
+msgstr "去除文字与 Logo"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19618,7 +19618,7 @@ msgstr "性别"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "全身の立ち絵"
-msgstr ""
+msgstr "全身立绘"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
@@ -19781,7 +19781,7 @@ msgstr "返回第一页"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "構図・カメラ"
-msgstr ""
+msgstr "构图、相机"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -19907,7 +19907,7 @@ msgstr "月排行榜"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "「{rawTag}」をそのまま入れる"
-msgstr ""
+msgstr "直接添加“{rawTag}”"
 
 #: app/components/model-library/model-library-items.tsx
 msgid "種類の違うモデルを選んでいるため、このLoRAは効きません"
@@ -20075,7 +20075,7 @@ msgstr "请登录后举报模型。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "キーワードを探す"
-msgstr ""
+msgstr "搜索提示词"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "2Dは線と塗りのイラスト、3Dは写真のようなリアルな表現が中心です。2.5Dはその間で、イラストの雰囲気を残しながら立体感や質感を強めた作品です。"
@@ -24144,7 +24144,7 @@ msgstr "常见问题"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "押すと入り、もう一度押すと外れます"
-msgstr ""
+msgstr "点击添加，再次点击移除。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ワンタップで送れる！"
@@ -25494,7 +25494,7 @@ msgstr "已请求修改"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "手と指の崩れ"
-msgstr ""
+msgstr "手部与手指畸变"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -25517,7 +25517,7 @@ msgstr "拇指"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "ネガティブ埋め込み"
-msgstr ""
+msgstr "负面嵌入式模型 (Embeddings)"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "書体"
@@ -26846,7 +26846,7 @@ msgstr "推荐生成设置（可选）"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "センシティブを避ける"
-msgstr ""
+msgstr "避免敏感内容"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
@@ -29492,7 +29492,7 @@ msgstr "跳跃"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "避けたい内容"
-msgstr ""
+msgstr "想要避开的内容"
 
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
@@ -29784,7 +29784,7 @@ msgstr "此 App Store 的购买信息已关联至其他 Aipictors 账号，无�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "キャラクターによっては対応するモデルや LoRA が要ります"
-msgstr ""
+msgstr "部分角色需要对应的模型或 LoRA 支持"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
@@ -30227,7 +30227,7 @@ msgstr "暴力内容"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "入っています"
-msgstr ""
+msgstr "已添加"
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換できます！"
@@ -31116,7 +31116,7 @@ msgstr "没有已拉黑的用户"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "「{label}」を外す"
-msgstr ""
+msgstr "移除“{label}”"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "運営に確認してもらう"
@@ -32426,7 +32426,7 @@ msgstr "贴纸创建工具"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "ネガティブのキーワードから選ぶ"
-msgstr ""
+msgstr "选择负面提示词"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "別の Discord アカウントと連携済みです。解除してからやり直してください"
@@ -32439,7 +32439,7 @@ msgstr "没有屏蔽的标签"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "品質"
-msgstr ""
+msgstr "品质"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -32721,7 +32721,7 @@ msgstr "按 ↑ ↓（J / K）键切换前后作品"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "Illustrious 系の品質"
-msgstr ""
+msgstr "Illustrious 系列品质"
 
 #: app/components/login-dialog-content.tsx
 msgid "メールを送れませんでした。"
@@ -33540,7 +33540,7 @@ msgstr "保留方案"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "履歴を消す"
-msgstr ""
+msgstr "清除历史记录"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
@@ -35340,7 +35340,7 @@ msgstr "标签列表"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "ポーズ・動作"
-msgstr ""
+msgstr "姿势、动作"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "プランで4枚まで"
@@ -36849,7 +36849,7 @@ msgstr "半写实"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "水彩の絵本風"
-msgstr ""
+msgstr "水彩绘本风"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "マイスタンプから外す"
@@ -38340,7 +38340,7 @@ msgstr "打开联系页面"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "光・色調"
-msgstr ""
+msgstr "光影、色调"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "カバー画像を1枚以上入れてください"
@@ -38692,7 +38692,7 @@ msgstr "该文件已注册"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "基本のネガティブ"
-msgstr ""
+msgstr "基础负面提示词"
 
 #. placeholder {0}: formatExpiresAt(props.expiresAt)
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
@@ -38702,7 +38702,7 @@ msgstr "当前期限（{0}）"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "天気・時間・季節"
-msgstr ""
+msgstr "天气、时间、季节"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "フォローしたタグの作品をホームに出します"
@@ -40056,7 +40056,7 @@ msgstr "举报与屏蔽"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "映画のワンシーン"
-msgstr ""
+msgstr "电影场景"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -40336,7 +40336,7 @@ msgstr "高级金币条款"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "表情"
-msgstr ""
+msgstr "表情"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -42098,7 +42098,7 @@ msgstr "收起"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "「{trimmedQuery}」に合うキーワードはありません"
-msgstr ""
+msgstr "没有符合“{trimmedQuery}”的提示词"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors+の詳細"
@@ -44145,7 +44145,7 @@ msgstr "更新系列标题、说明和显示分级。"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "構図・画面"
-msgstr ""
+msgstr "构图、画面"
 
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
 msgid "作品を作成"
@@ -45390,7 +45390,7 @@ msgstr "双指捏合或双击缩放"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "桜の春"
-msgstr ""
+msgstr "樱花春日"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "②の場面を選んでください"
@@ -48101,7 +48101,7 @@ msgstr "关于 Deltamon"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "雨の街"
-msgstr ""
+msgstr "雨中街道"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
@@ -48694,7 +48694,7 @@ msgstr "已隐藏。可以在设置中重新显示。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "おすすめセット"
-msgstr ""
+msgstr "推荐组合"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Questions, answered"

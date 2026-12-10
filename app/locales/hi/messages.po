@@ -543,7 +543,7 @@ msgstr "SGM Uniform"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "アニメ絵で実写を避ける"
-msgstr ""
+msgstr "ऐनिमे आर्ट: फ़ोटो जैसा न दिखे"
 
 #: app/lib/requests-api.ts
 msgid "このユーザーにはリクエストできません"
@@ -907,7 +907,7 @@ msgstr "{imageCount, plural, one {{imageCount} इमेज} other {{imageCount}
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "実写で絵を避ける"
-msgstr ""
+msgstr "फ़ोटो: ड्राइंग जैसा न दिखे"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "光をしっかり反映"
@@ -2105,7 +2105,7 @@ msgstr "उदा.: बाल हवा में लहराते हैं, 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "Pony 系の品質"
-msgstr ""
+msgstr "Pony क्वालिटी"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -2615,7 +2615,7 @@ msgstr "आपके फ़्री ट्रायल की पुष्ट�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "選択中 {trayCount}"
-msgstr ""
+msgstr "चुना गया {trayCount}"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "2022年からの仲間に贈る実績です"
@@ -3635,7 +3635,7 @@ msgstr "कल का Lite डे पास कैसा रहा?"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "低品質"
-msgstr ""
+msgstr "लो क्वालिटी"
 
 #: app/lib/open-requests-api.ts
 #: app/routes/($lang).requests.open._index/route.tsx
@@ -3834,7 +3834,7 @@ msgstr "उम्र रेटिंग {0} से बदलकर {1} कर �
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "モチーフ・動物・食べ物"
-msgstr ""
+msgstr "मोटिफ़, जानवर और भोजन"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -4439,7 +4439,7 @@ msgstr "पार्टिसिपेशन टैग: {0}"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "いまはありません"
-msgstr ""
+msgstr "यहाँ अभी कुछ नहीं है"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "全年齢の作品"
@@ -5626,7 +5626,7 @@ msgstr "रक्तपात या विरूपण जैसी तीव�
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "背景・場所"
-msgstr ""
+msgstr "बैकग्राउंड और जगह"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.models/route.tsx
@@ -6501,7 +6501,7 @@ msgstr "यूज़र प्रोफ़ाइल अपडेट करने
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "体の崩れ"
-msgstr ""
+msgstr "एनाटॉमी में गड़बड़ी"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -6588,7 +6588,7 @@ msgstr "आप पहले ही लॉग आउट कर चुके ह�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "選んだキーワードはここに並び、× で外せます"
-msgstr ""
+msgstr "चुने गए कीवर्ड यहाँ दिखेंगे। हटाने के लिए × दबाएं।"
 
 #: app/utils/image-filter-utils.ts
 msgid "マゼンタ"
@@ -6873,7 +6873,7 @@ msgstr "स्पैम या प्रचार"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "夜景・ネオン"
-msgstr ""
+msgstr "रात का शहर और नियॉन"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "場所・背景（例: classroom, sunset）"
@@ -8332,7 +8332,7 @@ msgstr "सेक्शन पढ़ें"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "人物・人数"
-msgstr ""
+msgstr "लोग और संख्या"
 
 #: app/routes/($lang)._main.users.$user.stickers/components/user-sticker-list.tsx
 msgid "公開しているスタンプはありません"
@@ -9421,7 +9421,7 @@ msgstr "वयस्क आकार की गुड़िया में स�
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "アクセサリー・小物"
-msgstr ""
+msgstr "एक्सेसरीज़"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
@@ -12669,7 +12669,7 @@ msgstr "LoRA ट्रेनिंग (मासिक मुफ़्त सी
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "高品質の基本"
-msgstr ""
+msgstr "क्वालिटी बेसिक्स"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "手首・足首・親指の向きなど（数値）"
@@ -13395,7 +13395,7 @@ msgstr "कृपया रिपोर्ट करने का कारण �
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "毎日のお題のキーワードです"
-msgstr ""
+msgstr "आज की थीम के लिए कीवर्ड"
 
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).my/components/my-contents.tsx
@@ -14650,7 +14650,7 @@ msgstr "AI इमेज जनरेट करने और पोस्ट क�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "よく一緒に使うキーワードをまとめて入れます。もう一度押すと外れます"
-msgstr ""
+msgstr "एक साथ काम करने वाले कीवर्ड्स जोड़ता है। इन्हें हटाने के लिए फिर से टैप करें।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "ギャラリーのページを開く"
@@ -15442,7 +15442,7 @@ msgstr "ब्राउज़र पर चलने वाली R18 सपो�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "{total}個を入れる"
-msgstr ""
+msgstr "{total} जोड़ें"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
@@ -16518,7 +16518,7 @@ msgstr "जब आप कोई प्रविष्टि चुनते ह�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "日本語・英語で探す"
-msgstr ""
+msgstr "जापानी या अंग्रेज़ी में खोजें"
 
 #. placeholder {0}: formatGachaRate(GACHA_RATES.UR)
 #. placeholder {1}: GACHA_POOL.length
@@ -16773,7 +16773,7 @@ msgstr "पुष्टि वाले ईमेल का लिंक खो�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "あと{missing}個"
-msgstr ""
+msgstr "{missing} और"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 msgid "お題「{themeLabel}」の作品"
@@ -17267,7 +17267,7 @@ msgstr "मॉडल और LoRA चुनें, फिर जनरेट द�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "対応するモデルでだけ効きます（EasyNegative は SD1.5、negativeXL_D は SDXL など）"
-msgstr ""
+msgstr "केवल संगत मॉडल के साथ काम करता है (SD1.5 के लिए EasyNegative, SDXL के लिए negativeXL_D आदि)"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "送信できませんでした"
@@ -17437,7 +17437,7 @@ msgstr "इमेज या टेक्स्ट से साउंड वा�
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "夏の海"
-msgstr ""
+msgstr "गर्मियों का समुद्र तट"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -17610,7 +17610,7 @@ msgstr "AI वीडियो जनरेशन | इमेज से मुफ
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "画風・テイスト"
-msgstr ""
+msgstr "आर्ट स्टाइल"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "オフのときは絵をそのまま使わず、場所・時間・天気などの特徴だけをプロンプトに入れて描きます。"
@@ -17792,7 +17792,7 @@ msgstr "Lite (480 येन) के साथ जारी रखें"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "文字・ロゴ"
-msgstr ""
+msgstr "टेक्स्ट और लोगो"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -18264,7 +18264,7 @@ msgstr "ChatGPT, Gemini, आदि द्वारा इमेज जनरे�
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "冬の雪景色"
-msgstr ""
+msgstr "सर्दियों की बर्फीली दृश्य"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成しない人にも、うれしい特典があります。"
@@ -19133,7 +19133,7 @@ msgstr "कृपया विवरण लिखें"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "ポートレート"
-msgstr ""
+msgstr "पोर्ट्रेट"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
@@ -19260,7 +19260,7 @@ msgstr "चैट फ़ीचर से Aipictors टीम की सपोर
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "文字やロゴを消す"
-msgstr ""
+msgstr "टेक्स्ट और लोगो हटाएं"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -19618,7 +19618,7 @@ msgstr "लिंग"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "全身の立ち絵"
-msgstr ""
+msgstr "फुल-बॉडी स्टैंडिंग"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
@@ -19781,7 +19781,7 @@ msgstr "पहले पेज पर वापस जाएँ"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "構図・カメラ"
-msgstr ""
+msgstr "कंपोज़िशन और कैमरा"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "Aipictorsへようこそ！"
@@ -19907,7 +19907,7 @@ msgstr "मासिक रैंकिंग"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "「{rawTag}」をそのまま入れる"
-msgstr ""
+msgstr "\"{rawTag}\" को वैसे ही जोड़ें"
 
 #: app/components/model-library/model-library-items.tsx
 msgid "種類の違うモデルを選んでいるため、このLoRAは効きません"
@@ -20075,7 +20075,7 @@ msgstr "मॉडल को रिपोर्ट करने के लिए 
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "キーワードを探す"
-msgstr ""
+msgstr "कीवर्ड खोजें"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "2Dは線と塗りのイラスト、3Dは写真のようなリアルな表現が中心です。2.5Dはその間で、イラストの雰囲気を残しながら立体感や質感を強めた作品です。"
@@ -24143,7 +24143,7 @@ msgstr "अक्सर पूछे जाने वाले सवाल"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "押すと入り、もう一度押すと外れます"
-msgstr ""
+msgstr "जोड़ने के लिए टैप करें। हटाने के लिए फिर से टैप करें।"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ワンタップで送れる！"
@@ -25493,7 +25493,7 @@ msgstr "बदलाव का अनुरोध भेजा गया"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "手と指の崩れ"
-msgstr ""
+msgstr "हाथ और उंगलियों में गड़बड़ी"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -25516,7 +25516,7 @@ msgstr "अंगूठा"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "ネガティブ埋め込み"
-msgstr ""
+msgstr "नेगेटिव एम्बेडिंग्स"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "書体"
@@ -26845,7 +26845,7 @@ msgstr "अनुशंसित जनरेशन सेटिंग्स (�
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "センシティブを避ける"
-msgstr ""
+msgstr "संवेदनशील कंटेंट से बचें"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "クリック回数"
@@ -29491,7 +29491,7 @@ msgstr "जंप"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "避けたい内容"
-msgstr ""
+msgstr "बचने वाली चीज़ें"
 
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
@@ -29783,7 +29783,7 @@ msgstr "यह ऐप स्टोर खरीदारी किसी दू�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "キャラクターによっては対応するモデルや LoRA が要ります"
-msgstr ""
+msgstr "कुछ कैरेक्टर के लिए संगत मॉडल या LoRA की ज़रूरत होती है"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アイコン・ヘッダー・自己紹介はプロフィール設定から。公開するメールアドレスは任意で、ログイン用のメールとは別です。"
@@ -30226,7 +30226,7 @@ msgstr "हिंसक सामग्री"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "入っています"
-msgstr ""
+msgstr "जोड़ा गया"
 
 #: app/components/gacha/gacha-pity-meter.tsx
 msgid "次の 1 回で好きな景品（UUR 以外）と交換できます！"
@@ -31115,7 +31115,7 @@ msgstr "कोई ब्लॉक किया गया यूज़र नह�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "「{label}」を外す"
-msgstr ""
+msgstr "\"{label}\" हटाएं"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "運営に確認してもらう"
@@ -32425,7 +32425,7 @@ msgstr "स्टिकर बनाने का टूल"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "ネガティブのキーワードから選ぶ"
-msgstr ""
+msgstr "नेगेटिव कीवर्ड चुनें"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "別の Discord アカウントと連携済みです。解除してからやり直してください"
@@ -32438,7 +32438,7 @@ msgstr "कोई म्यूट किया गया टैग नहीं 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "品質"
-msgstr ""
+msgstr "क्वालिटी"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -32720,7 +32720,7 @@ msgstr "पिछली/अगली कृति के लिए ↑ ↓ (J / 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "Illustrious 系の品質"
-msgstr ""
+msgstr "Illustrious क्वालिटी"
 
 #: app/components/login-dialog-content.tsx
 msgid "メールを送れませんでした。"
@@ -33539,7 +33539,7 @@ msgstr "मेरा प्लान जारी रखें"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "履歴を消す"
-msgstr ""
+msgstr "हिस्ट्री मिटाएं"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
@@ -35339,7 +35339,7 @@ msgstr "टैग"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "ポーズ・動作"
-msgstr ""
+msgstr "पोज़ और ऐक्शन"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "プランで4枚まで"
@@ -36848,7 +36848,7 @@ msgstr "सेमी-रियल"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "水彩の絵本風"
-msgstr ""
+msgstr "वॉटरकलर पिक्चर बुक"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "マイスタンプから外す"
@@ -38339,7 +38339,7 @@ msgstr "हमसे संपर्क करें"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "光・色調"
-msgstr ""
+msgstr "लाइटिंग और कलर"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "カバー画像を1枚以上入れてください"
@@ -38691,7 +38691,7 @@ msgstr "पहले से ही रजिस्टर है"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "基本のネガティブ"
-msgstr ""
+msgstr "नेगेटिव बेसिक्स"
 
 #. placeholder {0}: formatExpiresAt(props.expiresAt)
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
@@ -38701,7 +38701,7 @@ msgstr "वर्तमान ({0})"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "天気・時間・季節"
-msgstr ""
+msgstr "मौसम, समय और ऋतु"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "フォローしたタグの作品をホームに出します"
@@ -40055,7 +40055,7 @@ msgstr "रिपोर्ट करना और ब्लॉक करना"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "映画のワンシーン"
-msgstr ""
+msgstr "सिनेमैटिक सीन"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -40335,7 +40335,7 @@ msgstr "प्रीमियम कॉइन की शर्तें"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "表情"
-msgstr ""
+msgstr "एक्सप्रेशन"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -42097,7 +42097,7 @@ msgstr "छोटा करें"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "「{trimmedQuery}」に合うキーワードはありません"
-msgstr ""
+msgstr "\"{trimmedQuery}\" से मेल खाने वाले कोई कीवर्ड नहीं हैं"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors+の詳細"
@@ -44144,7 +44144,7 @@ msgstr "सीरीज़ का शीर्षक, विवरण और द
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "構図・画面"
-msgstr ""
+msgstr "फ़्रेमिंग"
 
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
 msgid "作品を作成"
@@ -45389,7 +45389,7 @@ msgstr "दो उँगलियों से ज़ूम करें, डब
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "桜の春"
-msgstr ""
+msgstr "वसंत के चेरी ब्लॉसम"
 
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "②の場面を選んでください"
@@ -48100,7 +48100,7 @@ msgstr "Deltamon के बारे में"
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
 msgid "雨の街"
-msgstr ""
+msgstr "बारिश वाली सड़क"
 
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
@@ -48693,7 +48693,7 @@ msgstr "छिपा दिया गया। आप इसे सेटिं�
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "おすすめセット"
-msgstr ""
+msgstr "सुझाए गए सेट्स"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgctxt "Questions, answered"
