@@ -1,3 +1,7 @@
+import {
+  placeOnNearestSurface,
+  snapToSurface,
+} from "~/routes/($lang).generation_.studio/utils/studio-surface-snap"
 import { shouldOpenGenerationHistoryNow } from "~/hooks/use-generation-done"
 import { importWithoutReload } from "~/utils/import-without-reload"
 import {
@@ -807,9 +811,15 @@ function StudioWorkspace() {
             update(
               (current) =>
                 updateLayer(current, id, (layer) =>
-                  layer.kind === "person" || layer.kind === "object"
+                  layer.kind === "person"
                     ? { ...layer, transform }
-                    : layer,
+                    : layer.kind === "object"
+                      ? {
+                          ...layer,
+                          // 小物は下にある机・棚の上面に乗せる（ドラッグ中も）
+                          transform: snapToSurface(current, layer, transform),
+                        }
+                      : layer,
                 ),
               { mergeKey: `transform:${id}` },
             )
@@ -1137,11 +1147,11 @@ function StudioWorkspace() {
         createObjectLayer({
           name: toStudioObjectName(object, translate, i18n.locale),
           objectId,
-          // 注視点の少し横（人物と重ならないように）
-          position: {
+          // 注視点の少し横（人物と重ならないように）。小物は机・棚の上面に乗せる
+          position: placeOnNearestSurface(current, objectId, {
             x: Math.round((current.camera.target.x + 0.8) * 10) / 10,
             z: Math.round((current.camera.target.z - 0.3) * 10) / 10,
-          },
+          }),
           prompt: object.tag,
           ...(object.procedural === "board"
             ? { board: { imageId: null, aspect: 1, isInControl: false } }

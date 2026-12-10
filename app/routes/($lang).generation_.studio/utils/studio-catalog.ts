@@ -173,7 +173,10 @@ export type StudioObject = {
   dims?: [number, number, number]
   /** 追加の素材: 座れる（座面の高さ = surfaceHeight） */
   seat?: boolean
+  /** 追加の素材: 上に物を置ける面の高さ（座れる家具では座面） */
   surfaceHeight?: number
+  /** 追加の素材: 置き場所（surface = 机や棚の上に置く小物） */
+  placement?: "floor" | "surface" | "wall" | "ceiling"
 }
 
 const kenney = (
@@ -556,6 +559,7 @@ const toLibraryObject = (entry: StudioLibraryEntry): StudioObject => {
     dims: entry.dims,
     seat: entry.seat,
     surfaceHeight: entry.surfaceHeight,
+    placement: entry.placement,
   }
   libraryObjects.set(entry.id, object)
   return object
