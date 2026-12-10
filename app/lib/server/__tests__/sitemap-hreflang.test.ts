@@ -11,7 +11,9 @@ const locs = (xml: string) =>
 
 const hreflangsOfFirstUrl = (xml: string) =>
   [
-    ...(xml.match(/<url>.*?<\/url>/)?.[0] ?? "").matchAll(/hreflang="([^"]+)"/g),
+    ...(xml.match(/<url>.*?<\/url>/)?.[0] ?? "").matchAll(
+      /hreflang="([^"]+)"/g,
+    ),
   ].map((match) => match[1])
 
 describe("toUrlSetXml", () => {
@@ -61,13 +63,22 @@ describe("toUrlSetXml", () => {
   test("R18・日本語だけのページは日本語の URL だけ", () => {
     const xml = toUrlSetXml([
       { loc: `${SITE_URL}/r/rankings` },
-      { loc: `${SITE_URL}/guides/prompt-basics` },
+      { loc: `${SITE_URL}/guides/generate-and-post` },
     ])
     expect(locs(xml)).toEqual([
       `${SITE_URL}/r/rankings`,
-      `${SITE_URL}/guides/prompt-basics`,
+      `${SITE_URL}/guides/generate-and-post`,
     ])
     expect(xml).not.toContain("hreflang")
+  })
+
+  test("英語版のある解説記事は日本語と英語の URL だけ", () => {
+    const xml = toUrlSetXml([{ loc: `${SITE_URL}/guides/prompt-basics` }])
+    expect(locs(xml)).toEqual([
+      `${SITE_URL}/guides/prompt-basics`,
+      `${SITE_URL}/en/guides/prompt-basics`,
+    ])
+    expect(hreflangsOfFirstUrl(xml)).toEqual(["ja", "en", "x-default"])
   })
 
   test("XML として読める", () => {

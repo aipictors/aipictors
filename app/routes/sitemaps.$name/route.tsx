@@ -120,7 +120,7 @@ const AGENT_SEARCH_PAGES: { path: string; lastmod: string }[] = [
   { path: "/generation/about", lastmod: "2026-11-03" },
   { path: "/generation/nsfw", lastmod: "2026-12-08" },
   { path: "/plus", lastmod: "2026-11-26" },
-  { path: "/guides", lastmod: "2026-11-12" },
+  { path: "/guides", lastmod: "2026-12-10" },
   ...GUIDE_SUMMARIES.map((guide) => ({
     path: `/guides/${guide.slug}`,
     lastmod:
@@ -200,6 +200,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
       toUrlSetXml(
         [
           { loc: `${SITE_URL}/prompts`, changefreq: "weekly", priority: 0.8 },
+          // 英語版のある記事は英語の URL も載せる（toUrlSetXml が日本語と英語に広げる）
           { loc: `${SITE_URL}/guides`, changefreq: "monthly", priority: 0.6 },
           ...GUIDE_SUMMARIES.map((guide) => ({
             loc: `${SITE_URL}/guides/${guide.slug}`,

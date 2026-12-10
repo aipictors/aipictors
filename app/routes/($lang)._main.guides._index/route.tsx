@@ -1,64 +1,100 @@
 import { useLingui } from "@lingui/react/macro"
 import type { LoaderFunctionArgs, MetaFunction } from "@remix-run/cloudflare"
+import { useLoaderData } from "@remix-run/react"
 import { BookOpenIcon, ChevronRightIcon } from "lucide-react"
 import { config, META } from "~/config"
 import { Link } from "~/lib/app/locale-router"
-import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
+import {
+  ENGLISH_GUIDE_SLUGS,
+  GUIDE_SUMMARIES,
+  GUIDES_INDEX_TEXT,
+} from "~/lib/guides/guide-summaries"
 import { seoHubHeaders } from "~/lib/seo-hubs/seo-hub-route"
 import { createMeta } from "~/utils/create-meta"
-import { usesEnglishContent } from "~/lib/i18n/locales"
+import {
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+  toLocaleFromLang,
+  usesEnglishContent,
+} from "~/lib/i18n/locales"
 
 /**
- * 解説記事の一覧（日本語のみ）
+ * 解説記事の一覧。英語版の記事が 1 本以上あれば、日本語以外の URL は英語の一覧（英語版のある記事だけ）
+ * （canonical・hreflang は app/utils/locale-path.ts）
  */
-export async function loader(_props: LoaderFunctionArgs) {
-  return {}
+export async function loader(props: LoaderFunctionArgs) {
+  const lang: "ja" | "en" =
+    usesEnglishContent(props.params.lang) && ENGLISH_GUIDE_SLUGS.length > 0
+      ? "en"
+      : "ja"
+  return { lang }
 }
 
 export const headers = seoHubHeaders
 
-export const meta: MetaFunction = (props) =>
-  createMeta(
-    { ...META.TAGS, isIndex: !usesEnglishContent(props.params.lang) },
+export const meta: MetaFunction<typeof loader> = (props) => {
+  const lang = props.data?.lang ?? "ja"
+  const locale = toLocaleFromLang(props.params.lang)
+  const text = GUIDES_INDEX_TEXT[lang]
+  return createMeta(
     {
-      title: "AIイラストの作り方ガイド｜呪文・モデル・投稿のしかた",
-      enTitle: "AIイラストの作り方ガイド",
-      description:
-        "AIイラストの呪文（プロンプト）の書き方、ネガティブプロンプト、モデルの選び方、キャラクターを安定させるコツ、Aipictors で生成して投稿する手順をまとめた解説記事です。",
-      enDescription:
-        "AIイラストの呪文（プロンプト）の書き方やモデルの選び方をまとめた解説記事です。",
+      ...META.TAGS,
+      isIndex:
+        lang === "en"
+          ? locale === INTERNATIONAL_LOCALE
+          : locale === DEFAULT_LOCALE,
+    },
+    {
+      title: text.title,
+      enTitle: text.title,
+      description: text.description,
+      enDescription: text.description,
       url: config.defaultOgpImageUrl,
     },
-    "ja",
+    lang === "en" ? INTERNATIONAL_LOCALE : DEFAULT_LOCALE,
   )
+}
 
 export default function GuidesIndexPage() {
   const { t } = useLingui()
+  const { lang } = useLoaderData<typeof loader>()
+  const isEnglish = lang === "en"
+  const guides = GUIDE_SUMMARIES.flatMap((guide) => {
+    if (!isEnglish) return [guide]
+    return guide.en ? [{ ...guide, ...guide.en }] : []
+  })
   return (
     <div
       className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12"
-      lang="ja"
+      lang={lang}
     >
       <nav
-        data-breadcrumb aria-label={t`パンくずリスト`}
+        data-breadcrumb
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
           {t`ホーム`}
         </Link>
         <ChevronRightIcon className="size-3" />
-        <span className="text-foreground">{t`作り方ガイド`}</span>
+        <span className="text-foreground">
+          {isEnglish ? GUIDES_INDEX_TEXT.en.heading : t`作り方ガイド`}
+        </span>
       </nav>
       <header className="space-y-2">
         <h1 className="font-bold text-2xl tracking-tight md:text-3xl">
-          {t`AIイラストの作り方ガイド`}
+          {isEnglish
+            ? GUIDES_INDEX_TEXT.en.heading
+            : t`AIイラストの作り方ガイド`}
         </h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          {t`呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。`}
+          {isEnglish
+            ? GUIDES_INDEX_TEXT.en.description
+            : t`呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。`}
         </p>
       </header>
       <ul className="flex flex-col gap-3">
-        {GUIDE_SUMMARIES.map((guide) => (
+        {guides.map((guide) => (
           <li key={guide.slug}>
             <Link
               to={`/guides/${guide.slug}`}

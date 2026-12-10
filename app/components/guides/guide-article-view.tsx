@@ -8,8 +8,14 @@ import { Button } from "~/components/ui/button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
-import type { GuideArticle, GuideBlock } from "~/lib/guides/guide-articles"
-import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
+import type {
+  GuideArticleContent,
+  GuideBlock,
+} from "~/lib/guides/guide-articles"
+import {
+  GUIDE_SUMMARIES,
+  GUIDES_INDEX_TEXT,
+} from "~/lib/guides/guide-summaries"
 
 function Block(props: { block: GuideBlock }) {
   const { block } = props
@@ -81,13 +87,16 @@ function Block(props: { block: GuideBlock }) {
 }
 
 /**
- * 解説記事（/guides/:slug）。日本語のみ
+ * 解説記事（/guides/:slug）。本文は日本語か英語（英語版のある記事の /en など）
  */
-export function GuideArticleView(props: { article: GuideArticle }) {
+export function GuideArticleView(props: { article: GuideArticleContent }) {
   const { t } = useLingui()
   const { article } = props
+  const isEnglish = article.lang === "en"
   const authContext = useContext(AuthContext)
-  const url = `${config.siteURL}/guides/${article.slug}`
+  const guidesUrl = `${config.siteURL}${isEnglish ? "/en" : ""}/guides`
+  const url = `${guidesUrl}/${article.slug}`
+  const guidesLabel = isEnglish ? GUIDES_INDEX_TEXT.en.heading : t`作り方ガイド`
   const jsonLd: Array<WithContext<Thing>> = [
     {
       "@context": "https://schema.org",
@@ -96,7 +105,7 @@ export function GuideArticleView(props: { article: GuideArticle }) {
       description: article.description,
       datePublished: article.publishedAt,
       dateModified: article.updatedAt,
-      inLanguage: "ja",
+      inLanguage: article.lang,
       mainEntityOfPage: url,
       author: {
         "@type": "Organization",
@@ -123,23 +132,29 @@ export function GuideArticleView(props: { article: GuideArticle }) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "AIイラストの作り方ガイド",
-          item: `${config.siteURL}/guides`,
+          name: GUIDES_INDEX_TEXT[article.lang].heading,
+          item: guidesUrl,
         },
         { "@type": "ListItem", position: 3, name: article.title, item: url },
       ],
     },
   ]
-  const others = GUIDE_SUMMARIES.filter((guide) => guide.slug !== article.slug)
+  // 英語の記事からは英語版のある記事だけを案内する
+  const others = GUIDE_SUMMARIES.flatMap((guide) => {
+    if (guide.slug === article.slug) return []
+    if (!isEnglish) return [guide]
+    return guide.en ? [{ ...guide, ...guide.en }] : []
+  })
 
   return (
     <div
       className="mx-auto flex w-full max-w-3xl flex-col gap-6 pb-12"
-      lang="ja"
+      lang={article.lang}
     >
       <AppJsonLdScript jsonLd={jsonLd} />
       <nav
-        data-breadcrumb aria-label={t`パンくずリスト`}
+        data-breadcrumb
+        aria-label={t`パンくずリスト`}
         className="flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
@@ -147,7 +162,7 @@ export function GuideArticleView(props: { article: GuideArticle }) {
         </Link>
         <ChevronRightIcon className="size-3 shrink-0" />
         <Link to="/guides" className="hover:text-foreground">
-          {t`作り方ガイド`}
+          {guidesLabel}
         </Link>
       </nav>
       <header className="space-y-2">
@@ -155,9 +170,17 @@ export function GuideArticleView(props: { article: GuideArticle }) {
           {article.title}
         </h1>
         <p className="text-muted-foreground text-sm">
-          <Trans>
-            更新日 <time dateTime={article.updatedAt}>{article.updatedAt}</time>
-          </Trans>
+          {isEnglish ? (
+            <>
+              Updated{" "}
+              <time dateTime={article.updatedAt}>{article.updatedAt}</time>
+            </>
+          ) : (
+            <Trans>
+              更新日{" "}
+              <time dateTime={article.updatedAt}>{article.updatedAt}</time>
+            </Trans>
+          )}
         </p>
       </header>
       <article className="flex flex-col gap-4 text-[15px] md:text-base">

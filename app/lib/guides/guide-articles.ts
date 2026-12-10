@@ -1,7 +1,9 @@
+import { danbooruTagsBlocksJa } from "~/lib/guides/danbooru-tags"
+import { GUIDE_ARTICLES_EN } from "~/lib/guides/guide-articles-en"
 import type { GuideSlug } from "~/lib/guides/guide-summaries"
 
 /**
- * 解説記事の本文（日本語のみ）
+ * 解説記事の本文（日本語。英語版は guide-articles-en.ts にあり、ある記事は en に入る）
  * 書くときの決まり: Aipictors の画面の名前は実際の表示に合わせる。数値は変わりやすいので
  * プランのページ（/plus）や生成機能の説明（/generation/about）へのリンクに任せる。ほかのサービスとは比べない
  */
@@ -14,8 +16,28 @@ export type GuideBlock =
   | { type: "tip"; text: string }
   | { type: "links"; title?: string; items: { label: string; to: string }[] }
 
+/** 記事の英語版。これがある記事は /en/guides/:slug を英語の本文で検索に載せる */
+export type GuideArticleEn = {
+  title: string
+  description: string
+  updatedAt: string
+  blocks: GuideBlock[]
+}
+
 export type GuideArticle = {
   slug: GuideSlug
+  title: string
+  description: string
+  publishedAt: string
+  updatedAt: string
+  blocks: GuideBlock[]
+  en?: GuideArticleEn
+}
+
+/** ページに出す 1 つの言語の記事（loader が言語を選んで返す） */
+export type GuideArticleContent = {
+  slug: GuideSlug
+  lang: "ja" | "en"
   title: string
   description: string
   publishedAt: string
@@ -25,7 +47,7 @@ export type GuideArticle = {
 
 const PUBLISHED_AT = "2026-11-12"
 
-export const GUIDE_ARTICLES: GuideArticle[] = [
+const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
   {
     slug: "prompt-basics",
     title: "AIイラストの呪文（プロンプト）の書き方｜基本と例",
@@ -293,6 +315,15 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     ],
   },
   {
+    slug: "danbooru-tags",
+    title: "Danbooru タグ一覧｜AIイラストの呪文（プロンプト）をカテゴリ別に",
+    description:
+      "AIイラストの呪文に使える Danbooru タグの一覧。品質・髪型・髪色・目・表情・ポーズ・服装・背景・光・構図・画風・ネガティブのタグをカテゴリ別に紹介します。",
+    publishedAt: "2026-12-10",
+    updatedAt: "2026-12-10",
+    blocks: danbooruTagsBlocksJa(),
+  },
+  {
     slug: "generate-and-post",
     title: "Aipictorsで生成して投稿するまでの手順",
     description:
@@ -415,14 +446,55 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         type: "links",
         title: "あわせて読む",
         items: [
-          { label: "ネガティブプロンプトの使い方", to: "/guides/negative-prompt" },
+          {
+            label: "ネガティブプロンプトの使い方",
+            to: "/guides/negative-prompt",
+          },
           { label: "ガイドライン", to: "/guideline" },
-          { label: "生成して投稿するまでの手順", to: "/guides/generate-and-post" },
+          {
+            label: "生成して投稿するまでの手順",
+            to: "/guides/generate-and-post",
+          },
         ],
       },
     ],
   },
 ]
 
+export const GUIDE_ARTICLES: GuideArticle[] = GUIDE_ARTICLES_JA.map(
+  (article) => ({ ...article, en: GUIDE_ARTICLES_EN[article.slug] }),
+)
+
 export const findGuideArticle = (slug: string) =>
   GUIDE_ARTICLES.find((article) => article.slug === slug) ?? null
+
+/**
+ * ページに出す言語の記事。英語の本文を出す言語（日本語以外）で英語版があれば英語、なければ日本語
+ */
+export const toGuideArticleContent = (
+  article: GuideArticle,
+  english: boolean,
+): GuideArticleContent => {
+  const base = {
+    slug: article.slug,
+    publishedAt: article.publishedAt,
+  }
+  if (english && article.en) {
+    return {
+      ...base,
+      lang: "en",
+      title: article.en.title,
+      description: article.en.description,
+      updatedAt: article.en.updatedAt,
+      blocks: article.en.blocks,
+    }
+  }
+  return {
+    ...base,
+    lang: "ja",
+    title: article.title,
+    description: article.description,
+    updatedAt: article.updatedAt,
+    blocks: article.blocks,
+  }
+}

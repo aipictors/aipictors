@@ -7,6 +7,7 @@ import {
   type SupportedLocale,
   toLocaleFromPathPrefix,
 } from "~/lib/i18n/locales"
+import { ENGLISH_GUIDE_SLUGS } from "~/lib/guides/guide-summaries"
 
 export type { SupportedLocale }
 
@@ -201,7 +202,7 @@ const toCanonicalSearch = (search: string, pathname = "") => {
 const SENSITIVE_ALIAS_PATHS = new Set(["/generation"])
 
 /**
- * 日本語だけのページ（解説記事と、文言を訳していない過去のイベントの特設ページ）。ほかの言語の URL でも開けるが、
+ * 日本語だけのページ（英語版のない解説記事と、文言を訳していない過去のイベントの特設ページ）。ほかの言語の URL でも開けるが、
  * canonical は日本語の URL にし、hreflang でほかの言語版を案内しない（サイトマップも日本語だけ）
  */
 const JA_ONLY_PATH =
@@ -209,8 +210,43 @@ const JA_ONLY_PATH =
 
 export const isJaOnlyPath = (pathname: string) => {
   const { isSensitive, remainder } = parseLocalePath(pathname)
-  return !isSensitive && JA_ONLY_PATH.test(remainder)
+  return (
+    !isSensitive && JA_ONLY_PATH.test(remainder) && !isJaEnGuidePath(pathname)
+  )
 }
+
+const GUIDE_PATH = /^\/guides(?:\/([^/]+))?\/?$/
+
+/** 日本語と英語の 2 つだけあるページの言語 */
+const JA_EN_LOCALES: readonly SupportedLocale[] = [
+  DEFAULT_LOCALE,
+  INTERNATIONAL_LOCALE,
+]
+
+/**
+ * 英語版のある解説記事と、英語版の記事が 1 本以上あるときの一覧（/guides）。
+ * 日本語と英語の URL を検索に載せ、hreflang は ja・en（x-default は en）だけ。
+ * ほかの言語の URL は英語の本文を出し、canonical は英語の URL にする
+ */
+export const isJaEnGuidePath = (pathname: string) => {
+  const { isSensitive, remainder } = parseLocalePath(pathname)
+  if (isSensitive) return false
+  const match = GUIDE_PATH.exec(remainder)
+  if (!match) return false
+  const slug = match[1]
+  return slug === undefined
+    ? ENGLISH_GUIDE_SLUGS.length > 0
+    : ENGLISH_GUIDE_SLUGS.some((item) => item === slug)
+}
+
+/**
+ * 検索に載せる言語がページの種類で決まっているもの（英語版のある解説記事は日本語と英語）。
+ * 決まっていなければ undefined
+ */
+export const getFixedIndexedLocales = (
+  pathname: string,
+): readonly SupportedLocale[] | undefined =>
+  isJaEnGuidePath(pathname) ? JA_EN_LOCALES : undefined
 
 /**
  * 作品の詳細ページ（/posts/:id、/r/posts/:id）。言語版はタイトルの訳がある言語だけ検索に載せる
@@ -225,6 +261,12 @@ export const isWorkDetailPath = (pathname: string) =>
 
 const toCanonicalPath = (pathname: string) => {
   const { locale, isSensitive, remainder } = parseLocalePath(pathname)
+  if (isJaEnGuidePath(pathname)) {
+    return buildLocalePath(
+      locale === DEFAULT_LOCALE ? DEFAULT_LOCALE : INTERNATIONAL_LOCALE,
+      remainder,
+    )
+  }
   if (isJaOnlyPath(pathname)) {
     return buildLocalePath("ja", remainder)
   }
@@ -252,7 +294,8 @@ export const buildAlternateLocaleUrls = (
   const normalizedSearch = toCanonicalSearch(search ?? "", pathname)
   const toUrl = (locale: SupportedLocale) =>
     `${siteUrl}${buildLocalePath(locale, pathname)}${normalizedSearch}`
-  const alternates = buildLocaleAlternates(toUrl, indexedLocales)
+  const pageLocales = getFixedIndexedLocales(pathname) ?? indexedLocales
+  const alternates = buildLocaleAlternates(toUrl, pageLocales)
   const { locale } = parseLocalePath(rawPathname)
 
   return {
@@ -264,8 +307,8 @@ export const buildAlternateLocaleUrls = (
      */
     hasLocaleAlternates:
       !isJaOnlyPath(pathname) &&
-      (indexedLocales !== undefined || !isWorkDetailPath(pathname)) &&
-      (indexedLocales === undefined || indexedLocales.includes(locale)) &&
+      (pageLocales !== undefined || !isWorkDetailPath(pathname)) &&
+      (pageLocales === undefined || pageLocales.includes(locale)) &&
       alternates.filter((item) => item.hreflang !== "x-default").length > 1,
     canonical: `${siteUrl}${normalizeLocalePath(pathname)}${normalizedSearch}`,
     /** hreflang に出す各言語版の URL。最後の x-default は対応していない言語の人に出す URL */
@@ -289,7 +332,9 @@ export const buildLocaleAlternates = (
   )
   if (locales.length === 0) return []
   // x-default は英語版。英語版を載せないページ（英語の訳のない作品）は最初の言語（日本語）
-  const xDefault = locales.some((locale) => locale.code === INTERNATIONAL_LOCALE)
+  const xDefault = locales.some(
+    (locale) => locale.code === INTERNATIONAL_LOCALE,
+  )
     ? INTERNATIONAL_LOCALE
     : locales[0].code
   return [

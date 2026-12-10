@@ -26,6 +26,8 @@
 - [AI動画生成](https://www.aipictors.com/video-generation): 画像や文章から音つきの動画を作る。日本語のプロンプトでOK、毎月の無料枠あり（英語: https://www.aipictors.com/en/video-generation）
 - [プロンプトまとめ](https://www.aipictors.com/prompts): 作品のプロンプトをモデル・タグ別に探す
 - [R18 画像生成](https://www.aipictors.com/generation/nsfw): 18歳以上向け。R18 対応モデルでのエロ画像・成人向けAIイラストの生成（英語: https://www.aipictors.com/en/generation/nsfw）
+- [作り方ガイド](https://www.aipictors.com/guides): 呪文（プロンプト）の書き方・ネガティブプロンプト・モデルの選び方・Danbooru タグ一覧などの解説記事
+- [AI Art Guides (English)](https://www.aipictors.com/en/guides): [How to write anime AI art prompts](https://www.aipictors.com/en/guides/prompt-basics) / [Negative prompts for anime, SDXL and Illustrious](https://www.aipictors.com/en/guides/negative-prompt) / [Best anime models for Stable Diffusion](https://www.aipictors.com/en/guides/choose-model) / [Consistent character prompts](https://www.aipictors.com/en/guides/character-prompts) / [Danbooru tag list by category](https://www.aipictors.com/en/guides/danbooru-tags)
 - [お知らせ](https://www.aipictors.com/releases): 機能追加・変更のお知らせ
 - [ヘルプ](https://www.aipictors.com/help) / [ガイドライン](https://www.aipictors.com/guideline) / [利用規約](https://www.aipictors.com/terms) / [プライバシーポリシー](https://www.aipictors.com/privacy)
 
