@@ -12757,6 +12757,10 @@ msgstr "無法產生 URL，請稍候再試。"
 msgid "生成例{0}"
 msgstr "範例 {0}"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{derivedPrice} を Stripe で支払う"
+msgstr "使用 Stripe 支付 {derivedPrice}"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
 msgstr "用於生成（加入照明提示詞）"
@@ -21552,6 +21556,10 @@ msgstr "你正在使用一次性通行證（不自動續約）"
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "元"
 msgstr "原始"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+msgstr "結帳金幣別為 {dialogBillingCode}，將按請款時的 Stripe 匯率計算。上述金額為基於上次付款匯率的預估值。"
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -36186,6 +36194,12 @@ msgctxt "All"
 msgid "すべて"
 msgstr "全部"
 
+#. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
+#. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{MIN_CUSTOM_COINS} 枚から。100 枚あたり {per100Price}、{0} 枚以上で {1}% おまけ"
+msgstr "從 {MIN_CUSTOM_COINS} 枚起。每 100 枚為 {per100Price}，購買 {0} 枚以上可獲得 {1}% 額外贈送"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "已應徵"
@@ -44530,6 +44544,10 @@ msgstr "結束全螢幕"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "詳細"
 msgstr "詳細資訊"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "お支払い時の通貨・金額は決済画面で確定します。"
+msgstr "付款時的貨幣與金額將在結帳頁面確認。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "おすすめ設定を使用中"

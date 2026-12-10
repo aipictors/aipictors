@@ -3,6 +3,7 @@ import { Check, Minus, Plus } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
+import { useLocalPrice } from "~/hooks/use-approx-price-text"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
@@ -90,6 +91,8 @@ export function PurchasePremiumCoinsDialog(props: {
   initialCoinAmount?: number
 }) {
   const { t: tl, i18n } = useLingui()
+  // 新しい Checkout で払うので、Adaptive Pricing の対象国では現地通貨の目安だけを出す（確定は決済画面と 1 か所）
+  const lp = useLocalPrice()
   const campaignName = i18n._(COIN_CAMPAIGN.label)
   const campaignPercent = Math.round(COIN_CAMPAIGN.rate * 100)
   const [internalOpen, setInternalOpen] = useState(false)
@@ -169,6 +172,8 @@ export function PurchasePremiumCoinsDialog(props: {
 
   const derivedPriceYen =
     matchedPackage?.priceYen ?? calcCustomPriceYen(coinAmount)
+  const derivedPrice = lp.price(derivedPriceYen)
+  const per100Price = lp.price(calcCustomPriceYen(100))
 
   const activePackageId = matchedPackage?.id ?? "PREMIUM_COINS_CUSTOM"
 
@@ -307,7 +312,7 @@ export function PurchasePremiumCoinsDialog(props: {
                     )}
                   </span>
                   <span className="shrink-0 font-semibold tabular-nums">
-                    ¥{opt.priceYen.toLocaleString()}
+                    {lp.price(opt.priceYen)}
                   </span>
                   {isSelected && (
                     <Check className="absolute top-2 right-2 hidden h-4 w-4 text-primary sm:block" />
@@ -350,7 +355,9 @@ export function PurchasePremiumCoinsDialog(props: {
               </Button>
             </div>
             <p className="text-muted-foreground text-xs leading-5">
-              {tl`${MIN_CUSTOM_COINS} 枚から。100 枚あたり ¥${calcCustomPriceYen(100).toLocaleString()}、${BONUS_THRESHOLD.toLocaleString()} 枚以上で ${(BONUS_RATE * 100).toFixed(0)}% おまけ`}
+              {lp.isLocalOnly
+                ? tl`${MIN_CUSTOM_COINS} 枚から。100 枚あたり ${per100Price}、${BONUS_THRESHOLD.toLocaleString()} 枚以上で ${(BONUS_RATE * 100).toFixed(0)}% おまけ`
+                : tl`${MIN_CUSTOM_COINS} 枚から。100 枚あたり ¥${calcCustomPriceYen(100).toLocaleString()}、${BONUS_THRESHOLD.toLocaleString()} 枚以上で ${(BONUS_RATE * 100).toFixed(0)}% おまけ`}
             </p>
           </div>
 
@@ -373,6 +380,9 @@ export function PurchasePremiumCoinsDialog(props: {
           </dl>
 
           <div className="space-y-1.5 text-muted-foreground text-xs leading-5">
+            {lp.isLocalOnly && (
+              <p>{tl`お支払い時の通貨・金額は決済画面で確定します。`}</p>
+            )}
             <p>
               {tl`購入から3か月で失効します。生成ではフリーコインから先に使います。購入前に、有効期限・返金方針・前払式支払手段に関する表示をご確認ください。`}
             </p>
@@ -403,7 +413,9 @@ export function PurchasePremiumCoinsDialog(props: {
             {isLoading
               ? tl`処理中...`
               : customCoinsValid
-                ? tl`¥${derivedPriceYen.toLocaleString()} を Stripe で支払う`
+                ? lp.isLocalOnly
+                  ? tl`${derivedPrice} を Stripe で支払う`
+                  : tl`¥${derivedPriceYen.toLocaleString()} を Stripe で支払う`
                 : tl`${MIN_CUSTOM_COINS} 枚から購入できます`}
           </Button>
         </div>

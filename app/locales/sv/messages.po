@@ -12758,6 +12758,10 @@ msgstr "Kunde inte skapa URL. Vänligen vänta en stund och försök igen"
 msgid "生成例{0}"
 msgstr "Exempel {0}"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{derivedPrice} を Stripe で支払う"
+msgstr "Betala {derivedPrice} via Stripe"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
 msgstr "Använd för generering (lägg till belysnings-prompt)"
@@ -21553,6 +21557,10 @@ msgstr "Du använder ett engångskort (ingen automatisk förnyelse)"
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "元"
 msgstr "Original"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+msgstr "Du debiteras i {dialogBillingCode}, konverterat enligt Stripes växelkurs vid faktureringstillfället. Beloppet ovan är en uppskattning baserad på kursen vid förra betalningen."
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -36187,6 +36195,12 @@ msgctxt "All"
 msgid "すべて"
 msgstr "Alla"
 
+#. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
+#. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{MIN_CUSTOM_COINS} 枚から。100 枚あたり {per100Price}、{0} 枚以上で {1}% おまけ"
+msgstr "Från {MIN_CUSTOM_COINS}. {per100Price} per 100, plus {1}% bonus vid {0} eller fler."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "Förslag skickat"
@@ -44531,6 +44545,10 @@ msgstr "Avsluta helskärm"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "詳細"
 msgstr "Detaljer"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "お支払い時の通貨・金額は決済画面で確定します。"
+msgstr "Valuta och belopp vid betalningstillfället bekräftas på betalningssidan."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "おすすめ設定を使用中"

@@ -12758,6 +12758,10 @@ msgstr "Échec de la génération de l'URL. Veuillez patienter un instant et ré
 msgid "生成例{0}"
 msgstr "Exemple de génération {0}"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{derivedPrice} を Stripe で支払う"
+msgstr "Payer {derivedPrice} via Stripe"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
 msgstr "Utiliser pour la génération (ajouter un prompt d'éclairage)"
@@ -21553,6 +21557,10 @@ msgstr "Vous utilisez un pass sans renouvellement automatique"
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "元"
 msgstr "Original"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+msgstr "La facturation s'effectuera en {dialogBillingCode}, convertie au taux de change Stripe au moment de la facturation. Le montant affiché ci-dessus est une estimation basée sur le taux du paiement précédent."
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -36187,6 +36195,12 @@ msgctxt "All"
 msgid "すべて"
 msgstr "Tout"
 
+#. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
+#. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{MIN_CUSTOM_COINS} 枚から。100 枚あたり {per100Price}、{0} 枚以上で {1}% おまけ"
+msgstr "À partir de {MIN_CUSTOM_COINS}. {per100Price} pour 100, avec {1}% de bonus à partir de {0}."
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "Proposition soumise"
@@ -44531,6 +44545,10 @@ msgstr "Quitter le plein écran"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "詳細"
 msgstr "Détails"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "お支払い時の通貨・金額は決済画面で確定します。"
+msgstr "La devise et le montant exacts seront confirmés sur l'écran de paiement."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "おすすめ設定を使用中"

@@ -12757,6 +12757,10 @@ msgstr "URLを発行できませんでした。少し待ってからお試しく
 msgid "生成例{0}"
 msgstr "生成例{0}"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{derivedPrice} を Stripe で支払う"
+msgstr "{derivedPrice} を Stripe で支払う"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "生成に使用（照明のプロンプトを足す）"
 msgstr "生成に使用（照明のプロンプトを足す）"
@@ -21552,6 +21556,10 @@ msgstr "自動更新なしのパスをご利用中です"
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "元"
 msgstr "元"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+msgstr "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -36186,6 +36194,12 @@ msgctxt "All"
 msgid "すべて"
 msgstr "すべて"
 
+#. placeholder {0}: BONUS_THRESHOLD.toLocaleString()
+#. placeholder {1}: (BONUS_RATE * 100).toFixed(0)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{MIN_CUSTOM_COINS} 枚から。100 枚あたり {per100Price}、{0} 枚以上で {1}% おまけ"
+msgstr "{MIN_CUSTOM_COINS} 枚から。100 枚あたり {per100Price}、{0} 枚以上で {1}% おまけ"
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案しました"
 msgstr "提案しました"
@@ -44530,6 +44544,10 @@ msgstr "全画面をやめる"
 #: app/routes/($lang).my.histories/route.tsx
 msgid "詳細"
 msgstr "詳細"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "お支払い時の通貨・金額は決済画面で確定します。"
+msgstr "お支払い時の通貨・金額は決済画面で確定します。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "おすすめ設定を使用中"
