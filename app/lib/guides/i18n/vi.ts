@@ -21,6 +21,18 @@ export const GUIDE_TEXT_VI: GuideLocaleText = {
           "text": "Aipictors là nền tảng cho phép bạn tạo ảnh và video bằng AI rồi đăng tải thành tác phẩm. Vì chạy trực tiếp trên trình duyệt, bạn không cần cài đặt phần mềm hay sở hữu máy tính cấu hình mạnh. Hướng dẫn này sẽ giới thiệu các tính năng hiện có kèm ảnh chụp màn hình và bảng giá các gói dịch vụ."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Truyện tranh bốn khung của Pictor-chan, linh vật của Aipictors: tối đa 10 ảnh miễn phí mỗi ngày, nhiều mô hình và LoRA, studio 3D với Bố cục bằng AI và 8.014 tư thế để chọn",
+          "caption": "Truyện tranh 4 khung của Pictor-chan, đặc biệt 1: Sáng tạo trên Aipictors (số tư thế tính đến tháng 12/2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "Truyện tranh bốn khung của Pictor-chan: huấn luyện và chia sẻ LoRA, video AI có âm thanh, hơn 700.000 tác phẩm và 16 ngôn ngữ với bình luận tự động dịch",
+          "caption": "Truyện tranh 4 khung của Pictor-chan, đặc biệt 2: Cùng phát triển với Aipictors"
+        },
+        {
           "type": "h2",
           "text": "Công cụ tạo ảnh AI: 10 ảnh miễn phí mỗi ngày"
         },

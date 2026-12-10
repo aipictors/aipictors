@@ -21,6 +21,18 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
           "text": "Aipictors är en plattform där du kan skapa bilder och videor med AI och publicera dem som egna verk. Tjänsten körs direkt i webbläsaren, så du behöver inte installera något eller ha en kraftfull dator. Den här guiden går igenom funktionerna du kan använda idag, med skärmdumpar och en genomgång av priserna för varje plan."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "En serie i fyra rutor av Pictor-chan, Aipictors maskot: upp till 10 gratisbilder om dagen, många modeller och LoRA, 3D-studion med AI-komposition och 8 014 poser att välja bland",
+          "caption": "Pictor-chans serie i 4 rutor, special 1: Skapa på Aipictors (antal poser per december 2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "En serie i fyra rutor av Pictor-chan: träna och dela LoRA, AI-video med ljud, över 700 000 verk och 16 språk med automatisk översättning av kommentarer",
+          "caption": "Pictor-chans serie i 4 rutor, special 2: Väx med Aipictors"
+        },
+        {
           "type": "h2",
           "text": "AI-bildgenerator: 10 gratis bilder per dag"
         },

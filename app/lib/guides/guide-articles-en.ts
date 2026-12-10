@@ -24,6 +24,22 @@ const GUIDE_ARTICLES_EN: Record<GuideSlug, GuideArticleText> = {
         type: "p",
         text: "Aipictors is a site where you can make images and videos with AI and post them as works. It runs in your browser, so there is nothing to install and you do not need a powerful PC. This guide walks through the features you can use today, with screenshots, and ends with the price of each plan.",
       },
+      {
+        type: "image",
+        image: "ft-4koma-a-en",
+        alt:
+          "A four-panel comic by Pictor-chan, the Aipictors mascot: up to 10 free images a day, many models and LoRAs, the 3D studio with AI Composition, and 8,014 poses to choose from",
+        caption:
+          "Pictor-chan's 4-panel comic, special 1: Create on Aipictors (pose count as of December 2026)",
+      },
+      {
+        type: "image",
+        image: "ft-4koma-b-en",
+        alt:
+          "A four-panel comic by Pictor-chan: training and sharing LoRAs, AI video with sound, over 700,000 works, and 16 languages with automatic comment translation",
+        caption:
+          "Pictor-chan's 4-panel comic, special 2: Grow with Aipictors",
+      },
       { type: "h2", text: "AI image generator: 10 free images a day" },
       {
         type: "feature",

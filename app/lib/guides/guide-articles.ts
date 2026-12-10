@@ -38,6 +38,18 @@ const GUIDE_ARTICLES_JA: GuideArticleJa[] = [
         type: "p",
         text: "Aipictors（AIピクターズ）は、AI で画像や動画を作り、そのまま作品として投稿できるサイトです。ブラウザだけで使え、インストールや高性能なパソコンはいりません。この記事では、今使える機能を画面つきで紹介し、最後にプランごとの料金をまとめます。",
       },
+      {
+        type: "image",
+        image: "ft-4koma-a-ja",
+        alt: "Aipictors のマスコット、ぴくたーちゃんの4コマ。毎日10枚まで無料、モデルとLoRA、「AIで構図」のある3Dスタジオ、ポーズ8,014種",
+        caption: "ぴくたーちゃんの4コマ 特別編1「Aipictorsで作る」（ポーズの数は2026年12月時点）",
+      },
+      {
+        type: "image",
+        image: "ft-4koma-b-ja",
+        alt: "ぴくたーちゃんの4コマ。LoRAの学習と共有、音つきの動画生成、70万点以上の作品、16言語とコメントの自動翻訳",
+        caption: "ぴくたーちゃんの4コマ 特別編2「Aipictorsで広がる」",
+      },
       { type: "h2", text: "AI画像生成：無料で毎日10枚から" },
       {
         type: "feature",

@@ -21,6 +21,18 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
           "text": "Aipictors adalah situs tempat Anda dapat membuat gambar dan video dengan AI serta mempostingnya sebagai karya. Berjalan di browser, jadi tidak perlu instalasi dan tidak butuh PC berspesifikasi tinggi. Panduan ini membahas fitur yang bisa Anda gunakan hari ini, lengkap dengan tangkapan layar dan daftar harga setiap paket."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Komik empat panel dari Pictor-chan, maskot Aipictors: sampai 10 gambar gratis per hari, banyak model dan LoRA, studio 3D dengan Komposisi AI, dan 8.014 pose untuk dipilih",
+          "caption": "Komik 4 panel Pictor-chan, spesial 1: Berkarya di Aipictors (jumlah pose per Desember 2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "Komik empat panel dari Pictor-chan: melatih dan membagikan LoRA, video AI dengan suara, lebih dari 700.000 karya, dan 16 bahasa dengan terjemahan komentar otomatis",
+          "caption": "Komik 4 panel Pictor-chan, spesial 2: Berkembang bersama Aipictors"
+        },
+        {
           "type": "h2",
           "text": "Generator gambar AI: 10 gambar gratis setiap hari"
         },

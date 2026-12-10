@@ -21,6 +21,18 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
           "text": "Aipictors è una piattaforma dove puoi creare immagini e video con l'IA e pubblicarli come opere. Funziona direttamente nel browser, quindi non c'è nulla da installare e non serve un PC potente. Questa guida illustra le funzioni disponibili oggi, con screenshot, e si conclude con i prezzi di ogni piano."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Un fumetto in quattro vignette di Pictor-chan, la mascotte di Aipictors: fino a 10 immagini gratis al giorno, tanti modelli e LoRA, lo studio 3D con la Composizione IA e 8.014 pose tra cui scegliere",
+          "caption": "Il fumetto in 4 vignette di Pictor-chan, speciale 1: Crea su Aipictors (numero di pose a dicembre 2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "Un fumetto in quattro vignette di Pictor-chan: allenare e condividere LoRA, video IA con audio, oltre 700.000 opere e 16 lingue con traduzione automatica dei commenti",
+          "caption": "Il fumetto in 4 vignette di Pictor-chan, speciale 2: Cresci con Aipictors"
+        },
+        {
           "type": "h2",
           "text": "Generatore di immagini IA: 10 immagini gratis al giorno"
         },

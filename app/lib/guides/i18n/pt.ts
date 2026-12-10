@@ -21,6 +21,18 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
           "text": "O Aipictors é um site onde você pode criar imagens e vídeos com IA e publicá-los como obras. Ele funciona diretamente no seu navegador, sem necessidade de instalação ou de um PC potente. Este guia apresenta os recursos disponíveis hoje, com capturas de tela, e termina com os preços de cada plano."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Uma tirinha de quatro quadros da Pictor-chan, a mascote do Aipictors: até 10 imagens grátis por dia, muitos modelos e LoRAs, o estúdio 3D com Composição com IA e 8.014 poses para escolher",
+          "caption": "A tirinha de 4 quadros da Pictor-chan, especial 1: Crie no Aipictors (número de poses em dezembro de 2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "Uma tirinha de quatro quadros da Pictor-chan: treinar e compartilhar LoRAs, vídeo com IA e som, mais de 700.000 obras e 16 idiomas com tradução automática de comentários",
+          "caption": "A tirinha de 4 quadros da Pictor-chan, especial 2: Cresça com o Aipictors"
+        },
+        {
           "type": "h2",
           "text": "Gerador de imagens IA: 10 imagens grátis por dia"
         },

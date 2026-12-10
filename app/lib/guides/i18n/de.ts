@@ -21,6 +21,18 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
           "text": "Aipictors ist eine Plattform, auf der Sie mit KI Bilder und Videos erstellen und als Werke veröffentlichen können. Da alles im Browser läuft, müssen Sie nichts installieren und benötigen keinen leistungsstarken PC. Dieser Leitfaden führt Sie durch die Funktionen und zeigt die Preise der verschiedenen Pläne."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Ein Vier-Bilder-Comic von Pictor-chan, dem Aipictors-Maskottchen: bis zu 10 kostenlose Bilder pro Tag, viele Modelle und LoRAs, das 3D-Studio mit KI-Komposition und 8.014 Posen zur Auswahl",
+          "caption": "Pictor-chans 4-Panel-Comic, Special 1: Erschaffen mit Aipictors (Anzahl der Posen: Stand Dezember 2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "Ein Vier-Bilder-Comic von Pictor-chan: LoRAs trainieren und teilen, KI-Videos mit Ton, über 700.000 Werke und 16 Sprachen mit automatisch übersetzten Kommentaren",
+          "caption": "Pictor-chans 4-Panel-Comic, Special 2: Wachsen mit Aipictors"
+        },
+        {
           "type": "h2",
           "text": "KI-Bildgenerator: 10 kostenlose Bilder pro Tag"
         },

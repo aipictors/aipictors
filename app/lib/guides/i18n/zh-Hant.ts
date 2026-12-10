@@ -21,6 +21,18 @@ export const GUIDE_TEXT_ZH_HANT: GuideLocaleText = {
           "text": "Aipictors 是一個可以透過 AI 製作圖片與影片並發布作品的平台。它直接在瀏覽器中運行，無需安裝任何軟體，也不需要強大的電腦。本指南將透過截圖介紹您現在就能使用的功能，並在最後說明各方案的價格。"
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Aipictors 吉祥物皮克塔醬的四格漫畫：每天最多 10 張免費圖片、豐富的模型和 LoRA、具備 AI 構圖的 3D 工作室，以及可選的 8,014 種姿勢",
+          "caption": "皮克塔醬的四格漫畫 特別篇 1：在 Aipictors 創作（姿勢數量截至 2026 年 12 月）"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "皮克塔醬的四格漫畫：訓練並分享 LoRA、帶聲音的 AI 影片、超過 70 萬件作品，以及支援留言自動翻譯的 16 種語言",
+          "caption": "皮克塔醬的四格漫畫 特別篇 2：在 Aipictors 不斷拓展"
+        },
+        {
           "type": "h2",
           "text": "AI 繪圖生成器：每日 10 張免費額度"
         },

@@ -616,6 +616,62 @@
       "prompt": "",
       "negativePrompt": "",
       "seed": 1210
+    },
+    "ft-4koma-a-en": {
+      "id": "ft-4koma-a-en",
+      "width": 1200,
+      "height": 1200,
+      "widths": [
+        640,
+        1200
+      ],
+      "modelId": "",
+      "model": "",
+      "prompt": "",
+      "negativePrompt": "",
+      "seed": 1210
+    },
+    "ft-4koma-a-ja": {
+      "id": "ft-4koma-a-ja",
+      "width": 1200,
+      "height": 1200,
+      "widths": [
+        640,
+        1200
+      ],
+      "modelId": "",
+      "model": "",
+      "prompt": "",
+      "negativePrompt": "",
+      "seed": 1210
+    },
+    "ft-4koma-b-en": {
+      "id": "ft-4koma-b-en",
+      "width": 1200,
+      "height": 1200,
+      "widths": [
+        640,
+        1200
+      ],
+      "modelId": "",
+      "model": "",
+      "prompt": "",
+      "negativePrompt": "",
+      "seed": 1210
+    },
+    "ft-4koma-b-ja": {
+      "id": "ft-4koma-b-ja",
+      "width": 1200,
+      "height": 1200,
+      "widths": [
+        640,
+        1200
+      ],
+      "modelId": "",
+      "model": "",
+      "prompt": "",
+      "negativePrompt": "",
+      "seed": 1210
     }
   }
 }

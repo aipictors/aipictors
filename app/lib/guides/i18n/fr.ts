@@ -21,6 +21,18 @@ export const GUIDE_TEXT_FR: GuideLocaleText = {
           "text": "Aipictors est une plateforme permettant de créer des images et des vidéos par IA et de les publier. Le service fonctionne directement dans votre navigateur, sans installation ni PC puissant requis. Ce guide détaille les fonctionnalités disponibles, illustrées par des captures d'écran, et présente les tarifs de chaque plan."
         },
         {
+          "type": "image",
+          "image": "ft-4koma-a-en",
+          "alt": "Une BD en quatre cases de Pictor-chan, la mascotte d’Aipictors : jusqu’à 10 images gratuites par jour, de nombreux modèles et LoRA, le studio 3D avec la Composition par IA et 8 014 poses au choix",
+          "caption": "La BD en 4 cases de Pictor-chan, spécial 1 : Créer sur Aipictors (nombre de poses au 1er décembre 2026)"
+        },
+        {
+          "type": "image",
+          "image": "ft-4koma-b-en",
+          "alt": "Une BD en quatre cases de Pictor-chan : entraîner et partager des LoRA, vidéo IA avec son, plus de 700 000 œuvres et 16 langues avec traduction automatique des commentaires",
+          "caption": "La BD en 4 cases de Pictor-chan, spécial 2 : Grandir avec Aipictors"
+        },
+        {
           "type": "h2",
           "text": "Générateur d'images IA : 10 images gratuites par jour"
         },
