@@ -22,6 +22,10 @@ import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/stu
 import { applyPosePreset } from "~/routes/($lang).generation_.studio/utils/studio-random"
 import {
   applySeatedFit,
+  hasLegShapeWords,
+  hasLegSpreadWords,
+  widenSeatedLegs,
+  limitSeatedLegSpread,
   findStudioSeatSpec,
   fitSeatedPerson,
 } from "~/routes/($lang).generation_.studio/utils/studio-seat"
@@ -230,6 +234,9 @@ const floorPoses = new Set([
 
 /** 座面に座らせるポーズ（脚は座面に合わせて直す） */
 const seatedPoses = new Set(["chair", "chin-rest"])
+
+/** 椅子・ソファなどに腰かける（床に座らない）プリセットのポーズか */
+export const isComposeSeatedPose = (poseId: string) => seatedPoses.has(poseId)
 
 const lyingPoses = new Set(["lie"])
 
@@ -944,6 +951,21 @@ export const createSceneFromBlueprint = (props: {
       if (fit !== null) {
         const upperPose = person.pose
         person = applySeatedFit(person, fit)
+        // 脚の形を文章で指定していなければ、ももの外開きを上限まで丸める（がに股に座らせない）。
+        // 脚を広げる指定なら、広げる
+        if (seatedPoses.has(poseId)) {
+          const legText = `${item.tags ?? ""} ${item.poseTags ?? ""} ${
+            (blueprint.people ?? []).length === 1
+              ? (blueprint.sceneJa ?? "")
+              : ""
+          }`
+          if (hasLegSpreadWords(legText)) {
+            person = widenSeatedLegs(person)
+          } else if (!hasLegShapeWords(legText)) {
+            person = limitSeatedLegSpread(person, gender)
+            notes.push(`person ${index + 1}: seated legs limited`)
+          }
+        }
         if (isUpper) {
           // 上半身のポーズの腕に戻す（座らせると腕は膝の上に置かれる）
           const pose = { ...person.pose }

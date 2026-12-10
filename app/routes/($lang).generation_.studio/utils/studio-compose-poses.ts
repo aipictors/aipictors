@@ -1,5 +1,6 @@
 import {
   isComposeLibraryPoseFit,
+  isComposeSeatedPose,
   type StudioComposeBlueprint,
   type StudioComposeLibraryPose,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose"
@@ -15,6 +16,10 @@ import {
   loadStudioPoseManifest,
   rankStudioPosesByTags,
 } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-data"
+import {
+  hasLegShapeWords,
+  isSeatedLegsClosed,
+} from "~/routes/($lang).generation_.studio/utils/studio-seat"
 
 /**
  * 「AIで構図」: 設計図の人物ごとに、ポーズの説明タグ（poseTags）に一番合うポーズをポーズ集から選ぶ。
@@ -86,7 +91,7 @@ export const resolveComposeLibraryPoses = async (
       tags: item.poseTags ?? "",
       categoryIds,
       seed: seedOf(`${index}:${item.pose}:${item.poseTags}`),
-      limit: airborne ? 12 : 60,
+      limit: airborne ? 12 : 120,
     }).filter(
       (candidate) =>
         candidate.score >= minScore &&
@@ -96,6 +101,16 @@ export const resolveComposeLibraryPoses = async (
               isAirborneTerm(manifest.mods[mod]),
             ))),
     )
+    // 椅子・ソファ・ベンチ・ベッドの縁に腰かける人物は、脚を開いた形（しゃがみ・相撲・ダンスなど）を外す。
+    // 文章が脚を広げる・組むなどを指定していれば外さない
+    const closeLegs =
+      isComposeSeatedPose(item.pose) &&
+      !hasLegShapeWords(
+        `${item.tags ?? ""} ${item.poseTags ?? ""} ${
+          people.length === 1 ? (blueprint.sceneJa ?? "") : ""
+        }`,
+      )
+    const gender = item.gender === "boy" ? "boy" : "girl"
     for (const candidate of ranked) {
       const categoryId = manifest.categories[candidate.entry.categoryIndex]?.id
       if (categoryId === undefined) continue
@@ -105,6 +120,7 @@ export const resolveComposeLibraryPoses = async (
       if (pose === undefined || !isComposeLibraryPoseFit(item.pose, pose)) {
         continue
       }
+      if (closeLegs && !isSeatedLegsClosed(pose.pose, gender)) continue
       // 床に立つ人物（座る・寝る・床以外）は、足が床に着いて立って見えるポーズだけ
       if (
         !airborne &&

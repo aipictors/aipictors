@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { createStandingPose } from "~/routes/($lang).generation._index/utils/scene-3d"
+import {
+  createStandingPose,
+  posePresets,
+} from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   createSceneFromPreset,
   studioScenePresets,
@@ -9,6 +12,12 @@ import {
   applySeatedFit,
   findNearestSeat,
   fitSeatedPerson,
+  hasLegShapeWords,
+  hasLegSpreadWords,
+  widenSeatedLegs,
+  isSeatedLegsClosed,
+  limitSeatedLegSpread,
+  measureSeatedLegSpread,
   snapSeatedPerson,
   studioSeatSpecs,
 } from "~/routes/($lang).generation_.studio/utils/studio-seat"
@@ -126,5 +135,67 @@ describe("プリセットの座る人物", () => {
         expect(first.transform.rotation.y).toBe(target.rotationY ?? 0)
       }
     }
+  })
+})
+
+describe("座るときの脚の開き", () => {
+  const chair = posePresets.find((preset) => preset.id === "chair")?.pose
+  const wide = () => {
+    const pose = structuredClone(chair ?? createStandingPose())
+    for (const side of ["right", "left"] as const) {
+      pose[`${side}UpperLeg`] = { ...pose[`${side}UpperLeg`], roll: 60 }
+    }
+    return pose
+  }
+
+  test("プリセットの座るは閉じている・ももを大きく外へ開いた形は開いている", () => {
+    expect(chair).toBeDefined()
+    expect(isSeatedLegsClosed(chair ?? createStandingPose(), "girl")).toBe(true)
+    expect(measureSeatedLegSpread(wide()).knee).toBeGreaterThan(0.6)
+    expect(isSeatedLegsClosed(wide(), "girl")).toBe(false)
+    expect(isSeatedLegsClosed(wide(), "boy")).toBe(false)
+  })
+
+  test("ももの外開きを上限まで丸める（女性 3°・男性 10°）", () => {
+    const p = { ...person(), pose: wide() }
+    const girl = limitSeatedLegSpread(p, "girl")
+    const boy = limitSeatedLegSpread(p, "boy")
+    expect(girl.pose.rightUpperLeg.roll).toBe(3)
+    expect(girl.pose.leftUpperLeg.roll).toBe(3)
+    expect(boy.pose.rightUpperLeg.roll).toBe(10)
+    expect(isSeatedLegsClosed(girl.pose, "girl")).toBe(true)
+    expect(p.pose.rightUpperLeg.roll).toBe(60)
+  })
+
+  test("脚の形を文章で指定していれば見分ける", () => {
+    for (const text of [
+      "脚を広げて座る",
+      "あぐらをかく",
+      "足を組んで座る",
+      "legs spread wide",
+      "sitting cross-legged",
+      "ガニ股",
+    ]) {
+      expect(hasLegShapeWords(text)).toBe(true)
+    }
+    for (const text of [
+      "椅子に座っている人",
+      "カフェの椅子に座る女の子",
+      "sitting on a chair",
+    ]) {
+      expect(hasLegShapeWords(text)).toBe(false)
+    }
+  })
+
+  test("脚を広げる指定は広げる・組む指定は広げない", () => {
+    expect(hasLegSpreadWords("脚を広げて座る")).toBe(true)
+    expect(hasLegSpreadWords("sitting with legs spread wide")).toBe(true)
+    expect(hasLegSpreadWords("足を組んで座る")).toBe(false)
+    expect(hasLegSpreadWords("椅子に座る")).toBe(false)
+    const p = { ...person(), pose: chair ?? createStandingPose() }
+    const wider = widenSeatedLegs(p)
+    expect(wider.pose.rightUpperLeg.roll).toBe(24)
+    expect(wider.pose.leftUpperLeg.roll).toBe(24)
+    expect(isSeatedLegsClosed(wider.pose, "boy")).toBe(false)
   })
 })

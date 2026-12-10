@@ -1,4 +1,8 @@
 import {
+  computeSkeleton,
+  type Pose,
+} from "~/routes/($lang).generation._index/utils/scene-3d"
+import {
   normalizeBody,
   type StudioBodyShape,
   toDollDimensions,
@@ -265,4 +269,113 @@ export const snapSeatedPerson = (
   if (seat === null) return person
   const fit = fitSeatedPerson(person, seat)
   return fit === null ? person : applySeatedFit(person, fit)
+}
+
+/**
+ * 座ったときの脚の開き。ポーズ集のポーズは、モーキャプのしゃがみ・相撲・ダンスなど脚を大きく開いた形も「座る」に入っている。
+ * 座らせたあと（ももは前へ 90°・すねは垂直・もものひねりなし）と同じ形にして、ひざと足首の左右の間隔（m、身長 1.6m の人形）を測る
+ */
+export const measureSeatedLegSpread = (pose: Pose) => {
+  const seated = structuredClone(pose)
+  for (const side of ["right", "left"] as const) {
+    seated[`${side}UpperLeg`] = {
+      ...seated[`${side}UpperLeg`],
+      pitch: 90,
+      yaw: 0,
+    }
+    seated[`${side}LowerLeg`] = {
+      ...seated[`${side}LowerLeg`],
+      pitch: -90,
+      yaw: 0,
+    }
+  }
+  const k = computeSkeleton({
+    id: "seat",
+    x: 0,
+    z: 0,
+    yaw: 0,
+    height: 1.6,
+    pose: seated,
+  }).keypoints
+  return {
+    knee: Math.abs(k[9].x - k[12].x),
+    ankle: Math.abs(k[10].x - k[13].x),
+  }
+}
+
+/** 座ったときのひざの間隔の上限（m、身長 1.6m）。肩幅（0.32）程度。女性は脚をそろえぎみ */
+export const seatedKneeLimit = { girl: 0.3, boy: 0.36 } as const
+
+/** ひざを閉じて座る形か（ひざの間隔が上限以内、足首は上限の 1.2 倍まで） */
+export const isSeatedLegsClosed = (pose: Pose, gender: "girl" | "boy") => {
+  const spread = measureSeatedLegSpread(pose)
+  const limit = seatedKneeLimit[gender]
+  return spread.knee <= limit && spread.ankle <= limit * 1.2
+}
+
+/** 文章が脚を開く・組むなど脚の形を指定しているか（あれば脚の開きを抑えない） */
+const legShapeWords = new RegExp(
+  [
+    "脚を?広げ|足を?広げ|開脚|ガニ股|がに股|大股|股を?開|股開|あぐら|胡座|胡坐|足を?組|脚を?組|足組|脚組|正座|横座り|体育座り|ひざを?開|膝を?開",
+    "\\b(legs?|knees?|feet)\\s+(spread|apart|open|wide)|spread(ing)?\\s+(his|her|their)?\\s*legs|\\b(manspread\\w*|straddl\\w*|cross(ed)?[- ]?legged|legs? crossed|crossing (his|her|their) legs|wide[- ]legged)\\b",
+  ].join("|"),
+  "i",
+)
+
+/** 文章が脚を開く（広げる）ことを指定しているか */
+const legSpreadWords = new RegExp(
+  [
+    "脚を?広げ|足を?広げ|開脚|ガニ股|がに股|大股|股を?開|股開|ひざを?開|膝を?開",
+    "\\b(legs?|knees?|feet)\\s+(spread|apart|open|wide)|spread(ing)?\\s+(his|her|their)?\\s*legs|\\b(manspread\\w*|wide[- ]legged)\\b",
+  ].join("|"),
+  "i",
+)
+
+export const hasLegSpreadWords = (text: string) => legSpreadWords.test(text)
+
+/** 脚を開く指定のとき、ももを外へ開く角度（度）。プリセットの座るは 6° */
+export const seatedWideRoll = 24
+
+export const hasLegShapeWords = (text: string) => legShapeWords.test(text)
+
+/** 座る人物の、ももとすねの外開きの上限（度）。女性は脚をそろえぎみ */
+const seatedRollLimit = { girl: 3, boy: 10 } as const
+
+/**
+ * 椅子・ソファ・ベンチ・ベッドの縁に座る人物の、ももの外開き（roll）を上限まで丸める（ポーズ集のポーズの安全策）。
+ * 内向きは少しだけ許す
+ */
+export const limitSeatedLegSpread = (
+  person: StudioPersonLayer,
+  gender: "girl" | "boy",
+): StudioPersonLayer => {
+  const max = seatedRollLimit[gender]
+  const pose = structuredClone(person.pose)
+  const clampRoll = (roll: number) => Math.max(-4, Math.min(max, roll))
+  for (const side of ["right", "left"] as const) {
+    pose[`${side}UpperLeg`] = {
+      ...pose[`${side}UpperLeg`],
+      roll: clampRoll(pose[`${side}UpperLeg`].roll),
+    }
+    pose[`${side}LowerLeg`] = {
+      ...pose[`${side}LowerLeg`],
+      roll: clampRoll(pose[`${side}LowerLeg`].roll),
+    }
+  }
+  return { ...person, pose }
+}
+
+/** 脚を開く指定があるとき、ももの外開きを seatedWideRoll まで広げる（今より狭いときだけ） */
+export const widenSeatedLegs = (
+  person: StudioPersonLayer,
+): StudioPersonLayer => {
+  const pose = structuredClone(person.pose)
+  for (const side of ["right", "left"] as const) {
+    const upper = pose[`${side}UpperLeg`]
+    pose[`${side}UpperLeg`] = {
+      ...upper,
+      roll: Math.max(upper.roll, seatedWideRoll),
+    }
+  }
+  return { ...person, pose }
 }
