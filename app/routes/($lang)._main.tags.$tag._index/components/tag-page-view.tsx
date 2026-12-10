@@ -839,7 +839,10 @@ export function TagPageView(props: Props) {
           {props.isSensitive &&
             !(query.hasPrompt || isRatingFiltered || isNarrowed) && (
               <Button asChild variant="outline" className="rounded-full">
-                <Link to={`/tags/${encodeURIComponent(props.tag)}`}>
+                <Link
+                  to={`/tags/${encodeURIComponent(props.tag)}`}
+                  {...{ [ALL_AGES_SWITCH_LINK_ATTRIBUTE]: "" }}
+                >
                   {tl`全年齢の作品を見る`}
                 </Link>
               </Button>
