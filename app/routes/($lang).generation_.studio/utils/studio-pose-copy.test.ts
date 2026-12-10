@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { createStandingPose } from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   copyPersonPose,

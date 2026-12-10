@@ -440,7 +440,7 @@ const editHandles = (skeleton: PersonSkeleton): EditHandle[] => {
     },
     {
       // 上半身は背骨の途中、腰（骨盤）は腰のハンドルで別に動かす
-      point: mid(k[1], skeleton.pelvis),
+      point: k[1].clone().lerp(skeleton.pelvis, 0.5),
       chain: [{ joint: "torso", tip: "torso", weight: 1 }],
       joint: "torso",
     },

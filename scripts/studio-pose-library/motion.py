@@ -267,6 +267,28 @@ def clip_words(c):
     return ja[:2], en[:2]
 
 
+def dedupe_labels(entries):
+    """同じ名前が残ったら、CMU の説明（英語）を足し、それでも同じなら番号を付ける。何度かけても同じ結果"""
+    for e in entries:
+        e["label"] = re.sub(r"・\d+）$", "）", re.sub(r"（([^（）]*)） \d+$", r"（\1）", e["label"]))
+        e["labelEn"] = re.sub(r" #\d+$", "", e["labelEn"])
+    seen = Counter(e["label"] for e in entries)
+    for e in entries:
+        hint = e.get("desc", "")
+        if seen[e["label"]] > 1 and e["source"] == "cmu" and hint:
+            hint = hint.replace("（", "(").replace("）", ")")[:28]
+            e["label"] = e["label"][:-1] + f"・{hint}）"
+            e["labelEn"] = e["labelEn"][:-1] + f", {hint})"
+    seen = Counter(e["label"] for e in entries)
+    used = Counter()
+    for e in entries:
+        if seen[e["label"]] > 1:
+            used[e["label"]] += 1
+            n = used[e["label"]]
+            e["label"] = e["label"][:-1] + f"・{n}）"
+            e["labelEn"] = f'{e["labelEn"]} #{n}'
+
+
 def label_entries(picked, entries):
     """名前を見分けられるようにする: 動作 + 説明の言葉 + 長さ（+ 速さ）。それでも同じなら (2) (3)… を付ける"""
     motions = {}
@@ -290,16 +312,7 @@ def label_entries(picked, entries):
         e["label"] = "・".join(ja) + f"（{seconds}秒）"
         e["labelEn"] = ", ".join(en) + f" ({seconds}s)"
         e["desc"] = c["desc"].split("|")[0].strip()[:80]
-    seen = Counter()
-    for e in entries:
-        seen[e["label"]] += 1
-    used = Counter()
-    for e in entries:
-        if seen[e["label"]] > 1:
-            used[e["label"]] += 1
-            n = used[e["label"]]
-            e["label"] += f" {n}"
-            e["labelEn"] += f" {n}"
+    dedupe_labels(entries)
 
 
 def cmu_job(args):

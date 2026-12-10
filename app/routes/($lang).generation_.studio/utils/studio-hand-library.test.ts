@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "bun:test"
 import { createDefaultHands } from "~/routes/($lang).generation_.studio/utils/studio-hand-pose"
 import {
   applyHandGestureToHands,
