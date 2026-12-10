@@ -45,7 +45,6 @@ import {
   hasViewerRequestSession,
 } from "~/lib/viewer-request-headers"
 import { MenuItemLink } from "~/routes/($lang)._main._index/components/menu-item-link"
-import { toCompactCoin } from "~/utils/compact-coin"
 import { fetchCoinSummaryShared } from "~/utils/fetch-coin-summary-shared"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { userNavigationStyles } from "./user-navigation-styles"
@@ -53,6 +52,12 @@ import { userNavigationStyles } from "./user-navigation-styles"
 type Props = {
   onLogout(): void
 }
+
+/**
+ * コイン残高は省略せず、3 桁ごとのカンマ区切りの整数で出す（言語によらず 95,000 の形）
+ */
+export const formatCoinBalance = (value: number) =>
+  Math.trunc(value).toLocaleString("en-US")
 
 /**
  * 最後に取れたコイン残高（メニューを開き直したときにすぐ出す）
@@ -143,7 +148,7 @@ function UserNavigationMenuContent(props: Props) {
 
   const { theme, setTheme } = useTheme()
   const location = useLocation()
-  const { t, i18n } = useLingui()
+  const { t } = useLingui()
 
   const followerCount = data?.viewer?.user?.followersCount ?? 0
   const followCount = data?.viewer?.user?.followCount ?? 0
@@ -291,20 +296,20 @@ function UserNavigationMenuContent(props: Props) {
         <Link
           to="/settings/points"
           // 下のメニュー（マイページ など）と同じ左の位置・アイコンの大きさ・文字の大きさにそろえる。
-          // 数字は大きい桁を「9.5万」「95K」のように縮めて、ラベルに重ならないようにする
-          className="mt-4 block border-t px-0.5 pt-3 hover:opacity-80"
+          // 残高は「9.5万」のように縮めず、正確な数をカンマ区切りで出す（ラベルのほうを省略して数字は切らない）
+          className="mt-4 block border-t px-0.5 pt-3 pb-1 hover:opacity-80"
         >
           {[
             {
               key: "free",
-              icon: <CoinIcon className={userNavigationStyles.menuIcon} />,
+              icon: <CoinIcon className="h-4 w-4 shrink-0" />,
               label: t({ message: "フリーコイン", context: "Free Coins" }),
               value: freeCoinBalance,
             },
             {
               key: "premium",
               icon: (
-                <PremiumCoinIcon className={userNavigationStyles.menuIcon} />
+                <PremiumCoinIcon className="h-4 w-4 shrink-0" />
               ),
               label: t({
                 message: "プレミアムコイン",
@@ -315,18 +320,15 @@ function UserNavigationMenuContent(props: Props) {
           ].map((row) => (
             <div
               key={row.key}
-              // PC は残高が読みやすいよう数字を大きめに（スマホは今のまま）
-              className="flex min-h-[28px] items-center md:min-h-[32px]"
+              className="flex min-h-[30px] items-center gap-3"
               title={row.value?.toLocaleString()}
             >
-              {row.icon}
-              <span className="min-w-0 flex-1 truncate text-sm">
-                {row.label}
+              <span className="flex min-w-0 flex-1 items-center gap-2">
+                {row.icon}
+                <span className="truncate text-sm">{row.label}</span>
               </span>
-              <span className="ml-2 shrink-0 font-semibold text-sm tabular-nums md:font-bold md:text-lg">
-                {row.value === null
-                  ? "-"
-                  : toCompactCoin(row.value, i18n.locale)}
+              <span className="shrink-0 text-right font-semibold text-[15px] tabular-nums">
+                {row.value === null ? "-" : formatCoinBalance(row.value)}
               </span>
             </div>
           ))}
