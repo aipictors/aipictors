@@ -22,6 +22,7 @@ import {
 } from "~/components/ui/dialog"
 import { WorkCommentSectionEnhanced } from "~/components/work/work-comment-section-final"
 import { logWorkView } from "~/hooks/use-count-work-view"
+import { logEvent } from "~/utils/event-log"
 import { useLocalizedWork } from "~/hooks/use-localized-work"
 import { useContentText } from "~/hooks/use-content-text"
 import { WorkActionContainer } from "~/routes/($lang)._main.posts.$post._index/components/work-action-container"
@@ -474,6 +475,7 @@ export function WorkViewerDialog({
 
   const hasPrev = index > 0
   const hasNext = index < works.length - 1 || hasNextPage
+  const upcomingWork = works[index + 1]
 
   // ───────────────── Render ─────────────────
   return (
@@ -619,6 +621,36 @@ export function WorkViewerDialog({
                   }
                   userSetting={undefined}
                   mode={"dialog"}
+                  dialogEndCard={
+                    hasNext ? (
+                      <div className="space-y-3">
+                        <p className="text-center font-bold text-sm">{tl`最後の画像です`}</p>
+                        <Button
+                          type="button"
+                          className="h-12 w-full gap-2"
+                          onClick={() => {
+                            logEvent("viewer_next_work", {
+                              work: Number(currentWork.id),
+                            })
+                            next()
+                          }}
+                        >
+                          {upcomingWork?.smallThumbnailImageURL && (
+                            <img
+                              src={toResizedImageUrl(
+                                upcomingWork.smallThumbnailImageURL,
+                                96,
+                              )}
+                              alt=""
+                              className="size-8 rounded object-cover"
+                            />
+                          )}
+                          {tl`次の作品へ`}
+                          <ChevronRight className="size-5" />
+                        </Button>
+                      </div>
+                    ) : undefined
+                  }
                 />
                 {/* コメント（入力欄も一覧の下に置き、画像の表示を狭めない） */}
                 {currentWork.isCommentsEditable && (

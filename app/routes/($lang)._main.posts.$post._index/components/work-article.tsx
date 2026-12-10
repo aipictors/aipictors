@@ -3,7 +3,12 @@ import { UserNameReading } from "~/components/user-name-reading"
 import { WorkGenerationRecipeButton } from "~/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button"
 import { useQuery } from "@apollo/client/index"
 import { type FragmentOf, graphql } from "gql.tada"
-import { Clapperboard, Heart, ShieldAlert, ShoppingCartIcon } from "lucide-react"
+import {
+  Clapperboard,
+  Heart,
+  ShieldAlert,
+  ShoppingCartIcon,
+} from "lucide-react"
 import type React from "react"
 import { startTransition, useContext, useEffect, useState } from "react"
 import { AutoTranslationToggle } from "~/components/auto-translated-text"
@@ -65,6 +70,8 @@ type Props = {
   isSensitive?: boolean
   /** アルバムを親が別の場所に出す（作品ページは「XXさんの作品」の下） */
   isAlbumHidden?: boolean
+  /** ダイアログで最後の画像のあとに出すカード（押したときだけ次の作品へ進む） */
+  dialogEndCard?: React.ReactNode
 }
 
 /**
@@ -226,7 +233,9 @@ export function WorkArticle(props: Props) {
           caption={captionForViewer}
           endCard={
             // ダイアログの中では作品ページへ移らない
-            props.mode === "dialog" ? undefined : (
+            props.mode === "dialog" ? (
+              props.dialogEndCard
+            ) : (
               <WorkImagesEndCard
                 work={props.work}
                 isSensitive={props.isSensitive}
