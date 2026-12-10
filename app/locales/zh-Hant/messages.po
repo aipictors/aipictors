@@ -21608,8 +21608,8 @@ msgid "元"
 msgstr "原始"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
-msgstr "結帳金幣別為 {dialogBillingCode}，將按請款時的 Stripe 匯率計算。上述金額為基於上次付款匯率的預估值。"
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "結帳金幣別為 {dialogBillingCode}，將按請款時的 Stripe 匯率計算。上述金額為基於上次付款匯率的預估值。"
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -48989,6 +48989,10 @@ msgstr "輔助標籤"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "已匯款"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "款項將以日圓計算，並於請款時依據 Stripe 匯率轉換為 {dialogBillingCode}。（≈）為參考上一次付款匯率之預估金額。"
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"

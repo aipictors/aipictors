@@ -21609,8 +21609,8 @@ msgid "元"
 msgstr "Original"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
-msgstr "Du debiteras i {dialogBillingCode}, konverterat enligt Stripes växelkurs vid faktureringstillfället. Beloppet ovan är en uppskattning baserad på kursen vid förra betalningen."
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "Du debiteras i {dialogBillingCode}, konverterat enligt Stripes växelkurs vid faktureringstillfället. Beloppet ovan är en uppskattning baserad på kursen vid förra betalningen."
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -48990,6 +48990,10 @@ msgstr "Ytterligare taggar"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "utbetald"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "Debiteras i yen, omvandlat till {dialogBillingCode} enligt Stripes växelkurs vid faktureringstillfället. (≈) är en uppskattning baserad på växelkursen vid den föregående betalningen."
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"

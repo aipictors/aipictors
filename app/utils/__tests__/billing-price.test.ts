@@ -69,6 +69,30 @@ describe("toBillingPriceText", () => {
   })
 })
 
+test("確認の画面の額は、現地通貨の契約でも円を主に目安を添える", () => {
+  expect(
+    toBillingPriceText({
+      yen: 990,
+      billing: { currency: "krw", ratePerJpy: 8605 / 990 },
+      locale: "ko",
+      isDefaultLocale: false,
+      approx: eur,
+      isYenFirst: true,
+    }),
+  ).toBe("¥990 (≈ ₩8,605)")
+  // 円の契約は円だけのまま
+  expect(
+    toBillingPriceText({
+      yen: 990,
+      billing: { currency: "jpy", ratePerJpy: 1 },
+      locale: "ko",
+      isDefaultLocale: false,
+      approx: eur,
+      isYenFirst: true,
+    }),
+  ).toBe("¥990")
+})
+
 describe("isForeignBilling", () => {
   test("円以外の契約だけ true", () => {
     expect(isForeignBilling({ currency: "krw", ratePerJpy: 8 })).toBe(true)

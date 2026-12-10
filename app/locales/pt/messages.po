@@ -21608,8 +21608,8 @@ msgid "元"
 msgstr "Original"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
-msgstr "A cobrança será feita em {dialogBillingCode}, convertida de acordo com a taxa de câmbio do Stripe no momento do faturamento. O valor exibido acima é uma estimativa baseada na taxa do pagamento anterior."
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "A cobrança será feita em {dialogBillingCode}, convertida de acordo com a taxa de câmbio do Stripe no momento do faturamento. O valor exibido acima é uma estimativa baseada na taxa do pagamento anterior."
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -48989,6 +48989,10 @@ msgstr "Tags auxiliares"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "pago"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "As cobranças são em ienes, convertidas para {dialogBillingCode} pela taxa de câmbio do Stripe no momento do faturamento. (≈) é uma estimativa baseada na taxa de câmbio do pagamento anterior."
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"

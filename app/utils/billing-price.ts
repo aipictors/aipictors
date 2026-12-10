@@ -25,8 +25,13 @@ export const toBillingPriceText = (props: {
   isDefaultLocale: boolean
   /** 見ている人の国の通貨の目安（use-approx-price-text） */
   approx: ApproxCurrency
+  /**
+   * 現地通貨の契約でも、確定している円の額を主に出して現地通貨の目安を添える（例「¥990 (≈ ₩8,605)」）。
+   * プラン変更の確認で、今お支払いする額・更新時の額に使う（確定前に見せる額＝請求の基になる額にする）
+   */
+  isYenFirst?: boolean
 }): string | null => {
-  const { yen, billing, locale, isDefaultLocale, approx } = props
+  const { yen, billing, locale, isDefaultLocale, approx, isYenFirst } = props
   const isJpy = billing === null || billing.currency.toLowerCase() === "jpy"
   if (isDefaultLocale && isJpy) return null
   const yenText = `¥${yen.toLocaleString("en-US")}`
@@ -39,7 +44,7 @@ export const toBillingPriceText = (props: {
         currency,
         currencyDisplay: "narrowSymbol",
       }).format(yen * billing.ratePerJpy)
-      return `≈ ${text}`
+      return isYenFirst ? `${yenText} (≈ ${text})` : `≈ ${text}`
     } catch {
       // 知らない通貨は円で出す
     }

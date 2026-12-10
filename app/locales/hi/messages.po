@@ -21607,8 +21607,8 @@ msgid "元"
 msgstr "मूल"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
-msgstr "आपसे {dialogBillingCode} में शुल्क लिया जाएगा, जो बिलिंग के समय Stripe की विनिमय दर पर परिवर्तित होगा। ऊपर दिखाई गई राशि पिछली भुगतान दर के आधार पर एक अनुमान है।"
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "आपसे {dialogBillingCode} में शुल्क लिया जाएगा, जो बिलिंग के समय Stripe की विनिमय दर पर परिवर्तित होगा। ऊपर दिखाई गई राशि पिछली भुगतान दर के आधार पर एक अनुमान है।"
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -48988,6 +48988,10 @@ msgstr "अतिरिक्त टैग"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "भुगतान हो गया"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "शुल्क येन में लिया जाता है, जिसे बिलिंग के समय Stripe की विनिमय दर पर {dialogBillingCode} में बदल दिया जाता है। (≈) पिछले भुगतान की विनिमय दर पर आधारित एक अनुमान है।"
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"

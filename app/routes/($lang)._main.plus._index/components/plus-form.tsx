@@ -161,8 +161,13 @@ export function PlusForm() {
    * 請求される通貨での金額の文。日本語の表示で円の契約（または不明）なら null（今まで通り「◯円」の文を使う）
    * 確認の画面はプレビューの通貨（その時点の契約）、ほかの行は契約の通貨
    */
-  const toBillText = (yen: number, target: SubscriptionBilling | null) =>
+  const toBillText = (
+    yen: number,
+    target: SubscriptionBilling | null,
+    isYenFirst = false,
+  ) =>
     toBillingPriceText({
+      isYenFirst,
       yen,
       billing: target,
       locale: i18n.locale,
@@ -641,9 +646,14 @@ export function PlusForm() {
   const dialogBillingCode = dialogBilling?.currency.toUpperCase() ?? ""
   const unpaidLocalPrice = toBillText(unpaidInvoice?.amount ?? 0, billing) ?? ""
   const currentLocalPrice = toBillText(currentPass?.price ?? 0, billing) ?? ""
-  const renewalLocalPrice = toBillText(renewalAmount, dialogBilling) ?? ""
+  // 確認の画面の今お支払いする額・更新時の額は、確定している円を主に出して現地通貨の目安を添える
+  const renewalLocalPrice = toBillText(renewalAmount, dialogBilling, true) ?? ""
   const chargedNowLocalPrice =
-    toBillText(planChangePreview?.chargedNowAmountJpy ?? 0, dialogBilling) ?? ""
+    toBillText(
+      planChangePreview?.chargedNowAmountJpy ?? 0,
+      dialogBilling,
+      true,
+    ) ?? ""
   const upgradeFirstMonthLocalPrice =
     toBillText(
       planChangePreview?.upgradeOffer?.firstMonthYen ?? 0,
@@ -653,6 +663,7 @@ export function PlusForm() {
     toBillText(
       planChangePreview?.upgradeOffer?.regularYen ?? 0,
       dialogBilling,
+      true,
     ) ?? ""
   const standardFirstMonthLocalPrice =
     toBillText(standardUpgradeOffer?.firstMonthYen ?? 0, billing) ?? ""
@@ -895,7 +906,7 @@ export function PlusForm() {
                       </p>
                       {isDialogForeign && (
                         <p className="text-muted-foreground text-xs">
-                          {tl`ご請求は ${dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。`}
+                          {tl`ご請求は円の額を請求時の Stripe のレートで ${dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。`}
                         </p>
                       )}
                     </>
@@ -921,7 +932,7 @@ export function PlusForm() {
                       {isDialogForeign && (
                         // 現地通貨の契約は、請求のたびに Stripe がそのときのレートで換算するので、前もって正確な額は出せない
                         <p className="text-muted-foreground text-xs">
-                          {tl`ご請求は ${dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。`}
+                          {tl`ご請求は円の額を請求時の Stripe のレートで ${dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。`}
                         </p>
                       )}
                     </>

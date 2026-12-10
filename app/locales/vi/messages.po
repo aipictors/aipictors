@@ -21609,8 +21609,8 @@ msgid "元"
 msgstr "Gốc"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
-msgstr "Bạn sẽ được thanh toán bằng {dialogBillingCode}, quy đổi theo tỷ giá Stripe tại thời điểm thanh toán. Số tiền hiển thị bên trên chỉ là ước tính dựa trên tỷ giá của lần thanh toán trước."
+#~ msgid "ご請求は {dialogBillingCode} で、請求時の Stripe のレートで換算されます。上の金額は前回のお支払いのレートでの目安です。"
+#~ msgstr "Bạn sẽ được thanh toán bằng {dialogBillingCode}, quy đổi theo tỷ giá Stripe tại thời điểm thanh toán. Số tiền hiển thị bên trên chỉ là ước tính dựa trên tỷ giá của lần thanh toán trước."
 
 #: app/components/referral/referral-watcher.tsx
 msgid "無料で登録"
@@ -48990,6 +48990,10 @@ msgstr "Thẻ bổ sung"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "Đã thanh toán"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
+msgstr "Số tiền thanh toán là số tiền bằng Yên được quy đổi sang {dialogBillingCode} theo tỷ giá Stripe tại thời điểm lập hóa đơn. (≈) là ước tính dựa trên tỷ giá của lần thanh toán trước đó."
 
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "切り替えを非表示にしました（設定 > 表示コンテンツから戻せます）"
