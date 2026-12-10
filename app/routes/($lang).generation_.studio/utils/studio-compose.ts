@@ -268,6 +268,24 @@ export const isComposeLibraryPoseFit = (
 /** 座る家具の前に置く机・テーブル */
 const tableIds = new Set(["desk", "table-round", "side-table"])
 
+/** 座る人が向き合う物か（机・テーブルのほか、ピアノ・こたつ・学校の机などの追加の素材） */
+const isFacingTarget = (objectId: string) => {
+  if (tableIds.has(objectId)) return true
+  const object = findStudioObject(objectId)
+  if (!object?.names || object.seat) return false
+  if (objectId === "music/grand-piano" || objectId === "japanese/kotatsu") {
+    return true
+  }
+  const height = object.surfaceHeight ?? 0
+  return (
+    height >= 0.3 &&
+    height <= 1.0 &&
+    ["furniture", "school", "office", "living", "kitchen"].includes(
+      object.category,
+    )
+  )
+}
+
 /**
  * 座る家具の向きを直す（AI は机と椅子の向きを間違えやすい）。
  * - 机・テーブルが 1.1m 以内にあれば、家具の正面を机へ向ける。背中を見せたい（facing がカメラと反対）のに机がカメラ側なら、椅子を机の反対側へ回す
@@ -292,7 +310,7 @@ const orientSeat = (props: {
   let table: StudioObjectLayer | null = null
   let best = 1.1
   for (const layer of props.objects) {
-    if (layer === null || !tableIds.has(layer.objectId)) continue
+    if (layer === null || !isFacingTarget(layer.objectId)) continue
     const d = Math.hypot(
       layer.transform.position.x - p.x,
       layer.transform.position.z - p.z,
@@ -376,6 +394,18 @@ const findObjectBox = (layer: StudioObjectLayer) => {
   const object = findStudioObject(layer.objectId)
   const s = layer.transform.scale.x
   if (object === null) return { halfX: 0.25, halfZ: 0.25, height: 0.5 }
+  // 追加の素材は実寸（manifest）がある。向きを回した外側の箱にする
+  if (object.dims) {
+    const [x, y, z] = object.dims.map((value) => value * s)
+    const rad = (layer.transform.rotation.y * Math.PI) / 180
+    const cos = Math.abs(Math.cos(rad))
+    const sin = Math.abs(Math.sin(rad))
+    return {
+      halfX: (x * cos + z * sin) / 2,
+      halfZ: (x * sin + z * cos) / 2,
+      height: y,
+    }
+  }
   const size = object.fit.size * s
   const width =
     object.fit.width !== undefined ? object.fit.width * s : size * 0.5
@@ -1034,18 +1064,20 @@ export const createSceneFromBlueprint = (props: {
     margin,
   })
   // 一緒に映す物（人物の近くのものだけ。高さは人物の背丈まで。木などで人物が小さくなりすぎないように）
-  if (shot === "full" || shot === "knee") {
+  if (shot !== "face") {
     for (const layer of inFrame) {
       const p = layer.transform.position
       const isNearPerson = framed.some((person) =>
-        isNear(person.transform.position, p, 1.8),
+        isNear(person.transform.position, p, shot === "waist" ? 1.2 : 1.8),
       )
       if (!isNearPerson) continue
       const box = findObjectBox(layer)
       const height = Math.min(box.height, tallest * 1.05)
+      // 腰上は物の上の面だけ（机の上・こたつ・抱えた猫が入るように。床まで引かない）
+      const bottom = shot === "waist" ? p.y + height : p.y
       for (const dx of [-box.halfX, box.halfX]) {
         for (const dz of [-box.halfZ, box.halfZ]) {
-          points.push({ x: p.x + dx, y: p.y, z: p.z + dz })
+          points.push({ x: p.x + dx, y: bottom, z: p.z + dz })
           points.push({ x: p.x + dx, y: p.y + height, z: p.z + dz })
         }
       }
