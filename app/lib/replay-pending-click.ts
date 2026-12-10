@@ -7,6 +7,7 @@ declare global {
   interface Window {
     __aipictorsHydrated?: boolean
     __aipictorsPendingClick?: PendingClick
+    __aipictorsPendingLogin?: { href: string; at: number }
   }
 }
 
@@ -29,5 +30,36 @@ export function replayPendingClick(now: number = Date.now()) {
     }
   }
   pending.el.click()
+  return true
+}
+
+/** 準備のあとログインの確認が終わるまで（ヘッダーがログインボタンに変わるまで）待つ時間 */
+const LOGIN_BUTTON_WAIT_MS = 5000
+
+/**
+ * 準備の前に押されたヘッダーの「ログイン」（app/lib/defer-hydration.ts が覚える）を、
+ * ヘッダーのログインボタンが出たら押してダイアログを開く。出なければログインページへ移る
+ */
+export function replayPendingLogin(
+  doc: Document = document,
+  win: Window = window,
+): boolean {
+  const pending = win.__aipictorsPendingLogin
+  win.__aipictorsPendingLogin = undefined
+  if (!pending) return false
+  const startedAt = Date.now()
+  const tryOpen = () => {
+    const button = doc.querySelector<HTMLElement>("[data-header-login] button")
+    if (button) {
+      button.click()
+      return
+    }
+    if (Date.now() - startedAt > LOGIN_BUTTON_WAIT_MS) {
+      win.location.href = pending.href
+      return
+    }
+    win.setTimeout(tryOpen, 100)
+  }
+  tryOpen()
   return true
 }

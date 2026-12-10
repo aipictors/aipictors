@@ -1,4 +1,5 @@
 import { LOCALE_PREFIX_PATTERN } from "~/lib/i18n/locales"
+
 /**
  * Remix が出す JS の読み込み（<link rel="modulepreload"> と body の最後の <script type="module">）を、
  * ブラウザが最初の描画を済ませてから始めるように書き換える。
@@ -14,6 +15,9 @@ import { LOCALE_PREFIX_PATTERN } from "~/lib/i18n/locales"
  */
 
 const DEFERRED_REL = "aipictors-deferred-modulepreload"
+
+/** 準備前に押したログインを、準備を待たずにログインページへ移すまでの時間 */
+export const LOGIN_FALLBACK_MS = 6000
 
 /** 操作がないときに hydration を始めるまでの時間（読み込み完了から） */
 const HYDRATE_IDLE_MS = 10000
@@ -78,7 +82,15 @@ export const toDeferredModuleScript = (
   // （app/lib/replay-pending-click.ts が hydration 後に押し直す）。
   // 最初の操作で hydration が始まるので、覚えておかないと最初のタップがなかったことになる
   // 押されたキー（作品ページの ← → で前後の作品へ移る、app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx）も覚えておく
-  return `${options.contextToken ? toContextPrefetch(options.contextToken) : ""}addEventListener("click",function(e){if(window.__aipictorsHydrated)return;var b=e.target&&e.target.closest&&e.target.closest("button,[data-replay-click]");if(b&&!b.closest("a,form"))window.__aipictorsPendingClick={el:b,at:Date.now()}},{capture:true,passive:true});
+  // ヘッダーの「ログイン」（準備前はログインページへのリンク）を準備の途中で押したときは、ページを移動せず
+  // 準備を急がせて、終わったらその場でログインのダイアログを開く（replayPendingLogin）。移動すると
+  // ログインページでも JS（約 140 本）を読み直して準備をやり直し、遅い PC では重い状態が続いていた。
+  // ${LOGIN_FALLBACK_MS / 1000} 秒たっても準備が終わらなければ、今までどおりログインページへ移る
+  // 閲覧ページ（操作まで準備を待つページ）だけ
+  const pendingLogin = options.waitForInteraction
+    ? `addEventListener("click",function(e){if(window.__aipictorsHydrated||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest("a[data-login-link]");if(!a)return;e.preventDefault();window.__aipictorsPendingLogin={href:a.href,at:Date.now()};try{dispatchEvent(new Event("pointerdown"))}catch(x){}setTimeout(function(){if(!window.__aipictorsHydrated&&window.__aipictorsPendingLogin){window.__aipictorsPendingLogin=undefined;location.href=a.href}},${LOGIN_FALLBACK_MS})},{capture:true});\n`
+    : ""
+  return `${options.contextToken ? toContextPrefetch(options.contextToken) : ""}${pendingLogin}addEventListener("click",function(e){if(window.__aipictorsHydrated)return;var b=e.target&&e.target.closest&&e.target.closest("button,[data-replay-click]");if(b&&!b.closest("a,form"))window.__aipictorsPendingClick={el:b,at:Date.now()}},{capture:true,passive:true});
 addEventListener("keydown",function(e){if(window.__aipictorsHydrated||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;window.__aipictorsPendingKey={code:e.code,at:Date.now()}},{capture:true,passive:true});
 await new Promise(function(r){if(document.visibilityState==="hidden"){r();return}var d=false;function f(){if(!d){d=true;setTimeout(r,0)}}try{new PerformanceObserver(function(l){if(l.getEntriesByName("first-contentful-paint").length>0)f()}).observe({type:"paint",buffered:true})}catch(e){}requestAnimationFrame(function(){requestAnimationFrame(f)});setTimeout(f,5000)});
 ${waitForInteraction}await Promise.race([Promise.all(Array.prototype.map.call(document.querySelectorAll('img[fetchpriority="high"]'),function(i){return i.complete?0:new Promise(function(r){i.addEventListener("load",r,{once:true});i.addEventListener("error",r,{once:true})})})),new Promise(function(r){setTimeout(r,1500)})]);

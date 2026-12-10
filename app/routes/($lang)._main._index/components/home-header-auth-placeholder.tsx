@@ -32,6 +32,8 @@ export function HomeHeaderAuthPlaceholder() {
         <div className="hidden md:block md:size-10" />
         <Link
           to="/login"
+          // 準備の途中で押されたら、移動せずに準備のあとダイアログを開く（app/lib/defer-hydration.ts）
+          data-login-link=""
           className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md bg-primary px-4 font-medium text-primary-foreground text-sm max-[399px]:px-3"
         >
           {t({ message: `ログイン`, context: "Login" })}
