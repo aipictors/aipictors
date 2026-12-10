@@ -31957,7 +31957,7 @@ msgstr "Aún no hay propuestas. ¡Sé el primero!"
 
 #: app/components/model-library/model-library.tsx
 msgid "合わない LoRA を {hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。"
-msgstr ""
+msgstr "Se han ocultado {hiddenUnusableCount} LoRA incompatibles. Cambia de modelo para ver los LoRA disponibles."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "大きく開ける"
@@ -36213,7 +36213,7 @@ msgstr "Ilustraciones, fotos, videos y relatos con IA, todo en un solo lugar. Em
 
 #: app/components/model-library/model-library.tsx
 msgid "今のモデルに合わない LoRA を {hiddenUnusableCount} 件隠しています"
-msgstr ""
+msgstr "Se han ocultado {hiddenUnusableCount} LoRA que no son compatibles con el modelo actual"
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
