@@ -233,6 +233,8 @@ GEO_TERMS = {
     "one-knee": ("crouch", "片ひざをつく", "Kneeling on one knee", "on one knee, kneeling", "片膝"),
     "all-fours": ("crouch", "四つんばい", "On all fours", "all fours", "よつんばい はいはい"),
     "crouch": ("crouch", "かがむ", "Crouching", "crouching", "低い姿勢"),
+    "bend-low": ("crouch", "低くかがむ", "Bending low", "bent over, crouching", "前かがみ 低い姿勢 床に手をつく"),
+    "upside-down": ("action", "逆さま", "Upside down", "upside-down, handstand", "逆立ち 側転 前転"),
     "midair": ("jump", "空中", "Midair", "jumping, midair", "浮遊 ふゆう"),
     "stand": ("stand", "立つ", "Standing", "standing", ""),
 }

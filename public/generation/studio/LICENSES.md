@@ -88,3 +88,13 @@
 | school/locker | Locker | J-Toastie | https://poly.pizza/m/aGmZ4jQD2y |
 | animal/sparrow | Sparrow | Poly by Google | https://poly.pizza/m/eVTHotZ9Bc_ |
 | music/contrabass | Bass Violin | Paul Spooner | https://poly.pizza/m/5w58dUJPYQc |
+
+## ポーズ集・モーション・ポーズのサムネ（poses/v1、motions/v1、poses/v1/thumbs、assets.aipictors.com/generation/studio/）
+モーションキャプチャから Aipictors がスタジオの人形の関節の角度に変換したもの（scripts/studio-pose-library。リターゲット・間引き・左右反転・破綻チェック・分類・名前付け。サムネは変換した角度から Aipictors が描いた絵）。元の動きのデータは配っていない。
+
+| 出典 | ライセンス | 条件・表示 |
+|---|---|---|
+| CMU Graphics Lab Motion Capture Database（http://mocap.cs.cmu.edu/ 、BVH 版は B. Hahne / cgspeed の変換） | 「This dataset of motions is free for all uses. … You may include this data in commercially-sold products, but you may not resell this data directly, even in converted form.」 | 製品に組み込むのは可。ポーズ集・モーションのデータだけを売らない。謝辞: The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. |
+| 100STYLE（Ian Mason, Sebastian Starke, Taku Komura。https://www.ianxmason.com/100style/ ） | CC BY 4.0（https://creativecommons.org/licenses/by/4.0/ ） | クレジットと改変した旨: 100STYLE by Ian Mason, Sebastian Starke and Taku Komura (CC BY 4.0). Converted to Aipictors 3D Studio poses (retargeted, sampled, deduplicated). |
+
+manifest の `sources` に同じ文がある（スタジオの出典表示はそこから出す）。他のポーズ集アプリ・サイト（PoseMy.Art など）の素材・画像は使っていない。

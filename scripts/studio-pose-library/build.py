@@ -306,6 +306,9 @@ def classify(pose: np.ndarray, lift: float):
                     return "chair-lean", 1
                 return "chair", 1
             return "crouch", 4
+    if ph < 0.55:
+        # 骨盤が低いのに座る・しゃがむの形に入らないもの: 床に手をつくほど低くかがむ／逆立ち・側転・前転
+        return ("upside-down", 4) if tilt >= 95 else ("bend-low", 4)
     return "stand", 0
 
 
@@ -665,6 +668,17 @@ def cmd_pack(args):
             hi = radius
         radius = (lo + hi) / 2
     radius, kept = best if best else (radius, kept)
+    # 配る値（int8 に丸めた角度・cm の浮き）でもう一度確かめる（丸めで破綻・立ち姿の骨盤が低くなるものを落とす）
+    def served_ok(r) -> bool:
+        q = np.clip(np.round(r["pose"] / (180 / 127)), -127, 127) * (180 / 127)
+        lift = min(255, int(round(r["lift"] * 100))) / 100
+        if find_breakage(q, lift):
+            return False
+        return not (r["cat"] in ("stand", "walk") and doll_points(q, ground=True)[PI["pelvis"], 1] <= 0.56)
+
+    dropped = [i for i in kept if not served_ok(records[i])]
+    print("dropped after rounding", len(dropped), flush=True)
+    kept = [i for i in kept if i not in set(dropped)]
     kept_set = sorted(kept, key=lambda i: (cat_of[i], records[i]["term"], i))
 
     os.makedirs(args.out, exist_ok=True)

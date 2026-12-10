@@ -283,10 +283,16 @@ def encode(clip) -> bytes:
     poses, lifts, flags = clip["poses"], clip["lifts"], clip["flags"]
     out = bytearray(b"SMC1")
     out += struct.pack("<HBB", len(poses), FPS, 0)
+    rows = []
     for p, lift, f in zip(poses, lifts, flags):
         angles = np.clip(np.round(wrap(p.reshape(-1).astype(np.float64)) / (180 / 127)), -127, 127).astype(np.int8)
-        out += angles.tobytes()
-        out += struct.pack("<BBB", min(255, int(round(float(lift) * 100))), int(f), 0)
+        cm = min(255, int(round(float(lift) * 100)))
+        # 補ったコマ・丸めで破綻するコマは、前のコマをそのまま使う（配る値で確かめる）
+        if find_breakage(angles.astype(np.float64).reshape(11, 3) * (180 / 127), cm / 100) and rows:
+            rows.append(rows[-1])
+            continue
+        rows.append(angles.tobytes() + struct.pack("<BBB", cm, int(f), 0))
+    out += b"".join(rows)
     return bytes(out)
 
 
