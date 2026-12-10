@@ -289,23 +289,27 @@ function UserNavigationMenuContent(props: Props) {
         </div>
         <Link
           to="/settings/points"
-          // 数字の列の幅を 2 行でそろえ、ラベルの書き出しを合わせる（数字の桁で「フリーコイン」「プレミアムコイン」の位置がずれていた）
-          className="mt-5 grid w-fit grid-cols-[20px_auto_auto] items-center gap-x-2 gap-y-1.5 hover:underline"
+          // 区切り線の下に、アイコン・ラベルを左、数字を右端にそろえた 2 行（数字の桁が違っても右端がそろう）
+          className="mt-4 block space-y-3 border-t pt-4 hover:opacity-80"
         >
-          <CoinIcon className="h-5 w-5 shrink-0" />
-          <span className="text-right font-bold text-lg tabular-nums leading-7">
-            {freeCoinBalance ?? "-"}
-          </span>
-          <span className="whitespace-nowrap text-muted-foreground text-xs">
-            {t({ message: "フリーコイン", context: "Free Coins" })}
-          </span>
-          <PremiumCoinIcon className="h-5 w-5 shrink-0" />
-          <span className="text-right font-bold text-lg tabular-nums leading-7">
-            {premiumCoinBalance ?? "-"}
-          </span>
-          <span className="whitespace-nowrap text-muted-foreground text-xs">
-            {t({ message: "プレミアムコイン", context: "Premium Coins" })}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <CoinIcon className="h-5 w-5 shrink-0" />
+            <span className="min-w-0 flex-1 whitespace-nowrap font-bold text-sm">
+              {t({ message: "フリーコイン", context: "Free Coins" })}
+            </span>
+            <span className="shrink-0 font-bold text-base tabular-nums">
+              {freeCoinBalance ?? "-"}
+            </span>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <PremiumCoinIcon className="h-5 w-5 shrink-0" />
+            <span className="min-w-0 flex-1 whitespace-nowrap font-bold text-sm">
+              {t({ message: "プレミアムコイン", context: "Premium Coins" })}
+            </span>
+            <span className="shrink-0 font-bold text-base tabular-nums">
+              {premiumCoinBalance ?? "-"}
+            </span>
+          </div>
         </Link>
       </div>
 
