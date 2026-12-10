@@ -35,7 +35,7 @@ from build import (  # noqa: E402
     find_breakage,
     style_jobs,
 )
-from posekit import Bvh, CmuBvhSkeleton, StyleSkeleton, clamp_pose, remove_heading, retarget, retarget_error  # noqa: E402
+from posekit import Bvh, CmuBvhSkeleton, StyleSkeleton, clamp_pose, doll_points, remove_heading, retarget, retarget_error  # noqa: E402
 from vocab import CATEGORIES, GEO_TERMS  # noqa: E402
 
 FPS = 15
@@ -44,6 +44,9 @@ CHUNK_SECONDS = 8  # 長い区間はこの長さ前後に切る
 MAX_GAP = 2  # これ以下の連続した破綻フレームは前後から補う（それより長いと区間を切る）
 MAX_FIXED_RATIO = 0.08  # 補ったフレームがこれより多いクリップは捨てる
 MIN_MOTION = 0.012  # 1 コマあたりの点の動き（m、RMS）の平均がこれ未満の止まったクリップは捨てる
+SPIKE = 0.3  # 1 コマだけ前後のどちらからもこれ以上離れたコマ（m、一番動いた点）は破綻として補う
+JUMP = 0.6  # 隣のコマからこれ以上動いたら（9m/s）振りの反転などの不連続として区間を切る
+BREAK = "break"
 FIST_TERMS = ("パンチ", "格闘", "キック", "空手チョップ")
 GEO_CATS = ("sit", "lie", "crouch", "jump")
 
@@ -89,7 +92,32 @@ def track(make_frame, count: int, step: int, desc: str, source: str):
             rows.append((pose.astype(np.float32), lift))
         except Exception:  # noqa: BLE001
             rows.append(None)
-    return rows
+    return remove_pops(rows)
+
+
+def remove_pops(rows):
+    """リターゲットの振りの反転などで 1 コマだけ飛ぶコマを None に、大きな不連続には区切りを入れる"""
+    pts = [doll_points(r[0].astype(np.float64)) if r is not None else None for r in rows]
+
+    def dist(a, b):
+        return float(np.sqrt(((pts[a] - pts[b]) ** 2).sum(axis=1)).max())
+
+    for i in range(1, len(rows) - 1):
+        if pts[i - 1] is None or pts[i] is None or pts[i + 1] is None:
+            continue
+        a, b, c = dist(i - 1, i), dist(i, i + 1), dist(i - 1, i + 1)
+        if a > SPIKE and b > SPIKE and c < 0.5 * min(a, b):
+            rows[i] = None
+            pts[i] = None
+    out = []
+    prev = None
+    for i, r in enumerate(rows):
+        if r is not None:
+            if prev is not None and dist(prev, i) > JUMP * (i - prev):
+                out.append(BREAK)
+            prev = i
+        out.append(r)
+    return out
 
 
 def wrap(d):
@@ -103,6 +131,11 @@ def segments(rows):
     fixed = 0
     gap: list[int] = []
     for k, row in enumerate(rows):
+        if row is BREAK:
+            if cur:
+                out.append((cur, fixed))
+            cur, fixed, gap = [], 0, []
+            continue
         if row is None:
             gap.append(k)
             continue
