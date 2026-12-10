@@ -27,6 +27,7 @@ import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
+import { useLocalPrice } from "~/hooks/use-approx-price-text"
 import { DEFAULT_LOCALE, getLocaleConfig } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
 import { PassBenefitList } from "~/routes/($lang)._main.plus._index/components/pass-benefit-list"
@@ -91,6 +92,8 @@ async function parseActionResponse<T>(response: Response): Promise<{
 export function PlusForm() {
   const { t: tl, i18n } = useLingui()
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
+  // 現地通貨だけで見せる国（Adaptive Pricing の対象）では円を出さない（lp.price が現地通貨の金額を返す）
+  const lp = useLocalPrice()
   const locale = useLocale()
   const { intlLocale } = getLocaleConfig(locale)
   const toDate = (time: number) => toTrialDateText(time, locale)
@@ -499,7 +502,15 @@ export function PlusForm() {
       const chargedNowAmountJpy = json.data.chargedNowAmountJpy ?? 0
       const renewalAmountJpy = json.data.renewalAmountJpy ?? null
 
-      if (chargedNowAmountJpy > 0) {
+      if (lp.isLocalOnly) {
+        const renewalPrice = lp.price(renewalAmountJpy ?? 0)
+        const chargedPrice = lp.price(chargedNowAmountJpy)
+        toast(
+          chargedNowAmountJpy > 0
+            ? tl`プラン変更が完了しました。${nextPassName}に即時変更し、今回 ${chargedPrice}を決済しました。次回以降は月額${renewalPrice}です。`
+            : tl`プラン変更が完了しました。${nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額${renewalPrice}です。`,
+        )
+      } else if (chargedNowAmountJpy > 0) {
         toast(
           tl`プラン変更が完了しました。${nextPassName}に即時変更し、今回 ${chargedNowAmountJpy}円を決済しました。次回以降は月額${renewalAmountJpy}円です。`,
         )
@@ -600,6 +611,23 @@ export function PlusForm() {
       )
     : ""
   const unpaidAmount = unpaidInvoice?.amount.toLocaleString() ?? ""
+  // 現地通貨だけで見せるときの金額（円の文は今まで通り）
+  const unpaidLocalPrice = lp.price(unpaidInvoice?.amount ?? 0)
+  const currentLocalPrice = lp.price(currentPass?.price ?? 0)
+  const renewalLocalPrice = lp.price(renewalAmount)
+  const chargedNowLocalPrice = lp.price(
+    planChangePreview?.chargedNowAmountJpy ?? 0,
+  )
+  const upgradeFirstMonthLocalPrice = lp.price(
+    planChangePreview?.upgradeOffer?.firstMonthYen ?? 0,
+  )
+  const upgradeRegularLocalPrice = lp.price(
+    planChangePreview?.upgradeOffer?.regularYen ?? 0,
+  )
+  const standardFirstMonthLocalPrice = lp.price(
+    standardUpgradeOffer?.firstMonthYen ?? 0,
+  )
+  const liteLocalPrice = lp.price(480)
 
   // 更新のたびに付く継続ボーナス（プレミアムコイン）
   const loyaltyCoins =
@@ -802,10 +830,14 @@ export function PlusForm() {
                   {planChangePreview?.upgradeOffer ? (
                     <>
                       <p className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
-                        {tl`ライトの方だけの初月 ¥${upgradeFirstMonthPrice} が適用されます。`}
+                        {lp.isLocalOnly
+                          ? tl`ライトの方だけの初月 ${upgradeFirstMonthLocalPrice} が適用されます。`
+                          : tl`ライトの方だけの初月 ¥${upgradeFirstMonthPrice} が適用されます。`}
                       </p>
                       <p>
-                        {tl`今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`}
+                        {lp.isLocalOnly
+                          ? tl`今回の決済額は ${chargedNowLocalPrice} です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${upgradeRegularLocalPrice} で継続されます。`
+                          : tl`今回の決済額は ${planChangePreview.chargedNowAmountJpy}円 です（${currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 ${planChangePreview.upgradeOffer.regularYen}円 で継続されます。`}
                       </p>
                     </>
                   ) : (
@@ -813,13 +845,19 @@ export function PlusForm() {
                       <p>
                         {planChangePreview?.chargedNowAmountJpy &&
                         planChangePreview.chargedNowAmountJpy > 0
-                          ? tl`今回の即時決済額は ${planChangePreview.chargedNowAmountJpy}円 です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
+                          ? lp.isLocalOnly
+                            ? tl`今回の即時決済額は ${chargedNowLocalPrice} です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
+                            : tl`今回の即時決済額は ${planChangePreview.chargedNowAmountJpy}円 です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。`
                           : tl`今回は即時請求は発生しません。`}
                       </p>
                       <p>
-                        {planChangePreview?.interval === "year"
-                          ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalAmount}円 で継続されます。`
-                          : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalAmount}円 で継続されます。`}
+                        {lp.isLocalOnly
+                          ? planChangePreview?.interval === "year"
+                            ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalLocalPrice} で継続されます。`
+                            : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalLocalPrice} で継続されます。`
+                          : planChangePreview?.interval === "year"
+                            ? tl`次回更新日 ${nextDateText} 以降は、年額 ${renewalAmount}円 で継続されます。`
+                            : tl`次回更新日 ${nextDateText} 以降は、月額 ${renewalAmount}円 で継続されます。`}
                       </p>
                     </>
                   )}
@@ -854,7 +892,9 @@ export function PlusForm() {
             >
               {planChangePreview?.chargedNowAmountJpy &&
               planChangePreview.chargedNowAmountJpy > 0
-                ? tl`${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`
+                ? lp.isLocalOnly
+                  ? tl`${chargedNowLocalPrice} を決済して変更する`
+                  : tl`${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`
                 : tl`この内容で変更する`}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -947,7 +987,11 @@ export function PlusForm() {
                     <span className="mr-2 mb-2 rounded-full bg-gray-200 px-3 py-1 font-semibold text-gray-700 text-sm dark:bg-gray-700 dark:text-gray-200">
                       {tl`次回の請求額`}
                     </span>
-                    <p>{tl`${currentPassPrice}円（税込）`}</p>
+                    <p>
+                      {lp.isLocalOnly
+                        ? currentLocalPrice
+                        : tl`${currentPassPrice}円（税込）`}
+                    </p>
                   </div>
                 )}
                 {!isCancelScheduled && !isManagedElsewhere && (
@@ -1051,7 +1095,9 @@ export function PlusForm() {
                         }}
                         disabled={isSubmitting}
                       >
-                        {tl`ライト（480円）で続ける`}
+                        {lp.isLocalOnly
+                          ? tl`ライト（${liteLocalPrice}）で続ける`
+                          : tl`ライト（480円）で続ける`}
                       </Button>
                     )}
                   {!isCancelScheduled && currentPass.type === "LITE" && (
@@ -1063,7 +1109,9 @@ export function PlusForm() {
                       disabled={isSubmitting}
                     >
                       {standardUpgradeOffer && !isManagedElsewhere
-                        ? tl`スタンダードに変更する（初月¥${standardFirstMonthPrice}）`
+                        ? lp.isLocalOnly
+                          ? tl`スタンダードに変更する（初月${standardFirstMonthLocalPrice}）`
+                          : tl`スタンダードに変更する（初月¥${standardFirstMonthPrice}）`
                         : tl`スタンダードに変更する`}
                     </Button>
                   )}
@@ -1161,7 +1209,9 @@ export function PlusForm() {
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
             <p>
-              {tl`${unpaidPassName}（${unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。`}
+              {lp.isLocalOnly
+                ? tl`${unpaidPassName}（${unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。`
+                : tl`${unpaidPassName}（${unpaidAmount}円）の更新のお支払いができなかったため、プランが一時停止しています。`}
             </p>
             <p>
               {tl`下のボタンからお支払いいただくと、すぐにプランが再開されます。カードの残高不足の場合は、別のカードを入力してお支払いいただけます。`}
@@ -1260,6 +1310,8 @@ function RetentionSuggestion(props: {
   onDowngrade: () => void
 }) {
   const { t } = useLingui()
+  const lp = useLocalPrice()
+  const liteLocalPrice = lp.price(480)
   const canDowngrade =
     props.passType === "STANDARD" || props.passType === "PREMIUM"
 
@@ -1290,7 +1342,9 @@ function RetentionSuggestion(props: {
   const downgradeCard = canDowngrade ? (
     <div className="rounded-lg border border-sky-500/40 bg-sky-500/5 p-3 text-sm">
       <p className="font-bold">
-        {t`ライト（月額480円）に変えるのはいかがですか？`}
+        {lp.isLocalOnly
+          ? t`ライト（月額${liteLocalPrice}）に変えるのはいかがですか？`
+          : t`ライト（月額480円）に変えるのはいかがですか？`}
       </p>
       <p className="mt-1 text-muted-foreground text-xs">
         {t`毎日500コイン（1日50枚）・1回4枚の生成・広告なしを、料金を抑えたまま続けられます。変更前に請求の内容を確認できます。`}

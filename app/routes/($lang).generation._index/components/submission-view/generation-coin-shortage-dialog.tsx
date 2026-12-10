@@ -413,7 +413,9 @@ export function GenerationCoinShortageDialog(props: Props) {
                 className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
                 {isCoinCampaignActive()
-                  ? tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
+                  ? lp.isLocalOnly
+                    ? tl`コインだけ買う（${coinPrice}〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
+                    : tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
                   : lp.isLocalOnly
                     ? tl`コインだけ買う（100コイン${coinPrice}〜）`
                     : tl`コインだけ買う（100コイン80円〜）${coinUsd}`}

@@ -4521,6 +4521,10 @@ msgstr "Ditampilkan di layar selesai setelah seseorang mendukung Anda."
 msgid "ずっと使うなら：ライト {TRIAL_DAYS}日間無料"
 msgstr "Terus gunakan: Lite gratis {TRIAL_DAYS} hari"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（月額{liteLocalPrice}）に変えるのはいかがですか？"
+msgstr "Bagaimana jika beralih ke Lite ({liteLocalPrice}/bulan)?"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "まだ報酬はありません"
 msgstr "Belum ada hadiah"
@@ -5349,6 +5353,10 @@ msgstr "Tetap dijeda dan keluar"
 #: app/routes/($lang).generation._index/components/task-view/star-rating.tsx
 msgid "お気に入り {starNumber}"
 msgstr "Favorit {starNumber}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の決済額は {chargedNowLocalPrice} です（{currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 {upgradeRegularLocalPrice} で継続されます。"
+msgstr "Jumlah pembayaran saat ini adalah {chargedNowLocalPrice} (sudah dikurangi untuk sisa hari {currentPassName}). Periode satu bulan yang baru dimulai hari ini, dan setelah itu akan berlanjut dengan {upgradeRegularLocalPrice} per bulan."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "横座り"
@@ -7019,6 +7027,10 @@ msgstr "Jadwal dasar"
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea.tsx
 msgid "オフにする"
 msgstr "Matikan"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライトの方だけの初月 {upgradeFirstMonthLocalPrice} が適用されます。"
+msgstr "Bulan pertama sebesar {upgradeFirstMonthLocalPrice} hanya berlaku untuk Lite."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
 msgid "VAE（色・線の仕上げ）"
@@ -11960,6 +11972,10 @@ msgstr "Jumlah postingan: apa saja"
 msgid "呪文を公開している人気作品で使われたモデルです。"
 msgstr "Model yang digunakan oleh karya populer dengan prompt publik."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（{liteLocalPrice}）で続ける"
+msgstr "Lanjutkan dengan Lite ({liteLocalPrice})"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推し（応援）"
 msgstr "Dukung kreator"
@@ -12256,6 +12272,10 @@ msgstr "Masukkan nama kreator yang ingin Anda temui. Sebagian namanya juga bisa 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "24時間以内に確認"
 msgstr "Ditinjau dalam 24 jam"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
+msgstr "Tidak perlu kartu kredit. Paket mulai dari {fromPrice} per bulan, dengan diskon setengah harga untuk bulan pertama."
 
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
@@ -16423,6 +16443,10 @@ msgstr "Sekarang bisa memilih ukuran lebih besar dari 2048×2048. Ubah lewat Kus
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
 msgstr "Buka generator, pilih model anime, dan jelaskan yang Anda inginkan. Prompt yang dibagikan di karya lain bisa jadi titik awal yang bagus."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の即時決済額は {chargedNowLocalPrice} です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。"
+msgstr "Jumlah pembayaran segera kali ini adalah {chargedNowLocalPrice}. Kami akan memprosesnya melalui Stripe sebagai selisih pro-rata yang mencerminkan periode yang belum digunakan."
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "所在地の地図"
 msgstr "Peta lokasi"
@@ -18013,6 +18037,10 @@ msgstr "Terapkan ke semua lapisan gambar"
 #: app/components/popular-works/popular-works-page.tsx
 msgid "今日のR18人気作品"
 msgstr "Karya populer R18 hari ini"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{chargedNowLocalPrice} を決済して変更する"
+msgstr "Bayar {chargedNowLocalPrice} dan ubah"
 
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 msgid "コレクションは、好きな作品を集めてまとめたものです"
@@ -19794,6 +19822,10 @@ msgstr "Hanya izinkan R18"
 msgid "イベント・今日のお題"
 msgstr "Event & tema hari ini"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedPrice}を決済しました。次回以降は月額{renewalPrice}です。"
+msgstr "Perubahan paket selesai. Anda telah beralih ke {nextPassName} segera dan {chargedPrice} telah dibebankan. Pembaruan di masa mendatang adalah {renewalPrice} per bulan."
+
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 msgid "コレクションはまだありません"
@@ -21021,6 +21053,10 @@ msgstr "Bagikan profil"
 msgctxt "server-error"
 msgid "プランに加入中のため、ライト1日体験は使えません"
 msgstr "Anda tidak dapat menggunakan uji coba Lite 1 hari karena sedang berlangganan paket"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額{renewalPrice}です。"
+msgstr "Perubahan paket selesai. Anda telah beralih ke {nextPassName}. Tidak ada penagihan segera, dan pembaruan di masa mendatang adalah {renewalPrice} per bulan."
 
 #: app/components/app/app-development-page.tsx
 msgid "このページは開発中です。"
@@ -23258,6 +23294,10 @@ msgstr "Berlangganan"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "描き込みが増える、基本のノイズ法"
 msgstr "Metode noise dasar yang menambah detail"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{unpaidPassName}（{unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。"
+msgstr "Paket Anda saat ini ditangguhkan karena pembayaran pembaruan untuk {unpaidPassName} ({unpaidLocalPrice}) tidak dapat diproses."
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "キャラクターセリフ風"
@@ -28118,6 +28158,10 @@ msgstr "Gagal memuat"
 msgid "無料は1日10枚までです。プランなら、このまま続けて作れます。"
 msgstr "Gratis terbatas 10 gambar per hari. Dengan paket, Anda bisa lanjut buat gambar."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、年額 {renewalLocalPrice} で継続されます。"
+msgstr "Mulai tanggal pembaruan berikutnya {nextDateText}, paket akan berlanjut dengan {renewalLocalPrice} per tahun."
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は依頼した人がキャンセルしました"
 msgstr "Komisi {title} dibatalkan oleh peminta"
@@ -29822,6 +29866,10 @@ msgstr "Ya. Setelah masuk, Anda mendapat 100 koin gratis setiap hari, cukup untu
 msgid "4周年前夜祭"
 msgstr "Malam Peringatan ke-4"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、月額 {renewalLocalPrice} で継続されます。"
+msgstr "Mulai tanggal pembaruan berikutnya {nextDateText}, paket akan berlanjut dengan {renewalLocalPrice} per bulan."
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "R18のモザイクを外す"
 msgstr "Hapus sensor R18"
@@ -30832,6 +30880,10 @@ msgstr "Hapus karakter"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "Nano Banana 2・予約生成"
 msgstr "Nano Banana 2, buat terjadwal"
+
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+msgid "100 枚 {coinLocalPrice} から。1,000 枚以上は 1 割おまけ"
+msgstr "Mulai dari {coinLocalPrice} untuk 100 koin. Bonus 10% untuk pembelian 1.000 koin atau lebih."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り幅"
@@ -37450,6 +37502,11 @@ msgstr "Laporkan komentar"
 msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "Tepi nebula yang mengalir dengan planet di sudut dan mahkota platinum kecil"
+
+#. placeholder {0}: Math.round(COIN_CAMPAIGN.rate * 100)
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（{coinPrice}〜・いま{0}%増量）"
+msgstr "Beli koin saja (mulai {coinPrice}・saat ini bonus {0}%)"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
@@ -46240,6 +46297,10 @@ msgstr "Semua model"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家"
 msgstr "Kreator ilustrasi AI {style}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "スタンダードに変更する（初月{standardFirstMonthLocalPrice}）"
+msgstr "Beralih ke Standard (bulan pertama {standardFirstMonthLocalPrice})"
 
 #: app/utils/leave-survey.ts
 msgid "ときどき"

@@ -4521,6 +4521,10 @@ msgstr "在应援完成界面，向为你应援的人显示。"
 msgid "ずっと使うなら：ライト {TRIAL_DAYS}日間無料"
 msgstr "长期使用：Lite，免费体验 {TRIAL_DAYS} 天"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（月額{liteLocalPrice}）に変えるのはいかがですか？"
+msgstr "要不要改为 Lite（月费 {liteLocalPrice}）？"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "まだ報酬はありません"
 msgstr "暂无奖励"
@@ -5349,6 +5353,10 @@ msgstr "保持暂停并退出登录"
 #: app/routes/($lang).generation._index/components/task-view/star-rating.tsx
 msgid "お気に入り {starNumber}"
 msgstr "收藏 {starNumber}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の決済額は {chargedNowLocalPrice} です（{currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 {upgradeRegularLocalPrice} で継続されます。"
+msgstr "本次结算金额为 {chargedNowLocalPrice}（已扣除 {currentPassName} 的剩余天数费用）。从今天起计算为期一个月的新周期，之后每月续费 {upgradeRegularLocalPrice}。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "横座り"
@@ -7018,6 +7026,10 @@ msgstr "基本减少方式"
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea.tsx
 msgid "オフにする"
 msgstr "关闭"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライトの方だけの初月 {upgradeFirstMonthLocalPrice} が適用されます。"
+msgstr "仅限 Lite 方案，首月适用 {upgradeFirstMonthLocalPrice} 优惠价。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
 msgid "VAE（色・線の仕上げ）"
@@ -11959,6 +11971,10 @@ msgstr "发布数：不限"
 msgid "呪文を公開している人気作品で使われたモデルです。"
 msgstr "公开提示词的热门作品所使用的模型。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（{liteLocalPrice}）で続ける"
+msgstr "继续使用 Lite（{liteLocalPrice}）"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推し（応援）"
 msgstr "应援创作者"
@@ -12255,6 +12271,10 @@ msgstr "请尝试输入你想找的创作者的名字。只输入名字的一部
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "24時間以内に確認"
 msgstr "24 小时内审核"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
+msgstr "无需信用卡。方案月费 {fromPrice} 起，首月半价。"
 
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
@@ -16421,6 +16441,10 @@ msgstr "现在可以选择大于 2048×2048 的尺寸。可在「比例」的自
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
 msgstr "打开生成器，选择动漫类模型并描述你想要的画面。其他作品公开的提示词是很好的起点。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の即時決済額は {chargedNowLocalPrice} です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。"
+msgstr "本次即时结算金额为 {chargedNowLocalPrice}。我们将通过 Stripe 处理扣款，作为反映未使用期限的按日折算差额。"
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "所在地の地図"
 msgstr "位置地图"
@@ -18011,6 +18035,10 @@ msgstr "应用于所有图片图层"
 #: app/components/popular-works/popular-works-page.tsx
 msgid "今日のR18人気作品"
 msgstr "今日热门 R18 作品"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{chargedNowLocalPrice} を決済して変更する"
+msgstr "支付 {chargedNowLocalPrice} 进行变更"
 
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 msgid "コレクションは、好きな作品を集めてまとめたものです"
@@ -19792,6 +19820,10 @@ msgstr "仅可 R18"
 msgid "イベント・今日のお題"
 msgstr "活动与每日主题"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedPrice}を決済しました。次回以降は月額{renewalPrice}です。"
+msgstr "方案变更已完成。已立即切换至 {nextPassName}，并已结算 {chargedPrice}。之后每月续费 {renewalPrice}。"
+
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 msgid "コレクションはまだありません"
@@ -21020,6 +21052,10 @@ msgstr "分享个人资料"
 msgctxt "server-error"
 msgid "プランに加入中のため、ライト1日体験は使えません"
 msgstr "由于已有订阅中的方案，无法使用 Lite 1 日体验"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額{renewalPrice}です。"
+msgstr "方案变更已完成。已切换至 {nextPassName}。本次无需即时缴费，之后每月续费 {renewalPrice}。"
 
 #: app/components/app/app-development-page.tsx
 msgid "このページは開発中です。"
@@ -23257,6 +23293,10 @@ msgstr "订阅"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "描き込みが増える、基本のノイズ法"
 msgstr "增加细节的基础噪点法"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{unpaidPassName}（{unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。"
+msgstr "由于无法处理 {unpaidPassName}（{unpaidLocalPrice}）的续费扣款，方案目前已暂停。"
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "キャラクターセリフ風"
@@ -28117,6 +28157,10 @@ msgstr "加载失败"
 msgid "無料は1日10枚までです。プランなら、このまま続けて作れます。"
 msgstr "免费额度每天最多10张。如果开通方案，现在就能继续生成。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、年額 {renewalLocalPrice} で継続されます。"
+msgstr "自下次续费日期 {nextDateText} 起，将以年费 {renewalLocalPrice} 续订。"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は依頼した人がキャンセルしました"
 msgstr "约稿{title}已被约稿人取消"
@@ -29821,6 +29865,10 @@ msgstr "是的。登录后每天可获得 100 免费金币，足够每天生成 
 msgid "4周年前夜祭"
 msgstr "4 周年前夜祭"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、月額 {renewalLocalPrice} で継続されます。"
+msgstr "自下次续费日期 {nextDateText} 起，将以月费 {renewalLocalPrice} 续订。"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "R18のモザイクを外す"
 msgstr "去除 R18 马赛克"
@@ -30831,6 +30879,10 @@ msgstr "移除角色"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "Nano Banana 2・予約生成"
 msgstr "Nano Banana 2、预约生成"
+
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+msgid "100 枚 {coinLocalPrice} から。1,000 枚以上は 1 割おまけ"
+msgstr "100 枚金币 {coinLocalPrice} 起。购买 1,000 枚及以上额外赠送 10%。"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り幅"
@@ -37449,6 +37501,11 @@ msgstr "举报评论"
 msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "星云流动的边缘上，角落的行星与小小的白金王冠"
+
+#. placeholder {0}: Math.round(COIN_CAMPAIGN.rate * 100)
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（{coinPrice}〜・いま{0}%増量）"
+msgstr "仅购买金币（{coinPrice}起、当前赠送 {0}%）"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
@@ -46239,6 +46296,10 @@ msgstr "模型列表"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家"
 msgstr "{style} AI 插画创作者"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "スタンダードに変更する（初月{standardFirstMonthLocalPrice}）"
+msgstr "变更为 Standard（首月 {standardFirstMonthLocalPrice}）"
 
 #: app/utils/leave-survey.ts
 msgid "ときどき"

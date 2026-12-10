@@ -4521,6 +4521,10 @@ msgstr "나를 응원해 준 사람에게 응원 완료 화면에서 표시돼�
 msgid "ずっと使うなら：ライト {TRIAL_DAYS}日間無料"
 msgstr "계속 쓰려면: Lite {TRIAL_DAYS}일간 무료"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（月額{liteLocalPrice}）に変えるのはいかがですか？"
+msgstr "Lite(월 {liteLocalPrice})로 변경하는 건 어떠세요?"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "まだ報酬はありません"
 msgstr "아직 보상이 없어요"
@@ -5349,6 +5353,10 @@ msgstr "일시 정지 상태로 로그아웃"
 #: app/routes/($lang).generation._index/components/task-view/star-rating.tsx
 msgid "お気に入り {starNumber}"
 msgstr "즐겨찾기 {starNumber}"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の決済額は {chargedNowLocalPrice} です（{currentPassName}の残りの日数分を差し引き済み）。今日から1か月が新しい期間になり、その後は月額 {upgradeRegularLocalPrice} で継続されます。"
+msgstr "이번 결제 금액은 {chargedNowLocalPrice}입니다({currentPassName}의 남은 일수만큼 차감 완료). 오늘부터 1개월이 새로운 기간이 되며, 이후에는 월 {upgradeRegularLocalPrice}로 갱신됩니다."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "横座り"
@@ -7018,6 +7026,10 @@ msgstr "기본 스케줄"
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea.tsx
 msgid "オフにする"
 msgstr "끄기"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライトの方だけの初月 {upgradeFirstMonthLocalPrice} が適用されます。"
+msgstr "Lite 전용 첫 달 {upgradeFirstMonthLocalPrice}가 적용됩니다."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-vae.tsx
 msgid "VAE（色・線の仕上げ）"
@@ -11959,6 +11971,10 @@ msgstr "게시 수: 지정 안 함"
 msgid "呪文を公開している人気作品で使われたモデルです。"
 msgstr "프롬프트가 공개된 인기 작품에 사용된 모델이에요."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "ライト（{liteLocalPrice}）で続ける"
+msgstr "Lite({liteLocalPrice})로 계속하기"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推し（応援）"
 msgstr "크리에이터 응원"
@@ -12255,6 +12271,10 @@ msgstr "만나고 싶은 크리에이터의 이름을 입력해 보세요. 이�
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "24時間以内に確認"
 msgstr "24시간 이내 검토"
+
+#: app/components/home-international-hero.tsx
+msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
+msgstr "신용카드는 필요하지 않습니다. 플랜은 월 {fromPrice}부터 시작하며, 첫 달은 반값입니다."
 
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
@@ -16421,6 +16441,10 @@ msgstr "2048×2048보다 큰 크기도 선택할 수 있습니다. '비율'의 �
 msgid "画像生成ページでアニメ系のモデルを選び、作りたい内容をプロンプトに書いて生成します。公開されている作品のプロンプトを参考にすると近い絵柄を狙いやすくなります。"
 msgstr "생성 페이지를 열고 애니메이션 계열 모델을 골라 원하는 내용을 써 보세요. 다른 작품에 공개된 프롬프트가 좋은 출발점이 돼요."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回の即時決済額は {chargedNowLocalPrice} です。未使用期間分の調整を反映した日割り差額として Stripe で決済します。"
+msgstr "이번 즉시 결제 금액은 {chargedNowLocalPrice}입니다. 미사용 기간에 대한 조정을 반영한 일할 계산 차액으로 Stripe를 통해 결제합니다."
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "所在地の地図"
 msgstr "소재지 지도"
@@ -18011,6 +18035,10 @@ msgstr "모든 이미지 레이어에 적용"
 #: app/components/popular-works/popular-works-page.tsx
 msgid "今日のR18人気作品"
 msgstr "오늘의 R18 인기 작품"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{chargedNowLocalPrice} を決済して変更する"
+msgstr "{chargedNowLocalPrice} 결제하고 변경하기"
 
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 msgid "コレクションは、好きな作品を集めてまとめたものです"
@@ -19792,6 +19820,10 @@ msgstr "R18 가능만"
 msgid "イベント・今日のお題"
 msgstr "이벤트 & 오늘의 주제"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedPrice}を決済しました。次回以降は月額{renewalPrice}です。"
+msgstr "플랜 변경이 완료되었습니다. {nextPassName}로 즉시 변경되었으며 이번에 {chargedPrice}가 결제되었습니다. 다음 갱신부터는 월 {renewalPrice}입니다."
+
 #: app/routes/($lang)._main.users.$user.collections/components/user-collection-list.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 msgid "コレクションはまだありません"
@@ -21019,6 +21051,10 @@ msgstr "프로필 공유"
 msgctxt "server-error"
 msgid "プランに加入中のため、ライト1日体験は使えません"
 msgstr "플랜을 구독 중이므로 'Lite 1일 체험'은 사용할 수 없습니다"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更が完了しました。{nextPassName}に変更しました。今回の即時請求はなく、次回以降は月額{renewalPrice}です。"
+msgstr "플랜 변경이 완료되었습니다. {nextPassName}로 변경되었습니다. 이번 즉시 청구는 없으며, 다음 갱신부터는 월 {renewalPrice}입니다."
 
 #: app/components/app/app-development-page.tsx
 msgid "このページは開発中です。"
@@ -23256,6 +23292,10 @@ msgstr "가입하기"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "描き込みが増える、基本のノイズ法"
 msgstr "디테일이 늘어나는 기본 노이즈 기법이에요."
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{unpaidPassName}（{unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。"
+msgstr "{unpaidPassName}({unpaidLocalPrice})의 갱신 결제가 이루어지지 않아 플랜이 일시 정지되었습니다."
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "キャラクターセリフ風"
@@ -28116,6 +28156,10 @@ msgstr "불러오지 못했어요"
 msgid "無料は1日10枚までです。プランなら、このまま続けて作れます。"
 msgstr "무료는 하루 10장까지예요. 플랜이면 지금 바로 계속 만들 수 있어요."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、年額 {renewalLocalPrice} で継続されます。"
+msgstr "다음 갱신일 {nextDateText} 이후부터는 연 {renewalLocalPrice}로 계속됩니다."
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}は依頼した人がキャンセルしました"
 msgstr "의뢰 {title}을(를) 의뢰자가 취소했어요"
@@ -29820,6 +29864,10 @@ msgstr "네. 로그인하면 매일 무료 코인 100개를 받아 하루에 이
 msgid "4周年前夜祭"
 msgstr "4주년 전야제"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "次回更新日 {nextDateText} 以降は、月額 {renewalLocalPrice} で継続されます。"
+msgstr "다음 갱신일 {nextDateText} 이후부터는 월 {renewalLocalPrice}로 계속됩니다."
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "R18のモザイクを外す"
 msgstr "R18 모자이크 해제"
@@ -30830,6 +30878,10 @@ msgstr "캐릭터 제거"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "Nano Banana 2・予約生成"
 msgstr "Nano Banana 2, 예약 생성"
+
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+msgid "100 枚 {coinLocalPrice} から。1,000 枚以上は 1 割おまけ"
+msgstr "100장 {coinLocalPrice}부터. 1,000장 이상은 10% 추가 증정"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り幅"
@@ -37448,6 +37500,11 @@ msgstr "댓글 신고하기"
 msgctxt "gacha-prize"
 msgid "星雲の流れるふちに、角の惑星と小さな白金の王冠"
 msgstr "성운이 흐르는 테두리에, 모서리의 행성과 작은 백금 왕관"
+
+#. placeholder {0}: Math.round(COIN_CAMPAIGN.rate * 100)
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（{coinPrice}〜・いま{0}%増量）"
+msgstr "코인만 구매({coinPrice}~·현재 {0}% 추가 증정)"
 
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
 msgid "「{query}」で画像を生成する"
@@ -46238,6 +46295,10 @@ msgstr "모델 목록"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家"
 msgstr "{style} AI 일러스트 작가"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "スタンダードに変更する（初月{standardFirstMonthLocalPrice}）"
+msgstr "Standard로 변경(첫 달 {standardFirstMonthLocalPrice})"
 
 #: app/utils/leave-survey.ts
 msgid "ときどき"

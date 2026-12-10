@@ -4,7 +4,10 @@ import { ImagesIcon, SparklesIcon, WandSparklesIcon } from "lucide-react"
 import { useContext } from "react"
 import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
-import { useApproxPriceText } from "~/hooks/use-approx-price-text"
+import {
+  useApproxPriceText,
+  useLocalPrice,
+} from "~/hooks/use-approx-price-text"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
@@ -24,6 +27,9 @@ export function HomeInternationalHero() {
   const authContext = useContext(AuthContext)
   const { t } = useLingui()
   const toApproxText = useApproxPriceText()
+  // 現地通貨だけで見せる国では円を出さない
+  const lp = useLocalPrice()
+  const fromPrice = lp.price(480)
   const locale = getPathLocale(pathname)
 
   if (locale === DEFAULT_LOCALE || authContext.isLoggedIn) {
@@ -101,7 +107,9 @@ export function HomeInternationalHero() {
         ))}
       </ul>
       <p className="mt-3 hidden text-muted-foreground text-xs md:block">
-        {t`クレジットカードは不要です。プランは月 480 円（${price}）から、最初の月は半額です。`}{" "}
+        {lp.isLocalOnly
+          ? t`クレジットカードは不要です。プランは月 ${fromPrice} から、最初の月は半額です。`
+          : t`クレジットカードは不要です。プランは月 480 円（${price}）から、最初の月は半額です。`}{" "}
         <Link to="/plus" className="underline underline-offset-2">
           {t`プランを見る`}
         </Link>

@@ -17,6 +17,10 @@ describe("toApproxCurrencyCode", () => {
     expect(toApproxCurrencyCode("GB")).toBe("GBP")
     expect(toApproxCurrencyCode("US")).toBe("USD")
     expect(toApproxCurrencyCode("TW")).toBe("TWD")
+    expect(toApproxCurrencyCode("AL")).toBe("ALL")
+    expect(toApproxCurrencyCode("BA")).toBe("BAM")
+    expect(toApproxCurrencyCode("SN")).toBe("XOF")
+    expect(toApproxCurrencyCode("PA")).toBe("USD")
   })
 
   test("日本・対象外・わからない国は米ドル", () => {
@@ -103,6 +107,9 @@ describe("isLocalPricingCountry", () => {
     expect(isLocalPricingCountry("kr")).toBe(true)
     expect(isLocalPricingCountry("US")).toBe(true)
     expect(isLocalPricingCountry("GB")).toBe(true)
+    expect(isLocalPricingCountry("AL")).toBe(true)
+    expect(isLocalPricingCountry("BA")).toBe(true)
+    expect(isLocalPricingCountry("SN")).toBe(true)
   })
 
   test("日本・対象外・わからない国は円のまま", () => {

@@ -24,6 +24,7 @@ export function HelpQuickFacts() {
   const toApproxText = useApproxPriceText()
   // 現地通貨だけで見せる国では円を出さない
   const lp = useLocalPrice()
+  const coinLocalPrice = lp.price(80)
   const isDefaultLocale = i18n.locale === DEFAULT_LOCALE
   const specs = PLAN_KEYS.map((plan) => getPlanSpec(plan))
   // 英語の文だけにあるドルの目安（日本語の文では空）
@@ -151,7 +152,9 @@ export function HelpQuickFacts() {
     },
     {
       label: tl`プレミアムコインの購入`,
-      value: tl`100 枚 80 円から。1,000 枚以上は 1 割おまけ${coinUsd}`,
+      value: lp.isLocalOnly
+        ? tl`100 枚 ${coinLocalPrice} から。1,000 枚以上は 1 割おまけ`
+        : tl`100 枚 80 円から。1,000 枚以上は 1 割おまけ${coinUsd}`,
     },
     {
       label: tl`推しの pt`,
