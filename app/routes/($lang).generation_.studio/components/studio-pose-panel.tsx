@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
 import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
@@ -7,6 +7,11 @@ import {
   isAdultDoll,
   toAdultDoll,
 } from "~/routes/($lang).generation_.studio/utils/studio-pair-poses"
+import {
+  applyStudioMotionFrame,
+  restoreStudioMotionOriginal,
+} from "~/routes/($lang).generation_.studio/utils/studio-motion-library-apply"
+import type { StudioMotionFrame } from "~/routes/($lang).generation_.studio/utils/studio-motion-library-data"
 import {
   appendStudioPromptTags,
   applyStudioLibraryPose,
@@ -27,6 +32,8 @@ type Props = {
     updater: (layer: StudioPersonLayer) => StudioPersonLayer,
     mergeKey?: string,
   ) => void
+  /** 履歴に残さずに変える（モーションのプレビュー）。無ければモーションのタブを出さない */
+  onPreview?: (updater: (layer: StudioPersonLayer) => StudioPersonLayer) => void
   onApplyPair: (
     presetId: string,
     options?: { swap?: boolean; keepFirst?: boolean },
@@ -45,6 +52,42 @@ export function StudioPosePanel(props: Props) {
   const [poseId, setPoseId] = useState<string | null>(null)
   const pairId = props.pair?.id ?? null
   const isPairSwapped = props.pair?.isSwapped ?? false
+
+  // モーションのプレビュー: 始める前の人物を覚えておき、コマはいつもそこから当てる
+  const motionOriginal = useRef<StudioPersonLayer | null>(null)
+  const latest = useRef(props)
+  latest.current = props
+  const previewMotion = (frame: StudioMotionFrame | null) => {
+    const onPreview = latest.current.onPreview
+    if (onPreview === undefined) return
+    if (frame === null) {
+      const original = motionOriginal.current
+      motionOriginal.current = null
+      if (original !== null)
+        onPreview((current) => restoreStudioMotionOriginal(original, current))
+      return
+    }
+    if (motionOriginal.current === null)
+      motionOriginal.current = latest.current.layer
+    const original = motionOriginal.current
+    onPreview((current) => applyStudioMotionFrame(original, current, frame))
+  }
+  const commitMotion = (frame: StudioMotionFrame) => {
+    const original = motionOriginal.current ?? latest.current.layer
+    motionOriginal.current = null
+    // 元に戻してから 1 回だけ記録する（元に戻すとプレビュー前のポーズになる）
+    latest.current.onPreview?.((current) =>
+      restoreStudioMotionOriginal(original, current),
+    )
+    setPoseId(null)
+    props.onClearPair()
+    props.onChange((current) => {
+      const posed = applyStudioMotionFrame(original, current, frame)
+      return frame.isSeated ? snapSeatedPerson(posed, props.objects) : posed
+    })
+  }
+  // 人物を切り替えた・パネルを閉じたときは元に戻す
+  useEffect(() => () => previewMotion(null), [])
   return (
     <div className="flex flex-col gap-3" data-testid="studio-pose-panel">
       <div className="flex flex-wrap items-center gap-1.5">
@@ -121,6 +164,8 @@ export function StudioPosePanel(props: Props) {
               : posed
           })
         }}
+        onPreviewMotionFrame={props.onPreview ? previewMotion : undefined}
+        onCommitMotionFrame={props.onPreview ? commitMotion : undefined}
         onAddPoseTags={(tags) =>
           props.onChange((current) => ({
             ...current,

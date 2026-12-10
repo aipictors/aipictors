@@ -150,6 +150,8 @@ export type StudioEngineCallbacks = {
     layerId: string,
     joint: PoseJoint,
     delta: { pitch: number; roll: number },
+    /** 1 回のドラッグの印（手首・足首で 2 つの関節を曲げても、履歴は 1 回分にまとめる） */
+    dragKey?: string,
   ) => void
   /** 読み込み中の数が変わった */
   onLoadingChange: (count: number) => void
@@ -1993,6 +1995,7 @@ export const createStudioEngine = (
 
   const raycaster = new Raycaster()
   const pointers = new Map<number, { x: number; y: number }>()
+  let bendSerial = 0
   let drag:
     | {
         kind: "orbit"
@@ -2025,6 +2028,8 @@ export const createStudioEngine = (
         y: number
         /** 手首・足首をつかんだとき: 肩（もも）と肘（ひざ）を順に曲げる */
         chain?: EditHandle["chain"]
+        /** 1 回のドラッグの印（履歴をまとめる鍵） */
+        serial: number
         startX: number
         startY: number
         moved: boolean
@@ -2374,6 +2379,7 @@ export const createStudioEngine = (
         callbacks.onSelectJoint(picked.id, picked.joint)
         drag = {
           kind: "bend",
+          serial: ++bendSerial,
           id: picked.id,
           joint: picked.joint,
           x: event.clientX,
@@ -2394,6 +2400,7 @@ export const createStudioEngine = (
       if (handle !== null) {
         drag = {
           kind: "bend",
+          serial: ++bendSerial,
           id: handle.id,
           joint: handle.handle.joint,
           chain: handle.handle.chain,
@@ -2546,7 +2553,12 @@ export const createStudioEngine = (
           step.tip,
         )
         if (delta.pitch !== 0 || delta.roll !== 0) {
-          callbacks.onRotateJoint(entry.layer.id, step.joint, delta)
+          callbacks.onRotateJoint(
+            entry.layer.id,
+            step.joint,
+            delta,
+            `drag${drag.serial}`,
+          )
         }
       }
       drag = { ...drag, x: event.clientX, y: event.clientY, moved: true }

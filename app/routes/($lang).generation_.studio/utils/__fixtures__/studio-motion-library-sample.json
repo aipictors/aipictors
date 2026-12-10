@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "fps": 15,
+  "sources": [
+    {
+      "name": "CMU Graphics Lab Motion Capture Database",
+      "url": "http://mocap.cs.cmu.edu/",
+      "license": "Free to use",
+      "licenseUrl": "http://mocap.cs.cmu.edu/faqs.php",
+      "credit": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+    },
+    {
+      "name": "100STYLE",
+      "url": "https://www.ianxmason.com/100style/",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Ian Mason, Sebastian Starke, Taku Komura (2022)"
+    }
+  ],
+  "categories": [
+    { "id": "walk", "ja": "歩く", "en": "Walk", "count": 2 },
+    { "id": "jump", "ja": "ジャンプ", "en": "Jump", "count": 1 },
+    { "id": "dance", "ja": "ダンス", "en": "Dance", "count": 2 },
+    { "id": "gesture", "ja": "身ぶり", "en": "Gesture", "count": 1 }
+  ],
+  "clips": [
+    { "id": "walk/0", "cat": "walk", "ja": "ふつうに歩く", "en": "Walk normally", "tags": ["walking"], "frames": 30, "file": "clips/walk-0.test.bin", "bytes": 1088, "source": "CMU Graphics Lab Motion Capture Database" },
+    { "id": "walk/1", "cat": "walk", "ja": "元気に歩く", "en": "Walk happily", "tags": ["walking", "happy"], "frames": 30, "file": "clips/walk-1.test.bin", "bytes": 1088, "source": "100STYLE" },
+    { "id": "jump/0", "cat": "jump", "ja": "その場でジャンプ", "en": "Jump in place", "tags": ["jumping", "arms_up"], "frames": 20, "file": "clips/jump-0.test.bin", "bytes": 728, "source": "CMU Graphics Lab Motion Capture Database" },
+    { "id": "dance/0", "cat": "dance", "ja": "ステップ", "en": "Step dance", "tags": ["dancing"], "frames": 45, "file": "clips/dance-0.test.bin", "bytes": 1628, "source": "CMU Graphics Lab Motion Capture Database" },
+    { "id": "dance/1", "cat": "dance", "ja": "回る", "en": "Spin", "tags": ["dancing", "spinning"], "frames": 30, "file": "clips/dance-1.test.bin", "bytes": 1088, "source": "CMU Graphics Lab Motion Capture Database" },
+    { "id": "gesture/0", "cat": "gesture", "ja": "手を振る", "en": "Wave hand", "tags": ["waving"], "frames": 10, "file": "clips/gesture-0.test.bin", "bytes": 368, "source": "CMU Graphics Lab Motion Capture Database" }
+  ]
+}

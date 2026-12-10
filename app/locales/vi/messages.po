@@ -371,6 +371,10 @@ msgstr "Trang web đăng & tạo hình minh họa AI, hình ảnh AI"
 msgid "Other"
 msgstr "Khác"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションを読み込めませんでした。時間をおいて開き直してください"
+msgstr ""
+
 #. placeholder {0}: data.q
 #. placeholder {1}: data.totalCount
 #: app/routes/($lang)._main.releases._index/route.tsx
@@ -2258,6 +2262,10 @@ msgstr "Để tham gia, hãy thêm thẻ “!和気あいAIハロウィン企画
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "Mua khung ảnh đại diện hoặc quay gacha khung giới hạn"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "前のコマ"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgctxt "meta"
 msgid "Aipictors 4周年記念祭"
@@ -3131,6 +3139,7 @@ msgstr "Hạn của vé"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-rating-select.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -3675,6 +3684,7 @@ msgid "ぴくたーちゃんの 3D モデルも用意しています。個人・
 msgstr "Chúng tôi cũng có mô hình 3D của Pictor-chan. Bạn có thể sử dụng miễn phí cho mục đích cá nhân, doanh nghiệp và thương mại."
 
 #: app/components/model-library/model-library.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -4522,6 +4532,10 @@ msgstr "Chưa có phần thưởng nào"
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "壁ドン"
 msgstr "Dồn vào tường"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "このコマで決める"
+msgstr ""
 
 #: app/routes/($lang)._main.contributors/components/contributors-view.tsx
 msgid "AipictorsのContributors一覧ページです！"
@@ -10594,6 +10608,11 @@ msgstr "Có dùng được trên điện thoại không?"
 msgid "推しランキング・貢献度ランキングとは"
 msgstr "Bảng xếp hạng ủng hộ và đóng góp là gì?"
 
+#. placeholder {0}: clips.length - limit
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "もっと見る（残り {0} 件）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "Aipictors+ でできること"
 msgstr "Bạn có thể làm gì với Aipictors+"
@@ -15377,6 +15396,12 @@ msgstr "Uốn cong"
 msgid "この度はAipictorsをご利用いただき、誠にありがとうございます。"
 msgstr "Cảm ơn bạn đã sử dụng Aipictors."
 
+#. placeholder {0}: item.frames
+#. placeholder {1}: seconds(item.frames)
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "{0} コマ・{1} 秒"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "Quảng bá tác phẩm này"
@@ -17645,6 +17670,10 @@ msgstr "Xóa"
 msgid "フリーコインかプレミアムコインのどちらか一方で支払われます（混ぜて支払うことはできません）。フリーコインの分はフリーコインで受け取ります。"
 msgstr "Chỉ có thể thanh toán bằng xu miễn phí hoặc xu premium (không thể kết hợp cả hai). Phần thanh toán bằng xu miễn phí sẽ nhận lại dưới dạng xu miễn phí."
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションを探す（例: 歩く、jump、ダンス）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "コインはどういう仕組みですか？"
 msgstr "Xu hoạt động như thế nào?"
@@ -19324,6 +19353,10 @@ msgstr "Hoa hướng dương nở trên vòng lá"
 msgctxt "prompt-keyword"
 msgid "公園"
 msgstr "Công viên"
+
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションキャプチャの動きから、好きなコマをポーズとして選べます。決めたあとも部位を曲げて直せます"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "生成履歴に保存され、ダウンロードしたり、そのまま Aipictors に作品として投稿したりできます。同じ設定を復元して作り直すこともできます。"
@@ -21229,6 +21262,10 @@ msgctxt "gacha-prize"
 msgid "かぼちゃのランタンと、輪をめぐる小さなおばけ"
 msgstr "Đèn bí ngô và con ma nhỏ bay quanh vòng"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "コマ"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "本サイトについて"
 msgstr "Về trang web này"
@@ -21755,6 +21792,10 @@ msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "Bong bóng xà phòng bay quanh vòng pastel"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "次のコマ"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
 msgstr "Phân loại được đặt bởi ban quản trị"
@@ -21909,6 +21950,7 @@ msgstr "Sự kiện đã kết thúc"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "読み込み中…"
 msgstr "Đang tải…"
@@ -23898,6 +23940,10 @@ msgstr "Đặt lại tư thế đứng"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "実績から外しました"
 msgstr "Đã gỡ khỏi thành tích"
+
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "モーション"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -26911,6 +26957,7 @@ msgstr "Sticker của {0}"
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
@@ -28566,6 +28613,7 @@ msgid "参加お題"
 msgstr "Chủ đề tham gia"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "出典"
 msgstr "Nguồn"
@@ -30383,6 +30431,7 @@ msgstr "Làng tuyết"
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "Tạm dừng"
 
@@ -36110,6 +36159,11 @@ msgstr "Đã bị trừ xu nhưng không hiện ảnh"
 msgid "サポート"
 msgstr "Hỗ trợ"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+#: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
+msgid "モーションを読み込み中…"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "加入中"
 msgstr "Gói hiện tại"
@@ -37845,6 +37899,10 @@ msgstr "Nhân vật"
 msgid "このシーンを開いて、ポーズの忠実さは「とても忠実」のまま、絵の出方（Seed）を変えて生成します。{0}コインかかります"
 msgstr "Mở cảnh này để tạo với độ trung thực của tư thế là \"Rất trung thực\" nhưng thay đổi Seed. Tốn {0} xu"
 
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "モーションのカテゴリ"
+msgstr ""
+
 #. placeholder {0}: summary.suggested
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "おすすめ: {0}枚にモザイク"
@@ -38431,6 +38489,7 @@ msgstr "Lưu trang bán hàng FANZA thất bại. Tác phẩm đã được lưu
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "見つかりませんでした"
@@ -38534,6 +38593,12 @@ msgstr "Những người bạn đầu tiên"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "移動・回転"
 msgstr "Di chuyển/Xoay"
+
+#. placeholder {0}: frameIndex + 1
+#. placeholder {1}: clip.frameCount
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "コマ {0} / {1}"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "毎日{dailyFreeCoins}フリーコイン（1日{dailyImages}枚まで）"
@@ -39467,9 +39532,11 @@ msgstr "Đang suy nghĩ"
 msgid "戻す（Ctrl+Z）"
 msgstr "Hoàn tác (Ctrl+Z)"
 
+#. placeholder {0}: clips.length
 #. placeholder {0}: items.length
 #. placeholder {0}: results.length
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 msgid "{0} 件"
 msgstr "{0} mục"
@@ -42164,9 +42231,9 @@ msgstr "Không thể dùng ảnh này. Hãy thử ảnh khác."
 msgid "口座や本人確認の情報は、世界中のネットショップで使われている送金サービス Stripe が管理します。Aipictors は口座番号を保存しません。"
 msgstr "Thông tin tài khoản và xác minh danh tính của bạn sẽ do Stripe, dịch vụ thanh toán được dùng tại các cửa hàng trực tuyến trên toàn thế giới, quản lý. Aipictors không lưu trữ số tài khoản của bạn."
 
-#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
-#~ msgid "再生"
-#~ msgstr "Phát"
+#: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
+msgid "再生"
+msgstr "Phát"
 
 #: app/components/verification-dialog.tsx
 msgid "毎日無料10枚生成が解放されました。"

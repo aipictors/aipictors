@@ -862,7 +862,7 @@ function StudioWorkspace() {
             )
             if (isEnd) setHistory((current) => sealHistory(current))
           },
-          onRotateJoint: (id, rotatedJoint, delta) => {
+          onRotateJoint: (id, rotatedJoint, delta, dragKey) => {
             update(
               (current) =>
                 updateLayer(current, id, (layer) => {
@@ -883,7 +883,7 @@ function StudioWorkspace() {
                     ),
                   }
                 }),
-              { mergeKey: `bend:${id}:${rotatedJoint}` },
+              { mergeKey: `bend:${id}:${dragKey ?? rotatedJoint}` },
             )
           },
           onLoadingChange: setLoadingCount,
@@ -3107,6 +3107,15 @@ function StudioWorkspace() {
             selected.id,
             (layer) => (layer.kind === "person" ? updater(layer) : layer),
             mergeKey,
+          )
+        }
+        onPreview={(updater) =>
+          update(
+            (current) =>
+              updateLayer(current, selected.id, (layer) =>
+                layer.kind === "person" ? updater(layer) : layer,
+              ),
+            { isTransient: true },
           )
         }
         onApplyPair={applyPair}
