@@ -298,7 +298,7 @@ function UserNavigationMenuContent(props: Props) {
               {t({ message: "フリーコイン", context: "Free Coins" })}
             </span>
             <span className="shrink-0 font-bold text-base tabular-nums">
-              {freeCoinBalance ?? "-"}
+              {freeCoinBalance?.toLocaleString() ?? "-"}
             </span>
           </div>
           <div className="flex items-center gap-2.5">
@@ -307,7 +307,7 @@ function UserNavigationMenuContent(props: Props) {
               {t({ message: "プレミアムコイン", context: "Premium Coins" })}
             </span>
             <span className="shrink-0 font-bold text-base tabular-nums">
-              {premiumCoinBalance ?? "-"}
+              {premiumCoinBalance?.toLocaleString() ?? "-"}
             </span>
           </div>
         </Link>
