@@ -9,16 +9,16 @@ export const GUIDE_TEXT_VI: GuideLocaleText = {
   },
   "articles": {
     "features": {
-      "title": "Hướng dẫn sử dụng Aipictors: Công cụ tạo ảnh AI miễn phí",
-      "description": "Khám phá Aipictors: tạo 10 ảnh AI miễn phí mỗi ngày, studio 3D, huấn luyện LoRA, video AI có âm thanh và cộng đồng nghệ thuật AI.",
+      "title": "Tính năng và bảng giá Aipictors: Công cụ vẽ tranh AI miễn phí",
+      "description": "Khám phá Aipictors: 10 ảnh AI miễn phí mỗi ngày, studio 3D với 8.000+ tư thế, AI Composition, huấn luyện LoRA, video AI và cộng đồng nghệ thuật.",
       "summaryTitle": "Tính năng và bảng giá Aipictors",
       "summaryDescription": "Tạo ảnh miễn phí, studio 3D, huấn luyện LoRA, video AI, cộng đồng và chi tiết các gói dịch vụ.",
-      "coverAlt": "Minh họa AI vẽ một người phụ nữ làm việc tại bàn với màn hình hiển thị tác phẩm nghệ thuật, một mô hình người gỗ và bảng vẽ điện tử",
+      "coverAlt": "Minh họa AI về một người phụ nữ làm việc tại bàn với màn hình hiển thị tác phẩm nghệ thuật, ma-nơ-canh vẽ gỗ và bảng vẽ điện tử",
       "updatedAt": "2026-12-10",
       "blocks": [
         {
           "type": "p",
-          "text": "Aipictors là nền tảng cho phép bạn tạo ảnh, video bằng AI và đăng tải tác phẩm của mình. Vì chạy trực tiếp trên trình duyệt, bạn không cần cài đặt phần mềm hay sở hữu máy tính cấu hình mạnh. Hướng dẫn này sẽ giới thiệu các tính năng hiện có kèm hình ảnh minh họa và chi tiết bảng giá các gói dịch vụ."
+          "text": "Aipictors là nền tảng cho phép bạn tạo ảnh và video bằng AI rồi đăng tải thành tác phẩm. Vì chạy trực tiếp trên trình duyệt, bạn không cần cài đặt phần mềm hay sở hữu máy tính cấu hình mạnh. Hướng dẫn này sẽ giới thiệu các tính năng hiện có kèm ảnh chụp màn hình và bảng giá các gói dịch vụ."
         },
         {
           "type": "h2",
@@ -30,82 +30,101 @@ export const GUIDE_TEXT_VI: GuideLocaleText = {
           "alt": "Trình tạo ảnh Aipictors: một ô nhập văn bản duy nhất để bạn mô tả bức tranh và nhấn Tạo",
           "title": "10 ảnh miễn phí mỗi ngày, dùng được cả trên điện thoại",
           "badge": "Free",
-          "text": "Đăng nhập để tạo tối đa 10 ảnh miễn phí mỗi ngày. Bạn có thể bắt đầu bằng cách mô tả bức tranh trong một câu, tính năng này hoạt động tương tự trên trình duyệt điện thoại.",
+          "text": "Đăng nhập để tạo tối đa 10 ảnh miễn phí mỗi ngày. Bạn có thể bắt đầu bằng cách mô tả bức tranh bằng một câu đơn giản, tính năng này hoạt động tương tự trên trình duyệt điện thoại.",
           "to": "/generation",
           "linkLabel": "Mở trình tạo ảnh"
         },
         {
           "type": "feature",
           "image": "ft-models-en",
-          "alt": "Chọn model trong trình tạo ảnh: các model minh họa, bán thực tế, thực tế và phong cảnh kèm mẫu phong cách",
+          "alt": "Chọn model trong trình tạo: các model minh họa, bán thực, thực và phong cảnh với các mẫu phong cách",
           "title": "Nhiều model, cùng với LoRA và ControlNet",
           "badge": "Free",
-          "text": "Lựa chọn từ nhiều model, từ phong cách anime đến ảnh thực tế, bao gồm SDXL, Illustrious, Pony và SD1.5. Thêm LoRA để tạo phong cách hoặc nhân vật, hoặc sử dụng ControlNet để tạo ảnh từ tư thế hoặc nét vẽ.",
+          "text": "Lựa chọn từ nhiều model, từ phong cách anime đến ảnh thực tế, bao gồm SDXL, Illustrious, Pony, SD1.5 và Z-Image Turbo mới. Thêm LoRA để tạo phong cách hoặc nhân vật, hoặc dùng ControlNet để tạo ảnh từ tư thế hoặc nét vẽ. Danh sách LoRA chỉ hiển thị những cái tương thích với model bạn đã chọn, giúp tránh việc thêm LoRA không có tác dụng.",
           "to": "/models",
-          "linkLabel": "Duyệt các model"
+          "linkLabel": "Duyệt model"
         },
         {
           "type": "h2",
-          "text": "Thiết lập bố cục và tạo model riêng"
+          "text": "Thiết lập bố cục và tạo model của riêng bạn"
         },
         {
           "type": "feature",
           "image": "ft-studio-en",
-          "alt": "Studio 3D: mô hình người gỗ đặt trong bối cảnh lớp học với các công cụ di chuyển và xoay",
+          "alt": "Studio 3D: ma-nơ-canh vẽ được đặt trong cảnh lớp học với các nút điều khiển di chuyển và xoay",
           "title": "Tạo ảnh từ bố cục 3D",
-          "text": "Đặt mô hình người gỗ, thiết lập tư thế và góc máy, sau đó chuyển bố cục đó thành hình ảnh. Bạn cũng có thể thêm bối cảnh và đạo cụ để tùy chỉnh vị trí và góc độ khó mô tả bằng lời.",
+          "text": "Đặt ma-nơ-canh, chỉnh tư thế và góc máy, sau đó chuyển bố cục đó thành ảnh. Bạn cũng có thể thêm cảnh và đạo cụ để thiết lập vị trí và góc độ khó mô tả bằng lời.",
           "to": "/generation/studio",
           "linkLabel": "Mở studio 3D"
         },
         {
+          "type": "list",
+          "items": [
+            "AI Composition (mới từ tháng 12/2026): mô tả cảnh bằng một câu, AI sẽ tự đặt nhân vật, tư thế, nội thất, đạo cụ, hậu cảnh và góc máy cho bạn. Mọi thứ đều có thể chỉnh sửa sau đó. Mỗi lần sử dụng tốn 3 coins, với giới hạn hàng ngày tăng theo gói dịch vụ của bạn.",
+            "Thư viện 8.014 tư thế chia làm 12 danh mục, cùng 900 clip chuyển động cho phép bạn tua từng khung hình để chọn tư thế (tính đến tháng 12/2026).",
+            "724 đạo cụ và vật phẩm để đặt vào cảnh, từ bàn học, ghế văn phòng, giường đến ô, hoa anh đào, máy bán hàng tự động, xe đạp và động vật (tính đến tháng 12/2026).",
+            "Hip IK, 52 hình dạng bàn tay, sao chép và phản chiếu tư thế, cùng bảng tham chiếu ảnh để vẽ theo tư thế từ ảnh mẫu."
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "ft-studio-en",
+          "alt": "Studio 3D với ma-nơ-canh đã được tạo tư thế, dùng để duyệt thư viện tham chiếu tư thế",
+          "title": "Thư viện tư thế miễn phí",
+          "badge": "Free",
+          "text": "Duyệt toàn bộ 8.014 tư thế theo danh mục hoặc tìm kiếm bằng từ khóa, không cần đăng nhập. Mở bất kỳ tư thế nào trong studio 3D để dùng cho việc tạo ảnh hoặc làm tài liệu tham khảo vẽ.",
+          "to": "/generation/poses",
+          "linkLabel": "Duyệt tư thế"
+        },
+        {
           "type": "feature",
           "image": "ft-train-en",
-          "alt": "Trang Huấn luyện LoRA: sơ đồ minh họa cách tạo LoRA nhân vật từ một vài hình ảnh",
+          "alt": "Trang Huấn luyện LoRA: sơ đồ hiển thị LoRA nhân vật được tạo từ vài tấm ảnh",
           "title": "Huấn luyện LoRA của riêng bạn",
-          "badge": "Lite trở lên",
-          "text": "Tạo LoRA từ hình ảnh tác phẩm hoặc nhân vật gốc của bạn và sử dụng ngay để tạo ảnh. Các gói dịch vụ bao gồm 1 đến 2 lần huấn luyện miễn phí mỗi tháng; sau đó, mỗi lần huấn luyện tốn 450 coins.",
+          "badge": "Lite and up",
+          "text": "Tạo LoRA từ ảnh tác phẩm hoặc nhân vật gốc của bạn và sử dụng ngay để tạo ảnh. Các gói dịch vụ bao gồm 1 đến 2 lần huấn luyện miễn phí mỗi tháng; sau đó, mỗi lần huấn luyện tốn 450 coins.",
           "to": "/models/train",
           "linkLabel": "Về huấn luyện LoRA"
         },
         {
           "type": "feature",
           "image": "ft-upload-en",
-          "alt": "Trang Tải lên model: các quy tắc tải lên và nút Thêm từ URL",
+          "alt": "Trang Tải lên model: quy tắc tải lên và nút Thêm từ URL",
           "title": "Tải lên và chia sẻ LoRA và checkpoint",
-          "text": "Tải lên các model bạn đã tạo hoặc các model cho phép chia sẻ lại để mọi người cùng sử dụng trong trình tạo ảnh Aipictors. Các model trên Civitai có thể được nhập chỉ bằng cách dán URL trang web.",
+          "text": "Tải lên các model bạn tạo hoặc các model cho phép phân phối lại để mọi người cùng sử dụng trong trình tạo Aipictors. Các model trên Civitai có thể được nhập chỉ bằng cách dán URL trang. Model nền (SDXL, Illustrious, Pony, SD1.5, Z-Image và nhiều hơn nữa) được tự động nhận diện từ file, vì vậy LoRA của Z-Image có thể dùng ngay với Z-Image Turbo.",
           "to": "/models/upload",
           "linkLabel": "Tải lên model"
         },
         {
           "type": "h2",
-          "text": "Các công cụ tiện ích trong trình tạo ảnh"
+          "text": "Các công cụ tiện ích trong trình tạo"
         },
         {
           "type": "feature",
           "image": "ft-keywords-en",
           "alt": "Hộp thoại Chọn từ từ khóa với các bộ từ khóa có sẵn và danh mục như kiểu tóc và biểu cảm",
           "title": "Chọn từ khóa, tạo ảnh từ ảnh, xóa nền",
-          "text": "Không cần viết prompt từ đầu: xây dựng prompt bằng cách chọn các từ khóa (Danbooru tags) như kiểu tóc và biểu cảm. Bạn cũng có thể xóa nền ảnh đã tạo để sử dụng như một hình cắt.",
+          "text": "Không cần viết prompt từ đầu: xây dựng prompt bằng cách chọn các từ khóa (tag Danbooru) như kiểu tóc và biểu cảm. Bạn cũng có thể xóa nền của ảnh đã tạo để sử dụng như một hình cắt.",
           "to": "/generation",
           "linkLabel": "Mở trình tạo ảnh"
         },
         {
           "type": "list",
           "items": [
-            "Image to image (img2img) và vẽ lại phần bạn muốn chỉnh sửa: Lite trở lên",
+            "Image to image (img2img) và vẽ lại phần bạn muốn sửa: Lite and up",
             "Tạo ảnh thời gian thực cập nhật hình ảnh khi bạn vẽ",
-            "Tạo ảnh theo lịch trình cho các đợt tạo tại thời điểm đã định và chế độ nhanh để giảm thời gian chờ: Standard trở lên"
+            "Tạo ảnh theo lịch trình cho các lô ảnh vào thời gian cố định, và chế độ nhanh để chờ đợi ngắn hơn: Standard and up"
           ]
         },
         {
           "type": "h2",
-          "text": "Công cụ tạo video AI"
+          "text": "Trình tạo video AI"
         },
         {
           "type": "feature",
           "image": "ft-video-en",
-          "alt": "Trang tạo video AI liệt kê các tính năng image to video, text to video, 5, 10 và 15 giây và hơn thế nữa",
-          "title": "Video có âm thanh từ hình ảnh hoặc văn bản",
+          "alt": "Trang tạo video AI liệt kê image to video, text to video, 5, 10 và 15 giây và nhiều hơn nữa",
+          "title": "Video có âm thanh từ ảnh hoặc văn bản",
           "text": "Tạo chuyển động cho ảnh bạn đã tạo hoặc tác phẩm bạn đã đăng, hoặc làm video chỉ từ văn bản. Video có độ dài 5, 10 hoặc 15 giây, độ phân giải 720p hoặc 1080p và bao gồm âm thanh. Các gói dịch vụ đi kèm hạn mức miễn phí hàng tháng.",
           "to": "/video-generation",
           "linkLabel": "Mở trình tạo video"
@@ -117,19 +136,19 @@ export const GUIDE_TEXT_VI: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-rankings-en",
-          "alt": "Trang Xếp hạng với ba tác phẩm hàng đầu mỗi ngày được hiển thị kèm vương miện",
+          "alt": "Trang Xếp hạng hiển thị ba tác phẩm hàng đầu mỗi ngày với biểu tượng vương miện",
           "title": "Hơn 700.000 tác phẩm và một cộng đồng",
           "badge": "Free",
-          "text": "Hơn 700.000 tác phẩm đã được đăng tải. Sử dụng prompt và cài đặt của bất kỳ tác phẩm nào bạn thích để tạo tác phẩm của riêng mình, và giúp tác phẩm của bạn được chú ý thông qua Chủ đề hôm nay, xếp hạng và sự kiện.",
+          "text": "Hơn 700.000 tác phẩm đã được đăng tải. Sử dụng prompt và cài đặt của bất kỳ tác phẩm nào bạn thích để tạo tác phẩm của riêng mình, và giúp tác phẩm của bạn được chú ý thông qua các chủ đề hôm nay, bảng xếp hạng và sự kiện.",
           "to": "/rankings",
-          "linkLabel": "Xem xếp hạng"
+          "linkLabel": "Xem bảng xếp hạng"
         },
         {
           "type": "list",
           "items": [
-            "Yêu cầu trả phí: đặt hàng tác phẩm từ những người sáng tạo bạn yêu thích",
-            "Support coins: ủng hộ những người sáng tạo yêu thích của bạn bằng coins",
-            "Tự động dịch bình luận: trò chuyện với mọi người trên khắp thế giới bằng ngôn ngữ của riêng bạn",
+            "Yêu cầu trả phí: đặt hàng tác phẩm từ các creator bạn yêu thích",
+            "Support coins: ủng hộ các creator yêu thích bằng coins",
+            "Dịch bình luận tự động: trò chuyện với mọi người trên thế giới bằng ngôn ngữ của riêng bạn",
             "Ứng dụng iOS và Android để duyệt và đăng tác phẩm"
           ]
         },
@@ -139,7 +158,7 @@ export const GUIDE_TEXT_VI: GuideLocaleText = {
         },
         {
           "type": "p",
-          "text": "Hầu hết các tính năng trên đều miễn phí. Gói trả phí (Aipictors+) cung cấp nhiều ảnh hơn cho mỗi lần tạo và mỗi ngày, đồng thời bổ sung tính năng image to image, huấn luyện LoRA, không quảng cáo và nhiều hơn nữa. Bạn có thể hủy bất cứ lúc nào."
+          "text": "Hầu hết các tính năng trên đều miễn phí. Gói trả phí (Aipictors+) cung cấp nhiều ảnh hơn cho mỗi lần tạo và mỗi ngày, đồng thời bổ sung image to image, huấn luyện LoRA, không quảng cáo và hơn thế nữa. Bạn có thể hủy bất cứ lúc nào."
         },
         {
           "type": "plans"

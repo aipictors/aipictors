@@ -9,16 +9,16 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
   },
   "articles": {
     "features": {
-      "title": "Aipictors: Guida all'uso e piani del generatore IA",
-      "description": "Scopri Aipictors: 10 immagini IA gratis al giorno, studio 3D, training LoRA, video IA e community. Guida completa alle funzioni e ai piani.",
-      "summaryTitle": "Guida alle funzioni e ai piani di Aipictors",
+      "title": "Aipictors: Guida alle Funzioni e Piani del Generatore IA",
+      "description": "Scopri Aipictors: 10 immagini IA gratis al giorno, studio 3D con 8.000 pose, training LoRA, video IA e community. Guida completa.",
+      "summaryTitle": "Funzioni e Piani di Aipictors",
       "summaryDescription": "Generazione immagini gratis, studio 3D, training LoRA, video IA, community e dettagli sui piani di abbonamento.",
-      "coverAlt": "Illustrazione generata da IA di una donna che lavora a una scrivania con un monitor che mostra opere d'arte, un manichino da disegno in legno e una tavoletta grafica",
+      "coverAlt": "Illustrazione generata da IA di una donna che lavora a una scrivania con un monitor che mostra un'opera d'arte, un manichino in legno e una tavoletta grafica",
       "updatedAt": "2026-12-10",
       "blocks": [
         {
           "type": "p",
-          "text": "Aipictors è una piattaforma dove puoi creare immagini e video con l'IA e pubblicarli come opere. Funziona direttamente dal browser, quindi non c'è nulla da installare e non serve un PC potente. Questa guida illustra le funzioni disponibili oggi, con screenshot, e si conclude con i dettagli sui piani di abbonamento."
+          "text": "Aipictors è una piattaforma dove puoi creare immagini e video con l'IA e pubblicarli come opere. Funziona direttamente nel browser, quindi non c'è nulla da installare e non serve un PC potente. Questa guida illustra le funzioni disponibili oggi, con screenshot, e si conclude con i prezzi di ogni piano."
         },
         {
           "type": "h2",
@@ -27,7 +27,7 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-generation-en",
-          "alt": "Il generatore di Aipictors: una singola casella di testo dove descrivi l'immagine e premi Genera",
+          "alt": "Il generatore Aipictors: una singola casella di testo dove descrivi l'immagine e premi Genera",
           "title": "10 immagini gratis ogni giorno, anche da smartphone",
           "badge": "Free",
           "text": "Accedi per generare fino a 10 immagini al giorno gratuitamente. Puoi iniziare descrivendo semplicemente l'immagine in una frase; funziona allo stesso modo dal browser del tuo telefono.",
@@ -40,7 +40,7 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
           "alt": "Selezione del modello nel generatore: modelli per illustrazione, semi-realistico, realistico e sfondi con esempi di stile",
           "title": "Molti modelli, oltre a LoRA e ControlNet",
           "badge": "Free",
-          "text": "Scegli tra numerosi modelli, dagli stili anime a quelli fotorealistici, inclusi SDXL, Illustrious, Pony e SD1.5. Aggiungi un LoRA per uno stile o un personaggio, oppure usa ControlNet per generare partendo da una posa o un disegno al tratto.",
+          "text": "Scegli tra numerosi modelli, dagli stili anime a quelli fotorealistici, inclusi SDXL, Illustrious, Pony, SD1.5 e il più recente Z-Image Turbo. Aggiungi un LoRA per uno stile o un personaggio, oppure usa ControlNet per generare partendo da una posa o da un disegno al tratto. L'elenco dei LoRA mostra solo quelli compatibili con il modello selezionato, così non ne aggiungerai uno che non ha effetto.",
           "to": "/models",
           "linkLabel": "Sfoglia i modelli"
         },
@@ -51,28 +51,47 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-studio-en",
-          "alt": "Lo studio 3D: un manichino da disegno posizionato in un'aula con controlli per muovere e ruotare",
+          "alt": "Lo studio 3D: un manichino posizionato in una scena scolastica con controlli per spostamento e rotazione",
           "title": "Genera da una composizione 3D",
-          "text": "Posiziona un manichino da disegno, imposta la posa e l'angolazione della telecamera, e trasforma la composizione in un'immagine. Puoi anche aggiungere scenari e oggetti, così da definire posizioni e angolazioni difficili da descrivere a parole.",
+          "text": "Posiziona un manichino, imposta la posa e l'angolazione della telecamera, e trasforma quella composizione in un'immagine. Puoi anche aggiungere scene e oggetti, così da definire posizioni e angolazioni difficili da descrivere a parole.",
           "to": "/generation/studio",
           "linkLabel": "Apri lo studio 3D"
         },
         {
+          "type": "list",
+          "items": [
+            "AI Composition (novità di dicembre 2026): descrivi una scena in una frase e l'IA posizionerà personaggi, pose, mobili, oggetti, sfondo e telecamera per te. Tutto rimane modificabile in seguito. Ogni utilizzo costa 3 monete, con un limite giornaliero che aumenta in base al tuo piano.",
+            "Una libreria di 8.014 pose suddivise in 12 categorie, più 900 clip di movimento che puoi scorrere fotogramma per fotogramma per scegliere una posa (dati aggiornati a dicembre 2026).",
+            "724 oggetti e scenografie da inserire nella scena, da banchi scolastici, sedie da ufficio e letti a ombrelli, ciliegi, distributori automatici, biciclette e animali (dati aggiornati a dicembre 2026).",
+            "Hip IK, 52 forme della mano, copia e specchiatura delle pose, e una bacheca di immagini di riferimento per ricalcare una posa da una foto."
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "ft-studio-en",
+          "alt": "Lo studio 3D con un manichino in posa, utilizzato per sfogliare la libreria di riferimento delle pose",
+          "title": "Libreria di pose di riferimento gratuita",
+          "badge": "Free",
+          "text": "Sfoglia tutte le 8.014 pose per categoria o cercale tramite parole chiave, senza bisogno di accedere. Apri qualsiasi posa nello studio 3D per usarla nella generazione o come riferimento per il disegno.",
+          "to": "/generation/poses",
+          "linkLabel": "Sfoglia le pose"
+        },
+        {
           "type": "feature",
           "image": "ft-train-en",
-          "alt": "La pagina per il training di un LoRA: un diagramma che mostra un LoRA di un personaggio creato da alcune immagini",
+          "alt": "La pagina Addestra un LoRA: un diagramma che mostra un LoRA di un personaggio creato da poche immagini",
           "title": "Addestra il tuo LoRA",
           "badge": "Lite e superiori",
-          "text": "Crea un LoRA dalle immagini delle tue opere o di un personaggio originale e usalo subito per la generazione. I piani includono da 1 a 2 sessioni di training gratuite al mese; successivamente, ogni training costa 450 monete.",
+          "text": "Crea un LoRA partendo dalle immagini delle tue opere o di un tuo personaggio originale e usalo subito per la generazione. I piani includono da 1 a 2 addestramenti gratuiti al mese; successivamente, ogni addestramento costa 450 monete.",
           "to": "/models/train",
           "linkLabel": "Informazioni sul training LoRA"
         },
         {
           "type": "feature",
           "image": "ft-upload-en",
-          "alt": "La pagina per caricare un modello: le regole di caricamento e un pulsante per aggiungere tramite URL",
+          "alt": "La pagina Carica un modello: le regole di caricamento e un pulsante Aggiungi da URL",
           "title": "Carica e condividi LoRA e checkpoint",
-          "text": "Carica i modelli che hai creato, o modelli che consentono la ridistribuzione, affinché tutti possano usarli nel generatore di Aipictors. I modelli presenti su Civitai possono essere importati semplicemente incollando l'URL della pagina.",
+          "text": "Carica i modelli che hai creato, o modelli che consentono la ridistribuzione, e chiunque potrà usarli nel generatore Aipictors. I modelli su Civitai possono essere importati semplicemente incollando l'URL della pagina. Il modello base (SDXL, Illustrious, Pony, SD1.5, Z-Image e altri) viene rilevato dal file, quindi i LoRA per Z-Image sono pronti all'uso con Z-Image Turbo.",
           "to": "/models/upload",
           "linkLabel": "Carica un modello"
         },
@@ -83,9 +102,9 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-keywords-en",
-          "alt": "La finestra Seleziona dalle parole chiave con set pronti all'uso e categorie come acconciatura ed espressione",
+          "alt": "La finestra di dialogo Seleziona dalle parole chiave con set pronti all'uso e categorie come acconciatura ed espressione",
           "title": "Scegli parole chiave, genera da un'immagine, rimuovi sfondi",
-          "text": "Non c'è bisogno di scrivere un prompt da zero: costruiscine uno selezionando parole chiave (tag Danbooru) come acconciature ed espressioni. Puoi anche rimuovere lo sfondo di un'immagine generata per usarla come ritaglio.",
+          "text": "Non c'è bisogno di scrivere un prompt da zero: costruiscine uno toccando le parole chiave (tag Danbooru) come acconciature ed espressioni. Puoi anche rimuovere lo sfondo di un'immagine generata per usarla come ritaglio.",
           "to": "/generation",
           "linkLabel": "Apri il generatore"
         },
@@ -94,7 +113,7 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
           "items": [
             "Image to image (img2img) e ridisegno solo della parte che vuoi correggere: Lite e superiori",
             "Generazione in tempo reale che aggiorna l'immagine mentre disegni",
-            "Generazione programmata per batch a un orario stabilito e modalità veloce per attese ridotte: Standard e superiori"
+            "Generazione programmata per batch a un orario stabilito e modalità veloce per attese più brevi: Standard e superiori"
           ]
         },
         {
@@ -117,18 +136,18 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-rankings-en",
-          "alt": "La pagina delle classifiche con le prime tre opere del giorno contrassegnate da corone",
+          "alt": "La pagina Classifiche con le prime tre opere del giorno mostrate con corone",
           "title": "Oltre 700.000 opere e una community",
           "badge": "Free",
-          "text": "Sono state pubblicate oltre 700.000 opere. Usa il prompt e le impostazioni di qualsiasi opera che ti piace per generarne una tua, e fai conoscere i tuoi lavori tramite i Tema del giorno, le classifiche e gli eventi.",
+          "text": "Sono state pubblicate oltre 700.000 opere. Usa il prompt e le impostazioni di qualsiasi opera che ti piace per generare la tua, e fai notare il tuo lavoro attraverso i temi del giorno, le classifiche e gli eventi.",
           "to": "/rankings",
           "linkLabel": "Vedi le classifiche"
         },
         {
           "type": "list",
           "items": [
-            "Richieste a pagamento: commissiona opere ai creator che preferisci",
-            "Support coins: sostieni i tuoi creator preferiti con le monete",
+            "Richieste a pagamento: commissiona opere ai tuoi creatori preferiti",
+            "Monete di supporto: incoraggia i tuoi creatori preferiti con le monete",
             "Traduzione automatica dei commenti: parla con persone di tutto il mondo nella tua lingua",
             "App iOS e Android per navigare e pubblicare opere"
           ]
@@ -139,7 +158,7 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
         },
         {
           "type": "p",
-          "text": "La maggior parte delle funzioni sopra elencate è gratuita. Un piano a pagamento (Aipictors+) ti offre più immagini per generazione e al giorno, e aggiunge image to image, training LoRA, assenza di pubblicità e altro. Puoi disdire in qualsiasi momento."
+          "text": "La maggior parte delle funzioni sopra elencate sono gratuite. Un piano a pagamento (Aipictors+) ti offre più immagini per generazione e al giorno, e aggiunge image to image, training LoRA, assenza di pubblicità e altro. Puoi disdire in qualsiasi momento."
         },
         {
           "type": "plans"
@@ -149,7 +168,7 @@ export const GUIDE_TEXT_IT: GuideLocaleText = {
           "title": "Leggi il prossimo articolo",
           "items": [
             {
-              "label": "Confronta i piani in dettaglio",
+              "label": "Confronta i piani nel dettaglio",
               "to": "/plus"
             },
             {

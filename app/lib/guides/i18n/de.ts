@@ -10,15 +10,15 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
   "articles": {
     "features": {
       "title": "Aipictors: Funktionen & Preise des KI-Bildgenerators",
-      "description": "Erfahre alles über Aipictors: 10 kostenlose KI-Bilder täglich, 3D-Pose-Studio, LoRA-Training, KI-Videos und Community-Funktionen.",
-      "summaryTitle": "Aipictors: Funktionen und Preise im Überblick",
-      "summaryDescription": "Kostenlose Bildgenerierung, 3D-Studio, LoRA-Training, KI-Videos, Community und alle Details zu den verschiedenen Plänen.",
-      "coverAlt": "KI-generierte Illustration einer Person, die an einem Schreibtisch arbeitet, mit einem Monitor, der Kunstwerke zeigt, einer hölzernen Zeichenpuppe und einem Grafiktablett",
+      "description": "Alles zu Aipictors: 10 kostenlose KI-Bilder täglich, 3D-Pose-Studio, LoRA-Training, KI-Videos mit Sound und eine große Community.",
+      "summaryTitle": "Aipictors: Funktionen & Preise im Überblick",
+      "summaryDescription": "Kostenlose Bildgenerierung, 3D-Studio, LoRA-Training, KI-Videos, Community-Funktionen und Plan-Übersicht.",
+      "coverAlt": "KI-generierte Illustration einer Frau am Schreibtisch mit Monitor, einer hölzernen Zeichenpuppe und einem Grafiktablett",
       "updatedAt": "2026-12-10",
       "blocks": [
         {
           "type": "p",
-          "text": "Aipictors ist eine Plattform, auf der du KI-Bilder und -Videos erstellen und als Werke veröffentlichen kannst. Da alles im Browser läuft, ist keine Installation erforderlich und du benötigst keinen leistungsstarken PC. Dieser Leitfaden führt dich durch die Funktionen, die du sofort nutzen kannst, und gibt dir einen Überblick über die Preise der verschiedenen Pläne."
+          "text": "Aipictors ist eine Plattform, auf der Sie mit KI Bilder und Videos erstellen und als Werke veröffentlichen können. Da alles im Browser läuft, müssen Sie nichts installieren und benötigen keinen leistungsstarken PC. Dieser Leitfaden führt Sie durch die Funktionen und zeigt die Preise der verschiedenen Pläne."
         },
         {
           "type": "h2",
@@ -27,10 +27,10 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-generation-en",
-          "alt": "Der Aipictors-Generator: Ein einfaches Textfeld, in das du dein Bild beschreibst und auf Generieren klickst",
+          "alt": "Der Aipictors-Generator: Ein einfaches Textfeld, in dem Sie Ihr Bild beschreiben und auf Generieren klicken",
           "title": "10 kostenlose Bilder täglich, auch auf dem Smartphone",
           "badge": "Free",
-          "text": "Nach der Anmeldung kannst du täglich bis zu 10 Bilder kostenlos generieren. Du kannst einfach mit einer Beschreibung starten; das funktioniert genauso gut im Browser deines Smartphones.",
+          "text": "Nach der Anmeldung können Sie täglich bis zu 10 Bilder kostenlos generieren. Beschreiben Sie das Bild einfach in einem Satz; dies funktioniert genauso im Browser Ihres Smartphones.",
           "to": "/generation",
           "linkLabel": "Generator öffnen"
         },
@@ -38,9 +38,9 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
           "type": "feature",
           "image": "ft-models-en",
           "alt": "Modellauswahl im Generator: Illustration, Semi-Real, Real und Hintergrund-Modelle mit Stilbeispielen",
-          "title": "Zahlreiche Modelle sowie LoRA und ControlNet",
+          "title": "Zahlreiche Modelle, plus LoRA und ControlNet",
           "badge": "Free",
-          "text": "Wähle aus vielen Modellen, von Anime-Stilen bis hin zu fotorealistischen Ergebnissen, darunter SDXL, Illustrious, Pony und SD1.5. Füge ein LoRA für einen bestimmten Stil oder Charakter hinzu oder nutze ControlNet, um Bilder basierend auf einer Pose oder Skizze zu generieren.",
+          "text": "Wählen Sie aus vielen Modellen, von Anime-Stilen bis hin zu Fotorealismus, darunter SDXL, Illustrious, Pony, SD1.5 und das neuere Z-Image Turbo. Fügen Sie eine LoRA für einen Stil oder Charakter hinzu oder nutzen Sie ControlNet, um aus einer Pose oder Strichzeichnung zu generieren. Die LoRA-Liste zeigt nur Modelle an, die mit dem gewählten Basismodell kompatibel sind.",
           "to": "/models",
           "linkLabel": "Modelle durchsuchen"
         },
@@ -51,28 +51,47 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-studio-en",
-          "alt": "Das 3D-Studio: Eine Zeichenpuppe in einer Klassenzimmerszene mit Steuerelementen zum Bewegen und Drehen",
-          "title": "Generierung aus einer 3D-Komposition",
-          "text": "Platziere eine Zeichenpuppe, lege ihre Pose und den Kamerawinkel fest und verwandle diese Komposition in ein Bild. Du kannst auch Szenen und Requisiten hinzufügen, um Positionen und Winkel einzustellen, die in Worten nur schwer zu beschreiben wären.",
+          "alt": "Das 3D-Studio: Eine Zeichenpuppe in einer Klassenzimmerszene mit Bewegungs- und Rotationswerkzeugen",
+          "title": "Generieren aus einer 3D-Komposition",
+          "text": "Platzieren Sie eine Zeichenpuppe, legen Sie Pose und Kamerawinkel fest und verwandeln Sie diese Komposition in ein Bild. Sie können Szenen und Requisiten hinzufügen, um Positionen und Winkel zu realisieren, die schwer in Worte zu fassen sind.",
           "to": "/generation/studio",
           "linkLabel": "3D-Studio öffnen"
         },
         {
+          "type": "list",
+          "items": [
+            "KI-Komposition (neu ab Dezember 2026): Beschreiben Sie eine Szene in einem Satz, und die KI platziert Figuren, Posen, Möbel, Requisiten, Hintergrund und Kamera für Sie. Alles bleibt nachträglich bearbeitbar. Jede Nutzung kostet 3 Coins, mit einem täglichen Limit, das mit Ihrem Plan steigt.",
+            "Eine Posen-Bibliothek mit 8.014 Posen in 12 Kategorien sowie 900 Bewegungsclips, die Sie Bild für Bild durchsuchen können, um die perfekte Pose zu finden (Stand Dezember 2026).",
+            "724 Requisiten und Szenenelemente, von Klassenzimmertischen, Bürostühlen und Betten bis hin zu Regenschirmen, Kirschbäumen, Verkaufsautomaten, Fahrrädern und Tieren (Stand Dezember 2026).",
+            "Hip IK, 52 Handformen, Kopieren und Spiegeln von Posen sowie ein Referenz-Board, um Posen aus Bildern abzuzeichnen."
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "ft-studio-en",
+          "alt": "Das 3D-Studio mit einer posierenden Zeichenpuppe zur Durchsicht der Posen-Bibliothek",
+          "title": "Kostenlose Posen-Referenzbibliothek",
+          "badge": "Free",
+          "text": "Durchsuchen Sie alle 8.014 Posen nach Kategorie oder Schlagwort, ohne Anmeldung. Öffnen Sie jede Pose im 3D-Studio für die Generierung oder als Zeichenvorlage.",
+          "to": "/generation/poses",
+          "linkLabel": "Posen durchsuchen"
+        },
+        {
           "type": "feature",
           "image": "ft-train-en",
-          "alt": "Die Seite zum LoRA-Training: Ein Diagramm, das zeigt, wie ein Charakter-LoRA aus wenigen Bildern erstellt wird",
-          "title": "Trainiere dein eigenes LoRA",
+          "alt": "Die Seite zum Trainieren einer LoRA: Ein Diagramm zeigt eine Charakter-LoRA, die aus wenigen Bildern erstellt wurde",
+          "title": "Eigene LoRA trainieren",
           "badge": "Lite und höher",
-          "text": "Erstelle ein LoRA aus Bildern deiner eigenen Kunst oder eines Originalcharakters und nutze es sofort für die Generierung. Die Pläne beinhalten 1 bis 2 kostenlose Trainings pro Monat; danach kostet jedes Training 450 Coins.",
+          "text": "Erstellen Sie eine LoRA aus Bildern Ihrer eigenen Kunst oder eines Originalcharakters und nutzen Sie diese sofort für die Generierung. Pläne beinhalten 1 bis 2 kostenlose Trainings pro Monat; danach kostet jedes Training 450 Coins.",
           "to": "/models/train",
           "linkLabel": "Über LoRA-Training"
         },
         {
           "type": "feature",
           "image": "ft-upload-en",
-          "alt": "Die Seite zum Hochladen von Modellen: Die Upload-Regeln und eine Schaltfläche zum Hinzufügen per URL",
+          "alt": "Die Seite zum Hochladen von Modellen: Upload-Regeln und ein Button zum Hinzufügen per URL",
           "title": "LoRAs und Checkpoints hochladen und teilen",
-          "text": "Lade von dir erstellte Modelle oder Modelle, deren Weitergabe erlaubt ist, hoch, damit jeder sie im Aipictors-Generator nutzen kann. Modelle von Civitai können einfach durch Einfügen der URL importiert werden.",
+          "text": "Laden Sie eigene oder zur Weitergabe erlaubte Modelle hoch, damit jeder sie im Aipictors-Generator nutzen kann. Modelle von Civitai können einfach per URL importiert werden. Das Basismodell (SDXL, Illustrious, Pony, SD1.5, Z-Image etc.) wird automatisch erkannt, sodass Z-Image LoRAs direkt mit Z-Image Turbo kompatibel sind.",
           "to": "/models/upload",
           "linkLabel": "Modell hochladen"
         },
@@ -83,18 +102,18 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-keywords-en",
-          "alt": "Das Dialogfenster Aus Schlagwörtern auswählen mit fertigen Sets und Kategorien wie Frisur und Gesichtsausdruck",
+          "alt": "Der Dialog Aus Schlagwörtern auswählen mit fertigen Sets und Kategorien wie Frisur und Ausdruck",
           "title": "Schlagwörter wählen, aus Bildern generieren, Hintergründe entfernen",
-          "text": "Du musst Prompts nicht von Grund auf neu schreiben: Erstelle sie durch Auswahl von Schlagwörtern (Danbooru-Tags) wie Frisuren oder Gesichtsausdrücken. Du kannst auch den Hintergrund eines generierten Bildes entfernen, um es als Freisteller zu verwenden.",
+          "text": "Kein mühsames Schreiben von Prompts: Erstellen Sie diese durch Auswahl von Schlagwörtern (Danbooru-Tags) wie Frisuren oder Gesichtsausdrücken. Sie können zudem den Hintergrund eines generierten Bildes entfernen, um es freizustellen.",
           "to": "/generation",
           "linkLabel": "Generator öffnen"
         },
         {
           "type": "list",
           "items": [
-            "Image-to-Image (img2img) und gezieltes Nachbearbeiten von Bildbereichen: Lite und höher",
+            "Image-to-Image (img2img) und gezieltes Nachzeichnen von Bildbereichen: Lite und höher",
             "Echtzeit-Generierung, die das Bild während des Zeichnens aktualisiert",
-            "Geplante Generierung für Stapelverarbeitung zu einer festgelegten Zeit und Fast-Modus für kürzere Wartezeiten: Standard und höher"
+            "Geplante Generierung für Batches zu einer festgelegten Zeit und Fast-Modus für kürzere Wartezeiten: Standard und höher"
           ]
         },
         {
@@ -105,32 +124,32 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
           "type": "feature",
           "image": "ft-video-en",
           "alt": "Die Seite zur KI-Videogenerierung mit Optionen für Image-to-Video, Text-to-Video, 5, 10 und 15 Sekunden und mehr",
-          "title": "Videos mit Ton aus einem Bild oder Text",
-          "text": "Animiere ein von dir generiertes Bild oder ein veröffentlichtes Werk oder erstelle ein Video allein aus Text. Videos sind 5, 10 oder 15 Sekunden lang, in 720p oder 1080p verfügbar und enthalten Ton. Die Pläne beinhalten ein monatliches kostenloses Kontingent.",
+          "title": "Videos mit Sound aus Bild oder Text",
+          "text": "Animieren Sie ein generiertes Bild oder ein veröffentlichtes Werk oder erstellen Sie ein Video nur aus Text. Videos sind 5, 10 oder 15 Sekunden lang, in 720p oder 1080p und enthalten Sound. Pläne beinhalten ein monatliches kostenloses Kontingent.",
           "to": "/video-generation",
           "linkLabel": "Videogenerierung öffnen"
         },
         {
           "type": "h2",
-          "text": "Veröffentliche deine Werke und tausche dich aus"
+          "text": "Werke veröffentlichen und gemeinsam genießen"
         },
         {
           "type": "feature",
           "image": "ft-rankings-en",
-          "alt": "Die Ranglistenseite mit den drei besten Werken des Tages, markiert mit Kronen",
-          "title": "Über 700.000 Werke und eine aktive Community",
+          "alt": "Die Ranking-Seite mit den drei besten Werken des Tages, markiert mit Kronen",
+          "title": "Über 700.000 Werke und eine Community",
           "badge": "Free",
-          "text": "Es wurden bereits über 700.000 Werke veröffentlicht. Nutze den Prompt und die Einstellungen jedes Werks, das dir gefällt, um eigene Bilder zu erstellen, und mache deine Werke durch Heutiges Tagesthema, Ranglisten und Events bekannt.",
+          "text": "Über 700.000 Werke wurden bereits veröffentlicht. Nutzen Sie die Prompts und Einstellungen anderer Werke für eigene Kreationen und machen Sie Ihre Arbeit durch Heutiges Tagesthema, Rankings und Events bekannt.",
           "to": "/rankings",
-          "linkLabel": "Ranglisten ansehen"
+          "linkLabel": "Rankings ansehen"
         },
         {
           "type": "list",
           "items": [
-            "Bezahlte Anfragen: Beauftrage Künstler, die du magst",
-            "Support-Coins: Unterstütze deine Lieblingskünstler mit Coins",
-            "Automatische Kommentarübersetzung: Unterhalte dich mit Menschen weltweit in deiner eigenen Sprache",
-            "iOS- und Android-Apps zum Durchstöbern und Veröffentlichen von Werken"
+            "Bezahlte Anfragen: Beauftragen Sie Künstler, die Sie mögen",
+            "Support-Coins: Unterstützen Sie Ihre Lieblingskünstler mit Coins",
+            "Automatische Kommentarübersetzung: Kommunizieren Sie mit Menschen weltweit in Ihrer eigenen Sprache",
+            "iOS- und Android-Apps zum Durchsuchen und Veröffentlichen von Werken"
           ]
         },
         {
@@ -139,7 +158,7 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
         },
         {
           "type": "p",
-          "text": "Die meisten der oben genannten Funktionen sind kostenlos. Ein kostenpflichtiger Plan (Aipictors+) bietet dir mehr Bilder pro Generierung und Tag, schaltet Image-to-Image, LoRA-Training, Werbefreiheit und mehr frei. Du kannst jederzeit kündigen."
+          "text": "Die meisten Funktionen sind kostenlos. Ein kostenpflichtiger Plan (Aipictors+) bietet mehr Bilder pro Generierung und Tag, Image-to-Image, LoRA-Training, Werbefreiheit und mehr. Sie können jederzeit kündigen."
         },
         {
           "type": "plans"
@@ -157,7 +176,7 @@ export const GUIDE_TEXT_DE: GuideLocaleText = {
               "to": "/guides/generate-and-post"
             },
             {
-              "label": "Wie man KI-Prompts für Anime-Bilder schreibt",
+              "label": "Wie man KI-Anime-Prompts schreibt",
               "to": "/guides/prompt-basics"
             }
           ]

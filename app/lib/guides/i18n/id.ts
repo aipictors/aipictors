@@ -10,15 +10,15 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
   "articles": {
     "features": {
       "title": "Fitur dan Harga Aipictors: Generator AI Art Gratis",
-      "description": "Panduan Aipictors: 10 gambar AI gratis, studio pose 3D, pelatihan LoRA, video AI dengan suara, dan komunitas seni. Cek fitur dan harga paketnya.",
+      "description": "Pelajari fitur Aipictors: 10 gambar AI gratis per hari, studio pose 3D, pelatihan LoRA, video AI, dan komunitas seni AI. Cek detail dan harganya.",
       "summaryTitle": "Fitur dan Harga Aipictors",
-      "summaryDescription": "Generator gambar gratis, studio 3D, pelatihan LoRA, video AI, komunitas, dan rincian harga paket.",
+      "summaryDescription": "Generator gambar gratis, studio 3D, pelatihan LoRA, video AI, komunitas, dan daftar harga paket.",
       "coverAlt": "Ilustrasi AI seorang wanita bekerja di meja dengan monitor menampilkan karya seni, manekin kayu, dan pen tablet.",
       "updatedAt": "2026-12-10",
       "blocks": [
         {
           "type": "p",
-          "text": "Aipictors adalah situs tempat Anda bisa membuat gambar dan video dengan AI serta mempostingnya sebagai karya. Berjalan langsung di browser, jadi tidak perlu instalasi atau PC berspesifikasi tinggi. Panduan ini akan membahas fitur-fitur yang bisa Anda gunakan hari ini, lengkap dengan tangkapan layar dan harga setiap paket."
+          "text": "Aipictors adalah situs tempat Anda dapat membuat gambar dan video dengan AI serta mempostingnya sebagai karya. Berjalan di browser, jadi tidak perlu instalasi dan tidak butuh PC berspesifikasi tinggi. Panduan ini membahas fitur yang bisa Anda gunakan hari ini, lengkap dengan tangkapan layar dan daftar harga setiap paket."
         },
         {
           "type": "h2",
@@ -27,10 +27,10 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-generation-en",
-          "alt": "Generator Aipictors: satu kotak teks untuk mendeskripsikan gambar dan menekan tombol Buat",
-          "title": "10 gambar gratis setiap hari, bisa diakses dari ponsel",
+          "alt": "Generator Aipictors: satu kotak teks tempat Anda mendeskripsikan gambar dan menekan Buat",
+          "title": "10 gambar gratis setiap hari, bisa diakses lewat ponsel",
           "badge": "Free",
-          "text": "Masuk ke akun Anda untuk membuat hingga 10 gambar gratis per hari. Anda bisa mulai dengan menulis deskripsi gambar dalam satu kalimat, dan cara ini juga berfungsi di browser ponsel Anda.",
+          "text": "Masuk ke akun Anda untuk membuat hingga 10 gambar gratis per hari. Anda bisa mulai dengan menulis deskripsi gambar dalam satu kalimat, dan cara kerjanya sama persis di browser ponsel Anda.",
           "to": "/generation",
           "linkLabel": "Buka generator"
         },
@@ -40,9 +40,9 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
           "alt": "Pemilihan model di generator: model ilustrasi, semi-real, real, dan latar belakang dengan contoh gaya",
           "title": "Banyak pilihan model, ditambah LoRA dan ControlNet",
           "badge": "Free",
-          "text": "Pilih dari berbagai model, mulai dari gaya anime hingga fotorealistik, termasuk SDXL, Illustrious, Pony, dan SD1.5. Tambahkan LoRA untuk gaya atau karakter tertentu, atau gunakan ControlNet untuk menghasilkan gambar dari pose atau sketsa garis.",
+          "text": "Pilih dari berbagai model, mulai dari gaya anime hingga fotorealistik, termasuk SDXL, Illustrious, Pony, SD1.5, dan Z-Image Turbo terbaru. Tambahkan LoRA untuk gaya atau karakter tertentu, atau gunakan ControlNet untuk membuat gambar dari pose atau sketsa garis. Daftar LoRA hanya menampilkan yang kompatibel dengan model pilihan Anda, sehingga tidak akan ada LoRA yang tidak berfungsi.",
           "to": "/models",
-          "linkLabel": "Jelajahi model"
+          "linkLabel": "Lihat daftar model"
         },
         {
           "type": "h2",
@@ -51,18 +51,37 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-studio-en",
-          "alt": "Studio 3D: manekin gambar yang ditempatkan di adegan kelas dengan kontrol untuk memindahkan dan memutar",
+          "alt": "Studio 3D: manekin gambar yang ditempatkan di ruang kelas dengan kontrol untuk memindah dan memutar",
           "title": "Buat gambar dari komposisi 3D",
-          "text": "Tempatkan manekin, atur pose dan sudut kamera, lalu ubah komposisi tersebut menjadi gambar. Anda juga bisa menambahkan adegan dan properti, sehingga Anda bisa mengatur posisi dan sudut yang sulit dijelaskan dengan kata-kata.",
+          "text": "Tempatkan manekin, atur pose dan sudut kamera, lalu ubah komposisi tersebut menjadi gambar. Anda juga bisa menambahkan latar dan properti, sehingga Anda bisa mengatur posisi dan sudut yang sulit dijelaskan dengan kata-kata.",
           "to": "/generation/studio",
           "linkLabel": "Buka studio 3D"
         },
         {
+          "type": "list",
+          "items": [
+            "AI Composition (fitur baru Desember 2026): deskripsikan suasana dalam satu kalimat, dan AI akan menempatkan karakter, pose, furnitur, properti, latar belakang, dan kamera untuk Anda. Semuanya tetap bisa diedit setelahnya. Setiap penggunaan memakan 3 koin, dengan batas harian yang meningkat sesuai paket Anda.",
+            "Pustaka pose berisi 8.014 pose dalam 12 kategori, ditambah 900 klip gerakan yang bisa Anda geser bingkai demi bingkai untuk memilih pose (per Desember 2026).",
+            "724 properti dan set untuk ditempatkan di adegan Anda, mulai dari meja kelas, kursi kantor, tempat tidur, payung, pohon sakura, mesin penjual otomatis, sepeda, hingga hewan (per Desember 2026).",
+            "Hip IK, 52 bentuk tangan, menyalin dan mencerminkan pose, serta papan referensi gambar untuk menjiplak pose dari foto."
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "ft-studio-en",
+          "alt": "Studio 3D dengan manekin yang diposekan, digunakan untuk menelusuri pustaka referensi pose",
+          "title": "Pustaka referensi pose gratis",
+          "badge": "Free",
+          "text": "Telusuri semua 8.014 pose berdasarkan kategori atau cari dengan kata kunci, tanpa perlu masuk akun. Buka pose apa pun di studio 3D untuk digunakan dalam pembuatan gambar, atau gunakan sebagai referensi menggambar.",
+          "to": "/generation/poses",
+          "linkLabel": "Lihat daftar pose"
+        },
+        {
           "type": "feature",
           "image": "ft-train-en",
-          "alt": "Halaman Pelatihan LoRA: diagram yang menunjukkan LoRA karakter dibuat dari beberapa gambar",
+          "alt": "Halaman Latih LoRA: diagram yang menunjukkan LoRA karakter yang dibuat dari beberapa gambar",
           "title": "Latih LoRA Anda sendiri",
-          "badge": "Lite and up",
+          "badge": "Lite ke atas",
           "text": "Buat LoRA dari gambar karya seni atau karakter orisinal Anda sendiri, dan langsung gunakan untuk membuat gambar. Paket mencakup 1 hingga 2 pelatihan gratis per bulan; setelah itu, setiap pelatihan dikenakan 450 koin.",
           "to": "/models/train",
           "linkLabel": "Tentang pelatihan LoRA"
@@ -70,31 +89,31 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-upload-en",
-          "alt": "Halaman Unggah model: aturan unggah dan tombol Tambahkan dari URL",
+          "alt": "Halaman Unggah model: aturan unggah dan tombol Tambah dari URL",
           "title": "Unggah dan bagikan LoRA serta checkpoint",
-          "text": "Unggah model buatan Anda, atau model yang mengizinkan redistribusi, agar bisa digunakan semua orang di generator Aipictors. Model di Civitai bisa diimpor hanya dengan menempelkan URL halaman tersebut.",
+          "text": "Unggah model buatan Anda, atau model yang mengizinkan redistribusi, agar semua orang bisa menggunakannya di generator Aipictors. Model di Civitai bisa diimpor hanya dengan menempelkan URL halaman. Model dasar (SDXL, Illustrious, Pony, SD1.5, Z-Image, dan lainnya) akan terdeteksi dari file, jadi LoRA Z-Image siap digunakan dengan Z-Image Turbo.",
           "to": "/models/upload",
           "linkLabel": "Unggah model"
         },
         {
           "type": "h2",
-          "text": "Alat praktis di generator"
+          "text": "Alat bantu praktis di generator"
         },
         {
           "type": "feature",
           "image": "ft-keywords-en",
           "alt": "Dialog Pilih dari kata kunci dengan set siap pakai dan kategori seperti gaya rambut dan ekspresi",
           "title": "Pilih kata kunci, buat dari gambar, hapus latar belakang",
-          "text": "Tidak perlu menulis prompt dari nol: susun prompt dengan memilih kata kunci (Danbooru tags) seperti gaya rambut dan ekspresi. Anda juga bisa menghapus latar belakang gambar yang dihasilkan untuk digunakan sebagai cutout.",
+          "text": "Tidak perlu menulis prompt dari nol: buat prompt dengan memilih kata kunci (tag Danbooru) seperti gaya rambut dan ekspresi. Anda juga bisa menghapus latar belakang gambar yang dihasilkan untuk menjadikannya gambar transparan.",
           "to": "/generation",
           "linkLabel": "Buka generator"
         },
         {
           "type": "list",
           "items": [
-            "Image to image (img2img) dan menggambar ulang bagian yang ingin diperbaiki: Lite and up",
-            "Pembuatan real-time yang memperbarui gambar saat Anda menggambar",
-            "Pembuatan terjadwal untuk batch pada waktu tertentu, dan mode cepat untuk waktu tunggu lebih singkat: Standard and up"
+            "Image to image (img2img) dan menggambar ulang bagian yang ingin diperbaiki: Lite ke atas",
+            "Pembuatan gambar real-time yang memperbarui gambar saat Anda menggambar",
+            "Pembuatan terjadwal untuk batch pada waktu tertentu, dan mode cepat untuk waktu tunggu lebih singkat: Standard ke atas"
           ]
         },
         {
@@ -117,20 +136,20 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-rankings-en",
-          "alt": "Halaman Peringkat dengan tiga karya terbaik harian yang ditampilkan dengan mahkota",
+          "alt": "Halaman Peringkat dengan tiga karya harian teratas yang ditampilkan dengan mahkota",
           "title": "Lebih dari 700.000 karya dan komunitas",
           "badge": "Free",
-          "text": "Lebih dari 700.000 karya telah diposting. Gunakan prompt dan pengaturan dari karya yang Anda sukai untuk membuat karya Anda sendiri, dan buat karya Anda dilihat melalui Tema hari ini, peringkat, dan acara.",
+          "text": "Lebih dari 700.000 karya telah diposting. Gunakan prompt dan pengaturan dari karya mana pun yang Anda sukai untuk membuat karya Anda sendiri, dan buat karya Anda dilihat melalui Tema hari ini, peringkat, dan acara.",
           "to": "/rankings",
           "linkLabel": "Lihat peringkat"
         },
         {
           "type": "list",
           "items": [
-            "Permintaan berbayar: komisi karya dari kreator yang Anda sukai",
+            "Permintaan berbayar: pesan karya (komisi) dari kreator favorit Anda",
             "Koin dukungan: dukung kreator favorit Anda dengan koin",
             "Terjemahan komentar otomatis: berkomunikasi dengan orang di seluruh dunia dalam bahasa Anda sendiri",
-            "Aplikasi iOS dan Android untuk menjelajah dan memposting karya"
+            "Aplikasi iOS dan Android untuk melihat dan memposting karya"
           ]
         },
         {
@@ -139,7 +158,7 @@ export const GUIDE_TEXT_ID: GuideLocaleText = {
         },
         {
           "type": "p",
-          "text": "Sebagian besar fitur di atas gratis. Paket berbayar (Aipictors+) memberi Anda lebih banyak gambar per pembuatan dan per hari, serta menambahkan fitur image to image, pelatihan LoRA, bebas iklan, dan lainnya. Anda bisa membatalkan kapan saja."
+          "text": "Sebagian besar fitur di atas gratis. Paket berbayar (Aipictors+) memberi Anda lebih banyak gambar per pembuatan dan per hari, serta menambahkan fitur image to image, pelatihan LoRA, tanpa iklan, dan banyak lagi. Anda bisa berhenti berlangganan kapan saja."
         },
         {
           "type": "plans"

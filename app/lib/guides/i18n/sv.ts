@@ -9,28 +9,28 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
   },
   "articles": {
     "features": {
-      "title": "Aipictors guide: Skapa AI-bilder och använd funktioner",
-      "description": "Lär dig använda Aipictors: 10 gratis AI-bilder per dag, 3D-studio, LoRA-träning, AI-video och community. Se alla funktioner och priser.",
-      "summaryTitle": "Guide till Aipictors: Funktioner och priser",
-      "summaryDescription": "Gratis bildgenerering, 3D-studio, LoRA-träning, AI-video, community och information om alla abonnemang.",
-      "coverAlt": "AI-genererad illustration av en kvinna som arbetar vid ett skrivbord med en bildskärm som visar konst, en träfigur för teckning och en ritplatta",
+      "title": "Aipictors: Funktioner och priser för AI-bildgenerator",
+      "description": "Lär dig allt om Aipictors: 10 gratis AI-bilder per dag, 3D-studio med 8 000+ poser, LoRA-träning, AI-video och community. Se alla priser.",
+      "summaryTitle": "Aipictors: Funktioner och priser",
+      "summaryDescription": "Gratis bildgenerering, 3D-studio, LoRA-träning, AI-video, community och priser för varje plan.",
+      "coverAlt": "AI-genererad illustration av en person som arbetar vid ett skrivbord med en bildskärm, en träfigur och en ritplatta.",
       "updatedAt": "2026-12-10",
       "blocks": [
         {
           "type": "p",
-          "text": "Aipictors är en webbplats där du kan skapa bilder och videor med AI och publicera dem som egna verk. Tjänsten körs direkt i webbläsaren, så du behöver inte installera något eller ha en kraftfull dator. Den här guiden går igenom funktionerna du kan använda idag, med skärmdumpar och en genomgång av priserna för varje plan."
+          "text": "Aipictors är en plattform där du kan skapa bilder och videor med AI och publicera dem som egna verk. Tjänsten körs direkt i webbläsaren, så du behöver inte installera något eller ha en kraftfull dator. Den här guiden går igenom funktionerna du kan använda idag, med skärmdumpar och en genomgång av priserna för varje plan."
         },
         {
           "type": "h2",
-          "text": "AI-bildgenerator: 10 gratisbilder per dag"
+          "text": "AI-bildgenerator: 10 gratis bilder per dag"
         },
         {
           "type": "feature",
           "image": "ft-generation-en",
           "alt": "Aipictors generator: en enkel textruta där du beskriver en bild och trycker på Generera",
-          "title": "10 gratisbilder varje dag, även i mobilen",
+          "title": "10 gratis bilder varje dag, även i mobilen",
           "badge": "Free",
-          "text": "Logga in för att generera upp till 10 bilder om dagen gratis. Du kan börja med att helt enkelt beskriva bilden i en mening, och det fungerar likadant i mobilens webbläsare.",
+          "text": "Logga in för att generera upp till 10 bilder per dag gratis. Du kan börja med att enkelt beskriva bilden i en mening, och det fungerar likadant i mobilens webbläsare.",
           "to": "/generation",
           "linkLabel": "Öppna generatorn"
         },
@@ -40,7 +40,7 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
           "alt": "Modellval i generatorn: illustration, semi-real, real och bakgrundsmodeller med stilprover",
           "title": "Många modeller, plus LoRA och ControlNet",
           "badge": "Free",
-          "text": "Välj bland många modeller, från anime-stilar till fotorealistiska alternativ, inklusive SDXL, Illustrious, Pony och SD1.5. Lägg till en LoRA för en specifik stil eller karaktär, eller använd ControlNet för att generera utifrån en pose eller linjekonst.",
+          "text": "Välj bland många modeller, från animestilar till fotorealistiska, inklusive SDXL, Illustrious, Pony, SD1.5 och den nyare Z-Image Turbo. Lägg till en LoRA för en specifik stil eller karaktär, eller använd ControlNet för att generera utifrån en pose eller linjekonst. Listan med LoRA visar endast de som fungerar med den valda modellen, så att du inte lägger till något som saknar effekt.",
           "to": "/models",
           "linkLabel": "Bläddra bland modeller"
         },
@@ -53,9 +53,28 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
           "image": "ft-studio-en",
           "alt": "3D-studio: en ritdocka placerad i en klassrumsmiljö med kontroller för att flytta och rotera",
           "title": "Generera från en 3D-komposition",
-          "text": "Placera ut en ritdocka, ställ in posen och kameravinkeln, och förvandla kompositionen till en bild. Du kan även lägga till scener och rekvisita för att skapa positioner och vinklar som är svåra att beskriva med ord.",
+          "text": "Placera ut en ritdocka, ställ in pose och kameravinkel, och förvandla kompositionen till en bild. Du kan även lägga till scener och rekvisita för att sätta positioner och vinklar som är svåra att beskriva med ord.",
           "to": "/generation/studio",
-          "linkLabel": "Öppna 3D-studion"
+          "linkLabel": "Öppna 3D-studio"
+        },
+        {
+          "type": "list",
+          "items": [
+            "AI Composition (nyhet i december 2026): beskriv en scen i en mening, så placerar AI ut figurer, poser, möbler, rekvisita, bakgrund och kamera åt dig. Allt kan redigeras i efterhand. Varje användning kostar 3 coins, med en daglig gräns som ökar beroende på din plan.",
+            "Ett posebibliotek med 8 014 poser i 12 kategorier, plus 900 rörelseklipp som du kan skrubba bildruta för bildruta för att välja en pose (per december 2026).",
+            "724 objekt och rekvisita att placera i din scen, från klassrumsbänkar, kontorsstolar och sängar till paraplyer, körsbärsträd, varuautomater, cyklar och djur (per december 2026).",
+            "Hip IK, 52 handformer, kopiering och spegling av poser, samt en referensbildsbräda för att spåra en pose från en bild."
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "ft-studio-en",
+          "alt": "3D-studio med en poserande ritdocka, som används för att bläddra i posebiblioteket",
+          "title": "Gratis posebibliotek",
+          "badge": "Free",
+          "text": "Bläddra bland alla 8 014 poser per kategori eller sök med nyckelord, ingen inloggning krävs. Öppna valfri pose i 3D-studio för att använda den vid generering eller som ritreferens.",
+          "to": "/generation/poses",
+          "linkLabel": "Bläddra bland poser"
         },
         {
           "type": "feature",
@@ -63,7 +82,7 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
           "alt": "Sidan för att träna en LoRA: ett diagram som visar en karaktärs-LoRA skapad från några få bilder",
           "title": "Träna din egen LoRA",
           "badge": "Lite och uppåt",
-          "text": "Skapa en LoRA från bilder på din egen konst eller en originalkaraktär, och använd den för generering direkt. Planer inkluderar 1 till 2 gratisträningar i månaden; därefter kostar varje träning 450 coins.",
+          "text": "Skapa en LoRA från bilder av din egen konst eller en originalkaraktär och använd den för generering direkt. Planer inkluderar 1 till 2 gratis träningar per månad; därefter kostar varje träning 450 coins.",
           "to": "/models/train",
           "linkLabel": "Om LoRA-träning"
         },
@@ -71,8 +90,8 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
           "type": "feature",
           "image": "ft-upload-en",
           "alt": "Sidan för att ladda upp en modell: uppladdningsregler och en knapp för att lägga till från URL",
-          "title": "Ladda upp och dela LoRAs och checkpoints",
-          "text": "Ladda upp modeller du skapat, eller modeller som tillåter vidarespridning, så att alla kan använda dem i Aipictors generator. Modeller på Civitai kan importeras genom att bara klistra in sidans URL.",
+          "title": "Ladda upp och dela LoRA och checkpoints",
+          "text": "Ladda upp modeller du skapat, eller modeller som tillåter vidarepublicering, så att alla kan använda dem i Aipictors generator. Modeller på Civitai kan importeras genom att klistra in sidans URL. Basmodellen (SDXL, Illustrious, Pony, SD1.5, Z-Image med flera) detekteras från filen, så Z-Image LoRA är redo att användas med Z-Image Turbo.",
           "to": "/models/upload",
           "linkLabel": "Ladda upp en modell"
         },
@@ -85,14 +104,14 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
           "image": "ft-keywords-en",
           "alt": "Dialogrutan Välj från nyckelord med färdiga set och kategorier som frisyr och uttryck",
           "title": "Välj nyckelord, generera från en bild, ta bort bakgrunder",
-          "text": "Du behöver inte skriva en prompt från grunden: bygg en genom att trycka på nyckelord (Danbooru-taggar) som frisyrer och uttryck. Du kan även ta bort bakgrunden på en genererad bild för att använda den som en utklippt figur.",
+          "text": "Du behöver inte skriva en prompt från grunden: bygg en genom att trycka på nyckelord (Danbooru-taggar) som frisyrer och uttryck. Du kan även ta bort bakgrunden på en genererad bild för att använda den som en cutout.",
           "to": "/generation",
           "linkLabel": "Öppna generatorn"
         },
         {
           "type": "list",
           "items": [
-            "Image to image (img2img) och att rita om bara den del du vill fixa: Lite och uppåt",
+            "Image to image (img2img) och omritning av endast den del du vill fixa: Lite och uppåt",
             "Realtidsgenerering som uppdaterar bilden medan du ritar",
             "Schemalagd generering för batchar vid en viss tidpunkt, och snabbläge för kortare väntetider: Standard och uppåt"
           ]
@@ -104,9 +123,9 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-video-en",
-          "alt": "Sidan för AI-videogenerering med alternativ för image to video, text to video, 5, 10 och 15 sekunder med mera",
+          "alt": "Sidan för AI-videogenerering med alternativ för bild-till-video, text-till-video, 5, 10 och 15 sekunder med mera",
           "title": "Videor med ljud från en bild eller text",
-          "text": "Animera en bild du genererat eller ett verk du publicerat, eller skapa en video enbart från text. Videor är 5, 10 eller 15 sekunder långa, i 720p eller 1080p, och inkluderar ljud. Planer kommer med en månatlig gratiskvot.",
+          "text": "Animera en bild du genererat eller ett verk du publicerat, eller skapa en video från enbart text. Videor är 5, 10 eller 15 sekunder långa, i 720p eller 1080p, och inkluderar ljud. Planer kommer med en månatlig gratis pott.",
           "to": "/video-generation",
           "linkLabel": "Öppna videogenerering"
         },
@@ -117,29 +136,29 @@ export const GUIDE_TEXT_SV: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-rankings-en",
-          "alt": "Rankningssidan med de tre bästa verken för dagen markerade med kronor",
+          "alt": "Rankingsidan med de tre bästa verken för dagen markerade med kronor",
           "title": "Över 700 000 verk och en community",
           "badge": "Free",
-          "text": "Över 700 000 verk har publicerats. Använd prompten och inställningarna från ett verk du gillar för att generera ditt eget, och få dina verk sedda genom dagliga teman, rankningar och evenemang.",
+          "text": "Över 700 000 verk har publicerats. Använd prompten och inställningarna från vilket verk du vill för att generera ditt eget, och få ditt verk sett genom dagliga teman, rankingar och event.",
           "to": "/rankings",
-          "linkLabel": "Se rankningen"
+          "linkLabel": "Se rankinglistan"
         },
         {
           "type": "list",
           "items": [
             "Betalda förfrågningar: beställ verk från kreatörer du gillar",
             "Support coins: heja på dina favoritkreatörer med coins",
-            "Automatisk kommentaröversättning: prata med människor runt om i världen på ditt eget språk",
+            "Automatisk kommentaröversättning: prata med människor världen över på ditt eget språk",
             "iOS- och Android-appar för att bläddra och publicera verk"
           ]
         },
         {
           "type": "h2",
-          "text": "Prissättning"
+          "text": "Priser"
         },
         {
           "type": "p",
-          "text": "De flesta funktionerna ovan är gratis. En betalplan (Aipictors+) ger dig fler bilder per generering och per dag, samt lägger till image to image, LoRA-träning, reklamfritt läge och mer. Du kan avsluta när som helst."
+          "text": "De flesta funktionerna ovan är gratis. En betald plan (Aipictors+) ger dig fler bilder per generering och per dag, samt lägger till image to image, LoRA-träning, inga annonser och mer. Du kan säga upp när som helst."
         },
         {
           "type": "plans"

@@ -9,28 +9,28 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
   },
   "articles": {
     "features": {
-      "title": "Aipictors: Guia de Recursos e Planos do Gerador de IA",
-      "description": "Descubra o Aipictors: 10 imagens diárias grátis, estúdio 3D, treino de LoRA, vídeos com IA e uma comunidade de arte. Veja planos e preços.",
-      "summaryTitle": "O que fazer no Aipictors (Recursos e Preços)",
-      "summaryDescription": "Geração de imagens grátis, estúdio 3D, treino de LoRA, vídeos com IA, comunidade e detalhes sobre os planos.",
+      "title": "Recursos e Preços do Aipictors: Gerador de Arte IA Gratuito",
+      "description": "Descubra o Aipictors: 10 imagens IA grátis por dia, estúdio 3D com 8.000+ poses, treino de LoRA, vídeos com som e comunidade.",
+      "summaryTitle": "O que você pode fazer no Aipictors (Recursos e Preços)",
+      "summaryDescription": "Geração de imagens gratuita, estúdio 3D, treino de LoRA, vídeos IA, comunidade e detalhes sobre os planos.",
       "coverAlt": "Ilustração gerada por IA de uma mulher trabalhando em uma mesa com um monitor exibindo arte, um manequim de desenho de madeira e uma mesa digitalizadora",
       "updatedAt": "2026-12-10",
       "blocks": [
         {
           "type": "p",
-          "text": "O Aipictors é um site onde você pode criar imagens e vídeos com IA e publicá-los como obras. Ele funciona diretamente no navegador, sem necessidade de instalação ou de um PC potente. Este guia apresenta os recursos disponíveis hoje, com capturas de tela, e termina com os preços de cada plano."
+          "text": "O Aipictors é um site onde você pode criar imagens e vídeos com IA e publicá-los como obras. Ele funciona diretamente no seu navegador, sem necessidade de instalação ou de um PC potente. Este guia apresenta os recursos disponíveis hoje, com capturas de tela, e termina com os preços de cada plano."
         },
         {
           "type": "h2",
-          "text": "Gerador de imagens por IA: 10 imagens grátis por dia"
+          "text": "Gerador de imagens IA: 10 imagens grátis por dia"
         },
         {
           "type": "feature",
           "image": "ft-generation-en",
-          "alt": "O gerador do Aipictors: uma caixa de texto simples onde você descreve a imagem e pressiona Gerar",
+          "alt": "O gerador do Aipictors: uma caixa de texto simples onde você descreve uma imagem e pressiona Gerar",
           "title": "10 imagens grátis todos os dias, inclusive pelo celular",
           "badge": "Free",
-          "text": "Faça login e gere até 10 imagens por dia gratuitamente. Você pode começar descrevendo a imagem em uma frase, e funciona da mesma forma no navegador do seu celular.",
+          "text": "Faça login e você poderá gerar até 10 imagens por dia gratuitamente. Você pode começar descrevendo a imagem em uma frase, e funciona da mesma forma no navegador do seu celular.",
           "to": "/generation",
           "linkLabel": "Abrir o gerador"
         },
@@ -40,7 +40,7 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
           "alt": "Seleção de modelos no gerador: modelos de ilustração, semi-realista, realista e de fundo com exemplos de estilo",
           "title": "Muitos modelos, além de LoRA e ControlNet",
           "badge": "Free",
-          "text": "Escolha entre diversos modelos, desde estilos de anime até fotorrealistas, incluindo SDXL, Illustrious, Pony e SD1.5. Adicione um LoRA para um estilo ou personagem, ou use o ControlNet para gerar a partir de uma pose ou line art.",
+          "text": "Escolha entre muitos modelos, desde estilos de anime até fotorrealistas, incluindo SDXL, Illustrious, Pony, SD1.5 e o novo Z-Image Turbo. Adicione um LoRA para um estilo ou personagem, ou use o ControlNet para gerar a partir de uma pose ou line art. A lista de LoRA mostra apenas os que funcionam com o modelo escolhido, para que você não adicione um que não tenha efeito.",
           "to": "/models",
           "linkLabel": "Navegar pelos modelos"
         },
@@ -53,16 +53,35 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
           "image": "ft-studio-en",
           "alt": "O estúdio 3D: um manequim de desenho posicionado em uma cena de sala de aula com controles de movimento e rotação",
           "title": "Gerar a partir de uma composição 3D",
-          "text": "Posicione um manequim, defina sua pose e o ângulo da câmera, e transforme essa composição em uma imagem. Você também pode adicionar cenários e objetos, facilitando a criação de posições e ângulos difíceis de descrever apenas com palavras.",
+          "text": "Posicione um manequim de desenho, defina sua pose e o ângulo da câmera, e transforme essa composição em uma imagem. Você também pode adicionar cenas e objetos, permitindo definir posições e ângulos difíceis de descrever em palavras.",
           "to": "/generation/studio",
           "linkLabel": "Abrir o estúdio 3D"
         },
         {
+          "type": "list",
+          "items": [
+            "Composição por IA (novo em dezembro de 2026): descreva uma cena em uma frase e a IA posiciona as figuras, poses, móveis, objetos, o fundo e a câmera para você. Tudo permanece editável depois. Cada uso custa 3 moedas, com um limite diário que aumenta conforme o seu plano.",
+            "Uma biblioteca de poses com 8.014 opções em 12 categorias, além de 900 clipes de movimento que você pode percorrer quadro a quadro para escolher uma pose (dados de dezembro de 2026).",
+            "724 objetos e peças de cenário para colocar na sua cena, desde carteiras de sala de aula, cadeiras de escritório e camas até guarda-chuvas, cerejeiras, máquinas de venda automática, bicicletas e animais (dados de dezembro de 2026).",
+            "Hip IK, 52 formas de mão, cópia e espelhamento de poses, e um quadro de referência de imagem para copiar uma pose a partir de uma foto."
+          ]
+        },
+        {
+          "type": "feature",
+          "image": "ft-studio-en",
+          "alt": "O estúdio 3D com um manequim de desenho posicionado, usado para navegar na biblioteca de referência de poses",
+          "title": "Biblioteca de referência de poses gratuita",
+          "badge": "Free",
+          "text": "Navegue por todas as 8.014 poses por categoria ou pesquise por palavras-chave, sem necessidade de login. Abra qualquer pose no estúdio 3D para usá-la na geração ou como referência de desenho.",
+          "to": "/generation/poses",
+          "linkLabel": "Navegar pelas poses"
+        },
+        {
           "type": "feature",
           "image": "ft-train-en",
-          "alt": "Página de Treinar LoRA: um diagrama mostrando um LoRA de personagem criado a partir de algumas imagens",
+          "alt": "A página de Treinar um LoRA: um diagrama mostrando um LoRA de personagem feito a partir de algumas imagens",
           "title": "Treine seu próprio LoRA",
-          "badge": "Lite e superior",
+          "badge": "Lite and up",
           "text": "Crie um LoRA a partir de imagens da sua própria arte ou personagem original e use-o para gerar imagens imediatamente. Os planos incluem de 1 a 2 treinamentos gratuitos por mês; após isso, cada treinamento custa 450 moedas.",
           "to": "/models/train",
           "linkLabel": "Sobre o treinamento de LoRA"
@@ -70,9 +89,9 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-upload-en",
-          "alt": "Página de Enviar modelo: as regras de envio e um botão Adicionar via URL",
+          "alt": "A página de Enviar um modelo: as regras de envio e um botão Adicionar via URL",
           "title": "Envie e compartilhe LoRAs e checkpoints",
-          "text": "Envie modelos que você criou, ou modelos que permitam redistribuição, para que todos possam usá-los no gerador do Aipictors. Modelos do Civitai podem ser importados apenas colando a URL da página.",
+          "text": "Envie modelos que você criou, ou modelos que permitem redistribuição, e todos poderão usá-los no gerador do Aipictors. Modelos no Civitai podem ser importados apenas colando a URL da página. O modelo base (SDXL, Illustrious, Pony, SD1.5, Z-Image e mais) é detectado a partir do arquivo, então os LoRAs de Z-Image já estão prontos para uso com o Z-Image Turbo.",
           "to": "/models/upload",
           "linkLabel": "Enviar um modelo"
         },
@@ -83,30 +102,30 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-keywords-en",
-          "alt": "Janela Selecionar a partir de palavras-chave com conjuntos prontos e categorias como penteado e expressão",
-          "title": "Escolha palavras-chave, gere a partir de uma imagem, remova fundos",
-          "text": "Não precisa escrever um prompt do zero: monte um selecionando palavras-chave (tags do Danbooru) como penteados e expressões. Você também pode remover o fundo de uma imagem gerada para usá-la como um recorte.",
+          "alt": "A caixa de diálogo Selecionar a partir de palavras-chave com conjuntos prontos e categorias como penteado e expressão",
+          "title": "Escolher palavras-chave, gerar a partir de uma imagem, remover fundos",
+          "text": "Não é preciso escrever um prompt do zero: monte um tocando em palavras-chave (tags do Danbooru) como penteados e expressões. Você também pode remover o fundo de uma imagem gerada para usá-la como um recorte.",
           "to": "/generation",
           "linkLabel": "Abrir o gerador"
         },
         {
           "type": "list",
           "items": [
-            "Image to image (img2img) e redesenho apenas da parte que deseja corrigir: Lite e superior",
+            "Image to image (img2img) e redesenhar apenas a parte que você deseja corrigir: Lite and up",
             "Geração em tempo real que atualiza a imagem conforme você desenha",
-            "Geração agendada para lotes em um horário definido e modo rápido para esperas menores: Standard e superior"
+            "Geração agendada para lotes em um horário definido, e modo rápido para esperas menores: Standard and up"
           ]
         },
         {
           "type": "h2",
-          "text": "Gerador de vídeo por IA"
+          "text": "Gerador de vídeo IA"
         },
         {
           "type": "feature",
           "image": "ft-video-en",
-          "alt": "Página de geração de vídeo por IA listando imagem para vídeo, texto para vídeo, 5, 10 e 15 segundos e mais",
+          "alt": "A página de geração de vídeo IA listando imagem para vídeo, texto para vídeo, 5, 10 e 15 segundos e mais",
           "title": "Vídeos com som a partir de uma imagem ou texto",
-          "text": "Anime uma imagem que você gerou ou uma obra que publicou, ou crie um vídeo apenas com texto. Os vídeos têm 5, 10 ou 15 segundos de duração, em 720p ou 1080p, e incluem som. Os planos vêm com uma franquia mensal gratuita.",
+          "text": "Anime uma imagem que você gerou ou uma obra que você publicou, ou faça um vídeo apenas com texto. Os vídeos têm 5, 10 ou 15 segundos de duração, em 720p ou 1080p, e incluem som. Os planos vêm com uma franquia mensal gratuita.",
           "to": "/video-generation",
           "linkLabel": "Abrir geração de vídeo"
         },
@@ -117,10 +136,10 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
         {
           "type": "feature",
           "image": "ft-rankings-en",
-          "alt": "Página de Rankings com as três melhores obras do dia exibidas com coroas",
+          "alt": "A página de Rankings com as três melhores obras do dia exibidas com coroas",
           "title": "Mais de 700.000 obras e uma comunidade",
           "badge": "Free",
-          "text": "Mais de 700.000 obras já foram publicadas. Use o prompt e as configurações de qualquer obra que você goste para gerar a sua própria, e faça com que sua arte seja vista através do Tema do dia, rankings e eventos.",
+          "text": "Mais de 700.000 obras foram publicadas. Use o prompt e as configurações de qualquer obra que você goste para gerar a sua própria, e faça com que sua arte seja vista através de temas do dia, rankings e eventos.",
           "to": "/rankings",
           "linkLabel": "Ver os rankings"
         },
@@ -129,7 +148,7 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
           "items": [
             "Pedidos pagos: encomende obras de criadores que você gosta",
             "Moedas de apoio: incentive seus criadores favoritos com moedas",
-            "Tradução automática de comentários: converse com pessoas do mundo todo no seu próprio idioma",
+            "Tradução automática de comentários: converse com pessoas ao redor do mundo no seu próprio idioma",
             "Aplicativos para iOS e Android para navegar e publicar obras"
           ]
         },
@@ -139,7 +158,7 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
         },
         {
           "type": "p",
-          "text": "A maioria dos recursos acima é gratuita. Um plano pago (Aipictors+) oferece mais imagens por geração e por dia, além de adicionar image to image, treino de LoRA, sem anúncios e muito mais. Você pode cancelar a qualquer momento."
+          "text": "A maioria dos recursos acima é gratuita. Um plano pago (Aipictors+) oferece mais imagens por geração e por dia, além de adicionar image to image, treinamento de LoRA, sem anúncios e muito mais. Você pode cancelar a qualquer momento."
         },
         {
           "type": "plans"
@@ -149,15 +168,15 @@ export const GUIDE_TEXT_PT: GuideLocaleText = {
           "title": "Leia a seguir",
           "items": [
             {
-              "label": "Comparar planos em detalhes",
+              "label": "Compare os planos em detalhes",
               "to": "/plus"
             },
             {
-              "label": "Do início da geração à publicação no Aipictors",
+              "label": "De gerar a publicar no Aipictors",
               "to": "/guides/generate-and-post"
             },
             {
-              "label": "Como escrever prompts para IA de anime",
+              "label": "Como escrever prompts de arte IA de anime",
               "to": "/guides/prompt-basics"
             }
           ]

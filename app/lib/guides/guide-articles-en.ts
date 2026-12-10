@@ -5,13 +5,14 @@ import type { GuideArticleText, GuideLocaleText } from "~/lib/guides/guide-types
 /**
  * 解説記事の英語版（/en/guides/:slug）。直訳ではなく、英語で検索する人の言い方に合わせた見出しにする。
  * 画面の名前・機能は日本語版と食い違わないようにし、英語の画面の表示（app/locales/en）に合わせる。
- * 決まりは guide-articles.ts の冒頭と同じ（数値は書かずにリンク、ほかのサービスと比べない）
+ * 決まりは guide-articles.ts の冒頭と同じ（数値は書かずにリンク、ほかのサービスと比べない）。
+ * 例外: 3Dスタジオのポーズ・素材の数は海外向けの紹介で強みになるので、時点（as of …）を付けて書く（オーナー 12/10）
  */
 const GUIDE_ARTICLES_EN: Record<GuideSlug, GuideArticleText> = {
   features: {
     title: "Aipictors Features and Pricing: Free AI Art Generator",
     description:
-      "What you can do on Aipictors: 10 free AI images a day, a 3D pose studio, LoRA training and sharing, AI video with sound, and a community of AI art. Features and plan prices in one place.",
+      "What you can do on Aipictors: 10 free AI images a day, a 3D pose studio with 8,000+ poses and AI Composition, LoRA training and sharing, AI video with sound, and a community of AI art. Features and plan prices in one place.",
     summaryTitle: "What You Can Do on Aipictors (Features and Pricing)",
     summaryDescription:
       "Free image generation, 3D studio, LoRA training, AI video, community, and the price of each plan",
@@ -40,7 +41,7 @@ const GUIDE_ARTICLES_EN: Record<GuideSlug, GuideArticleText> = {
         alt: "Model selection in the generator: illustration, semi-real, real and background models with style samples",
         title: "Many models, plus LoRA and ControlNet",
         badge: "Free",
-        text: "Choose from many models, from anime styles to photorealistic ones, including SDXL, Illustrious, Pony and SD1.5. Add a LoRA for a style or character, or use ControlNet to generate from a pose or line art.",
+        text: "Choose from many models, from anime styles to photorealistic ones, including SDXL, Illustrious, Pony, SD1.5 and the newer Z-Image Turbo. Add a LoRA for a style or character, or use ControlNet to generate from a pose or line art. The LoRA list only shows LoRAs that work with the model you picked, so you do not add one that has no effect.",
         to: "/models",
         linkLabel: "Browse models",
       },
@@ -53,6 +54,25 @@ const GUIDE_ARTICLES_EN: Record<GuideSlug, GuideArticleText> = {
         text: "Place a drawing mannequin, set its pose and the camera angle, and turn that composition into an image. You can also add scenes and props, so you can set positions and angles that are hard to describe in words.",
         to: "/generation/studio",
         linkLabel: "Open the 3D studio",
+      },
+      {
+        type: "list",
+        items: [
+          "AI Composition (new in December 2026): describe a scene in a sentence, and AI places the figures, their poses, furniture, props, the background and the camera for you. Everything stays editable afterwards. Each use costs 3 coins, with a daily limit that grows with your plan.",
+          "A pose library of 8,014 poses in 12 categories, plus 900 motion clips you can scrub frame by frame to pick a pose (as of December 2026).",
+          "724 props and set pieces to place in your scene, from classroom desks, office chairs and beds to umbrellas, cherry trees, vending machines, bicycles and animals (as of December 2026).",
+          "Hip IK, 52 hand shapes, copying and mirroring poses, and a reference image board for tracing a pose from a picture.",
+        ],
+      },
+      {
+        type: "feature",
+        image: "ft-studio-en",
+        alt: "The 3D studio with a posed drawing mannequin, used to browse the pose reference library",
+        title: "Free pose reference library",
+        badge: "Free",
+        text: "Browse all 8,014 poses by category or search them by keyword, no sign-in needed. Open any pose in the 3D studio to use it for generation, or use it as a drawing reference.",
+        to: "/generation/poses",
+        linkLabel: "Browse poses",
       },
       {
         type: "feature",
@@ -69,7 +89,7 @@ const GUIDE_ARTICLES_EN: Record<GuideSlug, GuideArticleText> = {
         image: "ft-upload-en",
         alt: "The Upload a model page: the upload rules and an Add from URL button",
         title: "Upload and share LoRAs and checkpoints",
-        text: "Upload models you made, or models that allow redistribution, and everyone can use them in the Aipictors generator. Models on Civitai can be imported just by pasting the page URL.",
+        text: "Upload models you made, or models that allow redistribution, and everyone can use them in the Aipictors generator. Models on Civitai can be imported just by pasting the page URL. The base model (SDXL, Illustrious, Pony, SD1.5, Z-Image and more) is detected from the file, so Z-Image LoRAs are ready to use with Z-Image Turbo.",
         to: "/models/upload",
         linkLabel: "Upload a model",
       },
