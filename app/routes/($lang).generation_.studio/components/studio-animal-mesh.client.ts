@@ -29,7 +29,9 @@ export const studioAnimalShapes = [
 
 export type StudioAnimalShape = (typeof studioAnimalShapes)[number]
 
-export const isAnimalShape = (value: string | null): value is StudioAnimalShape =>
+export const isAnimalShape = (
+  value: string | null,
+): value is StudioAnimalShape =>
   value !== null && (studioAnimalShapes as readonly string[]).includes(value)
 
 export const parseAnimalShape = (
@@ -110,10 +112,7 @@ export const createAnimalMesh = (
   const head = new Group()
   const skull = ellipsoid([s.head, s.head * 0.92, s.head * 0.95], material)
   head.add(skull)
-  const snout = ellipsoid(
-    [s.snout * 0.75, s.snout * 0.6, s.snout],
-    material,
-  )
+  const snout = ellipsoid([s.snout * 0.75, s.snout * 0.6, s.snout], material)
   snout.position.set(0, -s.head * 0.25, s.head * 0.85)
   head.add(snout)
   const nose = ellipsoid([s.snout * 0.25, s.snout * 0.2, s.snout * 0.2], dark)
@@ -181,7 +180,11 @@ export const createAnimalMesh = (
         [s.leg.radius * 2, s.body.height * 0.45, s.body.height * 0.6],
         material,
       )
-      thigh.position.set(side * s.body.width * 0.5, -s.body.height * 0.2, -halfLength * 0.55)
+      thigh.position.set(
+        side * s.body.width * 0.5,
+        -s.body.height * 0.2,
+        -halfLength * 0.55,
+      )
       body.add(thigh)
     }
     head.position.set(0, s.body.height * 0.4, halfLength + s.head * 0.4)
@@ -201,13 +204,21 @@ export const createAnimalMesh = (
     for (const side of [-1, 1]) {
       const front = limb(s.leg.radius, legLength * 0.9, material)
       front.rotation.x = -Math.PI / 2
-      front.position.set(side * s.body.width * 0.3, -s.body.height * 0.25, halfLength * 0.55)
+      front.position.set(
+        side * s.body.width * 0.3,
+        -s.body.height * 0.25,
+        halfLength * 0.55,
+      )
       body.add(front)
       const thigh = ellipsoid(
         [s.leg.radius * 2, s.body.height * 0.4, s.body.height * 0.6],
         material,
       )
-      thigh.position.set(side * s.body.width * 0.5, -s.body.height * 0.15, -halfLength * 0.5)
+      thigh.position.set(
+        side * s.body.width * 0.5,
+        -s.body.height * 0.15,
+        -halfLength * 0.5,
+      )
       body.add(thigh)
     }
     head.position.set(0, -s.body.height * 0.05, halfLength + s.head * 0.5)
@@ -235,7 +246,10 @@ export const createAnimalMesh = (
     for (const x of [bounds.min.x, bounds.max.x]) {
       for (const y of [bounds.min.y, bounds.max.y]) {
         for (const z of [bounds.min.z, bounds.max.z]) {
-          lowest = Math.min(lowest, box.set(x, y, z).applyMatrix4(mesh.matrixWorld).y)
+          lowest = Math.min(
+            lowest,
+            box.set(x, y, z).applyMatrix4(mesh.matrixWorld).y,
+          )
         }
       }
     }

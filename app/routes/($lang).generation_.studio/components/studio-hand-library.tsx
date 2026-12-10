@@ -85,7 +85,8 @@ export function StudioHandLibrary(props: Props) {
             onClick={() => setTarget(item.id)}
             className={cn(
               "h-7 rounded-md border bg-background text-[11px] hover:bg-muted",
-              target === item.id && "border-primary bg-primary/10 font-semibold",
+              target === item.id &&
+                "border-primary bg-primary/10 font-semibold",
             )}
           >
             {item.label}
@@ -100,7 +101,8 @@ export function StudioHandLibrary(props: Props) {
             onClick={() => setCategory(item.id)}
             className={cn(
               "h-7 rounded-full border px-2.5 text-[11px] hover:bg-muted",
-              category === item.id && "border-primary bg-primary/10 font-semibold",
+              category === item.id &&
+                "border-primary bg-primary/10 font-semibold",
             )}
           >
             {item.ja}

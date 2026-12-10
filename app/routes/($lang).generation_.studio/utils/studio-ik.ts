@@ -24,8 +24,10 @@ export const studioLimbs: StudioLimb[] = [
 const limbInfo = (limb: StudioLimb) => {
   const isLeg = limb.endsWith("Leg")
   const isRight = limb.startsWith("right")
-  const upper = `${isRight ? "right" : "left"}${isLeg ? "UpperLeg" : "UpperArm"}` as PoseJoint
-  const lower = `${isRight ? "right" : "left"}${isLeg ? "LowerLeg" : "LowerArm"}` as PoseJoint
+  const upper =
+    `${isRight ? "right" : "left"}${isLeg ? "UpperLeg" : "UpperArm"}` as PoseJoint
+  const lower =
+    `${isRight ? "right" : "left"}${isLeg ? "LowerLeg" : "LowerArm"}` as PoseJoint
   // OpenPose の点の番号（付け根・ひじひざ・手首足首）
   const index = isLeg
     ? isRight
@@ -273,12 +275,7 @@ export const moveHip = (
     const before = limbPoints(person, limb)
     // 先は元の世界の位置のまま: 骨盤が delta 動いたぶん相対の位置が逆に動く
     const target = before.end.clone().sub(delta)
-    pose = solveLimb(
-      { ...next, pose },
-      limb,
-      target,
-      naturalPole(person, limb),
-    )
+    pose = solveLimb({ ...next, pose }, limb, target, naturalPole(person, limb))
   }
   return { pose, dx: delta.x, dz: delta.z }
 }
@@ -292,7 +289,10 @@ export const findHipHeight = (person: ScenePerson): number =>
   computeSkeleton(person).pelvis.y
 
 /** ひじ・ひざの向きを、ふつうの向きから見て何度回したか（度。外向きが +） */
-export const findPoleAngle = (person: ScenePerson, limb: StudioLimb): number => {
+export const findPoleAngle = (
+  person: ScenePerson,
+  limb: StudioLimb,
+): number => {
   const { info, root, mid, end } = limbPoints(person, limb)
   const dir = bendDirection(root, mid, end)
   if (dir === null) return 0
@@ -364,9 +364,13 @@ export const moveLayerHip = (
   layer: StudioPersonLayer,
   delta: { x: number; y: number; z: number },
 ): StudioPersonLayer => {
-  const result = moveHip(toIkPerson(layer), new Vector3(delta.x, delta.y, delta.z), {
-    keepFeet: layer.poseOptions?.groundFeet !== false,
-  })
+  const result = moveHip(
+    toIkPerson(layer),
+    new Vector3(delta.x, delta.y, delta.z),
+    {
+      keepFeet: layer.poseOptions?.groundFeet !== false,
+    },
+  )
   return {
     ...layer,
     pose: result.pose,

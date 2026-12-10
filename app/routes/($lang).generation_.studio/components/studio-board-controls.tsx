@@ -28,7 +28,10 @@ export function StudioBoardControls(props: Props) {
   const board = props.layer.board
   if (board === undefined) return null
   return (
-    <div className="space-y-2 rounded-md border p-2.5" data-testid="studio-board">
+    <div
+      className="space-y-2 rounded-md border p-2.5"
+      data-testid="studio-board"
+    >
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
@@ -68,9 +71,10 @@ export function StudioBoardControls(props: Props) {
           )
         }}
       />
-      <label className="flex items-center justify-between gap-2 text-xs">
+      <div className="flex items-center justify-between gap-2 text-xs">
         <span>{t`生成の制御画像に入れる`}</span>
         <Switch
+          aria-label={t`生成の制御画像に入れる`}
           checked={board.isInControl}
           onCheckedChange={(checked) =>
             props.onChange(
@@ -86,7 +90,7 @@ export function StudioBoardControls(props: Props) {
             )
           }
         />
-      </label>
+      </div>
       <p className="text-[11px] text-muted-foreground leading-snug">
         {t`オフのあいだは、奥行き・骨格・書き出しの画像に写りません（編集の画面だけの目安です）。不透明度・位置・回転・大きさは上のスライダーで変えられます`}
       </p>

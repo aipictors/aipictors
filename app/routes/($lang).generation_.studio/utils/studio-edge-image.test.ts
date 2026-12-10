@@ -26,7 +26,9 @@ describe("studio-edge-image", () => {
     expect(count).toBeLessThan(200)
     expect(edges[20 * 40 + 20]).toBe(0)
     expect(edges[2 * 40 + 2]).toBe(0)
-    expect(edges[20 * 40 + 9] + edges[20 * 40 + 10] + edges[20 * 40 + 11]).toBeGreaterThan(0)
+    expect(
+      edges[20 * 40 + 9] + edges[20 * 40 + 10] + edges[20 * 40 + 11],
+    ).toBeGreaterThan(0)
   })
 
   it("真っ黒な画像には線が無い", () => {

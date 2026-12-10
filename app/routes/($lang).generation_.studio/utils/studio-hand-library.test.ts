@@ -14,7 +14,9 @@ describe("studio-hand-library", () => {
     expect(new Set(studioHandGestures.map((item) => item.id)).size).toBe(
       studioHandGestures.length,
     )
-    const categories = new Set(studioHandGestureCategories.map((item) => item.id))
+    const categories = new Set(
+      studioHandGestureCategories.map((item) => item.id),
+    )
     for (const item of studioHandGestures) {
       expect(categories.has(item.category)).toBe(true)
       expect(item.ja.length).toBeGreaterThan(0)
@@ -38,7 +40,11 @@ describe("studio-hand-library", () => {
     expect(left.left.curl.ring).toBe(1)
     expect(left.left.wrist).toEqual({ pitch: 10, yaw: 5, roll: 3 })
     expect(left.right).toEqual(hands.right)
-    const both = applyHandGestureToHands(hands, findHandGesture("fist")!, "both")
+    const both = applyHandGestureToHands(
+      hands,
+      findHandGesture("fist")!,
+      "both",
+    )
     expect(both.right.curl.little).toBe(1)
     expect(both.left.curl.little).toBe(1)
     const right = applyHandGestureToHands(hands, peace, "right")

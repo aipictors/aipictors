@@ -15,7 +15,9 @@ const toGray = (image: StudioPixels) => {
     const alpha = image.data[o + 3] / 255
     // 透明は黒（地）として扱う
     gray[i] =
-      (0.299 * image.data[o] + 0.587 * image.data[o + 1] + 0.114 * image.data[o + 2]) *
+      (0.299 * image.data[o] +
+        0.587 * image.data[o + 1] +
+        0.114 * image.data[o + 2]) *
       alpha
   }
   return gray
@@ -55,22 +57,39 @@ export const findCannyEdges = (
   const magnitude = new Float32Array(width * height)
   const direction = new Uint8Array(width * height)
   const at = (x: number, y: number) =>
-    gray[Math.min(height - 1, Math.max(0, y)) * width + Math.min(width - 1, Math.max(0, x))]
+    gray[
+      Math.min(height - 1, Math.max(0, y)) * width +
+        Math.min(width - 1, Math.max(0, x))
+    ]
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const gx =
-        -at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1) +
-        at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1)
+        -at(x - 1, y - 1) -
+        2 * at(x - 1, y) -
+        at(x - 1, y + 1) +
+        at(x + 1, y - 1) +
+        2 * at(x + 1, y) +
+        at(x + 1, y + 1)
       const gy =
-        -at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1) +
-        at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1)
+        -at(x - 1, y - 1) -
+        2 * at(x, y - 1) -
+        at(x + 1, y - 1) +
+        at(x - 1, y + 1) +
+        2 * at(x, y + 1) +
+        at(x + 1, y + 1)
       const index = y * width + x
       magnitude[index] = Math.hypot(gx, gy)
       // 勾配の向きを 4 方向（0: 横, 1: 右下がり, 2: 縦, 3: 右上がり）にまとめる
       let angle = (Math.atan2(gy, gx) * 180) / Math.PI
       if (angle < 0) angle += 180
       direction[index] =
-        angle < 22.5 || angle >= 157.5 ? 0 : angle < 67.5 ? 1 : angle < 112.5 ? 2 : 3
+        angle < 22.5 || angle >= 157.5
+          ? 0
+          : angle < 67.5
+            ? 1
+            : angle < 112.5
+              ? 2
+              : 3
     }
   }
   // 非極大抑制

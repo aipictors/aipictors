@@ -136,7 +136,9 @@ export function StudioPoseTools(props: Props) {
             <div className="text-xs">{t`左右反転・コピー`}</div>
             <button
               type="button"
-              onClick={() => props.onChange(mirrorPersonPose, `mirror:${props.layer.id}`)}
+              onClick={() =>
+                props.onChange(mirrorPersonPose, `mirror:${props.layer.id}`)
+              }
               className={configChipClass({
                 isSelected: false,
                 className: "h-8 w-full text-xs",

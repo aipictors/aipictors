@@ -35,7 +35,9 @@ export const mirrorHands = (value: StudioHands | undefined): StudioHands => {
 }
 
 /** 人物のポーズ（体・手・浮き）を左右反転する。位置・向き・見た目は変えない */
-export const mirrorPersonPose = (person: StudioPersonLayer): StudioPersonLayer => ({
+export const mirrorPersonPose = (
+  person: StudioPersonLayer,
+): StudioPersonLayer => ({
   ...person,
   pose: mirrorPose(person.pose),
   hands: mirrorHands(person.hands),

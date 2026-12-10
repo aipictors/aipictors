@@ -68,9 +68,7 @@ describe("studio-ik", () => {
     const base = findPoleAngle(crouched, "rightLeg")
     const turned = { ...crouched, pose: setPoleAngle(crouched, "rightLeg", 40) }
     expect(findPoleAngle(turned, "rightLeg")).toBeGreaterThan(base + 15)
-    expect(
-      ankle(turned, 10).distanceTo(ankle(crouched, 10)),
-    ).toBeLessThan(0.02)
+    expect(ankle(turned, 10).distanceTo(ankle(crouched, 10))).toBeLessThan(0.02)
     const other = {
       ...crouched,
       pose: setPoleAngle(crouched, "rightLeg", -40),
