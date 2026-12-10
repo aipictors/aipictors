@@ -117,6 +117,12 @@ export type StudioObjectLayer = StudioLayerBase & {
   /** studio-catalog の素材の ID */
   objectId: string
   transform: StudioTransform
+  /**
+   * 参考画像の板（objectId が reference-board）。画像の中身は IndexedDB（studio-scene-store の putDrawingImage）に
+   * 入れ、ここには ID だけ持つ。isInControl が false なら、生成の制御画像（奥行き・骨格・書き出し）には入れず、
+   * 編集の画面でだけ見える
+   */
+  board?: { imageId: string | null; aspect: number; isInControl: boolean }
 }
 
 /** 描画の 1 本の線。点は画面の幅・高さに対する 0〜1（x, y の順に並べる） */
@@ -290,14 +296,16 @@ export const createObjectLayer = (props: {
   rotationY?: number
   scale?: number
   prompt?: string
+  board?: StudioObjectLayer["board"]
 }): StudioObjectLayer => ({
   ...baseLayer(props.name, {
-    influences: ["depth"],
+    influences: props.board ? [] : ["depth"],
     prompt: props.prompt ?? "",
   }),
   kind: "object",
   objectId: props.objectId,
   transform: createTransform(props.position, props.rotationY ?? 0, props.scale),
+  ...(props.board ? { board: props.board } : {}),
 })
 
 export const createDrawingLayer = (props: {

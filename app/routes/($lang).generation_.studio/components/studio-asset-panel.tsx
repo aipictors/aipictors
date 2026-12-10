@@ -19,6 +19,8 @@ import {
   studioCharacterModels,
   studioObjectCategories,
   studioObjects,
+  studioReferenceBoard,
+  studioReferenceBoardId,
   studioScenePresets,
 } from "~/routes/($lang).generation_.studio/utils/studio-catalog"
 import {
@@ -374,6 +376,17 @@ export function StudioAssetPanel(props: Props) {
                 {t(item.label)}
               </button>
             ))}
+          <button
+            type="button"
+            className={tileClass}
+            onClick={() => props.onAddObject(studioReferenceBoardId)}
+            data-testid="studio-add-reference-board"
+          >
+            <span className="text-xl" aria-hidden="true">
+              {studioReferenceBoard.icon}
+            </span>
+            {t(studioReferenceBoard.label)}
+          </button>
           <input
             ref={fileInputRef}
             type="file"

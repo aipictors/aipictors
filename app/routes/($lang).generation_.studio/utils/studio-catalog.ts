@@ -120,6 +120,7 @@ export type StudioObjectCategory =
   | "props"
   | "architecture"
   | "nature"
+  | "animals"
 
 export const studioObjectCategories: {
   id: StudioObjectCategory
@@ -129,10 +130,22 @@ export const studioObjectCategories: {
   { id: "props", label: msg`小物` },
   { id: "architecture", label: msg`建築` },
   { id: "nature", label: msg`自然` },
+  { id: "animals", label: msg`動物のポーズ` },
 ]
 
 /** 形を作って出す素材（ファイルが無いもの） */
-export type StudioProceduralShape = "cup" | "curtain" | "box" | "cylinder"
+export type StudioProceduralShape =
+  | "cup"
+  | "curtain"
+  | "box"
+  | "cylinder"
+  | "cat-stand"
+  | "cat-sit"
+  | "cat-lie"
+  | "dog-stand"
+  | "dog-sit"
+  | "dog-lie"
+  | "board"
 
 export type StudioObject = {
   id: string
@@ -180,6 +193,25 @@ const kenney = (
   fit,
   tag,
   icon,
+})
+
+const animalPose = (
+  id: StudioProceduralShape,
+  label: MessageDescriptor,
+  icon: string,
+  height: number,
+  tag: string,
+  color: string,
+): StudioObject => ({
+  id,
+  label,
+  category: "animals",
+  file: null,
+  procedural: id,
+  fit: { axis: "y", size: height },
+  tag,
+  icon,
+  color,
 })
 
 export const studioObjects: StudioObject[] = [
@@ -479,7 +511,31 @@ export const studioObjects: StudioObject[] = [
     icon: "🛢️",
     color: "#b9c0cc",
   },
+  // 動物のポーズ（猫・犬）。ボーンのある素材が無いので、ポーズごとに別の形を作る（studio-animal-mesh）
+  animalPose("cat-stand", msg`猫（立つ）`, "🐈", 0.3, "cat, standing", "#c9a27a"),
+  animalPose("cat-sit", msg`猫（座る）`, "🐱", 0.3, "cat, sitting", "#c9a27a"),
+  animalPose("cat-lie", msg`猫（伏せる）`, "😺", 0.17, "cat, lying down", "#c9a27a"),
+  animalPose("dog-stand", msg`犬（立つ）`, "🐕", 0.6, "dog, standing", "#b98a5a"),
+  animalPose("dog-sit", msg`犬（座る）`, "🐶", 0.6, "dog, sitting", "#b98a5a"),
+  animalPose("dog-lie", msg`犬（伏せる）`, "🐩", 0.3, "dog, lying down", "#b98a5a"),
 ]
+
+/**
+ * 参考画像の板（画像を 3D の板として置く）。AIで構図の素材には入れない（studioObjects の外）ので、
+ * 素材の一覧ではなく「参考画像を置く」ボタンから置く
+ */
+export const studioReferenceBoardId = "reference-board"
+export const studioReferenceBoard: StudioObject = {
+  id: studioReferenceBoardId,
+  label: msg`参考画像の板`,
+  category: "props",
+  file: null,
+  procedural: "board",
+  fit: { axis: "y", size: 1 },
+  tag: "",
+  icon: "🖼️",
+  color: "#9aa3b2",
+}
 
 const libraryObjects = new Map<string, StudioObject>()
 
@@ -509,7 +565,9 @@ const toLibraryObject = (entry: StudioLibraryEntry): StudioObject => {
  * 素材を id で引く。前からある素材のほか、追加の素材（読み込み済みのカテゴリだけ）も引ける
  */
 export const findStudioObject = (id: string) => {
-  const own = studioObjects.find((item) => item.id === id)
+  const own =
+    studioObjects.find((item) => item.id === id) ??
+    (id === studioReferenceBoard.id ? studioReferenceBoard : undefined)
   if (own) return own
   const entry = findStudioLibraryEntry(id)
   return entry ? toLibraryObject(entry) : null

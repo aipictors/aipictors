@@ -29,6 +29,11 @@ export type StudioMotionClipEntry = {
   cat: string
   ja: string
   en: string
+  /** 見分けられる名前（動作・説明の言葉・長さ。同じなら番号）。古い manifest には無い */
+  label?: string
+  labelEn?: string
+  /** 元の動きの説明（CMU の英語の説明。無いこともある） */
+  desc?: string
   tags: string[]
   frames: number
   /** manifest の URL からの相対 */
@@ -162,11 +167,18 @@ export const findStudioMotionFrameAt = (props: {
 
 // ---------------------------------------------------------------- 検索
 
-/** 同じ名前のクリップが多い（立つ 78 本など）ので、カテゴリ内の番号を付けて見分けられるようにする */
+/**
+ * 同じ名前のクリップが多い（立つ 78 本など）ので、見分けられる名前（動作・説明の言葉・長さ）を出す。
+ * 古い manifest（名前が無い）はカテゴリ内の番号を付ける
+ */
 export const formatStudioMotionName = (
-  clip: Pick<StudioMotionClipEntry, "ja" | "en"> & { id?: string },
+  clip: Pick<StudioMotionClipEntry, "ja" | "en" | "label" | "labelEn"> & {
+    id?: string
+  },
   locale: string,
 ) => {
+  const label = locale === "ja" ? clip.label : clip.labelEn
+  if (label !== undefined && label !== "") return label
   const name = locale === "ja" ? clip.ja : clip.en
   const index = Number(clip.id?.split("/")[1])
   return Number.isInteger(index) ? `${name} #${index + 1}` : name
@@ -195,7 +207,7 @@ export const filterStudioMotionClips = (
     }
     if (words.length === 0) return true
     const hay = normalizeStudioPoseText(
-      `${clip.ja} ${clip.en} ${clip.tags.join(" ").replace(/_/g, " ")} ${categories.get(clip.cat) ?? ""}`,
+      `${clip.ja} ${clip.en} ${clip.label ?? ""} ${clip.labelEn ?? ""} ${clip.tags.join(" ").replace(/_/g, " ")} ${categories.get(clip.cat) ?? ""}`,
     )
     return words.every((word) => hay.includes(word))
   })

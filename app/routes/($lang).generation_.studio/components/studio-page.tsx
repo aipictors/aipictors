@@ -179,7 +179,10 @@ import {
   StudioPreviewStrip,
   type StudioPreviews,
 } from "~/routes/($lang).generation_.studio/components/studio-preview-strip"
-import { StudioSceneMenu } from "~/routes/($lang).generation_.studio/components/studio-scene-menu"
+import {
+  type StudioControlExportKind,
+  StudioSceneMenu,
+} from "~/routes/($lang).generation_.studio/components/studio-scene-menu"
 import { StudioShareDialog } from "~/routes/($lang).generation_.studio/components/studio-share-dialog"
 import { StudioSharedBrowser } from "~/routes/($lang).generation_.studio/components/studio-shared-browser"
 import {
@@ -1140,6 +1143,9 @@ function StudioWorkspace() {
             z: Math.round((current.camera.target.z - 0.3) * 10) / 10,
           },
           prompt: object.tag,
+          ...(object.procedural === "board"
+            ? { board: { imageId: null, aspect: 1, isInControl: false } }
+            : {}),
         }),
       ),
     )
@@ -3075,8 +3081,35 @@ function StudioWorkspace() {
     </div>
   )
 
+  /** 制御画像（OpenPose・深度・線画・法線）を、今のカメラ・縦横比で PNG に保存する */
+  const exportControlImage = (kind: StudioControlExportKind) => {
+    const engine = engineRef.current
+    if (engine === null) return
+    const long = 1024
+    const width = aspect >= 1 ? long : Math.round(long * aspect)
+    const height = aspect >= 1 ? Math.round(long / aspect) : long
+    const image =
+      kind === "pose"
+        ? engine.renderPoseImage(width, height)
+        : kind === "depth"
+          ? engine.renderDepthImage(width, height)
+          : kind === "line"
+            ? engine.renderLineImage(width, height)
+            : engine.renderNormalImage(width, height)
+    if (image === "") {
+      toast(t`画像を作れませんでした`)
+      return
+    }
+    const link = document.createElement("a")
+    link.href = image
+    link.download = `studio-${kind}-${width}x${height}.png`
+    link.click()
+    toast(t`${link.download} を保存しました`)
+  }
+
   const sceneMenu = (
     <StudioSceneMenu
+      onExportControl={exportControlImage}
       isCompact={!isDesktop}
       scene={scene}
       onLoad={(next) => update(() => next)}
@@ -3172,6 +3205,11 @@ function StudioWorkspace() {
             : { id: pairState.id, isSwapped: pairState.isSwapped }
         }
         onClearPair={clearPair}
+        onChangeOther={(id, updater) =>
+          changeLayer(id, (layer) =>
+            layer.kind === "person" ? updater(layer) : layer,
+          )
+        }
         onOpenBodyMap={openDetail}
         onOpenHands={openHandsFromBar}
       />

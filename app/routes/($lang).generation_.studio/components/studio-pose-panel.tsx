@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
+import { StudioPoseTools } from "~/routes/($lang).generation_.studio/components/studio-pose-tools"
 import { StudioPoseLibrary } from "~/routes/($lang).generation_.studio/components/studio-pose-library"
 import {
   isAdultDoll,
@@ -40,6 +41,11 @@ type Props = {
   ) => void
   pair: { id: string; isSwapped: boolean } | null
   onClearPair: () => void
+  /** 別の人物のレイヤーを変える（ポーズのコピー） */
+  onChangeOther: (
+    id: string,
+    updater: (layer: StudioPersonLayer) => StudioPersonLayer,
+  ) => void
   onOpenBodyMap: () => void
   onOpenHands: () => void
 }
@@ -126,6 +132,12 @@ export function StudioPosePanel(props: Props) {
           {t`手の編集`}
         </button>
       </div>
+      <StudioPoseTools
+        layer={props.layer}
+        people={props.people}
+        onChange={props.onChange}
+        onChangeOther={props.onChangeOther}
+      />
       <StudioPoseLibrary
         poseId={poseId ?? ""}
         pairId={pairId}

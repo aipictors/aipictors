@@ -19,6 +19,7 @@ import { PhotoMaterialPicker } from "~/routes/($lang).generation._index/componen
 import { Input } from "~/components/ui/input"
 import { Slider } from "~/components/ui/slider"
 import { Switch } from "~/components/ui/switch"
+import { StudioBoardControls } from "~/routes/($lang).generation_.studio/components/studio-board-controls"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import { configChipClass } from "~/routes/($lang).generation._index/components/config-view/generation-config-parts"
@@ -692,6 +693,9 @@ export function StudioLayerDetail(props: Props) {
               )
             }
           />
+          {layer.kind === "object" && layer.board !== undefined && (
+            <StudioBoardControls layer={layer} onChange={props.onChange} />
+          )}
           {layer.kind === "object" &&
             findStudioLibraryEntry(layer.objectId)?.credit && (
               <p className="text-[11px] text-muted-foreground">

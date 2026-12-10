@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import {
+  DownloadIcon,
   FilePlusIcon,
   FolderOpenIcon,
   GlobeIcon,
@@ -32,8 +33,12 @@ type Props = {
   onPublish?: () => void
   /** みんなのシーンから読み込む */
   onBrowse?: () => void
+  /** 制御画像（OpenPose・深度・線画・法線）を PNG で保存する */
+  onExportControl?: (kind: StudioControlExportKind) => void
   isCompact?: boolean
 }
+
+export type StudioControlExportKind = "pose" | "depth" | "line" | "normal"
 
 /**
  * シーンの保存（ブラウザに保存）・読み込み・新しいシーン
@@ -167,6 +172,33 @@ export function StudioSceneMenu(props: Props) {
                 {t`みんなのシーンから読み込む`}
               </Button>
             )}
+          </div>
+        )}
+        {props.onExportControl && (
+          <div className="space-y-1 border-t pt-3">
+            <div className="font-medium text-xs">{t`制御画像を PNG で保存`}</div>
+            <div className="grid grid-cols-2 gap-1">
+              {(
+                [
+                  ["pose", t`OpenPose`],
+                  ["depth", t`深度`],
+                  ["line", t`線画（Canny）`],
+                  ["normal", t`法線`],
+                ] as const
+              ).map(([kind, label]) => (
+                <Button
+                  key={kind}
+                  variant="outline"
+                  size="sm"
+                  className="gap-1.5"
+                  onClick={() => props.onExportControl?.(kind)}
+                  data-testid={`studio-export-${kind}`}
+                >
+                  <DownloadIcon className="size-4" />
+                  {label}
+                </Button>
+              ))}
+            </div>
           </div>
         )}
         <Button

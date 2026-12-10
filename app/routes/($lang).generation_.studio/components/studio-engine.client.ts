@@ -1,3 +1,7 @@
+import {
+  createAnimalMesh,
+  isAnimalShape,
+} from "~/routes/($lang).generation_.studio/components/studio-animal-mesh.client"
 import { type VRM, VRMLoaderPlugin, VRMUtils } from "@pixiv/three-vrm"
 import {
   AmbientLight,
@@ -19,6 +23,7 @@ import {
   type Material,
   Mesh,
   MeshBasicMaterial,
+  MeshNormalMaterial,
   MeshStandardMaterial,
   type Object3D,
   PerspectiveCamera,
@@ -32,6 +37,7 @@ import {
   SkinnedMesh,
   SphereGeometry,
   SRGBColorSpace,
+  TextureLoader,
   Vector2,
   Vector3,
   WebGLRenderer,
@@ -89,6 +95,11 @@ import {
   toExpressionWeights,
   toFaceRig,
 } from "~/routes/($lang).generation_.studio/utils/studio-expression"
+import {
+  findCannyEdges,
+  toLinePixels,
+} from "~/routes/($lang).generation_.studio/utils/studio-edge-image"
+import { loadDrawingImage } from "~/routes/($lang).generation_.studio/utils/studio-scene-store"
 import { isDepthLayer } from "~/routes/($lang).generation_.studio/utils/studio-generation"
 import {
   drawOpenposeHands,
@@ -197,6 +208,10 @@ export type StudioEngine = {
   renderDepthImage: (width: number, height: number) => string
   /** 3D の見た目だけ（地は透明）。背景・描画と重ねてプレビューにする */
   renderModelImage: (width: number, height: number) => string
+  /** 法線の画像（PNG）。書き出し用 */
+  renderNormalImage: (width: number, height: number) => string
+  /** 線画（Canny 相当、黒地に白い線）の画像（PNG）。書き出し用 */
+  renderLineImage: (width: number, height: number) => string
   /** 画面の左から順の、生成に使う人物の ID */
   findScreenOrder: () => string[]
   /** 人物の画面の上の範囲（生成の枠の幅・高さに対する 0〜1） */
@@ -454,6 +469,9 @@ const toScenePerson = (layer: StudioPersonLayer): ScenePerson => ({
 
 /** 形を作る素材（カップ・カーテンなど） */
 const createProceduralMesh = (object: StudioObject): Object3D => {
+  if (isAnimalShape(object.procedural)) {
+    return createAnimalMesh(object.procedural, object.color)
+  }
   const material = new MeshStandardMaterial({
     color: object.color ?? "#cccccc",
     roughness: 0.8,
@@ -497,7 +515,9 @@ const toSourceKey = (layer: Studio3dLayer) =>
     ? isDollCharacter(layer.characterId)
       ? layer.characterId
       : `vrm:${layer.characterId}`
-    : layer.objectId
+    : layer.board
+      ? `${layer.objectId}:${layer.board.imageId ?? ""}:${layer.board.aspect}`
+      : layer.objectId
 
 type LayerEntry = {
   layer: Studio3dLayer
@@ -905,6 +925,38 @@ export const createStudioEngine = (
             changeLoading(-1)
             requestRender()
           })
+        return
+      }
+      if (object.procedural === "board") {
+        const board = layer.board
+        const mesh = new Mesh(
+          new PlaneGeometry(board?.aspect ?? 1, 1),
+          new MeshBasicMaterial({
+            color: object.color ?? "#9aa3b2",
+            side: DoubleSide,
+          }),
+        )
+        fitObject(mesh, object.fit)
+        entry.fit.add(mesh)
+        ownMaterials(entry, mesh)
+        applyOpacity(entry)
+        if (board?.imageId) {
+          const imageId = board.imageId
+          void loadDrawingImage(imageId).then((src) => {
+            if (src === null || isDisposed || entries.get(layer.id) !== entry) {
+              return
+            }
+            new TextureLoader().load(src, (texture) => {
+              if (isDisposed || entries.get(layer.id) !== entry) return
+              texture.colorSpace = SRGBColorSpace
+              const material = mesh.material as MeshBasicMaterial
+              material.map = texture
+              material.color.set("#ffffff")
+              material.needsUpdate = true
+              requestRender()
+            })
+          })
+        }
         return
       }
       if (object.file === null) {
@@ -1841,7 +1893,8 @@ export const createStudioEngine = (
     depthMaterial.uniforms.uFloorScale.value = depthOptions.floorScale
   }
 
-  type RenderKind = "view" | "depth" | "model"
+  const normalMaterial = new MeshNormalMaterial({ side: DoubleSide })
+  type RenderKind = "view" | "depth" | "model" | "normal"
 
   /** 種類ごとに、見せる物を切り替えて描く */
   const renderWith = (kind: RenderKind, target: PerspectiveCamera) => {
@@ -1869,6 +1922,16 @@ export const createStudioEngine = (
       for (const entry of entries.values()) {
         if (entry.doll !== null) hide(entry.doll.guides)
       }
+      // 参考画像の板は、制御画像に入れる設定のときだけ描く
+      for (const entry of entries.values()) {
+        if (
+          entry.layer.kind === "object" &&
+          entry.layer.board !== undefined &&
+          !entry.layer.board.isInControl
+        ) {
+          hide(entry.root)
+        }
+      }
     }
     if (kind === "depth") {
       fitDepthRange(target)
@@ -1879,6 +1942,14 @@ export const createStudioEngine = (
       }
       scene.overrideMaterial = depthMaterial
       renderer.setClearColor(0x000000, 1)
+    } else if (kind === "normal") {
+      // 法線（カメラから見た向き）。奥行きと同じ人物・物だけ、地面は入れない
+      hide(floor)
+      for (const entry of entries.values()) {
+        if (!isDepthLayer(entry.layer)) hide(entry.root)
+      }
+      scene.overrideMaterial = normalMaterial
+      renderer.setClearColor(0x8080ff, 1)
     } else {
       scene.overrideMaterial = null
       renderer.setClearColor(0x000000, 0)
@@ -2839,6 +2910,57 @@ export const createStudioEngine = (
     },
     renderDepthImage: (width, height) => renderToImage(width, height, "depth"),
     renderModelImage: (width, height) => renderToImage(width, height, "model"),
+    renderNormalImage: (width, height) =>
+      renderToImage(width, height, "normal"),
+    renderLineImage: (width, height) => {
+      // 法線と奥行きをそれぞれ線にして重ねる（法線は折れ目、奥行きは前後の境目）
+      const read = (kind: RenderKind) => {
+        applyCamera()
+        const previousSize = new Vector2()
+        renderer.getSize(previousSize)
+        const previousRatio = renderer.getPixelRatio()
+        renderer.setPixelRatio(1)
+        renderer.setSize(width, height, false)
+        const previousAspect = outputCamera.aspect
+        outputCamera.aspect = width / height
+        outputCamera.updateProjectionMatrix()
+        renderWith(kind, outputCamera)
+        const copy = document.createElement("canvas")
+        copy.width = width
+        copy.height = height
+        const context = copy.getContext("2d", { willReadFrequently: true })
+        context?.drawImage(renderer.domElement, 0, 0, width, height)
+        const pixels = context?.getImageData(0, 0, width, height) ?? null
+        outputCamera.aspect = previousAspect
+        outputCamera.updateProjectionMatrix()
+        renderer.setPixelRatio(previousRatio)
+        renderer.setSize(previousSize.x, previousSize.y, false)
+        return pixels
+      }
+      const normal = read("normal")
+      const depth = read("depth")
+      renderScene()
+      if (normal === null || depth === null) return ""
+      const line = toLinePixels(
+        [
+          findCannyEdges(normal, { low: 20, high: 60 }),
+          findCannyEdges(depth, { low: 12, high: 36 }),
+        ],
+        width,
+        height,
+      )
+      const out = document.createElement("canvas")
+      out.width = width
+      out.height = height
+      out
+        .getContext("2d")
+        ?.putImageData(
+          new ImageData(new Uint8ClampedArray(line.data), width, height),
+          0,
+          0,
+        )
+      return out.toDataURL("image/png")
+    },
     findScreenOrder: () => {
       applyCamera()
       return generationPeople()

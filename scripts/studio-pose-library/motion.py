@@ -208,6 +208,100 @@ def make_clips(rows, source: str, trial: str, desc: str):
     return out
 
 
+# CMU の説明（英語）・100STYLE の動きの記号から、クリップを見分ける言葉を取る（名前に足す）
+DESC_WORDS = [
+    (r"slow", "ゆっくり", "slow"),
+    (r"fast|quick|rapid|hurried", "速く", "fast"),
+    (r"high", "高く", "high"),
+    (r"\blow\b|crouch|stoop", "低く", "low"),
+    (r"backward|backwards|\bback\b", "後ろへ", "backward"),
+    (r"forward", "前へ", "forward"),
+    (r"sideways|side step|sidestep", "横へ", "sideways"),
+    (r"left", "左", "left"),
+    (r"right", "右", "right"),
+    (r"circle|circular|around", "円を描く", "circling"),
+    (r"turn", "ターン", "turn"),
+    (r"stop", "止まる", "stop"),
+    (r"stairs|steps up|step up", "段差", "stairs"),
+    (r"stretch", "のび", "stretch"),
+    (r"twice|two times|2 times", "2回", "twice"),
+    (r"\bwave\b|waving", "手を振る", "wave"),
+    (r"one hand|single hand|one arm", "片手", "one hand"),
+    (r"both hands|two hands|both arms", "両手", "both hands"),
+    (r"drunk|stumble", "ふらふら", "wobbly"),
+    (r"tired|exhaust", "疲れて", "tired"),
+    (r"happy|joy|cheer", "うれしそう", "happy"),
+    (r"angry|mad", "怒って", "angry"),
+    (r"sad|depress", "悲しそう", "sad"),
+    (r"proud|confident", "堂々と", "proud"),
+    (r"sneak|tip ?toe|stealth", "忍び足", "sneaking"),
+    (r"limp|injured", "足を引きずる", "limping"),
+]
+MOVE_WORDS = {
+    "FW": ("前進", "forward"),
+    "BW": ("後退", "backward"),
+    "SW": ("横移動", "sideways"),
+    "FR": ("前へ走る", "run forward"),
+    "BR": ("後ろへ走る", "run backward"),
+    "SR": ("横へ走る", "run sideways"),
+    "ID": ("その場", "idle"),
+    "TR1": ("ターン", "turn"),
+    "TR2": ("ターン", "turn"),
+    "TR3": ("ターン", "turn"),
+}
+
+
+def clip_words(c):
+    """クリップの説明から (日本語の言葉, 英語の言葉) を最大 2 つずつ"""
+    desc = c["desc"].lower().split("|")[0]
+    ja, en = [], []
+    if c["source"] == "100style":
+        move = c["desc"].split()[-1]
+        if move in MOVE_WORDS:
+            ja.append(MOVE_WORDS[move][0])
+            en.append(MOVE_WORDS[move][1])
+    for pattern, wja, wen in DESC_WORDS:
+        if re.search(pattern, desc) and wja not in ja:
+            ja.append(wja)
+            en.append(wen)
+    return ja[:2], en[:2]
+
+
+def label_entries(picked, entries):
+    """名前を見分けられるようにする: 動作 + 説明の言葉 + 長さ（+ 速さ）。それでも同じなら (2) (3)… を付ける"""
+    motions = {}
+    for c, e in zip(picked, entries):
+        motions.setdefault(e["cat"], []).append(c["motion"])
+    for c, e in zip(picked, entries):
+        ja_words, en_words = clip_words(c)
+        values = sorted(motions[e["cat"]])
+        rank = values.index(c["motion"]) / max(1, len(values) - 1)
+        speed = ("", "")
+        if rank >= 0.8:
+            speed = ("大きな動き", "big motion")
+        elif rank <= 0.2:
+            speed = ("小さな動き", "small motion")
+        seconds = f"{len(c['poses']) / FPS:.1f}"
+        ja = [e["ja"], *ja_words]
+        en = [e["en"], *en_words]
+        if speed[0] and not any(w in ja_words for w in ("ゆっくり", "速く")):
+            ja.append(speed[0])
+            en.append(speed[1])
+        e["label"] = "・".join(ja) + f"（{seconds}秒）"
+        e["labelEn"] = ", ".join(en) + f" ({seconds}s)"
+        e["desc"] = c["desc"].split("|")[0].strip()[:80]
+    seen = Counter()
+    for e in entries:
+        seen[e["label"]] += 1
+    used = Counter()
+    for e in entries:
+        if seen[e["label"]] > 1:
+            used[e["label"]] += 1
+            n = used[e["label"]]
+            e["label"] += f" {n}"
+            e["labelEn"] += f" {n}"
+
+
 def cmu_job(args):
     path, desc = args
     bvh = Bvh(open(path, encoding="latin-1").read())
@@ -372,6 +466,7 @@ def main():
         )
         if shortest is None or len(body) < len(shortest[1]):
             shortest = (entries[-1]["id"], body)
+    label_entries(picked, entries)
     for cid, ja, en, _ in CATEGORIES:
         if counter[cid]:
             categories.append(dict(id=cid, ja=ja, en=en, count=counter[cid]))
