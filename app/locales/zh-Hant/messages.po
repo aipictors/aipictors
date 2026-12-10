@@ -18747,7 +18747,7 @@ msgstr "可使用日本的銀行帳戶（日圓）和日本地址登記"
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "棒をタップすると数が見られます"
-msgstr ""
+msgstr "點擊長條圖即可查看數量"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（ライトは{TRIAL_DAYS}日間無料）"

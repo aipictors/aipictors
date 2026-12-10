@@ -18749,7 +18749,7 @@ msgstr "Jag har ett bankkonto i Japan (JPY) och en japansk adress"
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "棒をタップすると数が見られます"
-msgstr ""
+msgstr "Tryck på en stapel för att se antalet"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（ライトは{TRIAL_DAYS}日間無料）"

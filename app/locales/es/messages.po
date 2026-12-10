@@ -18747,7 +18747,7 @@ msgstr "Puedes registrarte con una cuenta bancaria en Japón (JPY) y dirección 
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "棒をタップすると数が見られます"
-msgstr ""
+msgstr "Toca una barra para ver la cantidad"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（ライトは{TRIAL_DAYS}日間無料）"

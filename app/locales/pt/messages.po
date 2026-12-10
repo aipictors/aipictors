@@ -18747,7 +18747,7 @@ msgstr "Você pode se registrar com uma conta bancária do Japão (Iene) e um en
 
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "棒をタップすると数が見られます"
-msgstr ""
+msgstr "Toque em uma barra para ver a contagem"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "プランを選ぶ（ライトは{TRIAL_DAYS}日間無料）"
