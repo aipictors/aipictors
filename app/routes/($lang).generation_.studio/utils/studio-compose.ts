@@ -12,6 +12,10 @@ import {
   createStandardBody,
   studioDollHeights,
 } from "~/routes/($lang).generation_.studio/utils/studio-doll-shape"
+import {
+  isComposePersonAirborne,
+  measureStudioPoseGround,
+} from "~/routes/($lang).generation_.studio/utils/studio-pose-ground"
 import { applyStudioLibraryPose } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-apply"
 import type { StudioLibraryPose } from "~/routes/($lang).generation_.studio/utils/studio-pose-library-data"
 import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
@@ -824,6 +828,22 @@ export const createSceneFromBlueprint = (props: {
     ) {
       person = applyStudioLibraryPose(person, libraryPose)
       notes.push(`person ${index + 1}: ${poseId} → library ${libraryPose.id}`)
+      // 手や頭のほうが低くて足が床から浮くポーズは、人物を下げて足を着ける（空中の文章のときと座る・寝る・床のポーズは除く）
+      if (
+        !isComposePersonAirborne(blueprint, index) &&
+        !libraryPose.isSeated &&
+        !libraryPose.isLying &&
+        !libraryPose.isFloor &&
+        libraryPose.liftY === 0
+      ) {
+        const gap = measureStudioPoseGround(libraryPose.pose).gapMin
+        if (gap > 0.005) {
+          person.transform.position.y = round(-gap)
+          notes.push(
+            `person ${index + 1}: lowered ${round(gap)} to ground feet`,
+          )
+        }
+      }
     }
     // 男性の人形は、言葉に男性と書いていなければ足す（女性向けのモデルだと女性になりやすい）
     const tags = (item.tags ?? "").slice(0, 300)
@@ -842,6 +862,7 @@ export const createSceneFromBlueprint = (props: {
     )
     if (
       lift > 0 &&
+      (isComposePersonAirborne(blueprint, index) || hasSupport) &&
       !seatedPoses.has(poseId) &&
       seatLayer === null &&
       !lyingPoses.has(poseId) &&

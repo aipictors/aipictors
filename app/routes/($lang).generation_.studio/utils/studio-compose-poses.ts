@@ -4,6 +4,12 @@ import {
   type StudioComposeLibraryPose,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose"
 import {
+  isAirborneTerm,
+  isComposePersonAirborne,
+  isStudioPoseGrounded,
+  measureStudioPoseGround,
+} from "~/routes/($lang).generation_.studio/utils/studio-pose-ground"
+import {
   loadStudioPoseCategory,
   loadStudioPoseIndex,
   loadStudioPoseManifest,
@@ -70,22 +76,47 @@ export const resolveComposeLibraryPoses = async (
   ])
   const result: Record<number, StudioComposeLibraryPose> = {}
   for (const { item, index } of wanted) {
+    // 文章に空中の言葉が無ければ、ジャンプ・浮遊のカテゴリと空中の動きの言葉のポーズは外し、床に立って見えるものだけにする
+    const airborne = isComposePersonAirborne(blueprint, index)
+    const categoryIds = categoriesFor(item.pose).filter(
+      (id) => airborne || id !== "jump",
+    )
+    if (categoryIds.length === 0) continue
     const ranked = rankStudioPosesByTags(manifest, entries, {
       tags: item.poseTags ?? "",
-      categoryIds: categoriesFor(item.pose),
+      categoryIds,
       seed: seedOf(`${index}:${item.pose}:${item.poseTags}`),
-      limit: 12,
-    }).filter((candidate) => candidate.score >= minScore)
+      limit: airborne ? 12 : 60,
+    }).filter(
+      (candidate) =>
+        candidate.score >= minScore &&
+        (airborne ||
+          (!isAirborneTerm(manifest.terms[candidate.entry.term]) &&
+            !candidate.entry.mods.some((mod) =>
+              isAirborneTerm(manifest.mods[mod]),
+            ))),
+    )
     for (const candidate of ranked) {
       const categoryId = manifest.categories[candidate.entry.categoryIndex]?.id
       if (categoryId === undefined) continue
       const poses = await loadStudioPoseCategory(categoryId)
       const pose = poses[candidate.entry.index]
       // 座る・寝るなどの形がプリセットと同じもの（椅子のプリセットに床座りを当てない）
-      if (pose !== undefined && isComposeLibraryPoseFit(item.pose, pose)) {
-        result[index] = pose
-        break
+      if (pose === undefined || !isComposeLibraryPoseFit(item.pose, pose)) {
+        continue
       }
+      // 床に立つ人物（座る・寝る・床以外）は、足が床に着いて立って見えるポーズだけ
+      if (
+        !airborne &&
+        !pose.isSeated &&
+        !pose.isLying &&
+        !pose.isFloor &&
+        !isStudioPoseGrounded(measureStudioPoseGround(pose.pose))
+      ) {
+        continue
+      }
+      result[index] = pose
+      break
     }
   }
   return result

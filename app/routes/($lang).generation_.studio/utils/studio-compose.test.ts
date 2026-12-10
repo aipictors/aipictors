@@ -1,10 +1,14 @@
 import { describe, expect, test } from "bun:test"
-import { computeSkeleton } from "~/routes/($lang).generation._index/utils/scene-3d"
+import {
+  computeSkeleton,
+  createStandingPose,
+} from "~/routes/($lang).generation._index/utils/scene-3d"
 import {
   createSceneFromBlueprint,
   createStudioComposeCatalog,
   fitStudioCameraToPoints,
   type StudioComposeBlueprint,
+  type StudioComposeLibraryPose,
   studioComposePoseNotes,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose"
 import { studioPosePresets } from "~/routes/($lang).generation_.studio/utils/studio-pose-presets"
@@ -777,5 +781,54 @@ describe("向き合う 2 人", () => {
     // a は右（+90°）の相手へ、b は左（-90°）の相手へ。50° 以内に近づく
     expect(a.transform.rotation.y).toBeGreaterThan(35)
     expect(b.transform.rotation.y).toBeLessThan(-35)
+  })
+})
+
+describe("足が床から浮かない（ポーズ集のポーズ・浮かせる指定）", () => {
+  // 両ももを前へ 90° 上げた形: 腰が一番低く、足が 3cm 浮く
+  const legsUp: StudioComposeLibraryPose = {
+    id: "lib:test/1",
+    pose: {
+      ...createStandingPose(),
+      rightUpperLeg: { pitch: -90, roll: 0, yaw: 0 },
+      leftUpperLeg: { pitch: -90, roll: 0, yaw: 0 },
+    },
+    liftY: 0,
+    isFist: false,
+    isSeated: false,
+    isLying: false,
+    isFloor: false,
+  }
+  const make = (tags: string, lift: number, libraryPoses = {}) => {
+    const base = blueprint()
+    return createSceneFromBlueprint({
+      blueprint: {
+        ...base,
+        people: [{ ...base.people[0], tags, lift }],
+      },
+      translate: translate as never,
+      aspect: 0.75,
+      libraryPoses,
+    })
+  }
+
+  test("空中の言葉が無ければ、足が浮くポーズは人物を下げて足を着ける", () => {
+    const { scene, notes } = make("smile", 0, { 0: legsUp })
+    const [person] = peopleOf(scene)
+    expect(person.transform.position.y).toBeLessThan(-0.02)
+    expect(person.transform.position.y).toBeGreaterThan(-0.05)
+    expect(notes.some((note) => note.includes("lowered"))).toBe(true)
+  })
+
+  test("空中の言葉があれば下げない", () => {
+    const { scene } = make("jumping, smile", 0, { 0: legsUp })
+    expect(peopleOf(scene)[0].transform.position.y).toBe(0)
+  })
+
+  test("文章に空中の言葉が無ければ、浮かせる指定（lift）は使わない。あれば浮かせる", () => {
+    expect(peopleOf(make("smile", 0.5).scene)[0].transform.position.y).toBe(0)
+    expect(
+      peopleOf(make("jumping, smile", 0.5).scene)[0].transform.position.y,
+    ).toBeCloseTo(0.5, 2)
   })
 })
