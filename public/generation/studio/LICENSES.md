@@ -25,14 +25,16 @@
 - objects/*.glb: Kenney「Furniture Kit 2.0」「Nature Kit」（www.kenney.nl）。CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）。クレジットは不要
 
 ## 追加の素材（objects/v2、assets.aipictors.com/generation/studio/objects/v2/）
-- 全 641 個。GLB は gltf-transform で軽くしたもの（向きの補正・重複の削除・頂点の結合・テクスチャ WebP 256px・meshopt 圧縮・骨とアニメーションを外す・頂点の多いものは間引き）。サムネは Blender で描いたもの。作り方: ~/Documents/aipictors-studio-assets/objects-v2/README.md
+- 全 724 個。GLB は gltf-transform で軽くしたもの（向きの補正・重複の削除・頂点の結合・テクスチャ WebP 256px・meshopt 圧縮・骨とアニメーションを外す・頂点の多いものは間引き）。サムネは Blender で描いたもの。作り方: ~/Documents/aipictors-studio-assets/objects-v2/README.md
 - 素材ごとの出典・URL の一覧: https://assets.aipictors.com/generation/studio/objects/v2/licenses.json
 
 ### CC0 1.0（クレジット不要、https://creativecommons.org/publicdomain/zero/1.0/）
 - Kenney「food-kit」: 114 個
-- Kenney「furniture-kit」: 83 個
-- Poly Pizza（Quaternius）: 74 個
+- Poly Pizza（Quaternius）: 91 個
+- Kenney「furniture-kit」: 89 個
 - Kenney「nature-kit」: 72 個
+- Aipictors の自作モデル: 34 個
+- Poly Pizza（CreativeTrio）: 25 個
 - Kenney「cube-pets」: 24 個
 - Kenney「survival-kit」: 23 個
 - Kenney「holiday-kit」: 22 個
@@ -40,25 +42,24 @@
 - Kenney「car-kit」: 17 個
 - Kenney「graveyard-kit」: 17 個
 - Kenney「fantasy-town-kit」: 16 個
-- Poly Pizza（CreativeTrio）: 14 個
 - Kenney「pirate-kit」: 12 個
 - Kenney「city-kit-roads」: 12 個
 - Kenney「platformer-kit」: 12 個
 - Quaternius「ultimateanimatedanimals」: 12 個
+- Poly Pizza（Kenney）: 12 個
 - Kenney「city-kit-commercial」: 9 個
 - Kenney「train-kit」: 9 個
 - Kenney「city-kit-suburban」: 8 個
 - Kenney「castle-kit」: 7 個
 - Kenney「mini-arena」: 7 個
 - Kenney「space-kit」: 7 個
-- Poly Pizza（Kenney）: 7 個
-- Poly Pizza（Isa Lousberg）: 5 個
+- Poly Pizza（Isa Lousberg）: 7 個
 - Poly Pizza（Polygonal Mind）: 4 個
 - Poly Pizza（Kay Lousberg）: 4 個
 - Kenney「minigolf-kit」: 3 個
 - Poly Pizza（Pichuliru）: 2 個
+- Poly Pizza（Armory_3D）: 2 個
 - Poly Pizza（iPoly3D）: 2 個
-- Poly Pizza（Armory_3D）: 1 個
 - Poly Pizza（JMHDE）: 1 個
 - Poly Pizza（MiniPoly）: 1 個
 - Poly Pizza（AliceCassie）: 1 個
@@ -88,6 +89,13 @@
 | school/locker | Locker | J-Toastie | https://poly.pizza/m/aGmZ4jQD2y |
 | animal/sparrow | Sparrow | Poly by Google | https://poly.pizza/m/eVTHotZ9Bc_ |
 | music/contrabass | Bass Violin | Paul Spooner | https://poly.pizza/m/5w58dUJPYQc |
+| animal/giraffe | Giraffe | Poly by Google | https://poly.pizza/m/80w8kwQU0QH |
+| animal/lion | Lion | Poly by Google | https://poly.pizza/m/3XAJojWxSWz |
+| animal/tiger | Tiger | Poly by Google | https://poly.pizza/m/5A3w06FXUup |
+| animal/monkey | monkey | Poly by Google | https://poly.pizza/m/0yRz2AkLuuo |
+| animal/kangaroo | Kangaroo | Poly by Google | https://poly.pizza/m/7BiPR-oOGgX |
+| animal/brown-bear | Bear | Poly by Google | https://poly.pizza/m/0PXWfxfb0Hu |
+| animal/flamingo | Flamingo | Хмара Сергей | https://poly.pizza/m/5hUIvLVFqet |
 
 ## ポーズ集・モーション・ポーズのサムネ（poses/v1、motions/v1、poses/v1/thumbs、assets.aipictors.com/generation/studio/）
 モーションキャプチャから Aipictors がスタジオの人形の関節の角度に変換したもの（scripts/studio-pose-library。リターゲット・間引き・左右反転・破綻チェック・分類・名前付け。サムネは変換した角度から Aipictors が描いた絵）。元の動きのデータは配っていない。
