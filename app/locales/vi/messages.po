@@ -43098,6 +43098,10 @@ msgstr "Tạo hoặc vận hành tài khoản mạo danh người khác"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "Tài khoản ngân hàng tại Nhật (nên có sổ tiết kiệm hoặc thẻ rút tiền)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "AI cũng có thể tạo bố cục"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "Định dạng khác"

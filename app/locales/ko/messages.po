@@ -43096,6 +43096,10 @@ msgstr "타인을 사칭한 계정 생성 및 운영"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "일본 은행 계좌(통장이나 현금카드가 있으면 좋아요)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "구도는 AI로도 만들 수 있어요"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "기타 서식"

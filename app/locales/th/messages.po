@@ -43099,6 +43099,10 @@ msgstr "การสร้างหรือใช้งานบัญชีโ
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "บัญชีธนาคารในญี่ปุ่น (มีสมุดบัญชีหรือบัตรกดเงินสดไว้จะดีมาก)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "ให้ AI สร้างองค์ประกอบภาพก็ได้"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "รูปแบบเพิ่มเติม"

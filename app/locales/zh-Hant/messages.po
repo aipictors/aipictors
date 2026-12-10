@@ -43097,6 +43097,10 @@ msgstr "建立或經營冒充他人的帳號"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "日本的銀行帳戶（備妥存摺或金融卡會更安心）"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "構圖也可以用 AI 生成"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "更多格式"

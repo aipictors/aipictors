@@ -43097,6 +43097,10 @@ msgstr "他人になりすましたアカウント作成・運用"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "構図はAIでも作れます"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "その他の書式"

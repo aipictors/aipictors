@@ -43104,6 +43104,10 @@ msgstr "Creating or operating accounts impersonating others"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "A bank account in Japan (JPY) and a Japanese address"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "AI can make the composition too"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "More formatting"

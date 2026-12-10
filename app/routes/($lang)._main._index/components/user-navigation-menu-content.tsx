@@ -315,14 +315,15 @@ function UserNavigationMenuContent(props: Props) {
           ].map((row) => (
             <div
               key={row.key}
-              className="flex min-h-[28px] items-center"
+              // PC は残高が読みやすいよう数字を大きめに（スマホは今のまま）
+              className="flex min-h-[28px] items-center md:min-h-[32px]"
               title={row.value?.toLocaleString()}
             >
               {row.icon}
               <span className="min-w-0 flex-1 truncate text-sm">
                 {row.label}
               </span>
-              <span className="ml-2 shrink-0 font-semibold text-sm tabular-nums">
+              <span className="ml-2 shrink-0 font-semibold text-sm tabular-nums md:font-bold md:text-lg">
                 {row.value === null
                   ? "-"
                   : toCompactCoin(row.value, i18n.locale)}

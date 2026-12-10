@@ -1,5 +1,4 @@
 import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
-import { GenerationAiComposeBar } from "~/routes/($lang).generation_.studio/components/studio-ai-compose"
 import { useQuery } from "@apollo/client/index"
 import { PrefetchPageLinks, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -184,8 +183,6 @@ export function GenerationPage(props: Props) {
                 isCompact
                 className="md:max-w-3xl"
               />
-              {/* 文章から構図（3D シーン）を作って 3Dスタジオを開く */}
-              <GenerationAiComposeBar className="mt-1.5 md:max-w-3xl" />
             </div>
           ) : null}
           {/* 決済のあと: プランで使えるようになった機能を選んだ状態にする（?perk=） */}

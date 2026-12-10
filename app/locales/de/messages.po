@@ -43097,6 +43097,10 @@ msgstr "Erstellen oder Betreiben von Konten, die sich als andere ausgeben"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "Ein Bankkonto in Japan (mit Sparbuch oder Bankkarte bist du auf der sicheren Seite)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "Die Komposition kann auch die KI erstellen"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "Weitere Formatierung"

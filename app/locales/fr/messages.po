@@ -43098,6 +43098,10 @@ msgstr "Création ou gestion de comptes usurpant l'identité d'autrui"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "Un compte bancaire au Japon (livret ou carte bancaire conseillés)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "L'IA peut aussi créer la composition"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "Autres formats"

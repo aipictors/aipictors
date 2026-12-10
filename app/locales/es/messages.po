@@ -43096,6 +43096,10 @@ msgstr "Crear u operar cuentas que suplantan a otras personas"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "Cuenta bancaria en Japón (recomendable tener libreta o tarjeta de débito)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "La IA también puede crear la composición"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "Más formatos"

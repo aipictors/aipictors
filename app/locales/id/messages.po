@@ -43098,6 +43098,10 @@ msgstr "Membuat atau mengoperasikan akun yang meniru orang lain"
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "Rekening bank di Jepang (buku tabungan atau kartu ATM diperlukan)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "Komposisi juga bisa dibuat dengan AI"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "Format lainnya"

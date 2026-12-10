@@ -43096,6 +43096,10 @@ msgstr "दूसरों का रूप धारण करके अका�
 msgid "日本の銀行口座（通帳かキャッシュカードがあると安心）"
 msgstr "जापान में बैंक अकाउंट (पासबुक या कैश कार्ड हो तो बेहतर)"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図はAIでも作れます"
+msgstr "AI भी कंपोज़िशन बना सकता है"
+
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "その他の書式"
 msgstr "और फ़ॉर्मैटिंग"

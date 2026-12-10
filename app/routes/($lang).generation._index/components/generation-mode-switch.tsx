@@ -4,6 +4,7 @@ import {
   type LucideIcon,
   PenLine,
   PersonStanding,
+  Sparkles,
 } from "lucide-react"
 import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
 import { Link } from "~/lib/app/locale-router"
@@ -29,6 +30,8 @@ type Item = {
   label: string
   shortLabel: string
   caption: string
+  /** 説明の下にもう 1 行の注記（PC だけ） */
+  note?: string
   icon: LucideIcon
   /** アイコンの下地のグラデーション（3 つで色を分けて見分けやすくする） */
   tone: string
@@ -62,6 +65,7 @@ export function GenerationModeSwitch(props: Props) {
       label: t`構図から生成（3Dスタジオ）`,
       shortLabel: t`構図（3D）`,
       caption: t`人形でポーズと構図を決める`,
+      note: t`構図はAIでも作れます`,
       icon: PersonStanding,
       tone: "from-sky-500 to-indigo-500",
       testId: { current: "mode-studio", link: "text-to-studio" },
@@ -172,6 +176,12 @@ export function GenerationModeSwitch(props: Props) {
               <span className="hidden truncate text-[11px] text-muted-foreground md:block">
                 {item.caption}
               </span>
+              {item.note && (
+                <span className="hidden items-center gap-0.5 truncate text-[11px] text-violet-600 md:flex dark:text-violet-300">
+                  <Sparkles className="size-3 shrink-0" />
+                  {item.note}
+                </span>
+              )}
             </span>
           </>
         )
