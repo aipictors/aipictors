@@ -11306,6 +11306,7 @@ msgid "お風呂"
 msgstr "Bath"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "Webサイト"
 msgstr "Website"
