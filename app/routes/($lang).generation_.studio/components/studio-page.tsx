@@ -275,6 +275,12 @@ import {
   toLightingPrompt,
 } from "~/routes/($lang).generation._index/utils/scene-light"
 import { createRandomScene } from "~/routes/($lang).generation_.studio/utils/studio-random"
+import { StudioAiComposeButton } from "~/routes/($lang).generation_.studio/components/studio-ai-compose"
+import {
+  createSceneFromBlueprint,
+  type StudioComposeBlueprint,
+  studioComposeBlueprintKey,
+} from "~/routes/($lang).generation_.studio/utils/studio-compose"
 import {
   loadCurrentStudioScene,
   saveCurrentStudioScene,
@@ -555,6 +561,8 @@ function StudioWorkspace() {
   const studioCost = useStudioGenerationCost()
   const retryPlan = findMoreFaithfulRetry(fidelity)
   const [isRandomOpen, setIsRandomOpen] = useState(false)
+  /** 「AIで構図」で作ったシーン（今のシーンを置き換える前に確認する） */
+  const [composeTarget, setComposeTarget] = useState<StudioScene | null>(null)
   /** 選んだ物の頭の上（浮かぶツールバー・吹き出しの位置） */
   const [anchor, setAnchor] = useState<{
     x: number
@@ -2066,6 +2074,53 @@ function StudioWorkspace() {
     })
   }
 
+  // ---------- AIで構図 ----------
+
+  const applyComposedScene = useCallback(
+    (next: StudioScene) => {
+      update(() => next)
+      setTool("translate")
+      toast(t`AIで構図を作りました。人物や家具は自由に動かせます`, {
+        action: { label: t`元に戻す`, onClick: () => undo() },
+      })
+    },
+    [update, undo, t],
+  )
+
+  /** スタジオの「AIで構図」: 今のシーンに人物・物があれば、置き換える前に確認する */
+  const applyBlueprint = (blueprint: StudioComposeBlueprint) => {
+    const next = createSceneFromBlueprint({
+      blueprint,
+      translate,
+      aspect,
+    }).scene
+    const hasContent = scene.layers.some(
+      (layer) => layer.kind === "person" || layer.kind === "object",
+    )
+    if (hasContent) setComposeTarget(next)
+    else applyComposedScene(next)
+  }
+
+  // 生成画面の「AIで構図」から来たときは、受け取った設計図でシーンを作る（元に戻すで前のシーンに戻せる）
+  const composeFromEntryRef = useRef(false)
+  useEffect(() => {
+    if (composeFromEntryRef.current) return
+    composeFromEntryRef.current = true
+    const json = sessionStorage.getItem(studioComposeBlueprintKey)
+    if (!json) return
+    sessionStorage.removeItem(studioComposeBlueprintKey)
+    try {
+      const blueprint = JSON.parse(json) as StudioComposeBlueprint
+      applyComposedScene(
+        createSceneFromBlueprint({ blueprint, translate, aspect }).scene,
+      )
+    } catch {
+      toast(
+        t`構図を作れませんでした。少し書き方を変えるか、時間をおいてもう一度お試しください`,
+      )
+    }
+  }, [applyComposedScene, translate, aspect, t])
+
   // ---------- 浮かぶツールバー ----------
 
   const isFloatingVisible =
@@ -2896,6 +2951,32 @@ function StudioWorkspace() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <AlertDialog
+        open={composeTarget !== null}
+        onOpenChange={(open) => !open && setComposeTarget(null)}
+      >
+        <AlertDialogContent data-testid="studio-ai-compose-confirm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t`AIで作った構図に置き換えますか？`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t`今のシーンは置き換わります（「元に戻す」で戻せます）`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t`やめる`}</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                const next = composeTarget
+                setComposeTarget(null)
+                if (next) applyComposedScene(next)
+              }}
+              data-testid="studio-ai-compose-apply"
+            >
+              {t`置き換える`}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={isRandomOpen} onOpenChange={setIsRandomOpen}>
         <AlertDialogContent data-testid="studio-random-dialog">
           <AlertDialogHeader>
@@ -2951,6 +3032,9 @@ function StudioWorkspace() {
       onRedo={redo}
       onOpenHistory={() => setIsHistoryOpen(true)}
       sceneMenu={sceneMenu}
+      aiCompose={
+        <StudioAiComposeButton aspect={aspect} onComposed={applyBlueprint} />
+      }
     />
   )
 

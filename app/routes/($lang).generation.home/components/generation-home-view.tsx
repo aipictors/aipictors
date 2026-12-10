@@ -1,4 +1,5 @@
 import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
+import { GenerationAiComposeBar } from "~/routes/($lang).generation_.studio/components/studio-ai-compose"
 import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { graphql, type ResultOf } from "gql.tada"
@@ -284,6 +285,8 @@ export function GenerationHomeView(props: Props) {
       <section className="mx-auto max-w-2xl">
         <div className="mb-4">
           <GenerationModeSwitch current="text" />
+          {/* 文章から構図（3D シーン）を作って 3Dスタジオを開く */}
+          <GenerationAiComposeBar className="mt-1.5" />
         </div>
         <h1 className="text-center font-bold text-xl tracking-tight sm:text-2xl">
           {tl`思い浮かべた絵を、文章にするだけ`}

@@ -5288,6 +5288,7 @@ msgstr "Lengan pendek"
 #: app/components/login-dialog-button.tsx
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main._index/components/home-header-auth-placeholder.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgctxt "Login"
@@ -6498,6 +6499,10 @@ msgstr "Stiker populer"
 msgctxt "server-error"
 msgid "ユーザのプロフィールの更新に失敗しました。"
 msgstr "Gagal memperbarui profil pengguna."
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "AIで構図を使うにはログインが必要です"
+msgstr "Anda perlu masuk untuk menggunakan Komposisi AI."
 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
@@ -8745,6 +8750,11 @@ msgstr "Coret"
 msgid "おかえりなさい。アカウントを再開しました。"
 msgstr "Selamat datang kembali! Akun Anda sudah aktif lagi."
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "構図を作れませんでした。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "Gagal membuat komposisi. Harap ubah tulisan Anda atau coba lagi nanti."
+
 #: app/components/genre-works/genre-works-page.tsx
 msgid "今週の人気作品によく付いているタグ"
 msgstr "Tag di karya populer minggu ini"
@@ -9376,6 +9386,10 @@ msgstr "Titik penekanan: pilih teks dan tekan “Titik Penekanan” (atau ketik 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のページだけに、別のヘッダー画像・紹介文・Fantia / FANBOX / FANZA などのリンクを出せます。全年齢のページには出ません。"
 msgstr "Anda dapat menampilkan gambar header, profil, dan tautan (Fantia / FANBOX / FANZA, dll.) yang berbeda khusus di halaman R18. Ini tidak akan muncul di halaman semua umur."
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "人数・ポーズ・場所・物・アングル（俯瞰・煽り・顔アップなど）を書くと、そのとおりに置きます"
+msgstr "Tuliskan jumlah orang, pose, tempat, benda, dan sudut pandang (misalnya: bird's-eye view, low angle, close-up), lalu AI akan menempatkannya sesuai deskripsi."
 
 #: app/components/genre-works/genre-works-config.ts
 #: app/routes/($lang)._main.search/components/search-no-results.tsx
@@ -13480,6 +13494,10 @@ msgstr "Notifikasi Push dimatikan"
 msgid "例: スマホで高画質化を押すと「生成に失敗しました」と出て、コインだけ減った"
 msgstr "Contoh: Di ponsel, saya tekan tingkatkan resolusi tapi muncul \"Pembuatan gagal\", sementara koin tetap berkurang"
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "AIで作った構図に置き換えますか？"
+msgstr "Ganti dengan komposisi buatan AI?"
+
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "モデル登録 毎月{modelSlots}GBまで"
 msgstr "Daftar model hingga {modelSlots}GB setiap bulan"
@@ -13924,6 +13942,10 @@ msgstr "Ajukan"
 msgid "変更は「保存する」を押すと反映されます"
 msgstr "Perubahan akan diterapkan setelah menekan “Simpan”"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "{studioComposeMaxText}文字以内で書いてください"
+msgstr "Harap tulis dalam {studioComposeMaxText} karakter."
+
 #: app/utils/image-filter-utils.ts
 msgid "ディープイエロー"
 msgstr "Kuning Tua"
@@ -14362,6 +14384,11 @@ msgstr "Bisa menggunakan bahasa Jepang atau Inggris. Judul akan dirapikan dan di
 msgctxt "Font"
 msgid "明朝"
 msgstr "Mincho"
+
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+msgstr "Batas penggunaan Komposisi AI hari ini telah tercapai ({0} kali). Anda bisa menggunakannya lagi besok."
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -23665,6 +23692,10 @@ msgstr "Studio 3D"
 msgid "ここにあなたの作品を宣伝"
 msgstr "Promosikan karya Anda di sini"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限に達しました。明日また使えます"
+msgstr "Batas penggunaan Komposisi AI hari ini telah tercapai. Anda bisa menggunakannya lagi besok."
+
 #. placeholder {0}: props.user.name
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "{0} の作品"
@@ -27036,6 +27067,7 @@ msgstr "Dibayar setelah mencapai {minYenText} atau lebih (jika kurang dibawa ke 
 msgid "シリーズには無料 200・ライト 500・スタンダード以上 1000 作品まで入れられます（「作品の最大数を超えています」はこの上限です）。シリーズのタイトルは 32 文字、説明は 160 文字までです。"
 msgstr "Satu seri dapat memuat hingga 200 karya (Gratis), 500 (Lite), dan 1000 (Standard ke atas) (\"Jumlah maksimum karya terlampaui\" merujuk pada batas ini). Judul seri maksimal 32 karakter, dan deskripsinya maksimal 160 karakter."
 
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "置き換える"
 msgstr "Ganti"
@@ -31373,6 +31405,10 @@ msgstr "Berakhir pada"
 #: app/utils/image-filter-utils.ts
 msgid "広角補正"
 msgstr "Koreksi Sudut Lebar"
+
+#: app/routes/($lang).generation_.studio/components/studio-page.tsx
+msgid "AIで構図を作りました。人物や家具は自由に動かせます"
+msgstr "Komposisi AI telah dibuat. Anda bisa menggerakkan orang dan furnitur dengan bebas."
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
@@ -37628,6 +37664,10 @@ msgstr "Gagal memuat peringkat kontribusi"
 msgid "ポーズ（人物）"
 msgstr "Pose (orang)"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "作りたい場面を文章で（例: 夕方の教室で窓際の机に座って振り返る女の子、少し俯瞰、手前に猫）"
+msgstr "Tuliskan adegan yang ingin dibuat (misalnya: gadis duduk di meja dekat jendela di kelas saat senja, menoleh ke belakang, sudut pandang sedikit tinggi, kucing di depan)"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "不透明度"
@@ -37683,6 +37723,7 @@ msgstr "Gaya"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-compose.ts
 msgid "人物"
 msgstr "Orang"
 
@@ -38313,6 +38354,10 @@ msgstr "Telah dikonfirmasi sebagai karya orisinal oleh Aipictors"
 msgctxt "meta"
 msgid "過去の名作"
 msgstr "Mahakarya Masa Lalu"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "AIで構図を作る"
+msgstr "Buat Komposisi AI"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱かれる側"
@@ -39421,6 +39466,11 @@ msgstr "Event buatan pengguna"
 msgid "送信できませんでした。"
 msgstr "Tidak dapat mengirim."
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgctxt "New feature badge"
+msgid "新機能"
+msgstr "Fitur Baru"
+
 #: app/components/album/albums-index-page.tsx
 #: app/components/works-index/reading-works-config.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -40365,6 +40415,10 @@ msgstr "Anda dapat memverifikasi menggunakan akun Google atau LINE (tidak perlu 
 msgid "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
 msgstr "Karya semua umur yang mengumpulkan banyak suka setiap tahun (satu karya per orang)."
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作っています…"
+msgstr "Sedang membuat komposisi…"
+
 #: app/routes/($lang)._main.users.$user._index/components/profile-edit-dialog.tsx
 msgid "プロフィール編集"
 msgstr "Edit profil"
@@ -40465,6 +40519,10 @@ msgstr "Anda telah menggunakan paket saat ini selama total {0} hari. Jika Anda m
 msgctxt "gacha-prize"
 msgid "葉の輪にゆれる、ふたつ並びのさくらんぼ"
 msgstr "Dua ceri berdampingan bergoyang di atas cincin daun"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "作りたい場面を書いてください"
+msgstr "Harap tuliskan adegan yang ingin dibuat."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。"
@@ -42367,6 +42425,11 @@ msgstr "Sembunyikan dari Terbaru"
 msgid "内容を入力してください"
 msgstr "Silakan masukkan detailnya"
 
+#. placeholder {0}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日あと{0}回使えます"
+msgstr "Sisa {0} penggunaan hari ini."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "生成履歴の保護の上限"
@@ -42590,6 +42653,10 @@ msgstr "Seri"
 msgctxt "meta"
 msgid "Aipictors に来たばかりのクリエイターと、まだランキングに入ったことがないクリエイターの作品だけで競う、毎日のランキングです。"
 msgstr "Peringkat harian khusus untuk kreator baru di Aipictors dan kreator yang karyanya belum pernah masuk peringkat reguler."
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "AIで構図: 作りたい場面"
+msgstr "Komposisi AI: Adegan yang ingin dibuat"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "光とレンズを書く"
@@ -43517,6 +43584,10 @@ msgstr "Sulit digunakan"
 #: app/components/genre-works/genre-works-config.ts
 msgid "「natural light」「35mm photo」「shallow depth of field」など、撮影の言葉を足すと写真らしさが出ます。"
 msgstr "Istilah fotografi seperti “natural light”, “35mm photo”, dan “shallow depth of field” menambah kesan nyata."
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "作りたい場面を文章で書くと、AIが人物・ポーズ・家具・背景・カメラを置いたシーンを作ります。作ったあとも自由に動かせます"
+msgstr "Tuliskan adegan yang ingin dibuat, dan AI akan menempatkan orang, pose, furnitur, latar belakang, serta kamera. Anda bisa menggerakkannya dengan bebas setelah dibuat."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "タグ・ランキング・お題・企画"
@@ -45726,6 +45797,10 @@ msgstr "Gambar selanjutnya (D / →)"
 msgid "退会の代わりに、一時停止もできます"
 msgstr "Anda dapat menjeda akun sebagai gantinya"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "AIで構図"
+msgstr "Komposisi AI"
+
 #: app/components/style-creators/style-names.ts
 msgid "ケモノ・獣人"
 msgstr "Kemono / Furry"
@@ -46440,6 +46515,7 @@ msgstr "Tersedia setelah mengaktifkan \"Izinkan melihat karya R-18\" di atas."
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
+#: app/routes/($lang).generation_.studio/utils/studio-compose.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx

@@ -28,6 +28,8 @@ type Props = {
   onOpenHistory: () => void
   /** シーンの保存・読み込み・公開のメニュー */
   sceneMenu: React.ReactNode
+  /** 「AIで構図」のボタン（上のバーのすぐ下。スマホは左の縦のバーと重ならないよう右、PC は左） */
+  aiCompose?: React.ReactNode
   isCompact?: boolean
 }
 
@@ -161,6 +163,11 @@ export function StudioTopBar(props: Props) {
         <HistoryIcon className="size-5" />
       </button>
       <div className="pointer-events-auto">{props.sceneMenu}</div>
+      {props.aiCompose ? (
+        <div className="-mt-0.5 pointer-events-auto absolute top-full right-2 md:right-auto md:left-2">
+          {props.aiCompose}
+        </div>
+      ) : null}
     </header>
   )
 }
