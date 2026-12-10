@@ -20084,7 +20084,7 @@ msgstr "Очки поддержки и вклад"
 
 #: app/components/guides/guide-features.tsx
 msgid "1日{dailyImages}枚まで・1回{perRequest}枚"
-msgstr ""
+msgstr "До {dailyImages} в день · по {perRequest} за раз"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "上下の角度"
