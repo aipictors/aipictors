@@ -162,41 +162,53 @@ def cmd_extract(args):
                 jobs.append((extract_cmu_bvh_file, (os.path.join(root, f), desc)))
         sources.append("cmu")
     if args.style:
-        with zipfile.ZipFile(args.style) as z:
-            names = z.namelist()
-            cuts = {}
-            cut_name = next((n for n in names if n.endswith("Frame_Cuts.csv")), None)
-            if cut_name:
-                rows = z.read(cut_name).decode("latin-1").splitlines()
-                head = [h.strip() for h in rows[0].split(",")]
-                for row in rows[1:]:
-                    cells = [c.strip() for c in row.split(",")]
-                    if len(cells) < 2:
-                        continue
-                    style = cells[0]
-                    for k, h in enumerate(head[1:], 1):
-                        if k < len(cells) and cells[k] not in ("", "N/A"):
-                            # "<動き>_START" / "<動き>_STOP"
-                            mv, kind = h.rsplit("_", 1) if "_" in h else (h, "")
-                            cuts.setdefault((style, mv), [0, 10**9])
-                            try:
-                                v = int(float(cells[k]))
-                            except ValueError:
-                                continue
-                            if kind.upper().startswith("START"):
-                                cuts[(style, mv)][0] = v
-                            elif kind.upper().startswith("ST"):
-                                cuts[(style, mv)][1] = v
-        for n in names:
-            if not n.endswith(".bvh") or "__MACOSX" in n:
-                continue
-            base = os.path.basename(n)[:-4]
-            if "_" not in base:
-                continue
-            style, mv = base.rsplit("_", 1)
-            jobs.append((extract_style_file, (args.style, n, cuts.get((style, mv)))))
+        for n, cut in style_jobs(args.style):
+            jobs.append((extract_style_file, (args.style, n, cut)))
         sources.append("100style")
     print(f"jobs {len(jobs)}", flush=True)
+    run_extract(jobs, args)
+
+
+def style_jobs(zpath: str):
+    """100STYLE の zip の BVH と、Frame_Cuts.csv の使う区間（(名前, (開始, 終わり)|None) の一覧）"""
+    out = []
+    with zipfile.ZipFile(zpath) as z:
+        names = z.namelist()
+        cuts = {}
+        cut_name = next((n for n in names if n.endswith("Frame_Cuts.csv")), None)
+        if cut_name:
+            rows = z.read(cut_name).decode("latin-1").splitlines()
+            head = [h.strip() for h in rows[0].split(",")]
+            for row in rows[1:]:
+                cells = [c.strip() for c in row.split(",")]
+                if len(cells) < 2:
+                    continue
+                style = cells[0]
+                for k, h in enumerate(head[1:], 1):
+                    if k < len(cells) and cells[k] not in ("", "N/A"):
+                        # "<動き>_START" / "<動き>_STOP"
+                        mv, kind = h.rsplit("_", 1) if "_" in h else (h, "")
+                        cuts.setdefault((style, mv), [0, 10**9])
+                        try:
+                            v = int(float(cells[k]))
+                        except ValueError:
+                            continue
+                        if kind.upper().startswith("START"):
+                            cuts[(style, mv)][0] = v
+                        elif kind.upper().startswith("ST"):
+                            cuts[(style, mv)][1] = v
+    for n in names:
+        if not n.endswith(".bvh") or "__MACOSX" in n:
+            continue
+        base = os.path.basename(n)[:-4]
+        if "_" not in base:
+            continue
+        style, mv = base.rsplit("_", 1)
+        out.append((n, cuts.get((style, mv))))
+    return out
+
+
+def run_extract(jobs, args):
     results = []
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         futures = [pool.submit(fn, a) for fn, a in jobs]
