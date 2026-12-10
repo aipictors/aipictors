@@ -1,60 +1,172 @@
 import { danbooruTagsBlocksJa } from "~/lib/guides/danbooru-tags"
-import { GUIDE_ARTICLES_EN } from "~/lib/guides/guide-articles-en"
-import type { GuideSlug } from "~/lib/guides/guide-summaries"
+import {
+  GUIDE_SUMMARIES,
+  type GuideSlug,
+} from "~/lib/guides/guide-summaries"
+import type { GuideBlock, GuideLocaleText } from "~/lib/guides/guide-types"
 
 /**
- * 解説記事の本文（日本語。英語版は guide-articles-en.ts にあり、ある記事は en に入る）
+ * 解説記事の本文（日本語。英語版は guide-articles-en.ts、ほかの言語は i18n/<locale>.ts。まとめて読むのは guide-content.ts）
  * 書くときの決まり: Aipictors の画面の名前は実際の表示に合わせる。数値は変わりやすいので
  * プランのページ（/plus）や生成機能の説明（/generation/about）へのリンクに任せる。ほかのサービスとは比べない
  */
 
-export type GuideBlock =
-  | { type: "h2"; text: string }
-  | { type: "p"; text: string }
-  | { type: "list"; items: string[]; ordered?: boolean }
-  | { type: "code"; text: string; caption?: string }
-  | { type: "tip"; text: string }
-  | { type: "links"; title?: string; items: { label: string; to: string }[] }
-
-/** 記事の英語版。これがある記事は /en/guides/:slug を英語の本文で検索に載せる */
-export type GuideArticleEn = {
-  title: string
-  description: string
-  updatedAt: string
-  blocks: GuideBlock[]
-}
-
-export type GuideArticle = {
+type GuideArticleJa = {
   slug: GuideSlug
   title: string
   description: string
   publishedAt: string
   updatedAt: string
-  blocks: GuideBlock[]
-  en?: GuideArticleEn
-}
-
-/** ページに出す 1 つの言語の記事（loader が言語を選んで返す） */
-export type GuideArticleContent = {
-  slug: GuideSlug
-  lang: "ja" | "en"
-  title: string
-  description: string
-  publishedAt: string
-  updatedAt: string
+  coverAlt: string
   blocks: GuideBlock[]
 }
 
 const PUBLISHED_AT = "2026-11-12"
 
-const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
+const GUIDE_ARTICLES_JA: GuideArticleJa[] = [
+  {
+    slug: "features",
+    title: "Aipictorsでできること｜機能と料金のまとめ",
+    description:
+      "無料で毎日10枚のAI画像生成、人形で構図を決める3Dスタジオ、LoRAの学習と共有、音付きの動画生成、作品の投稿とコミュニティ。Aipictors の機能とプランごとの料金を画面つきでまとめました。",
+    publishedAt: "2026-12-10",
+    updatedAt: "2026-12-10",
+    coverAlt:
+      "モニターにイラストを映し、デッサン人形とペンタブレットを置いた机で作業する女性のAIイラスト",
+    blocks: [
+      {
+        type: "p",
+        text: "Aipictors（AIピクターズ）は、AI で画像や動画を作り、そのまま作品として投稿できるサイトです。ブラウザだけで使え、インストールや高性能なパソコンはいりません。この記事では、今使える機能を画面つきで紹介し、最後にプランごとの料金をまとめます。",
+      },
+      { type: "h2", text: "AI画像生成：無料で毎日10枚から" },
+      {
+        type: "feature",
+        image: "ft-generation",
+        alt: "Aipictors の生成画面。文章を入れて「生成する」を押すだけの入力欄",
+        title: "無料で毎日10枚、スマホでも",
+        badge: "無料",
+        text: "ログインすれば、無料で毎日10枚まで画像を生成できます。描きたい絵を日本語の文章で入れるだけでも始められ、スマホのブラウザからも同じように使えます。",
+        to: "/generation",
+        linkLabel: "生成画面を開く",
+      },
+      {
+        type: "feature",
+        image: "ft-models",
+        alt: "生成画面のモデル選び。イラスト・セミリアル・リアル・背景と、スタイルの見本が並ぶ",
+        title: "多くのモデルと LoRA・ControlNet",
+        badge: "無料",
+        text: "SDXL・Illustrious・Pony・SD1.5 など、アニメ調からリアルまで多くのモデルを選べます。LoRA で画風やキャラクターを足したり、ControlNet でポーズや線画を元に生成したりもできます。",
+        to: "/models",
+        linkLabel: "モデル一覧を見る",
+      },
+      { type: "h2", text: "構図と自分だけのモデルを作る" },
+      {
+        type: "feature",
+        image: "ft-studio",
+        alt: "3Dスタジオの画面。教室の場面にデッサン人形を置き、向きや位置を変える操作が出ている",
+        title: "3Dスタジオで構図から生成",
+        text: "デッサン人形を置いてポーズとカメラの向きを決めると、その構図のまま画像にできます。場面や小物も置けるので、文章では伝えにくい人の配置やアングルを指定できます。",
+        to: "/generation/studio",
+        linkLabel: "3Dスタジオを開く",
+      },
+      {
+        type: "feature",
+        image: "ft-train",
+        alt: "LoRA を学習するページ。数枚の画像からキャラクターの LoRA ができる流れの図",
+        title: "LoRA を自分で学習",
+        badge: "ライトから",
+        text: "自分の絵やオリジナルキャラクターの画像から LoRA を作れます。できた LoRA はすぐに生成で使えます。プランなら毎月1〜2回まで無料で、そのあとは1回450コインです。",
+        to: "/models/train",
+        linkLabel: "LoRA の学習について",
+      },
+      {
+        type: "feature",
+        image: "ft-upload",
+        alt: "モデルをアップロードするページ。アップロードのルールと、URL から追加するボタン",
+        title: "LoRA・チェックポイントをアップロードして共有",
+        text: "自分の作ったモデルや、再配布が許されているモデルをアップロードすると、みんなが Aipictors の生成で使えるようになります。Civitai のモデルは、ページの URL を貼るだけで取り込めます。",
+        to: "/models/upload",
+        linkLabel: "モデルをアップロード",
+      },
+      { type: "h2", text: "生成画面の便利な機能" },
+      {
+        type: "feature",
+        image: "ft-keywords",
+        alt: "「キーワードから選ぶ」の画面。高品質の基本・桜の春・夜景などのセットと、髪型・表情などのカテゴリが並ぶ",
+        title: "キーワードから選ぶ・画像から生成・背景の透過",
+        text: "咒文を書かなくても、髪型や表情などのキーワード（Danbooru タグ）を押して組み立てられます。生成した画像は、背景を透過して素材にもできます。",
+        to: "/generation",
+        linkLabel: "生成画面を開く",
+      },
+      {
+        type: "list",
+        items: [
+          "画像から生成（img2img）と、気になるところだけの描き直し: ライトから",
+          "描いた線に合わせてすぐ絵が変わるリアルタイム生成",
+          "時間を決めてまとめて作る予約生成と、待ち時間を短くする高速生成: スタンダードから",
+        ],
+      },
+      { type: "h2", text: "AI動画生成" },
+      {
+        type: "feature",
+        image: "ft-video",
+        alt: "AI動画生成のページ。画像から動画、文章から動画、5・10・15秒などできることの一覧",
+        title: "画像や文章から、音付きの動画",
+        text: "生成した画像や投稿した作品を動かしたり、文章だけで動画を作ったりできます。長さは5・10・15秒、画質は720pと1080pで、音も入ります。プランには毎月の無料枠があります。",
+        to: "/video-generation",
+        linkLabel: "動画生成を開く",
+      },
+      { type: "h2", text: "投稿して、みんなで楽しむ" },
+      {
+        type: "feature",
+        image: "ft-rankings",
+        alt: "ランキングのページ。デイリーの上位3作品が王冠つきで並ぶ",
+        title: "70万件以上の作品とコミュニティ",
+        badge: "無料",
+        text: "70万件以上の作品が投稿されています。気に入った作品の咒文や設定をそのまま使って生成でき、毎日のお題・ランキング・イベントで作品を見てもらえます。",
+        to: "/rankings",
+        linkLabel: "ランキングを見る",
+      },
+      {
+        type: "list",
+        items: [
+          "有償リクエスト: 好きなクリエイターに作品を依頼できます",
+          "応援コイン: 推しのクリエイターをコインで応援できます",
+          "コメントの自動翻訳: 海外の人ともそれぞれの言葉でやり取りできます",
+          "iOS・Android のアプリでも作品を見たり投稿したりできます",
+        ],
+      },
+      { type: "h2", text: "料金プラン" },
+      {
+        type: "p",
+        text: "ここまでの機能の多くは無料で使えます。有料プラン（Aipictors+）にすると、1回で作れる枚数と1日の枚数が増え、画像から生成や LoRA の学習、広告なしなどが加わります。いつでも解約できます。",
+      },
+      { type: "plans" },
+      {
+        type: "links",
+        title: "あわせて読みたい",
+        items: [
+          { label: "料金プランの詳しい比較", to: "/plus" },
+          {
+            label: "Aipictorsで生成して投稿するまで",
+            to: "/guides/generate-and-post",
+          },
+          {
+            label: "AIイラストの咒文（プロンプト）の書き方",
+            to: "/guides/prompt-basics",
+          },
+        ],
+      },
+    ],
+  },
   {
     slug: "prompt-basics",
     title: "AIイラストの呪文（プロンプト）の書き方｜基本と例",
     description:
       "AIイラストの呪文（プロンプト）の書き方を、語の並べ方・強調・品質の指定・ネガティブプロンプトまで例つきで解説。人気作品で実際に使われている呪文の集計も紹介します。",
     publishedAt: PUBLISHED_AT,
-    updatedAt: PUBLISHED_AT,
+    updatedAt: "2026-12-10",
+    coverAlt: "桜の舞う春の日に、長い茶髪の女性が笑うAIイラスト",
     blocks: [
       {
         type: "p",
@@ -68,7 +180,7 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
       {
         type: "code",
         caption: "例: 桜の下の女の子",
-        text: "1girl, long hair, brown hair, school uniform, smile, cherry blossoms, spring, outdoors, soft lighting, upper body",
+        text: "1girl, long hair, brown hair, white blouse, beige cardigan, long skirt, smile, cherry blossoms, spring, outdoors, soft lighting, upper body",
       },
       {
         type: "list",
@@ -79,6 +191,24 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
           "場面: cherry blossoms、night sky、cafe など",
           "画の雰囲気: soft lighting、depth of field、watercolor など",
         ],
+      },
+      {
+        type: "compare",
+        title: "呪文の書き方で絵はこう変わる（同じモデル・同じ seed）",
+        items: [
+          {
+            image: "pb-short",
+            label: "短い呪文だけ（1girl, smile など）",
+            alt: "短い呪文だけで生成した、黒い服で長い黒髪の女性のAIイラスト",
+          },
+          {
+            image: "pb-full",
+            label: "「何を・どんな様子で・どんな画で」の順に書いた呪文",
+            alt: "桜の下でカーディガンを着て笑う、長い茶髪の女性のAIイラスト",
+          },
+        ],
+        caption:
+          "短い呪文だと、場所・服・光はモデル任せになります。描きたいものを順に書くと、思い描いた絵に近づきます。",
       },
       {
         type: "p",
@@ -101,6 +231,24 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
       {
         type: "p",
         text: "masterpiece、best quality、highly detailed などの「品質の語」を先頭に入れる書き方がよく使われます。モデルによって推奨される語が違い、たとえば Animagine XL 系では masterpiece, best quality, very aesthetic, absurdres のような並びが紹介されています。まずはモデルの配布ページや、そのモデルで作られた人気作品の呪文を参考にするのが近道です。",
+      },
+      {
+        type: "compare",
+        title: "品質の語のあり・なし（Animagine XL 4.0）",
+        items: [
+          {
+            image: "pb-noquality",
+            label: "品質の語なし",
+            alt: "品質の語を入れずに生成した、桜の下の女性のAIイラスト",
+          },
+          {
+            image: "pb-full",
+            label: "masterpiece, high score などを先頭に追加",
+            alt: "品質の語を入れて生成した、桜の下の女性のAIイラスト",
+          },
+        ],
+        caption:
+          "同じ seed で、品質の語（呪文の先頭とネガティブプロンプト）だけを変えています。モデルが勧める語を入れると、線や色の仕上がりが整いやすくなります。",
       },
       { type: "h2", text: "ネガティブプロンプトもセットで" },
       {
@@ -140,11 +288,30 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
     description:
       "ネガティブプロンプトの意味と使い方を解説。崩れた手・低画質・文字などを避ける定番の語と、入れすぎたときの注意点をまとめました。",
     publishedAt: PUBLISHED_AT,
-    updatedAt: PUBLISHED_AT,
+    updatedAt: "2026-12-10",
+    coverAlt: "明るいアトリエでキャンバスに絵を描く女性のAIイラスト",
     blocks: [
       {
         type: "p",
         text: "ネガティブプロンプトは「描いてほしくないもの」を伝える欄です。Stable Diffusion 系のモデルでは、ここに書いた語の特徴から遠ざかるように画像が作られます。手の崩れや低画質、画像に入り込む文字などを減らすのによく使われます。",
+      },
+      {
+        type: "compare",
+        title: "ネガティブプロンプトのあり・なし（同じ呪文・同じ seed）",
+        items: [
+          {
+            image: "np-il-off",
+            label: "ネガティブプロンプトなし",
+            alt: "ネガティブプロンプトなしで生成した、桜の下の女性のAIイラスト",
+          },
+          {
+            image: "np-il-on",
+            label: "ネガティブプロンプトあり",
+            alt: "ネガティブプロンプトありで生成した、桜の下の女性のAIイラスト",
+          },
+        ],
+        caption:
+          "Illustrious 系のモデル（flanimeIllustriousXL）で、ネガティブプロンプトだけを入れたり外したりしました。",
       },
       { type: "h2", text: "よく使われる語" },
       {
@@ -192,7 +359,8 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
     description:
       "画像生成AIのモデルの選び方を解説。SD1.5・SDXL・FLUX・Gemini などの違い、アニメ調・セミリアル・背景向けなど描きたいものに合わせた探し方を紹介します。",
     publishedAt: PUBLISHED_AT,
-    updatedAt: PUBLISHED_AT,
+    updatedAt: "2026-12-10",
+    coverAlt: "夕焼けの空に浮かぶ島の街と滝を描いたファンタジー風景のAIイラスト",
     blocks: [
       {
         type: "p",
@@ -211,6 +379,29 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
       {
         type: "p",
         text: "系統によって呪文の書き方も変わります。SD1.5・SDXL ではカンマ区切りの英単語、FLUX や Gemini では自然な文章が向いています。モデルを変えたら、呪文の書き方も合わせて調整しましょう。",
+      },
+      {
+        type: "compare",
+        title: "同じ内容の呪文を 3 つのモデルで生成",
+        items: [
+          {
+            image: "cm-animagine",
+            label: "animagine XL 4.0（アニメ調）",
+            alt: "アニメ調のモデルで生成した、カフェでコーヒーを持つ女性のAIイラスト",
+          },
+          {
+            image: "cm-beret",
+            label: "beret mix Real（セミリアル）",
+            alt: "セミリアルのモデルで生成した、カフェでコーヒーを持つ女性のAI画像",
+          },
+          {
+            image: "cm-cyber",
+            label: "CyberRealistic XL（リアル）",
+            alt: "リアル系のモデルで生成した、カフェでコーヒーを持つ女性のAI画像",
+          },
+        ],
+        caption:
+          "「カフェでコーヒーを持つ女性」を同じ seed で生成しました。品質の語は各モデルの勧めに合わせ、リアル系には 1woman, 30 years old を足しています。",
       },
       { type: "h2", text: "描きたいものから選ぶ" },
       {
@@ -266,7 +457,8 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
     description:
       "AIイラストでキャラクターを安定して描くための呪文のコツ。名前・髪型・目の色・衣装の書き方と、同じキャラクターを続けて描くための工夫を解説します。",
     publishedAt: PUBLISHED_AT,
-    updatedAt: PUBLISHED_AT,
+    updatedAt: "2026-12-10",
+    coverAlt: "銀髪のボブでベージュのコートの女性が、雨の日のカフェの窓辺に座るAIイラスト",
     blocks: [
       {
         type: "p",
@@ -291,6 +483,29 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
           "モデルも固定する（モデルを変えると同じ呪文でも顔立ちが変わります）",
           "気に入った 1 枚ができたら、その呪文と設定を保存しておく",
         ],
+      },
+      {
+        type: "compare",
+        title: "キャラクターの語は固定して、場面の語だけを変えた例",
+        items: [
+          {
+            image: "cp-library",
+            label: "図書館で本を読む",
+            alt: "銀髪のボブで黒いタートルネックの女性が図書館で本を読むAIイラスト",
+          },
+          {
+            image: "cp-rain",
+            label: "雨の夜の街",
+            alt: "銀髪のボブでベージュのコートの女性が雨の夜に透明な傘をさすAIイラスト",
+          },
+          {
+            image: "cp-sea",
+            label: "夕方の海辺",
+            alt: "銀髪のボブでベージュのコートの女性が夕方の海辺に立つAIイラスト",
+          },
+        ],
+        caption:
+          "short hair, silver hair, bob cut, red eyes, black turtleneck, long beige coat, silver earrings までは 3 枚とも同じで、後ろの場面の語だけを入れ替えています。モデルと seed も同じです。",
       },
       {
         type: "tip",
@@ -321,6 +536,7 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
       "AIイラストの呪文に使える Danbooru タグの一覧。品質・髪型・髪色・目・表情・ポーズ・服装・背景・光・構図・画風・ネガティブのタグをカテゴリ別に紹介します。",
     publishedAt: "2026-12-10",
     updatedAt: "2026-12-10",
+    coverAlt: "夜、ノートと色とりどりの付箋が並ぶ机に向かう女性のAIイラスト",
     blocks: danbooruTagsBlocksJa(),
   },
   {
@@ -329,7 +545,8 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
     description:
       "Aipictors の無料の画像生成で AI イラストを作り、呪文（生成情報）つきで作品を投稿するまでの手順を、画面の流れにそって紹介します。",
     publishedAt: PUBLISHED_AT,
-    updatedAt: PUBLISHED_AT,
+    updatedAt: "2026-12-10",
+    coverAlt: "朝の光の中、カラフルなアニメのイラストを映したノートパソコンとペンタブレットが置かれた机のAIイラスト",
     blocks: [
       {
         type: "p",
@@ -400,7 +617,8 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
     description:
       "AIイラストを作って投稿するときに、知っておくと安心なことをまとめました。うっかり入ってしまいやすいマークや、生成で防ぐコツを紹介します。",
     publishedAt: "2026-12-08",
-    updatedAt: "2026-12-08",
+    updatedAt: "2026-12-10",
+    coverAlt: "カラフルな額入りの絵が並ぶ、暖かい明かりの小さなギャラリーのAIイラスト",
     blocks: [
       {
         type: "p",
@@ -461,40 +679,36 @@ const GUIDE_ARTICLES_JA: Omit<GuideArticle, "en">[] = [
   },
 ]
 
-export const GUIDE_ARTICLES: GuideArticle[] = GUIDE_ARTICLES_JA.map(
-  (article) => ({ ...article, en: GUIDE_ARTICLES_EN[article.slug] }),
-)
+/** 記事を最初に出した日（どの言語でも同じ。構造化データの datePublished） */
+export const GUIDE_PUBLISHED_AT = Object.fromEntries(
+  GUIDE_ARTICLES_JA.map((article) => [article.slug, article.publishedAt]),
+) as Record<GuideSlug, string>
 
-export const findGuideArticle = (slug: string) =>
-  GUIDE_ARTICLES.find((article) => article.slug === slug) ?? null
-
-/**
- * ページに出す言語の記事。英語の本文を出す言語（日本語以外）で英語版があれば英語、なければ日本語
- */
-export const toGuideArticleContent = (
-  article: GuideArticle,
-  english: boolean,
-): GuideArticleContent => {
-  const base = {
-    slug: article.slug,
-    publishedAt: article.publishedAt,
-  }
-  if (english && article.en) {
-    return {
-      ...base,
-      lang: "en",
-      title: article.en.title,
-      description: article.en.description,
-      updatedAt: article.en.updatedAt,
-      blocks: article.en.blocks,
-    }
-  }
-  return {
-    ...base,
-    lang: "ja",
-    title: article.title,
-    description: article.description,
-    updatedAt: article.updatedAt,
-    blocks: article.blocks,
-  }
+/** 日本語の一覧のページと記事 */
+export const GUIDE_TEXT_JA: GuideLocaleText = {
+  index: {
+    title: "AIイラストの作り方ガイド｜呪文・モデル・投稿のしかた",
+    heading: "AIイラストの作り方ガイド",
+    description:
+      "AIイラストの呪文（プロンプト）の書き方、ネガティブプロンプト、モデルの選び方、キャラクターを安定させるコツ、Aipictors で生成して投稿する手順を、作例の画像つきでまとめた解説記事です。",
+  },
+  articles: Object.fromEntries(
+    GUIDE_ARTICLES_JA.map((article) => {
+      const summary = GUIDE_SUMMARIES.find(
+        (item) => item.slug === article.slug,
+      )
+      return [
+        article.slug,
+        {
+          title: article.title,
+          description: article.description,
+          summaryTitle: summary?.title ?? article.title,
+          summaryDescription: summary?.description ?? article.description,
+          coverAlt: article.coverAlt,
+          updatedAt: article.updatedAt,
+          blocks: article.blocks,
+        },
+      ]
+    }),
+  ),
 }

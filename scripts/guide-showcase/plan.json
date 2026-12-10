@@ -1,0 +1,554 @@
+[
+  {
+    "id": "pb-cover",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, 1girl, solo, adult woman, slender, long hair, brown hair, white blouse, beige cardigan, long skirt, smile, cherry blossoms, spring, outdoors, soft lighting, upper body, wind, petals, blue sky",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      11,
+      12
+    ]
+  },
+  {
+    "id": "pb-short",
+    "group": "pb-formula",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, 1girl, solo, adult woman, slender, smile",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ]
+  },
+  {
+    "id": "pb-full",
+    "group": "pb-formula",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, 1girl, solo, adult woman, slender, long hair, brown hair, white blouse, beige cardigan, long skirt, smile, cherry blossoms, spring, outdoors, soft lighting, upper body",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ]
+  },
+  {
+    "id": "pb-noquality",
+    "group": "pb-formula",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "1girl, solo, adult woman, slender, long hair, brown hair, white blouse, beige cardigan, long skirt, smile, cherry blossoms, spring, outdoors, soft lighting, upper body",
+    "negativePrompt": "child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ]
+  },
+  {
+    "id": "np-cover",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, painting on a canvas, art studio, paint brush, apron over sweater, bright window, plants, smile",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      21,
+      22
+    ]
+  },
+  {
+    "id": "np-il-off",
+    "group": "np-il",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, long hair, brown hair, white blouse, beige cardigan, long skirt, smile, cherry blossoms, spring, outdoors, soft lighting, upper body",
+    "negativePrompt": "",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      211,
+      212,
+      213
+    ]
+  },
+  {
+    "id": "np-il-on",
+    "group": "np-il",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, long hair, brown hair, white blouse, beige cardigan, long skirt, smile, cherry blossoms, spring, outdoors, soft lighting, upper body",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      211,
+      212,
+      213
+    ]
+  },
+  {
+    "id": "cm-cover",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, no humans, scenery, fantasy city on floating islands, waterfalls, sunset, golden clouds, birds, wide shot",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      31,
+      32
+    ]
+  },
+  {
+    "id": "cm-animagine",
+    "group": "cm-models",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, 1girl, solo, adult woman, slender, long hair, black hair, beige sweater, sitting in a cafe, holding a coffee cup, window light, smile, upper body",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      301,
+      302
+    ]
+  },
+  {
+    "id": "cm-beret",
+    "group": "cm-models",
+    "modelFile": "beretMixReal_v120VAE.safetensors",
+    "modelId": "732",
+    "model": "beret mix Real v12",
+    "prompt": "best quality, high quality, photorealistic, 1woman, 30 years old, solo, adult woman, slender, long hair, black hair, beige sweater, sitting in a cafe, holding a coffee cup, window light, smile, upper body",
+    "negativePrompt": "worst quality, low quality, bad anatomy, bad hands, text, watermark, child, teen, baby face, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "DPM++ 2M",
+    "scheduler": "Karras",
+    "seeds": [
+      301,
+      302
+    ]
+  },
+  {
+    "id": "cm-cyber",
+    "group": "cm-models",
+    "modelFile": "cyberRealisticXL_v10.safetensors",
+    "modelId": "789",
+    "model": "CyberRealistic XL v10",
+    "prompt": "photo, realistic, high quality, 1woman, 30 years old, solo, adult woman, slender, long hair, black hair, beige sweater, sitting in a cafe, holding a coffee cup, window light, smile, upper body",
+    "negativePrompt": "worst quality, low quality, bad anatomy, bad hands, text, watermark, child, teen, baby face, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "DPM++ 2M",
+    "scheduler": "Karras",
+    "seeds": [
+      301,
+      302
+    ]
+  },
+  {
+    "id": "cp-cover",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, short hair, silver hair, bob cut, red eyes, black turtleneck, long beige coat, silver earrings, calm expression, sitting by a cafe window, rain outside, warm light",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      41,
+      42
+    ]
+  },
+  {
+    "id": "cp-library",
+    "group": "cp-scenes",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, short hair, silver hair, bob cut, red eyes, black turtleneck, long beige coat, silver earrings, calm expression, reading a book in a library, bookshelves",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      401,
+      402,
+      403
+    ]
+  },
+  {
+    "id": "cp-rain",
+    "group": "cp-scenes",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, short hair, silver hair, bob cut, red eyes, black turtleneck, long beige coat, silver earrings, calm expression, walking on a city street, rain, holding a transparent umbrella, night",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      401,
+      402,
+      403
+    ]
+  },
+  {
+    "id": "cp-sea",
+    "group": "cp-scenes",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, short hair, silver hair, bob cut, red eyes, black turtleneck, long beige coat, silver earrings, calm expression, standing by the sea, sunset, wind, cowboy shot",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      401,
+      402,
+      403
+    ]
+  },
+  {
+    "id": "dt-cover",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, sitting at a desk, notebooks, colorful sticky notes, cozy room, desk lamp, night, smile",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      51,
+      52
+    ]
+  },
+  {
+    "id": "dt-hair-ponytail",
+    "group": "dt-hair",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, long hair, ponytail, black hair, white shirt, simple background",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-hair-bob",
+    "group": "dt-hair",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, short hair, bob cut, black hair, white shirt, simple background",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-hair-braid",
+    "group": "dt-hair",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, long hair, single braid, black hair, white shirt, simple background",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-outfit-hoodie",
+    "group": "dt-outfit",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, brown hair, medium hair, hoodie, simple background",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-outfit-kimono",
+    "group": "dt-outfit",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, brown hair, medium hair, kimono, simple background",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-outfit-suit",
+    "group": "dt-outfit",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, brown hair, medium hair, business suit, simple background",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-light-sunset",
+    "group": "dt-light",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, brown hair, medium hair, sweater, sunset, backlighting, golden hour, outdoors",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-light-neon",
+    "group": "dt-light",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, brown hair, medium hair, sweater, night, neon lights, city, outdoors",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "dt-light-rain",
+    "group": "dt-light",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, looking at viewer, smile, upper body, brown hair, medium hair, sweater, rain, overcast, wet, outdoors",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1024,
+    "height": 1024,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      501,
+      502,
+      503
+    ]
+  },
+  {
+    "id": "gp-cover",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, no humans, cozy desk, laptop showing a colorful anime illustration, drawing tablet, coffee mug, potted plants, morning sunlight, window",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      61,
+      62
+    ]
+  },
+  {
+    "id": "et-cover",
+    "modelFile": "animagineXL40_v4Opt.safetensors",
+    "modelId": "712",
+    "model": "animagineXL4.0 Opt",
+    "prompt": "masterpiece, high score, great score, absurdres, no humans, small cozy art gallery, framed colorful illustrations on walls, warm lighting, wooden floor, potted plants, bench",
+    "negativePrompt": "lowres, bad anatomy, bad hands, text, error, missing finger, extra digits, fewer digits, cropped, worst quality, low quality, low score, bad score, average score, signature, watermark, username, blurry, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      71,
+      72
+    ]
+  },
+  {
+    "id": "ft-cover",
+    "modelFile": "flanimeIllustriousXL_v16.safetensors",
+    "modelId": "722",
+    "model": "flanimeIllustriousXL",
+    "prompt": "masterpiece, best quality, amazing quality, very aesthetic, absurdres, 1girl, solo, adult woman, slender, short hair, black hair, oversized sweater, sitting at a desk, looking at a large monitor showing colorful anime illustrations, wooden mannequin figure on desk, drawing tablet, smartphone, plants, morning light, cozy room, from side",
+    "negativePrompt": "worst quality, low quality, worst aesthetic, displeasing, bad anatomy, bad hands, text, watermark, child, loli, teen, young girl, cleavage, large breasts, huge breasts, nsfw",
+    "width": 1216,
+    "height": 832,
+    "cfg": 5,
+    "steps": 28,
+    "sampler": "Euler a",
+    "scheduler": "Automatic",
+    "seeds": [
+      81,
+      82,
+      83,
+      84
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-import type { GuideBlock } from "~/lib/guides/guide-articles"
+import type { GuideBlock } from "~/lib/guides/guide-types"
 import {
   NEGATIVE_KEYWORD_CATEGORIES,
   PROMPT_KEYWORD_CATEGORIES,
@@ -247,6 +247,59 @@ const negativeTags = () =>
     ),
   ])
 
+
+type Example = { image: string; tags: string; ja: string; en: string }
+
+/** カテゴリの後ろに並べる作例（同じ seed で、そのカテゴリのタグだけを変えた画像） */
+const TAG_EXAMPLES: Record<
+  string,
+  { ja: string; en: string; items: Example[] }
+> = {
+  hairstyle: {
+    ja: "髪型のタグだけを変えた例",
+    en: "Only the hairstyle tags change",
+    items: [
+      { image: "dt-hair-ponytail", tags: "ponytail", ja: "ポニーテールの女性のAIイラスト", en: "AI-generated anime illustration of a woman with a ponytail" },
+      { image: "dt-hair-bob", tags: "short hair, bob cut", ja: "黒髪のボブの女性のAIイラスト", en: "AI-generated anime illustration of a woman with a black bob cut" },
+      { image: "dt-hair-braid", tags: "single braid", ja: "三つ編みを 1 本にした女性のAIイラスト", en: "AI-generated anime illustration of a woman with a single braid" },
+    ],
+  },
+  clothing: {
+    ja: "服装のタグだけを変えた例",
+    en: "Only the outfit tag changes",
+    items: [
+      { image: "dt-outfit-hoodie", tags: "hoodie", ja: "パーカーを着た女性のAIイラスト", en: "AI-generated anime illustration of a woman in a hoodie" },
+      { image: "dt-outfit-kimono", tags: "kimono", ja: "着物を着た女性のAIイラスト", en: "AI-generated anime illustration of a woman in a kimono" },
+      { image: "dt-outfit-suit", tags: "business suit", ja: "スーツを着た女性のAIイラスト", en: "AI-generated anime illustration of a woman in a business suit" },
+    ],
+  },
+  lighting: {
+    ja: "光と天気のタグだけを変えた例",
+    en: "Only the lighting and weather tags change",
+    items: [
+      { image: "dt-light-sunset", tags: "sunset, backlighting, golden hour", ja: "夕日の逆光の中の女性のAIイラスト", en: "AI-generated anime illustration of a woman backlit by the sunset" },
+      { image: "dt-light-neon", tags: "night, neon lights, city", ja: "夜のネオン街の女性のAIイラスト", en: "AI-generated anime illustration of a woman in a city at night with neon lights" },
+      { image: "dt-light-rain", tags: "rain, overcast", ja: "雨の曇り空の下の女性のAIイラスト", en: "AI-generated anime illustration of a woman in the rain under an overcast sky" },
+    ],
+  },
+}
+
+const exampleBlocks = (categoryId: string, lang: "ja" | "en"): GuideBlock[] => {
+  const example = TAG_EXAMPLES[categoryId]
+  if (!example) return []
+  return [
+    {
+      type: "compare",
+      title: example[lang],
+      items: example.items.map((item) => ({
+        image: item.image,
+        label: item.tags,
+        alt: item[lang],
+      })),
+    },
+  ]
+}
+
 const toGenerationLink = (prompts: string) =>
   `/generation?prompts=${encodeURIComponent(prompts)}`
 
@@ -277,6 +330,7 @@ export const danbooruTagsBlocksJa = (): GuideBlock[] => [
     { type: "h2", text: section.ja.heading },
     { type: "p", text: section.ja.text },
     { type: "code", text: joinTags(tagsOf(section.categoryId, section.count)) },
+    ...exampleBlocks(section.categoryId, "ja"),
   ]),
   { type: "h2", text: "ネガティブプロンプトのタグ" },
   {
@@ -326,6 +380,7 @@ export const danbooruTagsBlocksEn = (): GuideBlock[] => [
     { type: "h2", text: section.en.heading },
     { type: "p", text: section.en.text },
     { type: "code", text: joinTags(tagsOf(section.categoryId, section.count)) },
+    ...exampleBlocks(section.categoryId, "en"),
   ]),
   { type: "h2", text: "Negative prompt tags" },
   {

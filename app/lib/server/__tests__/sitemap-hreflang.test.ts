@@ -63,22 +63,20 @@ describe("toUrlSetXml", () => {
   test("R18・日本語だけのページは日本語の URL だけ", () => {
     const xml = toUrlSetXml([
       { loc: `${SITE_URL}/r/rankings` },
-      { loc: `${SITE_URL}/guides/generate-and-post` },
+      { loc: `${SITE_URL}/events/wakiaiai4` },
     ])
     expect(locs(xml)).toEqual([
       `${SITE_URL}/r/rankings`,
-      `${SITE_URL}/guides/generate-and-post`,
+      `${SITE_URL}/events/wakiaiai4`,
     ])
     expect(xml).not.toContain("hreflang")
   })
 
-  test("英語版のある解説記事は日本語と英語の URL だけ", () => {
+  test("解説記事は版のある言語の URL を全部載せる", () => {
     const xml = toUrlSetXml([{ loc: `${SITE_URL}/guides/prompt-basics` }])
-    expect(locs(xml)).toEqual([
-      `${SITE_URL}/guides/prompt-basics`,
-      `${SITE_URL}/en/guides/prompt-basics`,
-    ])
-    expect(hreflangsOfFirstUrl(xml)).toEqual(["ja", "en", "x-default"])
+    expect(locs(xml)).toHaveLength(16)
+    expect(locs(xml)).toContain(`${SITE_URL}/ko/guides/prompt-basics`)
+    expect(hreflangsOfFirstUrl(xml)).toHaveLength(17)
   })
 
   test("XML として読める", () => {

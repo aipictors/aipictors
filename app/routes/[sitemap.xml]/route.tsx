@@ -17,6 +17,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     const sitemaps = [
       { loc: `${SITE_URL}/sitemaps/pages.xml` },
       { loc: `${SITE_URL}/sitemaps/prompts.xml` },
+      { loc: `${SITE_URL}/sitemaps/guides.xml` },
       { loc: `${SITE_URL}/sitemaps/tags.xml` },
       { loc: `${SITE_URL}/sitemaps/tags-intl.xml` },
       { loc: `${SITE_URL}/sitemaps/sensitive-tags.xml` },

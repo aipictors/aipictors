@@ -1867,6 +1867,10 @@ msgstr "部分檔案無法上傳"
 msgid "AIランキング {rank}位"
 msgstr "AI 排行榜第 {rank} 名"
 
+#: app/components/guides/guide-features.tsx
+msgid "お題・ランキング・イベントで作品を見てもらう"
+msgstr "透過主題、排行榜及活動讓更多人看見你的作品"
+
 #: app/components/pictor-run/pictor-run-game.client.ts
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
@@ -2825,6 +2829,10 @@ msgstr "已選擇（第 {0} 張）"
 msgid "指定なし"
 msgstr "不指定"
 
+#: app/components/guides/guide-features.tsx
+msgid "画像や文章から、音付きのAI動画"
+msgstr "從圖片或文字，製作附帶聲音的 AI 影片"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "無料枠を使う"
 msgstr "使用免費額度"
@@ -3169,6 +3177,10 @@ msgstr "本站禁止引導至站內違規的內容，詳情請參考使用條款
 msgid "コイン・pt・推しとは"
 msgstr "關於金幣、pt 與應援"
 
+#: app/components/guides/guide-features.tsx
+msgid "機能と料金のまとめ"
+msgstr "功能與費用總覽"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "Delivery"
 msgid "納期"
@@ -3255,6 +3267,10 @@ msgstr "、"
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
 msgid "ここから使う"
 msgstr "從這裡開始使用"
+
+#: app/components/guides/guide-parts.tsx
+msgid "{minutes}分で読めます"
+msgstr "{minutes} 分即可閱讀"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
@@ -3443,6 +3459,10 @@ msgstr "生成太慢／等待時間太長"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
 msgstr "奔跑"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。お支払いは円で、目安の額は見ている国の通貨です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "費用為月費制。以日圓付款，顯示金額為參考金幣值。選擇年繳可節省 2 個月費用。隨時可取消。"
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "ヘルプ内を検索"
@@ -3868,10 +3888,8 @@ msgstr "稍微擁擠"
 msgid "みんなのモデル"
 msgstr "社群模型"
 
-#: app/components/guides/guide-article-view.tsx
 #: app/components/home-footer.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "作り方ガイド"
 msgstr "製作指南（日文）"
 
@@ -3946,7 +3964,6 @@ msgstr "選擇 AI 模型"
 
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "AIイラストの作り方ガイド"
 msgstr "AI 插畫製作指南"
 
@@ -4677,6 +4694,10 @@ msgstr "最新訊息並非來自使用者"
 msgctxt "gacha-prize"
 msgid "宝石の首飾り"
 msgstr "寶石項鍊"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "読んだ内容を、生成画面で試してみましょう"
+msgstr "試著在生成頁面操作剛剛閱讀的內容吧"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
@@ -6535,6 +6556,10 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "身體結構崩壞"
 
+#: app/components/guides/guide-parts.tsx
+msgid "基本"
+msgstr "基礎"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "查看貼圖廣場"
@@ -6701,6 +6726,10 @@ msgstr "可透過相關連結按鈕前往作品集或商店"
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18コンテンツ利用規約（投稿ガイドライン）を見る"
 msgstr "查看 R18 內容使用條款（發布指南）"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額（税込）です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "費用為月費制（含稅）。選擇年繳可節省 2 個月費用。隨時可取消。"
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "今日のお題に参加する"
@@ -6958,6 +6987,10 @@ msgstr "無論是插畫或寫實圖片，性器官、交合部位等都必須加
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "作品頁面會出現宣傳橫幅，列表縮圖會加上 PR 標記"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "作例の「この呪文で生成する」から、同じモデルと呪文で始められます。"
+msgstr "透過作品範例的「使用此提示詞生成」，即可使用相同的模型與提示詞開始生成。"
 
 #: app/components/home-footer.tsx
 msgid "個人情報保護方針"
@@ -7391,6 +7424,10 @@ msgstr "淺色模式"
 msgid "R-15 作品のいいねを匿名にする"
 msgstr "R-15 作品的讚預設為匿名"
 
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "費用為月費制。選擇年繳可節省 2 個月費用。隨時可取消。"
+
 #. placeholder {0}: sticker.title
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "スタンプ「{0}」を送信"
@@ -7718,6 +7755,10 @@ msgstr "強度: {intensity}%"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 のページ（年齢確認のあと）だけに出します。全年齢のページには出ません。空の項目は全年齢のプロフィールがそのまま出ます。アイコンと名前は共通です。"
 msgstr "只會顯示在 R18 頁面（年齡確認後），不會出現在全年齡頁面。空白的項目會直接顯示全年齡的個人檔案。頭像與名稱共用。"
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは¥{litePrice}/月から。いつでも解約できます{usd}"
+msgstr "付費方案每月 ¥{litePrice} 起。隨時可取消 ({usd})"
 
 #: app/utils/leave-survey.ts
 msgid "作りたかった絵と、実際の仕上がりの違いを教えてください"
@@ -16018,6 +16059,7 @@ msgstr "賢者"
 #~ msgid "AI動画生成（画像から・文章から）"
 #~ msgstr "AI 影片生成（從圖片・從文字）"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/plan-upsell/member-limit-upsell.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
@@ -18641,6 +18683,10 @@ msgstr "{0} 次"
 msgid "{sec}秒"
 msgstr "{sec} 秒"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "使った呪文とモデルを見る"
+msgstr "查看所使用的提示詞與模型"
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
 msgstr "回應別人的作品，是讓他們來看你作品的好機會"
@@ -20036,6 +20082,10 @@ msgstr "以 AI 修正圖片（消耗 50 金幣）"
 msgid "推しポイント・貢献度"
 msgstr "應援點數／貢獻度"
 
+#: app/components/guides/guide-features.tsx
+msgid "1日{dailyImages}枚まで・1回{perRequest}枚"
+msgstr "每天最多 {dailyImages} 張，單次生成 {perRequest} 張"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "上下の角度"
 msgstr "上下角度"
@@ -20321,8 +20371,8 @@ msgid "大量のアカウント作成"
 msgstr "大量建立帳號"
 
 #: app/components/guides/guide-article-view.tsx
-msgid "読んだ内容は、生成画面ですぐに試せます。"
-msgstr "閱讀的內容可以在生成畫面立即試用。"
+#~ msgid "読んだ内容は、生成画面ですぐに試せます。"
+#~ msgstr "閱讀的內容可以在生成畫面立即試用。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Generation Information"
@@ -21764,6 +21814,10 @@ msgstr "要顯示在個人檔案上的聯絡用電子郵件，可在個人檔案
 msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "環繞粉彩光環的泡泡"
+
+#: app/components/guides/guide-parts.tsx
+msgid "Aipictorsの使い方"
+msgstr "Aipictors 使用指南"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
@@ -26646,6 +26700,10 @@ msgstr "進階金幣失效"
 msgid "作った画像はどうなりますか？"
 msgstr "生成的圖片會如何處理？"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "この呪文で生成する"
+msgstr "使用此提示詞生成"
+
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
@@ -26778,6 +26836,7 @@ msgstr "使用模型建立構圖"
 msgid "みんなが楽しく使うために"
 msgstr "為了讓大家能愉快地使用"
 
+#: app/components/guides/guide-features.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsでできること"
 msgstr "在 Aipictors 可以做的事"
@@ -27433,6 +27492,7 @@ msgstr "無法載入生成的圖片。請稍後再試，或減少選擇的圖片
 msgid "保護した理由など（自分だけに表示）"
 msgstr "保護原因等（僅對自己顯示）"
 
+#: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "ネガティブ"
@@ -28927,6 +28987,10 @@ msgstr "返回"
 msgid "作成日"
 msgstr "建立日期"
 
+#: app/components/guides/guide-features.tsx
+msgid "無料で毎日{freeImages}枚、AIで画像を生成"
+msgstr "每天免費使用 AI 生成 {freeImages} 張圖片"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "数十万の作品から好きな絵が見つかるよ"
 msgstr "從數十萬件作品中找到喜歡的畫"
@@ -29635,6 +29699,10 @@ msgstr "跳躍"
 msgctxt "prompt-keyword"
 msgid "避けたい内容"
 msgstr "想避免的內容"
+
+#: app/components/guides/guide-parts.tsx
+msgid "テクニック"
+msgstr "技巧"
 
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
@@ -30555,6 +30623,10 @@ msgstr "請至少設定一個標籤"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です（読み込み中は全部残っているときの値）。"
 msgstr "上表為目前剩餘 UUR 數量（{remaining} / {total}）的實際機率（載入中會顯示全部剩餘時的數值）。"
+
+#: app/components/guides/guide-features.tsx
+msgid "LoRAの学習とアップロード（自分のキャラクターや画風）"
+msgstr "訓練並上傳 LoRA（製作專屬角色與畫風）"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "今のモデルは LoRA に対応していません"
@@ -32048,6 +32120,10 @@ msgstr "收到回應好開心～！"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "順位"
 msgstr "名次"
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは{liteLocalPrice}/月から。いつでも解約できます"
+msgstr "付費方案每月 {liteLocalPrice} 起。隨時可取消"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34391,8 +34467,8 @@ msgid "上位作品"
 msgstr "排名靠前的作品"
 
 #: app/routes/($lang)._main.guides._index/route.tsx
-msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
-msgstr "我們整理了製作 AI 插畫時需要了解的資訊，例如提示詞的寫法與模型的選擇方式等。實際作品中使用的提示詞可在提示詞統整中查看。"
+#~ msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
+#~ msgstr "我們整理了製作 AI 插畫時需要了解的資訊，例如提示詞的寫法與模型的選擇方式等。實際作品中使用的提示詞可在提示詞統整中查看。"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "応募期間"
@@ -41769,6 +41845,7 @@ msgid "画像生成の利用規約"
 msgstr "圖片生成使用條款"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/components/guides/guide-article-view.tsx
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "目次"
 msgstr "目錄"
@@ -41942,6 +42019,7 @@ msgstr "說明欄與使用條件不一致。請確認原始頁面的條件"
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "無法開啟變更付款方式的頁面。"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
@@ -43812,6 +43890,7 @@ msgstr "3D 物件"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "歡迎回來！第一次來的朋友，也歡迎來到 Aipictors！"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/home-international-hero.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
@@ -43833,6 +43912,10 @@ msgstr "歡迎回來！第一次來的朋友，也歡迎來到 Aipictors！"
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "プランを見る"
 msgstr "查看方案"
+
+#: app/components/guides/guide-features.tsx
+msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
+msgstr "在 3D 工作室中，透過可調整姿勢的人偶與攝影機決定構圖"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"
@@ -45710,6 +45793,10 @@ msgstr "獎勵只能使用購買的進階金幣（免費獲得的金幣無法使
 #: app/components/sensitive/sensitive-blur.tsx
 msgid "作品のぼかしを解除"
 msgstr "取消模糊"
+
+#: app/components/guides/guide-features.tsx
+msgid "70万件以上の作品の呪文を、そのまま使って生成"
+msgstr "使用超過 70 萬件作品的提示詞，直接生成圖片"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "出し方は2つ"

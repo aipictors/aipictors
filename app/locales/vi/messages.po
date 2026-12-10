@@ -1867,6 +1867,10 @@ msgstr "Có một số tệp không thể tải lên"
 msgid "AIランキング {rank}位"
 msgstr "Bảng xếp hạng AI vị trí #{rank}"
 
+#: app/components/guides/guide-features.tsx
+msgid "お題・ランキング・イベントで作品を見てもらう"
+msgstr "Để tác phẩm của bạn được chú ý qua các chủ đề, bảng xếp hạng và sự kiện"
+
 #: app/components/pictor-run/pictor-run-game.client.ts
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
@@ -2825,6 +2829,10 @@ msgstr "Đã chọn (#{0})"
 msgid "指定なし"
 msgstr "Bất kỳ"
 
+#: app/components/guides/guide-features.tsx
+msgid "画像や文章から、音付きのAI動画"
+msgstr "Video AI có âm thanh từ hình ảnh hoặc văn bản"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "無料枠を使う"
 msgstr "Dùng hạn mức miễn phí"
@@ -3169,6 +3177,10 @@ msgstr "Chúng tôi không cho phép chuyển hướng đến nội dung bị c�
 msgid "コイン・pt・推しとは"
 msgstr "Xu, pt và ủng hộ là gì"
 
+#: app/components/guides/guide-features.tsx
+msgid "機能と料金のまとめ"
+msgstr "Tổng hợp tính năng và chi phí"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "Delivery"
 msgid "納期"
@@ -3255,6 +3267,10 @@ msgstr ","
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
 msgid "ここから使う"
 msgstr "Sử dụng từ đây"
+
+#: app/components/guides/guide-parts.tsx
+msgid "{minutes}分で読めます"
+msgstr "Đọc trong {minutes} phút"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
@@ -3443,6 +3459,10 @@ msgstr "Tạo chậm hoặc thời gian chờ lâu"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
 msgstr "Chạy"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。お支払いは円で、目安の額は見ている国の通貨です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Chi phí tính theo tháng. Bạn sẽ thanh toán bằng đồng Yên; số tiền ước tính được hiển thị theo đơn vị tiền tệ quốc gia của bạn. Thanh toán hàng năm sẽ tiết kiệm được 2 tháng phí. Bạn có thể hủy bất cứ lúc nào"
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "ヘルプ内を検索"
@@ -3868,10 +3888,8 @@ msgstr "Khá đông"
 msgid "みんなのモデル"
 msgstr "Mô hình cộng đồng"
 
-#: app/components/guides/guide-article-view.tsx
 #: app/components/home-footer.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "作り方ガイド"
 msgstr "Hướng dẫn cách làm"
 
@@ -3946,7 +3964,6 @@ msgstr "Chọn mô hình AI"
 
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "AIイラストの作り方ガイド"
 msgstr "Hướng dẫn tạo hình ảnh AI"
 
@@ -4677,6 +4694,10 @@ msgstr "Tin nhắn mới nhất không phải từ người dùng"
 msgctxt "gacha-prize"
 msgid "宝石の首飾り"
 msgstr "Vòng cổ đính đá quý"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "読んだ内容を、生成画面で試してみましょう"
+msgstr "Hãy thử những gì bạn vừa đọc trong màn hình tạo ảnh"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
@@ -6536,6 +6557,10 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "Lỗi giải phẫu cơ thể"
 
+#: app/components/guides/guide-parts.tsx
+msgid "基本"
+msgstr "Cơ bản"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Khám phá Quảng trường Sticker"
@@ -6702,6 +6727,10 @@ msgstr "Nút liên kết dẫn đến bộ sưu tập tác phẩm hoặc cửa h
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18コンテンツ利用規約（投稿ガイドライン）を見る"
 msgstr "Xem điều khoản sử dụng nội dung R18 (Hướng dẫn đăng bài)"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額（税込）です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Chi phí tính theo tháng (đã bao gồm thuế). Thanh toán hàng năm sẽ tiết kiệm được 2 tháng phí. Bạn có thể hủy bất cứ lúc nào"
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "今日のお題に参加する"
@@ -6959,6 +6988,10 @@ msgstr "Bộ phận sinh dục, phần thâm nhập và các bộ phận tương
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "Trang tác phẩm sẽ có dải quảng bá và hình thu nhỏ sẽ có nhãn PR"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "作例の「この呪文で生成する」から、同じモデルと呪文で始められます。"
+msgstr "Bạn có thể bắt đầu với cùng mô hình và prompt bằng cách chọn \"Tạo bằng prompt này\" trên các tác phẩm mẫu."
 
 #: app/components/home-footer.tsx
 msgid "個人情報保護方針"
@@ -7392,6 +7425,10 @@ msgstr "Chế độ sáng"
 msgid "R-15 作品のいいねを匿名にする"
 msgstr "Ẩn danh lượt thích cho tác phẩm R15"
 
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Chi phí tính theo tháng. Thanh toán hàng năm sẽ tiết kiệm được 2 tháng phí. Bạn có thể hủy bất cứ lúc nào"
+
 #. placeholder {0}: sticker.title
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "スタンプ「{0}」を送信"
@@ -7719,6 +7756,10 @@ msgstr "Cường độ: {intensity}%"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 のページ（年齢確認のあと）だけに出します。全年齢のページには出ません。空の項目は全年齢のプロフィールがそのまま出ます。アイコンと名前は共通です。"
 msgstr "Chỉ hiển thị trên trang R18 của bạn (sau khi xác nhận độ tuổi). Không bao giờ hiển thị trên trang mọi lứa tuổi. Các mục để trống sẽ hiển thị theo hồ sơ mọi lứa tuổi. Ảnh đại diện và tên được sử dụng chung."
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは¥{litePrice}/月から。いつでも解約できます{usd}"
+msgstr "Gói trả phí từ ¥{litePrice}/tháng. Bạn có thể hủy bất cứ lúc nào ({usd})"
 
 #: app/utils/leave-survey.ts
 msgid "作りたかった絵と、実際の仕上がりの違いを教えてください"
@@ -16019,6 +16060,7 @@ msgstr "Nhà hiền triết"
 #~ msgid "AI動画生成（画像から・文章から）"
 #~ msgstr "Tạo video bằng AI (từ hình ảnh hoặc văn bản)"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/plan-upsell/member-limit-upsell.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
@@ -18643,6 +18685,10 @@ msgstr "{0} lần"
 msgid "{sec}秒"
 msgstr "{sec} giây"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "使った呪文とモデルを見る"
+msgstr "Xem prompt và mô hình đã dùng"
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
 msgstr "Việc tương tác sẽ giúp thu hút người khác đến xem tác phẩm của bạn"
@@ -20038,6 +20084,10 @@ msgstr "Chỉnh sửa ảnh bằng AI (tiêu thụ 50 xu)"
 msgid "推しポイント・貢献度"
 msgstr "Điểm ủng hộ & Mức độ đóng góp"
 
+#: app/components/guides/guide-features.tsx
+msgid "1日{dailyImages}枚まで・1回{perRequest}枚"
+msgstr "Tối đa {dailyImages} ảnh/ngày · {perRequest} ảnh/lần"
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "上下の角度"
 msgstr "Góc nhìn dọc"
@@ -20322,8 +20372,8 @@ msgid "大量のアカウント作成"
 msgstr "Tạo số lượng lớn tài khoản"
 
 #: app/components/guides/guide-article-view.tsx
-msgid "読んだ内容は、生成画面ですぐに試せます。"
-msgstr "Bạn có thể thử ngay nội dung vừa đọc trên màn hình tạo."
+#~ msgid "読んだ内容は、生成画面ですぐに試せます。"
+#~ msgstr "Bạn có thể thử ngay nội dung vừa đọc trên màn hình tạo."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Generation Information"
@@ -21765,6 +21815,10 @@ msgstr "Để hiển thị email liên hệ trên hồ sơ của bạn, hãy thi
 msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "Bong bóng xà phòng bay quanh vòng pastel"
+
+#: app/components/guides/guide-parts.tsx
+msgid "Aipictorsの使い方"
+msgstr "Cách sử dụng Aipictors"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
@@ -26647,6 +26701,10 @@ msgstr "Xu premium đã hết hạn"
 msgid "作った画像はどうなりますか？"
 msgstr "Các hình ảnh tôi tạo sẽ ra sao?"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "この呪文で生成する"
+msgstr "Tạo bằng prompt này"
+
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
@@ -26779,6 +26837,7 @@ msgstr "Tạo bố cục bằng mô hình nhân vật"
 msgid "みんなが楽しく使うために"
 msgstr "Để mọi người cùng sử dụng vui vẻ"
 
+#: app/components/guides/guide-features.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsでできること"
 msgstr "Những gì bạn có thể làm trên Aipictors"
@@ -27434,6 +27493,7 @@ msgstr "Không thể tải hình ảnh đã tạo. Vui lòng thử lại sau m�
 msgid "保護した理由など（自分だけに表示）"
 msgstr "Lý do bảo vệ, v.v. (chỉ mình bạn thấy)"
 
+#: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "ネガティブ"
@@ -28928,6 +28988,10 @@ msgstr "Quay lại"
 msgid "作成日"
 msgstr "Ngày tạo"
 
+#: app/components/guides/guide-features.tsx
+msgid "無料で毎日{freeImages}枚、AIで画像を生成"
+msgstr "Tạo {freeImages} ảnh AI miễn phí mỗi ngày"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "数十万の作品から好きな絵が見つかるよ"
 msgstr "Tìm thấy bức tranh yêu thích của bạn từ hàng trăm nghìn tác phẩm"
@@ -29636,6 +29700,10 @@ msgstr "Nhảy"
 msgctxt "prompt-keyword"
 msgid "避けたい内容"
 msgstr "Nội dung cần tránh"
+
+#: app/components/guides/guide-parts.tsx
+msgid "テクニック"
+msgstr "Kỹ thuật"
 
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
@@ -30556,6 +30624,10 @@ msgstr "Vui lòng đặt ít nhất một thẻ"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です（読み込み中は全部残っているときの値）。"
 msgstr "Bảng trên hiển thị tỷ lệ thực tế với số lượng UUR còn lại hiện tại ({remaining} / {total}) (trong khi tải, các giá trị này giả định rằng tất cả UUR đều còn)."
+
+#: app/components/guides/guide-features.tsx
+msgid "LoRAの学習とアップロード（自分のキャラクターや画風）"
+msgstr "Huấn luyện và đăng tải LoRA (nhân vật và phong cách của riêng bạn)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "今のモデルは LoRA に対応していません"
@@ -32049,6 +32121,10 @@ msgstr "Nhận được phản hồi thật là vui!"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "順位"
 msgstr "Hạng"
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは{liteLocalPrice}/月から。いつでも解約できます"
+msgstr "Gói trả phí từ {liteLocalPrice}/tháng. Bạn có thể hủy bất cứ lúc nào"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34392,8 +34468,8 @@ msgid "上位作品"
 msgstr "Tác phẩm hàng đầu"
 
 #: app/routes/($lang)._main.guides._index/route.tsx
-msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
-msgstr "Chúng tôi đã tổng hợp những điều bạn cần biết khi tạo hình minh họa AI, chẳng hạn như cách viết prompt và chọn mô hình. Bạn có thể xem các prompt được dùng trong tác phẩm thực tế ở phần tổng hợp prompt."
+#~ msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
+#~ msgstr "Chúng tôi đã tổng hợp những điều bạn cần biết khi tạo hình minh họa AI, chẳng hạn như cách viết prompt và chọn mô hình. Bạn có thể xem các prompt được dùng trong tác phẩm thực tế ở phần tổng hợp prompt."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "応募期間"
@@ -41770,6 +41846,7 @@ msgid "画像生成の利用規約"
 msgstr "Điều khoản sử dụng tạo ảnh"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/components/guides/guide-article-view.tsx
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "目次"
 msgstr "Mục lục"
@@ -41943,6 +42020,7 @@ msgstr "Phần mô tả và điều kiện sử dụng không khớp nhau. Vui l
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "Không thể mở trang thay đổi phương thức thanh toán."
 
+#: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
@@ -43813,6 +43891,7 @@ msgstr "Đối tượng 3D"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "Chào mừng bạn trở lại! Nếu là người mới, chào mừng bạn đến với Aipictors!"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/home-international-hero.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
@@ -43834,6 +43913,10 @@ msgstr "Chào mừng bạn trở lại! Nếu là người mới, chào mừng b
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "プランを見る"
 msgstr "Xem gói"
+
+#: app/components/guides/guide-features.tsx
+msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
+msgstr "Thiết lập bố cục bằng mô hình búp bê và camera trong studio 3D"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"
@@ -45711,6 +45794,10 @@ msgstr "Chỉ có thể dùng xu premium đã mua làm phần thưởng (không 
 #: app/components/sensitive/sensitive-blur.tsx
 msgid "作品のぼかしを解除"
 msgstr "Bỏ làm mờ tác phẩm"
+
+#: app/components/guides/guide-features.tsx
+msgid "70万件以上の作品の呪文を、そのまま使って生成"
+msgstr "Sử dụng trực tiếp prompt của hơn 700.000 tác phẩm để tạo ảnh"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "出し方は2つ"

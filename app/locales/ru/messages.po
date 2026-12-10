@@ -1867,6 +1867,10 @@ msgstr "Некоторые файлы не удалось загрузить"
 msgid "AIランキング {rank}位"
 msgstr "Рейтинг ИИ: {rank} место"
 
+#: app/components/guides/guide-features.tsx
+msgid "お題・ランキング・イベントで作品を見てもらう"
+msgstr "Публикуйте работы, чтобы их увидели в рейтингах, темах и событиях"
+
 #: app/components/pictor-run/pictor-run-game.client.ts
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
@@ -2825,6 +2829,10 @@ msgstr "Выбрано ({0})"
 msgid "指定なし"
 msgstr "Не указано"
 
+#: app/components/guides/guide-features.tsx
+msgid "画像や文章から、音付きのAI動画"
+msgstr "ИИ-видео со звуком из изображений или текста"
+
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "無料枠を使う"
 msgstr "Использовать бесплатный лимит"
@@ -3169,6 +3177,10 @@ msgstr "Продвижение контента, запрещенного на �
 msgid "コイン・pt・推しとは"
 msgstr "О монетах, pt и поддержке"
 
+#: app/components/guides/guide-features.tsx
+msgid "機能と料金のまとめ"
+msgstr "Функции и цены"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "Delivery"
 msgid "納期"
@@ -3255,6 +3267,10 @@ msgstr ","
 #: app/routes/($lang)._main.help._index/components/help-section-page.tsx
 msgid "ここから使う"
 msgstr "Перейти"
+
+#: app/components/guides/guide-parts.tsx
+msgid "{minutes}分で読めます"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
@@ -3443,6 +3459,10 @@ msgstr "Генерация слишком медленная или долгое
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
 msgstr "Бег"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。お支払いは円で、目安の額は見ている国の通貨です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Цены указаны за месяц. Оплата производится в иенах; примерная сумма отображается в валюте вашей страны. При годовой оплате вы экономите сумму за 2 месяца. Отменить подписку можно в любой момент."
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "ヘルプ内を検索"
@@ -3868,10 +3888,8 @@ msgstr "Средняя загруженность"
 msgid "みんなのモデル"
 msgstr "Модели сообщества"
 
-#: app/components/guides/guide-article-view.tsx
 #: app/components/home-footer.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "作り方ガイド"
 msgstr "Руководства (на японском)"
 
@@ -3946,7 +3964,6 @@ msgstr "Выбрать ИИ-модель"
 
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
-#: app/routes/($lang)._main.guides._index/route.tsx
 msgid "AIイラストの作り方ガイド"
 msgstr "Руководство по созданию ИИ-иллюстраций"
 
@@ -4677,6 +4694,10 @@ msgstr "Последнее сообщение не от пользователя
 msgctxt "gacha-prize"
 msgid "宝石の首飾り"
 msgstr "Ожерелье из драгоценных камней"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "読んだ内容を、生成画面で試してみましょう"
+msgstr "Попробуйте то, о чем только что прочитали, на экране генерации"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
@@ -6535,6 +6556,10 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "Ошибки анатомии"
 
+#: app/components/guides/guide-parts.tsx
+msgid "基本"
+msgstr "Основы"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Смотреть площадь стикеров"
@@ -6701,6 +6726,10 @@ msgstr "Кнопка со ссылкой ведет на ваше портфол
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "R18コンテンツ利用規約（投稿ガイドライン）を見る"
 msgstr "Смотреть условия использования контента R18 (правила публикации)"
+
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額（税込）です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Цены указаны за месяц (включая налоги). При годовой оплате вы экономите сумму за 2 месяца. Отменить подписку можно в любой момент."
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "今日のお題に参加する"
@@ -6958,6 +6987,10 @@ msgstr "Гениталии, места проникновения и подоб�
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "На странице работы появится рекламный баннер, а на миниатюрах в списке — отметка PR"
+
+#: app/components/guides/guide-article-view.tsx
+msgid "作例の「この呪文で生成する」から、同じモデルと呪文で始められます。"
+msgstr "Вы можете начать с теми же моделью и промптом, выбрав «Сгенерировать с этим промптом» в примере работы."
 
 #: app/components/home-footer.tsx
 msgid "個人情報保護方針"
@@ -7391,6 +7424,10 @@ msgstr "Светлая тема"
 msgid "R-15 作品のいいねを匿名にする"
 msgstr "Анонимные лайки для работ R15 по умолчанию"
 
+#: app/components/guides/guide-features.tsx
+msgid "料金は月額です。年払いにすると2か月分おトクです。いつでも解約できます"
+msgstr "Цены указаны за месяц. При годовой оплате вы экономите сумму за 2 месяца. Отменить подписку можно в любой момент."
+
 #. placeholder {0}: sticker.title
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "スタンプ「{0}」を送信"
@@ -7718,6 +7755,10 @@ msgstr "Интенсивность: {intensity}%"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 のページ（年齢確認のあと）だけに出します。全年齢のページには出ません。空の項目は全年齢のプロフィールがそのまま出ます。アイコンと名前は共通です。"
 msgstr "Отображается только на вашей странице R18 (после подтверждения возраста), на страницах для всех возрастов не показывается. Пустые поля заполняются из вашего профиля для всех возрастов. Иконка и имя общие."
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは¥{litePrice}/月から。いつでも解約できます{usd}"
+msgstr "Платные тарифы от ¥{litePrice}/мес. Отменить подписку можно в любой момент ({usd})"
 
 #: app/utils/leave-survey.ts
 msgid "作りたかった絵と、実際の仕上がりの違いを教えてください"
@@ -16018,6 +16059,7 @@ msgstr "Мудрец"
 #~ msgid "AI動画生成（画像から・文章から）"
 #~ msgstr "Генерация видео с ИИ (по изображению или тексту)"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/plan-upsell/member-limit-upsell.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
@@ -18641,6 +18683,10 @@ msgstr "{0}"
 msgid "{sec}秒"
 msgstr "{sec} с"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "使った呪文とモデルを見る"
+msgstr "Посмотреть использованные промпт и модель"
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
 msgstr "Ваши реакции — отличный повод для других заглянуть к вам и посмотреть ваши работы"
@@ -20036,6 +20082,10 @@ msgstr "Изменить изображение с помощью ИИ (50 мо�
 msgid "推しポイント・貢献度"
 msgstr "Очки поддержки и вклад"
 
+#: app/components/guides/guide-features.tsx
+msgid "1日{dailyImages}枚まで・1回{perRequest}枚"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "上下の角度"
 msgstr "Вертикальный угол"
@@ -20320,8 +20370,8 @@ msgid "大量のアカウント作成"
 msgstr "Создание множества аккаунтов"
 
 #: app/components/guides/guide-article-view.tsx
-msgid "読んだ内容は、生成画面ですぐに試せます。"
-msgstr "Вы можете сразу опробовать прочитанное на странице генерации."
+#~ msgid "読んだ内容は、生成画面ですぐに試せます。"
+#~ msgstr "Вы можете сразу опробовать прочитанное на странице генерации."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
 msgctxt "Generation Information"
@@ -21763,6 +21813,10 @@ msgstr "Контактный email для профиля можно задать
 msgctxt "gacha-prize"
 msgid "パステルの輪をめぐるシャボン玉"
 msgstr "Мыльные пузыри, кружащиеся над пастельным кольцом"
+
+#: app/components/guides/guide-parts.tsx
+msgid "Aipictorsの使い方"
+msgstr "Как пользоваться Aipictors"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営が確認して区分を設定"
@@ -26645,6 +26699,10 @@ msgstr "Срок действия премиум-монет истек"
 msgid "作った画像はどうなりますか？"
 msgstr "Что происходит с созданными изображениями?"
 
+#: app/components/guides/guide-article-view.tsx
+msgid "この呪文で生成する"
+msgstr "Сгенерировать с этим промптом"
+
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
@@ -26777,6 +26835,7 @@ msgstr "Создание композиции с фигурками"
 msgid "みんなが楽しく使うために"
 msgstr "Чтобы всем было приятно пользоваться"
 
+#: app/components/guides/guide-features.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsでできること"
 msgstr "Что можно делать на Aipictors"
@@ -27432,6 +27491,7 @@ msgstr "Не удалось загрузить сгенерированные и
 msgid "保護した理由など（自分だけに表示）"
 msgstr "Причина защиты и т. д. (видно только вам)"
 
+#: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "ネガティブ"
@@ -28926,6 +28986,10 @@ msgstr "Назад"
 msgid "作成日"
 msgstr "Дата создания"
 
+#: app/components/guides/guide-features.tsx
+msgid "無料で毎日{freeImages}枚、AIで画像を生成"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "数十万の作品から好きな絵が見つかるよ"
 msgstr "Найдите свои любимые работы среди сотен тысяч других"
@@ -29634,6 +29698,10 @@ msgstr "Прыжок"
 msgctxt "prompt-keyword"
 msgid "避けたい内容"
 msgstr "Что нужно исключить"
+
+#: app/components/guides/guide-parts.tsx
+msgid "テクニック"
+msgstr "Техники"
 
 #: app/components/gallery-search-filters.tsx
 msgid "投稿日時"
@@ -30554,6 +30622,10 @@ msgstr "Пожалуйста, установите хотя бы один тег
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "上の表は、いまの UUR の残り数（{remaining} / {total}）での実際の割合です（読み込み中は全部残っているときの値）。"
 msgstr "В таблице выше показана фактическая вероятность с учетом оставшегося количества UUR ({remaining} / {total}) (во время загрузки значения предполагают, что все UUR остались)."
+
+#: app/components/guides/guide-features.tsx
+msgid "LoRAの学習とアップロード（自分のキャラクターや画風）"
+msgstr "Обучение и загрузка LoRA (ваши персонажи и стиль)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "今のモデルは LoRA に対応していません"
@@ -32047,6 +32119,10 @@ msgstr "Так приятно получать реакции!"
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "順位"
 msgstr "Место"
+
+#: app/components/guides/guide-features.tsx
+msgid "有料プランは{liteLocalPrice}/月から。いつでも解約できます"
+msgstr "Платные тарифы от {liteLocalPrice}/мес. Отменить подписку можно в любой момент."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34390,8 +34466,8 @@ msgid "上位作品"
 msgstr "Лучшие работы"
 
 #: app/routes/($lang)._main.guides._index/route.tsx
-msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
-msgstr "Мы собрали всё, что нужно знать при создании ИИ-иллюстраций: как писать промпты, как выбирать модели и т. д. Промпты из реальных работ можно посмотреть в сборниках промптов."
+#~ msgid "呪文（プロンプト）の書き方やモデルの選び方など、AIイラストを作るときに知っておきたいことをまとめました。実際の作品で使われている呪文は、呪文まとめで見られます。"
+#~ msgstr "Мы собрали всё, что нужно знать при создании ИИ-иллюстраций: как писать промпты, как выбирать модели и т. д. Промпты из реальных работ можно посмотреть в сборниках промптов."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "応募期間"
@@ -41768,6 +41844,7 @@ msgid "画像生成の利用規約"
 msgstr "Пользовательское соглашение генерации изображений"
 
 #: app/components/book-reader/book-reader.tsx
+#: app/components/guides/guide-article-view.tsx
 #: app/routes/($lang)._main.help._index/components/help-article.tsx
 msgid "目次"
 msgstr "Содержание"
@@ -41941,6 +42018,7 @@ msgstr "Описание и условия использования проти
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "Не удалось открыть страницу смены способа оплаты."
 
+#: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
@@ -43811,6 +43889,7 @@ msgstr "3D-объект"
 msgid "おかえりなさい！はじめての方も、ようこそAipictorsへ！"
 msgstr "С возвращением! А если вы здесь впервые — добро пожаловать в Aipictors!"
 
+#: app/components/guides/guide-features.tsx
 #: app/components/home-international-hero.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
@@ -43832,6 +43911,10 @@ msgstr "С возвращением! А если вы здесь впервые 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "プランを見る"
 msgstr "Посмотреть тарифы"
+
+#: app/components/guides/guide-features.tsx
+msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
+msgstr "Используйте 3D-студию для настройки композиции с помощью манекена и камеры"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"
@@ -45709,6 +45792,10 @@ msgstr "Для вознаграждения можно использовать 
 #: app/components/sensitive/sensitive-blur.tsx
 msgid "作品のぼかしを解除"
 msgstr "Убрать размытие"
+
+#: app/components/guides/guide-features.tsx
+msgid "70万件以上の作品の呪文を、そのまま使って生成"
+msgstr "Используйте промпты из более чем 700 000 работ для своих генераций"
 
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "出し方は2つ"

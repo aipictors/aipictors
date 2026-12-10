@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { STYLE_NAMES } from "~/components/style-creators/style-names"
-import { findGuideArticle } from "~/lib/guides/guide-articles"
+import { getGuideUpdatedAt } from "~/lib/guides/guide-content"
 import { GUIDE_SUMMARIES } from "~/lib/guides/guide-summaries"
 import type { SupportedLocale } from "~/lib/i18n/locales"
 import { LEGAL_PAGES } from "~/lib/legal-pages"
@@ -123,8 +123,7 @@ const AGENT_SEARCH_PAGES: { path: string; lastmod: string }[] = [
   { path: "/guides", lastmod: "2026-12-10" },
   ...GUIDE_SUMMARIES.map((guide) => ({
     path: `/guides/${guide.slug}`,
-    lastmod:
-      findGuideArticle(guide.slug)?.updatedAt.slice(0, 10) ?? "2026-11-12",
+    lastmod: getGuideUpdatedAt(guide.slug).slice(0, 10),
   })),
 ]
 
@@ -140,7 +139,8 @@ const ONE_DAY = 24 * ONE_HOUR
  * - /sitemaps/tags.xml 人気のタグ（日本語・英語）、/sitemaps/tags-intl.xml 同じタグのほかの言語版
  * - /sitemaps/sensitive-tags.xml R18 の人気のタグ（検索に載せられるものだけ）
  * - /sitemaps/models.xml 公式モデル・みんなのモデル
- * - /sitemaps/prompts.xml 呪文まとめ（キャラ・タグ・モデル、全年齢と R18）と解説記事
+ * - /sitemaps/prompts.xml 呪文まとめ（キャラ・タグ・モデル、全年齢と R18）
+ * - /sitemaps/guides.xml 解説記事（版のある全言語）
  * - /sitemaps/users.xml 作品のあるユーザーのページ（最近投稿した人・ランキング上位）
  * - /sitemaps/works-YYYY-MM-DD.xml その日（JST）に投稿された作品と、投稿した人のユーザーページ（日本語・英語）
  * - /sitemaps/works-YYYY-MM-DD-intl.xml その日の作品のうち、タイトルの訳がある言語版
@@ -200,19 +200,35 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
       toUrlSetXml(
         [
           { loc: `${SITE_URL}/prompts`, changefreq: "weekly", priority: 0.8 },
-          // 英語版のある記事は英語の URL も載せる（toUrlSetXml が日本語と英語に広げる）
-          { loc: `${SITE_URL}/guides`, changefreq: "monthly", priority: 0.6 },
-          ...GUIDE_SUMMARIES.map((guide) => ({
-            loc: `${SITE_URL}/guides/${guide.slug}`,
-            changefreq: "monthly" as const,
-            priority: 0.6,
-          })),
           ...hubUrls(false),
           { loc: `${SITE_URL}/r/prompts`, changefreq: "weekly", priority: 0.5 },
           ...hubUrls(true),
         ],
         { locales: PRIMARY_SITEMAP_LOCALES },
       ),
+      ONE_DAY,
+    )
+  }
+
+  if (name === "guides.xml") {
+    // 解説記事は版のある言語の URL を全部載せる（toUrlSetXml が app/utils/locale-path.ts の言語に広げる）
+    return xmlResponse(
+      toUrlSetXml([
+        {
+          loc: `${SITE_URL}/guides`,
+          lastmod: GUIDE_SUMMARIES.map((guide) => getGuideUpdatedAt(guide.slug))
+            .sort()
+            .at(-1),
+          changefreq: "monthly",
+          priority: 0.6,
+        },
+        ...GUIDE_SUMMARIES.map((guide) => ({
+          loc: `${SITE_URL}/guides/${guide.slug}`,
+          lastmod: getGuideUpdatedAt(guide.slug).slice(0, 10),
+          changefreq: "monthly" as const,
+          priority: 0.6,
+        })),
+      ]),
       ONE_DAY,
     )
   }

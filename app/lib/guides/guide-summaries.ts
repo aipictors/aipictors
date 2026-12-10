@@ -1,8 +1,11 @@
+import { LOCALES, type SupportedLocale } from "~/lib/i18n/locales"
+
 /**
  * 解説記事（/guides）の一覧。本文は guide-articles.ts（記事のページだけが読み込む）
  * 呪文まとめなど、ほかのページから記事へリンクするときはこの一覧を使う
  */
 export const GUIDE_SLUGS = [
+  "features",
   "prompt-basics",
   "negative-prompt",
   "choose-model",
@@ -14,103 +17,124 @@ export const GUIDE_SLUGS = [
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number]
 
+export type GuideCategory = "basics" | "technique" | "aipictors"
+
 export type GuideSummary = {
   slug: GuideSlug
+  /** 日本語の一覧の文（呪文まとめなど、日本語のページから記事へ案内するときに使う） */
   title: string
   description: string
-  /**
-   * 英語版の一覧の文。英語版の本文（guide-articles.ts の en）がある記事だけ持つ。
-   * これがある記事は /en/guides/:slug を検索に載せる（app/utils/locale-path.ts）
-   */
-  en?: { title: string; description: string }
+  category: GuideCategory
+  /** カバー画像の作例の id（guide-showcase.json） */
+  cover: string
 }
 
 export const GUIDE_SUMMARIES: readonly GuideSummary[] = [
   {
+    slug: "features",
+    category: "aipictors",
+    cover: "ft-cover",
+    title: "Aipictorsでできること（機能と料金のまとめ）",
+    description:
+      "無料の画像生成・3Dスタジオ・LoRAの学習・動画生成・コミュニティと、プランごとの料金",
+  },
+  {
     slug: "prompt-basics",
+    category: "basics",
+    cover: "pb-cover",
     title: "AIイラストの呪文（プロンプト）の書き方",
     description:
       "語の並べ方・強調・品質の指定など、最初に知っておきたい基本と例",
-    en: {
-      title: "How to Write Anime AI Art Prompts",
-      description:
-        "Tag order, weights, quality tags and examples for Stable Diffusion anime models",
-    },
   },
   {
     slug: "negative-prompt",
+    category: "basics",
+    cover: "np-cover",
     title: "ネガティブプロンプトの使い方",
     description: "描いてほしくないものを外す指定。よく使う語と入れすぎの注意点",
-    en: {
-      title: "Negative Prompts for Anime, SDXL and Illustrious",
-      description:
-        "Ready-to-copy negative prompt lists and how to avoid overdoing them",
-    },
   },
   {
     slug: "choose-model",
+    category: "basics",
+    cover: "cm-cover",
     title: "AIイラストのモデルの選び方",
     description: "アニメ調・リアル・背景など、描きたいものに合うモデルの探し方",
-    en: {
-      title: "Best Anime Models for Stable Diffusion: How to Choose",
-      description:
-        "SD1.5, SDXL, Illustrious, FLUX and Gemini compared by what you want to draw",
-    },
   },
   {
     slug: "character-prompts",
+    category: "technique",
+    cover: "cp-cover",
     title: "キャラクターを安定して描く呪文のコツ",
     description: "名前・髪型・衣装の書き方と、同じキャラクターを続けて描く工夫",
-    en: {
-      title: "Consistent Character Prompts for AI Art",
-      description:
-        "Keep the same face, hair and outfit across images with a fixed character prompt",
-    },
   },
   {
     slug: "danbooru-tags",
+    category: "technique",
+    cover: "dt-cover",
     title: "Danbooru タグ一覧｜AIイラストの呪文をカテゴリ別に",
     description:
       "髪型・表情・服装・構図など、よく効くタグをカテゴリ別にまとめた一覧",
-    en: {
-      title: "Danbooru Tags for AI Art: Prompt Tag List by Category",
-      description:
-        "Hair, eyes, outfits, poses, backgrounds, lighting and negative tags that work in anime models",
-    },
   },
   {
     slug: "generate-and-post",
+    category: "aipictors",
+    cover: "gp-cover",
     title: "Aipictorsで生成して投稿するまで",
     description: "無料の生成から、呪文つきで作品を投稿するまでの手順",
   },
   {
     slug: "enjoy-together",
+    category: "aipictors",
+    cover: "et-cover",
     title: "みんなが楽しく使うための、AIイラストの豆知識",
     description:
       "思わぬトラブルを避けるために知っておくと安心なことと、生成で防ぐコツ",
   },
 ]
 
-/** 英語版のある記事の slug */
-export const ENGLISH_GUIDE_SLUGS: readonly GuideSlug[] = GUIDE_SUMMARIES.filter(
-  (guide) => guide.en !== undefined,
-).map((guide) => guide.slug)
+const ALL_LOCALES: readonly SupportedLocale[] = LOCALES.map(
+  (locale) => locale.code,
+)
 
-export const hasEnglishGuide = (slug: string) =>
-  ENGLISH_GUIDE_SLUGS.some((item) => item === slug)
+/**
+ * 記事ごとの、本文のある言語（日本語は全部。ほかの言語は app/lib/guides/i18n/ の訳）。
+ * 本文のある言語の URL は検索に載せ、canonical は自分、hreflang は本文のある言語どうし（app/utils/locale-path.ts）。
+ * 本文のない言語の URL は英語（なければ日本語）の本文を出して canonical をそちらに向ける。
+ * 訳を足したらここも足す（テストで本文と食い違わないか確かめる）
+ */
+export const GUIDE_LOCALES: Record<GuideSlug, readonly SupportedLocale[]> = {
+  features: ALL_LOCALES,
+  "prompt-basics": ALL_LOCALES,
+  "negative-prompt": ALL_LOCALES,
+  "choose-model": ALL_LOCALES,
+  "character-prompts": ALL_LOCALES,
+  "danbooru-tags": ALL_LOCALES,
+  "generate-and-post": ALL_LOCALES,
+  "enjoy-together": ALL_LOCALES,
+}
 
-/** 一覧（/guides、/en/guides）の title・見出し・説明 */
-export const GUIDES_INDEX_TEXT = {
-  ja: {
-    title: "AIイラストの作り方ガイド｜呪文・モデル・投稿のしかた",
-    heading: "AIイラストの作り方ガイド",
-    description:
-      "AIイラストの呪文（プロンプト）の書き方、ネガティブプロンプト、モデルの選び方、キャラクターを安定させるコツ、Aipictors で生成して投稿する手順をまとめた解説記事です。",
-  },
-  en: {
-    title: "AI Art Guides: Anime Prompts, Danbooru Tags and Models",
-    heading: "AI Art Guides",
-    description:
-      "Free guides to making anime AI art: how to write prompts, negative prompts, Danbooru tags by category, choosing a Stable Diffusion model and keeping characters consistent.",
-  },
-} as const
+export const isGuideSlug = (slug: string): slug is GuideSlug =>
+  GUIDE_SLUGS.some((item) => item === slug)
+
+/** 記事（slug を省くと一覧）の本文のある言語。一覧はどれかの記事の本文がある言語 */
+export const getGuideLocales = (slug?: string): readonly SupportedLocale[] => {
+  if (slug === undefined) {
+    return ALL_LOCALES.filter((locale) =>
+      GUIDE_SLUGS.some((item) => GUIDE_LOCALES[item].includes(locale)),
+    )
+  }
+  return isGuideSlug(slug) ? GUIDE_LOCALES[slug] : []
+}
+
+/**
+ * 本文を出す言語。その言語の本文がなければ英語、英語もなければ日本語
+ */
+export const resolveGuideLocale = (
+  locale: SupportedLocale,
+  slug?: string,
+): SupportedLocale => {
+  const locales = getGuideLocales(slug)
+  if (locales.includes(locale)) return locale
+  if (locales.includes("en")) return "en"
+  return "ja"
+}

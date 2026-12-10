@@ -7,7 +7,10 @@ import {
   type SupportedLocale,
   toLocaleFromPathPrefix,
 } from "~/lib/i18n/locales"
-import { ENGLISH_GUIDE_SLUGS } from "~/lib/guides/guide-summaries"
+import {
+  getGuideLocales,
+  resolveGuideLocale,
+} from "~/lib/guides/guide-summaries"
 
 export type { SupportedLocale }
 
@@ -202,51 +205,51 @@ const toCanonicalSearch = (search: string, pathname = "") => {
 const SENSITIVE_ALIAS_PATHS = new Set(["/generation"])
 
 /**
- * 日本語だけのページ（英語版のない解説記事と、文言を訳していない過去のイベントの特設ページ）。ほかの言語の URL でも開けるが、
+ * 日本語だけのページ（文言を訳していない過去のイベントの特設ページと、日本語の版しかない解説記事）。ほかの言語の URL でも開けるが、
  * canonical は日本語の URL にし、hreflang でほかの言語版を案内しない（サイトマップも日本語だけ）
  */
 const JA_ONLY_PATH =
-  /^\/(?:guides|events\/(?:aipictors-3rd-anniversary|wakiaiai4|halloween-2024|halloween-2025|vtuber-valentain-2025|blendai|ai-idol-project))(?:\/|$)/
-
-export const isJaOnlyPath = (pathname: string) => {
-  const { isSensitive, remainder } = parseLocalePath(pathname)
-  return (
-    !isSensitive && JA_ONLY_PATH.test(remainder) && !isJaEnGuidePath(pathname)
-  )
-}
+  /^\/events\/(?:aipictors-3rd-anniversary|wakiaiai4|halloween-2024|halloween-2025|vtuber-valentain-2025|blendai|ai-idol-project)(?:\/|$)/
 
 const GUIDE_PATH = /^\/guides(?:\/([^/]+))?\/?$/
 
-/** 日本語と英語の 2 つだけあるページの言語 */
-const JA_EN_LOCALES: readonly SupportedLocale[] = [
-  DEFAULT_LOCALE,
-  INTERNATIONAL_LOCALE,
-]
-
 /**
- * 英語版のある解説記事と、英語版の記事が 1 本以上あるときの一覧（/guides）。
- * 日本語と英語の URL を検索に載せ、hreflang は ja・en（x-default は en）だけ。
- * ほかの言語の URL は英語の本文を出し、canonical は英語の URL にする
+ * 解説記事と一覧（/guides）の、本文のある言語。解説記事のページでなければ undefined
  */
-export const isJaEnGuidePath = (pathname: string) => {
+const getGuidePathLocales = (pathname: string) => {
+  const { isSensitive, remainder } = parseLocalePath(pathname)
+  if (isSensitive) return undefined
+  const match = GUIDE_PATH.exec(remainder)
+  if (!match) return undefined
+  return { slug: match[1], locales: getGuideLocales(match[1]) }
+}
+
+export const isJaOnlyPath = (pathname: string) => {
   const { isSensitive, remainder } = parseLocalePath(pathname)
   if (isSensitive) return false
-  const match = GUIDE_PATH.exec(remainder)
-  if (!match) return false
-  const slug = match[1]
-  return slug === undefined
-    ? ENGLISH_GUIDE_SLUGS.length > 0
-    : ENGLISH_GUIDE_SLUGS.some((item) => item === slug)
+  if (JA_ONLY_PATH.test(remainder)) return true
+  const guide = getGuidePathLocales(pathname)
+  return guide !== undefined && guide.locales.length <= 1
 }
 
 /**
- * 検索に載せる言語がページの種類で決まっているもの（英語版のある解説記事は日本語と英語）。
+ * 2 つ以上の言語の版がある解説記事と一覧（/guides）。
+ * 版のある言語の URL を検索に載せ（canonical は自分）、hreflang は版のある言語どうし（x-default は英語）。
+ * 版のない言語の URL は英語（なければ日本語）の本文を出し、canonical をそちらにする
+ */
+export const isMultilingualGuidePath = (pathname: string) =>
+  (getGuidePathLocales(pathname)?.locales.length ?? 0) > 1
+
+/**
+ * 検索に載せる言語がページの種類で決まっているもの（解説記事は版のある言語）。
  * 決まっていなければ undefined
  */
 export const getFixedIndexedLocales = (
   pathname: string,
-): readonly SupportedLocale[] | undefined =>
-  isJaEnGuidePath(pathname) ? JA_EN_LOCALES : undefined
+): readonly SupportedLocale[] | undefined => {
+  const guide = getGuidePathLocales(pathname)
+  return guide && guide.locales.length > 1 ? guide.locales : undefined
+}
 
 /**
  * 作品の詳細ページ（/posts/:id、/r/posts/:id）。言語版はタイトルの訳がある言語だけ検索に載せる
@@ -261,11 +264,9 @@ export const isWorkDetailPath = (pathname: string) =>
 
 const toCanonicalPath = (pathname: string) => {
   const { locale, isSensitive, remainder } = parseLocalePath(pathname)
-  if (isJaEnGuidePath(pathname)) {
-    return buildLocalePath(
-      locale === DEFAULT_LOCALE ? DEFAULT_LOCALE : INTERNATIONAL_LOCALE,
-      remainder,
-    )
+  const guide = getGuidePathLocales(pathname)
+  if (guide && guide.locales.length > 1) {
+    return buildLocalePath(resolveGuideLocale(locale, guide.slug), remainder)
   }
   if (isJaOnlyPath(pathname)) {
     return buildLocalePath("ja", remainder)
