@@ -1851,6 +1851,11 @@ msgstr "TẠM DỪNG"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "Lựa chọn của bạn sẽ được áp dụng ngay vào Discord"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "Bạn đã đạt đến giới hạn tạo bố cục AI ({0} lần) trong hôm nay. Bạn có thể sử dụng lại vào ngày mai. Nâng cấp gói để tăng giới hạn sử dụng hàng ngày."
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "Có một số tệp không thể tải lên"
@@ -5634,6 +5639,7 @@ msgstr "Bối cảnh & địa điểm"
 msgid "公開しているモデル・LoRA"
 msgstr "Mô hình và LoRA đã công khai"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "Xem gói / Mua xu"
@@ -8495,6 +8501,11 @@ msgstr "Cảnh đời thường"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "Xu sẽ được tạm giữ. Nếu không đủ, bạn có thể mua thêm ngay tại đó."
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "Không đủ xu (tạo bố cục AI tốn {0} xu/lần)"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14387,8 +14398,8 @@ msgstr "Mincho"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "Đã đạt giới hạn sử dụng tính năng tạo bố cục bằng AI hôm nay ({0} lần). Bạn có thể sử dụng lại vào ngày mai"
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "Đã đạt giới hạn sử dụng tính năng tạo bố cục bằng AI hôm nay ({0} lần). Bạn có thể sử dụng lại vào ngày mai"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33741,6 +33752,12 @@ msgstr "Sở thích"
 msgid "和気あいAI"
 msgstr "Wakiaiai"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "{0} xu/lần・còn lại {1} lần hôm nay"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42427,8 +42444,8 @@ msgstr "Vui lòng nhập nội dung"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "Còn {0} lần sử dụng trong hôm nay"
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "Còn {0} lần sử dụng trong hôm nay"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42860,6 +42877,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "Tôi có thể tạo ảnh R18 (người lớn) không?"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "Không đủ xu"
@@ -44391,6 +44409,7 @@ msgstr "Gỡ thẻ"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44489,6 +44508,10 @@ msgstr "URL liên kết"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "Chuyên mục"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "Không thể tạo bố cục (xu chưa bị trừ). Vui lòng thử thay đổi cách viết một chút hoặc đợi một lát rồi thử lại."
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"

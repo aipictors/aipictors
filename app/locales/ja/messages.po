@@ -1851,6 +1851,11 @@ msgstr "一時停止中"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "選ぶとすぐ Discord に反映されます"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "アップロードできなかったファイルがあります"
@@ -5634,6 +5639,7 @@ msgstr "背景・場所"
 msgid "公開しているモデル・LoRA"
 msgstr "公開しているモデル・LoRA"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "プランを見る・コインを買う"
@@ -8494,6 +8500,11 @@ msgstr "日常のひとコマ"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "コインはいったん預かりになります。足りなければその場で購入できます。"
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "コインが足りません（AIで構図は1回{0}コイン）"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14386,8 +14397,8 @@ msgstr "明朝"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33740,6 +33751,12 @@ msgstr "好きなもの"
 msgid "和気あいAI"
 msgstr "和気あいAI"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "1回{0}コイン・今日あと{1}回"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42426,8 +42443,8 @@ msgstr "内容を入力してください"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "今日あと{0}回使えます"
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "今日あと{0}回使えます"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42859,6 +42876,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "R18（成人向け）の画像も作れますか？"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "コインが足りません"
@@ -44390,6 +44408,7 @@ msgstr "タグを外す"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44488,6 +44507,10 @@ msgstr "リンクURL"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "コラム"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"

@@ -1851,6 +1851,11 @@ msgstr "หยุดชั่วคราว"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "ตัวเลือกของคุณจะมีผลใน Discord ทันที"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "วันนี้คุณใช้งานการสร้างองค์ประกอบภาพด้วย AI ครบขีดจำกัดแล้ว ({0} ครั้ง) จะสามารถใช้งานได้อีกครั้งในวันพรุ่งนี้ หากอัปเกรดแพ็กเกจจะสามารถเพิ่มจำนวนครั้งที่ใช้งานได้ต่อวัน"
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "มีไฟล์ที่ไม่สามารถอัปโหลดได้"
@@ -5634,6 +5639,7 @@ msgstr "พื้นหลัง・สถานที่"
 msgid "公開しているモデル・LoRA"
 msgstr "โมเดลและ LoRA ที่เผยแพร่"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "ดูแพ็กเกจ / ซื้อเหรียญ"
@@ -8495,6 +8501,11 @@ msgstr "ฉากในชีวิตประจำวัน"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "เหรียญจะถูกเก็บไว้ก่อน หากไม่พอสามารถซื้อเพิ่มได้ทันที"
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "เหรียญไม่เพียงพอ (การสร้างองค์ประกอบภาพด้วย AI ใช้ {0} เหรียญต่อครั้ง)"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14387,8 +14398,8 @@ msgstr "Mincho"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "ครบขีดจำกัดการใช้งานองค์ประกอบภาพด้วย AI แล้ว ({0} ครั้งต่อวัน) คุณสามารถใช้งานได้อีกครั้งในวันพรุ่งนี้"
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "ครบขีดจำกัดการใช้งานองค์ประกอบภาพด้วย AI แล้ว ({0} ครั้งต่อวัน) คุณสามารถใช้งานได้อีกครั้งในวันพรุ่งนี้"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33742,6 +33753,12 @@ msgstr "สิ่งที่ชอบ"
 msgid "和気あいAI"
 msgstr "Wakiaiai"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "ใช้ {0} เหรียญต่อครั้ง · เหลืออีก {1} ครั้งในวันนี้"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42428,8 +42445,8 @@ msgstr "โปรดกรอกรายละเอียด"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "ใช้ได้อีก {0} ครั้งวันนี้"
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "ใช้ได้อีก {0} ครั้งวันนี้"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42861,6 +42878,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "สร้างภาพ R18 (สำหรับผู้ใหญ่) ได้ไหม"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "เหรียญไม่พอ"
@@ -44392,6 +44410,7 @@ msgstr "ลบแท็ก"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44490,6 +44509,10 @@ msgstr "ลิงก์ URL"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "คอลัมน์"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "ไม่สามารถสร้างองค์ประกอบภาพได้ (ไม่ได้หักเหรียญของคุณ) โปรดลองปรับเปลี่ยนข้อความพรอมต์เล็กน้อย หรือรอสักครู่แล้วลองใหม่อีกครั้ง"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"

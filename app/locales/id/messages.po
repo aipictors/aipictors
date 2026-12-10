@@ -1851,6 +1851,11 @@ msgstr "DIJEDA"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "Pilihan Anda langsung diterapkan di Discord"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "Anda telah mencapai batas penggunaan pembuatan komposisi AI ({0} kali) hari ini. Fitur akan tersedia kembali besok. Tingkatkan paket Anda untuk menambah batas penggunaan harian."
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "Beberapa berkas tidak dapat diunggah"
@@ -5634,6 +5639,7 @@ msgstr "Latar belakang & tempat"
 msgid "公開しているモデル・LoRA"
 msgstr "Model & LoRA yang dipublikasikan"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "Lihat paket / Beli koin"
@@ -8495,6 +8501,11 @@ msgstr "Suasana sehari-hari"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "Koin Anda akan ditahan sementara. Jika tidak cukup, Anda bisa membelinya langsung di sana."
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "Koin tidak cukup (pembuatan komposisi AI memerlukan {0} koin per penggunaan)"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14387,8 +14398,8 @@ msgstr "Mincho"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "Batas penggunaan Komposisi AI hari ini telah tercapai ({0} kali). Anda bisa menggunakannya lagi besok."
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "Batas penggunaan Komposisi AI hari ini telah tercapai ({0} kali). Anda bisa menggunakannya lagi besok."
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33741,6 +33752,12 @@ msgstr "Favorit"
 msgid "和気あいAI"
 msgstr "Wakiaiai"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "{0} koin per penggunaan, tersisa {1} kali hari ini"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42427,8 +42444,8 @@ msgstr "Silakan masukkan detailnya"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "Sisa {0} penggunaan hari ini."
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "Sisa {0} penggunaan hari ini."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42860,6 +42877,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "Bisakah saya membuat gambar R18 (dewasa)?"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "Koin tidak cukup"
@@ -44391,6 +44409,7 @@ msgstr "Hapus tag"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44489,6 +44508,10 @@ msgstr "URL Tautan"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "Kolom"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "Gagal membuat komposisi (koin tidak dipotong). Silakan ubah sedikit prompt Anda atau tunggu beberapa saat sebelum mencoba lagi."
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"

@@ -1851,6 +1851,11 @@ msgstr "已暂停"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "选择后将立即同步至Discord"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "今日使用 AI 生成构图已达上限（{0} 次）。明天可以再次使用。升级方案可以增加每日可使用次数。"
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "部分文件上传失败"
@@ -5634,6 +5639,7 @@ msgstr "背景、地点"
 msgid "公開しているモデル・LoRA"
 msgstr "公开的模型、LoRA"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "查看方案、购买金币"
@@ -8494,6 +8500,11 @@ msgstr "日常片段"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "金币将暂时寄存。如果余额不足，你可以当场购买。"
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "金币不足（使用 AI 生成构图需 {0} 金币）"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14386,8 +14397,8 @@ msgstr "宋体"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "今日 AI 构图次数已达上限（{0}次）。明日即可恢复使用。"
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "今日 AI 构图次数已达上限（{0}次）。明日即可恢复使用。"
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33740,6 +33751,12 @@ msgstr "喜欢的东西"
 msgid "和気あいAI"
 msgstr "和气蔼AI"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "单次 {0} 金币，今日剩余 {1} 次"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42426,8 +42443,8 @@ msgstr "请输入内容"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "今日还可以使用 {0} 次"
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "今日还可以使用 {0} 次"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42859,6 +42876,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "可以制作 R18（成人）图片吗？"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "金币不足"
@@ -44390,6 +44408,7 @@ msgstr "移除标签"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44488,6 +44507,10 @@ msgstr "链接URL"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "专栏"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "无法生成构图（未扣除金币）。请稍微修改提示词，或稍后再试。"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"

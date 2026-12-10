@@ -1858,6 +1858,11 @@ msgstr "PAUSED"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "Your choice applies to Discord right away"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "You have reached the limit for AI composition ({0} times) today. It will be available again tomorrow. Upgrade your plan to increase your daily usage limit."
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "Some files couldn't be uploaded"
@@ -5641,6 +5646,7 @@ msgstr "Background & place"
 msgid "公開しているモデル・LoRA"
 msgstr "Models & LoRAs"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "View plans / Buy coins"
@@ -8501,6 +8507,11 @@ msgstr "Everyday scenes"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "Your coins are held until the request ends. If you don't have enough, you can buy more right there."
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "Insufficient coins ({0} coins per AI composition)"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14393,8 +14404,8 @@ msgstr "Mincho"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "AI Composition limit reached ({0} times today). You can use it again tomorrow."
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "AI Composition limit reached ({0} times today). You can use it again tomorrow."
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33747,6 +33758,12 @@ msgstr "Loves"
 msgid "和気あいAI"
 msgstr "Wakiaiai"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "{0} coins per use, {1} left today"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42433,8 +42450,8 @@ msgstr "Please enter the details"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "{0} uses remaining today."
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "{0} uses remaining today."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42866,6 +42883,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "Can I make R18 (adult) images?"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "Not enough coins"
@@ -44397,6 +44415,7 @@ msgstr "Remove tag"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44495,6 +44514,10 @@ msgstr "Link URL"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "Columns"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "Could not create composition (coins were not deducted). Please try changing your prompt slightly or wait a while before trying again."
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"

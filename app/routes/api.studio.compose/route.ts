@@ -1,9 +1,11 @@
 /**
  * 3Dスタジオの「AIで構図」
  * - POST { text, locale, aspect } → { data: { blueprint, usage } }（文章から構図の設計図を作る）
- * - GET → { data: { limit, used, remaining } }（今日の回数）
+ * - GET → { data: { limit, used, remaining, costCoins } }（今日の回数と 1 回のコイン）
  *
- * ログインした人だけ。aipictors-api の /internal/studio/compose を呼ぶ（Gemini Flash-Lite、1 日の回数に上限がある）。
+ * ログインした人だけ。aipictors-api の /internal/studio/compose を呼ぶ（Gemini Flash-Lite）。
+ * 1 回のコイン・プランごとの 1 日の上限・残高の確認・失敗したときの返却は API 側（studioComposeSettings）。
+ * 402 code "coins"（コイン不足）・429 code "limit"（今日の上限）はそのまま返す。
  * 素材・ポーズの一覧はここで studio-catalog から作って送る（API 側に同じ一覧を持たないのでずれない）
  */
 import type {

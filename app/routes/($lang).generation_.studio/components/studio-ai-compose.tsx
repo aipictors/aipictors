@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, SparklesIcon } from "lucide-react"
-import { useCallback, useContext, useState } from "react"
+import { useCallback, useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { LazyLoginDialogContent } from "~/components/lazy-login-dialog-content"
 import {
@@ -11,7 +11,7 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
-import { useNavigate } from "~/lib/app/locale-router"
+import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import {
@@ -19,14 +19,24 @@ import {
   studioComposeBlueprintKey,
   studioComposeMaxText,
 } from "~/routes/($lang).generation_.studio/utils/studio-compose"
+import { notifyCoinsChanged } from "~/utils/fetch-coin-summary-shared"
 
+/** 今日の回数と 1 回のコイン（値はサーバーが決める。aipictors-api の studioComposeSettings） */
 export type StudioComposeUsage = {
   limit: number
   used: number
   remaining: number
+  costCoins: number
+  planType?: string
 }
 
-type ComposeError = "login" | "limit" | "too_long" | "empty" | "failed"
+type ComposeError =
+  | "login"
+  | "limit"
+  | "coins"
+  | "too_long"
+  | "empty"
+  | "failed"
 
 /**
  * 「AIで構図」: 文章を /api/studio/compose に送って、構図の設計図を受け取る
@@ -36,6 +46,28 @@ export function useStudioCompose() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<ComposeError | null>(null)
   const [usage, setUsage] = useState<StudioComposeUsage | null>(null)
+  const authContext = useContext(AuthContext)
+
+  // 今日の残りの回数（表示だけ。押したときの確認はサーバーがする）
+  useEffect(() => {
+    if (!authContext.isLoggedIn) return
+    let isCancelled = false
+    void (async () => {
+      try {
+        const headers = await getViewerRequestHeaders()
+        const response = await fetch("/api/studio/compose", { headers })
+        const json = (await response.json().catch(() => null)) as {
+          data?: StudioComposeUsage | null
+        } | null
+        if (!isCancelled && response.ok && json?.data) setUsage(json.data)
+      } catch {
+        // 読めなくても使える
+      }
+    })()
+    return () => {
+      isCancelled = true
+    }
+  }, [authContext.isLoggedIn])
 
   const compose = useCallback(
     async (
@@ -61,13 +93,18 @@ export function useStudioCompose() {
           } | null
         } | null
         if (json?.data?.usage) setUsage(json.data.usage)
-        if (response.ok && json?.data?.blueprint) return json.data.blueprint
+        if (response.ok && json?.data?.blueprint) {
+          notifyCoinsChanged()
+          return json.data.blueprint
+        }
         setError(
           response.status === 401
             ? "login"
             : response.status === 429
               ? "limit"
-              : (json?.code ?? "failed"),
+              : response.status === 402
+                ? "coins"
+                : (json?.code ?? "failed"),
         )
         return null
       } catch {
@@ -94,14 +131,18 @@ const useErrorMessage = () => {
         return t`AIで構図を使うにはログインが必要です`
       case "limit":
         return usage
-          ? t`今日のAIで構図は上限（${usage.limit}回）に達しました。明日また使えます`
+          ? t`今日のAIで構図は上限（${usage.limit}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます`
           : t`今日のAIで構図は上限に達しました。明日また使えます`
+      case "coins":
+        return usage
+          ? t`コインが足りません（AIで構図は1回${usage.costCoins}コイン）`
+          : t`コインが足りません`
       case "too_long":
         return t`${studioComposeMaxText}文字以内で書いてください`
       case "empty":
         return t`作りたい場面を書いてください`
       default:
-        return t`構図を作れませんでした。少し書き方を変えるか、時間をおいてもう一度お試しください`
+        return t`構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください`
     }
   }
 }
@@ -160,6 +201,11 @@ export function StudioAiComposeForm(props: FormProps) {
         <SparklesIcon className="size-4" />
       )}
       {isLoading ? t`構図を作っています…` : t`AIで構図を作る`}
+      {!isLoading && usage !== null ? (
+        <span className="rounded-full bg-white/20 px-1.5 font-medium text-[11px] tabular-nums">
+          {t`${usage.costCoins}コイン`}
+        </span>
+      ) : null}
     </button>
   )
 
@@ -228,10 +274,22 @@ export function StudioAiComposeForm(props: FormProps) {
             {message}
           </p>
         ) : usage !== null && !isLoading ? (
-          <p className="mt-1 px-1 text-[11px] text-muted-foreground">
-            {t`今日あと${usage.remaining}回使えます`}
+          <p
+            className="mt-1 px-1 text-[11px] text-muted-foreground"
+            data-testid="ai-compose-usage"
+          >
+            {t`1回${usage.costCoins}コイン・今日あと${usage.remaining}回`}
           </p>
         ) : null}
+        {(error === "coins" || error === "limit") && (
+          <Link
+            to="/plus#plans"
+            className="mt-1 inline-block px-1 font-medium text-violet-600 text-xs underline dark:text-violet-300"
+            data-testid="ai-compose-plans-link"
+          >
+            {t`プランを見る・コインを買う`}
+          </Link>
+        )}
       </form>
       {/* フォームの外に置く（ログインのフォームの送信がこのフォームに伝わらないように） */}
       <Dialog open={isLoginOpen} onOpenChange={setIsLoginOpen}>

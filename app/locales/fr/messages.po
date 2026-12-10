@@ -1851,6 +1851,11 @@ msgstr "PAUSE"
 msgid "選ぶとすぐ Discord に反映されます"
 msgstr "Votre choix s'applique immédiatement sur Discord"
 
+#. placeholder {0}: usage.limit
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます。プランを上げると1日に使える回数が増えます"
+msgstr "Vous avez atteint la limite quotidienne pour la composition IA ({0} fois). Elle sera à nouveau disponible demain. Passez à une offre supérieure pour augmenter votre limite d'utilisation quotidienne."
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできなかったファイルがあります"
 msgstr "Certains fichiers n'ont pas pu être importés"
@@ -5634,6 +5639,7 @@ msgstr "Arrière-plan & lieu"
 msgid "公開しているモデル・LoRA"
 msgstr "Modèles et LoRAs"
 
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "プランを見る・コインを買う"
 msgstr "Voir les offres / Acheter des pièces"
@@ -8495,6 +8501,11 @@ msgstr "Scènes du quotidien"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "コインはいったん預かりになります。足りなければその場で購入できます。"
 msgstr "Vos pièces sont conservées jusqu'à la fin de la commande. Si vous n'en avez pas assez, vous pouvez en acheter d'autres sur place."
+
+#. placeholder {0}: usage.costCoins
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "コインが足りません（AIで構図は1回{0}コイン）"
+msgstr "Pièces insuffisantes (la composition IA coûte {0} pièces)"
 
 #: app/components/home-footer.tsx
 msgid "ユーザー主催投稿企画一覧"
@@ -14387,8 +14398,8 @@ msgstr "Mincho"
 
 #. placeholder {0}: usage.limit
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
-msgstr "La limite quotidienne pour la composition IA a été atteinte ({0} fois). Vous pourrez l'utiliser à nouveau demain."
+#~ msgid "今日のAIで構図は上限（{0}回）に達しました。明日また使えます"
+#~ msgstr "La limite quotidienne pour la composition IA a été atteinte ({0} fois). Vous pourrez l'utiliser à nouveau demain."
 
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "全年齢だけ"
@@ -33741,6 +33752,12 @@ msgstr "Aime"
 msgid "和気あいAI"
 msgstr "Wakiaiai"
 
+#. placeholder {0}: usage.costCoins
+#. placeholder {1}: usage.remaining
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "1回{0}コイン・今日あと{1}回"
+msgstr "{0} pièces par utilisation, {1} restantes aujourd'hui"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "いいねの通知を受け取る"
@@ -42427,8 +42444,8 @@ msgstr "Veuillez saisir les détails"
 
 #. placeholder {0}: usage.remaining
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
-msgid "今日あと{0}回使えます"
-msgstr "Il vous reste {0} utilisations pour aujourd'hui"
+#~ msgid "今日あと{0}回使えます"
+#~ msgstr "Il vous reste {0} utilisations pour aujourd'hui"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -42860,6 +42877,7 @@ msgid "R18（成人向け）の画像も作れますか？"
 msgstr "Puis-je créer des images R18 (pour adultes) ?"
 
 #: app/lib/requests-api.ts
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインが足りません"
 msgstr "Pas assez de pièces"
@@ -44391,6 +44409,7 @@ msgstr "Retirer le tag"
 #. placeholder {0}: item.cost
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "{0}コイン"
@@ -44489,6 +44508,10 @@ msgstr "URL du lien"
 msgctxt "4th anniversary stats"
 msgid "コラム"
 msgstr "Articles"
+
+#: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
+msgid "構図を作れませんでした（コインは使っていません）。少し書き方を変えるか、時間をおいてもう一度お試しください"
+msgstr "La composition n'a pas pu être créée (aucune pièce n'a été déduite). Veuillez modifier légèrement votre prompt ou réessayer plus tard."
 
 #: app/components/works-index/reading-works-config.ts
 msgid "R18 AI小説の一覧"
