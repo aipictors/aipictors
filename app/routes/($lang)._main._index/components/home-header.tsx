@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { useLocation, useNavigation, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
@@ -14,6 +14,7 @@ import { lazy, Suspense, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useBoolean } from "usehooks-ts"
 import { AppHeader } from "~/components/app/app-header"
+import { LocaleSwitcherIconButton } from "~/components/locale-switcher"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { LogoutDialogLegacy } from "~/components/logout-dialog-legacy"
 import { PlanLogoBadge } from "~/components/plan-logo-badge"
@@ -22,14 +23,13 @@ import { SensitiveKeywordWarning } from "~/components/search/sensitive-keyword-w
 import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet"
+import { AuthContext } from "~/contexts/auth-context"
+import { useContentMode } from "~/hooks/use-content-mode"
 import {
   useGenerationDoneBadge,
   useGenerationDoneWatcher,
 } from "~/hooks/use-generation-done"
-import { AuthContext } from "~/contexts/auth-context"
-import { useContentMode } from "~/hooks/use-content-mode"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
-import { LocaleSwitcherIconButton } from "~/components/locale-switcher"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { HomeHeaderContentToggle } from "~/routes/($lang)._main._index/components/home-header-content-toggle"
@@ -402,6 +402,8 @@ function HomeHeader(props: Props) {
           // 左（メニュー・ロゴ）は縮めない。縮むと 320px で右の切り替えの下に隠れて押せなかった
           "flex shrink-0 items-center gap-x-0.5",
           hasOwnBrand ? "md:gap-x-1" : "md:gap-x-2",
+          // スマホで検索を開いている間は左（メニュー・ロゴ）ごと外す。中身が隠れても枠と間隔が残り、戻るボタンが右へずれていた
+          isSearchFormOpen && "max-md:hidden",
           props.alwaysShowTitle ? "" : "lg:hidden",
         )}
       >
@@ -414,11 +416,13 @@ function HomeHeader(props: Props) {
               variant="ghost"
               size="icon"
               aria-label={t`メニュー`}
-              className={
+              className={cn(
                 props.showPcSheetMenu
                   ? "size-9 rounded-lg hover:bg-muted md:size-10" // PC版でも表示（Buttonのinline-flexを潰さない）
-                  : "size-10 md:hidden" // PC版では非表示
-              }
+                  : "size-10 md:hidden", // PC版では非表示
+                // スマホで検索を開いている間は戻るボタンだけにする（並ぶと左右の余白がそろわず、320px では重なっていた）
+                isSearchFormOpen && "max-md:hidden",
+              )}
             >
               <MenuIcon className="size-5" />
             </Button>
@@ -545,15 +549,17 @@ function HomeHeader(props: Props) {
           </div>
         </div>
         {isSearchFormOpen ? (
-          <div className="flex w-full space-x-2 md:hidden">
+          // 戻る・入力欄・検索を同じ間隔で並べる。アイコンは 40px のボタンの真ん中に置き、間隔はヘッダーの左右の余白と同じ
+          // （12px、360px 未満は 8px）にして、画面の端から矢印までと矢印から入力欄までの見た目の余白をそろえる
+          <div className="flex w-full min-w-0 items-center gap-3 max-[359px]:gap-2 md:hidden">
             <Button
-              className="block md:hidden"
+              className="size-10 shrink-0 rounded-full"
               onClick={onToggleSearchForm}
               variant="ghost"
               size="icon"
               aria-label={t`検索を閉じる`}
             >
-              <MoveLeft className="w-8" />
+              <MoveLeft className="size-[22px]" />
             </Button>
             <div className="min-w-0 flex-1" data-header-search="sp">
               <SearchBox
@@ -567,6 +573,15 @@ function HomeHeader(props: Props) {
                 placeholder={t`キーワード・タグで検索`}
               />
             </div>
+            <Button
+              className="size-10 shrink-0 rounded-full"
+              onClick={() => onSearch()}
+              variant="ghost"
+              size="icon"
+              aria-label={t`検索`}
+            >
+              <Search className="size-[22px]" />
+            </Button>
           </div>
         ) : (
           <>
@@ -681,18 +696,6 @@ function HomeHeader(props: Props) {
             </div>
           ))}
 
-        {/* 検索フォーム時の検索ボタン（スマホのみ） */}
-        {isSearchFormOpen && (
-          <Button
-            className="md:hidden"
-            onClick={() => onSearch()}
-            variant="ghost"
-            size="icon"
-            aria-label={t`検索`}
-          >
-            <Search className="w-16" />
-          </Button>
-        )}
         <LogoutDialogLegacy
           isOpen={isOpenLogoutDialog}
           onClose={onCloseLogoutDialog}
