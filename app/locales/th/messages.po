@@ -19702,8 +19702,8 @@ msgid "光と影のコントラスト"
 msgstr "ความเปรียบต่างของแสงและเงา"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-msgid "構図から生成（3Dスタジオ）"
-msgstr "สร้างจากองค์ประกอบภาพ (3D สตูดิโอ)"
+#~ msgid "構図から生成（3Dスタジオ）"
+#~ msgstr "สร้างจากองค์ประกอบภาพ (3D สตูดิโอ)"
 
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -21398,6 +21398,10 @@ msgstr "เปิดหน้าของ {0} หรือไม่?"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランに入ってたら追加料金なし！"
 msgstr "รวมอยู่ในแพ็กเกจแล้ว ไม่มีค่าใช้จ่ายเพิ่มเติม!"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図から生成"
+msgstr "สร้างจากองค์ประกอบภาพ"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "みんなの3Dシーンを見る"

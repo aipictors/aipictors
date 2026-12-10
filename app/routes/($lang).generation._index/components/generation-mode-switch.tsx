@@ -62,7 +62,7 @@ export function GenerationModeSwitch(props: Props) {
     {
       mode: "studio",
       to: "/generation/studio",
-      label: t`構図から生成（3Dスタジオ）`,
+      label: t`構図から生成`,
       shortLabel: t`構図（3D）`,
       caption: t`人形でポーズと構図を決める`,
       note: t`構図はAIでも作れます`,

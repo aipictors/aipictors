@@ -19702,8 +19702,8 @@ msgid "光と影のコントラスト"
 msgstr "Ombre et lumière"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-msgid "構図から生成（3Dスタジオ）"
-msgstr "Générer à partir de la composition (Studio 3D)"
+#~ msgid "構図から生成（3Dスタジオ）"
+#~ msgstr "Générer à partir de la composition (Studio 3D)"
 
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -21397,6 +21397,10 @@ msgstr "Ouvrir la page de {0} ?"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランに入ってたら追加料金なし！"
 msgstr "Inclus avec votre offre !"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図から生成"
+msgstr "Générer depuis la composition"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "みんなの3Dシーンを見る"

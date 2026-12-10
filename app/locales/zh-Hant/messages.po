@@ -19700,8 +19700,8 @@ msgid "光と影のコントラスト"
 msgstr "光與影的對比"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-msgid "構図から生成（3Dスタジオ）"
-msgstr "從構圖生成（3D 工作室）"
+#~ msgid "構図から生成（3Dスタジオ）"
+#~ msgstr "從構圖生成（3D 工作室）"
 
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -21396,6 +21396,10 @@ msgstr "要開啟 {0} 的頁面嗎？"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プランに入ってたら追加料金なし！"
 msgstr "加入方案就不用額外付費！"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "構図から生成"
+msgstr "從構圖生成"
 
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "みんなの3Dシーンを見る"
