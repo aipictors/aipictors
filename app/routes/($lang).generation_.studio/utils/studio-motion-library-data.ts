@@ -162,10 +162,15 @@ export const findStudioMotionFrameAt = (props: {
 
 // ---------------------------------------------------------------- 検索
 
+/** 同じ名前のクリップが多い（立つ 78 本など）ので、カテゴリ内の番号を付けて見分けられるようにする */
 export const formatStudioMotionName = (
-  clip: Pick<StudioMotionClipEntry, "ja" | "en">,
+  clip: Pick<StudioMotionClipEntry, "ja" | "en"> & { id?: string },
   locale: string,
-) => (locale === "ja" ? clip.ja : clip.en)
+) => {
+  const name = locale === "ja" ? clip.ja : clip.en
+  const index = Number(clip.id?.split("/")[1])
+  return Number.isInteger(index) ? `${name} #${index + 1}` : name
+}
 
 /**
  * カテゴリ（null ですべて）と言葉でクリップを絞る（この端末で。空白で区切った言葉をすべて含むもの）。
