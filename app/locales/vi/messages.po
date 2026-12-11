@@ -3752,6 +3752,7 @@ msgstr "Gói của tôi"
 msgid "セミリアルの質感を出してみる"
 msgstr "Thử tạo phong cách bán chân thực"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
 msgid "公開ページを開く"
 msgstr "Mở trang công khai"
@@ -6631,6 +6632,14 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "Lỗi giải phẫu cơ thể"
 
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "種類の違うモデルを選んでいるため、この LoRA は今のモデルでは効きません"
+msgstr "Vì bạn đã chọn loại mô hình khác, LoRA này sẽ không hoạt động với mô hình hiện tại"
+
+#: app/components/model-library/model-library.tsx
+msgid "星を付けたモデルです"
+msgstr "Các mô hình bạn đã gắn sao."
+
 #: app/components/guides/guide-parts.tsx
 msgid "基本"
 msgstr "Cơ bản"
@@ -9223,6 +9232,10 @@ msgstr "Chuyển sang Standard"
 msgid "料金プランの詳細はこちら"
 msgstr "Xem chi tiết các gói"
 
+#: app/components/model-library/model-library-scroll-row.tsx
+msgid "左へスクロール"
+msgstr "Cuộn sang trái"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け済み"
 msgstr "Đã liên kết"
@@ -9615,6 +9628,7 @@ msgstr "Mắt đỏ"
 msgid "自分の絵からスタンプを作れる"
 msgstr "Tạo sticker từ tranh của bạn"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 msgid "モデルの詳細"
 msgstr "Chi tiết mô hình"
@@ -10449,6 +10463,10 @@ msgstr "Hy vọng sẽ tiếp cận được nhiều người!"
 msgid "プロンプトだけ読み込む（これまでの参照生成）"
 msgstr "Chỉ tải prompt (tạo ảnh tham chiếu như trước đây)"
 
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "LoRA とチェックポイントの違い"
+msgstr "Sự khác biệt giữa LoRA và Checkpoint"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
 msgstr "Bản gốc (đã xác minh)"
@@ -10640,6 +10658,10 @@ msgstr "Chỉ những người theo dõi lẫn nhau"
 #: app/components/works-index/reading-works-page.tsx
 msgid "タグの絞り込みをやめる"
 msgstr "Xóa bộ lọc thẻ"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "作例はまだ登録されていません"
+msgstr "Chưa có tác phẩm mẫu nào được đăng ký"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10972,6 +10994,10 @@ msgstr "Tải lại"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "チャットで問い合わせる"
 msgstr "Liên hệ qua chat"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "モデルを選ぶと、説明と作例がここに出ます"
+msgstr "Chọn một mô hình để xem mô tả và tác phẩm mẫu tại đây"
 
 #. placeholder {0}: theme.worksCount
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
@@ -13346,6 +13372,10 @@ msgstr "Đổi gói với nội dung này"
 msgid "Aipictors で生成・投稿・アップロードした画像を動かします。動かしたい動きをプロンプトで指定できます。"
 msgstr "Làm cho hình ảnh bạn đã tạo, đăng hoặc tải lên trên Aipictors chuyển động. Bạn có thể chỉ định chuyển động muốn tạo bằng prompt."
 
+#: app/components/model-library/model-library.tsx
+msgid "お気に入りを変更できませんでした。もう一度お試しください"
+msgstr "Không thể thay đổi mục yêu thích. Vui lòng thử lại"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アプリで購入したプランは、ストアで解約してください"
 msgstr "Vui lòng hủy các gói đã mua qua ứng dụng trong cửa hàng"
@@ -13781,6 +13811,10 @@ msgstr "Thêm 5 sticker mặc định trước đây vào danh sách sticker."
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌の向き（下 − 上）"
 msgstr "Hướng lưỡi (dưới - trên)"
+
+#: app/components/model-library/model-library.tsx
+msgid "モデルのサムネイルの右下の星を押すと、お気に入りに追加できます。ここからすぐ選べます。"
+msgstr "Nhấn vào hình ngôi sao ở góc dưới bên phải ảnh thu nhỏ của mô hình để thêm vào mục yêu thích. Bạn có thể chọn nhanh từ đây."
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "同じファイルが保存済みなので、すぐに使えます"
@@ -20073,6 +20107,10 @@ msgstr "Đã chấp nhận. Vui lòng giao hàng trước thời hạn"
 msgid "この期間の貢献度ランキングはまだありません。"
 msgstr "Chưa có bảng xếp hạng đóng góp cho khoảng thời gian này."
 
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "作例"
+msgstr "Tác phẩm mẫu"
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容は「ハロウィン」をテーマにした「和気あいAI」イラスト/フォトを制作してください。"
 msgstr "Nội dung tuyển chọn: Hãy tạo hình ảnh/ảnh AI \"Wakiaiai\" với chủ đề \"Halloween\"."
@@ -24854,6 +24892,7 @@ msgstr "Vui lòng chọn tệp video"
 msgid "プロフィールに出す実績"
 msgstr "Thành tựu hiển thị trên hồ sơ"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "使う"
 msgstr "Sử dụng"
@@ -25339,6 +25378,11 @@ msgstr "Không có thông báo"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "Các từ ngữ về nhân vật, vật thể và nền đã đặt sẽ được liệt kê ở đây"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+#: app/components/model-library/model-library-selected-bar.tsx
+msgid "使用中"
+msgstr "Đang sử dụng"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "クリエイターのプランからコインで作品を依頼。フリーかプレミアムのどちらか一方で払います（「プレミアムコインのみ」のプランもあります）。お断り・期限切れなら全額戻ります。"
@@ -26153,6 +26197,10 @@ msgstr "Đang kiểm tra hình ảnh"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "コイン"
 msgstr "Xu"
+
+#: app/components/model-library/model-library-scroll-row.tsx
+msgid "右へスクロール"
+msgstr "Cuộn sang phải"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お支払いは完了しています。プランの反映に少し時間がかかっています。数分たっても反映されないときは、お問い合わせからご連絡ください。"
@@ -27859,8 +27907,8 @@ msgid "紙飛行機"
 msgstr "Máy bay giấy"
 
 #: app/components/model-library/model-library.tsx
-msgid "お気に入りに追加した公式モデルです"
-msgstr "Mô hình chính thức bạn đã thêm vào mục yêu thích"
+#~ msgid "お気に入りに追加した公式モデルです"
+#~ msgstr "Mô hình chính thức bạn đã thêm vào mục yêu thích"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
@@ -28011,7 +28059,9 @@ msgstr "Có prompt"
 msgid "{0}件中 {firstNumber}〜{lastNumber}件"
 msgstr "{firstNumber}–{lastNumber} trên tổng số {0}"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
+#: app/components/model-library/model-library-kind-help.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/model-library/model-library.tsx
 msgid "チェックポイント"
@@ -29054,6 +29104,10 @@ msgstr "Hỗ trợ vận hành trang web."
 msgctxt "server-error"
 msgid "この年齢区分の宣伝枠はコインで購入済みです。終わってから宣伝してください。"
 msgstr "Vị trí quảng bá cho phân loại độ tuổi này đã được mua bằng xu. Vui lòng chờ đến khi kết thúc rồi hãy quảng bá."
+
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "キャラ・画風・服などを足す、追加の小さなモデルです。土台のモデルに合わせて使います。"
+msgstr "Các mô hình nhỏ bổ sung dùng để thêm nhân vật, phong cách vẽ, quần áo, v.v. Sử dụng cùng với mô hình gốc."
 
 #: app/components/auto-translated-text.tsx
 msgid "原文を表示"
@@ -37784,6 +37838,7 @@ msgctxt "server-error"
 msgid "認証メールの送信に失敗しました"
 msgstr "Gửi email xác thực thất bại"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
 msgstr "Thời gian tạo là ước tính cho 1 ảnh (chưa gồm thời gian chờ do có nhiều người xếp hàng)"
@@ -39320,6 +39375,7 @@ msgstr "¥{earnedYenText}"
 msgid "押すと、あなたの実績ページが開きます"
 msgstr "Nhấn vào sẽ mở trang thành tích của bạn"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -39572,6 +39628,7 @@ msgstr "Các chủ đề phổ biến của mô hình này"
 msgid "{0}アカウントの紐付けを解除しました"
 msgstr "Đã hủy liên kết tài khoản {0}"
 
+#: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "モデルを見る"
 msgstr "Xem mô hình"
@@ -39613,8 +39670,8 @@ msgid "プレミアムコインを使用"
 msgstr "Đã dùng xu premium"
 
 #: app/components/model-library/model-library.tsx
-msgid "公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
-msgstr "Thêm mô hình chính thức vào danh sách yêu thích từ menu “…” để có thể dễ dàng chọn từ đây."
+#~ msgid "公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
+#~ msgstr "Thêm mô hình chính thức vào danh sách yêu thích từ menu “…” để có thể dễ dàng chọn từ đây."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
@@ -40547,6 +40604,11 @@ msgstr "Camera máy tính thường dễ bị mờ, vì vậy nếu đang thực
 msgid "返信済み・もう一度返信する"
 msgstr "Đã trả lời · Trả lời lại"
 
+#. placeholder {0}: cost.seconds
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "生成 約{0}秒"
+msgstr "Tạo ảnh khoảng {0} giây"
+
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
 msgstr "Đã lưu ghi chú"
@@ -40598,6 +40660,10 @@ msgstr "Tìm kiếm bài viết"
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "順番待ち…"
 msgstr "Đang chờ trong hàng đợi..."
+
+#: app/components/model-library/model-library-items.tsx
+msgid "{itemName}をお気に入りから外す"
+msgstr "Xóa {itemName} khỏi mục yêu thích"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "有料リクエスト"
@@ -41388,7 +41454,9 @@ msgctxt "Privacy policy"
 msgid "プライバシーポリシー"
 msgstr "Chính sách quyền riêng tư"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
+#: app/components/model-library/model-library-selected-bar.tsx
 msgid "LoRA から外す"
 msgstr "Xóa khỏi LoRA"
 
@@ -41954,6 +42022,10 @@ msgstr "Hủy tạm dừng (giữ nguyên gói)"
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "作品を投稿してみる"
 msgstr "Thử đăng tác phẩm"
+
+#: app/components/model-library/model-library-items.tsx
+msgid "{itemName}をお気に入りに追加"
+msgstr "Thêm {itemName} vào mục yêu thích"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
@@ -45156,6 +45228,7 @@ msgstr "Gỡ thẻ"
 #. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
 #. placeholder {0}: item.cost
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -48469,6 +48542,10 @@ msgctxt "Host this theme"
 msgid "お題を立てる"
 msgstr "Tạo chủ đề này"
 
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "絵柄の土台になるモデルです。まずこれを 1 つ選びます。"
+msgstr "Mô hình nền tảng cho phong cách vẽ. Hãy chọn một mô hình này trước tiên."
+
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
@@ -48623,6 +48700,10 @@ msgstr "OK"
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"
 msgstr "Nhà sưu tập"
+
+#: app/components/model-library/model-library-selected-bar.tsx
+msgid "LoRA「{itemName}」を外す"
+msgstr "Gỡ LoRA “{itemName}”"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "音を消す"

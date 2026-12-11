@@ -101,6 +101,7 @@ export const fromOfficialLora = (
 export const fromUserModel = (
   model: UserModel,
   viewerUserId: string | null,
+  favoriteUserModelIds: readonly string[] = [],
 ): ModelLibraryItem => {
   return {
     key: userModelKey(model.id),
@@ -115,7 +116,7 @@ export const fromUserModel = (
     updatedAt: model.updatedAt || model.createdAt || null,
     isNew: false,
     isOwn: viewerUserId !== null && model.userId === viewerUserId,
-    isFavorite: false,
+    isFavorite: favoriteUserModelIds.includes(model.id),
     userModel: model,
     officialCheckpoint: null,
     officialLora: null,
@@ -335,3 +336,42 @@ export const hideUnusableLoras = (
     hiddenCount: items.length - visible.length,
   }
 }
+
+/**
+ * 星（お気に入り）を出せるか。公式モデルはいつでも、みんなのモデルは使える状態のものだけ
+ */
+export const canFavoriteLibraryItem = (item: ModelLibraryItem): boolean => {
+  if (item.userModel) return item.userModel.status === "READY"
+  return item.officialCheckpoint !== null || item.officialLora !== null
+}
+
+/**
+ * 横に並べたチップ列で、縦のホイールを横スクロールに変える量。
+ * 横の動きが主ならトラックパッドの横スクロールなのでそのまま（null）、縦が主なら縦の量を横へ回す
+ */
+export const wheelToHorizontalDelta = (event: {
+  deltaX: number
+  deltaY: number
+  deltaMode?: number
+}): number | null => {
+  if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return null
+  // 行単位（Firefox のマウスホイール）は 1 行 = 16px に換算する
+  return event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY
+}
+
+/**
+ * チップ列が左右にどれだけ隠れているか（矢印ボタンを出すかどうか）
+ */
+export const scrollEdgeState = (props: {
+  scrollLeft: number
+  clientWidth: number
+  scrollWidth: number
+}): { canScrollLeft: boolean; canScrollRight: boolean } => ({
+  canScrollLeft: props.scrollLeft > 1,
+  canScrollRight: props.scrollLeft + props.clientWidth < props.scrollWidth - 1,
+})
+
+/**
+ * 選んだ（クリック・フォーカスした）一覧のモデルを右のパネルに出せる幅か
+ */
+export const DETAIL_PANEL_MEDIA_QUERY = "(min-width: 1024px)"

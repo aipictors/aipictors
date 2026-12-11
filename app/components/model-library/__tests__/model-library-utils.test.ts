@@ -1,12 +1,15 @@
 import { describe, expect, test } from "bun:test"
 import { defaultModelLibraryFilters } from "~/components/model-library/model-library-types"
 import {
+  canFavoriteLibraryItem,
   filterLibraryItems,
   fromOfficialCheckpoint,
   fromOfficialLora,
   fromUserModel,
   officialBaseModel,
+  scrollEdgeState,
   sortByRegistrationOrder,
+  wheelToHorizontalDelta,
 } from "~/components/model-library/model-library-utils"
 import type { UserModel } from "~/lib/user-models/types"
 
@@ -200,5 +203,62 @@ describe("sortByRegistrationOrder", () => {
       { key: "x" },
       { key: "y" },
     ])
+  })
+})
+
+describe("みんなのモデルのお気に入り", () => {
+  test("fromUserModel は渡したお気に入りの id に入っているときだけ isFavorite", () => {
+    const model = userModel({ id: "m1" })
+    expect(fromUserModel(model, "me").isFavorite).toBe(false)
+    expect(fromUserModel(model, "me", ["m2"]).isFavorite).toBe(false)
+    expect(fromUserModel(model, "me", ["m2", "m1"]).isFavorite).toBe(true)
+  })
+
+  test("星を出せるのは、公式モデルと使える状態のみんなのモデルだけ", () => {
+    expect(canFavoriteLibraryItem(fromUserModel(userModel({}), null))).toBe(true)
+    expect(
+      canFavoriteLibraryItem(
+        fromUserModel(userModel({ status: "UPLOADING" }), "me"),
+      ),
+    ).toBe(false)
+    expect(
+      canFavoriteLibraryItem(
+        fromOfficialLora(
+          {
+            id: "5",
+            name: "lora-a",
+            description: null,
+            thumbnailImageURL: null,
+          },
+          [],
+        ),
+      ),
+    ).toBe(true)
+  })
+})
+
+describe("チップ列の横スクロール", () => {
+  test("縦のホイールは横の量に回し、横が主ならそのまま（null）", () => {
+    expect(wheelToHorizontalDelta({ deltaX: 0, deltaY: 120 })).toBe(120)
+    expect(wheelToHorizontalDelta({ deltaX: 0, deltaY: -40 })).toBe(-40)
+    expect(wheelToHorizontalDelta({ deltaX: 80, deltaY: 10 })).toBeNull()
+    expect(wheelToHorizontalDelta({ deltaX: 0, deltaY: 3, deltaMode: 1 })).toBe(
+      48,
+    )
+  })
+
+  test("左右に隠れている分があるときだけ矢印を出す", () => {
+    expect(
+      scrollEdgeState({ scrollLeft: 0, clientWidth: 300, scrollWidth: 300 }),
+    ).toEqual({ canScrollLeft: false, canScrollRight: false })
+    expect(
+      scrollEdgeState({ scrollLeft: 0, clientWidth: 300, scrollWidth: 900 }),
+    ).toEqual({ canScrollLeft: false, canScrollRight: true })
+    expect(
+      scrollEdgeState({ scrollLeft: 300, clientWidth: 300, scrollWidth: 900 }),
+    ).toEqual({ canScrollLeft: true, canScrollRight: true })
+    expect(
+      scrollEdgeState({ scrollLeft: 600, clientWidth: 300, scrollWidth: 900 }),
+    ).toEqual({ canScrollLeft: true, canScrollRight: false })
   })
 })

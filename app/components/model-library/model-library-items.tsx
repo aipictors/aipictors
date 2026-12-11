@@ -12,6 +12,7 @@ import {
   WandSparklesIcon,
 } from "lucide-react"
 import { CoinIcon } from "~/components/coin-icon"
+import { KindIcon } from "~/components/model-library/model-library-kind-help"
 import type { ModelLibraryItem } from "~/components/model-library/model-library-types"
 import { formatLibraryDate } from "~/components/model-library/model-library-utils"
 import { Button } from "~/components/ui/button"
@@ -45,6 +46,18 @@ export type ModelLibraryItemActions = {
   onEdit(item: ModelLibraryItem): void
   onDelete(item: ModelLibraryItem): void
   onToggleFavorite?(item: ModelLibraryItem): void
+  /**
+   * 星（お気に入り）を出せるか。ログインしていないときなどは出さない
+   */
+  canToggleFavorite?(item: ModelLibraryItem): boolean
+  /**
+   * 一覧で選んだ（フォーカスした）モデル。PC では右のパネルに詳細を出す
+   */
+  onPreview?(item: ModelLibraryItem): void
+  /**
+   * 右のパネルに詳細を出しているモデルの key
+   */
+  previewKey?: string | null
   isSelected(item: ModelLibraryItem): boolean
   /**
    * 公開ページを別タブで開く（ダイアログ内）
@@ -65,7 +78,7 @@ function UnusableMark(props: { className?: string }) {
     <span
       className={cn(
         "inline-flex items-center rounded-md bg-amber-500 px-1.5 py-0.5 font-medium text-[10px] text-white leading-none",
-        props.className,
+        props.className
       )}
       title={t`種類の違うモデルを選んでいるため、このLoRAは効きません`}
     >
@@ -88,7 +101,7 @@ export const libraryItemHref = (item: ModelLibraryItem): string | null => {
  * LoRA・Gemini・FLUX など目安を出さないものは null
  */
 export const toLibraryItemGenerationCost = (
-  item: ModelLibraryItem,
+  item: ModelLibraryItem
 ): { coins: number; seconds: number } | null => {
   if (item.kind !== "CHECKPOINT") return null
   const modelName = item.officialCheckpoint?.name ?? null
@@ -98,8 +111,8 @@ export const toLibraryItemGenerationCost = (
     modelType: item.officialCheckpoint
       ? item.officialCheckpoint.type
       : item.baseModel === "SD1.5"
-        ? "SD1"
-        : "SDXL",
+      ? "SD1"
+      : "SDXL",
     userCheckpointBaseModel,
   })
   if (seconds === null) return null
@@ -125,7 +138,7 @@ function GenerationCostText(props: {
     <span
       className={cn(
         "flex flex-wrap items-center gap-x-2 gap-y-0.5 text-muted-foreground text-xs tabular-nums",
-        props.className,
+        props.className
       )}
       title={t`生成時間は1枚の目安です（待ち人数による待ち時間は含みません）`}
     >
@@ -155,13 +168,14 @@ function ModelKindLabel(props: {
     <span
       className={cn(
         "inline-flex items-center gap-1.5 text-muted-foreground text-xs",
-        props.className,
+        props.className
       )}
     >
-      <span
+      <KindIcon
+        kind={props.kind}
         className={cn(
-          "size-2 rounded-full",
-          props.kind === "LORA" ? "bg-violet-500" : "bg-sky-500",
+          "size-3.5",
+          props.kind === "LORA" ? "text-violet-500" : "text-sky-500"
         )}
       />
       {props.kind === "LORA" ? "LoRA" : t`チェックポイント`}
@@ -180,7 +194,7 @@ function Thumbnail(props: { item: ModelLibraryItem; className?: string }) {
     <span
       className={cn(
         "relative block shrink-0 overflow-hidden bg-muted",
-        props.className,
+        props.className
       )}
     >
       {props.item.thumbnailUrl ? (
@@ -191,7 +205,7 @@ function Thumbnail(props: { item: ModelLibraryItem; className?: string }) {
           draggable={false}
           className={cn(
             "size-full object-cover",
-            isBlurred && "scale-110 blur-lg",
+            isBlurred && "scale-110 blur-lg"
           )}
         />
       ) : (
@@ -265,13 +279,13 @@ function ItemMenu(props: {
             {t`編集`}
           </DropdownMenuItem>
         )}
-        {(item.officialCheckpoint || item.officialLora) &&
-          actions.onToggleFavorite && (
+        {actions.onToggleFavorite &&
+          actions.canToggleFavorite?.(item) !== false && (
             <DropdownMenuItem onSelect={() => actions.onToggleFavorite?.(item)}>
               <StarIcon
                 className={cn(
                   "mr-2 size-4",
-                  item.isFavorite && "fill-amber-400 text-amber-400",
+                  item.isFavorite && "fill-amber-400 text-amber-400"
                 )}
               />
               {item.isFavorite ? t`お気に入りから外す` : t`お気に入りに追加`}
@@ -314,11 +328,61 @@ function SelectedMark(props: { className?: string }) {
     <span
       className={cn(
         "flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-background",
-        props.className,
+        props.className
       )}
     >
       <CheckIcon className="size-3.5" strokeWidth={3} />
     </span>
+  )
+}
+
+/**
+ * サムネイルの右下の星（お気に入りの追加・解除。押した状態は塗りつぶし）
+ */
+export function FavoriteStarButton(props: {
+  item: ModelLibraryItem
+  actions: ModelLibraryItemActions
+  className?: string
+  variant?: "overlay" | "plain"
+}) {
+  const { t } = useLingui()
+  const { item, actions } = props
+  if (
+    !actions.onToggleFavorite ||
+    actions.canToggleFavorite?.(item) === false
+  ) {
+    return null
+  }
+  const itemName = item.name
+  const label = item.isFavorite
+    ? t`${itemName}をお気に入りから外す`
+    : t`${itemName}をお気に入りに追加`
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={item.isFavorite ? t`お気に入りから外す` : t`お気に入りに追加`}
+      aria-pressed={item.isFavorite}
+      data-testid="model-library-favorite-star"
+      onClick={(event) => {
+        event.stopPropagation()
+        actions.onToggleFavorite?.(item)
+      }}
+      className={cn(
+        "flex size-8 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        props.variant === "plain"
+          ? "text-muted-foreground hover:bg-muted"
+          : "bg-black/45 text-white backdrop-blur-sm hover:bg-black/65",
+        props.className
+      )}
+    >
+      <StarIcon
+        className={cn(
+          "size-4",
+          item.isFavorite && "fill-amber-400 text-amber-400"
+        )}
+      />
+    </button>
   )
 }
 
@@ -336,32 +400,45 @@ export function ModelLibraryGridItem(props: ItemProps) {
         "group relative flex flex-col overflow-hidden rounded-xl border bg-card transition-colors",
         isSelected
           ? "border-primary ring-1 ring-primary"
-          : "hover:border-foreground/20 hover:bg-muted/30",
+          : actions.previewKey === item.key
+          ? "border-foreground/40 bg-muted/40 ring-1 ring-foreground/20"
+          : "hover:border-foreground/20 hover:bg-muted/30"
       )}
     >
-      <button
-        type="button"
-        onClick={() => props.onActivate(item)}
-        className="relative block w-full text-left focus-visible:outline-none"
-        aria-pressed={isSelected}
-        aria-label={item.name}
-      >
-        <Thumbnail
-          item={item}
-          className={cn("aspect-square w-full", isUnavailable && "opacity-50")}
-        />
-        <span className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1">
-          {item.baseLabel && (
-            <span className="inline-flex items-center rounded-md bg-black/55 px-1.5 py-0.5 font-medium text-[10px] text-white leading-none backdrop-blur-sm">
-              {item.baseLabel}
-            </span>
-          )}
-          {item.kind === "LORA" &&
-            actions.isUsableWithCurrentModel?.(item) === false && (
-              <UnusableMark />
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => props.onActivate(item)}
+          onFocus={() => actions.onPreview?.(item)}
+          className="relative block w-full text-left focus-visible:outline-none"
+          aria-pressed={isSelected}
+          aria-label={item.name}
+        >
+          <Thumbnail
+            item={item}
+            className={cn(
+              "aspect-square w-full",
+              isUnavailable && "opacity-50"
             )}
-        </span>
-      </button>
+          />
+          <span className="absolute bottom-2 left-2 flex flex-wrap items-center gap-1">
+            {item.baseLabel && (
+              <span className="inline-flex items-center rounded-md bg-black/55 px-1.5 py-0.5 font-medium text-[10px] text-white leading-none backdrop-blur-sm">
+                {item.baseLabel}
+              </span>
+            )}
+            {item.kind === "LORA" &&
+              actions.isUsableWithCurrentModel?.(item) === false && (
+                <UnusableMark />
+              )}
+          </span>
+        </button>
+        <FavoriteStarButton
+          item={item}
+          actions={actions}
+          className="absolute right-1.5 bottom-1.5"
+        />
+      </div>
       <div className="pointer-events-none absolute top-2 left-2 flex flex-wrap gap-1">
         {item.isNew && (
           <span className="rounded-md bg-blue-500 px-1.5 py-0.5 font-bold text-[10px] text-white leading-none">
@@ -376,9 +453,6 @@ export function ModelLibraryGridItem(props: ItemProps) {
         )}
       </div>
       {isSelected && <SelectedMark className="absolute top-2 right-2" />}
-      {item.isFavorite && !isSelected && (
-        <StarIcon className="absolute top-2 right-2 size-4 fill-amber-400 text-amber-400 drop-shadow" />
-      )}
       <div className="flex items-start gap-1 p-2.5 pr-1.5">
         <button
           type="button"
@@ -393,10 +467,11 @@ export function ModelLibraryGridItem(props: ItemProps) {
             {item.name}
           </p>
           <p className="mt-0.5 flex items-center gap-1.5 truncate text-muted-foreground text-xs">
-            <span
+            <KindIcon
+              kind={item.kind}
               className={cn(
-                "size-1.5 shrink-0 rounded-full",
-                item.kind === "LORA" ? "bg-violet-500" : "bg-sky-500",
+                "size-3",
+                item.kind === "LORA" ? "text-violet-500" : "text-sky-500"
               )}
             />
             <span>{item.kind === "LORA" ? "LoRA" : "Checkpoint"}</span>
@@ -442,13 +517,18 @@ export function ModelLibraryListItem(props: ItemProps) {
   return (
     <div
       className={cn(
-        "group grid @2xl:grid-cols-[minmax(0,1fr)_7.5rem_6.5rem_5rem_5rem_6rem_auto] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b px-2 py-1.5 last:border-b-0",
-        isSelected ? "bg-primary/5" : "hover:bg-muted/50",
+        "group grid @2xl:grid-cols-[minmax(0,1fr)_7.5rem_6.5rem_5rem_5rem_6rem_4.5rem] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b px-2 py-1.5 last:border-b-0",
+        isSelected
+          ? "bg-primary/5"
+          : actions.previewKey === item.key
+          ? "bg-muted/60"
+          : "hover:bg-muted/50"
       )}
     >
       <button
         type="button"
         onClick={() => props.onActivate(item)}
+        onFocus={() => actions.onPreview?.(item)}
         className="flex min-w-0 items-center gap-3 rounded-md py-0.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-pressed={isSelected}
       >
@@ -466,9 +546,6 @@ export function ModelLibraryListItem(props: ItemProps) {
             <span className="truncate font-medium text-sm" title={item.name}>
               {item.name}
             </span>
-            {item.isFavorite && (
-              <StarIcon className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />
-            )}
             {item.isNew && (
               <span className="shrink-0 rounded bg-blue-500 px-1 py-0.5 font-bold text-[10px] text-white leading-none">
                 New
@@ -518,7 +595,10 @@ export function ModelLibraryListItem(props: ItemProps) {
       <span className="@2xl:block hidden text-muted-foreground text-xs tabular-nums">
         {formatLibraryDate(item.updatedAt)}
       </span>
-      <ItemMenu item={item} actions={actions} />
+      <div className="flex items-center">
+        <FavoriteStarButton item={item} actions={actions} variant="plain" />
+        <ItemMenu item={item} actions={actions} />
+      </div>
     </div>
   )
 }
@@ -529,7 +609,7 @@ export function ModelLibraryListItem(props: ItemProps) {
 export function ModelLibraryListHeader() {
   const { t } = useLingui()
   return (
-    <div className="sticky top-0 z-10 @2xl:grid hidden grid-cols-[minmax(0,1fr)_7.5rem_6.5rem_5rem_5rem_6rem_2rem] gap-3 border-b bg-background/95 px-2 py-2 font-medium text-muted-foreground text-xs backdrop-blur">
+    <div className="sticky top-0 z-10 @2xl:grid hidden grid-cols-[minmax(0,1fr)_7.5rem_6.5rem_5rem_5rem_6rem_4.5rem] gap-3 border-b bg-background/95 px-2 py-2 font-medium text-muted-foreground text-xs backdrop-blur">
       <span className="pl-[3.25rem]">{t`名前`}</span>
       <span>{t`種類`}</span>
       <span>{t`ベース`}</span>

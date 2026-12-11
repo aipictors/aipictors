@@ -21,6 +21,14 @@ import {
 import { useContext, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { LoginDialogButton } from "~/components/login-dialog-button"
+import { ModelLibraryDetailPanel } from "~/components/model-library/model-library-detail-panel"
+import {
+  ModelLibraryKindHelp,
+  KindIcon,
+  useKindDescriptions,
+} from "~/components/model-library/model-library-kind-help"
+import { ModelLibrarySelectedBar } from "~/components/model-library/model-library-selected-bar"
+import { ModelLibraryScrollRow } from "~/components/model-library/model-library-scroll-row"
 import { ModelLibraryAddDialog } from "~/components/model-library/model-library-add-dialog"
 import { ModelLibraryImportDialog } from "~/components/model-library/model-library-import-dialog"
 import {
@@ -45,6 +53,8 @@ import { ModelLibraryUploadDialog } from "~/components/model-library/model-libra
 import { ModelLibraryUploadPanel } from "~/components/model-library/model-library-upload-panel"
 import { ModelLibraryUsageMeter } from "~/components/model-library/model-library-usage-meter"
 import {
+  canFavoriteLibraryItem,
+  DETAIL_PANEL_MEDIA_QUERY,
   filterLibraryItems,
   sortByRegistrationOrder,
   fromOfficialCheckpoint,
@@ -66,7 +76,9 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import {
+  useFavoriteUserModels,
   useMyUserModels,
+  useToggleUserModelFavorite,
   useUserModelsCount,
   useUserModelsInfinite,
 } from "~/components/user-models/use-user-models"
@@ -80,6 +92,7 @@ import { isR18Genre, isR18OnlyModelName, MODEL_GENRES } from "~/lib/model-genre"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import { sortOfficialModels } from "~/lib/official-model-order"
 import {
+  isSensitiveUserModelRating,
   USER_MODEL_BASE_MODELS,
   userModelOptionLabel,
 } from "~/lib/user-models/constants"
@@ -163,7 +176,7 @@ const sections: {
   {
     value: "favorites",
     label: msg({ message: "お気に入り", context: "Favorites" }),
-    description: msg`お気に入りに追加した公式モデルです`,
+    description: msg`星を付けたモデルです`,
     icon: StarIcon,
   },
   {
@@ -181,7 +194,7 @@ const sortOptions: { value: ModelLibrarySort; label: MessageDescriptor }[] = [
 ]
 
 const baseOptions = USER_MODEL_BASE_MODELS.filter(
-  (base) => base.value !== "OTHER",
+  (base) => base.value !== "OTHER"
 ).sort((a, b) => {
   const order = ["SD1.5", "SDXL", "PONY", "ILLUSTRIOUS", "NOOBAI"]
   return order.indexOf(a.value) - order.indexOf(b.value)
@@ -191,17 +204,19 @@ function Chip(props: {
   isActive: boolean
   onClick(): void
   children: React.ReactNode
+  title?: string
 }) {
   return (
     <button
       type="button"
       onClick={props.onClick}
       aria-pressed={props.isActive}
+      title={props.title}
       className={cn(
-        "h-7 shrink-0 rounded-full border px-3 text-xs transition-colors",
+        "inline-flex h-7 shrink-0 items-center gap-1 rounded-full border px-3 text-xs transition-colors",
         props.isActive
           ? "border-transparent bg-foreground font-medium text-background"
-          : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
+          : "bg-background text-muted-foreground hover:bg-muted hover:text-foreground"
       )}
     >
       {props.children}
@@ -221,7 +236,7 @@ function EmptyState(props: {
     <div
       className={cn(
         "flex flex-col items-center justify-center px-6 py-16 text-center",
-        props.className,
+        props.className
       )}
     >
       <span className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
@@ -242,6 +257,21 @@ function EmptyState(props: {
   )
 }
 
+/**
+ * 右に詳細パネルを出せる幅か（SSR・スマホでは false）
+ */
+function useIsDetailPanelWide() {
+  const [isWide, setIsWide] = useState(false)
+  useEffect(() => {
+    const query = window.matchMedia(DETAIL_PANEL_MEDIA_QUERY)
+    const update = () => setIsWide(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+  return isWide
+}
+
 const isSafetensors = (file: File) =>
   file.name.toLowerCase().endsWith(".safetensors")
 
@@ -253,7 +283,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const { t, i18n } = useLingui()
   const isR18Allowed = useR18Allowed()
   const genreOptions = MODEL_GENRES.filter(
-    (value) => isR18Allowed || !isR18Genre(value),
+    (value) => isR18Allowed || !isR18Genre(value)
   ).map((value) => ({
     value,
     label: i18n._(MODEL_GENRE_LABELS[value]),
@@ -263,7 +293,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const navigate = useNavigate()
 
   const [section, setSection] = useState<ModelLibrarySection>(
-    props.initialSection ?? "official",
+    props.initialSection ?? "official"
   )
   const [filters, setFilters] = useState<ModelLibraryFilters>({
     ...defaultModelLibraryFilters,
@@ -282,6 +312,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const [recentVersion, setRecentVersion] = useState(0)
   // 今のモデルに合わない LoRA は隠す。「表示する」を押したときだけ下に並べて出す
   const [isShowingUnusableLoras, setIsShowingUnusableLoras] = useState(false)
+  // PC で右のパネルに詳細を出しているモデル
+  const [previewItem, setPreviewItem] = useState<ModelLibraryItem | null>(null)
+  const isDetailPanelWide = useIsDetailPanelWide()
+  const hasDetailPanel = isDialog && isDetailPanelWide
+  const kindDescriptions = useKindDescriptions()
 
   const fileInputRef = useRef<HTMLInputElement>(null)
   const dragDepthRef = useRef(0)
@@ -321,14 +356,14 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const limitNotifiedJobIds = useRef<Set<string> | null>(null)
   if (limitNotifiedJobIds.current === null) {
     limitNotifiedJobIds.current = new Set(
-      uploadJobs.filter((job) => job.isLimitExceeded).map((job) => job.id),
+      uploadJobs.filter((job) => job.isLimitExceeded).map((job) => job.id)
     )
   }
   useEffect(() => {
     const notified = limitNotifiedJobIds.current
     if (notified === null) return
     const stopped = uploadJobs.filter(
-      (job) => job.isLimitExceeded && !notified.has(job.id),
+      (job) => job.isLimitExceeded && !notified.has(job.id)
     )
     if (stopped.length === 0) return
     for (const job of stopped) notified.add(job.id)
@@ -351,7 +386,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
       sort: filters.sort === "new" ? "new" : "popular",
       ratings: communityIncludeR18 ? ["G", "R15", "R18", "R18G"] : ["G", "R15"],
     },
-    { enabled: section === "community" || isMerged },
+    { enabled: section === "community" || isMerged }
   )
   const communityCount = useUserModelsCount({
     ratings: filters.includeR18 ? ["G", "R15", "R18", "R18G"] : ["G", "R15"],
@@ -359,6 +394,13 @@ export function ModelLibrary(props: ModelLibraryProps) {
 
   const favoriteIds = props.favoriteOfficialIds ?? []
   const viewerUserId = authContext.isLoggedIn ? authContext.userId : null
+  // みんなのモデルのお気に入り（ログイン中だけ読む）
+  const userFavorites = useFavoriteUserModels()
+  const favoriteUserModelIds = userFavorites.data?.ids ?? []
+  const toggleUserFavorite = useToggleUserModelFavorite({
+    onError: () =>
+      toast(t`お気に入りを変更できませんでした。もう一度お試しください`),
+  })
 
   const officialItems = useMemo(
     () => [
@@ -368,11 +410,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
             isR18Allowed ||
             !isR18OnlyModelName(model.name) ||
             // 選択済みのモデルは消さない
-            props.selectedKeys?.includes(`official-checkpoint:${model.id}`),
+            props.selectedKeys?.includes(`official-checkpoint:${model.id}`)
         )
         .map((model) => fromOfficialCheckpoint(model, favoriteIds)),
       ...props.officialLoras.map((model) =>
-        fromOfficialLora(model, favoriteIds),
+        fromOfficialLora(model, favoriteIds)
       ),
     ],
     [
@@ -381,12 +423,12 @@ export function ModelLibrary(props: ModelLibraryProps) {
       favoriteIds,
       isR18Allowed,
       props.selectedKeys,
-    ],
+    ]
   )
 
   const officialByKey = useMemo(
     () => new Map(officialItems.map((item) => [item.key, item])),
-    [officialItems],
+    [officialItems]
   )
 
   const recentItems = useMemo(() => {
@@ -396,18 +438,18 @@ export function ModelLibrary(props: ModelLibraryProps) {
       .map((id) => officialByKey.get(`official-checkpoint:${id}`))
       .filter(
         (item): item is ModelLibraryItem =>
-          item !== undefined && !keys.has(item.key),
+          item !== undefined && !keys.has(item.key)
       )
     const myByKey = new Map(
       myModels.map((model) => [
         `user:${model.id}`,
-        fromUserModel(model, viewerUserId),
-      ]),
+        fromUserModel(model, viewerUserId, favoriteUserModelIds),
+      ])
     )
     return [
       ...stored.map(
         (entry) =>
-          officialByKey.get(entry.key) ?? myByKey.get(entry.key) ?? entry,
+          officialByKey.get(entry.key) ?? myByKey.get(entry.key) ?? entry
       ),
       ...fromHost,
     ]
@@ -425,9 +467,11 @@ export function ModelLibrary(props: ModelLibraryProps) {
       const communityItems = filterLibraryItems(
         (community.data?.pages ?? [])
           .flatMap((page) => page.models)
-          .map((model) => fromUserModel(model, viewerUserId)),
+          .map((model) =>
+            fromUserModel(model, viewerUserId, favoriteUserModelIds)
+          ),
         filters,
-        { keepOrder: true },
+        { keepOrder: true }
       )
       if (filters.sort === "popular") {
         return mergeOfficialAndCommunity(official, communityItems)
@@ -439,10 +483,18 @@ export function ModelLibrary(props: ModelLibraryProps) {
       const favorites = sortByRegistrationOrder(
         officialItems.filter((item) => item.isFavorite),
         props.officialCheckpoints.map(
-          (model) => `official-checkpoint:${model.id}`,
-        ),
+          (model) => `official-checkpoint:${model.id}`
+        )
       )
-      return filterLibraryItems(favorites, filters, {
+      // みんなのモデルのお気に入りは、新しく入れた順に公式の後ろへ並べる
+      const favoriteUserItems = (userFavorites.data?.models ?? [])
+        .filter(
+          (model) => isR18Allowed || !isSensitiveUserModelRating(model.rating)
+        )
+        .map((model) =>
+          fromUserModel(model, viewerUserId, favoriteUserModelIds)
+        )
+      return filterLibraryItems([...favorites, ...favoriteUserItems], filters, {
         keepOrder: filters.sort === "popular",
       })
     }
@@ -451,17 +503,19 @@ export function ModelLibrary(props: ModelLibraryProps) {
     }
     if (section === "mine") {
       return filterLibraryItems(
-        myModels.map((model) => fromUserModel(model, viewerUserId)),
-        filters,
+        myModels.map((model) =>
+          fromUserModel(model, viewerUserId, favoriteUserModelIds)
+        ),
+        filters
       )
     }
     const models = (community.data?.pages ?? []).flatMap((page) => page.models)
     const communityItems = models.map((model) =>
-      fromUserModel(model, viewerUserId),
+      fromUserModel(model, viewerUserId, favoriteUserModelIds)
     )
     if (filters.sort === "name") {
       return [...communityItems].sort((a, b) =>
-        a.name.localeCompare(b.name, "ja"),
+        a.name.localeCompare(b.name, "ja")
       )
     }
     return communityItems
@@ -472,7 +526,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
     hideUnusableLoras(
       listedItems,
       props.isUsableWithCurrentModel,
-      props.selectedKeys ?? [],
+      props.selectedKeys ?? []
     )
   const items = isShowingUnusableLoras
     ? sortUsableLorasFirst(listedItems, props.isUsableWithCurrentModel)
@@ -517,7 +571,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
           community.fetchNextPage()
         }
       },
-      { root: scrollRef.current, rootMargin: "400px" },
+      { root: scrollRef.current, rootMargin: "400px" }
     )
     observer.observe(target)
     return () => observer.disconnect()
@@ -553,20 +607,66 @@ export function ModelLibrary(props: ModelLibraryProps) {
     onDelete: (item) => {
       if (item.userModel) setDeleting(item.userModel)
     },
-    onToggleFavorite: props.onToggleFavorite
-      ? (item) => {
-          const model = item.officialCheckpoint ?? item.officialLora
-          if (model) {
-            props.onToggleFavorite?.(model.id, !item.isFavorite)
-          }
-        }
-      : undefined,
+    onToggleFavorite: (item) => {
+      if (item.userModel) {
+        toggleUserFavorite.mutate({
+          model: item.userModel,
+          isFavorite: !item.isFavorite,
+        })
+        return
+      }
+      const model = item.officialCheckpoint ?? item.officialLora
+      if (model) {
+        props.onToggleFavorite?.(model.id, !item.isFavorite)
+      }
+    },
+    // 公式はホストが保存先を渡したとき、みんなのモデルはログイン中だけ星を出す
+    canToggleFavorite: (item) =>
+      canFavoriteLibraryItem(item) &&
+      (item.userModel
+        ? authContext.isLoggedIn
+        : props.onToggleFavorite !== undefined),
+    onPreview: hasDetailPanel ? (item) => setPreviewItem(item) : undefined,
+    previewKey: hasDetailPanel ? previewItem?.key ?? null : null,
     isSelected: (item) => selectedKeys.includes(item.key),
     openInNewTab: isDialog,
     isUsableWithCurrentModel: props.isUsableWithCurrentModel,
   }
 
+  // 使用中のモデルを一覧から引く（一覧にまだ出ていないみんなのモデルは使用中バーが id から取る）
+  const knownItems = new Map<string, ModelLibraryItem>(officialByKey)
+  for (const model of myModels) {
+    knownItems.set(
+      `user:${model.id}`,
+      fromUserModel(model, viewerUserId, favoriteUserModelIds)
+    )
+  }
+  for (const model of userFavorites.data?.models ?? []) {
+    knownItems.set(
+      `user:${model.id}`,
+      fromUserModel(model, viewerUserId, favoriteUserModelIds)
+    )
+  }
+  for (const page of community.data?.pages ?? []) {
+    for (const model of page.models) {
+      knownItems.set(
+        `user:${model.id}`,
+        fromUserModel(model, viewerUserId, favoriteUserModelIds)
+      )
+    }
+  }
+  const activePreview = previewItem
+    ? knownItems.get(previewItem.key) ??
+      items.find((item) => item.key === previewItem.key) ??
+      previewItem
+    : null
+
   const onActivate = (item: ModelLibraryItem) => {
+    // PC のダイアログでは、クリックで右のパネルに説明と作例を出す（「使う」はパネルから）
+    if (hasDetailPanel && props.onUse && canUseLibraryItem(item)) {
+      setPreviewItem(item)
+      return
+    }
     // ダイアログではクリックで生成に使う。ページでは公開ページを開く
     if (isDialog && props.onUse && canUseLibraryItem(item)) {
       applyItem(item)
@@ -610,7 +710,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
     const accepted = files.filter(isSafetensors)
     if (accepted.length < files.length) {
       toast(
-        t`.safetensors 形式のファイルだけアップロードできます（.ckpt / .pt は安全のため使えません）`,
+        t`.safetensors 形式のファイルだけアップロードできます（.ckpt / .pt は安全のため使えません）`
       )
     }
     if (accepted.length === 0) return
@@ -691,7 +791,9 @@ export function ModelLibrary(props: ModelLibraryProps) {
     if (value === "mine" && mine.data) return String(mine.data.used)
     if (value === "favorites") {
       // 消えたモデルの id も残っていることがあるので、一覧にあるものだけ数える
-      const count = officialItems.filter((item) => item.isFavorite).length
+      const count =
+        officialItems.filter((item) => item.isFavorite).length +
+        favoriteUserModelIds.length
       return count > 0 ? String(count) : null
     }
     return null
@@ -815,10 +917,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
           <EmptyState
             icon={StarIcon}
             title={t`お気に入りはまだありません`}
-            description={t`公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。`}
+            description={t`モデルのサムネイルの右下の星を押すと、お気に入りに追加できます。ここからすぐ選べます。`}
           >
             <Button variant="outline" onClick={() => changeSection("official")}>
-              {t`公式モデルを見る`}
+              {t`モデルを見る`}
             </Button>
           </EmptyState>
         )
@@ -891,7 +993,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
   return (
     <div
       className={cn(
-        "relative flex h-full min-h-0 flex-col bg-background md:flex-row",
+        "relative flex h-full min-h-0 flex-col bg-background md:flex-row"
       )}
       onDragEnter={onDragEnter}
       onDragLeave={onDragLeave}
@@ -918,7 +1020,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
         aria-label={t`モデルライブラリ`}
         className={cn(
           "flex shrink-0 flex-col md:w-56 md:border-r",
-          "md:bg-muted/30",
+          "md:bg-muted/30"
         )}
       >
         <div className="hidden px-5 pt-5 pb-3 md:block">
@@ -939,7 +1041,7 @@ export function ModelLibrary(props: ModelLibraryProps) {
                   "flex shrink-0 items-center gap-2 rounded-full px-3.5 py-1.5 text-sm transition-colors md:gap-3 md:py-2",
                   isActive
                     ? "bg-primary/10 font-semibold text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
                 <Icon className="hidden size-4 md:block" />
@@ -968,228 +1070,269 @@ export function ModelLibrary(props: ModelLibraryProps) {
         )}
       </nav>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        {/* 上部の検索・操作 */}
-        <div
-          className={cn(
-            "space-y-3 border-b px-3 pt-1 pb-3 md:px-5 md:pt-4",
-            isDialog && "md:pr-14",
-          )}
-        >
-          <div className="flex items-center gap-2">
-            <div className="relative min-w-0 flex-1">
-              <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-4 text-muted-foreground" />
-              <input
-                type="search"
-                value={searchText}
-                onChange={(event) => setSearchText(event.target.value)}
-                placeholder={t`モデルを検索`}
-                className="h-10 w-full rounded-full border border-transparent bg-muted/70 pr-9 pl-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:bg-background"
-              />
-              {searchText && (
-                <button
-                  type="button"
-                  onClick={() => setSearchText("")}
-                  className="-translate-y-1/2 absolute top-1/2 right-2 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
-                  aria-label={t`検索をクリア`}
-                >
-                  <XIcon className="size-3.5" />
-                </button>
-              )}
-            </div>
-            <div className="hidden sm:block">{uploadButton}</div>
-            <Button
-              size="icon"
-              className="size-10 shrink-0 rounded-full sm:hidden"
-              aria-label={t`アップロード`}
-              onClick={openAddDialog}
-              data-testid="model-library-add-button"
-            >
-              <PlusIcon className="size-5" />
-            </Button>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="-mx-3 flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto px-3 md:mx-0 md:px-0">
-              <Chip
-                isActive={filters.kind === "LORA"}
-                onClick={() =>
-                  updateFilters({
-                    kind: filters.kind === "LORA" ? null : "LORA",
-                  })
-                }
-              >
-                LoRA
-              </Chip>
-              <Chip
-                isActive={filters.kind === "CHECKPOINT"}
-                onClick={() =>
-                  updateFilters({
-                    kind: filters.kind === "CHECKPOINT" ? null : "CHECKPOINT",
-                  })
-                }
-              >
-                {t`チェックポイント`}
-              </Chip>
-              <span className="mx-1 h-4 w-px shrink-0 bg-border" />
-              {section !== "community" && filters.kind !== "LORA" && (
-                <>
-                  <Chip
-                    isActive={filters.genre === null}
-                    onClick={() => updateFilters({ genre: null })}
+      <div className="flex min-h-0 min-w-0 flex-1">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {/* 上部の検索・操作 */}
+          <div
+            className={cn(
+              "space-y-3 border-b px-3 pt-1 pb-3 md:px-5 md:pt-4",
+              isDialog && "md:pr-14"
+            )}
+          >
+            <div className="flex items-center gap-2">
+              <div className="relative min-w-0 flex-1">
+                <SearchIcon className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3.5 size-4 text-muted-foreground" />
+                <input
+                  type="search"
+                  value={searchText}
+                  onChange={(event) => setSearchText(event.target.value)}
+                  placeholder={t`モデルを検索`}
+                  className="h-10 w-full rounded-full border border-transparent bg-muted/70 pr-9 pl-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:bg-background"
+                />
+                {searchText && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchText("")}
+                    className="-translate-y-1/2 absolute top-1/2 right-2 rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground"
+                    aria-label={t`検索をクリア`}
                   >
-                    {t`すべて`}
-                  </Chip>
-                  {genreOptions.map((genre) => (
-                    <Chip
-                      key={genre.value}
-                      isActive={filters.genre === genre.value}
-                      onClick={() =>
-                        updateFilters({
-                          genre:
-                            filters.genre === genre.value ? null : genre.value,
-                        })
-                      }
-                    >
-                      {genre.label}
-                    </Chip>
-                  ))}
-                  <span className="mx-1 h-4 w-px shrink-0 bg-border" />
-                </>
-              )}
-              {baseOptions.map((base) => (
+                    <XIcon className="size-3.5" />
+                  </button>
+                )}
+              </div>
+              <div className="hidden sm:block">{uploadButton}</div>
+              <Button
+                size="icon"
+                className="size-10 shrink-0 rounded-full sm:hidden"
+                aria-label={t`アップロード`}
+                onClick={openAddDialog}
+                data-testid="model-library-add-button"
+              >
+                <PlusIcon className="size-5" />
+              </Button>
+            </div>
+            <div className="flex items-center gap-1">
+              <ModelLibraryScrollRow>
                 <Chip
-                  key={base.value}
-                  isActive={filters.baseModel === base.value}
+                  isActive={filters.kind === "LORA"}
+                  title={kindDescriptions.LORA}
                   onClick={() =>
                     updateFilters({
-                      baseModel:
-                        filters.baseModel === base.value ? null : base.value,
+                      kind: filters.kind === "LORA" ? null : "LORA",
                     })
                   }
                 >
-                  {userModelOptionLabel(base.label, i18n)}
+                  <KindIcon kind="LORA" className="size-3.5" />
+                  LoRA
                 </Chip>
-              ))}
-              {section === "community" && (
-                <>
-                  <span className="mx-1 h-4 w-px shrink-0 bg-border" />
-                  <Chip
-                    isActive={filters.includeR18}
-                    onClick={() =>
-                      updateFilters({ includeR18: !filters.includeR18 })
-                    }
-                  >
-                    {t`R-18 も表示`}
-                  </Chip>
-                </>
-              )}
-            </div>
-          </div>
-          {props.toolbarExtra?.({ section, kind: filters.kind })}
-        </div>
-
-        <div
-          ref={scrollRef}
-          className={cn(
-            "@container min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5",
-          )}
-        >
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <div className="min-w-0">
-              <h2 className="font-semibold text-base">
-                {i18n._(currentSection.label)}
-              </h2>
-              <p className="truncate text-muted-foreground text-xs">
-                {i18n._(currentSection.description)}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5">
-              {section !== "recent" && (
-                <Select
-                  value={filters.sort}
-                  onValueChange={(value) =>
-                    updateFilters({ sort: value as ModelLibrarySort })
+                <Chip
+                  isActive={filters.kind === "CHECKPOINT"}
+                  title={kindDescriptions.CHECKPOINT}
+                  onClick={() =>
+                    updateFilters({
+                      kind: filters.kind === "CHECKPOINT" ? null : "CHECKPOINT",
+                    })
                   }
                 >
-                  <SelectTrigger
-                    className="h-8 w-auto shrink-0 gap-1 rounded-full border-none bg-transparent px-2.5 text-xs hover:bg-muted"
-                    aria-label={t`並び順`}
-                  >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent align="end">
-                    {sortOptions.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {i18n._(option.label)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-              <fieldset
-                className="flex shrink-0 items-center rounded-full border p-0.5"
-                aria-label={t`表示方法`}
-              >
-                {(
-                  [
-                    {
-                      value: "grid",
-                      label: t`グリッドで表示`,
-                      icon: LayoutGridIcon,
-                    },
-                    { value: "list", label: t`リストで表示`, icon: ListIcon },
-                  ] as const
-                ).map((option) => {
-                  const Icon = option.icon
-                  const isActive = viewMode === option.value
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      aria-pressed={isActive}
-                      aria-label={option.label}
-                      title={option.label}
-                      onClick={() => setViewMode(option.value)}
-                      className={cn(
-                        "flex size-7 items-center justify-center rounded-full transition-colors",
-                        isActive
-                          ? "bg-foreground text-background"
-                          : "text-muted-foreground hover:text-foreground",
-                      )}
+                  <KindIcon kind="CHECKPOINT" className="size-3.5" />
+                  {t`チェックポイント`}
+                </Chip>
+                <span className="mx-1 h-4 w-px shrink-0 bg-border" />
+                {section !== "community" && filters.kind !== "LORA" && (
+                  <>
+                    <Chip
+                      isActive={filters.genre === null}
+                      onClick={() => updateFilters({ genre: null })}
                     >
-                      <Icon className="size-3.5" />
-                    </button>
-                  )
-                })}
-              </fieldset>
+                      {t`すべて`}
+                    </Chip>
+                    {genreOptions.map((genre) => (
+                      <Chip
+                        key={genre.value}
+                        isActive={filters.genre === genre.value}
+                        onClick={() =>
+                          updateFilters({
+                            genre:
+                              filters.genre === genre.value
+                                ? null
+                                : genre.value,
+                          })
+                        }
+                      >
+                        {genre.label}
+                      </Chip>
+                    ))}
+                    <span className="mx-1 h-4 w-px shrink-0 bg-border" />
+                  </>
+                )}
+                {baseOptions.map((base) => (
+                  <Chip
+                    key={base.value}
+                    isActive={filters.baseModel === base.value}
+                    onClick={() =>
+                      updateFilters({
+                        baseModel:
+                          filters.baseModel === base.value ? null : base.value,
+                      })
+                    }
+                  >
+                    {userModelOptionLabel(base.label, i18n)}
+                  </Chip>
+                ))}
+                {section === "community" && (
+                  <>
+                    <span className="mx-1 h-4 w-px shrink-0 bg-border" />
+                    <Chip
+                      isActive={filters.includeR18}
+                      onClick={() =>
+                        updateFilters({ includeR18: !filters.includeR18 })
+                      }
+                    >
+                      {t`R-18 も表示`}
+                    </Chip>
+                  </>
+                )}
+              </ModelLibraryScrollRow>
+              <ModelLibraryKindHelp />
             </div>
+            {props.toolbarExtra?.({ section, kind: filters.kind })}
           </div>
-          {filters.kind !== "LORA" && (
-            // カードの「生成 約◯秒」は生成そのものの時間。混んでいるときの待ち時間は別にかかる
-            <p className="-mt-2 mb-3 flex items-start gap-1 text-muted-foreground text-xs">
-              <TimerIcon className="mt-px size-3.5 shrink-0" />
-              {t`生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります`}
-            </p>
-          )}
-          {section === "mine" && authContext.isLoggedIn && mine.data && (
-            <ModelLibraryUsageMeter
-              used={monthlyUsedOf(mine.data)}
-              limit={monthlyLimitOf(mine.data)}
-              resetsAt={mine.data.resetsAt}
-              planType={mine.data.planType}
-              linkTarget={linkTarget}
-              className="mb-5 max-w-md rounded-xl border bg-muted/30 px-4 py-3"
+
+          {props.onUse && selectedKeys.length > 0 && (
+            <ModelLibrarySelectedBar
+              keys={selectedKeys}
+              resolve={(key) => knownItems.get(key) ?? null}
+              viewerUserId={viewerUserId}
+              onRemoveLora={applyItem}
             />
           )}
-          {renderContent()}
-          {section === "community" && !props.onUse && items.length > 0 && (
-            <p className="pt-2 pb-6 text-center text-muted-foreground text-xs">
-              {t`気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます`}
-            </p>
-          )}
-        </div>
 
-        {props.footer}
+          <div
+            ref={scrollRef}
+            className={cn(
+              "@container min-h-0 flex-1 overflow-y-auto px-3 py-4 md:px-5"
+            )}
+          >
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="font-semibold text-base">
+                  {i18n._(currentSection.label)}
+                </h2>
+                <p className="truncate text-muted-foreground text-xs">
+                  {i18n._(currentSection.description)}
+                </p>
+                {filters.kind && (
+                  <p
+                    data-testid="model-library-kind-note"
+                    className="mt-1 flex items-start gap-1.5 text-muted-foreground text-xs leading-relaxed"
+                  >
+                    <KindIcon kind={filters.kind} className="mt-0.5 size-3.5" />
+                    <span>{kindDescriptions[filters.kind]}</span>
+                  </p>
+                )}
+              </div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {section !== "recent" && (
+                  <Select
+                    value={filters.sort}
+                    onValueChange={(value) =>
+                      updateFilters({ sort: value as ModelLibrarySort })
+                    }
+                  >
+                    <SelectTrigger
+                      className="h-8 w-auto shrink-0 gap-1 rounded-full border-none bg-transparent px-2.5 text-xs hover:bg-muted"
+                      aria-label={t`並び順`}
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent align="end">
+                      {sortOptions.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {i18n._(option.label)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+                <fieldset
+                  className="flex shrink-0 items-center rounded-full border p-0.5"
+                  aria-label={t`表示方法`}
+                >
+                  {(
+                    [
+                      {
+                        value: "grid",
+                        label: t`グリッドで表示`,
+                        icon: LayoutGridIcon,
+                      },
+                      { value: "list", label: t`リストで表示`, icon: ListIcon },
+                    ] as const
+                  ).map((option) => {
+                    const Icon = option.icon
+                    const isActive = viewMode === option.value
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={isActive}
+                        aria-label={option.label}
+                        title={option.label}
+                        onClick={() => setViewMode(option.value)}
+                        className={cn(
+                          "flex size-7 items-center justify-center rounded-full transition-colors",
+                          isActive
+                            ? "bg-foreground text-background"
+                            : "text-muted-foreground hover:text-foreground"
+                        )}
+                      >
+                        <Icon className="size-3.5" />
+                      </button>
+                    )
+                  })}
+                </fieldset>
+              </div>
+            </div>
+            {filters.kind !== "LORA" && (
+              // カードの「生成 約◯秒」は生成そのものの時間。混んでいるときの待ち時間は別にかかる
+              <p className="-mt-2 mb-3 flex items-start gap-1 text-muted-foreground text-xs">
+                <TimerIcon className="mt-px size-3.5 shrink-0" />
+                {t`生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります`}
+              </p>
+            )}
+            {section === "mine" && authContext.isLoggedIn && mine.data && (
+              <ModelLibraryUsageMeter
+                used={monthlyUsedOf(mine.data)}
+                limit={monthlyLimitOf(mine.data)}
+                resetsAt={mine.data.resetsAt}
+                planType={mine.data.planType}
+                linkTarget={linkTarget}
+                className="mb-5 max-w-md rounded-xl border bg-muted/30 px-4 py-3"
+              />
+            )}
+            {renderContent()}
+            {section === "community" && !props.onUse && items.length > 0 && (
+              <p className="pt-2 pb-6 text-center text-muted-foreground text-xs">
+                {t`気になるモデルは「…」から公開ページを開くと、サンプル画像や使い方を確認できます`}
+              </p>
+            )}
+          </div>
+
+          {props.footer}
+        </div>
+        {hasDetailPanel && (
+          <ModelLibraryDetailPanel
+            item={activePreview}
+            isSelected={
+              activePreview ? selectedKeys.includes(activePreview.key) : false
+            }
+            isUsable={
+              activePreview
+                ? props.isUsableWithCurrentModel?.(activePreview) ?? null
+                : null
+            }
+            onUse={props.onUse ? applyItem : undefined}
+          />
+        )}
       </div>
 
       {isDragging && (

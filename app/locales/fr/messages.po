@@ -3752,6 +3752,7 @@ msgstr "Mes offres"
 msgid "セミリアルの質感を出してみる"
 msgstr "Essayer un rendu semi-réaliste"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
 msgid "公開ページを開く"
 msgstr "Ouvrir la page publique"
@@ -6631,6 +6632,14 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "Erreurs anatomiques"
 
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "種類の違うモデルを選んでいるため、この LoRA は今のモデルでは効きません"
+msgstr "Ce LoRA ne fonctionnera pas avec le modèle actuel, car vous avez choisi un type de modèle différent."
+
+#: app/components/model-library/model-library.tsx
+msgid "星を付けたモデルです"
+msgstr "Modèles ajoutés aux favoris."
+
 #: app/components/guides/guide-parts.tsx
 msgid "基本"
 msgstr "Bases"
@@ -9223,6 +9232,10 @@ msgstr "Passer à Standard"
 msgid "料金プランの詳細はこちら"
 msgstr "Détails des offres tarifaires ici"
 
+#: app/components/model-library/model-library-scroll-row.tsx
+msgid "左へスクロール"
+msgstr "Faire défiler vers la gauche"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け済み"
 msgstr "Associé"
@@ -9615,6 +9628,7 @@ msgstr "Yeux rouges"
 msgid "自分の絵からスタンプを作れる"
 msgstr "Créez des stickers à partir de vos dessins"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 msgid "モデルの詳細"
 msgstr "Détails du modèle"
@@ -10449,6 +10463,10 @@ msgstr "En espérant toucher beaucoup de monde !"
 msgid "プロンプトだけ読み込む（これまでの参照生成）"
 msgstr "Charger uniquement le prompt (génération par référence comme auparavant)"
 
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "LoRA とチェックポイントの違い"
+msgstr "Différence entre LoRA et Checkpoint"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
 msgstr "Original (vérifié)"
@@ -10640,6 +10658,10 @@ msgstr "Abonnements mutuels uniquement"
 #: app/components/works-index/reading-works-page.tsx
 msgid "タグの絞り込みをやめる"
 msgstr "Effacer le filtre par tag"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "作例はまだ登録されていません"
+msgstr "Aucun exemple enregistré pour le moment."
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10972,6 +10994,10 @@ msgstr "Réessayer"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "チャットで問い合わせる"
 msgstr "Contacter via le chat"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "モデルを選ぶと、説明と作例がここに出ます"
+msgstr "Sélectionnez un modèle pour voir sa description et ses exemples ici."
 
 #. placeholder {0}: theme.worksCount
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
@@ -13346,6 +13372,10 @@ msgstr "Confirmer la modification"
 msgid "Aipictors で生成・投稿・アップロードした画像を動かします。動かしたい動きをプロンプトで指定できます。"
 msgstr "Animez des images générées, publiées ou importées sur Aipictors. Vous pouvez spécifier le mouvement souhaité à l'aide d'un prompt."
 
+#: app/components/model-library/model-library.tsx
+msgid "お気に入りを変更できませんでした。もう一度お試しください"
+msgstr "Échec de la mise à jour des favoris. Veuillez réessayer."
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アプリで購入したプランは、ストアで解約してください"
 msgstr "Annulez l'offre achetée dans l'application depuis le store."
@@ -13781,6 +13811,10 @@ msgstr "Ajoute les 5 anciens stickers par défaut à la liste des stickers."
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌の向き（下 − 上）"
 msgstr "Direction de la langue (bas - haut)"
+
+#: app/components/model-library/model-library.tsx
+msgid "モデルのサムネイルの右下の星を押すと、お気に入りに追加できます。ここからすぐ選べます。"
+msgstr "Appuyez sur l'étoile en bas à droite de la miniature d'un modèle pour l'ajouter à vos favoris. Vous pourrez le sélectionner rapidement à partir d'ici."
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "同じファイルが保存済みなので、すぐに使えます"
@@ -20073,6 +20107,10 @@ msgstr "Acceptée. Veuillez livrer avant la date limite"
 msgid "この期間の貢献度ランキングはまだありません。"
 msgstr "Aucun classement des contributions pour cette période pour le moment."
 
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "作例"
+msgstr "Exemples"
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容は「ハロウィン」をテーマにした「和気あいAI」イラスト/フォトを制作してください。"
 msgstr "Créez des illustrations ou photos IA sur le thème de « Halloween » pour l'événement « Wakiaiai »."
@@ -24854,6 +24892,7 @@ msgstr "Veuillez sélectionner un fichier vidéo"
 msgid "プロフィールに出す実績"
 msgstr "Succès affichés sur votre profil"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "使う"
 msgstr "Utiliser"
@@ -25339,6 +25378,11 @@ msgstr "Aucune notification"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "Les mots correspondant aux personnages, objets et arrière-plans placés s'affichent ici"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+#: app/components/model-library/model-library-selected-bar.tsx
+msgid "使用中"
+msgstr "En cours d'utilisation"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "クリエイターのプランからコインで作品を依頼。フリーかプレミアムのどちらか一方で払います（「プレミアムコインのみ」のプランもあります）。お断り・期限切れなら全額戻ります。"
@@ -26153,6 +26197,10 @@ msgstr "Vérification des images en cours"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "コイン"
 msgstr "Pièces"
+
+#: app/components/model-library/model-library-scroll-row.tsx
+msgid "右へスクロール"
+msgstr "Faire défiler vers la droite"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お支払いは完了しています。プランの反映に少し時間がかかっています。数分たっても反映されないときは、お問い合わせからご連絡ください。"
@@ -27859,8 +27907,8 @@ msgid "紙飛行機"
 msgstr "Avion en papier"
 
 #: app/components/model-library/model-library.tsx
-msgid "お気に入りに追加した公式モデルです"
-msgstr "Modèles officiels que vous avez ajoutés aux favoris"
+#~ msgid "お気に入りに追加した公式モデルです"
+#~ msgstr "Modèles officiels que vous avez ajoutés aux favoris"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
@@ -28011,7 +28059,9 @@ msgstr "Avec prompt"
 msgid "{0}件中 {firstNumber}〜{lastNumber}件"
 msgstr "{firstNumber}–{lastNumber} sur {0}"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
+#: app/components/model-library/model-library-kind-help.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/model-library/model-library.tsx
 msgid "チェックポイント"
@@ -29054,6 +29104,10 @@ msgstr "Aide à la gestion du site."
 msgctxt "server-error"
 msgid "この年齢区分の宣伝枠はコインで購入済みです。終わってから宣伝してください。"
 msgstr "Un emplacement promotionnel pour cette catégorie d'âge a déjà été acheté avec des pièces. Veuillez attendre qu'il se termine avant de promouvoir."
+
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "キャラ・画風・服などを足す、追加の小さなモデルです。土台のモデルに合わせて使います。"
+msgstr "Modèles supplémentaires de petite taille permettant d'ajouter des personnages, des styles artistiques ou des vêtements. À utiliser avec un modèle de base."
 
 #: app/components/auto-translated-text.tsx
 msgid "原文を表示"
@@ -37784,6 +37838,7 @@ msgctxt "server-error"
 msgid "認証メールの送信に失敗しました"
 msgstr "L'envoi de l'e-mail d'authentification a échoué."
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
 msgstr "Le temps de génération est une estimation par image (le temps d'attente n'est pas inclus)"
@@ -39320,6 +39375,7 @@ msgstr "{earnedYenText} ¥"
 msgid "押すと、あなたの実績ページが開きます"
 msgstr "Un appui ouvre votre page de succès"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -39572,6 +39628,7 @@ msgstr "Sujets populaires avec ce modèle"
 msgid "{0}アカウントの紐付けを解除しました"
 msgstr "Compte {0} dissocié"
 
+#: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "モデルを見る"
 msgstr "Voir le modèle"
@@ -39613,8 +39670,8 @@ msgid "プレミアムコインを使用"
 msgstr "Pièces premium utilisées"
 
 #: app/components/model-library/model-library.tsx
-msgid "公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
-msgstr "Ajoutez un modèle officiel aux favoris depuis le menu « ... » pour le sélectionner facilement d'ici."
+#~ msgid "公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
+#~ msgstr "Ajoutez un modèle officiel aux favoris depuis le menu « ... » pour le sélectionner facilement d'ici."
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
@@ -40547,6 +40604,11 @@ msgstr "La caméra d'un ordinateur a tendance à produire des images floues ; si
 msgid "返信済み・もう一度返信する"
 msgstr "Répondu. Répondre à nouveau"
 
+#. placeholder {0}: cost.seconds
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "生成 約{0}秒"
+msgstr "Génération env. {0} secondes"
+
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
 msgstr "Note enregistrée"
@@ -40598,6 +40660,10 @@ msgstr "Rechercher des chroniques"
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "順番待ち…"
 msgstr "File d'attente..."
+
+#: app/components/model-library/model-library-items.tsx
+msgid "{itemName}をお気に入りから外す"
+msgstr "Retirer {itemName} des favoris"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "有料リクエスト"
@@ -41388,7 +41454,9 @@ msgctxt "Privacy policy"
 msgid "プライバシーポリシー"
 msgstr "Politique de confidentialité"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
+#: app/components/model-library/model-library-selected-bar.tsx
 msgid "LoRA から外す"
 msgstr "Retirer des LoRA"
 
@@ -41954,6 +42022,10 @@ msgstr "Annuler la pause (conserver mon offre)"
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "作品を投稿してみる"
 msgstr "Publier une œuvre"
+
+#: app/components/model-library/model-library-items.tsx
+msgid "{itemName}をお気に入りに追加"
+msgstr "Ajouter {itemName} aux favoris"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
@@ -45156,6 +45228,7 @@ msgstr "Retirer le tag"
 #. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
 #. placeholder {0}: item.cost
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -48469,6 +48542,10 @@ msgctxt "Host this theme"
 msgid "お題を立てる"
 msgstr "Proposer ce thème"
 
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "絵柄の土台になるモデルです。まずこれを 1 つ選びます。"
+msgstr "Modèle servant de base au style artistique. Choisissez-en un en premier."
+
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
@@ -48623,6 +48700,10 @@ msgstr "OK"
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"
 msgstr "Collectionneur"
+
+#: app/components/model-library/model-library-selected-bar.tsx
+msgid "LoRA「{itemName}」を外す"
+msgstr "Retirer le LoRA « {itemName} »"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "音を消す"

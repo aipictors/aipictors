@@ -190,6 +190,34 @@ export const fetchUserModel = async (id: string): Promise<UserModel> => {
   return normalizeUserModel(data)
 }
 
+/**
+ * お気に入りのみんなのモデル（新しく入れた順）。ログイン必須
+ */
+export const fetchFavoriteUserModels = async (): Promise<{
+  ids: string[]
+  models: UserModel[]
+}> => {
+  const data = await request<{ ids?: string[]; models?: UserModel[] }>(
+    "/api/user-models/favorites",
+    { method: "GET", auth: "required" },
+  )
+  const models = (data?.models ?? []).map(normalizeUserModel)
+  return { ids: models.map((model) => model.id), models }
+}
+
+/**
+ * みんなのモデルをお気に入りに入れる / 外す。ログイン必須
+ */
+export const setUserModelFavorite = async (
+  id: string,
+  favorite: boolean,
+): Promise<void> => {
+  await request<{ id: string; isFavorite: boolean }>(
+    `/api/user-models/${encodeURIComponent(id)}/favorite`,
+    { method: "POST", auth: "required", body: JSON.stringify({ favorite }) },
+  )
+}
+
 export const fetchMyUserModels = async (): Promise<MyUserModelsResult> => {
   const data = await request<MyUserModelsResult>("/api/user-models/mine", {
     method: "GET",

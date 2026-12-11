@@ -3752,6 +3752,7 @@ msgstr "我的方案"
 msgid "セミリアルの質感を出してみる"
 msgstr "試試半寫實質感"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
 msgid "公開ページを開く"
 msgstr "開啟公開頁面"
@@ -6630,6 +6631,14 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "身體結構崩壞"
 
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "種類の違うモデルを選んでいるため、この LoRA は今のモデルでは効きません"
+msgstr "由於選擇了不同類型的模型，此 LoRA 不適用於當前模型"
+
+#: app/components/model-library/model-library.tsx
+msgid "星を付けたモデルです"
+msgstr "已加星號的模型"
+
 #: app/components/guides/guide-parts.tsx
 msgid "基本"
 msgstr "基礎"
@@ -9222,6 +9231,10 @@ msgstr "切換至 Standard"
 msgid "料金プランの詳細はこちら"
 msgstr "方案價格詳情請按這裡"
 
+#: app/components/model-library/model-library-scroll-row.tsx
+msgid "左へスクロール"
+msgstr "向左捲動"
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付け済み"
 msgstr "已綁定"
@@ -9614,6 +9627,7 @@ msgstr "紅眼"
 msgid "自分の絵からスタンプを作れる"
 msgstr "可以用自己的畫製作貼圖"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 msgid "モデルの詳細"
 msgstr "模型詳細資訊"
@@ -10448,6 +10462,10 @@ msgstr "希望能傳達給很多人！"
 msgid "プロンプトだけ読み込む（これまでの参照生成）"
 msgstr "僅載入提示詞（如同以往的參考生成）"
 
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "LoRA とチェックポイントの違い"
+msgstr "LoRA 與 Checkpoint 的區別"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "オリジナル（運営確認）"
 msgstr "原創（營運確認）"
@@ -10639,6 +10657,10 @@ msgstr "僅限互追"
 #: app/components/works-index/reading-works-page.tsx
 msgid "タグの絞り込みをやめる"
 msgstr "取消標籤篩選"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "作例はまだ登録されていません"
+msgstr "尚未登錄作例"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品を選択解除"
@@ -10971,6 +10993,10 @@ msgstr "重試"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "チャットで問い合わせる"
 msgstr "透過聊天聯繫"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "モデルを選ぶと、説明と作例がここに出ます"
+msgstr "選擇模型後，說明與作例會顯示於此"
 
 #. placeholder {0}: theme.worksCount
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
@@ -13345,6 +13371,10 @@ msgstr "變更方案"
 msgid "Aipictors で生成・投稿・アップロードした画像を動かします。動かしたい動きをプロンプトで指定できます。"
 msgstr "讓你在 Aipictors 生成、發布或上傳的圖片動起來。可以透過提示詞指定想要的動態效果。"
 
+#: app/components/model-library/model-library.tsx
+msgid "お気に入りを変更できませんでした。もう一度お試しください"
+msgstr "無法變更最愛。請再試一次"
+
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アプリで購入したプランは、ストアで解約してください"
 msgstr "在 App 內購買的方案，請到商店取消訂閱"
@@ -13780,6 +13810,10 @@ msgstr "將原有的 5 款貼圖加入貼圖列表。"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "舌の向き（下 − 上）"
 msgstr "舌頭方向（下－上）"
+
+#: app/components/model-library/model-library.tsx
+msgid "モデルのサムネイルの右下の星を押すと、お気に入りに追加できます。ここからすぐ選べます。"
+msgstr "按下模型縮圖右下角的星星即可將其加入最愛。之後可由此處快速選擇。"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "同じファイルが保存済みなので、すぐに使えます"
@@ -20071,6 +20105,10 @@ msgstr "已接受，請在交期前交件"
 msgid "この期間の貢献度ランキングはまだありません。"
 msgstr "此期間的貢獻度排行榜尚無資料。"
 
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "作例"
+msgstr "作例"
+
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容は「ハロウィン」をテーマにした「和気あいAI」イラスト/フォトを制作してください。"
 msgstr "徵件內容：請以「萬聖節」為主題，創作「Wakiaiai」的插畫／照片。"
@@ -24853,6 +24891,7 @@ msgstr "請選擇影片檔案"
 msgid "プロフィールに出す実績"
 msgstr "個人檔案中展示的成就"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "使う"
 msgstr "使用"
@@ -25338,6 +25377,11 @@ msgstr "沒有通知"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "已放置的人物、物品與背景詞彙將列於此處"
+
+#: app/components/model-library/model-library-detail-panel.tsx
+#: app/components/model-library/model-library-selected-bar.tsx
+msgid "使用中"
+msgstr "使用中"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "クリエイターのプランからコインで作品を依頼。フリーかプレミアムのどちらか一方で払います（「プレミアムコインのみ」のプランもあります）。お断り・期限切れなら全額戻ります。"
@@ -26152,6 +26196,10 @@ msgstr "圖片審核中"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "コイン"
 msgstr "金幣"
+
+#: app/components/model-library/model-library-scroll-row.tsx
+msgid "右へスクロール"
+msgstr "向右捲動"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "お支払いは完了しています。プランの反映に少し時間がかかっています。数分たっても反映されないときは、お問い合わせからご連絡ください。"
@@ -27858,8 +27906,8 @@ msgid "紙飛行機"
 msgstr "紙飛機"
 
 #: app/components/model-library/model-library.tsx
-msgid "お気に入りに追加した公式モデルです"
-msgstr "已加入最愛的官方模型"
+#~ msgid "お気に入りに追加した公式モデルです"
+#~ msgstr "已加入最愛的官方模型"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
@@ -28010,7 +28058,9 @@ msgstr "有提示詞"
 msgid "{0}件中 {firstNumber}〜{lastNumber}件"
 msgstr "第 {firstNumber}–{lastNumber} 件，共 {0} 件"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
+#: app/components/model-library/model-library-kind-help.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/model-library/model-library.tsx
 msgid "チェックポイント"
@@ -29053,6 +29103,10 @@ msgstr "協助網站營運。"
 msgctxt "server-error"
 msgid "この年齢区分の宣伝枠はコインで購入済みです。終わってから宣伝してください。"
 msgstr "該年齡區間的宣傳欄位已使用金幣購買。請於結束後再進行宣傳。"
+
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "キャラ・画風・服などを足す、追加の小さなモデルです。土台のモデルに合わせて使います。"
+msgstr "用來添加角色、畫風、服裝等的額外小型模型。需搭配基礎模型使用。"
 
 #: app/components/auto-translated-text.tsx
 msgid "原文を表示"
@@ -37783,6 +37837,7 @@ msgctxt "server-error"
 msgid "認証メールの送信に失敗しました"
 msgstr "驗證信件發送失敗"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
 msgid "生成時間は1枚の目安です（待ち人数による待ち時間は含みません）"
 msgstr "生成時間為單張的估計值（不包含排隊等候時間）"
@@ -39319,6 +39374,7 @@ msgstr "{earnedYenText} 日圓"
 msgid "押すと、あなたの実績ページが開きます"
 msgstr "點擊即可開啟你的成就頁面"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
@@ -39571,6 +39627,7 @@ msgstr "此模型常畫的題材"
 msgid "{0}アカウントの紐付けを解除しました"
 msgstr "已解除 {0} 帳號的綁定"
 
+#: app/components/model-library/model-library.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "モデルを見る"
 msgstr "查看模型"
@@ -39612,8 +39669,8 @@ msgid "プレミアムコインを使用"
 msgstr "使用進階金幣"
 
 #: app/components/model-library/model-library.tsx
-msgid "公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
-msgstr "從官方模型的「…」選單加入我的最愛後，就可以直接在這裡選擇。"
+#~ msgid "公式モデルの「…」メニューからお気に入りに追加すると、ここからすぐ選べます。"
+#~ msgstr "從官方模型的「…」選單加入我的最愛後，就可以直接在這裡選擇。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "「1回で4枚」とはどういうことですか？"
@@ -40546,6 +40603,11 @@ msgstr "電腦相機容易產生模糊影像，若您在電腦上操作，請改
 msgid "返信済み・もう一度返信する"
 msgstr "已回覆，再次回覆"
 
+#. placeholder {0}: cost.seconds
+#: app/components/model-library/model-library-detail-panel.tsx
+msgid "生成 約{0}秒"
+msgstr "生成約需 {0} 秒"
+
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存しました"
 msgstr "已儲存備忘錄"
@@ -40597,6 +40659,10 @@ msgstr "搜尋專欄標題"
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "順番待ち…"
 msgstr "等待中..."
+
+#: app/components/model-library/model-library-items.tsx
+msgid "{itemName}をお気に入りから外す"
+msgstr "將 {itemName} 移出最愛"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "有料リクエスト"
@@ -41387,7 +41453,9 @@ msgctxt "Privacy policy"
 msgid "プライバシーポリシー"
 msgstr "隱私權政策"
 
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-items.tsx
+#: app/components/model-library/model-library-selected-bar.tsx
 msgid "LoRA から外す"
 msgstr "從 LoRA 移除"
 
@@ -41953,6 +42021,10 @@ msgstr "取消暫停（保留我的方案）"
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "作品を投稿してみる"
 msgstr "試著發布作品"
+
+#: app/components/model-library/model-library-items.tsx
+msgid "{itemName}をお気に入りに追加"
+msgstr "將 {itemName} 加入最愛"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "続けた期間でランクが上がり、プロフィールの実績に並びます"
@@ -45155,6 +45227,7 @@ msgstr "移除標籤"
 #. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
 #. placeholder {0}: item.cost
+#: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -48468,6 +48541,10 @@ msgctxt "Host this theme"
 msgid "お題を立てる"
 msgstr "發起主題"
 
+#: app/components/model-library/model-library-kind-help.tsx
+msgid "絵柄の土台になるモデルです。まずこれを 1 つ選びます。"
+msgstr "作為畫風基礎的模型。請先選擇一個。"
+
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
@@ -48622,6 +48699,10 @@ msgstr "確定"
 #: app/components/gacha/gacha-achievements.ts
 msgid "コレクター"
 msgstr "收藏家"
+
+#: app/components/model-library/model-library-selected-bar.tsx
+msgid "LoRA「{itemName}」を外す"
+msgstr "移除 LoRA {itemName}"
 
 #: app/components/gacha/gacha-performance.tsx
 msgid "音を消す"
