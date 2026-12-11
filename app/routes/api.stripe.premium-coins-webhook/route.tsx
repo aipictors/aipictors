@@ -1,6 +1,7 @@
 import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 export async function action({ request, context }: ActionFunctionArgs) {
   if (request.method !== "POST") {
@@ -34,7 +35,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 
   try {
-    const response = await fetch(
+    const response = await fetchWithTimeout(
       `${apiBaseUrl}/webhooks/stripe/premium-coins`,
       {
         method: "POST",

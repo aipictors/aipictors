@@ -2,6 +2,7 @@ import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 export async function action({ request, context }: ActionFunctionArgs) {
   if (request.method !== "POST") {
@@ -13,7 +14,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
 
-  const graphqlEndpoint = getServerEnvValue(context, "VITE_GRAPHQL_ENDPOINT_REMIX")
+  const graphqlEndpoint = getServerEnvValue(
+    context,
+    "VITE_GRAPHQL_ENDPOINT_REMIX",
+  )
   if (!graphqlEndpoint) {
     return toJsonResponse(
       { error: "VITE_GRAPHQL_ENDPOINT_REMIX is not configured", data: null },
@@ -33,7 +37,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const apiBaseUrl =
     getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
     "https://backend.aipictors.com"
-  const internalToken = getServerEnvValue(context, "AIPICTORS_API_INTERNAL_TOKEN")
+  const internalToken = getServerEnvValue(
+    context,
+    "AIPICTORS_API_INTERNAL_TOKEN",
+  )
   const cfAccessClientId = getServerEnvValue(
     context,
     "AIPICTORS_API_CF_ACCESS_CLIENT_ID",
@@ -51,7 +58,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${apiBaseUrl}/internal/subscriptions/resume-current`,
       {
         method: "POST",
@@ -112,7 +119,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
   } catch (error) {
     return toJsonResponse(
       {
-        error: error instanceof Error ? error.message : "Failed to resume subscription",
+        error:
+          error instanceof Error
+            ? error.message
+            : "Failed to resume subscription",
         data: null,
       },
       502,

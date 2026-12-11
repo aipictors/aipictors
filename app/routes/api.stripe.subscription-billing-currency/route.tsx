@@ -4,6 +4,7 @@ import type {
 } from "@remix-run/cloudflare"
 import { toJsonResponse } from "~/lib/server/json-response.server"
 import { resolveViewerAndHeaders } from "~/lib/server/backend-api-auth.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 /**
  * 契約中の自動更新が請求される通貨（jpy か Adaptive Pricing の現地通貨）と、直近の支払いからの 1 円あたりの目安のレート
@@ -20,7 +21,7 @@ async function handleRequest(
   }
 
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${resolved.apiBaseUrl}/internal/subscriptions/billing-currency/${resolved.viewer.userId}`,
       {
         method: "GET",

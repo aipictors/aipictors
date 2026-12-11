@@ -5,6 +5,7 @@ import { getServerEnvValue } from "~/lib/server/env.server"
 import { parsePointsPackageId } from "~/lib/server/stripe-points.server"
 import { getCheckoutLocale } from "~/lib/server/checkout-locale.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const bodySchema = object({
   packageId: string(),
@@ -20,7 +21,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
 
-  const graphqlEndpoint = getServerEnvValue(context, "VITE_GRAPHQL_ENDPOINT_REMIX")
+  const graphqlEndpoint = getServerEnvValue(
+    context,
+    "VITE_GRAPHQL_ENDPOINT_REMIX",
+  )
   if (!graphqlEndpoint) {
     return toJsonResponse(
       { error: "VITE_GRAPHQL_ENDPOINT_REMIX is not configured", data: null },
@@ -50,7 +54,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const apiBaseUrl =
     getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
     "https://backend.aipictors.com"
-  const internalToken = getServerEnvValue(context, "AIPICTORS_API_INTERNAL_TOKEN")
+  const internalToken = getServerEnvValue(
+    context,
+    "AIPICTORS_API_INTERNAL_TOKEN",
+  )
   const cfAccessClientId = getServerEnvValue(
     context,
     "AIPICTORS_API_CF_ACCESS_CLIENT_ID",
@@ -77,25 +84,28 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const requestUrl = new URL(request.url)
   const appOrigin = `${requestUrl.protocol}//${requestUrl.host}`
 
-  const apiResponse = await fetch(`${apiBaseUrl}/stripe/checkout/points`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${internalToken}`,
-      "Content-Type": "application/json",
-      ...(cfAccessClientId && cfAccessClientSecret
-        ? {
-            "CF-Access-Client-Id": cfAccessClientId,
-            "CF-Access-Client-Secret": cfAccessClientSecret,
-          }
-        : {}),
+  const apiResponse = await fetchWithTimeout(
+    `${apiBaseUrl}/stripe/checkout/points`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${internalToken}`,
+        "Content-Type": "application/json",
+        ...(cfAccessClientId && cfAccessClientSecret
+          ? {
+              "CF-Access-Client-Id": cfAccessClientId,
+              "CF-Access-Client-Secret": cfAccessClientSecret,
+            }
+          : {}),
+      },
+      body: JSON.stringify({
+        userId: viewer.userId,
+        points,
+        origin: appOrigin,
+        locale: getCheckoutLocale(request),
+      }),
     },
-    body: JSON.stringify({
-      userId: viewer.userId,
-      points,
-      origin: appOrigin,
-      locale: getCheckoutLocale(request),
-    }),
-  })
+  )
 
   const apiJson = (await apiResponse.json()) as {
     error: string | null

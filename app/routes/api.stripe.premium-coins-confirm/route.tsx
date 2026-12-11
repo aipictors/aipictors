@@ -3,6 +3,7 @@ import { object, safeParse, string } from "valibot"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const bodySchema = object({
   sessionId: string(),
@@ -67,7 +68,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
     )
   }
 
-  const response = await fetch(
+  const response = await fetchWithTimeout(
     `${apiBaseUrl}/stripe/checkout/premium-coins/confirm`,
     {
       method: "POST",

@@ -2,6 +2,7 @@ import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { isRateLimited } from "~/lib/server/simple-rate-limit.server"
 
 /**
  * 画像からキャラの名前・見た目のタグを読む（生成画面の「3Dで構図」で、人形にキャラを付けるとき）
@@ -39,6 +40,18 @@ export async function action({ request, context }: ActionFunctionArgs) {
   })
   if (!viewer) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
+  }
+
+  // コンテナは起動に十数秒かかるので、1 人が連打できないようにする
+  if (
+    await isRateLimited({
+      name: "character-tags",
+      id: viewer.userId,
+      limit: 12,
+      windowSeconds: 60,
+    })
+  ) {
+    return toJsonResponse({ error: "Too many requests", data: null }, 429)
   }
 
   const body = (await request.json().catch(() => null)) as {

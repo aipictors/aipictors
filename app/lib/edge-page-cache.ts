@@ -97,6 +97,134 @@ const getSharedKv = (ctx: Ctx): KvNamespace | null => {
   return env?.PAGE_CACHE ?? null
 }
 
+/**
+ * 表示に関係しない計測用のクエリ。キャッシュのキーから外す（付くたびに別のページとして保存されないように）
+ */
+const TRACKING_PARAM =
+  /^(?:utm_[\w-]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|yclid|twclid|ttclid|igshid|mc_cid|mc_eid|_ga|_gl|ref_src|ref_url|srsltid)$/i
+
+/**
+ * ページの表示を変えるクエリの名前。これ以外のクエリが付いたものは保存しない
+ * （ランダムなクエリを付けて、保存領域とページの作り直しを増やされないように）
+ */
+const CACHEABLE_PARAMS = new Set([
+  "_data",
+  "_routes",
+  "index",
+  "page",
+  "q",
+  "sort",
+  "tab",
+  "workType",
+  "type",
+  "status",
+  "rating",
+  "ratings",
+  "tag",
+  "tags",
+  "view",
+  "timeRange",
+  "orderBy",
+  "offset",
+  "limit",
+  "isPromptPublic",
+  "isPagination",
+  "hasPrompt",
+  "family",
+  "period",
+  "perPage",
+  "date",
+  "from",
+  "to",
+  "sortType",
+  "sensitive",
+  "WorkOrderby",
+  "worksOrderDeskAsc",
+  "kind",
+  "mode",
+  "style",
+  "model",
+  "ranking",
+  "week",
+  "weekStart",
+  "weekStartDate",
+  "month",
+  "day",
+  "days",
+  "year",
+  "season",
+  "letter",
+  "category",
+  "age",
+  "age_limit",
+  "created",
+  "creator",
+  "country",
+  "isAnimation",
+  "isFanbox",
+  "isOneWorkPerUser",
+  "hasEmbedding",
+  "hasWorks",
+  "followTagPage",
+  "followUserPage",
+  "follows",
+  "mutual",
+  "media",
+  "maxPrice",
+  "maxDays",
+  "lora",
+  "userModel",
+  "styleModel",
+  "title",
+  "name",
+  "order",
+  "prompt",
+  "prompts",
+  "negativeprompts",
+  "theme",
+  "section",
+  "scope",
+  "role",
+  "new",
+  "newPage",
+  "p",
+  "r18",
+  "reader",
+  "user",
+  "userId",
+  "work",
+  "workId",
+  "id",
+  "state",
+  "event",
+  "result",
+  "format",
+  "highlight",
+  "base",
+  "aspect",
+  "quality",
+  "related",
+  "hashtags",
+  "active",
+  "bonus",
+  "locale",
+])
+
+/** 計測用のクエリを外した URL（元の URL は変えない） */
+export const stripTrackingParams = (url: URL): URL => {
+  const stripped = new URL(url.toString())
+  for (const name of [...stripped.searchParams.keys()]) {
+    if (TRACKING_PARAM.test(name)) stripped.searchParams.delete(name)
+  }
+  return stripped
+}
+
+/** 知らないクエリが付いていないか（計測用のクエリは除く） */
+export const hasOnlyKnownParams = (url: URL): boolean =>
+  [...stripTrackingParams(url).searchParams.keys()].every((name) =>
+    CACHEABLE_PARAMS.has(name),
+  )
+
 /** キャッシュしないパス */
 const EXCLUDED_PATH = new RegExp(
   String.raw`^\/(?:${PREFIXED_LOCALE_PATTERN}\/)?(?:api|admin|settings|my|new|auth|login|logout|support|__|resource|sitemap|sitemaps|feed|rss|generation\/feed)(?:\/|$|\.)`,
@@ -255,6 +383,7 @@ export const createEdgePageCache = (version: string) => {
     ) {
       return false
     }
+    if (!hasOnlyKnownParams(url)) return false
     if (isSharedWorkData(url)) return true
     // 画像やファイル（拡張子つき）は対象外
     if (/\.[a-z0-9]{2,5}$/i.test(url.pathname)) return false
@@ -268,7 +397,7 @@ export const createEdgePageCache = (version: string) => {
   }
 
   const toCacheKey = (request: Request, url: URL) => {
-    const key = new URL(url.toString())
+    const key = stripTrackingParams(url)
     key.hostname = "www.aipictors.com"
     key.protocol = "https:"
     // 端末の種類で描画する一覧が違う（app/utils/layout-hint.ts）

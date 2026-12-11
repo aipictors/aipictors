@@ -1,22 +1,31 @@
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/cloudflare"
+import type {
+  ActionFunctionArgs,
+  LoaderFunctionArgs,
+} from "@remix-run/cloudflare"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { getCheckoutLocale } from "~/lib/server/checkout-locale.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
 import { resolveViewerAndHeaders } from "~/lib/server/backend-api-auth.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
-async function handleRequest(request: Request, context: ActionFunctionArgs["context"]) {
+async function handleRequest(
+  request: Request,
+  context: ActionFunctionArgs["context"],
+) {
   const resolved = await resolveViewerAndHeaders(request, context)
   if ("error" in resolved) {
     return resolved.error
   }
 
-  const input = (await request.json().catch(() => ({}))) as { locale?: unknown } | null
+  const input = (await request.json().catch(() => ({}))) as {
+    locale?: unknown
+  } | null
   const locale = getCheckoutLocale(request, input?.locale)
 
   // 契約中のカードを変更する Stripe のページ（カード変更・請求履歴のみ）を開く URL をもらう
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${resolved.apiBaseUrl}/internal/subscriptions/billing-portal/${resolved.viewer.userId}`,
       {
         method: "POST",
@@ -39,7 +48,10 @@ async function handleRequest(request: Request, context: ActionFunctionArgs["cont
 
     if (!apiResponse.ok || apiJson?.error || !apiJson?.data?.url) {
       return toJsonResponse(
-        { error: apiJson?.error ?? "お支払い方法の変更画面を開けませんでした", data: null },
+        {
+          error: apiJson?.error ?? "お支払い方法の変更画面を開けませんでした",
+          data: null,
+        },
         apiResponse.status === 404 ? 404 : 502,
       )
     }

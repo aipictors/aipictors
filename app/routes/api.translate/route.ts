@@ -12,10 +12,18 @@ import {
   getInternalHeaders,
 } from "~/lib/server/coins-api.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import {
+  getClientIp,
+  isRateLimited,
+} from "~/lib/server/simple-rate-limit.server"
 
 /** 1 回に送れる文の数と、1 つの文の長さ（aipictors-api と同じ） */
 const MAX_TEXTS = 50
 const MAX_TEXT_LENGTH = 3000
+/** 1 回の合計の長さ（翻訳は 1 日の回数に上限がある外部サービスを使うので、まとめて大量に送らせない） */
+const MAX_TOTAL_LENGTH = 30_000
+/** 同じ IP から 1 分に送れる回数 */
+const MAX_REQUESTS_PER_MINUTE = 40
 
 export async function action({
   request,
@@ -23,6 +31,21 @@ export async function action({
 }: ActionFunctionArgs): Promise<Response> {
   if (request.method !== "POST") {
     return toJsonResponse({ error: "Method not allowed", data: null }, 405)
+  }
+  // 未ログインの人も自動翻訳を使うので、ログインは求めず回数で止める
+  if (
+    await isRateLimited({
+      name: "translate",
+      id: getClientIp(request),
+      limit: MAX_REQUESTS_PER_MINUTE,
+      windowSeconds: 60,
+    })
+  ) {
+    return toJsonResponse({ error: "Too many requests", data: null }, 429)
+  }
+  const contentLength = Number(request.headers.get("content-length") ?? "0")
+  if (contentLength > MAX_TOTAL_LENGTH * 4) {
+    return toJsonResponse({ error: "Payload too large", data: null }, 413)
   }
   const body = (await request.json().catch(() => null)) as {
     texts?: unknown
@@ -44,6 +67,13 @@ export async function action({
     return toJsonResponse({ error: "invalid texts", data: null }, 400)
   }
 
+  if (
+    (texts as string[]).reduce((sum, text) => sum + text.length, 0) >
+    MAX_TOTAL_LENGTH
+  ) {
+    return toJsonResponse({ error: "invalid texts", data: null }, 400)
+  }
+
   try {
     const response = await fetch(
       `${getApiBaseUrl(context)}/internal/translations/translate`,
@@ -51,6 +81,7 @@ export async function action({
         method: "POST",
         headers: getInternalHeaders(context),
         body: JSON.stringify({ texts, target }),
+        signal: AbortSignal.timeout(25_000),
       },
     )
     return new Response(await response.text(), {

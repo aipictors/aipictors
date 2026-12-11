@@ -20,6 +20,8 @@ const delayFor = (attempt: number) => 500 * 2 ** attempt + Math.random() * 500
  */
 export const retryQueryLink = new ApolloLink((operation, forward) => {
   if (!isQuery(operation.query)) return forward(operation)
+  // サーバーの描画では再試行を重ねない（描画側にも 1 回のやり直しがあり、重なると待ち時間が長くなる）
+  if (typeof window === "undefined") return forward(operation)
 
   return new Observable<FetchResult>((observer) => {
     let subscription: { unsubscribe(): void } | null = null

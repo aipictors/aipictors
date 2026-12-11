@@ -3,6 +3,7 @@ import { literal, object, safeParse, string, union } from "valibot"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const bodySchema = object({
   passType: union([literal("LITE"), literal("STANDARD"), literal("PREMIUM")]),
@@ -84,7 +85,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${apiBaseUrl}/internal/subscriptions/change-plan-preview`,
       {
         method: "POST",

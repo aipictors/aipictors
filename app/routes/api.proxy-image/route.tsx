@@ -24,9 +24,20 @@ export async function loader({ request }: LoaderFunctionArgs) {
     return new Response("Forbidden host", { status: 403 })
   }
 
-  const upstream = await fetch(targetUrl.toString())
+  const upstream = await fetch(targetUrl.toString(), {
+    redirect: "manual",
+    signal: AbortSignal.timeout(15_000),
+  }).catch(() => null)
+  if (!upstream) {
+    return new Response("Upstream error", { status: 504 })
+  }
   if (!upstream.ok) {
     return new Response("Upstream error", { status: upstream.status })
+  }
+  const declared = Number(upstream.headers.get("content-length") ?? "")
+  if (Number.isFinite(declared) && declared > 30 * 1024 * 1024) {
+    await upstream.body?.cancel().catch(() => {})
+    return new Response("Too large", { status: 413 })
   }
 
   const headers = new Headers()

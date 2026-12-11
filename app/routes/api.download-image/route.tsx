@@ -1,4 +1,8 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
+import {
+  fetchImageBytes,
+  ImageFetchError,
+} from "~/lib/server/safe-image-fetch.server"
 
 function looksLikePng(bytes: Uint8Array) {
   return (
@@ -47,20 +51,6 @@ function sniffImageContentType(
   return null
 }
 
-function isAllowedHost(hostname: string) {
-  const lower = hostname.toLowerCase()
-
-  if (lower === "aipictors.com" || lower.endsWith(".aipictors.com")) {
-    return true
-  }
-
-  if (lower === "r2.dev" || lower.endsWith(".r2.dev")) {
-    return true
-  }
-
-  return false
-}
-
 export async function loader({ request }: LoaderFunctionArgs) {
   const requestUrl = new URL(request.url)
   const rawUrl = requestUrl.searchParams.get("url")
@@ -77,27 +67,17 @@ export async function loader({ request }: LoaderFunctionArgs) {
     return new Response("Invalid url", { status: 400 })
   }
 
-  if (target.protocol !== "https:" && target.protocol !== "http:") {
-    return new Response("Invalid protocol", { status: 400 })
-  }
-
-  if (!isAllowedHost(target.hostname)) {
-    return new Response("Host not allowed", { status: 403 })
-  }
-
-  const upstream = await fetch(target.toString(), {
-    headers: {
-      Accept: "image/*,*/*;q=0.8",
-      "Accept-Encoding": "identity",
-    },
-  })
-
-  if (!upstream.ok) {
+  let fetched: Awaited<ReturnType<typeof fetchImageBytes>>
+  try {
+    fetched = await fetchImageBytes(target)
+  } catch (error) {
+    if (error instanceof ImageFetchError) {
+      return new Response(error.message, { status: error.status })
+    }
     return new Response("Failed to fetch upstream", { status: 502 })
   }
 
-  const upstreamBuffer = await upstream.arrayBuffer()
-  const bytes = new Uint8Array(upstreamBuffer)
+  const bytes = fetched.bytes
   const sniffed = sniffImageContentType(bytes)
 
   if (!sniffed) {
@@ -107,7 +87,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   const headers = new Headers()
   headers.set("X-Aipictors-Download-Proxy", "1")
 
-  const upstreamContentType = upstream.headers.get("content-type")
+  const upstreamContentType = fetched.contentType
   if (upstreamContentType) {
     headers.set("X-Aipictors-Upstream-Content-Type", upstreamContentType)
   }
@@ -133,12 +113,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
     `attachment; filename*=UTF-8''${encodeURIComponent(safe)}`,
   )
 
-  return new Response(upstreamBuffer, {
+  return new Response(bytes, {
     status: 200,
     headers,
   })
 }
 
-export default function Route () {
+export default function Route() {
   return null
 }

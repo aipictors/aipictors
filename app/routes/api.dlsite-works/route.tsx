@@ -1,4 +1,5 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 import { toDlsiteWorks } from "~/utils/dlsite-affiliate"
 
 const RANKING_URL = "https://www.dlsite.com/aix/api/=/ranking.json"
@@ -16,9 +17,11 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
   let works: ReturnType<typeof toDlsiteWorks> = []
   try {
-    const response = await fetch(RANKING_URL, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; Aipictors)" },
-    })
+    const response = await fetchWithTimeout(
+      RANKING_URL,
+      { headers: { "User-Agent": "Mozilla/5.0 (compatible; Aipictors)" } },
+      5_000,
+    )
     if (response.ok) works = toDlsiteWorks(await response.json())
   } catch {
     // 取れなければ画像なしの枠になるだけ
@@ -30,7 +33,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
       "Cache-Control": `public, max-age=${works.length > 0 ? CACHE_SECONDS : 60}`,
     },
   })
-  if (cache && works.length > 0) {
+  // 取れなかったときも短く覚える（DLsite が落ちている間、毎回待たない）
+  if (cache) {
     await cache.put(cacheKey, body.clone()).catch(() => {})
   }
   return body

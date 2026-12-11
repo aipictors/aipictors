@@ -1,5 +1,13 @@
 import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { zipSync } from "fflate"
+import {
+  fetchImageBytes,
+  ImageFetchError,
+} from "~/lib/server/safe-image-fetch.server"
+import { requireViewer } from "~/lib/server/viewer-api-route.server"
+
+const MAX_URLS = 20
+const MAX_TOTAL_BYTES = 60 * 1024 * 1024
 
 function pad2(n: number) {
   return String(n).padStart(2, "0")
@@ -16,20 +24,6 @@ function formatTimestamp(date: Date) {
   )
 }
 
-function isAllowedHost(hostname: string) {
-  const lower = hostname.toLowerCase()
-
-  if (lower === "aipictors.com" || lower.endsWith(".aipictors.com")) {
-    return true
-  }
-
-  if (lower === "r2.dev" || lower.endsWith(".r2.dev")) {
-    return true
-  }
-
-  return false
-}
-
 function getExtFromContentType(contentType: string): "png" | "jpg" | "webp" {
   const lower = contentType.toLowerCase()
   if (lower.includes("image/webp")) return "webp"
@@ -42,7 +36,13 @@ type Payload = {
   name?: string
 }
 
-export async function action({ request }: ActionFunctionArgs) {
+export async function action({ request, context }: ActionFunctionArgs) {
+  // 画面からは呼んでいない（ZIP はブラウザ内で作る）。ログインした人だけ使える
+  const viewer = await requireViewer(request, context)
+  if (viewer instanceof Response) {
+    return viewer
+  }
+
   const form = await request.formData()
   const raw = form.get("payload")
 
@@ -62,11 +62,12 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 
   // Basic limits to avoid abuse.
-  if (payload.urls.length > 50) {
+  if (payload.urls.length > MAX_URLS) {
     return new Response("Too many urls", { status: 400 })
   }
 
   const entries: Record<string, Uint8Array> = {}
+  let totalBytes = 0
 
   for (let index = 0; index < payload.urls.length; index++) {
     const rawUrl = payload.urls[index]
@@ -78,27 +79,17 @@ export async function action({ request }: ActionFunctionArgs) {
       return new Response("Invalid url", { status: 400 })
     }
 
-    if (url.protocol !== "https:" && url.protocol !== "http:") {
-      return new Response("Invalid protocol", { status: 400 })
-    }
-
-    if (!isAllowedHost(url.hostname)) {
-      return new Response("Host not allowed", { status: 403 })
-    }
-
-    const upstream = await fetch(url.toString(), {
-      headers: {
-        Accept: "image/*,*/*;q=0.8",
-        "Accept-Encoding": "identity",
-      },
-    })
-
-    if (!upstream.ok) {
+    let fetched: Awaited<ReturnType<typeof fetchImageBytes>>
+    try {
+      fetched = await fetchImageBytes(url, MAX_TOTAL_BYTES - totalBytes)
+    } catch (error) {
+      if (error instanceof ImageFetchError) {
+        return new Response(error.message, { status: error.status })
+      }
       return new Response("Failed to fetch upstream", { status: 502 })
     }
-
-    const buffer = await upstream.arrayBuffer()
-    const contentType = upstream.headers.get("content-type") ?? ""
+    totalBytes += fetched.bytes.byteLength
+    const contentType = fetched.contentType
 
     const ext = getExtFromContentType(contentType)
     const base =
@@ -109,10 +100,10 @@ export async function action({ request }: ActionFunctionArgs) {
     // Ensure unique names.
     const unique = entries[fileName] ? `${index + 1}_${fileName}` : fileName
 
-    entries[unique] = new Uint8Array(buffer)
+    entries[unique] = fetched.bytes
   }
 
-  const zipData = zipSync(entries, {})
+  const zipData = zipSync(entries, { level: 0 })
   // fflate's typings may use ArrayBufferLike; copy into a standard Uint8Array (ArrayBuffer-backed)
   const safeZipData = new Uint8Array(zipData)
 
@@ -131,6 +122,6 @@ export async function action({ request }: ActionFunctionArgs) {
   })
 }
 
-export default function Route () {
+export default function Route() {
   return null
 }

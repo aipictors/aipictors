@@ -255,7 +255,9 @@ export async function withEdgeCache(
     return create()
   }
   // 中身の形を変えたら版を上げる（古い形のキャッシュを使わないように）
+  // クエリは見ない（?x=ランダム で別のキャッシュを作らせない）
   const keyUrl = new URL(request.url)
+  keyUrl.search = ""
   keyUrl.searchParams.set("__v", SITEMAP_CACHE_VERSION)
   const cacheKey = new Request(keyUrl.toString(), {
     method: "GET",

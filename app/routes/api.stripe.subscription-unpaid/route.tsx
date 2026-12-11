@@ -1,17 +1,24 @@
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/cloudflare"
+import type {
+  ActionFunctionArgs,
+  LoaderFunctionArgs,
+} from "@remix-run/cloudflare"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
 import { resolveViewerAndHeaders } from "~/lib/server/backend-api-auth.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
-async function handleRequest(request: Request, context: LoaderFunctionArgs["context"] | ActionFunctionArgs["context"]) {
+async function handleRequest(
+  request: Request,
+  context: LoaderFunctionArgs["context"] | ActionFunctionArgs["context"],
+) {
   const resolved = await resolveViewerAndHeaders(request, context)
   if ("error" in resolved) {
     return resolved.error
   }
 
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${resolved.apiBaseUrl}/internal/subscriptions/unpaid/${resolved.viewer.userId}`,
       {
         method: "GET",
@@ -44,7 +51,10 @@ async function handleRequest(request: Request, context: LoaderFunctionArgs["cont
         responseText && !responseText.trim().startsWith("<")
           ? responseText
           : "Failed to fetch unpaid subscription"
-      return toJsonResponse({ error: apiJson?.error ?? fallbackError, data: null }, 502)
+      return toJsonResponse(
+        { error: apiJson?.error ?? fallbackError, data: null },
+        502,
+      )
     }
 
     return toJsonResponse(

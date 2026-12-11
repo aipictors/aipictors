@@ -15,6 +15,22 @@ type CacheContext = ExecutionContext & {
   cache?: { purge(options: { tags: string[] }): Promise<unknown> }
 }
 
+const PURGE_TAGS_PER_CALL = 100
+
+/** 長さや先頭の一致が応答時間に出ないように、ハッシュにして比べる */
+const isSameSecret = async (a: string, b: string): Promise<boolean> => {
+  const encoder = new TextEncoder()
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest("SHA-256", encoder.encode(a)),
+    crypto.subtle.digest("SHA-256", encoder.encode(b)),
+  ])
+  const x = new Uint8Array(hashA)
+  const y = new Uint8Array(hashB)
+  let diff = 0
+  for (let index = 0; index < x.length; index++) diff |= x[index] ^ y[index]
+  return diff === 0
+}
+
 /**
  * 作品の編集・削除のあと、その作品ページのキャッシュを消す（API の Worker から呼ぶ）
  */
@@ -25,13 +41,29 @@ const purgeWorkPages = async (
 ) => {
   if (
     !env.INTERNAL_PURGE_TOKEN ||
-    request.headers.get("authorization") !==
-      `Bearer ${env.INTERNAL_PURGE_TOKEN}`
+    !(await isSameSecret(
+      request.headers.get("authorization") ?? "",
+      `Bearer ${env.INTERNAL_PURGE_TOKEN}`,
+    ))
   ) {
     return new Response("Forbidden", { status: 403 })
   }
-  const { workIds } = (await request.json()) as { workIds: number[] }
-  await ctx.cache?.purge({ tags: workIds.map((id) => `work-${Number(id)}`) })
+  const body = (await request.json().catch(() => null)) as {
+    workIds?: unknown
+  } | null
+  if (!body || !Array.isArray(body.workIds)) {
+    return new Response("Bad Request", { status: 400 })
+  }
+  const tags = body.workIds
+    .map((id) => Number(id))
+    .filter((id) => Number.isSafeInteger(id) && id > 0)
+    .map((id) => `work-${id}`)
+  // purge は 1 回 100 タグまで
+  for (let index = 0; index < tags.length; index += PURGE_TAGS_PER_CALL) {
+    await ctx.cache?.purge({
+      tags: tags.slice(index, index + PURGE_TAGS_PER_CALL),
+    })
+  }
   return new Response(null, { status: 204 })
 }
 
@@ -80,7 +112,8 @@ const answerWithoutApp = (request: Request): Response | null => {
 }
 
 /** 作品ページのメイン画像の縮小版（app/utils/resized-image-url.ts の SAME_ORIGIN_VARIANT_PREFIX） */
-const SAME_ORIGIN_VARIANT_PATH = /^\/v2\/(?:96|240|480|640|800|1280|1920|2560)\/[\w.-]+$/
+const SAME_ORIGIN_VARIANT_PATH =
+  /^\/v2\/(?:96|240|480|640|800|1280|1920|2560)\/[\w.-]+$/
 
 /**
  * 作品ページのメイン画像（LCP）の縮小版を、ページと同じドメインで返す（/v2/<幅>/<キー>）。
@@ -96,9 +129,12 @@ const serveSameOriginVariant = async (
   if (url.search !== "" || !SAME_ORIGIN_VARIANT_PATH.test(url.pathname)) {
     return null
   }
-  const upstream = await fetch(`https://variants.aipictors.com${url.pathname}`, {
-    method: request.method,
-  })
+  const upstream = await fetch(
+    `https://variants.aipictors.com${url.pathname}`,
+    {
+      method: request.method,
+    },
+  )
   const isOk = upstream.status === 200
   if (!isOk) await upstream.body?.cancel()
   const cacheControl = isOk
@@ -127,12 +163,30 @@ const FIREBASE_AUTH_ORIGIN = "https://kwkjsui8ghyt93ai5feb.firebaseapp.com"
  * firebaseapp.com のままだと別サイト扱いになり、iPhone の Safari・Chrome などは保存領域を切り離すため
  * 「missing initial state」でログインできなかった。authDomain をこのサイトにして同じドメインで動かす
  */
+const FIREBASE_AUTH_FORWARD_HEADERS = [
+  "accept",
+  "accept-language",
+  "content-type",
+  "user-agent",
+]
+
 const proxyFirebaseAuth = (request: Request): Promise<Response> | null => {
   const url = new URL(request.url)
   if (!url.pathname.startsWith("/__/auth/")) return null
-  return fetch(
-    new Request(`${FIREBASE_AUTH_ORIGIN}${url.pathname}${url.search}`, request),
-  )
+  // Cookie・Authorization などはそのまま渡さない（firebaseapp.com に読ませない）
+  const headers = new Headers()
+  for (const name of FIREBASE_AUTH_FORWARD_HEADERS) {
+    const value = request.headers.get(name)
+    if (value !== null) headers.set(name, value)
+  }
+  const hasBody = request.method !== "GET" && request.method !== "HEAD"
+  return fetch(`${FIREBASE_AUTH_ORIGIN}${url.pathname}${url.search}`, {
+    method: request.method,
+    headers,
+    body: hasBody ? request.body : undefined,
+    redirect: "manual",
+    signal: AbortSignal.timeout(25_000),
+  })
 }
 
 export default {

@@ -14,16 +14,20 @@ import {
 } from "~/lib/server/premium-coins.server"
 import { getCheckoutLocale } from "~/lib/server/checkout-locale.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const postStripeForm = async (secretKey: string, params: URLSearchParams) => {
-  const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${secretKey}`,
-      "Content-Type": "application/x-www-form-urlencoded",
+  const response = await fetchWithTimeout(
+    "https://api.stripe.com/v1/checkout/sessions",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${secretKey}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: params,
     },
-    body: params,
-  })
+  )
 
   return response.json()
 }
@@ -305,7 +309,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
     )
   }
 
-  const apiResponse = await fetch(
+  const apiResponse = await fetchWithTimeout(
     `${apiBaseUrl}/stripe/checkout/premium-coins`,
     {
       method: "POST",

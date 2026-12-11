@@ -1,8 +1,12 @@
 import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { getCheckoutLocale } from "~/lib/server/checkout-locale.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
-import { getApiBaseUrl, getInternalHeaders } from "~/lib/server/coins-api.server"
+import {
+  getApiBaseUrl,
+  getInternalHeaders,
+} from "~/lib/server/coins-api.server"
 import { requireViewer } from "~/lib/server/viewer-api-route.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const PASS_TYPES = ["LITE", "STANDARD", "PREMIUM"] as const
 
@@ -30,7 +34,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const passType = PASS_TYPES.find((type) => type === input.passType)
   const isTrial = input.trial === true
   const isValid = isTrial
-    ? passType === "LITE" && (input.interval === "month" || input.interval === undefined)
+    ? passType === "LITE" &&
+      (input.interval === "month" || input.interval === undefined)
     : input.interval === "year" || input.interval === "month"
   if (!passType || !isValid) {
     return toJsonResponse({ error: "Invalid request body", data: null }, 400)
@@ -60,15 +65,28 @@ export async function action({ request, context }: ActionFunctionArgs) {
   const origin = `${requestUrl.protocol}//${requestUrl.host}`
   // 英語のページから来た人には、Stripe の決済画面も英語で出す
   const locale = getCheckoutLocale(request, input.locale)
-  const apiResponse = await fetch(
+  const apiResponse = await fetchWithTimeout(
     `${getApiBaseUrl(context)}/stripe/checkout/subscription`,
     {
       method: "POST",
       headers: getInternalHeaders(context),
       body: JSON.stringify(
         isTrial
-          ? { userId: viewer.userId, passType, interval: "month", trial: true, origin, locale }
-          : { userId: viewer.userId, passType, interval: input.interval, origin, locale },
+          ? {
+              userId: viewer.userId,
+              passType,
+              interval: "month",
+              trial: true,
+              origin,
+              locale,
+            }
+          : {
+              userId: viewer.userId,
+              passType,
+              interval: input.interval,
+              origin,
+              locale,
+            },
       ),
     },
   )

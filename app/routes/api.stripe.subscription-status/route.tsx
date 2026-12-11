@@ -6,6 +6,7 @@ import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
 import { resolveViewerAndHeaders } from "~/lib/server/backend-api-auth.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const toSeconds = (value: number | string | null | undefined) => {
   const seconds = Number(value)
@@ -24,7 +25,7 @@ async function handleRequest(
   }
 
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${resolved.apiBaseUrl}/internal/subscriptions/current/${resolved.viewer.userId}`,
       {
         method: "GET",

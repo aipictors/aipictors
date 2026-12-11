@@ -1,3 +1,5 @@
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
+
 const viewerIdQuery = `query VerifyViewer { viewer { id isModerator currentPass { type } user { id mailAddress } } }`
 
 export type VerifiedViewer = {
@@ -64,7 +66,7 @@ const fetchVerifiedViewer = async (props: {
     headers["wp-user-id"] = props.wpUserId
   }
 
-  const response = await fetch(props.graphqlEndpoint, {
+  const response = await fetchWithTimeout(props.graphqlEndpoint, {
     method: "POST",
     headers,
     body: JSON.stringify({ query: viewerIdQuery }),

@@ -3,6 +3,7 @@ import { literal, nullable, object, safeParse, string, union } from "valibot"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { fetchWithTimeout } from "~/lib/server/fetch-with-timeout.server"
 
 const bodySchema = object({
   passType: union([literal("LITE"), literal("STANDARD"), literal("PREMIUM")]),
@@ -20,7 +21,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
 
-  const graphqlEndpoint = getServerEnvValue(context, "VITE_GRAPHQL_ENDPOINT_REMIX")
+  const graphqlEndpoint = getServerEnvValue(
+    context,
+    "VITE_GRAPHQL_ENDPOINT_REMIX",
+  )
   if (!graphqlEndpoint) {
     return toJsonResponse(
       { error: "VITE_GRAPHQL_ENDPOINT_REMIX is not configured", data: null },
@@ -55,16 +59,16 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 
   if (parsedBody.output.passType === parsedBody.output.currentPassType) {
-    return toJsonResponse(
-      { error: "現在のプランと同じです", data: null },
-      400,
-    )
+    return toJsonResponse({ error: "現在のプランと同じです", data: null }, 400)
   }
 
   const apiBaseUrl =
     getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
     "https://backend.aipictors.com"
-  const internalToken = getServerEnvValue(context, "AIPICTORS_API_INTERNAL_TOKEN")
+  const internalToken = getServerEnvValue(
+    context,
+    "AIPICTORS_API_INTERNAL_TOKEN",
+  )
   const cfAccessClientId = getServerEnvValue(
     context,
     "AIPICTORS_API_CF_ACCESS_CLIENT_ID",
@@ -82,7 +86,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 
   try {
-    const apiResponse = await fetch(
+    const apiResponse = await fetchWithTimeout(
       `${apiBaseUrl}/internal/subscriptions/change-plan`,
       {
         method: "POST",

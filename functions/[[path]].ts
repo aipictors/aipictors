@@ -557,8 +557,7 @@ const getMaintenanceStatus = async (
     }
 
     // GraphQLが200でも errors/data:null が返る場合がある。
-    // その場合は「判定不能」なので、キャッシュがあればそれを使い、無ければ
-    // サービス不調としてメンテ表示にフェイルオープンする。
+    // その場合は「判定不能」なので、キャッシュがあればそれを使い、無ければメンテ表示にしない。
     const status = json.data?.maintenanceStatus ?? null
     if (hasGraphqlErrors || !status) {
       if (staleFallback) {
@@ -569,12 +568,9 @@ const getMaintenanceStatus = async (
         }
       }
 
-      return {
-        isMaintenance: true,
-        message:
-          "平素よりご利用いただき、誠にありがとうございます。現在、システムメンテナンス実施中のため、サービスをご利用いただくことができません。ご利用の皆様にはご不便をおかけしておりますこと、深くお詫び申し上げます。メンテナンス完了次第、順次サービスを再開いたしますので、今しばらくお待ちくださいますようお願い申し上げます。",
-        debug,
-      }
+      // 判定できず、覚えている値も無いときは通常どおり開く（HTTP エラーのときと同じ。
+      // ここでメンテナンス表示にすると、API の不調だけでサイト全体が止まって見える）
+      return { isMaintenance: false, message: null, debug }
     }
 
     const isMaintenance = status.isMaintenanceModeWeb === true
@@ -745,7 +741,9 @@ const installApiBindings = (env: Record<string, unknown>) => {
     const needsTimeout =
       !init?.signal &&
       !(input instanceof Request) &&
-      (method === "GET" || method === "HEAD") &&
+      (method === "GET" ||
+        method === "HEAD" ||
+        isGraphqlQueryPost(method, init)) &&
       !SLOW_API_PATH.test(url)
     const startedAt = Date.now()
     return route.service
@@ -762,6 +760,23 @@ const installApiBindings = (env: Record<string, unknown>) => {
         }
       })
   }) as typeof fetch
+}
+
+/**
+ * GraphQL の読み取り（query）の POST か。書き込み（mutation）は途中で切ると二重・中途半端になるので含めない。
+ * 本文が JSON の文字列で読み取れるものだけを対象にする（バッチ・不明な形は対象外）
+ */
+const isGraphqlQueryPost = (method: string, init?: RequestInit): boolean => {
+  if (method !== "POST" || typeof init?.body !== "string") return false
+  try {
+    const parsed = JSON.parse(init.body) as { query?: unknown }
+    return (
+      typeof parsed.query === "string" &&
+      !/\b(?:mutation|subscription)\b/.test(parsed.query)
+    )
+  } catch {
+    return false
+  }
 }
 
 export const onRequest: PagesFunction = async (ctx) => {
@@ -803,23 +818,9 @@ export const onRequest: PagesFunction = async (ctx) => {
     }
     if (cached !== null)
       return new Response(cached, { headers: contextHeaders })
-    // HTML を別の拠点で描画したときは、この拠点にデータがないので描画し直す
-    const pagePath = earlyUrl.searchParams.get("p")
-    if (!pagePath?.startsWith("/") || pagePath.startsWith("//")) {
-      return new Response("Not Found", { status: 404 })
-    }
-    const rendered = await onRequest({
-      ...ctx,
-      request: new Request(
-        new URL(
-          `${pagePath}${pagePath.includes("?") ? "&" : "?"}${CONTEXT_ONLY_PARAM}=1`,
-          earlyUrl,
-        ),
-        { headers: ctx.request.headers },
-      ) as typeof ctx.request,
-    })
-    if (!rendered.ok) return new Response("Not Found", { status: 404 })
-    return new Response(rendered.body, { headers: contextHeaders })
+    // 見つからないときは 404。ブラウザはページ自身を __ctx_only 付きで取り直す（toContextLoader）。
+    // 知らないトークンで任意のページを描画させない
+    return new Response("Not Found", { status: 404 })
   }
 
   // ルートの一覧（ページ移動のたびに呼ばれる）はデプロイごとに内容が決まるので拠点で共有する
