@@ -37,7 +37,7 @@ export class ImageFetchError extends Error {
 export const fetchImageBytes = async (
   url: URL,
   maxBytes: number = MAX_IMAGE_BYTES,
-): Promise<{ bytes: Uint8Array; contentType: string }> => {
+): Promise<{ bytes: Uint8Array<ArrayBuffer>; contentType: string }> => {
   if (url.protocol !== "https:") {
     throw new ImageFetchError("Invalid protocol", 400)
   }
