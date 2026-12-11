@@ -40,6 +40,7 @@ import { resizeImage, resizeThumbnail } from "~/utils/resize-image"
 import { sha256 } from "~/utils/sha256"
 import type { VideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import { uploadPublicFile, uploadPublicImage } from "~/utils/upload-public-image"
+import { getVideoUploadToken } from "~/utils/get-video-upload-token"
 import { uploadPublicVideo } from "~/utils/upload-public-video"
 
 type Props = {
@@ -200,7 +201,9 @@ export function usePostImageSubmit(props: Props) {
     }
 
     // 動画の送信は時間がかかるので、送った量に合わせてメーターを 70 → 95 まで進める（止まって見えないように）
-    return uploadPublicVideo(state.videoFile as File, token, {
+    // 動画は Firebase のログイントークンで送る（viewer.token だと Unauthorized になる）
+    const videoToken = await getVideoUploadToken(token)
+    return uploadPublicVideo(state.videoFile as File, videoToken, {
       onProgress: (ratio) => {
         dispatch({
           type: "SET_PROGRESS",
