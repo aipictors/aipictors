@@ -67,17 +67,20 @@ export function useGenerationContext() {
     return config.passFeature.imageGenerationsCount.free
   }
 
+  /**
+   * 同時に使える LoRA の数（プランの特典の表示・aipictors-system の Pass.maxAvailableImageGenerationLoraModelsCount と同じ）
+   */
   const availableLoraModelsCount = () => {
     if (dataContext.currentPass?.type === "LITE") {
-      return 2
+      return config.passFeature.imageGenerationLoraModelsCount.lite
     }
     if (dataContext.currentPass?.type === "STANDARD") {
-      return 5
+      return config.passFeature.imageGenerationLoraModelsCount.standard
     }
     if (dataContext.currentPass?.type === "PREMIUM") {
-      return 5
+      return config.passFeature.imageGenerationLoraModelsCount.premium
     }
-    return 2
+    return config.passFeature.imageGenerationLoraModelsCount.free
   }
 
   /**
