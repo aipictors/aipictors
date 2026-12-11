@@ -806,7 +806,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
     }
   }
 
-  // カードの中のリンクを押したら拡大表示を閉じる（移った先の作品で拡大表示が開いたままにならないように）
+  // カードの中のリンク・data-end-card-leave の付いたボタンを押したら拡大表示を閉じる（移った先の作品で拡大表示が開いたままにならないように）
   const endCardView = hasEndCard ? (
     <div
       className="w-[min(92vw,28rem)] max-w-full touch-auto space-y-3 rounded-2xl bg-background p-4 text-foreground shadow-lg"
@@ -818,7 +818,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
       onClickCapture={(event) => {
         if (
           event.target instanceof Element &&
-          event.target.closest("a") !== null
+          event.target.closest("a, [data-end-card-leave]") !== null
         ) {
           closePreview()
           setIsEndCardShown(false)
