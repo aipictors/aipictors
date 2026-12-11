@@ -212,6 +212,34 @@ export const loadPostFormDraft = () => {
   }
 }
 
+/**
+ * 下書きを復元しても、URL の tag（イベントの参加タグなど）が消えないようにする
+ */
+export const withRequestedTag = <
+  T extends { payload: { tags: { id: string; text: string }[] } },
+>(
+  draft: T,
+  requestedTag: string | null,
+): T => {
+  if (
+    !requestedTag ||
+    draft.payload.tags.some((t) => t.text === requestedTag)
+  ) {
+    return draft
+  }
+
+  return {
+    ...draft,
+    payload: {
+      ...draft.payload,
+      tags: [
+        ...draft.payload.tags,
+        { id: Math.random().toString(), text: requestedTag },
+      ],
+    },
+  }
+}
+
 export const savePostFormDraft = (payload: Record<string, unknown>) => {
   if (typeof window === "undefined") {
     return

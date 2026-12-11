@@ -247,6 +247,7 @@ export default function NewImage() {
     dispatchInput,
     requestedMediaType,
     hasGenerationParam: generationNanoids.length > 0,
+    requestedTag: searchParams.get("tag"),
     i18n,
   })
 

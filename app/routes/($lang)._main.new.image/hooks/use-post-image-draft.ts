@@ -19,6 +19,7 @@ import {
   savePostFormDraft,
   savePostMediaDraft,
   shouldRestoreMediaDraft,
+  withRequestedTag,
 } from "~/routes/($lang)._main.new.image/utils/post-image-draft"
 import { createLatestDraftWriter } from "~/routes/($lang)._main.new.image/utils/latest-draft-writer"
 
@@ -35,6 +36,10 @@ type Props = {
    * 生成履歴から投稿しようとしている（URL に generation がある）か
    */
   hasGenerationParam: boolean
+  /**
+   * URL の tag（イベントの参加タグなど）。下書きの復元で消さない
+   */
+  requestedTag?: string | null
   i18n: I18n
 }
 
@@ -49,6 +54,7 @@ export function usePostImageDraft(props: Props) {
     dispatchInput,
     requestedMediaType,
     hasGenerationParam,
+    requestedTag = null,
     i18n,
   } = props
 
@@ -119,7 +125,7 @@ export function usePostImageDraft(props: Props) {
 
         const inputDraft = loadPostFormDraft()
         if (inputDraft && !cancelled) {
-          dispatchInput(inputDraft)
+          dispatchInput(withRequestedTag(inputDraft, requestedTag))
           restoredAnything = true
         }
 

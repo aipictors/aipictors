@@ -8,6 +8,7 @@ import {
   INITIAL_POST_IMAGE_FORM_MEDIA_STATE,
   loadBotSettings,
   loadPostFormDraft,
+  withRequestedTag,
   normalizeBotGradingType,
   normalizeBotPersonality,
   normalizeDate,
@@ -140,5 +141,17 @@ describe("下書きとして残すものがあるか", () => {
         items: [{ id: 1, content: "a" }],
       }),
     ).toBe(true)
+  })
+})
+
+describe("URL の tag と下書き", () => {
+  test("下書きに無い tag は足し、ある tag は重ねない", () => {
+    savePostFormDraft({ title: "題", tags: [{ id: "1", text: "a" }] })
+    const draft = loadPostFormDraft()
+    if (!draft) throw new Error("draft")
+    const added = withRequestedTag(draft, "イベント")
+    expect(added.payload.tags.map((t) => t.text)).toEqual(["a", "イベント"])
+    expect(withRequestedTag(draft, "a")).toBe(draft)
+    expect(withRequestedTag(draft, null)).toBe(draft)
   })
 })
