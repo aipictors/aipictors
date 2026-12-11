@@ -596,6 +596,8 @@ export const EditableGenerationResultCardFragment = graphql(
     steps
     sampler
     scheduler
+    noisePreset
+    noiseStrength
     seed
     clipSkip
     sizeType
@@ -639,6 +641,8 @@ export const EditableGenerationResultCardTaskFragment = graphql(
     steps
     sampler
     scheduler
+    noisePreset
+    noiseStrength
     seed
     clipSkip
     sizeType

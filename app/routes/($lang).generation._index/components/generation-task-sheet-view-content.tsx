@@ -676,6 +676,8 @@ export const GenerationImageResultSheetContentFragment = graphql(
     scale
     sampler
     scheduler
+    noisePreset
+    noiseStrength
     clipSkip
     imageUrl
     sizeType
@@ -714,6 +716,8 @@ export const GenerationImageResultSheetContentTaskFragment = graphql(
     scale
     sampler
     scheduler
+    noisePreset
+    noiseStrength
     clipSkip
     imageUrl
     sizeType

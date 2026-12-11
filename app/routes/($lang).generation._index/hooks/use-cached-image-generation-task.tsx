@@ -23,6 +23,8 @@ export function useCachedImageGenerationTask(id: string) {
         scale
         sampler
         scheduler
+        noisePreset
+        noiseStrength
         clipSkip
         imageUrl
         sizeType

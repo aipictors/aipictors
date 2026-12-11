@@ -2813,6 +2813,12 @@ type ImageGenerationResultNode implements Node {
   nanoid: String
   negativePrompt: String!
 
+  """ノイズ法で生成したとき、その種類（color・mono など）。使っていないときは null"""
+  noisePreset: String
+
+  """ノイズ法で生成したとき、その強さ（0.5〜0.95）。使っていないときは null"""
+  noiseStrength: Float
+
   """画像投稿時に設定できるモデル識別子"""
   postModelId: String
   prompt: String!
@@ -3037,6 +3043,12 @@ type ImageGenerationTaskNode implements Node {
   model: ImageGeneratorNode!
   nanoid: String
   negativePrompt: String!
+
+  """ノイズ法で生成したとき、その種類（color・mono など）。使っていないときは null"""
+  noisePreset: String
+
+  """ノイズ法で生成したとき、その強さ（0.5〜0.95）。使っていないときは null"""
+  noiseStrength: Float
   prompt: String!
   promptsText: String
 

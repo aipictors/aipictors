@@ -213,6 +213,8 @@ export const InProgressGenerationImageResultFragment = graphql(
     steps
     sampler
     scheduler
+    noisePreset
+    noiseStrength
     sizeType
     width
     height
@@ -242,6 +244,8 @@ export const InProgressGenerationImageResultTaskFragment = graphql(
     steps
     sampler
     scheduler
+    noisePreset
+    noiseStrength
     sizeType
     width
     height

@@ -83,3 +83,39 @@ export const toGenerationNoiseInput = (props: {
     noiseStrength: clampGenerationNoiseStrength(props.strength),
   }
 }
+
+/**
+ * 履歴の設定を再利用するときのノイズ法。履歴にノイズ法があればその種類と強さ、
+ * ノイズ法を使えるモデルの通常の生成で使っていなければ「なし」。
+ * それ以外（ノイズ法の項目がない古い履歴・使えないモデル・画像から生成）は今の選択のまま（null を返す）
+ */
+export const toRestoredGenerationNoise = (task: {
+  noisePreset?: string | null
+  noiseStrength?: number | null
+  generationType?: string | null
+  model?: { name?: string | null; type?: string | null } | null
+}): { preset: GenerationNoisePresetId | null; strength?: number } | null => {
+  if (!("noisePreset" in task)) return null
+  if (isGenerationNoisePresetId(task.noisePreset)) {
+    return {
+      preset: task.noisePreset,
+      strength:
+        typeof task.noiseStrength === "number" &&
+        Number.isFinite(task.noiseStrength)
+          ? clampGenerationNoiseStrength(task.noiseStrength)
+          : GENERATION_NOISE_DEFAULT_STRENGTH,
+    }
+  }
+  if (task.generationType && task.generationType !== "TEXT_TO_IMAGE") {
+    return null
+  }
+  if (
+    !isGenerationNoiseSupportedModel({
+      modelType: task.model?.type,
+      modelName: task.model?.name,
+    })
+  ) {
+    return null
+  }
+  return { preset: null }
+}

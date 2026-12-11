@@ -47,6 +47,13 @@ export const useApplyStyle = () => {
   const selection = useUserModelSelection()
 
   return (style: StylePreset, galleryModel: StyleGalleryModel) => {
+    const previous = {
+      modelId: context.config.modelId,
+      modelType: context.config.modelType,
+      hadCheckpoint: selection.checkpoint !== null,
+      prompt: context.config.promptText,
+      negativePrompt: context.config.negativePromptText,
+    }
     const official = context.imageModels.find((item) =>
       item.name.startsWith(galleryModel.modelName),
     )
@@ -66,6 +73,19 @@ export const useApplyStyle = () => {
     )
     toast(t`スタイルを入れました。描きたいものを書いてください`, {
       position: "top-center",
+      // 意図せず触れてしまったときに、選ぶ前のモデルとプロンプトへ戻せるように
+      action: {
+        label: t`元に戻す`,
+        onClick: () => {
+          if (official && !previous.hadCheckpoint) {
+            context.updateModelId(previous.modelId, previous.modelType, false)
+          }
+          context.updatePromptAndNegativePrompt(
+            previous.prompt,
+            previous.negativePrompt,
+          )
+        },
+      },
     })
     focusPromptField()
     return official !== undefined

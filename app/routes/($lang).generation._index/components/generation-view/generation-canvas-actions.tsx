@@ -28,6 +28,7 @@ import { useCachedImageGenerationResult } from "~/routes/($lang).generation._ind
 import { useCachedImageGenerationTask } from "~/routes/($lang).generation._index/hooks/use-cached-image-generation-task"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
 import { useRestoreUserCheckpoint } from "~/routes/($lang).generation._index/hooks/use-restore-user-checkpoint"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import { downloadImageFile } from "~/routes/($lang).generation._index/utils/download-image-file"
@@ -56,6 +57,7 @@ export function GenerationCanvasActions(props: Props) {
   const { send } = GenerationConfigContext.useActorRef()
 
   const [, setScheduler] = useGenerationScheduler()
+  const restoreNoise = useRestoreGenerationNoise()
 
   const cachedResult = useCachedImageGenerationResult(props.resultId)
 
@@ -189,6 +191,7 @@ export function GenerationCanvasActions(props: Props) {
       null,
     )
     setScheduler(task.scheduler ?? null)
+    restoreNoise(task)
     void restoreUserCheckpoint(task.userCheckpointModelId)
     toast(t`設定を復元しました`)
   }
@@ -350,6 +353,8 @@ const GenerationCanvasActionsResultQuery = graphql(
       scale
       sampler
       scheduler
+      noisePreset
+      noiseStrength
       clipSkip
       imageUrl
       sizeType

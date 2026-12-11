@@ -22,6 +22,9 @@ export type GenerationInfoEntry = {
   width: number | null
   height: number | null
   generationType: string | null
+  /** ノイズ法の種類と強さ（項目がない古いファイルは、読み込んでもノイズ法の選択を変えない） */
+  noisePreset?: string | null
+  noiseStrength?: number | null
 }
 
 /** 履歴の 1 件（GraphQL の結果）から必要な項目だけ取り出す */
@@ -41,6 +44,8 @@ export type GenerationInfoSource = {
   width?: number | null
   height?: number | null
   generationType?: string | null
+  noisePreset?: string | null
+  noiseStrength?: number | null
 }
 
 export function toGenerationInfoEntry(
@@ -69,6 +74,12 @@ export function toGenerationInfoEntry(
     width: source.width ?? null,
     height: source.height ?? null,
     generationType: source.generationType ?? null,
+    ...("noisePreset" in source
+      ? {
+          noisePreset: source.noisePreset ?? null,
+          noiseStrength: source.noiseStrength ?? null,
+        }
+      : {}),
   }
 }
 
@@ -143,6 +154,16 @@ export function parseGenerationInfoFile(text: string): GenerationInfoEntry[] {
         height: typeof item.height === "number" ? item.height : null,
         generationType:
           typeof item.generationType === "string" ? item.generationType : null,
+        ...("noisePreset" in item
+          ? {
+              noisePreset:
+                typeof item.noisePreset === "string" ? item.noisePreset : null,
+              noiseStrength:
+                typeof item.noiseStrength === "number"
+                  ? item.noiseStrength
+                  : null,
+            }
+          : {}),
       },
     ]
   })

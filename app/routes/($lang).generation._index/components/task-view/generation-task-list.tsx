@@ -26,6 +26,7 @@ import { GenerationConfigContext } from "~/routes/($lang).generation._index/cont
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
 import { usePendingGenerationRequests } from "~/routes/($lang).generation._index/hooks/use-pending-generation-requests"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import type { TaskContentPositionType } from "~/routes/($lang).generation._index/types/task-content-position-type"
@@ -63,6 +64,7 @@ export function GenerationTaskList(props: Props) {
   const context = useGenerationContext()
 
   const [, setScheduler] = useGenerationScheduler()
+  const restoreNoise = useRestoreGenerationNoise()
 
   const queryData = useGenerationQuery()
 
@@ -143,6 +145,7 @@ export function GenerationTaskList(props: Props) {
       null,
     )
     setScheduler(task.scheduler ?? null)
+    restoreNoise(task)
     toast(tl`設定を復元しました`)
   }
 

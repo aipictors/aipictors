@@ -58,6 +58,7 @@ import {
   useModelLibraryLauncher,
 } from "~/routes/($lang).generation._index/components/config-view/generation-model-library-provider"
 import { GenerationStyleStrip } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
+import { useScrollTapGuard } from "~/routes/($lang).generation._index/hooks/use-scroll-tap-guard"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
@@ -129,6 +130,8 @@ function GenreButtons() {
   const { t, i18n } = useLingui()
   const context = useGenerationContext()
   const library = useModelLibraryLauncher()
+  // スクロールしようと触れただけでモデルが変わらないように
+  const isTapRightAfterScroll = useScrollTapGuard()
   const userModelSelection = useUserModelSelection()
   const isR18Allowed = useR18Allowed()
   const [lastGenre, setLastGenre] = useState<RepresentativeGenre | null>(null)
@@ -195,6 +198,7 @@ function GenreButtons() {
               key={genre}
               type="button"
               onClick={() => {
+                if (isTapRightAfterScroll()) return
                 library.selectGenre(genre)
                 setLastGenre(genre)
               }}
@@ -270,6 +274,8 @@ export function GenerationModelSection(props: Props) {
   const context = useGenerationContext()
   const userModelSelection = useUserModelSelection()
   const library = useModelLibraryLauncher()
+  // スクロールしようと触れただけでモデルが変わらないように
+  const isTapRightAfterScroll = useScrollTapGuard()
   const isR18Allowed = useR18Allowed()
   const { data: pickupData } = useUserModelPickup()
 
@@ -513,13 +519,14 @@ export function GenerationModelSection(props: Props) {
                 label={trimModelName(model.displayName ?? model.name)}
                 caption={toModelCostCaption(model.name, model.type)}
                 title={t`最近: ${recentModelName}`}
-                onClick={() =>
+                onClick={() => {
+                  if (isTapRightAfterScroll()) return
                   library.selectOfficialModel(
                     model.id,
                     model.type,
                     model.prompts.join(","),
                   )
-                }
+                }}
               />
             )
           })}

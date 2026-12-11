@@ -2627,6 +2627,7 @@ msgstr "नियम (क्रिएटर रिवॉर्ड की शर�
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
+#: app/routes/($lang).generation._index/hooks/use-apply-style.ts
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
 msgstr "पहले जैसा करें"
@@ -19577,6 +19578,10 @@ msgstr "हर रिन्यूअल पर {loyaltyCoins} प्रीमि
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオを開く"
 msgstr "3D स्टूडियो खोलें"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "モデルを「{modelName}」にしました"
+msgstr "मॉडल को \"{modelName}\" पर सेट किया"
 
 #: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx

@@ -2627,6 +2627,7 @@ msgstr "規則（創作者獎勵條款）"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
+#: app/routes/($lang).generation._index/hooks/use-apply-style.ts
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
 msgstr "復原"
@@ -19577,6 +19578,10 @@ msgstr "每次續約可獲得 {loyaltyCoins} 枚進階金幣（永不過期）"
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオを開く"
 msgstr "開啟 3D 工作室"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "モデルを「{modelName}」にしました"
+msgstr "已將模型設為「{modelName}」"
 
 #: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx

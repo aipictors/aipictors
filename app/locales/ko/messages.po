@@ -2627,6 +2627,7 @@ msgstr "규칙(크리에이터 보상 약관)"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
+#: app/routes/($lang).generation._index/hooks/use-apply-style.ts
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
 msgstr "되돌리기"
@@ -19577,6 +19578,10 @@ msgstr "갱신할 때마다 프리미엄 코인 {loyaltyCoins}개(만료 없음)
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオを開く"
 msgstr "3D 스튜디오 열기"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "モデルを「{modelName}」にしました"
+msgstr "모델을 ‘{modelName}’(으)로 설정했습니다"
 
 #: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx

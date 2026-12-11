@@ -18,6 +18,7 @@ import {
 } from "~/lib/style-presets/style-presets"
 import { useStyleText } from "~/components/style-gallery/use-style-text"
 import { useApplyStyle } from "~/routes/($lang).generation._index/hooks/use-apply-style"
+import { useScrollTapGuard } from "~/routes/($lang).generation._index/hooks/use-scroll-tap-guard"
 
 const StyleGalleryView = lazy(() =>
   import("~/components/style-gallery/style-gallery-view").then((module) => ({
@@ -50,6 +51,7 @@ export function GenerationStyleStrip() {
   const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
   const applyStyle = useApplyStyle()
+  const isTapRightAfterScroll = useScrollTapGuard()
   const styleText = useStyleText()
   const model = STYLE_GALLERY_MODELS.find((item) => item.id === STRIP_MODEL_ID)
   const available = new Set(STYLE_GALLERY_IMAGES[STRIP_MODEL_ID] ?? [])
@@ -79,7 +81,11 @@ export function GenerationStyleStrip() {
               <button
                 key={style.slug}
                 type="button"
-                onClick={() => applyStyle(style, model)}
+                onClick={() => {
+                  // 横にスクロールしようと触れただけのときはモデルやプロンプトを変えない
+                  if (isTapRightAfterScroll()) return
+                  applyStyle(style, model)
+                }}
                 title={styleText.desc(style)}
                 className="w-[68px] shrink-0 snap-start space-y-1 text-center"
               >

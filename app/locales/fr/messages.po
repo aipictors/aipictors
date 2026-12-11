@@ -2627,6 +2627,7 @@ msgstr "Conditions des récompenses des créateurs"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
+#: app/routes/($lang).generation._index/hooks/use-apply-style.ts
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
 msgstr "Annuler"
@@ -19579,6 +19580,10 @@ msgstr "{loyaltyCoins} pièces premium à chaque renouvellement (sans expiration
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオを開く"
 msgstr "Ouvrir le studio 3D"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "モデルを「{modelName}」にしました"
+msgstr "Modèle défini sur « {modelName} »"
 
 #: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx

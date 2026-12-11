@@ -2627,6 +2627,7 @@ msgstr "规则（创作者奖励条款）"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-user-model-from-url.tsx
+#: app/routes/($lang).generation._index/hooks/use-apply-style.ts
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
 msgstr "撤销"
@@ -19577,6 +19578,10 @@ msgstr "每次续费赠送 {loyaltyCoins} 高级金币（永久有效）"
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "3Dスタジオを開く"
 msgstr "打开 3D 工作室"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
+msgid "モデルを「{modelName}」にしました"
+msgstr "已将模型设置为“{modelName}”"
 
 #: app/lib/model-genre-label.ts
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx

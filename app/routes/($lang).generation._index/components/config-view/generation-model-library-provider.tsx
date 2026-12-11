@@ -173,11 +173,32 @@ export function GenerationModelLibraryProvider(props: Props) {
       modelName: model?.displayName ?? model?.name ?? "",
       family: model ? imageModelLoraFamily(model) : null,
       apply: () => {
+        const previous = {
+          modelId: context.config.modelId,
+          modelType: context.config.modelType,
+          hadCheckpoint: userModelSelection.checkpoint !== null,
+        }
         // 公式モデルを選んだらみんなのモデルの選択は外す
         if (userModelSelection.checkpoint) {
           userModelSelection.clearCheckpoint({ restore: false })
         }
         context.updateModelId(id, type)
+        if (previous.modelId === id && !previous.hadCheckpoint) return
+        const modelName = model?.displayName ?? model?.name ?? ""
+        // スマホでスクロールしようと触れて変わってしまったときに気づけて、すぐ戻せるように
+        toast(t`モデルを「${modelName}」にしました`, {
+          action: previous.hadCheckpoint
+            ? undefined
+            : {
+                label: t`元に戻す`,
+                onClick: () =>
+                  context.updateModelId(
+                    previous.modelId,
+                    previous.modelType,
+                    false,
+                  ),
+              },
+        })
       },
     })
   }

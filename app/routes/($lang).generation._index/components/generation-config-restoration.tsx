@@ -10,6 +10,7 @@ import { fetchUserModel } from "~/lib/user-models/client"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
 import { useRestoreUserCheckpoint } from "~/routes/($lang).generation._index/hooks/use-restore-user-checkpoint"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
@@ -34,6 +35,7 @@ export function GenerationConfigRestoration(props: Props) {
   const context = useGenerationContext()
 
   const [, setScheduler] = useGenerationScheduler()
+  const restoreNoise = useRestoreGenerationNoise()
 
   const userModelSelection = useUserModelSelection()
 
@@ -108,6 +110,7 @@ export function GenerationConfigRestoration(props: Props) {
           null,
         )
         setScheduler(task.scheduler ?? null)
+        restoreNoise(task)
         void restoreUserCheckpoint(task.userCheckpointModelId)
         toast(t`タスクを復元しました。`, { position: "top-center" })
         removeParams(["ref", "work"])
@@ -292,6 +295,8 @@ const imageGenerationResultQuery = graphql(
       steps
       sampler
       scheduler
+      noisePreset
+      noiseStrength
       scale
       vae
       prompt

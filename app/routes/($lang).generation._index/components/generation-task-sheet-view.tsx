@@ -20,6 +20,7 @@ import { useCachedImageGenerationResult } from "~/routes/($lang).generation._ind
 import { useCachedImageGenerationTask } from "~/routes/($lang).generation._index/hooks/use-cached-image-generation-task"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
 import { viewerProtectedImageGenerationResultsQuery } from "~/routes/($lang).generation._index/hooks/use-protected-generation-results"
 import { useRestoreUserCheckpoint } from "~/routes/($lang).generation._index/hooks/use-restore-user-checkpoint"
 import type { GenerationParameters } from "~/routes/($lang).generation._index/types/generation-parameters"
@@ -130,6 +131,7 @@ export function GenerationTaskSheetView(props: Props) {
   const context = useGenerationContext()
 
   const [, setScheduler] = useGenerationScheduler()
+  const restoreNoise = useRestoreGenerationNoise()
 
   const [rating, setRating] = useState(0)
 
@@ -161,6 +163,7 @@ export function GenerationTaskSheetView(props: Props) {
       null,
     )
     setScheduler(props.task.scheduler ?? null)
+    restoreNoise(props.task)
     void restoreUserCheckpoint(
       "userCheckpointModelId" in props.task
         ? props.task.userCheckpointModelId

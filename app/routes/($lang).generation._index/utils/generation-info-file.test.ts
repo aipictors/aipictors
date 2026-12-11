@@ -57,6 +57,25 @@ describe("generation info file", () => {
     expect(() => parseGenerationInfoFile("not json")).toThrow()
   })
 
+  test("ノイズ法の種類と強さも書き出し、読み込める。項目がない古いファイルは付けない", () => {
+    const entry = toGenerationInfoEntry({
+      ...source,
+      noisePreset: "warm",
+      noiseStrength: 0.68,
+    })
+    expect(entry?.noisePreset).toBe("warm")
+    expect(entry?.noiseStrength).toBe(0.68)
+    const [read] = parseGenerationInfoFile(
+      toGenerationInfoFileText(entry ? [entry] : []),
+    )
+    expect(read.noisePreset).toBe("warm")
+    expect(read.noiseStrength).toBe(0.68)
+    const [old] = parseGenerationInfoFile(
+      JSON.stringify({ items: [{ model: { id: "3" }, prompt: "old" }] }),
+    )
+    expect("noisePreset" in old).toBe(false)
+  })
+
   test("ファイル名は日本時間", () => {
     expect(toGenerationInfoFileName(new Date("2026-11-17T05:09:00Z"))).toBe(
       "aipictors-generation-info-20261117-1409.json",
