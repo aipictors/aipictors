@@ -87,7 +87,7 @@ export function WorkGenerationRecipeButton(props: Props) {
         <PopoverContent className="w-80 space-y-2 text-sm leading-relaxed">
           <p className="font-bold">{t`「この構成で生成」について`}</p>
           <p>
-            {t`この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。`}
+            {t`この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。`}
           </p>
           {recipe.kind === "studio" && (
             <p>
