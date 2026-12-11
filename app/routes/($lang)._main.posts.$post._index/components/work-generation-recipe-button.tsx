@@ -55,7 +55,11 @@ export function WorkGenerationRecipeButton(props: Props) {
 
   return (
     <div className="flex gap-2">
-      <Link to={`/generation/recipe/${recipe.id}`} className="min-w-0 flex-1">
+      {/* 作品から開くときは Seed をランダムにする（元の Seed のままだと同じ絵が出てしまう） */}
+      <Link
+        to={`/generation/recipe/${recipe.id}?seed=random`}
+        className="min-w-0 flex-1"
+      >
         <Button variant={"secondary"} className="w-full gap-2">
           {recipe.kind === "studio" ? (
             <BoxIcon className="size-4 shrink-0" />

@@ -51,6 +51,9 @@ export function GenerationConfigRestoration(props: Props) {
 
   const recipeId = searchParams.get("recipe")
 
+  /** 作品ページの「この構成で生成」から来たときは Seed をランダム（-1）にする */
+  const isRecipeSeedRandom = searchParams.get("seed") === "random"
+
   const { send } = GenerationConfigContext.useActorRef()
 
   /**
@@ -241,7 +244,7 @@ export function GenerationConfigRestoration(props: Props) {
     void (async () => {
       const recipe = await fetchGenerationRecipe(recipeId)
       if (isCancelled) return
-      removeParams(["recipe"])
+      removeParams(["recipe", "seed"])
       if (recipe === null) {
         toast(t`構成のURLを読み込めませんでした`)
         return
@@ -256,7 +259,7 @@ export function GenerationConfigRestoration(props: Props) {
         c.vae ?? "",
         c.prompt,
         c.negativePrompt,
-        c.seed,
+        isRecipeSeedRandom ? -1 : c.seed,
         c.sizeType,
         c.clipSkip,
         null,

@@ -1614,14 +1614,18 @@ function StudioWorkspace() {
 
   // 構成の URL（/generation/recipe/:id → ?recipe=）から開いたときは、シーンと生成設定をそのまま入れる
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get("recipe")
+    const search = new URLSearchParams(window.location.search)
+    const id = search.get("recipe")
     if (!isGenerationRecipeId(id)) return
+    // 作品ページの「この構成で生成」から来たときは Seed をランダム（-1）にする
+    const isSeedRandom = search.get("seed") === "random"
     let isCancelled = false
     void (async () => {
       const recipe = await fetchGenerationRecipe(id)
       if (isCancelled) return
       const nextUrl = new URL(window.location.href)
       nextUrl.searchParams.delete("recipe")
+      nextUrl.searchParams.delete("seed")
       window.history.replaceState(window.history.state, "", nextUrl)
       if (recipe === null) {
         toast(t`構成のURLを読み込めませんでした`)
@@ -1649,7 +1653,7 @@ function StudioWorkspace() {
         c.vae ?? "",
         restored !== null ? "" : c.prompt,
         c.negativePrompt,
-        c.seed,
+        isSeedRandom ? -1 : c.seed,
         c.sizeType,
         c.clipSkip,
         null,
