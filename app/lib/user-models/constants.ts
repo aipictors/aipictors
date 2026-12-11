@@ -1,5 +1,6 @@
 import type { I18n, MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
+import { baseModelSupportsKind } from "~/lib/user-models/lora-compat"
 import type {
   UserModelBaseModel,
   UserModelKind,
@@ -37,6 +38,8 @@ export const USER_MODEL_BASE_MODELS: {
   { value: "MOSS", label: "MOSS Image" },
   // LoRA だけ（Z-Image Turbo で効く。チェックポイントは生成で使えない）
   { value: "ZIMAGE", label: "Z-Image" },
+  // 今の生成サーバーでは生成できない（登録して系統を覚えておく。合わない LoRA は一覧で隠れる）
+  { value: "ANIMA", label: "Anima" },
   { value: "OTHER", label: msg({ message: "その他", context: "Other" }) },
 ]
 
@@ -112,11 +115,11 @@ export const userModelMaxBytes = (
     : USER_MODEL_MAX_BYTES[kind]
 
 /**
- * ベースモデルの候補（MOSS Image はチェックポイントだけ、Z-Image は LoRA だけ）
+ * ベースモデルの候補（登録できる種類は lora-compat.ts の BASE_MODEL_KINDS）
  */
 export const userModelBaseModelsFor = (kind: UserModelKind) =>
   USER_MODEL_BASE_MODELS.filter((item) =>
-    kind === "CHECKPOINT" ? item.value !== "ZIMAGE" : item.value !== "MOSS",
+    baseModelSupportsKind(item.value, kind),
   )
 
 /**

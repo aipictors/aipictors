@@ -238,6 +238,10 @@ msgstr "의뢰에 업데이트가 있어요"
 msgid "無料で生成できます。かんたんな言葉からでOK"
 msgstr "무료로 생성할 수 있어요. 간단한 단어부터 시작해도 OK"
 
+#: app/lib/user-models/lora-compat.ts
+msgid "Anima"
+msgstr "Anima"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形にポーズを付けて、カメラのアングルを決められます"
 msgstr "인형에 포즈를 주고 카메라 앵글을 정할 수 있어요"

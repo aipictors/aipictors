@@ -238,6 +238,10 @@ msgstr "C'è un aggiornamento sulla tua commissione"
 msgid "無料で生成できます。かんたんな言葉からでOK"
 msgstr "Puoi generare gratis. Bastano parole semplici"
 
+#: app/lib/user-models/lora-compat.ts
+msgid "Anima"
+msgstr "Anima"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形にポーズを付けて、カメラのアングルを決められます"
 msgstr "Metti in posa le figure e imposta l'angolazione della fotocamera"

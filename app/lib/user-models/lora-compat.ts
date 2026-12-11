@@ -1,13 +1,14 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import type { UserModelBaseModel } from "~/lib/user-models/types"
+import type { UserModelBaseModel, UserModelKind } from "~/lib/user-models/types"
 
 /**
  * LoRA が効くモデルの系統。SD1.5 の LoRA は SD1.5 のモデルだけ、SDXL の LoRA は SDXL 系
  * （SDXL・Illustrious・NoobAI・Pony）のモデルだけ、Z-Image の LoRA は Z-Image Turbo だけで効く。
+ * Anima の LoRA は Anima のモデルだけ（今の生成サーバーには Anima が無いので、どの公式モデルでも効かない）。
  * 合わない組み合わせは生成サーバーが黙って無視する
  */
-export type LoraFamily = "SD1" | "SDXL" | "ZIMAGE"
+export type LoraFamily = "SD1" | "SDXL" | "ZIMAGE" | "ANIMA"
 
 /**
  * モデル側の系統。NONE は LoRA を使えないモデル（Gemini・FLUX・Z-Image などの DiT）
@@ -32,26 +33,74 @@ export const officialLoraFamily = (name: string): LoraFamily => {
 }
 
 /**
+ * みんなのモデルのベースモデルごとの扱い。ベースモデルを足すと、ここに項目が無い間は型エラーになる
+ * （足し方は aipictors-api の docs/user-model-base-models.md）。
+ * - lora: LoRA の系統（分からない・使えないものは null＝警告しない）
+ * - checkpoint: チェックポイントの系統（LoRA を使えないものは NONE）
+ * - kinds: 登録できる種類
+ */
+const BASE_MODEL_COMPAT: Record<
+  UserModelBaseModel,
+  {
+    lora: LoraFamily | null
+    checkpoint: CheckpointLoraFamily | null
+    kinds: readonly UserModelKind[]
+  }
+> = {
+  "SD1.5": { lora: "SD1", checkpoint: "SD1", kinds: ["LORA", "CHECKPOINT"] },
+  SDXL: { lora: "SDXL", checkpoint: "SDXL", kinds: ["LORA", "CHECKPOINT"] },
+  PONY: { lora: "SDXL", checkpoint: "SDXL", kinds: ["LORA", "CHECKPOINT"] },
+  ILLUSTRIOUS: {
+    lora: "SDXL",
+    checkpoint: "SDXL",
+    kinds: ["LORA", "CHECKPOINT"],
+  },
+  NOOBAI: { lora: "SDXL", checkpoint: "SDXL", kinds: ["LORA", "CHECKPOINT"] },
+  // MOSS Image（DiT）は LoRA を使えない。チェックポイントだけ
+  MOSS: { lora: null, checkpoint: "NONE", kinds: ["CHECKPOINT"] },
+  // Z-Image は LoRA だけ（チェックポイントは生成で使えない）
+  ZIMAGE: { lora: "ZIMAGE", checkpoint: "ZIMAGE", kinds: ["LORA"] },
+  ANIMA: {
+    lora: "ANIMA",
+    checkpoint: "ANIMA",
+    kinds: ["LORA", "CHECKPOINT"],
+  },
+  OTHER: { lora: null, checkpoint: null, kinds: ["LORA", "CHECKPOINT"] },
+}
+
+// API が新しいベースモデルを返し始めても、この画面がまだ知らない間は「その他」として扱う（落とさない）
+const compatOf = (baseModel: UserModelBaseModel) =>
+  BASE_MODEL_COMPAT[baseModel] ?? BASE_MODEL_COMPAT.OTHER
+
+/**
+ * このベースモデルで登録できる種類か
+ */
+export const baseModelSupportsKind = (
+  baseModel: UserModelBaseModel,
+  kind: UserModelKind,
+): boolean => compatOf(baseModel).kinds.includes(kind)
+
+/**
+ * 今の生成サーバーで生成できる系統か（できないものは取り込み・詳細で注意を出す）。
+ * その他（系統が分からない）と Anima は生成できない
+ */
+export const isBaseModelGenerable = (baseModel: UserModelBaseModel): boolean =>
+  baseModel !== "OTHER" && baseModel !== "ANIMA"
+
+/**
  * みんなのモデル（LoRA・チェックポイント）の系統。その他は分からないので null（警告しない）
  */
 export const userModelLoraFamily = (
   baseModel: UserModelBaseModel | null | undefined,
-): LoraFamily | null => {
-  if (!baseModel || baseModel === "OTHER" || baseModel === "MOSS") return null
-  if (baseModel === "SD1.5") return "SD1"
-  if (baseModel === "ZIMAGE") return "ZIMAGE"
-  return "SDXL"
-}
+): LoraFamily | null => (baseModel ? compatOf(baseModel).lora : null)
 
 /**
  * みんなのモデルのチェックポイントの系統。MOSS Image（DiT）は LoRA を使えない
  */
 export const userCheckpointLoraFamily = (
   baseModel: UserModelBaseModel | null | undefined,
-): CheckpointLoraFamily | null => {
-  if (baseModel === "MOSS") return "NONE"
-  return userModelLoraFamily(baseModel)
-}
+): CheckpointLoraFamily | null =>
+  baseModel ? compatOf(baseModel).checkpoint : null
 
 /**
  * 公式モデルの系統（type は ImageModelNode.type）
@@ -90,5 +139,6 @@ export const loraFamilyLabel = (
   if (family === "SD1") return msg`SD1.5`
   if (family === "SDXL") return msg`SDXL系`
   if (family === "ZIMAGE") return msg`Z-Image`
+  if (family === "ANIMA") return msg`Anima`
   return msg`LoRA非対応`
 }

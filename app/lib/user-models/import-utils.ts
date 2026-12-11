@@ -1,5 +1,7 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
+import { baseModelLabel } from "~/lib/user-models/constants"
+import { isBaseModelGenerable } from "~/lib/user-models/lora-compat"
 import type {
   UserModelBaseModel,
   UserModelImportState,
@@ -55,14 +57,18 @@ export const extractDroppedUrl = (data: {
 }
 
 /**
- * 今の生成サーバーで使えない可能性がある系統の注意書き
+ * 今の生成サーバーで使えない可能性がある系統（その他・Anima など）の注意書き
  */
 export const unsupportedBaseNoteText = (
   i18n: I18n,
   baseModel: UserModelBaseModel,
-  sourceBaseModel: string | null | undefined,
+  source: string | null | undefined,
 ): string | null => {
-  if (baseModel !== "OTHER" || !sourceBaseModel) return null
+  if (isBaseModelGenerable(baseModel)) return null
+  // 元の系統名（Civitai の名前）が無いときは、画面のベースモデル名（Anima など）を出す
+  const sourceBaseModel =
+    source ?? (baseModel === "OTHER" ? null : baseModelLabel(baseModel))
+  if (!sourceBaseModel) return null
   return i18n._(
     msg`この系統（${sourceBaseModel}）は今の生成サーバーでは生成できない場合があります`,
   )

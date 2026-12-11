@@ -238,6 +238,10 @@ msgstr "Det finns en uppdatering på din beställning"
 msgid "無料で生成できます。かんたんな言葉からでOK"
 msgstr "Gratis att generera. Enkla ord räcker bra"
 
+#: app/lib/user-models/lora-compat.ts
+msgid "Anima"
+msgstr "Anima"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形にポーズを付けて、カメラのアングルを決められます"
 msgstr "Posera figurer och ställ in kameravinkeln"

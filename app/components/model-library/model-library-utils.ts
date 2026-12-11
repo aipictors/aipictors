@@ -27,6 +27,7 @@ export const officialBaseModel = (
   const ditLabel = findDitModelLabel(model.name)
   if (ditLabel === "Z-Image Turbo") return "ZIMAGE"
   if (ditLabel === "MOSS Image" || ditLabel === "Jib Mix Moss") return "MOSS"
+  if (ditLabel === "Anima") return "ANIMA"
   if (ditLabel !== null) return null
   if (model.type !== "SDXL") return null
   const name = model.name.toLowerCase()

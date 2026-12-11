@@ -37,6 +37,7 @@ import {
   userModelOptionLabel,
 } from "~/lib/user-models/constants"
 import { formatBytes } from "~/lib/user-models/generation"
+import { baseModelSupportsKind } from "~/lib/user-models/lora-compat"
 import type {
   UserModelBaseModel,
   UserModelEditableFields,
@@ -222,14 +223,13 @@ export function ModelLibraryUploadDialog(props: Props) {
                       setDraft((current) => ({
                         ...current,
                         kind: kind.value,
-                        // MOSS Image の LoRA・Z-Image のチェックポイントは使えないので、切り替えたらベースモデルを戻す
-                        baseModel:
-                          (kind.value === "LORA" &&
-                            current.baseModel === "MOSS") ||
-                          (kind.value === "CHECKPOINT" &&
-                            current.baseModel === "ZIMAGE")
-                            ? "OTHER"
-                            : current.baseModel,
+                        // MOSS Image の LoRA・Z-Image のチェックポイントなど、使えない組み合わせは切り替えたらベースモデルを戻す
+                        baseModel: baseModelSupportsKind(
+                          current.baseModel,
+                          kind.value,
+                        )
+                          ? current.baseModel
+                          : "OTHER",
                       }))
                     }
                     className={cn(

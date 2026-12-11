@@ -238,6 +238,10 @@ msgstr "Có cập nhật về đơn đặt hàng của bạn"
 msgid "無料で生成できます。かんたんな言葉からでOK"
 msgstr "Có thể tạo miễn phí. Bắt đầu bằng những từ đơn giản cũng OK"
 
+#: app/lib/user-models/lora-compat.ts
+msgid "Anima"
+msgstr "Anima"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形にポーズを付けて、カメラのアングルを決められます"
 msgstr "Tạo dáng cho hình nhân và đặt góc máy ảnh"

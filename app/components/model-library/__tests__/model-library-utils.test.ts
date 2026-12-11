@@ -49,7 +49,7 @@ describe("officialBaseModel", () => {
       "ZIMAGE",
     )
     expect(officialBaseModel({ type: "SDXL", name: "moss_image" })).toBe("MOSS")
-    expect(officialBaseModel({ type: "SDXL", name: "anima" })).toBeNull()
+    expect(officialBaseModel({ type: "SDXL", name: "anima" })).toBe("ANIMA")
   })
 })
 

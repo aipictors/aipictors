@@ -137,9 +137,27 @@ export const isZImageLoraKeys = (keys: string[]) =>
   keys.some((key) => Z_IMAGE_LORA_KEY.test(key)) &&
   !keys.some((key) => /input_blocks|down_blocks|lora_te2?_/.test(key))
 
+/**
+ * Anima（CircleStone Labs、Cosmos-Predict2 系の DiT）のキー（API の base-models.ts と同じ）。実物のファイルで確かめた形:
+ * LoRA（kohya 形式）は lora_unet_blocks_0_self_attn_q_proj・lora_unet_blocks_0_mlp_layer1、
+ * チェックポイントは net.blocks.0.self_attn.q_proj.weight・net.llm_adapter.*。
+ * Wan（blocks.N.self_attn.q）や SD3/Flux（transformer_blocks）とは _proj と mlp_layerN で分かれる
+ */
+const ANIMA_BLOCK_KEY =
+  /(^|[._])blocks[._]\d+[._](self_attn|cross_attn)[._](q|k|v|output)_proj/
+const ANIMA_MLP_KEY = /(^|[._])blocks[._]\d+[._]mlp[._]layer[12]/
+const ANIMA_ADAPTER_KEY = /(^|[._])llm_adapter[._]/
+
+export const isAnimaKeys = (keys: string[]) =>
+  keys.some((key) => ANIMA_ADAPTER_KEY.test(key)) ||
+  (keys.some((key) => ANIMA_BLOCK_KEY.test(key)) &&
+    keys.some((key) => ANIMA_MLP_KEY.test(key)))
+
 const toBaseModel = (text: string): UserModelBaseModel | null => {
   const value = text.toLowerCase()
   if (value.includes("moss")) return "MOSS"
+  // animagine・animaPencil などの SDXL モデルと区別するため、単語として見る（anima-preview/lora、anima）
+  if (/(^|[^a-z0-9])anima($|[^a-z])/.test(value)) return "ANIMA"
   // 「z_image_de_turbo」などは xl を含まないが、SDXL の判定より先に見る
   if (/z[\s_-]?image/.test(value)) return "ZIMAGE"
   if (value.includes("pony")) return "PONY"
@@ -178,9 +196,13 @@ export const parseSafetensorsHeader = (
   // MOSS Image の派生は拡散モデルだけのファイル（ComfyUI 向けの書き出しはキーに接頭辞がない）
   const isMoss = !isLora && isMossCheckpointKeys(keys)
 
+  // Anima のチェックポイントも拡散モデルだけのファイル（キーは net.blocks.…）
+  const isAnimaCheckpoint = !isLora && isAnimaKeys(keys)
+
   const isCheckpoint =
     !isLora &&
     (isMoss ||
+      isAnimaCheckpoint ||
       keys.some(
         (key) =>
           key.startsWith("model.diffusion_model.") ||
@@ -196,6 +218,7 @@ export const parseSafetensorsHeader = (
   const baseModel = (() => {
     if (isMoss) return "MOSS" as const
     if (isLora && isZImageLoraKeys(keys)) return "ZIMAGE" as const
+    if (isAnimaKeys(keys)) return "ANIMA" as const
     const candidates = [
       metadata["modelspec.architecture"],
       metadata.ss_base_model_version,

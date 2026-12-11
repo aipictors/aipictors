@@ -238,6 +238,10 @@ msgstr "आपके कमीशन पर एक अपडेट है"
 msgid "無料で生成できます。かんたんな言葉からでOK"
 msgstr "शुरू करने के लिए मुफ़्त। सरल शब्द भी चलेंगे"
 
+#: app/lib/user-models/lora-compat.ts
+msgid "Anima"
+msgstr "Anima"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "人形にポーズを付けて、カメラのアングルを決められます"
 msgstr "आकृतियों को पोज़ दें और कैमरा एंगल सेट करें"
