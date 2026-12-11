@@ -20,6 +20,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import { ViewerNextWorkCard } from "~/components/work/viewer-next-work-card"
 import { WorkCommentSectionEnhanced } from "~/components/work/work-comment-section-final"
 import { logWorkView } from "~/hooks/use-count-work-view"
 import { useLocalizedWork } from "~/hooks/use-localized-work"
@@ -474,6 +475,7 @@ export function WorkViewerDialog({
 
   const hasPrev = index > 0
   const hasNext = index < works.length - 1 || hasNextPage
+  const upcomingWork = works[index + 1]
 
   // ───────────────── Render ─────────────────
   return (
@@ -619,6 +621,15 @@ export function WorkViewerDialog({
                   }
                   userSetting={undefined}
                   mode={"dialog"}
+                  dialogEndCard={
+                    hasNext ? (
+                      <ViewerNextWorkCard
+                        workId={currentWork.id}
+                        nextThumbnailUrl={upcomingWork?.smallThumbnailImageURL}
+                        onNext={next}
+                      />
+                    ) : undefined
+                  }
                 />
                 {/* コメント（入力欄も一覧の下に置き、画像の表示を狭めない） */}
                 {currentWork.isCommentsEditable && (
