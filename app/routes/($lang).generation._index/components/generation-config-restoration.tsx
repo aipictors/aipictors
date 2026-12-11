@@ -18,6 +18,7 @@ import {
   fetchGenerationRecipe,
   isGenerationRecipeId,
 } from "~/routes/($lang).generation._index/utils/generation-recipe"
+import { isWorkPromptPrivate } from "~/routes/($lang).generation._index/utils/is-work-prompt-private"
 import { workTagsToPrompt } from "~/routes/($lang).generation._index/utils/work-tags-to-prompt"
 
 type Props = {
@@ -131,10 +132,16 @@ export function GenerationConfigRestoration(props: Props) {
         work.work !== undefined
       ) {
         const workData = work.work
-        const workPrompt = workData.prompt?.trim() ?? ""
+        // 生成情報を非公開にした作品は、投稿者本人にもプロンプトや設定を読み込まず、タグから下書きを作る
+        const isPromptPrivate = isWorkPromptPrivate(workData.promptAccessType)
+        const workPrompt = isPromptPrivate ? "" : (workData.prompt?.trim() ?? "")
         // Aipictors 以外で生成された作品はモデルやサンプラーが生成画面と合わないので、
         // 今の設定はそのままにプロンプトだけ読み込む
-        if (!workData.isGeneration || !workData.generationModelId) {
+        if (
+          isPromptPrivate ||
+          !workData.isGeneration ||
+          !workData.generationModelId
+        ) {
           if (workPrompt.length > 0) {
             context.updatePromptAndNegativePrompt(
               workPrompt,
@@ -329,6 +336,7 @@ const workQuery = graphql(
       negativePrompt
       clipSkip
       isGeneration
+      promptAccessType
       tagNames
     }
   }`,
