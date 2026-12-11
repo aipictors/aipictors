@@ -58,8 +58,9 @@ const sdxlIllustriousSettings: RepresentativeSettings = {
   clipSkip: 2,
   vae: null,
   qualityPrompt: "masterpiece, best quality, amazing quality, very aesthetic",
+  // 全年齢向けなので nsfw も入れる（R18 のジャンルは下の r18 設定で外す）
   negativePrompt:
-    "worst quality, low quality, bad anatomy, bad hands, watermark",
+    "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark",
 }
 
 const sdxlRealSettings: RepresentativeSettings = {

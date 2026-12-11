@@ -1,6 +1,10 @@
 import { config } from "~/config"
 import { GenerationConfigState } from "~/routes/($lang).generation._index/machines/models/generation-config-state"
 import { isCustomSizeType } from "~/routes/($lang).generation._index/types/generation-size"
+import {
+  getDefaultNegativePrompt,
+  SDXL_DEFAULT_NEGATIVE_PROMPTS,
+} from "~/routes/($lang).generation._index/utils/get-default-negative-prompt"
 import { canUseCustomGenerationSize } from "~/routes/($lang).generation._index/utils/generation-size-options"
 
 type Props = {
@@ -37,12 +41,16 @@ export class GenerationConfigAction {
    * 設定をリセットする
    * @returns
    */
-  reset() {
+  reset(isR18Allowed = false) {
     return new GenerationConfigAction(
       new GenerationConfigState({
         ...this.state,
         promptText: config.generationFeature.defaultPromptValue,
-        negativePromptText: config.generationFeature.defaultNegativePromptValue,
+        negativePromptText: getDefaultNegativePrompt(
+          config.generationFeature.defaultImageModelType,
+          isR18Allowed,
+        ),
+        sizeType: config.generationFeature.defaultSizeType,
         modelId: config.generationFeature.defaultImageModelId,
         modelIds: config.generationFeature.defaultImageModelIds,
         modelType: config.generationFeature.defaultImageModelType,
@@ -914,7 +922,8 @@ export class GenerationConfigAction {
     const isDefaultPrompt =
       negativePromptText === "EasyNegative" ||
       negativePromptText === "Mayng" ||
-      negativePromptText === "negativeXL_D"
+      negativePromptText === "negativeXL_D" ||
+      SDXL_DEFAULT_NEGATIVE_PROMPTS.includes(negativePromptText)
 
     // 入力した内容と空欄はモデルを変えてもそのまま
     if (!isDefaultPrompt) {

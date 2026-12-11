@@ -60,6 +60,7 @@ type AppConfig = {
     defaultImageLoraModelNames: string[]
     defaultPromptValue: string
     defaultNegativePromptValue: string
+    defaultSizeType: string
     defaultScaleValue: number
     defaultStepsValue: number
     defaultSamplerValue: string
@@ -251,19 +252,19 @@ export const config: AppConfig = {
    */
   generationFeature: {
     /**
-     * デフォルトのモデルのID
+     * 「最近」の初期値（保存した設定がない新規ユーザーだけ。Pie Blueberry v2 / Visionary Illustrious Mix / CyberRealistic XL）
      */
-    defaultImageModelIds: ["1", "3", "19"],
+    defaultImageModelIds: ["788", "717", "789"],
     imageGenerationMaxSteps: 30,
     imageGenerationMinSteps: 4,
     /**
      * デフォルトのモデルのID
      */
-    defaultImageModelId: "1",
+    defaultImageModelId: "788",
     /**
      * デフォルトのモデルの種別
      */
-    defaultImageModelType: "SD1",
+    defaultImageModelType: "SDXL",
     /**
      * デフォルトの生成パラメータ
      */
@@ -271,10 +272,12 @@ export const config: AppConfig = {
     defaultImageLoraModelNames: ["flat1", "flatBG"],
     defaultPromptValue:
       "masterpiece, best quality, extremely detailed, anime, girl, skirt",
-    defaultNegativePromptValue: "EasyNegative, bad_prompt_version2, badhandv4",
-    defaultScaleValue: 7,
-    defaultStepsValue: 20,
-    defaultSamplerValue: "DPM++ 2M",
+    defaultNegativePromptValue:
+      "nsfw, worst quality, low quality, bad anatomy, bad hands, watermark",
+    defaultSizeType: "SD3_832_1216",
+    defaultScaleValue: 5,
+    defaultStepsValue: 28,
+    defaultSamplerValue: "Euler a",
     defaultClipSkipValue: 2,
     samplerValues: [
       "Euler a",
@@ -291,7 +294,7 @@ export const config: AppConfig = {
       "DPM++ 2M SDE Karras",
       "DDIM",
     ],
-    defaultVaeValue: "vae-ft-mse-840000-ema-pruned",
+    defaultVaeValue: "sdxl_vae",
     vaeValues: [
       "kl-f8-anime2",
       "clearvae_v23",

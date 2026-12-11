@@ -177,7 +177,8 @@ export function GenerationConfigRestoration(props: Props) {
           context.updateSettings(
             workData.generationModelId ?? "",
             workData.steps ?? config.generationFeature.defaultStepsValue,
-            config.generationFeature.defaultImageModelType,
+            // 作品の設定にはモデルの種類がないので、昔からの SD1 のまま読む（初期のモデルは SDXL）
+            "SD1",
             workData.sampler ?? config.generationFeature.defaultSamplerValue,
             workData.scale ?? config.generationFeature.defaultScaleValue,
             workData.vae ?? config.generationFeature.defaultVaeValue,

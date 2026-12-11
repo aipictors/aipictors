@@ -2,6 +2,14 @@ import { useLingui } from "@lingui/react/macro"
 import { useEffect, useRef } from "react"
 import { toast } from "sonner"
 import { containsJapanese } from "~/hooks/use-content-text"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
+import { addQualityPrompt } from "~/lib/user-models/recommended-prompts"
+import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import {
+  findRepresentativeModel,
+  settingsForRepresentative,
+} from "~/routes/($lang).generation._index/utils/representative-models"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { readGenerationPendingPrompt } from "~/routes/($lang).generation._index/utils/generation-simple-entry"
 
@@ -40,6 +48,15 @@ export function useGenerationAutoSubmit(props: Props) {
 
   const applyPrompt = useApplyGenerationEntryPrompt()
 
+  const [, setScheduler] = useGenerationScheduler()
+
+  const userModelSelection = useUserModelSelection()
+
+  const isR18Allowed = useR18Allowed()
+
+  /** おすすめの設定を入れたあとの、プロンプト欄の中身（品質タグつき） */
+  const appliedPromptRef = useRef<string | null>(null)
+
   const hasSignedTerms = context.user?.hasSignedImageGenerationTerms === true
 
   const promptText = context.config.promptText
@@ -51,8 +68,46 @@ export function useGenerationAutoSubmit(props: Props) {
     const pending = readGenerationPendingPrompt()
     if (pending === null) return
 
+    // 画面に「おすすめの設定で作ります」と出しているので、イラスト向けの代表モデルとおすすめの設定
+    // （サイズ・サンプラー・品質タグ・ネガティブ）に揃えてから、プロンプトを入れる。
+    // 代表モデルが見つからないときは今の設定のまま
+    if (appliedPromptRef.current === null) {
+      const genre = isR18Allowed ? "r18-illustration" : "illustration"
+      const model = findRepresentativeModel(genre, context.imageModels)
+      if (model) {
+        const settings = settingsForRepresentative(genre, model.name)
+        if (userModelSelection.checkpoint) {
+          userModelSelection.clearCheckpoint({ restore: false })
+        }
+        context.updateModelId(
+          model.id,
+          model.type,
+          true,
+          settings.vae ?? undefined,
+        )
+        context.updateSizeType(settings.sizeType)
+        context.updateSamplingSettings({
+          sampler: settings.sampler,
+          scale: settings.scale,
+          steps: settings.steps,
+          clipSkip: settings.clipSkip,
+        })
+        setScheduler(settings.scheduler)
+        const prompt = addQualityPrompt(pending.prompt, settings.qualityPrompt)
+        context.updatePromptAndNegativePrompt(prompt, settings.negativePrompt)
+        context.changeLanguageUsedForPrompt(
+          containsJapanese(pending.prompt) ? "jp" : null,
+        )
+        appliedPromptRef.current = prompt
+      } else {
+        appliedPromptRef.current = pending.prompt
+        applyPrompt(pending.prompt)
+      }
+      return
+    }
+
     // 先にプロンプト欄に入れて、入ったあとの設定で生成する
-    if (promptText !== pending.prompt) {
+    if (promptText !== appliedPromptRef.current) {
       applyPrompt(pending.prompt)
       return
     }

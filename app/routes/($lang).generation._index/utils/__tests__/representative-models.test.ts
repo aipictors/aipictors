@@ -62,3 +62,17 @@ describe("findRepresentativeModel", () => {
     expect(REPRESENTATIVE_GENRES).toHaveLength(6)
   })
 })
+
+describe("全年齢向けのネガティブ", () => {
+  const negativeOf = (genre: Parameters<typeof settingsForRepresentative>[0]) =>
+    settingsForRepresentative(genre, "x").negativePrompt.split(", ")
+
+  it("全年齢のジャンルには nsfw が入り、R18 のジャンルには入らない", () => {
+    expect(negativeOf("illustration")).toContain("nsfw")
+    expect(negativeOf("real")).toContain("nsfw")
+    expect(negativeOf("semi-real")).toContain("nsfw")
+    expect(negativeOf("background")).toContain("nsfw")
+    expect(negativeOf("r18-illustration")).not.toContain("nsfw")
+    expect(negativeOf("r18-real")).not.toContain("nsfw")
+  })
+})

@@ -1,3 +1,4 @@
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { useLingui } from "@lingui/react/macro"
 import { BookTextIcon, ChevronRightIcon, RotateCcwIcon } from "lucide-react"
 import { useId, useRef, useState } from "react"
@@ -22,6 +23,7 @@ import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/uti
  */
 export function GenerationMobilePromptCard() {
   const context = useGenerationContext()
+  const isR18Allowed = useR18Allowed()
 
   const { t } = useLingui()
 
@@ -168,7 +170,10 @@ export function GenerationMobilePromptCard() {
               className="gap-1.5 text-muted-foreground"
               onClick={() => {
                 context.updateNegativePrompt(
-                  getDefaultNegativePrompt(context.config.modelType),
+                  getDefaultNegativePrompt(
+            context.config.modelType,
+            isR18Allowed,
+          ),
                 )
               }}
             >

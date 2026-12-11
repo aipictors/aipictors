@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useContext } from "react"
 import { userModelsQueryKeys } from "~/components/user-models/use-user-models"
 import { config } from "~/config"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import {
   parseUserLoraName,
   splitTriggerWords,
@@ -41,6 +42,7 @@ export function sendGenerationConfig(
 }
 
 export function useGenerationContext() {
+  const isR18Allowed = useR18Allowed()
   const dataContext = useContext(GenerationQueryContext)
 
   const configContext = GenerationConfigContext.useSelector((state) => {
@@ -740,7 +742,7 @@ export function useGenerationContext() {
    * データリセット
    */
   const reset = () => {
-    const value = getConfigAction().reset().getState()
+    const value = getConfigAction().reset(isR18Allowed).getState()
     sendConfig(value)
   }
 

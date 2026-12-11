@@ -1,3 +1,4 @@
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { useLingui } from "@lingui/react/macro"
 import { BookTextIcon, RotateCcwIcon } from "lucide-react"
 import { useBoolean } from "usehooks-ts"
@@ -11,6 +12,7 @@ import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/uti
 
 export function GenerationNegativePromptView() {
   const context = useGenerationContext()
+  const isR18Allowed = useR18Allowed()
 
   const { value, setTrue, setFalse } = useBoolean()
 
@@ -23,7 +25,10 @@ export function GenerationNegativePromptView() {
       title={t`ネガティブを初期値に戻す`}
       onClick={() => {
         context.updateNegativePrompt(
-          getDefaultNegativePrompt(context.config.modelType),
+          getDefaultNegativePrompt(
+            context.config.modelType,
+            isR18Allowed,
+          ),
         )
       }}
     >

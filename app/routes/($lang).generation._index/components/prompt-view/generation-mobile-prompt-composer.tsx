@@ -1,3 +1,4 @@
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { useLingui } from "@lingui/react/macro"
 import { BookTextIcon, PencilLineIcon, RotateCcwIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
@@ -30,6 +31,7 @@ import { getDefaultNegativePrompt } from "~/routes/($lang).generation._index/uti
  */
 export function GenerationMobilePromptComposer() {
   const context = useGenerationContext()
+  const isR18Allowed = useR18Allowed()
   const photoComposite = usePhotoComposite()
   const isPhotoComposite = isPhotoCompositeActive(
     photoComposite,
@@ -72,7 +74,10 @@ export function GenerationMobilePromptComposer() {
   const onReset = () => {
     if (isNegative) {
       context.updateNegativePrompt(
-        getDefaultNegativePrompt(context.config.modelType),
+        getDefaultNegativePrompt(
+            context.config.modelType,
+            isR18Allowed,
+          ),
       )
       return
     }

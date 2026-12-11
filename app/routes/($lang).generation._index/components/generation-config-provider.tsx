@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { config } from "~/config"
+import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { GenerationConfigPersistent } from "~/routes/($lang).generation._index/components/generation-config-persistent"
 import { GenerationConfigRestoration } from "~/routes/($lang).generation._index/components/generation-config-restoration"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
@@ -71,6 +72,7 @@ type Props = {
  */
 export function GenerationConfigProvider(props: Props) {
   const modelType = config.generationFeature.defaultImageModelType
+  const isR18Allowed = useR18Allowed()
 
   // 読み込みは最初の描画で 1 回だけ（状態機械は最初の値しか使わない）
   const [{ snapshot, largeFieldRefs }] = useState(readPersistedSnapshot)
@@ -86,11 +88,11 @@ export function GenerationConfigProvider(props: Props) {
           modelIds: config.generationFeature.defaultImageModelIds,
           favoriteModelIds: [],
           promptText: "",
-          negativePromptText: getDefaultNegativePrompt(modelType),
+          negativePromptText: getDefaultNegativePrompt(modelType, isR18Allowed),
           sampler: config.generationFeature.defaultSamplerValue,
           scale: config.generationFeature.defaultScaleValue,
           seed: -1,
-          sizeType: "SD1_512_768",
+          sizeType: config.generationFeature.defaultSizeType,
           steps: config.generationFeature.defaultStepsValue,
           vae: config.generationFeature.defaultVaeValue,
           modelType: modelType,
