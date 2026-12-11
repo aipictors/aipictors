@@ -37885,8 +37885,8 @@ msgid "次のイベント"
 msgstr "Nästa evenemang"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "Detta verk publicerades av skaparen från deras genereringshistorik på Aipictors. Kompositionen som användes vid det tillfället (modell, prompt, negativ prompt, storlek, Seed, inställningar för sampler, etc.) har sparats, vilket gör att du kan öppna genereringsvyn med samma inställningar."
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "Detta verk publicerades av skaparen från deras genereringshistorik på Aipictors. Kompositionen som användes vid det tillfället (modell, prompt, negativ prompt, storlek, Seed, inställningar för sampler, etc.) har sparats, vilket gör att du kan öppna genereringsvyn med samma inställningar."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44453,6 +44453,10 @@ msgstr "Visa abonnemang"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "Skapa kompositionen med en ställbar docka och kamera i 3D-studion"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "Detta verk publicerades av kreatören från deras genereringshistorik på Aipictors. Du kan öppna genereringsläget med den konfiguration som användes vid det tillfället (inställningar som modell, prompt, negativ prompt, storlek och sampler). Seed-värdet kommer att bli slumpmässigt (-1), så du får en unik bild varje gång, även med samma inställningar."
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"

@@ -37884,8 +37884,8 @@ msgid "次のイベント"
 msgstr "Nächstes Event"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "Dieses Werk wurde vom Ersteller aus seinem Aipictors-Generierungsverlauf gepostet. Die damals verwendete Anordnung (Einstellungen für Modell, Prompt, Negativ-Prompt, Größe, Seed, Sampler usw.) ist gespeichert, sodass du den Generierungsbildschirm direkt mit diesen Einstellungen öffnen kannst."
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "Dieses Werk wurde vom Ersteller aus seinem Aipictors-Generierungsverlauf gepostet. Die damals verwendete Anordnung (Einstellungen für Modell, Prompt, Negativ-Prompt, Größe, Seed, Sampler usw.) ist gespeichert, sodass du den Generierungsbildschirm direkt mit diesen Einstellungen öffnen kannst."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44452,6 +44452,10 @@ msgstr "Tarife ansehen"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "Komposition mit einer posierbaren Puppe und Kamera im 3D-Studio festlegen"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "Dieses Werk wurde vom Ersteller aus seinem Aipictors-Generierungsverlauf veröffentlicht. Du kannst den Generierungsbildschirm mit der damals verwendeten Konfiguration öffnen (Einstellungen wie Modell, Prompt, Negativ-Prompt, Größe und Sampler). Der Seed wird auf zufällig (-1) gesetzt, daher erhältst du trotz gleicher Einstellungen jedes Mal ein anderes Bild."
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"

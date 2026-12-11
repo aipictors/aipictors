@@ -37884,8 +37884,8 @@ msgid "次のイベント"
 msgstr "下一次活動"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "此作品是由創作者從 Aipictors 的生成紀錄中發布的。當時的生成構圖（模型、提示詞、負面提示詞、尺寸、Seed、取樣器等設定）皆已保存，您可以直接使用相同的設定開啟生成頁面。"
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "此作品是由創作者從 Aipictors 的生成紀錄中發布的。當時的生成構圖（模型、提示詞、負面提示詞、尺寸、Seed、取樣器等設定）皆已保存，您可以直接使用相同的設定開啟生成頁面。"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44452,6 +44452,10 @@ msgstr "查看方案"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "在 3D 工作室中，透過可調整姿勢的人偶與攝影機決定構圖"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "此作品為發布者從 Aipictors 生成紀錄中所發布的作品。你可以使用當時生成的配置（模型、提示詞、負面提示詞、尺寸、採樣器等設定）開啟生成畫面。由於種子值（Seed）將設為隨機（-1），即使設定相同，每次生成的圖片也會不同。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"

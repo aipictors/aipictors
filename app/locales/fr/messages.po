@@ -31963,7 +31963,7 @@ msgstr "Aucune proposition pour le moment. Soyez le premier !"
 
 #: app/components/model-library/model-library.tsx
 msgid "合わない LoRA を {hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。"
-msgstr ""
+msgstr "{hiddenUnusableCount} LoRA incompatibles sont masqués. Changez de modèle pour afficher les LoRA utilisables."
 
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "大きく開ける"
@@ -36219,7 +36219,7 @@ msgstr "Illustrations, photos, vidéos et romans IA réunis au même endroit. Co
 
 #: app/components/model-library/model-library.tsx
 msgid "今のモデルに合わない LoRA を {hiddenUnusableCount} 件隠しています"
-msgstr ""
+msgstr "{hiddenUnusableCount} LoRA non compatibles avec le modèle actuel sont masqués"
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
@@ -37885,8 +37885,8 @@ msgid "次のイベント"
 msgstr "Le prochain événement"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "Cette œuvre a été publiée par l'auteur à partir de son historique de génération Aipictors. La composition utilisée à ce moment-là (modèle, prompt, prompt négatif, taille, graine, paramètres de l'échantillonneur, etc.) a été enregistrée, ce qui vous permet d'ouvrir l'écran de génération avec les mêmes paramètres."
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "Cette œuvre a été publiée par l'auteur à partir de son historique de génération Aipictors. La composition utilisée à ce moment-là (modèle, prompt, prompt négatif, taille, graine, paramètres de l'échantillonneur, etc.) a été enregistrée, ce qui vous permet d'ouvrir l'écran de génération avec les mêmes paramètres."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44453,6 +44453,10 @@ msgstr "Voir les offres"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "Définissez la composition avec une poupée articulée et une caméra dans le studio 3D"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "Cette œuvre a été publiée par son créateur à partir de son historique de génération sur Aipictors. Vous pouvez ouvrir l'écran de génération avec la configuration utilisée à ce moment-là (paramètres tels que le modèle, le prompt, le prompt négatif, la taille et l'échantillonneur). Le seed sera aléatoire (-1), vous obtiendrez donc une image différente à chaque fois, même avec les mêmes réglages."
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"

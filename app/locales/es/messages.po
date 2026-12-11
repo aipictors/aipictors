@@ -37883,8 +37883,8 @@ msgid "次のイベント"
 msgstr "Próximo evento"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "Esta obra fue publicada por el creador desde su historial de generación en Aipictors. La composición utilizada en ese momento (configuración de modelo, prompt, prompt negativo, tamaño, semilla, sampler, etc.) está guardada, lo que te permite abrir la pantalla de generación con esos mismos ajustes."
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "Esta obra fue publicada por el creador desde su historial de generación en Aipictors. La composición utilizada en ese momento (configuración de modelo, prompt, prompt negativo, tamaño, semilla, sampler, etc.) está guardada, lo que te permite abrir la pantalla de generación con esos mismos ajustes."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44451,6 +44451,10 @@ msgstr "Ver planes"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "Establece la composición con un muñeco articulado y la cámara en el estudio 3D"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "Esta obra fue publicada por el autor desde su historial de generación en Aipictors. Puedes abrir la pantalla de generación con la configuración utilizada en ese momento (ajustes como modelo, prompt, prompt negativo, tamaño y sampler). La semilla (seed) será aleatoria (-1), por lo que obtendrás una imagen distinta cada vez, incluso con la misma configuración."
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"

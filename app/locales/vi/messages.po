@@ -37885,8 +37885,8 @@ msgid "次のイベント"
 msgstr "Sự kiện tiếp theo"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "Tác phẩm này được người đăng tải từ lịch sử tạo ảnh trên Aipictors. Bố cục được sử dụng tại thời điểm đó (cài đặt về mô hình, prompt, negative prompt, kích thước, Seed, trình lấy mẫu, v.v.) đã được lưu lại, cho phép bạn mở màn hình tạo ảnh với cùng các cài đặt đó."
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "Tác phẩm này được người đăng tải từ lịch sử tạo ảnh trên Aipictors. Bố cục được sử dụng tại thời điểm đó (cài đặt về mô hình, prompt, negative prompt, kích thước, Seed, trình lấy mẫu, v.v.) đã được lưu lại, cho phép bạn mở màn hình tạo ảnh với cùng các cài đặt đó."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44453,6 +44453,10 @@ msgstr "Xem gói"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "Thiết lập bố cục bằng mô hình búp bê và camera trong studio 3D"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "Tác phẩm này được đăng từ lịch sử tạo ảnh trên Aipictors của tác giả. Bạn có thể mở màn hình tạo ảnh với cấu hình được sử dụng tại thời điểm đó (các cài đặt như mô hình, prompt, negative prompt, kích thước, sampler, v.v.). Seed sẽ được đặt thành ngẫu nhiên (-1), nên bạn sẽ nhận được hình ảnh khác nhau mỗi lần, ngay cả khi sử dụng cùng cài đặt."
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"

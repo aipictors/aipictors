@@ -37886,8 +37886,8 @@ msgid "次のイベント"
 msgstr "Il prossimo evento"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
-msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
-msgstr "Quest'opera è stata pubblicata dall'autore partendo dalla sua cronologia di generazione su Aipictors. La composizione utilizzata in quel momento (modello, prompt, prompt negativo, dimensioni, seed, impostazioni del campionatore, ecc.) è salvata, permettendoti di aprire la schermata di generazione con le stesse identiche impostazioni."
+#~ msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・Seed・サンプラーなどの設定）が保存されていて、同じ構成のまま生成画面を開けます。"
+#~ msgstr "Quest'opera è stata pubblicata dall'autore partendo dalla sua cronologia di generazione su Aipictors. La composizione utilizzata in quel momento (modello, prompt, prompt negativo, dimensioni, seed, impostazioni del campionatore, ecc.) è salvata, permettendoti di aprire la schermata di generazione con le stesse identiche impostazioni."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "AI画像生成"
@@ -44454,6 +44454,10 @@ msgstr "Vedi i piani"
 #: app/components/guides/guide-features.tsx
 msgid "3Dスタジオで、人形のポーズとカメラから構図を決める"
 msgstr "Imposta la composizione con un manichino snodabile e una fotocamera nello studio 3D"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
+msgid "この作品は、投稿者が Aipictors の生成履歴から投稿した作品です。そのとき生成した構成（モデル・プロンプト・ネガティブプロンプト・サイズ・サンプラーなどの設定）で生成画面を開けます。Seed はランダム（-1）になるので、同じ構成でも毎回ちがう絵ができます。"
+msgstr "Questa opera è stata pubblicata dall'autore dalla propria cronologia di generazione su Aipictors. Puoi aprire la schermata di generazione con la configurazione utilizzata in quel momento (impostazioni come modello, prompt, prompt negativo, dimensioni e sampler). Il Seed sarà impostato su casuale (-1), quindi otterrai un'immagine diversa ogni volta, anche con le stesse impostazioni."
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランの特典は加入期間を過ぎると全て無効となります。"
