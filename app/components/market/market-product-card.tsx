@@ -60,6 +60,13 @@ export function MarketUserAvatar(props: {
         props.className,
       )}
       style={{ width: size, height: size }}
+      // アイコンが消えている・読めないときは既定の画像に
+      onError={(event) => {
+        const img = event.currentTarget
+        if (!img.src.endsWith("/images/noProfile.webp")) {
+          img.src = "/images/noProfile.webp"
+        }
+      }}
     />
   )
 }
