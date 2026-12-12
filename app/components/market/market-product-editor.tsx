@@ -1,5 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link, useNavigate, useSearchParams } from "@remix-run/react"
+import { useSearchParams } from "@remix-run/react"
+import { Link, toLocalePathname, useNavigate } from "~/lib/app/locale-router"
+import { getPathLocale } from "~/utils/locale-path"
 import {
   CheckCircle2Icon,
   CircleIcon,
@@ -290,7 +292,10 @@ export function MarketProductEditor(props: { productId: string | null }) {
         window.history.replaceState(
           window.history.state,
           "",
-          `/sell/${result.product.id}`,
+          toLocalePathname(
+            getPathLocale(window.location.pathname),
+            `/sell/${result.product.id}`,
+          ),
         )
       }
       return result.product

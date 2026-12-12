@@ -1,8 +1,10 @@
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
-import { Link, useSearchParams } from "@remix-run/react"
+import { useSearchParams } from "@remix-run/react"
+import { Link } from "~/lib/app/locale-router"
 import { Loader2Icon } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -30,8 +32,14 @@ import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
-export const meta: MetaFunction = () =>
-  marketMeta({ title: "出品の管理・売上", path: "/dashboard", noindex: true })
+export const meta: MetaFunction = (props) =>
+  marketMeta({
+    lang: props.params.lang,
+    title: getLinguiI18nForLang(props.params.lang)._(
+      msg({ message: "出品の管理・売上", context: "meta" }),
+    ),
+    noindex: true,
+  })
 
 type Me = { seller: MarketSeller | null; sales: MarketSales }
 const TABS = ["products", "sales", "payout", "seller"] as const

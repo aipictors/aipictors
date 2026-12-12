@@ -1,5 +1,12 @@
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { useLocation } from "@remix-run/react"
+import { getPathLocale } from "~/utils/locale-path"
+import {
+  marketCollectionJsonLd,
+  marketWebSiteJsonLd,
+} from "~/components/market/market-jsonld"
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "@remix-run/react"
+import { Link } from "~/lib/app/locale-router"
 import {
   BanknoteIcon,
   BookOpenIcon,
@@ -323,7 +330,9 @@ function MarketHomeSkeleton() {
  * マーケットのトップ（market.aipictors.com/）。www のトップと同じルートで、ドメインで出し分ける
  */
 export function MarketHomePage(props: { initial: MarketHomeData | null }) {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
+  const location = useLocation()
+  const locale = getPathLocale(location.pathname)
   const mode = useMarketRatingMode()
   const [data, setData] = useState<MarketHomeData>(props.initial ?? EMPTY)
   const [loading, setLoading] = useState(props.initial === null)
@@ -361,6 +370,16 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
 
   return (
     <MarketLayout>
+      <AppJsonLdScript
+        jsonLd={[
+          marketWebSiteJsonLd(locale, i18n),
+          marketCollectionJsonLd(locale, {
+            name: t`新着`,
+            path: "/items",
+            products: latest,
+          }),
+        ]}
+      />
       <div className="space-y-8 md:space-y-10">
         <MarketHeroBanners />
         <MarketBrowseBar tags={data.tags} />

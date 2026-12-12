@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
-import { useNavigate } from "@remix-run/react"
+import { useNavigate } from "~/lib/app/locale-router"
 import { getAuth, signInWithCustomToken } from "firebase/auth"
 import { Loader2Icon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"

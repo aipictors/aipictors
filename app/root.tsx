@@ -80,6 +80,7 @@ import {
   buildLocalePath,
 } from "~/utils/locale-path"
 import { LinguiProvider } from "~/lib/i18n/lingui-provider"
+import { isMarketHostname, MARKET_ORIGIN } from "~/lib/market/market-host"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import {
@@ -155,6 +156,8 @@ type RootLoaderData = {
   layoutHint?: LayoutHint
   /** 作品一覧のサムネイルの並べ方（app/hooks/use-grid-layout.ts） */
   gridLayout?: GridLayout
+  /** マーケット（market.aipictors.com）で開いている。canonical・hreflang をマーケットのドメインにする */
+  isMarketHost?: boolean
 }
 
 const defaultRootLoaderData: RootLoaderData = {
@@ -346,6 +349,7 @@ export const loader = async ({
 
   return json<RootLoaderData>({
     ...maintenanceStatus,
+    isMarketHost: isMarketHostname(url.hostname),
     renderedAt: Date.now(),
     layoutHint: getLayoutHint(request),
     gridLayout: getGridLayout(request),
@@ -486,7 +490,7 @@ export function Layout(props: Props): React.ReactNode {
     .findLast((locales) => locales !== undefined)
   const alternateLocaleUrls = buildAlternateLocaleUrls(
     location.pathname,
-    config.siteURL,
+    loaderData.isMarketHost ? MARKET_ORIGIN : config.siteURL,
     location.search,
     indexedLocales,
   )
@@ -768,15 +772,16 @@ export function Layout(props: Props): React.ReactNode {
         ).test(location.pathname) && <meta name="rating" content="adult" />}
         <link rel="canonical" href={alternateLocaleUrls.canonical} />
         <meta property="og:url" content={alternateLocaleUrls.canonical} />
-        {location.pathname === buildLocalePath(htmlLang, "/") && (
-          <script
-            type="application/ld+json"
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の構造化データ
-            dangerouslySetInnerHTML={{
-              __html: serializeJsonLd(createSiteJsonLd(htmlLang)),
-            }}
-          />
-        )}
+        {location.pathname === buildLocalePath(htmlLang, "/") &&
+          !loaderData.isMarketHost && (
+            <script
+              type="application/ld+json"
+              // biome-ignore lint/security/noDangerouslySetInnerHtml: 固定の構造化データ
+              dangerouslySetInnerHTML={{
+                __html: serializeJsonLd(createSiteJsonLd(htmlLang)),
+              }}
+            />
+          )}
         {alternateLocaleUrls.hasLocaleAlternates && (
           <>
             {alternateLocaleUrls.alternates.map((alternate) => (

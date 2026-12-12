@@ -7,6 +7,7 @@ import { Loader2Icon } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { toMarketUrl } from "~/lib/market/market-host"
+import { buildLocalePath, getPathLocale } from "~/utils/locale-path"
 
 export const meta: MetaFunction = () => [
   { title: "マーケットへログイン - Aipictors" },
@@ -35,7 +36,11 @@ export default function MarketLoginPage() {
     if (auth.isLoading || started.current) return
     started.current = true
     if (auth.isNotLoggedIn && optional) {
-      window.location.replace(toMarketUrl(to))
+      window.location.replace(
+        toMarketUrl(
+          buildLocalePath(getPathLocale(window.location.pathname), to),
+        ),
+      )
       return
     }
     if (auth.isNotLoggedIn) {
@@ -49,7 +54,13 @@ export default function MarketLoginPage() {
         if (!token) throw new Error("no token")
         const hash = new URLSearchParams({ token, to })
         window.location.replace(
-          `${toMarketUrl("/auth/handoff")}#${hash.toString()}`,
+          `${toMarketUrl(
+            // 今の言語のまま、マーケットでもログインする（/en/market/login → market の /en/auth/handoff）
+            buildLocalePath(
+              getPathLocale(window.location.pathname),
+              "/auth/handoff",
+            ),
+          )}#${hash.toString()}`,
         )
       })
       .catch(() => setFailed(true))

@@ -1,3 +1,10 @@
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { useLocation } from "@remix-run/react"
+import { getPathLocale } from "~/utils/locale-path"
+import {
+  marketBreadcrumbJsonLd,
+  marketSellerJsonLd,
+} from "~/components/market/market-jsonld"
 import { useLingui } from "@lingui/react/macro"
 import {
   json,
@@ -7,7 +14,12 @@ import {
 import { useLoaderData } from "@remix-run/react"
 import { useEffect, useState } from "react"
 import { MarketLayout } from "~/components/market/market-layout"
-import { marketMeta } from "~/components/market/market-meta"
+import {
+  marketMeta,
+  marketSellerCardUrl,
+} from "~/components/market/market-meta"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { msg } from "@lingui/core/macro"
 import {
   isVisibleInMode,
   useMarketRatingMode,
@@ -44,17 +56,47 @@ export async function loader(props: LoaderFunctionArgs) {
 }
 
 export const meta: MetaFunction<typeof loader> = (props) => {
-  const user = props.data?.data?.users[props.data.userId]
+  const i18n = getLinguiI18nForLang(props.params.lang)
+  const userId = props.data?.userId ?? ""
+  const user = props.data?.data?.users[userId]
+  const count = props.data?.data?.products.length ?? 0
+  if (!user) {
+    return marketMeta({
+      lang: props.params.lang,
+      title: i18n._(msg({ message: "出品者", context: "meta" })),
+      noindex: true,
+    })
+  }
+  const title = i18n._({
+    ...msg({ message: "{name}さんのショップ", context: "meta" }),
+    values: { name: user.name },
+  })
+  const summary = i18n._({
+    ...msg({
+      message:
+        "{name}さんが Aipictors マーケットで販売している AI 作品（{count}点）。",
+      context: "meta",
+    }),
+    values: { name: user.name, count: count.toLocaleString() },
+  })
   return marketMeta({
-    title: user ? `${user.name}さんのマーケット` : "出品者",
-    description: props.data?.data?.seller?.bio,
-    path: `/sellers/${props.data?.userId ?? ""}`,
+    lang: props.params.lang,
+    title,
+    description: props.data?.data?.seller?.bio
+      ? `${summary}${props.data.data.seller.bio}`
+      : summary,
+    image: marketSellerCardUrl(props.params.lang, userId),
+    imageAlt: title,
+    type: "profile",
+    // 販売中の商品がない出品者のページは検索に載せない
+    noindex: count === 0,
   })
 }
 
 /** 出品者のページ（紹介文と販売中の商品） */
 export default function MarketSellerPage() {
-  const { t } = useLingui()
+  const { t, i18n } = useLingui()
+  const location = useLocation()
   const { userId, data: initial } = useLoaderData<typeof loader>()
   const mode = useMarketRatingMode()
   const [data, setData] = useState<SellerData | null>(initial)
@@ -74,8 +116,29 @@ export default function MarketSellerPage() {
     isVisibleInMode(p.rating, mode),
   )
 
+  const locale = getPathLocale(location.pathname)
   return (
     <MarketLayout>
+      {user && (
+        <AppJsonLdScript
+          jsonLd={[
+            marketSellerJsonLd(locale, {
+              userId,
+              name: user.name,
+              login: user.login,
+              iconUrl: user.iconUrl,
+              bio: data?.seller?.bio ?? "",
+              products: data?.products ?? [],
+            }),
+            marketBreadcrumbJsonLd(locale, i18n, [
+              {
+                name: t`${user.name}さんのショップ`,
+                path: `/sellers/${userId}`,
+              },
+            ]),
+          ]}
+        />
+      )}
       <div className="mb-8 flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left">
         <MarketUserAvatar user={user} size={88} className="border" />
         <div className="min-w-0 space-y-1">

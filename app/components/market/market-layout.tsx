@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link, useLocation, useNavigate } from "@remix-run/react"
+import { useLocation } from "@remix-run/react"
+import { Link, useNavigate } from "~/lib/app/locale-router"
 import { getAuth, signOut } from "firebase/auth"
 import {
   BanknoteIcon,
@@ -32,11 +33,14 @@ import {
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { toWwwUrl } from "~/lib/market/market-host"
+import { buildLocalePath, getPathLocale } from "~/utils/locale-path"
 import { cn } from "~/lib/utils"
 
 /** www でログインして、マーケットへ引き継ぐ（Firebase のログインはドメインごとなので） */
 export const toMarketLoginUrl = (to: string) =>
-  toWwwUrl(`/market/login?to=${encodeURIComponent(to)}`)
+  toWwwUrl(
+    `${buildLocalePath(getPathLocale(to), "/market/login")}?to=${encodeURIComponent(to)}`,
+  )
 
 export function MarketLogo(props: { className?: string }) {
   const { t } = useLingui()

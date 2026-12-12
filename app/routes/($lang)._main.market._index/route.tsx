@@ -7,5 +7,8 @@ import { type LoaderFunctionArgs, redirect } from "@remix-run/cloudflare"
 export function loader(props: LoaderFunctionArgs) {
   const url = new URL(props.request.url)
   const to = url.searchParams.get("to") ?? "/"
-  return redirect(`/market/login?to=${encodeURIComponent(to)}&optional=1`)
+  const prefix = props.params.lang ? `/${props.params.lang}` : ""
+  return redirect(
+    `${prefix}/market/login?to=${encodeURIComponent(to)}&optional=1`,
+  )
 }

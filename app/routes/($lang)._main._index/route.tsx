@@ -34,7 +34,9 @@ import { marketHomeMeta } from "~/components/market/market-meta"
 import { loadMarketHome } from "~/lib/market/market-home.server"
 
 export const meta: MetaFunction<typeof loader> = (props) => {
-  if (props.data && "marketHome" in props.data) return marketHomeMeta()
+  if (props.data && "marketHome" in props.data) {
+    return marketHomeMeta(props.params.lang)
+  }
   return createMeta(META.HOME, undefined, props.params.lang)
 }
 

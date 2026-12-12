@@ -1,6 +1,8 @@
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
-import { Link } from "@remix-run/react"
+import { Link } from "~/lib/app/locale-router"
 import { Loader2Icon } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import {
@@ -22,8 +24,14 @@ import {
 } from "~/lib/market/market-api"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
-export const meta: MetaFunction = () =>
-  marketMeta({ title: "購入した商品", path: "/purchases", noindex: true })
+export const meta: MetaFunction = (props) =>
+  marketMeta({
+    lang: props.params.lang,
+    title: getLinguiI18nForLang(props.params.lang)._(
+      msg({ message: "購入した商品", context: "meta" }),
+    ),
+    noindex: true,
+  })
 
 type Purchases = {
   items: Array<{

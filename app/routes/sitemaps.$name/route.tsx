@@ -1,3 +1,5 @@
+import { isMarketHostname } from "~/lib/market/market-host"
+import { marketSitemapResponse } from "~/lib/market/market-sitemap.server"
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { STYLE_NAMES } from "~/components/style-creators/style-names"
 import { getGuideUpdatedAt } from "~/lib/guides/guide-content"
@@ -151,6 +153,13 @@ const ONE_DAY = 24 * ONE_HOUR
  */
 export async function loader({ request, params, context }: LoaderFunctionArgs) {
   const name = params.name ?? ""
+  // マーケット（market.aipictors.com）の言語ごとのサイトマップ
+  if (isMarketHostname(new URL(request.url).hostname)) {
+    return (
+      (await marketSitemapResponse(context, name)) ??
+      new Response("Not Found", { status: 404 })
+    )
+  }
   const waitUntil = context.cloudflare?.ctx?.waitUntil?.bind(
     context.cloudflare.ctx,
   )

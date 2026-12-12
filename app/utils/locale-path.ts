@@ -183,6 +183,20 @@ const toCanonicalSearch = (search: string, pathname = "") => {
     return ""
   }
   const params = new URLSearchParams(search)
+  // マーケットの商品一覧（market.aipictors.com/items）は、カテゴリとタグごとの一覧を別のページとして残す
+  if (
+    new RegExp(String.raw`^\/(?:${PREFIXED_LOCALE_PATTERN}\/)?items\/?$`).test(
+      pathname,
+    )
+  ) {
+    const kept = new URLSearchParams()
+    const category = params.get("category")
+    const tag = params.get("tag")
+    if (category && /^[A-Z]+$/.test(category)) kept.set("category", category)
+    if (tag) kept.set("tag", tag)
+    const query = kept.toString()
+    return query ? `?${query}` : ""
+  }
   const page = Number.parseInt(params.get("page") ?? "", 10)
   const pageQuery = Number.isFinite(page) && page > 0 ? `page=${page}` : ""
   // イベント一覧は開催予定・終了で別の一覧なので残す（終了したイベントも検索に残す）

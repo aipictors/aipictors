@@ -1,10 +1,20 @@
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { useLocation } from "@remix-run/react"
+import { getPathLocale } from "~/utils/locale-path"
+import {
+  marketBreadcrumbJsonLd,
+  marketCollectionJsonLd,
+} from "~/components/market/market-jsonld"
+import { msg } from "@lingui/core/macro"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { useLingui } from "@lingui/react/macro"
 import {
   json,
   type LoaderFunctionArgs,
   type MetaFunction,
 } from "@remix-run/cloudflare"
-import { Link, useLoaderData, useSearchParams } from "@remix-run/react"
+import { useLoaderData, useSearchParams } from "@remix-run/react"
+import { Link } from "~/lib/app/locale-router"
 import {
   SearchIcon,
   SearchXIcon,
@@ -79,20 +89,60 @@ export async function loader(props: LoaderFunctionArgs) {
   )
 }
 
-export const meta: MetaFunction = (props) => {
+export const meta: MetaFunction<typeof loader> = (props) => {
+  const i18n = getLinguiI18nForLang(props.params.lang)
   const params = new URLSearchParams(props.location.search)
   const tag = params.get("tag")
   const q = params.get("q")
-  return marketMeta({
-    title: tag ? `#${tag} の商品` : q ? `「${q}」の商品` : "商品一覧",
-    path: `/items${props.location.search}`,
-    noindex: Boolean(q),
-  })
+  const category = params.get("category") as MarketCategory | null
+  const categoryLabel =
+    category && MARKET_CATEGORY_LABELS[category]
+      ? i18n._(MARKET_CATEGORY_LABELS[category])
+      : null
+  const title = tag
+    ? i18n._({
+        ...msg({ message: "#{tag} の作品・画像集", context: "meta" }),
+        values: { tag },
+      })
+    : categoryLabel
+      ? i18n._({
+          ...msg({ message: "AI{category}の販売・購入", context: "meta" }),
+          values: { category: categoryLabel },
+        })
+      : i18n._(msg({ message: "すべての商品", context: "meta" }))
+  const description = tag
+    ? i18n._({
+        ...msg({
+          message:
+            "タグ「{tag}」の AI イラスト・画像集・壁紙を Aipictors マーケットで。プレミアムコインで購入して、高画質のファイルをダウンロードできます。",
+          context: "meta",
+        }),
+        values: { tag },
+      })
+    : categoryLabel
+      ? i18n._({
+          ...msg({
+            message:
+              "AIで作った{category}を Aipictors マーケットで販売・購入。クリエイターの作品をプレミアムコインで買って、高画質のファイルをダウンロードできます。",
+            context: "meta",
+          }),
+          values: { category: categoryLabel },
+        })
+      : undefined
+  // キーワード検索・並び替え・価格だけが違う一覧は検索に載せない（canonical もカテゴリ・タグだけ残す）
+  const noindex =
+    Boolean(q) ||
+    params.has("sort") ||
+    params.has("minPrice") ||
+    params.has("maxPrice") ||
+    (props.data?.data?.products.length ?? 0) === 0
+  return marketMeta({ lang: props.params.lang, title, description, noindex })
 }
 
 /** 商品の一覧（キーワード・カテゴリ・タグ・並び替え・価格帯・年齢区分） */
 export default function MarketItemsPage() {
   const { t, i18n } = useLingui()
+  const location = useLocation()
   const loaderData = useLoaderData<typeof loader>()
   const initial = loaderData.data
   const [searchParams, setSearchParams] = useSearchParams()
@@ -227,8 +277,23 @@ export default function MarketItemsPage() {
         : "hover:bg-muted",
     )
 
+  const locale = getPathLocale(location.pathname)
+  const listPath = `/items${tag ? `?tag=${encodeURIComponent(tag)}` : category ? `?category=${category}` : ""}`
   return (
     <MarketLayout>
+      <AppJsonLdScript
+        jsonLd={[
+          marketCollectionJsonLd(locale, {
+            name: heading,
+            path: listPath,
+            products: visible,
+          }),
+          marketBreadcrumbJsonLd(locale, i18n, [
+            { name: t`すべての商品`, path: "/items" },
+            ...(tag || category ? [{ name: heading, path: listPath }] : []),
+          ]),
+        ]}
+      />
       <div className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h1 className="font-bold text-xl md:text-2xl">{heading}</h1>

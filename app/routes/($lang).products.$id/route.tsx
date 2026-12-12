@@ -1,15 +1,17 @@
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import { getPathLocale } from "~/utils/locale-path"
+import {
+  marketBreadcrumbJsonLd,
+  marketProductJsonLd,
+} from "~/components/market/market-jsonld"
 import { useLingui } from "@lingui/react/macro"
 import {
   json,
   type LoaderFunctionArgs,
   type MetaFunction,
 } from "@remix-run/cloudflare"
-import {
-  Link,
-  useLoaderData,
-  useLocation,
-  useSearchParams,
-} from "@remix-run/react"
+import { useLoaderData, useLocation, useSearchParams } from "@remix-run/react"
+import { Link } from "~/lib/app/locale-router"
 import {
   DownloadIcon,
   FileIcon,
@@ -24,7 +26,12 @@ import {
   MarketLayout,
   toMarketLoginUrl,
 } from "~/components/market/market-layout"
-import { marketMeta } from "~/components/market/market-meta"
+import {
+  marketMeta,
+  marketProductCardUrl,
+} from "~/components/market/market-meta"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { msg } from "@lingui/core/macro"
 import {
   isVisibleInMode,
   useMarketRatingMode,
@@ -57,6 +64,7 @@ import {
   marketErrorMessage,
   marketGet,
   marketPost,
+  marketCategoryLabel,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
@@ -79,13 +87,39 @@ export async function loader(props: LoaderFunctionArgs) {
 }
 
 export const meta: MetaFunction<typeof loader> = (props) => {
-  const product = props.data?.detail?.product
-  if (!product) return marketMeta({ title: "商品", noindex: true })
+  const i18n = getLinguiI18nForLang(props.params.lang)
+  const detail = props.data?.detail
+  const product = detail?.product
+  if (!product) {
+    return marketMeta({
+      lang: props.params.lang,
+      title: i18n._(msg({ message: "商品が見つかりません", context: "meta" })),
+      noindex: true,
+    })
+  }
+  const user = detail.users[product.userId]
+  const summary = i18n._({
+    ...msg({
+      message:
+        "{creator}さんの{category}「{title}」。{price}コインで購入して、高画質のファイルをダウンロードできます。",
+      context: "meta",
+    }),
+    values: {
+      creator: user?.name ?? "",
+      category: marketCategoryLabel(product.category, i18n),
+      title: product.title,
+      price: product.priceCoins.toLocaleString(),
+    },
+  })
   return marketMeta({
+    lang: props.params.lang,
     title: product.title,
-    description: product.description,
-    path: `/products/${product.id}`,
-    image: isAdultRating(product.rating) ? null : product.coverUrl,
+    description: product.description
+      ? `${product.description.replace(/\s+/g, " ")} ${summary}`
+      : summary,
+    image: marketProductCardUrl(props.params.lang, product),
+    imageAlt: product.title,
+    type: "article",
   })
 }
 
@@ -376,8 +410,21 @@ export default function MarketProductPage() {
     isVisibleInMode(p.rating, mode),
   )
 
+  const locale = getPathLocale(location.pathname)
   return (
     <MarketLayout>
+      <AppJsonLdScript
+        jsonLd={[
+          marketProductJsonLd(locale, i18n, product, detail.users),
+          marketBreadcrumbJsonLd(locale, i18n, [
+            {
+              name: marketCategoryLabel(product.category, i18n),
+              path: `/items?category=${product.category}`,
+            },
+            { name: product.title, path: `/products/${product.id}` },
+          ]),
+        ]}
+      />
       {hiddenByMode ? (
         <div className="py-20 text-center">
           <p className="font-bold">{t`R-18 の商品です`}</p>

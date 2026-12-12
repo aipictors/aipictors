@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "@remix-run/react"
+import { Link } from "~/lib/app/locale-router"
 import { ChevronRightIcon } from "lucide-react"
 import {
   type MarketProduct,
