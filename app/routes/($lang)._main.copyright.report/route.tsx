@@ -127,8 +127,8 @@ export default function CopyrightReportPage() {
               <p className="font-bold">{t.pick("本人確認のお願い", "Verifying that you are the rights holder")}</p>
               <p>
                 {t.pick(
-                  `権利者ご本人の申請で、対象が Civitai から取り込まれたみんなのモデルの場合は、Civitai のご自身のモデルページの説明欄（またはプロフィール）に、受付番号「${caseNo}」を書いてください。確認できた時点で、自動で対象のモデルを公開停止にします（復元できる停止です）。確認は申請から 3 日間くり返します。確認後は消してかまいません。`,
-                  `If you are the rights holder and the target is a community model imported from Civitai, write the case number "${caseNo}" in the description of one of your own models on Civitai (or in your Civitai profile). When we confirm it, we automatically suspend the model (a reversible suspension). We keep checking for 3 days. You may remove it afterwards.`,
+                  `権利者ご本人の申請で、対象が Civitai から取り込まれたみんなのモデルの場合は、Civitai のご自身のモデルページの説明欄に、受付番号「${caseNo}」を書いてください（プロフィールは自動で読み取れないことがあり、その場合は運営の確認になります）。確認できた時点で、自動で対象のモデルを公開停止にします（復元できる停止です）。確認は申請から 3 日間くり返します。確認後は消してかまいません。`,
+                  `If you are the rights holder and the target is a community model imported from Civitai, write the case number "${caseNo}" in the description of one of your own models on Civitai (a profile text may not be readable automatically, in which case staff review it). When we confirm it, we automatically suspend the model (a reversible suspension). We keep checking for 3 days. You may remove it afterwards.`,
                 )}
               </p>
               <p>
@@ -250,8 +250,8 @@ export default function CopyrightReportPage() {
           />
           <p className="text-muted-foreground text-xs">
             {t.pick(
-              "Civitai・pixiv・X のプロフィールや作品ページなど。Civitai のモデルを取り込まれた場合は、ご自身の Civitai のモデルページかプロフィールの URL を入れてください（受付後に、そこへ受付番号を書いていただきます）。",
-              "Your profile or work page on Civitai, pixiv or X. If the model was imported from Civitai, enter the URL of one of your own Civitai model pages or your profile (after we receive the notice you will write the case number there).",
+              "Civitai・pixiv・X のプロフィールや作品ページなど。Civitai のモデルを取り込まれた場合は、ご自身の Civitai のモデルページの URL を入れてください（受付後に、そこへ受付番号を書いていただきます）。",
+              "Your profile or work page on Civitai, pixiv or X. If the model was imported from Civitai, enter the URL of one of your own Civitai model pages (after we receive the notice you will write the case number there).",
             )}
           </p>
         </div>

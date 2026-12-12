@@ -29,7 +29,7 @@ If you knowingly make a materially false notice, you may be liable for the damag
 ### Receipt and identity check
 
 - When we receive your notice, the form shows a **case number** (`CR-…`) and we send a receipt to the email address you entered (the case number is shown on screen even if the email does not arrive).
-- If you are the rights holder and the target is a **community model (LoRA or checkpoint) imported from Civitai**, we verify you automatically. Write the case number in the description of one of your own models on Civitai, or in your Civitai profile. When we find the case number and the page's author name matches the author of the imported model, we suspend the model. We keep checking for the case number for 3 days after you submit, and you may remove it afterwards.
+- If you are the rights holder and the target is a **community model (LoRA or checkpoint) imported from Civitai**, we verify you automatically. Write the case number in the description of one of your own models on Civitai (a profile text may not be readable automatically, in which case our staff review it). When we find the case number and the page's author name matches the author of the imported model, we suspend the model. We keep checking for the case number for 3 days after you submit, and you may remove it afterwards.
 - Anything we cannot verify automatically (uploaded works, notices from agents, notices where identity cannot be confirmed, models that did not come from Civitai and so on) is reviewed by our staff. We may ask you for more material by email.
 - Staff review on weekdays. We aim to tell you the status of your notice by email **within 5 business days** of receiving it (some cases take longer).
 
