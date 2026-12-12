@@ -1082,7 +1082,7 @@ msgstr "Original-Modell"
 
 #: app/components/market/market-shop-preview.tsx
 msgid "作品を投稿すると、ここに見本が並びます"
-msgstr ""
+msgstr "Sobald du Werke veröffentlichst, erscheinen hier Beispiele."
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "meta"
@@ -3150,7 +3150,7 @@ msgstr "Unterstützung ist jetzt ausgeblendet. Du kannst sie in den Einstellunge
 
 #: app/lib/market/market-api.ts
 msgid "いまは AI で作れません"
-msgstr ""
+msgstr "KI ist derzeit nicht verfügbar."
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "FANZA・Fantia・FANBOX・DLsite・Ci-en などの URL を 10 件まで。よく使われるサイトはサービス名で表示します。"
@@ -4435,7 +4435,7 @@ msgstr "Sticker für Kommentare und deine selbstgemachten Sticker"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "PC・スマホのサイズ別にそろえたセット"
-msgstr ""
+msgstr "Sets, angepasst für PC und Smartphone."
 
 #: app/utils/user-avatar-frame.ts
 msgid "かっこいい"
@@ -4965,7 +4965,7 @@ msgstr "{date} ab {trialMonthlyPrice}/Monat"
 
 #: app/components/market/market-shop-preview.tsx
 msgid "価格は出品時に"
-msgstr ""
+msgstr "Preis wird bei der Veröffentlichung festgelegt."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -6527,7 +6527,7 @@ msgstr "Dienstmädchen"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "説明に収録枚数・画像サイズ・ファイル形式・差分の有無を書く"
-msgstr ""
+msgstr "Gib die Anzahl der Bilder, Bildgröße, Dateiformat und ob Variationen enthalten sind, in der Beschreibung an."
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "書きかけのプランは保存されません。閉じますか？"
@@ -6984,7 +6984,7 @@ msgstr "{imageCount} Bilder zusammen"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "空のときは上の文をそのまま出します"
-msgstr ""
+msgstr "Wenn leer, wird der obige Text unverändert angezeigt."
 
 #. placeholder {0}: data.page + 1
 #: app/components/works-index/reading-works-page.tsx
@@ -7004,7 +7004,7 @@ msgstr "Wöchentliches Themen-Ranking (sensibel)"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "いまの紹介文を AI の案で置き換えますか？"
-msgstr ""
+msgstr "Möchtest du deinen aktuellen Vorstellungstext durch den KI-Entwurf ersetzen?"
 
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "規約に合わせて作品を変更したときや、直してほしいところがあるときにお知らせします。編集して「更新」を押すと、完了報告は自動で届きます。"
@@ -7212,7 +7212,7 @@ msgstr "Neu laden"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "他人の作品・画像を無断で使ったもの"
-msgstr ""
+msgstr "Werke oder Bilder Dritter, die ohne Erlaubnis verwendet wurden."
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgctxt "Stats"
@@ -9660,7 +9660,7 @@ msgstr "Wird importiert: {percent} % (läuft auch bei geschlossener Seite weiter
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "出品者のページに出ます"
-msgstr ""
+msgstr "Erscheint auf deiner Verkäuferseite."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "画像を選ぶと 3D の画面の後ろに出るので、人形の置き場所やアングルを合わせられます。絵をそのまま背景にして合成することもできます。"
@@ -11587,7 +11587,7 @@ msgstr "Scale"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "イラストを動かした動画・アニメーション"
-msgstr ""
+msgstr "Animierte Illustrationen und Videos."
 
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
@@ -14033,7 +14033,7 @@ msgstr "Personen oder Charaktere in normaler Kleidung"
 
 #: app/lib/market/market-api.ts
 msgid "AI で作れませんでした。もう一度お試しください（回数は減りません）"
-msgstr ""
+msgstr "Generierung mit KI fehlgeschlagen. Bitte versuche es erneut (dies verbraucht keinen Versuch)."
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
@@ -14369,11 +14369,11 @@ msgstr "Ausstehend (7 Tage)"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "出品できるもの（例）"
-msgstr ""
+msgstr "Was kann man verkaufen? (Beispiele)"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
-msgstr ""
+msgstr "Sexuelle Darstellungen realer Personen oder Darstellungen ohne deren Zustimmung."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "バランス（迷ったらここ）"
@@ -15807,7 +15807,7 @@ msgstr "Mitglieder erhalten {0} % Bonus auf jeden Münzkauf."
 
 #: app/components/market/market-sell-guide.tsx
 msgid "投稿した作品の高解像度版や表情・衣装差分"
-msgstr ""
+msgstr "Hochauflösende Versionen deiner Beiträge, sowie Ausdrucks- oder Outfit-Variationen."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "例: 秋っぽい雰囲気で。人物なしでも参加しやすいと思います"
@@ -17019,7 +17019,7 @@ msgstr "Bitte überprüfe deine Kontonummer."
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "紹介文の案を入れました。自由に直してから保存してください"
-msgstr ""
+msgstr "Entwurf eingefügt. Bearbeite ihn nach Belieben und speichere dann."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
@@ -19549,7 +19549,7 @@ msgstr "Datenschutzerklärung"
 
 #: app/components/market/market-product-editor.tsx
 msgid "まわりは見本"
-msgstr ""
+msgstr "Der Rest sind Beispiele."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -19773,7 +19773,7 @@ msgstr "Bücherregal"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "版権キャラクターなどで、権利者の許諾がないもの"
-msgstr ""
+msgstr "Urheberrechtlich geschützte Charaktere ohne Erlaubnis des Rechteinhabers."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -20447,7 +20447,7 @@ msgstr "{sectionTitle} lesen"
 
 #: app/components/market/market-shop-preview.tsx
 msgid "（紹介文がここに出ます）"
-msgstr ""
+msgstr "(Deine Vorstellung erscheint hier)"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
@@ -22851,7 +22851,7 @@ msgstr "Dein Kommentar"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "どんなものが出品できる？（例・できないもの・コツ）"
-msgstr ""
+msgstr "Was kann ich verkaufen? (Beispiele, verbotene Inhalte, Tipps)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "{label} ×{count}枚"
@@ -26514,7 +26514,7 @@ msgstr "Nach dem Kauf"
 
 #: app/lib/market/market-api.ts
 msgid "AI で作れるのは 1 日 5 回までです。明日またお試しください"
-msgstr ""
+msgstr "Du kannst KI bis zu 5-mal täglich nutzen. Bitte versuche es morgen erneut."
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "Aipictors の作品は 4 つの年齢区分に分かれています。どの区分の作品を一覧に出すかを選べます。"
@@ -27099,7 +27099,7 @@ msgstr "Lieblings-Tags"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "スマホで読みやすい PDF と、画像の ZIP を両方入れると親切"
-msgstr ""
+msgstr "Es ist hilfreich, sowohl ein für Smartphones optimiertes PDF als auch ein ZIP mit den Bildern anzubieten."
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "R-18 の売上は、運営からの銀行振込で換金できます（3,000 円から、振込手数料 500 円、個人は源泉徴収 10.21%）。"
@@ -29512,7 +29512,7 @@ msgstr "Kommentare sind eingeschränkt."
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "AI は Aipictors のプロフィールと、最近投稿した作品のタイトル・タグから案を作ります（1日5回まで）。保存するまで公開されません。"
-msgstr ""
+msgstr "Die KI erstellt einen Entwurf basierend auf deinem Aipictors-Profil sowie den Titeln und Tags deiner letzten Beiträge (bis zu 5-mal täglich). Erst nach dem Speichern wird er veröffentlicht."
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
@@ -29562,7 +29562,7 @@ msgstr "Modelle"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "出品できないもの"
-msgstr ""
+msgstr "Was du nicht verkaufen darfst"
 
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "追加できませんでした"
@@ -30496,7 +30496,7 @@ msgstr "{remainingCount, plural, one { · {remainingCount} weitere Datei} other 
 
 #: app/components/market/market-sell-guide.tsx
 msgid "1枚の作品"
-msgstr ""
+msgstr "Ein einzelnes Werk."
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "表情を戻す"
@@ -32465,7 +32465,7 @@ msgstr "Amethystkristalle, die aus einem Silberring wachsen"
 
 #: app/components/market/market-shop-preview.tsx
 msgid "投稿作品の画像で仮に並べています"
-msgstr ""
+msgstr "Platzhalter mit deinen veröffentlichten Werken."
 
 #: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
 msgid "認証マークの表示"
@@ -32485,7 +32485,7 @@ msgstr "Nano Banana 2, geplante Generierung"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "マンガ・イラスト本"
-msgstr ""
+msgstr "Manga und Kunstbände."
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "100 枚 {coinLocalPrice} から。1,000 枚以上は 1 割おまけ"
@@ -34061,7 +34061,7 @@ msgstr "Neueste Chatnachrichten"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "表紙は雰囲気がひと目で分かる1枚に。サンプルは数枚だけ見せる"
-msgstr ""
+msgstr "Wähle ein Titelbild, das die Stimmung sofort vermittelt, und zeige nur einige wenige Beispiele."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "配信月"
@@ -34402,7 +34402,7 @@ msgstr "Du kannst von der Community hochgeladene LoRAs und Checkpoints direkt zu
 
 #: app/components/market/market-sell-guide.tsx
 msgid "使った AI モデルの規約で販売してよいか確かめておく"
-msgstr ""
+msgstr "Prüfe, ob die Lizenz des von dir verwendeten KI-Modells den Verkauf erlaubt."
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "使われたモデル"
@@ -34550,7 +34550,7 @@ msgstr "Direkt unter den Ankündigungen auf der Startseite (Beispiel). Beworbene
 
 #: app/components/market/market-sell-guide.tsx
 msgid "特別な1枚を高画質で"
-msgstr ""
+msgstr "Ein besonderes Bild in hoher Auflösung."
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "ストーリー仕立て"
@@ -34926,7 +34926,7 @@ msgstr "Behalte die Perspektive von Räumen und Straßen bei"
 
 #: app/components/market/market-shop-preview.tsx
 msgid "ショップの見え方（見本）"
-msgstr ""
+msgstr "Wie dein Shop aussieht (Beispiel)"
 
 #: app/components/image-filter-panel.tsx
 msgid "レンズ"
@@ -36475,7 +36475,7 @@ msgstr "Nur für Listen, wenn im Header auf „R-18“ umgeschaltet wurde. Ersch
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "AI で作る"
-msgstr ""
+msgstr "Mit KI erstellen"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "提案した募集"
@@ -36762,7 +36762,7 @@ msgstr "Etwas ist schiefgelaufen. Bitte versuche es später erneut"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "児童を性的に描いたもの、またはそう見えるもの"
-msgstr ""
+msgstr "Sexuelle Darstellungen von Minderjährigen oder Inhalte, die den Anschein erwecken."
 
 #. placeholder {0}: spec.dailyFreeCoins.toLocaleString()
 #. placeholder {1}: spec.dailyImages
@@ -37751,7 +37751,7 @@ msgstr "Negativ-Prompts"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "テーマ・キャラ・衣装でまとめた画像"
-msgstr ""
+msgstr "Bilder, gruppiert nach Thema, Charakter oder Outfit."
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集を取り下げますか？"
@@ -38124,7 +38124,7 @@ msgstr "Qualität"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "残り{aiRemaining}回"
-msgstr ""
+msgstr "Noch {aiRemaining} verfügbar"
 
 #: app/components/album/albums-index-page.tsx
 msgctxt "All"
@@ -39528,7 +39528,7 @@ msgstr "Wird pausiert …"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "高画質の元データ・差分"
-msgstr ""
+msgstr "Hochauflösende Originaldateien und Variationen."
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
@@ -40804,7 +40804,7 @@ msgstr "Ein Tippen öffnet deine Erfolge-Seite"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "壁紙・アイコン素材"
-msgstr ""
+msgstr "Hintergründe und Icon-Assets."
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
@@ -44354,7 +44354,7 @@ msgstr "FBX (ZIP)"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "出品者のページに出ます。英語は、ほかの言語で見ている人に出ます"
-msgstr ""
+msgstr "Erscheint auf deiner Verkäuferseite. Die englische Version wird Nutzern angezeigt, die die Seite in anderen Sprachen ansehen."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "画像から動画を作れます。できた動画は作品として投稿できます。"
@@ -44451,7 +44451,7 @@ msgstr "Nach vorne gebeugt und zurückblickend"
 
 #: app/components/market/market-product-editor.tsx
 msgid "購入した人だけが保存できます。画像・ZIP・PDF・MP4・WebM、1ファイル 95MB まで（合計 4GB）。画像の ZIP とスマホで読みやすい PDF の両方を入れると親切です"
-msgstr ""
+msgstr "Nur Käufer können Dateien herunterladen. Bilder, ZIP, PDF, MP4, WebM; bis zu 95MB pro Datei (insgesamt 4GB). Es ist hilfreich, sowohl ein ZIP mit Bildern als auch ein für Smartphones optimiertes PDF anzubieten."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日無料コイン"
@@ -46289,7 +46289,7 @@ msgstr "Wir haben es mehrmals versucht, aber die KI hat keine Bewertung zurückg
 
 #: app/components/market/market-sell-guide.tsx
 msgid "イラスト集・画像集"
-msgstr ""
+msgstr "Illustrationen und Bildersammlungen."
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "全年齢と同じヘッダーを出します"
@@ -46726,7 +46726,7 @@ msgstr "Profil-, Avatar- & Header-Rahmen"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "ショップの紹介文"
-msgstr ""
+msgstr "Shop-Vorstellung"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-bookmark.tsx
 msgid "ブックマークを変更できませんでした"
@@ -47773,7 +47773,7 @@ msgstr "Zufälliger Seed"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "テーマを1つに決めてまとめる（同じキャラ・季節・衣装など）"
-msgstr ""
+msgstr "Konzentriere dich auf ein Thema (gleicher Charakter, Jahreszeit, Outfit usw.)."
 
 #: app/components/genre-works/genre-works-page.tsx
 msgid "全体のランキング"
@@ -48498,7 +48498,7 @@ msgstr "Aktivitätszeitraum"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "使えるファイル: 画像（PNG・JPEG・WebP・GIF）・ZIP・PDF・MP4・WebM。1ファイル 95MB まで、1商品で合計 4GB まで。全年齢・R-15・R-18 のどれでも出品できます。"
-msgstr ""
+msgstr "Unterstützte Dateien: Bilder (PNG, JPEG, WebP, GIF), ZIP, PDF, MP4, WebM. Bis zu 95MB pro Datei und 4GB pro Artikel. Du kannst Inhalte für alle Altersgruppen sowie R-15- und R-18-Artikel verkaufen."
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右目"
@@ -48770,7 +48770,7 @@ msgstr "Alle Modelle"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "売れやすくするコツ"
-msgstr ""
+msgstr "Tipps für bessere Verkäufe"
 
 #: app/config.ts
 msgctxt "meta"
@@ -49302,7 +49302,7 @@ msgstr ". Jubiläum"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "年齢区分を偽ったもの・説明と中身が違うもの"
-msgstr ""
+msgstr "Artikel mit falscher Altersfreigabe oder Inhalten, die nicht der Beschreibung entsprechen."
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgctxt "Thanks"
@@ -49603,7 +49603,7 @@ msgstr "Normal"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "どんなものが出品できる？"
-msgstr ""
+msgstr "Was kann ich verkaufen?"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
