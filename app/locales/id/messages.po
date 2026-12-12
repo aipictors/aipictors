@@ -11073,6 +11073,10 @@ msgstr "Partisipasi umum gratis! Event ini utamanya menampilkan dan menjual ilus
 msgid "優先生成・Nano Banana 2"
 msgstr "Prioritas pembuatan · Nano Banana 2"
 
+#: app/components/modal-image-cropper.tsx
+msgid "画像を切り抜けませんでした。小さいサイズの画像でお試しください"
+msgstr "Gagal memangkas gambar. Coba gunakan gambar yang lebih kecil."
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "表示できるお知らせはありません"
 msgstr "Tidak ada pengumuman untuk ditampilkan"
@@ -22337,6 +22341,7 @@ msgid "終了したイベント・企画"
 msgstr "Event sebelumnya"
 
 #: app/components/album/albums-index-page.tsx
+#: app/components/modal-image-cropper.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx

@@ -1,11 +1,18 @@
 import { useLingui } from "@lingui/react/macro"
 import { ZoomInIcon, ZoomOutIcon } from "lucide-react"
-import { lazy, Suspense, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import type { Area } from "react-easy-crop"
+import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
 import { getCroppedImage } from "~/utils/get-cropped-image"
+import {
+  CROP_SOURCE_MAX_EDGE,
+  type CropSourceImage,
+  getCropSourceImage,
+  getCropSourceSize,
+} from "~/utils/get-crop-source-image"
 import getResizedImg from "~/utils/get-resized-image"
 
 // 切り抜きを開いたときに読み込む（作品・ユーザーなど多くのページの最初の JS に入っていた）
@@ -48,7 +55,31 @@ export function ImageCropperModal(props: Props): React.ReactNode {
     height: 0,
   })
 
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
   const [aspectIndex, setAspectIndex] = useState(0)
+
+  // 大きい画像は縮めてから切り抜きの部品に渡す（そのまま渡すと固まって落ちる）
+  const [source, setSource] = useState<CropSourceImage | null>(null)
+
+  useEffect(() => {
+    if (!props.isOpen || !props.src) return
+    let isCancelled = false
+    let prepared: CropSourceImage | null = null
+    setSource(null)
+    getCropSourceImage(props.src).then((result) => {
+      if (isCancelled) {
+        result.release()
+        return
+      }
+      prepared = result
+      setSource(result)
+    })
+    return () => {
+      isCancelled = true
+      prepared?.release()
+    }
+  }, [props.isOpen, props.src])
 
   const aspectRatio =
     props.aspectOptions?.[aspectIndex]?.aspect ??
@@ -57,15 +88,21 @@ export function ImageCropperModal(props: Props): React.ReactNode {
   /**
    * 切り抜いた画像を返す大きさに直す
    */
-  const toOutputImage = (croppedImage: string) =>
-    props.isKeepCroppedSize
-      ? croppedImage
-      : getResizedImg(
-          croppedImage,
-          props.cropWidth,
-          props.cropHeight,
-          props.fileExtension,
-        )
+  const toOutputImage = (croppedImage: string) => {
+    if (props.isKeepCroppedSize) return croppedImage
+    // 出力が大きすぎるとスマートフォンの canvas で落ちるので、上限だけ守る
+    const output = getCropSourceSize(
+      props.cropWidth,
+      props.cropHeight,
+      CROP_SOURCE_MAX_EDGE,
+    )
+    return getResizedImg(
+      croppedImage,
+      output.width,
+      output.height,
+      props.fileExtension,
+    )
+  }
 
   /**
    * 切り抜きエリア変更時の処理
@@ -80,19 +117,28 @@ export function ImageCropperModal(props: Props): React.ReactNode {
    * 切り抜き処理
    */
   const onSubmit = async () => {
-    const source = props.src.startsWith("https://")
-      ? await getBase64FromImageUrl(props.src)
-      : props.src
+    if (source === null || isSubmitting) return
+    setIsSubmitting(true)
+    try {
+      const cropSource = source.src.startsWith("https://")
+        ? await getBase64FromImageUrl(source.src)
+        : source.src
 
-    const croppedImage = await getCroppedImage(
-      source,
-      croppedAreaPixels,
-      props.fileExtension,
-    )
+      const croppedImage = await getCroppedImage(
+        cropSource,
+        croppedAreaPixels,
+        props.fileExtension,
+      )
 
-    props.onCrop(await toOutputImage(croppedImage))
+      props.onCrop(await toOutputImage(croppedImage))
 
-    props.onClose()
+      props.onClose()
+    } catch (error) {
+      console.error(error)
+      toast(t`画像を切り抜けませんでした。小さいサイズの画像でお試しください`)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -110,12 +156,18 @@ export function ImageCropperModal(props: Props): React.ReactNode {
           {props.title ?? t`画像を切り抜く`}
         </DialogTitle>
         <div className="relative h-[min(60dvh,560px)] w-full overflow-hidden rounded-lg bg-muted">
+          {source === null && (
+            <div className="absolute inset-0 flex items-center justify-center text-muted-foreground text-sm">
+              {t`読み込み中…`}
+            </div>
+          )}
           <Suspense fallback={null}>
+            {source !== null && (
             <Cropper
               classes={{
                 containerClassName: `mt-1 ${props.cropContainerClassName ?? ""}`,
               }}
-              image={props.src}
+              image={source.src}
               crop={crop}
               zoom={zoom}
               aspect={aspectRatio}
@@ -125,6 +177,7 @@ export function ImageCropperModal(props: Props): React.ReactNode {
               showGrid={false}
               objectFit="contain"
             />
+            )}
           </Suspense>
         </div>
         {props.aspectOptions && props.aspectOptions.length > 1 && (
@@ -171,9 +224,10 @@ export function ImageCropperModal(props: Props): React.ReactNode {
             </Button>
             <Button
               className="flex-[2] sm:min-w-32 sm:flex-none"
+              disabled={source === null || isSubmitting}
               onClick={onSubmit}
             >
-              {t`切り抜く`}
+              {isSubmitting ? t`読み込み中…` : t`切り抜く`}
             </Button>
           </div>
         </div>

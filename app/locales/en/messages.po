@@ -11079,6 +11079,10 @@ msgstr "Admission is free! This event primarily showcases illustrations generate
 msgid "優先生成・Nano Banana 2"
 msgstr "Priority · Nano Banana 2"
 
+#: app/components/modal-image-cropper.tsx
+msgid "画像を切り抜けませんでした。小さいサイズの画像でお試しください"
+msgstr "Could not crop the image. Please try a smaller image."
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "表示できるお知らせはありません"
 msgstr "There are no announcements to show"
@@ -22343,6 +22347,7 @@ msgid "終了したイベント・企画"
 msgstr "Past events"
 
 #: app/components/album/albums-index-page.tsx
+#: app/components/modal-image-cropper.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx

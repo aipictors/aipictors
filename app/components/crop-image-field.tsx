@@ -157,26 +157,25 @@ export function CropImageField(props: Props): React.ReactNode {
    * 画像を読み込んで切り抜きを開く
    */
   const openCropper = useCallback((file: File) => {
-    const reader = new FileReader()
-    reader.addEventListener("load", () => {
-      if (reader.result) {
-        setImage(reader.result.toString() || "")
-        setIsOpen(true)
-        // syadcnのダイアログ上でクロップモーダルが表示されるときに、クロップ領域が正常に描画されるために必要な処理
-        setTimeout(() => {
-          const element = document.querySelector(`.${cropperClassName}`)
-          if (element) {
-            setTimeout(() => {
-              element.classList.remove("mt-1")
-            }, 100)
-            setTimeout(() => {
-              element.classList.add("mt-1")
-            }, 200)
-          }
-        }, 500)
-      }
+    // 大きい画像を data URL（約 1.3 倍の文字列）にして state に入れると固まるので Blob URL を使う
+    const url = URL.createObjectURL(file)
+    setImage((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev)
+      return url
     })
-    reader.readAsDataURL(file)
+    setIsOpen(true)
+    // syadcnのダイアログ上でクロップモーダルが表示されるときに、クロップ領域が正常に描画されるために必要な処理
+    setTimeout(() => {
+      const element = document.querySelector(`.${cropperClassName}`)
+      if (element) {
+        setTimeout(() => {
+          element.classList.remove("mt-1")
+        }, 100)
+        setTimeout(() => {
+          element.classList.add("mt-1")
+        }, 200)
+      }
+    }, 500)
   }, [])
 
   /**
@@ -247,6 +246,11 @@ export function CropImageField(props: Props): React.ReactNode {
    */
   const onClose = () => {
     setIsOpen(false)
+    // 使い終わった Blob URL を解放する
+    setImage((prev) => {
+      if (prev?.startsWith("blob:")) URL.revokeObjectURL(prev)
+      return undefined
+    })
   }
 
   /**

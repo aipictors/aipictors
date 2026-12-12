@@ -11072,6 +11072,10 @@ msgstr "普通参与免费！本活动主要为利用图像生成AI制作的插�
 msgid "優先生成・Nano Banana 2"
 msgstr "优先生成、Nano Banana 2"
 
+#: app/components/modal-image-cropper.tsx
+msgid "画像を切り抜けませんでした。小さいサイズの画像でお試しください"
+msgstr "无法裁剪图片。请尝试使用较小的图片。"
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 msgid "表示できるお知らせはありません"
 msgstr "没有可显示的公告"
@@ -22336,6 +22340,7 @@ msgid "終了したイベント・企画"
 msgstr "已结束的活动与企划"
 
 #: app/components/album/albums-index-page.tsx
+#: app/components/modal-image-cropper.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
