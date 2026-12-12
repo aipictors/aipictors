@@ -26,7 +26,7 @@ export const MARKET_CATEGORY_ICONS: Record<MarketCategory, LucideIcon> = {
   OTHER: PackageIcon,
 }
 
-const MARKET_CATEGORIES = Object.keys(
+export const MARKET_CATEGORY_LIST = Object.keys(
   MARKET_CATEGORY_LABELS,
 ) as MarketCategory[]
 
@@ -39,7 +39,10 @@ export function MarketCategoryNav(props: {
   /** 選んでいるカテゴリ。"" は「すべて」 */
   selected: MarketCategory | ""
   onSelect?: (category: MarketCategory | "") => void
+  /** tabs: ちちぷいの一覧のような下線のタブ（一覧のページ） */
+  variant?: "chips" | "tabs"
 }) {
+  if (props.variant === "tabs") return <MarketCategoryTabs {...props} />
   const { t, i18n } = useLingui()
   const scroller = useRef<HTMLDivElement>(null)
 
@@ -61,7 +64,7 @@ export function MarketCategoryNav(props: {
     icon: LucideIcon
   }> = [
     { value: "", label: t`すべて`, icon: LayoutGridIcon },
-    ...MARKET_CATEGORIES.map((value) => ({
+    ...MARKET_CATEGORY_LIST.map((value) => ({
       value,
       label: i18n._(MARKET_CATEGORY_LABELS[value]),
       icon: MARKET_CATEGORY_ICONS[value],
@@ -114,6 +117,57 @@ export function MarketCategoryNav(props: {
             >
               {inner}
             </Link>
+          )
+        })}
+      </div>
+    </nav>
+  )
+}
+
+/** 下線のタブ（一覧のページの見出しの下）。スマホは横に送る */
+function MarketCategoryTabs(props: {
+  selected: MarketCategory | ""
+  onSelect?: (category: MarketCategory | "") => void
+}) {
+  const { t, i18n } = useLingui()
+  const scroller = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const box = scroller.current
+    const active = box?.querySelector<HTMLElement>("[data-selected=true]")
+    if (!active || !box || box.scrollWidth <= box.clientWidth) return
+    box.scrollTo({ left: active.offsetLeft - 24, behavior: "smooth" })
+  }, [props.selected])
+  const items: Array<{ value: MarketCategory | ""; label: string }> = [
+    { value: "", label: t`すべて` },
+    ...MARKET_CATEGORY_LIST.map((value) => ({
+      value,
+      label: i18n._(MARKET_CATEGORY_LABELS[value]),
+    })),
+  ]
+  return (
+    <nav aria-label={t`カテゴリ`} className="-mx-3 border-b sm:mx-0">
+      <div
+        ref={scroller}
+        className="flex gap-1 overflow-x-auto px-3 [scrollbar-width:none] sm:px-0"
+      >
+        {items.map((item) => {
+          const selected = props.selected === item.value
+          return (
+            <button
+              key={item.value || "all"}
+              type="button"
+              aria-pressed={selected}
+              data-selected={selected}
+              onClick={() => props.onSelect?.(item.value)}
+              className={cn(
+                "-mb-px relative h-10 shrink-0 border-b-2 px-3 text-sm transition-colors",
+                selected
+                  ? "border-foreground font-bold text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {item.label}
+            </button>
           )
         })}
       </div>

@@ -2094,8 +2094,8 @@ msgid "List of contributors to Aipictors"
 msgstr "Danh sách người đóng góp cho Aipictors"
 
 #: app/components/market/market-home-page.tsx
-msgid "画像集・マンガを10コインから"
-msgstr "Bộ sưu tập ảnh và manga từ 10 xu"
+#~ msgid "画像集・マンガを10コインから"
+#~ msgstr "Bộ sưu tập ảnh và manga từ 10 xu"
 
 #: app/routes/($lang).settings.color/route.tsx
 #~ msgid "タブ1"
@@ -3298,6 +3298,7 @@ msgstr "Hạn của vé"
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).requests._index/route.tsx
+#: app/routes/($lang).sellers.$userId/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -6403,6 +6404,7 @@ msgstr "Không thể lấy thông tin địa chỉ IP. Vui lòng kiểm tra kế
 
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-layout.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "出品する"
@@ -8448,6 +8450,7 @@ msgstr "{typeLabel} mới"
 
 #: app/components/market/market-category-nav.tsx
 #: app/components/market/market-product-editor.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
@@ -9306,7 +9309,6 @@ msgstr "Hạn chế"
 msgid "年齢種別を変更して通知する"
 msgstr "Thay đổi xếp hạng độ tuổi và thông báo"
 
-#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
@@ -9954,6 +9956,10 @@ msgstr "Lần thanh toán trước chưa hoàn tất. Bạn có thể tiếp t�
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "Câu trả lời của bạn sẽ giúp chúng tôi cải thiện hệ thống. Thay vì xóa tài khoản, bạn cũng có thể chọn “Tạm dừng” để giữ lại dữ liệu của mình."
 
+#: app/components/market/market-home-page.tsx
+msgid "コインで買って、すぐ保存"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "デイリーランキング"
@@ -10024,6 +10030,7 @@ msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内�
 msgstr "Vui lòng không sử dụng từ ngữ quá thô tục trong tiêu đề, mô tả hoặc thẻ, và hãy gắn các thẻ phản ánh đúng nội dung."
 
 #: app/components/market/market-layout.tsx
+#: app/components/market/market-product-card.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/components/popular-works/popular-works-page.tsx
 #: app/lib/user-models/constants.ts
@@ -10039,6 +10046,7 @@ msgstr "Vui lòng không sử dụng từ ngữ quá thô tục trong tiêu đ�
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).sellers.$userId/route.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "全年齢"
 msgstr "Mọi lứa tuổi"
@@ -10725,8 +10733,8 @@ msgid "通報を受け付けました。確認します"
 msgstr "Đã nhận được báo cáo. Chúng tôi sẽ kiểm tra"
 
 #: app/routes/($lang).items/route.tsx
-msgid "・全年齢のみ"
-msgstr "・Chỉ mọi lứa tuổi"
+#~ msgid "・全年齢のみ"
+#~ msgstr "・Chỉ mọi lứa tuổi"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 #~ msgid "(センシティブモード時)R18G作品を表示する"
@@ -10766,8 +10774,8 @@ msgid "生成画面に戻る"
 msgstr "Quay lại màn hình tạo ảnh"
 
 #: app/routes/($lang).items/route.tsx
-msgid "・価格"
-msgstr "・Giá"
+#~ msgid "・価格"
+#~ msgstr "・Giá"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -10785,8 +10793,8 @@ msgid "プランを出品する"
 msgstr "Đăng bán gói"
 
 #: app/components/market/market-home-page.tsx
-msgid "何度でもダウンロードできる"
-msgstr "Tải xuống bao nhiêu lần tùy thích"
+#~ msgid "何度でもダウンロードできる"
+#~ msgstr "Tải xuống bao nhiêu lần tùy thích"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルのバッジか、好きな実績のバッジがサーバーの名前の横に付きます"
@@ -12540,6 +12548,7 @@ msgid "クリップボードから貼り付けも可能"
 msgstr "Bạn cũng có thể dán từ khay nhớ tạm"
 
 #: app/components/app/app-not-found-page.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
@@ -13273,9 +13282,9 @@ msgctxt "Past masterpieces"
 msgid "過去の名作"
 msgstr "Tuyệt tác quá khứ"
 
-#: app/routes/items/route.tsx
-#~ msgid "商品一覧"
-#~ msgstr "Danh sách sản phẩm"
+#: app/routes/($lang).sellers.$userId/route.tsx
+msgid "商品一覧"
+msgstr "Danh sách sản phẩm"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
@@ -13531,7 +13540,7 @@ msgid "依頼者の許可を得て、透かしを入れて公開しています�
 msgstr "Đã thêm hình mờ và công khai dưới sự cho phép của người đặt hàng."
 
 #. placeholder {0}: seller.productCount.toLocaleString()
-#: app/components/market/market-home-page.tsx
+#: app/components/market/market-sidebar.tsx
 msgid "{0}点を出品中"
 msgstr "Đang rao bán {0} tác phẩm"
 
@@ -13861,6 +13870,10 @@ msgstr "Vui lòng hủy các gói đã mua qua ứng dụng trong cửa hàng"
 msgid "1枚あたりのコイン"
 msgstr "Xu cho mỗi hình ảnh"
 
+#: app/components/market/market-product-card.tsx
+msgid "{imageCount}枚"
+msgstr ""
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
 msgstr "Tìm thẻ bạn thích"
@@ -14063,8 +14076,8 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "Các tác phẩm có biểu tượng “P” đã được công khai prompt. Bạn có thể xem từ khóa và mô hình được sử dụng trên trang tác phẩm để tham khảo cho ảnh tạo của mình."
 
 #: app/components/market/market-home-page.tsx
-#~ msgid "おすすめ商品"
-#~ msgstr "Sản phẩm gợi ý"
+msgid "おすすめ商品"
+msgstr "Sản phẩm gợi ý"
 
 #: app/routes/($lang).dashboard/route.tsx
 msgid "売れた数"
@@ -14717,6 +14730,10 @@ msgstr "Khoảng cách · xu"
 msgid "料金プランが知りたい"
 msgstr "Bạn muốn biết về các gói cước?"
 
+#: app/components/market/market-home-page.tsx
+msgid "出品のしかた・売れるコツ"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
 msgstr "Gắn thẻ giúp mọi người dễ tìm thấy bạn hơn!"
@@ -14754,7 +14771,6 @@ msgstr "Mô hình được sử dụng trong cấu hình hiện không thể dù
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
-#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
@@ -14807,8 +14823,8 @@ msgid "向きの箱（面を押すとその向きから見ます）"
 msgstr "Hộp hướng (nhấn vào mặt để xem từ góc đó)"
 
 #: app/components/market/market-home-page.tsx
-#~ msgid "新着商品"
-#~ msgstr "Sản phẩm mới"
+msgid "新着商品"
+msgstr "Sản phẩm mới"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "累計貢献 pt"
@@ -15790,8 +15806,9 @@ msgid "作品がありません。"
 msgstr "Không có tác phẩm."
 
 #: app/components/market/market-home-page.tsx
-#~ msgid "おすすめのユーザー"
-#~ msgstr "Người dùng gợi ý"
+#: app/components/market/market-sidebar.tsx
+msgid "おすすめのユーザー"
+msgstr "Người dùng gợi ý"
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 msgid "{label}は {until} まで 停止されています（理由: {reason}）"
@@ -16505,8 +16522,8 @@ msgid "毎月1日"
 msgstr "ngày 1 hàng tháng"
 
 #: app/components/market/market-home-page.tsx
-msgid "よく売れている・新しい作品"
-msgstr "Tác phẩm bán chạy & mới"
+#~ msgid "よく売れている・新しい作品"
+#~ msgstr "Tác phẩm bán chạy & mới"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
@@ -17962,6 +17979,10 @@ msgctxt "prompt-keyword"
 msgid "女子高生"
 msgstr "Nữ sinh trung học"
 
+#: app/components/market/market-home-page.tsx
+msgid "人気の商品"
+msgstr ""
+
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "かぶり → かけら+{0}"
@@ -19387,6 +19408,10 @@ msgstr "Chi phí tạo ảnh trên Gemini khá cao, vì thế xu miễn phí hà
 #~ msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
 #~ msgstr "Bạn đang ở tháng thứ {0} (ngày thứ {1}). Nếu hủy gói, thời gian duy trì sẽ bị đặt lại."
 
+#: app/components/market/market-home-page.tsx
+msgid "買った作品は何度でもダウンロード"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
 msgid "スタンプ広場"
@@ -20111,6 +20136,7 @@ msgstr "Tác phẩm mới của họ sẽ không còn xuất hiện trong bảng
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/($lang).items/route.tsx
 msgid "前へ"
 msgstr "Trước"
 
@@ -20306,8 +20332,8 @@ msgid "/help のガイド"
 msgstr "Hướng dẫn trên /help"
 
 #: app/components/market/market-home-page.tsx
-msgid "AI作品を販売しよう"
-msgstr "Bán tác phẩm AI của bạn"
+#~ msgid "AI作品を販売しよう"
+#~ msgstr "Bán tác phẩm AI của bạn"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -21198,6 +21224,10 @@ msgstr "Xóa điều kiện"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{0} コインで購入"
 msgstr "Mua với {0} xu"
+
+#: app/routes/($lang).items/route.tsx
+msgid "{page}ページ目"
+msgstr ""
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -24409,7 +24439,6 @@ msgstr "Viết phản hồi"
 msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
 msgstr "Dùng thử miễn phí {plan} (sau đó {price}/tháng)"
 
-#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-container.tsx
@@ -27018,6 +27047,7 @@ msgstr "Cơ chế tạo ảnh đã thay đổi"
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-motion.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "Tiếp theo"
@@ -27123,7 +27153,6 @@ msgstr "Danh sách minh họa AI với thẻ “{tagLabel}”"
 msgid "画像を確認中"
 msgstr "Đang kiểm tra hình ảnh"
 
-#: app/components/market/market-product-card.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -27238,6 +27267,10 @@ msgstr "Danh sách đầy đủ hiển thị thông thường (Mọi lứa tuổ
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "スペシャル枠ガチャ"
 msgstr "Gacha khung đặc biệt"
+
+#: app/components/market/market-sidebar.tsx
+msgid "あなたの作品を販売しませんか？"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -31656,6 +31689,7 @@ msgstr "Dự kiến nhận/Đã chuyển {0} JPY"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
+#: app/routes/($lang).items/route.tsx
 msgid "ページ"
 msgstr "Trang"
 
@@ -34562,7 +34596,6 @@ msgid "今週のピックアップモデルで作った画像なので、お題�
 msgstr "Đây là hình ảnh được tạo bằng mô hình tiêu biểu của tuần này, nên đã được thêm thẻ chủ đề “{eventTag}”"
 
 #: app/components/album/albums-recommend-shelves.tsx
-#: app/components/market/market-product-card.tsx
 #: app/components/requests/user-request-plans-section.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/components/style-creators/style-creators-shelf.tsx
@@ -35479,8 +35512,8 @@ msgid "ユーザーページの「…」からブロックすると、ここに�
 msgstr "Khi bạn chặn từ “…” trên trang người dùng, họ sẽ hiển thị ở đây."
 
 #: app/components/market/market-home-page.tsx
-msgid "Aipictorsでつくる"
-msgstr "Tạo cùng Aipictors"
+#~ msgid "Aipictorsでつくる"
+#~ msgstr "Tạo cùng Aipictors"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "全年齢（性的描写あり）"
@@ -36599,8 +36632,8 @@ msgid "顔を自動で修正"
 msgstr "Tự động sửa khuôn mặt"
 
 #: app/routes/($lang).items/route.tsx
-msgid "並び替え・絞り込み"
-msgstr "Sắp xếp & lọc"
+#~ msgid "並び替え・絞り込み"
+#~ msgstr "Sắp xếp & lọc"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレスをコピー"
@@ -36976,6 +37009,7 @@ msgstr "Khu vực nghỉ ngơi để xem Pictor-chan của người khác trong 
 #: app/components/market/market-age-gate.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-promo-banner.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "マーケット"
 msgstr "Chợ"
@@ -37917,8 +37951,8 @@ msgid "作ってはいけないものはありますか？"
 msgstr "Có nội dung nào bị cấm tạo không?"
 
 #: app/components/market/market-home-page.tsx
-msgid "注目のクリエイター"
-msgstr "Nhà sáng tạo nổi bật"
+#~ msgid "注目のクリエイター"
+#~ msgstr "Nhà sáng tạo nổi bật"
 
 #: app/components/work/viewer-next-work-card.tsx
 msgid "次の作品へ"
@@ -38322,6 +38356,10 @@ msgstr "Đã gửi"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "{TRIAL_DAYS}日間無料"
 msgstr "Miễn phí {TRIAL_DAYS} ngày"
+
+#: app/components/market/market-home-page.tsx
+msgid "はじめてのAI作品販売"
+msgstr ""
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -40044,6 +40082,7 @@ msgstr "Ngủ quên"
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+#: app/routes/($lang).items/route.tsx
 msgid "絞り込み"
 msgstr "Lọc"
 
@@ -40769,9 +40808,8 @@ msgid "ぴくたーちゃん"
 msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
-#. placeholder {0}: product.sampleUrls.length + (product.coverUrl ? 1 : 0)
 #. placeholder {0}: row.count
-#: app/components/market/market-product-card.tsx
+#. placeholder {0}: spec.dailyImages
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -44717,6 +44755,11 @@ msgstr "Chọn mô hình vẽ từ \"Nhân vật\" trên thanh dọc bên trái 
 msgid "「{word}」"
 msgstr "“{word}”"
 
+#. placeholder {0}: user?.name ?? ""
+#: app/components/market/market-sidebar.tsx
+msgid "{0}のマーケット"
+msgstr ""
+
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
 msgstr "Trình duyệt trong ứng dụng có thể không hỗ trợ đăng nhập bằng Google. Nếu không được, vui lòng mở trang này bằng Safari hoặc Chrome."
@@ -44873,6 +44916,7 @@ msgstr "Huy hiệu hiển thị cạnh tên trong máy chủ và sẽ tự độ
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 msgid "{0}件"
 msgstr "{0}"
@@ -46886,6 +46930,7 @@ msgstr "Gỡ thẻ"
 #. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
 #. placeholder {0}: item.cost
+#: app/components/market/market-product-card.tsx
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
@@ -49381,8 +49426,8 @@ msgid "特典をたたむ"
 msgstr "Thu gọn các đặc quyền"
 
 #: app/components/market/market-product-card.tsx
-#~ msgid "すべてを見る"
-#~ msgstr "Xem tất cả"
+msgid "すべてを見る"
+msgstr "Xem tất cả"
 
 #: app/utils/pictor-chan-lines.ts
 msgid "URL をすみずみまで探したのですが、見つかりませんでした…ごめんなさい！"
@@ -50136,8 +50181,8 @@ msgid "2,000円くらい"
 msgstr "Khoảng 2.000 Yên"
 
 #: app/components/market/market-home-page.tsx
-msgid "無料で生成して、そのまま出品"
-msgstr "Tạo ảnh miễn phí rồi đăng bán ngay"
+#~ msgid "無料で生成して、そのまま出品"
+#~ msgstr "Tạo ảnh miễn phí rồi đăng bán ngay"
 
 #: app/routes/($lang).generation._index/components/config-view/config-lora-model.tsx
 msgid "LoRAの強さ"
@@ -50799,6 +50844,10 @@ msgstr "Chúng tôi rất mong bạn sẽ tham gia sáng tạo nội dung AI m�
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "Độ xòe của ngón tay"
+
+#: app/components/market/market-home-page.tsx
+msgid "画像・タイトル・タグを自動で入力"
+msgstr ""
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"
@@ -51467,8 +51516,8 @@ msgid "AI evaluation monthly ranking information"
 msgstr "Thông tin bảng xếp hạng đánh giá AI hàng tháng"
 
 #: app/components/market/market-home-page.tsx
-msgid "コインで購入"
-msgstr "Mua bằng xu"
+#~ msgid "コインで購入"
+#~ msgstr "Mua bằng xu"
 
 #. placeholder {0}: request.deliveryDays
 #: app/routes/($lang).requests.$request/route.tsx

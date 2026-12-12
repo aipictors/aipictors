@@ -15,14 +15,18 @@ import {
   DownloadIcon,
   type LucideIcon,
   ShieldCheckIcon,
-  ShoppingBagIcon,
   SparklesIcon,
   StoreIcon,
   TagIcon,
-  WandSparklesIcon,
 } from "lucide-react"
 import { type ReactNode, useEffect, useState } from "react"
 import { MarketCategoryNav } from "~/components/market/market-category-nav"
+import {
+  MarketPopularTags,
+  MarketRecommendedSellers,
+  MarketSellCta,
+  MarketSidebarCategories,
+} from "~/components/market/market-sidebar"
 import { MarketLayout } from "~/components/market/market-layout"
 import {
   isVisibleInMode,
@@ -32,13 +36,11 @@ import {
   MarketProductGrid,
   MarketProductGridSkeleton,
   MarketSectionHeading,
-  MarketUserAvatar,
 } from "~/components/market/market-product-card"
 import {
   type MarketHomeData,
   type MarketProduct,
   marketGet,
-  pickSellerBio,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
@@ -56,83 +58,78 @@ const EMPTY: MarketHomeData = {
 }
 
 /**
- * 上の 3 つの案内。買う人向け 1 つ・売る人向け 2 つを、小さな見出し（買う / 売る）で分ける。
- * 商品を探すのを邪魔しないよう低くし、詳しい説明は下の「マーケットのしくみ」に任せる
+ * 上の案内バナー（ちちぷいマーケットの上のバナーを参考に、ぴくたーちゃんの絵と短い見出し）。
+ * 売る人向け 2 つ・買う人向け 1 つ。スマホは横に送る
  */
-function MarketHeroBanners() {
+function MarketGuideBanners() {
   const { t } = useLingui()
   const items: Array<{
     to: string
-    icon: LucideIcon
-    audience: "buy" | "sell"
+    image: string
+    label: string
     title: string
-    text: string
+    sub: string
   }> = [
     {
-      to: "#how-to-buy",
-      icon: ShoppingBagIcon,
-      audience: "buy",
-      title: t`コインで購入`,
-      text: t`何度でもダウンロードできる`,
+      to: "/sell",
+      image: "/images/market/banner-start.webp",
+      label: t`売る`,
+      title: t`はじめてのAI作品販売`,
+      sub: t`出品のしかた・売れるコツ`,
     },
     {
       to: "/sell",
-      icon: StoreIcon,
-      audience: "sell",
-      title: t`AI作品を販売しよう`,
-      text: t`画像集・マンガを10コインから`,
+      image: "/images/market/banner-from-post.webp",
+      label: t`売る`,
+      title: t`投稿した作品から、すぐ出品`,
+      sub: t`画像・タイトル・タグを自動で入力`,
     },
     {
-      to: toWwwUrl("/generation"),
-      icon: WandSparklesIcon,
-      audience: "sell",
-      title: t`Aipictorsでつくる`,
-      text: t`無料で生成して、そのまま出品`,
+      to: "#how-to-buy",
+      image: "/images/market/banner-buy.webp",
+      label: t`買う`,
+      title: t`コインで買って、すぐ保存`,
+      sub: t`買った作品は何度でもダウンロード`,
     },
   ]
-  const audienceLabel = { buy: t`買う`, sell: t`売る` }
-  // スマホでは横に送る 1 行にして、商品の一覧が最初の画面に入るようにする
   return (
     <div className="-mx-3 flex snap-x scroll-px-3 gap-2.5 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0">
       {items.map((item) => {
         const className =
-          "group flex w-[76%] shrink-0 snap-start items-center gap-2.5 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-foreground/20 hover:bg-muted/40 sm:w-auto"
+          "group relative block aspect-[2/1] w-[82%] shrink-0 snap-start overflow-hidden rounded-xl bg-muted sm:w-auto"
         const inner = (
           <>
-            <span
-              className={cn(
-                "flex size-8 shrink-0 items-center justify-center rounded-lg",
-                item.audience === "buy"
-                  ? "bg-sky-500/10 text-sky-600 dark:text-sky-300"
-                  : "bg-muted text-foreground/70",
-              )}
-            >
-              <item.icon className="size-4" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5">
-                <span
-                  className={cn(
-                    "shrink-0 rounded px-1 font-bold text-[10px] leading-4",
-                    item.audience === "buy"
-                      ? "bg-sky-500/10 text-sky-700 dark:text-sky-300"
-                      : "bg-muted text-muted-foreground",
-                  )}
-                >
-                  {audienceLabel[item.audience]}
-                </span>
-                <span className="truncate font-bold text-[13px] leading-tight">
-                  {item.title}
-                </span>
+            <img
+              src={item.image}
+              alt=""
+              width={480}
+              height={480}
+              loading="eager"
+              decoding="async"
+              className="absolute inset-0 size-full object-cover object-[50%_30%] transition-transform duration-500 group-hover:scale-105"
+            />
+            <span className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black/75 via-black/35 to-transparent" />
+            <span className="absolute bottom-2.5 left-2.5 flex max-w-[calc(100%-1.25rem)] flex-col items-start gap-1">
+              <span
+                className={cn(
+                  "rounded px-1.5 py-0.5 font-bold text-[10px]",
+                  item.label === t`買う`
+                    ? "bg-sky-500 text-white"
+                    : "bg-white text-foreground",
+                )}
+              >
+                {item.label}
               </span>
-              <span className="mt-0.5 block truncate text-muted-foreground text-xs">
-                {item.text}
+              <span className="rounded bg-white px-1.5 py-0.5 font-bold text-[13px] text-neutral-900 leading-tight sm:text-sm">
+                {item.title}
+              </span>
+              <span className="text-[11px] text-white drop-shadow">
+                {item.sub}
               </span>
             </span>
-            <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
           </>
         )
-        return item.to.startsWith("http") || item.to.startsWith("#") ? (
+        return item.to.startsWith("#") ? (
           <a key={item.title} href={item.to} className={className}>
             {inner}
           </a>
@@ -428,116 +425,105 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
           }),
         ]}
       />
-      <div className="space-y-8 md:space-y-10">
-        <div className="space-y-5">
-          <MarketHeroBanners />
-          <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_248px]">
+        <div className="min-w-0 space-y-8 md:space-y-10">
+          <MarketGuideBanners />
+          {/* スマホ・タブレット: 右の枠のかわりにカテゴリとタグを上に */}
+          <div className="space-y-3 lg:hidden">
             <MarketCategoryNav selected="" />
             <MarketTagBar tags={data.tags} />
           </div>
-        </div>
 
-        {loading && <MarketProductGridSkeleton />}
-        {isEmpty && <MarketEmptyShowcase />}
+          {loading && <MarketProductGridSkeleton />}
+          {isEmpty && <MarketEmptyShowcase />}
 
-        {!fewProducts && recommended.length > 0 && (
-          <section>
-            <MarketSectionHeading
-              title={t`おすすめ`}
-              note={t`よく売れている・新しい作品`}
-              moreTo="/items?sort=recommended"
-            />
-            <MarketProductGrid
-              products={recommended}
-              users={data.users}
-              priorityCount={5}
-              mobileLimit={6}
-            />
-          </section>
-        )}
-
-        {popular.length > 0 && (
-          <section>
-            <MarketSectionHeading
-              title={t`人気`}
-              note={t`購入の多い作品`}
-              moreTo="/items?sort=popular"
-            />
-            <MarketProductGrid
-              products={popular}
-              users={data.users}
-              mobileLimit={4}
-            />
-          </section>
-        )}
-
-        {latest.length > 0 && (
-          <section>
-            <MarketSectionHeading
-              title={t`新着`}
-              note={
-                data.stats
-                  ? t`${data.stats.productCount.toLocaleString()}点の作品・${data.stats.sellerCount.toLocaleString()}人のクリエイター`
-                  : undefined
-              }
-              moreTo="/items"
-            />
-            <MarketProductGrid
-              products={latest}
-              users={data.users}
-              priorityCount={fewProducts ? 5 : 0}
-              mobileLimit={fewProducts ? undefined : 6}
-            />
-          </section>
-        )}
-
-        {sellers.length > 0 && (
-          <section>
-            <MarketSectionHeading title={t`注目のクリエイター`} />
-            <div className="-mx-3 flex gap-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
-              {sellers.map((seller) => {
-                const user = data.users[seller.userId]
-                return (
-                  <Link
-                    key={seller.userId}
-                    to={`/sellers/${seller.userId}`}
-                    className="flex w-40 shrink-0 flex-col items-center gap-2 rounded-xl border p-4 text-center transition-colors hover:border-foreground/20 hover:bg-muted/40"
-                  >
-                    <MarketUserAvatar user={user} size={64} />
-                    <p className="line-clamp-1 font-bold text-sm">
-                      {user?.name ?? ""}
-                    </p>
-                    <p className="line-clamp-2 min-h-[2.5em] text-muted-foreground text-xs">
-                      {pickSellerBio(seller, i18n.locale) ||
-                        t`${seller.productCount.toLocaleString()}点を出品中`}
-                    </p>
-                  </Link>
-                )
-              })}
-            </div>
-          </section>
-        )}
-
-        {data.tagSections.map((section) => {
-          const products = visible(section.products)
-          // 同じタグの商品が 2 点以上あるときだけ（1 点だけの段は寂しいので出さない）
-          if (products.length < 2 || fewProducts) return null
-          return (
-            <section key={section.tag}>
+          {!fewProducts && recommended.length > 0 && (
+            <section>
               <MarketSectionHeading
-                title={`#${section.tag}`}
-                moreTo={`/items?tag=${encodeURIComponent(section.tag)}`}
+                title={t`おすすめ商品`}
+                moreTo="/items?sort=recommended"
               />
               <MarketProductGrid
-                products={products}
+                products={recommended}
+                users={data.users}
+                priorityCount={4}
+                mobileLimit={6}
+              />
+            </section>
+          )}
+
+          {latest.length > 0 && (
+            <section>
+              <MarketSectionHeading
+                title={t`新着商品`}
+                note={
+                  data.stats
+                    ? t`${data.stats.productCount.toLocaleString()}点の作品・${data.stats.sellerCount.toLocaleString()}人のクリエイター`
+                    : undefined
+                }
+                moreTo="/items"
+              />
+              <MarketProductGrid
+                products={latest}
+                users={data.users}
+                priorityCount={fewProducts ? 4 : 0}
+                mobileLimit={fewProducts ? undefined : 6}
+              />
+            </section>
+          )}
+
+          {popular.length > 0 && (
+            <section>
+              <MarketSectionHeading
+                title={t`人気の商品`}
+                note={t`購入の多い作品`}
+                moreTo="/items?sort=popular"
+              />
+              <MarketProductGrid
+                products={popular}
                 users={data.users}
                 mobileLimit={4}
               />
             </section>
-          )
-        })}
+          )}
 
-        <MarketHowItWorks />
+          {sellers.length > 0 && (
+            <section>
+              <MarketSectionHeading title={t`おすすめのユーザー`} />
+              <MarketRecommendedSellers sellers={sellers} users={data.users} />
+            </section>
+          )}
+
+          {data.tagSections.map((section) => {
+            const products = visible(section.products)
+            // 同じタグの商品が 2 点以上あるときだけ（1 点だけの段は寂しいので出さない）
+            if (products.length < 2 || fewProducts) return null
+            return (
+              <section key={section.tag}>
+                <MarketSectionHeading
+                  title={`# ${section.tag}`}
+                  moreTo={`/items?tag=${encodeURIComponent(section.tag)}`}
+                />
+                <MarketProductGrid
+                  products={products}
+                  users={data.users}
+                  mobileLimit={4}
+                />
+              </section>
+            )
+          })}
+
+          <MarketHowItWorks />
+        </div>
+
+        {/* 右の枠（PC）。スマホでは一番下に出品の誘いだけ */}
+        <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
+          <MarketSellCta />
+          <div className="hidden space-y-6 lg:block">
+            <MarketSidebarCategories />
+            <MarketPopularTags tags={data.tags} />
+          </div>
+        </aside>
       </div>
     </MarketLayout>
   )

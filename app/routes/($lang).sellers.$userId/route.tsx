@@ -36,6 +36,7 @@ import {
   pickSellerBio,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
+import { cn } from "~/lib/utils"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
 
 type SellerData = {
@@ -114,8 +115,33 @@ export default function MarketSellerPage() {
   }, [mode, userId, initial])
 
   const user = data?.users[userId]
-  const products = (data?.products ?? []).filter((p) =>
+  // ちちぷいの出品者のページのように、年齢区分のタブで絞れる
+  const [ratingTab, setRatingTab] = useState<"all" | "G" | "R15" | "R18">("all")
+  const shown = (data?.products ?? []).filter((p) =>
     isVisibleInMode(p.rating, mode),
+  )
+  const products = shown.filter((p) =>
+    ratingTab === "all"
+      ? true
+      : ratingTab === "R18"
+        ? p.rating === "R18" || p.rating === "R18G"
+        : p.rating === ratingTab,
+  )
+  const ratingTabs = (
+    [
+      ["all", t`すべて`],
+      ["G", t`全年齢`],
+      ["R15", "R-15"],
+      ["R18", "R-18"],
+    ] as const
+  ).filter(
+    ([value]) =>
+      value === "all" ||
+      shown.some((p) =>
+        value === "R18"
+          ? p.rating === "R18" || p.rating === "R18G"
+          : p.rating === value,
+      ),
   )
 
   const locale = getPathLocale(location.pathname)
@@ -162,6 +188,27 @@ export default function MarketSellerPage() {
           )}
         </div>
       </div>
+      <h2 className="mb-2 font-bold text-lg">{t`商品一覧`}</h2>
+      {ratingTabs.length > 2 && (
+        <div className="mb-4 flex gap-1 border-b">
+          {ratingTabs.map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={ratingTab === value}
+              onClick={() => setRatingTab(value)}
+              className={cn(
+                "-mb-px h-10 border-b-2 px-3 text-sm transition-colors",
+                ratingTab === value
+                  ? "border-foreground font-bold"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {products.length === 0 ? (
         <p className="py-16 text-center text-muted-foreground">
           {t`販売中の商品はありません`}

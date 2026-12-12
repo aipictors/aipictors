@@ -2094,8 +2094,8 @@ msgid "List of contributors to Aipictors"
 msgstr "Aipictors 기여자 목록"
 
 #: app/components/market/market-home-page.tsx
-msgid "画像集・マンガを10コインから"
-msgstr "이미지 모음·만화를 10코인부터"
+#~ msgid "画像集・マンガを10コインから"
+#~ msgstr "이미지 모음·만화를 10코인부터"
 
 #: app/routes/($lang).settings.color/route.tsx
 #~ msgid "タブ1"
@@ -3298,6 +3298,7 @@ msgstr "패스 종료일"
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 #: app/routes/($lang).requests._index/route.tsx
+#: app/routes/($lang).sellers.$userId/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
@@ -6403,6 +6404,7 @@ msgstr "IP 주소 정보를 가져오지 못했어요. 네트워크 연결을 �
 
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-layout.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "出品する"
@@ -8447,6 +8449,7 @@ msgstr "신규 {typeLabel}"
 
 #: app/components/market/market-category-nav.tsx
 #: app/components/market/market-product-editor.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
@@ -9305,7 +9308,6 @@ msgstr "일부 공개"
 msgid "年齢種別を変更して通知する"
 msgstr "연령 분류를 변경하고 알림"
 
-#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
@@ -9953,6 +9955,10 @@ msgstr "지난번 결제가 완료되지 않았습니다. 선택하신 내용 �
 msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 msgstr "앞으로의 개선에 활용할게요. 탈퇴 대신 데이터를 남겨 둔 채 ‘일시 정지’할 수도 있어요."
 
+#: app/components/market/market-home-page.tsx
+msgid "コインで買って、すぐ保存"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "デイリーランキング"
@@ -10023,6 +10029,7 @@ msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内�
 msgstr "제목·설명·태그에 너무 노골적인 단어를 사용하지 말고, 내용을 오해하게 만들지 않는 태그를 붙여주세요."
 
 #: app/components/market/market-layout.tsx
+#: app/components/market/market-product-card.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/components/popular-works/popular-works-page.tsx
 #: app/lib/user-models/constants.ts
@@ -10038,6 +10045,7 @@ msgstr "제목·설명·태그에 너무 노골적인 단어를 사용하지 말
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).sellers.$userId/route.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "全年齢"
 msgstr "전체 이용가"
@@ -10724,8 +10732,8 @@ msgid "通報を受け付けました。確認します"
 msgstr "신고가 접수되었어요. 확인하겠습니다"
 
 #: app/routes/($lang).items/route.tsx
-msgid "・全年齢のみ"
-msgstr "· 전체 이용가만"
+#~ msgid "・全年齢のみ"
+#~ msgstr "· 전체 이용가만"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 #~ msgid "(センシティブモード時)R18G作品を表示する"
@@ -10765,8 +10773,8 @@ msgid "生成画面に戻る"
 msgstr "생성 화면으로 돌아가기"
 
 #: app/routes/($lang).items/route.tsx
-msgid "・価格"
-msgstr "· 가격"
+#~ msgid "・価格"
+#~ msgstr "· 가격"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -10784,8 +10792,8 @@ msgid "プランを出品する"
 msgstr "플랜 등록"
 
 #: app/components/market/market-home-page.tsx
-msgid "何度でもダウンロードできる"
-msgstr "몇 번이든 다운로드 가능"
+#~ msgid "何度でもダウンロードできる"
+#~ msgstr "몇 번이든 다운로드 가능"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルのバッジか、好きな実績のバッジがサーバーの名前の横に付きます"
@@ -12539,6 +12547,7 @@ msgid "クリップボードから貼り付けも可能"
 msgstr "클립보드에서 붙여넣기도 가능해요"
 
 #: app/components/app/app-not-found-page.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
@@ -13272,9 +13281,9 @@ msgctxt "Past masterpieces"
 msgid "過去の名作"
 msgstr "지난 명작"
 
-#: app/routes/items/route.tsx
-#~ msgid "商品一覧"
-#~ msgstr "상품 목록"
+#: app/routes/($lang).sellers.$userId/route.tsx
+msgid "商品一覧"
+msgstr "상품 목록"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
@@ -13530,7 +13539,7 @@ msgid "依頼者の許可を得て、透かしを入れて公開しています�
 msgstr "의뢰자의 허락을 받아 워터마크를 넣어 공개하고 있어요."
 
 #. placeholder {0}: seller.productCount.toLocaleString()
-#: app/components/market/market-home-page.tsx
+#: app/components/market/market-sidebar.tsx
 msgid "{0}点を出品中"
 msgstr "{0}개 작품 판매 중"
 
@@ -13860,6 +13869,10 @@ msgstr "앱에서 구매한 플랜은 스토어에서 해지해 주세요"
 msgid "1枚あたりのコイン"
 msgstr "1장당 코인"
 
+#: app/components/market/market-product-card.tsx
+msgid "{imageCount}枚"
+msgstr ""
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
 msgstr "좋아하는 태그 찾기"
@@ -14062,8 +14075,8 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "“P” 표시가 있는 작품은 프롬프트가 공개되어 있어요. 작품을 열어 사용된 단어와 모델을 확인하고 출발점으로 활용해 보세요."
 
 #: app/components/market/market-home-page.tsx
-#~ msgid "おすすめ商品"
-#~ msgstr "추천 상품"
+msgid "おすすめ商品"
+msgstr "추천 상품"
 
 #: app/routes/($lang).dashboard/route.tsx
 msgid "売れた数"
@@ -14716,6 +14729,10 @@ msgstr "거리 · 코인"
 msgid "料金プランが知りたい"
 msgstr "요금제가 궁금하신가요?"
 
+#: app/components/market/market-home-page.tsx
+msgid "出品のしかた・売れるコツ"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
 msgstr "태그를 붙이면 찾기 쉬워져!"
@@ -14753,7 +14770,6 @@ msgstr "구성에서 사용된 모델은 현재 생성에 사용할 수 없습�
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
-#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
@@ -14806,8 +14822,8 @@ msgid "向きの箱（面を押すとその向きから見ます）"
 msgstr "방향 상자(면을 누르면 해당 방향에서 봅니다)"
 
 #: app/components/market/market-home-page.tsx
-#~ msgid "新着商品"
-#~ msgstr "신규 상품"
+msgid "新着商品"
+msgstr "신규 상품"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "累計貢献 pt"
@@ -15789,8 +15805,9 @@ msgid "作品がありません。"
 msgstr "작품이 없어요."
 
 #: app/components/market/market-home-page.tsx
-#~ msgid "おすすめのユーザー"
-#~ msgstr "추천 사용자"
+#: app/components/market/market-sidebar.tsx
+msgid "おすすめのユーザー"
+msgstr "추천 사용자"
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 msgid "{label}は {until} まで 停止されています（理由: {reason}）"
@@ -16504,8 +16521,8 @@ msgid "毎月1日"
 msgstr "매월 1일"
 
 #: app/components/market/market-home-page.tsx
-msgid "よく売れている・新しい作品"
-msgstr "인기 및 신규 작품"
+#~ msgid "よく売れている・新しい作品"
+#~ msgstr "인기 및 신규 작품"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
@@ -17960,6 +17977,10 @@ msgctxt "prompt-keyword"
 msgid "女子高生"
 msgstr "여고생"
 
+#: app/components/market/market-home-page.tsx
+msgid "人気の商品"
+msgstr ""
+
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "かぶり → かけら+{0}"
@@ -19385,6 +19406,10 @@ msgstr "Gemini 이미지는 생성 비용이 높아서 매일 받는 무료 코�
 #~ msgid "いま継続{0}か月目（{1}日目）です。解約すると、ここまで続けた期間はリセットされます。"
 #~ msgstr "현재 {0}개월째({1}일째)입니다. 해지하면 지금까지의 유지 기간이 초기화됩니다."
 
+#: app/components/market/market-home-page.tsx
+msgid "買った作品は何度でもダウンロード"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
 msgid "スタンプ広場"
@@ -20109,6 +20134,7 @@ msgstr "이 사용자의 새 작품이 팔로우 피드에 더 이상 표시되�
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/($lang).items/route.tsx
 msgid "前へ"
 msgstr "이전"
 
@@ -20304,8 +20330,8 @@ msgid "/help のガイド"
 msgstr "/help 가이드"
 
 #: app/components/market/market-home-page.tsx
-msgid "AI作品を販売しよう"
-msgstr "AI 작품 판매하기"
+#~ msgid "AI作品を販売しよう"
+#~ msgstr "AI 작품 판매하기"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -21196,6 +21222,10 @@ msgstr "초기화"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{0} コインで購入"
 msgstr "{0}코인으로 구매"
+
+#: app/routes/($lang).items/route.tsx
+msgid "{page}ページ目"
+msgstr ""
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -24407,7 +24437,6 @@ msgstr "답글 쓰기"
 msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
 msgstr "{plan} 무료 체험 (체험 후 {price}/월)"
 
-#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-container.tsx
@@ -27016,6 +27045,7 @@ msgstr "생성 방식이 바뀌었어요"
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-motion.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "다음"
@@ -27121,7 +27151,6 @@ msgstr "‘{tagLabel}’ AI 일러스트 목록"
 msgid "画像を確認中"
 msgstr "이미지 확인 중"
 
-#: app/components/market/market-product-card.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -27236,6 +27265,10 @@ msgstr "평상시 표시(전체 이용가) 전체 목록"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "スペシャル枠ガチャ"
 msgstr "스페셜 프레임 가챠"
+
+#: app/components/market/market-sidebar.tsx
+msgid "あなたの作品を販売しませんか？"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -31654,6 +31687,7 @@ msgstr "수령 예정·입금 완료 {0}엔"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
+#: app/routes/($lang).items/route.tsx
 msgid "ページ"
 msgstr "페이지"
 
@@ -34560,7 +34594,6 @@ msgid "今週のピックアップモデルで作った画像なので、お題�
 msgstr "이번 주 픽업 모델로 만든 이미지이므로, 주제 ‘{eventTag}’ 태그를 추가했어요"
 
 #: app/components/album/albums-recommend-shelves.tsx
-#: app/components/market/market-product-card.tsx
 #: app/components/requests/user-request-plans-section.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/components/style-creators/style-creators-shelf.tsx
@@ -35477,8 +35510,8 @@ msgid "ユーザーページの「…」からブロックすると、ここに�
 msgstr "사용자 페이지의 ‘…’에서 차단하면 여기에 표시돼요."
 
 #: app/components/market/market-home-page.tsx
-msgid "Aipictorsでつくる"
-msgstr "Aipictors에서 만들기"
+#~ msgid "Aipictorsでつくる"
+#~ msgstr "Aipictors에서 만들기"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "全年齢（性的描写あり）"
@@ -36597,8 +36630,8 @@ msgid "顔を自動で修正"
 msgstr "얼굴 자동 보정"
 
 #: app/routes/($lang).items/route.tsx
-msgid "並び替え・絞り込み"
-msgstr "정렬 및 필터"
+#~ msgid "並び替え・絞り込み"
+#~ msgstr "정렬 및 필터"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレスをコピー"
@@ -36974,6 +37007,7 @@ msgstr "다른 플레이어의 Pictor-chan을 실시간으로 볼 수 있는 휴
 #: app/components/market/market-age-gate.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-promo-banner.tsx
+#: app/components/market/market-sidebar.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "マーケット"
 msgstr "마켓"
@@ -37915,8 +37949,8 @@ msgid "作ってはいけないものはありますか？"
 msgstr "만들면 안 되는 것이 있나요?"
 
 #: app/components/market/market-home-page.tsx
-msgid "注目のクリエイター"
-msgstr "주목받는 크리에이터"
+#~ msgid "注目のクリエイター"
+#~ msgstr "주목받는 크리에이터"
 
 #: app/components/work/viewer-next-work-card.tsx
 msgid "次の作品へ"
@@ -38320,6 +38354,10 @@ msgstr "보낸 의뢰"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "{TRIAL_DAYS}日間無料"
 msgstr "{TRIAL_DAYS}일 무료"
+
+#: app/components/market/market-home-page.tsx
+msgid "はじめてのAI作品販売"
+msgstr ""
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -40042,6 +40080,7 @@ msgstr "잠듦"
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+#: app/routes/($lang).items/route.tsx
 msgid "絞り込み"
 msgstr "필터"
 
@@ -40767,9 +40806,8 @@ msgid "ぴくたーちゃん"
 msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
-#. placeholder {0}: product.sampleUrls.length + (product.coverUrl ? 1 : 0)
 #. placeholder {0}: row.count
-#: app/components/market/market-product-card.tsx
+#. placeholder {0}: spec.dailyImages
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -44715,6 +44753,11 @@ msgstr "왼쪽 세로 바의 '캐릭터'에서 데생 인형을 선택하면 그
 msgid "「{word}」"
 msgstr "‘{word}’"
 
+#. placeholder {0}: user?.name ?? ""
+#: app/components/market/market-sidebar.tsx
+msgid "{0}のマーケット"
+msgstr ""
+
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
 msgstr "앱 내 브라우저에서는 Google 로그인이 안 될 수 있어요. 실패하면 이 페이지를 Safari나 Chrome에서 열어 주세요."
@@ -44871,6 +44914,7 @@ msgstr "이름 옆 표시는 서버 안에서 붙어요. 참가하면 자동으�
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).my.histories/route.tsx
 msgid "{0}件"
 msgstr "{0}개"
@@ -46884,6 +46928,7 @@ msgstr "태그 삭제"
 #. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
 #. placeholder {0}: item.cost
+#: app/components/market/market-product-card.tsx
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
@@ -49379,8 +49424,8 @@ msgid "特典をたたむ"
 msgstr "혜택 접기"
 
 #: app/components/market/market-product-card.tsx
-#~ msgid "すべてを見る"
-#~ msgstr "모두 보기"
+msgid "すべてを見る"
+msgstr "모두 보기"
 
 #: app/utils/pictor-chan-lines.ts
 msgid "URL をすみずみまで探したのですが、見つかりませんでした…ごめんなさい！"
@@ -50134,8 +50179,8 @@ msgid "2,000円くらい"
 msgstr "2,000엔 정도"
 
 #: app/components/market/market-home-page.tsx
-msgid "無料で生成して、そのまま出品"
-msgstr "무료로 생성하고 그대로 출품"
+#~ msgid "無料で生成して、そのまま出品"
+#~ msgstr "무료로 생성하고 그대로 출품"
 
 #: app/routes/($lang).generation._index/components/config-view/config-lora-model.tsx
 msgid "LoRAの強さ"
@@ -50797,6 +50842,10 @@ msgstr "새로운 AI 콘텐츠 창작과 소셜 네트워크에 많은 참여 �
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指の開き"
 msgstr "손가락 벌리기"
+
+#: app/components/market/market-home-page.tsx
+msgid "画像・タイトル・タグを自動で入力"
+msgstr ""
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"
@@ -51465,8 +51514,8 @@ msgid "AI evaluation monthly ranking information"
 msgstr "AI 평가 월간 랭킹 정보"
 
 #: app/components/market/market-home-page.tsx
-msgid "コインで購入"
-msgstr "코인으로 구매"
+#~ msgid "コインで購入"
+#~ msgstr "코인으로 구매"
 
 #. placeholder {0}: request.deliveryDays
 #: app/routes/($lang).requests.$request/route.tsx

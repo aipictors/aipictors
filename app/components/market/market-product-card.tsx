@@ -14,8 +14,23 @@ import { toResizedImageUrl } from "~/utils/resized-image-url"
 export function MarketRatingBadge(props: {
   rating: MarketProduct["rating"]
   className?: string
+  /** 全年齢も緑のラベルで出す（一覧のカード） */
+  showAllAges?: boolean
 }) {
-  if (props.rating === "G") return null
+  const { t } = useLingui()
+  if (props.rating === "G") {
+    if (!props.showAllAges) return null
+    return (
+      <span
+        className={cn(
+          "inline-flex h-5 items-center rounded bg-emerald-600 px-1.5 font-bold text-[11px] text-white",
+          props.className,
+        )}
+      >
+        {t`全年齢`}
+      </span>
+    )
+  }
   const label =
     props.rating === "R18G" ? "R-18G" : props.rating === "R18" ? "R-18" : "R-15"
   return (
@@ -74,9 +89,9 @@ export function MarketUserAvatar(props: {
 }
 
 /**
- * 一覧の商品カード。画像を主役に、作品名・クリエイター・価格・お気に入りの数だけを出す。
- * 表紙はちちぷいのように切らずに全体を見せる（縦長のイラスト集・マンガの表紙が多いので）。
- * preview は出品画面の「見え方」の見本（リンクにせず、価格を伏せて「見本」を付ける）
+ * 一覧の商品カード（ちちぷいマーケットの並びを参考に）。薄い灰色の枠の上に 4:3 の表紙を切らずに載せ、
+ * 下に年齢区分・カテゴリのラベル、作品名、クリエイター、価格とお気に入りの数。
+ * preview は出品画面の「見え方」の見本（リンクにせず「見本」を付ける）
  */
 export function MarketProductCard(props: {
   product: MarketProduct
@@ -91,11 +106,12 @@ export function MarketProductCard(props: {
   const user = props.users[product.userId]
   const cover = product.coverUrl ?? product.sampleUrls[0] ?? null
   const favoriteCount = product.favoriteCount ?? 0
+  const imageCount = product.sampleUrls.length + (product.coverUrl ? 1 : 0)
   const className =
-    "group flex min-w-0 flex-col gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    "group flex min-w-0 flex-col overflow-hidden rounded-lg bg-muted/50 outline-none transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring dark:bg-neutral-900"
   const body = (
     <>
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted ring-1 ring-black/5 transition-shadow duration-200 group-hover:shadow-lg dark:bg-neutral-800 dark:ring-white/10">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted dark:bg-neutral-800">
         {cover && (
           <>
             {/* 余白に表紙をぼかして敷き、切らずに全体を載せる */}
@@ -105,7 +121,7 @@ export function MarketProductCard(props: {
               aria-hidden
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 size-full scale-110 object-cover opacity-30 blur-xl"
+              className="absolute inset-0 size-full scale-110 object-cover opacity-40 blur-xl"
             />
             <img
               src={toResizedImageUrl(cover, 480) ?? cover}
@@ -116,41 +132,38 @@ export function MarketProductCard(props: {
             />
           </>
         )}
-        <div className="absolute top-2 right-2 left-2 flex flex-wrap gap-1">
-          <MarketRatingBadge rating={product.rating} />
-          <MarketCategoryBadge category={product.category} />
-        </div>
         {props.preview && (
-          <span className="absolute bottom-2 left-2 rounded-full bg-background/90 px-2 py-0.5 font-bold text-[10px] text-foreground shadow-sm">
+          <span className="absolute bottom-1.5 left-1.5 rounded-full bg-background/90 px-2 py-0.5 font-bold text-[10px] text-foreground shadow-sm">
             {t`見本`}
           </span>
         )}
-        {product.sampleUrls.length > 0 && (
-          <span className="absolute right-2 bottom-2 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[10px] text-white">
-            {t`${product.sampleUrls.length + (product.coverUrl ? 1 : 0)}枚`}
+        {imageCount > 1 && (
+          <span className="absolute right-1.5 bottom-1.5 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[10px] text-white">
+            {t`${imageCount}枚`}
           </span>
         )}
       </div>
-      <div className="min-w-0 space-y-1.5 px-0.5">
-        <p className="line-clamp-1 font-bold text-sm leading-snug group-hover:text-primary">
+      <div className="min-w-0 space-y-1 p-2.5">
+        <div className="flex flex-wrap gap-1">
+          <MarketRatingBadge rating={product.rating} showAllAges />
+          <MarketCategoryBadge category={product.category} />
+        </div>
+        <p className="line-clamp-1 font-bold text-sm leading-snug group-hover:underline">
           {product.title}
         </p>
         <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
-          <MarketUserAvatar user={user} size={18} />
+          <MarketUserAvatar user={user} size={16} />
           <span className="truncate">{user?.name ?? ""}</span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 pt-0.5">
           {props.preview && props.previewPriceLabel ? (
             <span className="text-muted-foreground text-xs">
               {props.previewPriceLabel}
             </span>
           ) : (
-            <>
-              <span className="font-bold text-base tabular-nums leading-none">
-                {product.priceCoins.toLocaleString()}
-              </span>
-              <span className="text-muted-foreground text-xs">{t`コイン`}</span>
-            </>
+            <span className="font-bold text-sm tabular-nums">
+              {t`${product.priceCoins.toLocaleString()}コイン`}
+            </span>
           )}
           <span
             className="ml-auto inline-flex items-center gap-0.5 text-muted-foreground text-xs tabular-nums"
@@ -191,7 +204,7 @@ export function MarketProductGrid(props: {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:gap-x-5 md:gap-y-8 lg:grid-cols-4 xl:grid-cols-5",
+        "grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4",
         props.mobileLimit === 4 && "max-sm:[&>*:nth-child(n+5)]:hidden",
         props.mobileLimit === 6 && "max-sm:[&>*:nth-child(n+7)]:hidden",
         props.className,
@@ -209,7 +222,7 @@ export function MarketProductGrid(props: {
   )
 }
 
-/** 見出しと「すべて見る」 */
+/** 見出しと「すべてを見る」（ちちぷいのように見出しは大きく、右にボタン） */
 export function MarketSectionHeading(props: {
   title: string
   note?: string
@@ -217,7 +230,7 @@ export function MarketSectionHeading(props: {
 }) {
   const { t } = useLingui()
   return (
-    <div className="mb-4 flex items-end justify-between gap-3">
+    <div className="mb-3 flex items-end justify-between gap-3 md:mb-4">
       <div className="min-w-0">
         <h2 className="font-bold text-lg leading-tight md:text-xl">
           {props.title}
@@ -229,10 +242,10 @@ export function MarketSectionHeading(props: {
       {props.moreTo && (
         <Link
           to={props.moreTo}
-          className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full px-2 font-bold text-primary text-sm transition-colors hover:bg-primary/10"
+          className="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-full bg-foreground pr-2.5 pl-3.5 font-bold text-background text-xs transition-opacity hover:opacity-85"
         >
-          {t`すべて見る`}
-          <ChevronRightIcon className="size-4" />
+          {t`すべてを見る`}
+          <ChevronRightIcon className="size-3.5" />
         </Link>
       )}
     </div>
@@ -242,7 +255,7 @@ export function MarketSectionHeading(props: {
 /** 読み込み中の一覧（カードと同じ並び） */
 export function MarketProductGridSkeleton(props: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:gap-x-5 md:gap-y-8 lg:grid-cols-4 xl:grid-cols-5">
+    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4">
       {Array.from({ length: props.count ?? 10 }, (_, index) => (
         // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠
         <div key={index} className="space-y-2.5">
