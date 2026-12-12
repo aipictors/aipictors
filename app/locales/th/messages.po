@@ -19517,8 +19517,8 @@ msgid " を読んで同意します"
 msgstr " ได้อ่านและยอมรับแล้ว"
 
 #: app/routes/products.$id/route.tsx
-msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
-msgstr "การแชร์บน X หรือแพลตฟอร์มอื่นจะช่วยให้คนมองเห็นผลงานคุณมากขึ้น ตรวจสอบยอดขายได้ที่ \"จัดการรายการสินค้าและยอดขาย\""
+#~ msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+#~ msgstr "การแชร์บน X หรือแพลตฟอร์มอื่นจะช่วยให้คนมองเห็นผลงานคุณมากขึ้น ตรวจสอบยอดขายได้ที่ \"จัดการรายการสินค้าและยอดขาย\""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
@@ -26212,6 +26212,10 @@ msgstr "UUR เป็นกรอบที่มีเพียงหนึ่�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "見た目"
 msgstr "รูปลักษณ์"
+
+#: app/routes/products.$id/route.tsx
+msgid "右上の「シェア」から X などで知らせると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+msgstr "คุณสามารถเพิ่มยอดการมองเห็นได้ด้วยการกด \"แชร์\" ที่มุมขวาบนเพื่อบอกต่อบน X หรือแพลตฟอร์มอื่นๆ ตรวจสอบรายได้ของคุณได้ที่ \"จัดการผลงานและรายได้\""
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -33114,8 +33118,8 @@ msgid "履歴・生成中 {runningCount}"
 msgstr "ประวัติ · กำลังสร้าง {runningCount}"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピーしました"
-msgstr "คัดลอก URL แล้ว"
+#~ msgid "URL をコピーしました"
+#~ msgstr "คัดลอก URL แล้ว"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -38144,7 +38148,6 @@ msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "ทดลองใช้ฟรี {TRIAL_DAYS} วัน"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/products.$id/route.tsx
 msgid "X でシェア"
 msgstr "แชร์บน X"
 
@@ -40956,8 +40959,8 @@ msgstr "ลบสติกเกอร์ไม่สำเร็จ"
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
-msgid "「{0}」を Aipictors マーケットで販売中です"
-msgstr "กำลังวางจำหน่าย \"{0}\" ในตลาด Aipictors"
+#~ msgid "「{0}」を Aipictors マーケットで販売中です"
+#~ msgstr "กำลังวางจำหน่าย \"{0}\" ในตลาด Aipictors"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -46681,8 +46684,8 @@ msgid "{label}は 運営が解除するまで 停止されています（理由:
 msgstr "{label} ถูกระงับจนกว่าทีมงานจะยกเลิก (เหตุผล: {reason})"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピー"
-msgstr "คัดลอก URL"
+#~ msgid "URL をコピー"
+#~ msgstr "คัดลอก URL"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"

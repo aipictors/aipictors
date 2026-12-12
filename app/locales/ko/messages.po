@@ -19515,8 +19515,8 @@ msgid " を読んで同意します"
 msgstr " 을 읽고 동의해요"
 
 #: app/routes/products.$id/route.tsx
-msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
-msgstr "X 등에 공유하면 더 많은 사람이 볼 수 있습니다. 판매 수익은 ‘출품 관리·판매 수익’에서 확인할 수 있습니다."
+#~ msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+#~ msgstr "X 등에 공유하면 더 많은 사람이 볼 수 있습니다. 판매 수익은 ‘출품 관리·판매 수익’에서 확인할 수 있습니다."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
@@ -26209,6 +26209,10 @@ msgstr "UUR은 세계에서 단 하나뿐인 프레임이에요. 가챠에서 �
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "見た目"
 msgstr "외형"
+
+#: app/routes/products.$id/route.tsx
+msgid "右上の「シェア」から X などで知らせると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+msgstr "우측 상단의 ‘공유’를 통해 X 등에 알리면 더 많은 사람이 볼 수 있습니다. 매출은 ‘출품 관리·매출’에서 확인할 수 있습니다."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -33111,8 +33115,8 @@ msgid "履歴・生成中 {runningCount}"
 msgstr "내역·생성 중 {runningCount}"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピーしました"
-msgstr "URL이 복사되었습니다"
+#~ msgid "URL をコピーしました"
+#~ msgstr "URL이 복사되었습니다"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -38141,7 +38145,6 @@ msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "{TRIAL_DAYS}일 무료 체험 시작"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/products.$id/route.tsx
 msgid "X でシェア"
 msgstr "X에 공유"
 
@@ -40953,8 +40956,8 @@ msgstr "스티커 삭제에 실패했습니다."
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
-msgid "「{0}」を Aipictors マーケットで販売中です"
-msgstr "‘{0}’을(를) Aipictors 마켓에서 판매 중입니다"
+#~ msgid "「{0}」を Aipictors マーケットで販売中です"
+#~ msgstr "‘{0}’을(를) Aipictors 마켓에서 판매 중입니다"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -46678,8 +46681,8 @@ msgid "{label}は 運営が解除するまで 停止されています（理由:
 msgstr "{label}이(가) 운영진이 해제할 때까지 제한되어 있어요(사유: {reason})"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピー"
-msgstr "URL 복사"
+#~ msgid "URL をコピー"
+#~ msgstr "URL 복사"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"

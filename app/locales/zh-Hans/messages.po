@@ -19515,8 +19515,8 @@ msgid " を読んで同意します"
 msgstr " 并同意其内容"
 
 #: app/routes/products.$id/route.tsx
-msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
-msgstr "分享到 X 等平台可以更容易被发现。销售额可在“发布管理、销售额”中确认。"
+#~ msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+#~ msgstr "分享到 X 等平台可以更容易被发现。销售额可在“发布管理、销售额”中确认。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
@@ -26210,6 +26210,10 @@ msgstr "UUR 是全球唯一的边框。只有在扭蛋中第一个抽到的人�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "見た目"
 msgstr "外观"
+
+#: app/routes/products.$id/route.tsx
+msgid "右上の「シェア」から X などで知らせると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+msgstr "通过右上角的“分享”按钮将其分享至 X 等平台可以更容易被看到。你可以在“作品管理与收益”中查看收益。"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -33112,8 +33116,8 @@ msgid "履歴・生成中 {runningCount}"
 msgstr "历史记录、生成中 {runningCount}"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピーしました"
-msgstr "已复制 URL"
+#~ msgid "URL をコピーしました"
+#~ msgstr "已复制 URL"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -38142,7 +38146,6 @@ msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "开始 {TRIAL_DAYS} 天免费试用"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/products.$id/route.tsx
 msgid "X でシェア"
 msgstr "分享到 X"
 
@@ -40954,8 +40957,8 @@ msgstr "删除贴纸失败。"
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
-msgid "「{0}」を Aipictors マーケットで販売中です"
-msgstr "正在 Aipictors 市场售卖“{0}”"
+#~ msgid "「{0}」を Aipictors マーケットで販売中です"
+#~ msgstr "正在 Aipictors 市场售卖“{0}”"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -46679,8 +46682,8 @@ msgid "{label}は 運営が解除するまで 停止されています（理由:
 msgstr "{label}已被停用，直至官方解除（原因：{reason}）"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピー"
-msgstr "复制 URL"
+#~ msgid "URL をコピー"
+#~ msgstr "复制 URL"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"

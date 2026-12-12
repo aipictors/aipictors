@@ -19517,8 +19517,8 @@ msgid " を読んで同意します"
 msgstr " ho letto e accetto"
 
 #: app/routes/products.$id/route.tsx
-msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
-msgstr "Condividere su X o altre piattaforme aiuta gli altri a trovare la tua opera. Puoi controllare le vendite in \"Gestione pubblicazioni e vendite\"."
+#~ msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+#~ msgstr "Condividere su X o altre piattaforme aiuta gli altri a trovare la tua opera. Puoi controllare le vendite in \"Gestione pubblicazioni e vendite\"."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
@@ -26212,6 +26212,10 @@ msgstr "UUR è una cornice unica al mondo. Solo la prima persona che la vince ne
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "見た目"
 msgstr "Aspetto"
+
+#: app/routes/products.$id/route.tsx
+msgid "右上の「シェア」から X などで知らせると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+msgstr "Puoi aumentare la visibilità condividendo su X o altre piattaforme usando il tasto \"Condividi\" in alto a destra. Puoi controllare i tuoi guadagni in \"Gestione vendite e ricavi\"."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -33114,8 +33118,8 @@ msgid "履歴・生成中 {runningCount}"
 msgstr "Cronologia - {runningCount} in generazione"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピーしました"
-msgstr "URL copiato"
+#~ msgid "URL をコピーしました"
+#~ msgstr "URL copiato"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -38144,7 +38148,6 @@ msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "Prova gratis per {TRIAL_DAYS} giorni"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/products.$id/route.tsx
 msgid "X でシェア"
 msgstr "Condividi su X"
 
@@ -40956,8 +40959,8 @@ msgstr "Eliminazione dello sticker fallita."
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
-msgid "「{0}」を Aipictors マーケットで販売中です"
-msgstr "\"{0}\" è attualmente in vendita sul mercato di Aipictors"
+#~ msgid "「{0}」を Aipictors マーケットで販売中です"
+#~ msgstr "\"{0}\" è attualmente in vendita sul mercato di Aipictors"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -46681,8 +46684,8 @@ msgid "{label}は 運営が解除するまで 停止されています（理由:
 msgstr "{label} è sospeso fino alla revoca da parte dello staff (motivo: {reason})"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピー"
-msgstr "Copia URL"
+#~ msgid "URL をコピー"
+#~ msgstr "Copia URL"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"

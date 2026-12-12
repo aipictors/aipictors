@@ -19515,8 +19515,8 @@ msgid " を読んで同意します"
 msgstr " ，我已閱讀並同意"
 
 #: app/routes/products.$id/route.tsx
-msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
-msgstr "分享至 X 等平台會更容易被看見。收益可在「管理商品與收益」中確認。"
+#~ msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+#~ msgstr "分享至 X 等平台會更容易被看見。收益可在「管理商品與收益」中確認。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
@@ -26210,6 +26210,10 @@ msgstr "UUR 是全球唯一的框。只有在轉蛋中首次抽中的人才能�
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "見た目"
 msgstr "外觀"
+
+#: app/routes/products.$id/route.tsx
+msgid "右上の「シェア」から X などで知らせると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+msgstr "使用右上方的「分享」按鈕並分享到 X 等平台，可以提高曝光度。銷售額可在「商品管理、銷售額」中確認。"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "和気あいAI3開催決定"
@@ -33112,8 +33116,8 @@ msgid "履歴・生成中 {runningCount}"
 msgstr "紀錄／生成中 {runningCount}"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピーしました"
-msgstr "網址已複製"
+#~ msgid "URL をコピーしました"
+#~ msgstr "網址已複製"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -38142,7 +38146,6 @@ msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "開始 {TRIAL_DAYS} 天免費試用"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
-#: app/routes/products.$id/route.tsx
 msgid "X でシェア"
 msgstr "分享到 X"
 
@@ -40954,8 +40957,8 @@ msgstr "刪除貼圖失敗。"
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
-msgid "「{0}」を Aipictors マーケットで販売中です"
-msgstr "「{0}」正在 Aipictors 市集中販售中"
+#~ msgid "「{0}」を Aipictors マーケットで販売中です"
+#~ msgstr "「{0}」正在 Aipictors 市集中販售中"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -46679,8 +46682,8 @@ msgid "{label}は 運営が解除するまで 停止されています（理由:
 msgstr "{label}已被停用，直到營運團隊解除（原因：{reason}）"
 
 #: app/routes/products.$id/route.tsx
-msgid "URL をコピー"
-msgstr "複製 URL"
+#~ msgid "URL をコピー"
+#~ msgstr "複製 URL"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"
