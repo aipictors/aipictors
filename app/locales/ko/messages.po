@@ -27963,6 +27963,11 @@ msgstr "아직 기록이 없어요. 첫 1위가 되어 보세요!"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "{hours}시간 {minutes}분 후(월요일 0시)에 한도가 초기화돼요"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/components/edit-text-form-uploader.tsx
+msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
+msgstr "표지 이미지는 선택 사항입니다. 넣지 않으면 본문의 첫 번째 이미지(없으면 제목이 들어간 이미지)가 표지가 됩니다. 첫 번째 이미지가 표지이며, 각 이미지의 삭제·교체 버튼으로 빼거나 바꿀 수 있습니다."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -35213,8 +35218,8 @@ msgid "水中"
 msgstr "수중"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
-msgid "カバー画像を選ぶ"
-msgstr "커버 이미지 선택"
+#~ msgid "カバー画像を選ぶ"
+#~ msgstr "커버 이미지 선택"
 
 #: app/components/model-library/model-library.tsx
 msgid "ドロップしてアップロード"
@@ -39156,8 +39161,8 @@ msgid "光・色調"
 msgstr "빛·색조"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
-msgid "カバー画像を1枚以上入れてください"
-msgstr "커버 이미지를 1장 이상 넣어주세요"
+#~ msgid "カバー画像を1枚以上入れてください"
+#~ msgstr "커버 이미지를 1장 이상 넣어주세요"
 
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
@@ -39244,8 +39249,6 @@ msgstr "모델은 하루 최대 5개까지 추가할 수 있어요"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-#: app/routes/($lang)._main.new.text/route.tsx
-#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像"
 msgstr "커버 이미지"
@@ -43591,6 +43594,10 @@ msgstr "입력하면 프로필에 공개돼요. 로그인용 이메일 주소와
 msgctxt "prompt-keyword"
 msgid "魔法少女"
 msgstr "마법소녀"
+
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+msgid "カバー画像を選ぶ（任意）"
+msgstr "표지 이미지 선택 (선택 사항)"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"

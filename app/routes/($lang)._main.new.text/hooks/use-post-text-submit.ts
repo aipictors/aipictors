@@ -19,6 +19,7 @@ import { toTextWorkInput } from "~/routes/($lang)._main.new.text/utils/post-text
 import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
 import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
 import { resizeThumbnail } from "~/utils/resize-image"
+import { resolveTextCover } from "~/utils/resolve-text-cover"
 import { sha256 } from "~/utils/sha256"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 import { uploadTextFile } from "~/utils/upload-text-file"
@@ -123,8 +124,15 @@ export function usePostTextSubmit(props: Props) {
     try {
       dispatch({ type: "SET_PROGRESS", payload: 10 })
 
+      // 表紙を入れていなければ、本文の最初の画像（なければタイトル入りの画像）を表紙にする
+      const cover = await resolveTextCover({
+        cover: formResult.output.thumbnailBase64,
+        md: formResult.output.md,
+        title: formResult.output.title,
+      })
+
       const smallThumbnail = await resizeThumbnail(
-        formResult.output.thumbnailBase64,
+        cover.base64,
         400,
         1200,
         "webp",
@@ -133,7 +141,7 @@ export function usePostTextSubmit(props: Props) {
       dispatch({ type: "SET_PROGRESS", payload: 20 })
 
       const largeThumbnail = await resizeThumbnail(
-        formResult.output.thumbnailBase64,
+        cover.base64,
         600,
         1600,
         "webp",
@@ -174,11 +182,9 @@ export function usePostTextSubmit(props: Props) {
         inputState.reservationTime,
       )
 
-      const mainImageSha256 = await sha256(formResult.output.thumbnailBase64)
+      const mainImageSha256 = await sha256(cover.base64)
 
-      const mainImageSize = await getSizeFromBase64(
-        formResult.output.thumbnailBase64,
-      )
+      const mainImageSize = await getSizeFromBase64(cover.base64)
 
       dispatch({ type: "SET_PROGRESS", payload: 70 })
 
@@ -187,7 +193,11 @@ export function usePostTextSubmit(props: Props) {
 
       const uploadResults = await uploadImages()
 
-      const imageUrls = uploadResults.filter((url) => url !== null)
+      // 表紙を入れていないときは、作った表紙を作品の画像にする
+      const imageUrls =
+        state.items.length === 0
+          ? [largeThumbnailUrl]
+          : uploadResults.filter((url) => url !== null)
 
       if (imageUrls.length === 0) {
         toast(

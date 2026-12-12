@@ -27963,6 +27963,11 @@ msgstr "अभी कोई रिकॉर्ड नहीं है। पह�
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "{hours} घंटे {minutes} मिनट (सोमवार रात 12 बजे) में रीसेट होगा"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/components/edit-text-form-uploader.tsx
+msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
+msgstr "कवर इमेज वैकल्पिक है। न जोड़ने पर टेक्स्ट की पहली इमेज (न हो तो शीर्षक वाली इमेज) कवर बनेगी। पहली इमेज कवर होती है; हर इमेज के हटाएँ और बदलें बटन से उसे हटा या बदल सकते हैं।"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -35213,8 +35218,8 @@ msgid "水中"
 msgstr "पानी के अंदर"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
-msgid "カバー画像を選ぶ"
-msgstr "कवर इमेज चुनें"
+#~ msgid "カバー画像を選ぶ"
+#~ msgstr "कवर इमेज चुनें"
 
 #: app/components/model-library/model-library.tsx
 msgid "ドロップしてアップロード"
@@ -39156,8 +39161,8 @@ msgid "光・色調"
 msgstr "लाइटिंग और कलर"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
-msgid "カバー画像を1枚以上入れてください"
-msgstr "कृपया कम से कम एक कवर इमेज जोड़ें"
+#~ msgid "カバー画像を1枚以上入れてください"
+#~ msgstr "कृपया कम से कम एक कवर इमेज जोड़ें"
 
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
@@ -39244,8 +39249,6 @@ msgstr "आप रोज़ ज़्यादा से ज़्यादा 5
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-#: app/routes/($lang)._main.new.text/route.tsx
-#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像"
 msgstr "कवर इमेज"
@@ -43591,6 +43594,10 @@ msgstr "अगर आप डालते हैं तो यह आपकी �
 msgctxt "prompt-keyword"
 msgid "魔法少女"
 msgstr "मैजिकल गर्ल"
+
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+msgid "カバー画像を選ぶ（任意）"
+msgstr "कवर इमेज चुनें (वैकल्पिक)"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"

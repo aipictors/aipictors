@@ -32,6 +32,7 @@ import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
 import { getJstDate } from "~/utils/jst-date"
 import { resizeThumbnail } from "~/utils/resize-image"
 import { resolveEditThumbnailSource } from "~/utils/resolve-edit-thumbnail-source"
+import { resolveTextCover } from "~/utils/resolve-text-cover"
 import { sha256 } from "~/utils/sha256"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 import { uploadTextFile } from "~/utils/upload-text-file"
@@ -358,12 +359,6 @@ export default function EditText() {
       return
     }
 
-    // 画像を外せるようになったので、全部外したときは保存前に止める（カバー画像は 1 枚以上いる）
-    if (state.items.length === 0) {
-      toast(t`カバー画像を1枚以上入れてください`)
-      return
-    }
-
     if (formResult.success === false) {
       for (const issue of formResult.issues) {
         toast(issue.message)
@@ -393,10 +388,20 @@ export default function EditText() {
     try {
       dispatch({ type: "SET_PROGRESS", payload: 10 })
 
-      const thumbnailSource = await resolveEditThumbnailSource(
-        formResult.output.thumbnailBase64,
-        work,
-      )
+      // 表紙を外していれば、本文の最初の画像（なければタイトル入りの画像）を表紙にする
+      const thumbnailSource =
+        state.items.length === 0 || !formResult.output.thumbnailBase64
+          ? (
+              await resolveTextCover({
+                cover: null,
+                md: formResult.output.md,
+                title: formResult.output.title,
+              })
+            ).base64
+          : await resolveEditThumbnailSource(
+              formResult.output.thumbnailBase64,
+              work,
+            )
 
       const smallThumbnail = thumbnailSource.startsWith("https://")
         ? null
@@ -437,9 +442,11 @@ export default function EditText() {
       uploadedImageUrls.push(largeThumbnailUrl)
 
       const ogpBase64Url =
-        state.ogpBase64 === "" || state.ogpBase64?.startsWith("https://")
-          ? work.ogpThumbnailImageUrl
-          : await uploadPublicImage(
+        state.items.length === 0
+          ? null
+          : state.ogpBase64 === "" || state.ogpBase64?.startsWith("https://")
+            ? work.ogpThumbnailImageUrl
+            : await uploadPublicImage(
               state.ogpBase64 ?? "",
               viewer?.viewer?.token,
             )
@@ -476,7 +483,11 @@ export default function EditText() {
 
       const uploadResults = await uploadImages()
 
-      const imageUrls = uploadResults.filter((url) => url !== null)
+      // 表紙を外したときは、作った表紙を作品の画像にする
+      const imageUrls =
+        state.items.length === 0
+          ? [largeThumbnailUrl]
+          : uploadResults.filter((url) => url !== null)
 
       if (imageUrls.length === 0) {
         toast(t`画像の取得に失敗しました`)
@@ -652,10 +663,6 @@ export default function EditText() {
         />
         <PostFormSubmitBar
           requirements={[
-            {
-              label: t`カバー画像`,
-              isDone: state.items.length > 0 || state.thumbnailBase64 !== null,
-            },
             { label: t`タイトル`, isDone: inputState.title.trim().length > 0 },
             { label: t`本文`, isDone: inputState.md.trim().length > 0 },
           ]}

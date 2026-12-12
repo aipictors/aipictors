@@ -32,6 +32,9 @@ export function EditTextFormUploader(props: Props) {
 
   return (
     <div className="space-y-2">
+      <p className="text-muted-foreground text-xs">
+        {t`カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。`}
+      </p>
       <div className="rounded-md">
         <div
           className={cn(

@@ -27965,6 +27965,11 @@ msgstr "Chưa có kỷ lục nào. Hãy là người đầu tiên!"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "Khôi phục sau {hours} giờ {minutes} phút (0h thứ Hai giờ Nhật Bản)"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/components/edit-text-form-uploader.tsx
+msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
+msgstr "Ảnh bìa là tùy chọn. Nếu không thêm, ảnh đầu tiên trong nội dung (hoặc ảnh có tiêu đề nếu không có ảnh nào) sẽ được dùng làm bìa. Ảnh đầu tiên là ảnh bìa; dùng nút xóa và thay thế trên từng ảnh để gỡ hoặc đổi."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -35215,8 +35220,8 @@ msgid "水中"
 msgstr "Dưới nước"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
-msgid "カバー画像を選ぶ"
-msgstr "Chọn ảnh bìa"
+#~ msgid "カバー画像を選ぶ"
+#~ msgstr "Chọn ảnh bìa"
 
 #: app/components/model-library/model-library.tsx
 msgid "ドロップしてアップロード"
@@ -39158,8 +39163,8 @@ msgid "光・色調"
 msgstr "Ánh sáng & màu sắc"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
-msgid "カバー画像を1枚以上入れてください"
-msgstr "Vui lòng thêm ít nhất một ảnh bìa"
+#~ msgid "カバー画像を1枚以上入れてください"
+#~ msgstr "Vui lòng thêm ít nhất một ảnh bìa"
 
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
@@ -39246,8 +39251,6 @@ msgstr "Bạn có thể thêm tối đa 5 mô hình mỗi ngày"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-#: app/routes/($lang)._main.new.text/route.tsx
-#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像"
 msgstr "Ảnh bìa"
@@ -43593,6 +43596,10 @@ msgstr "Được hiển thị công khai trên hồ sơ của bạn nếu đư�
 msgctxt "prompt-keyword"
 msgid "魔法少女"
 msgstr "Cô gái phép thuật"
+
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+msgid "カバー画像を選ぶ（任意）"
+msgstr "Chọn ảnh bìa (không bắt buộc)"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"

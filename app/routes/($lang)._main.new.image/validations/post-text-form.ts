@@ -1,6 +1,13 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import { maxLength, minLength, object, pipe, string } from "valibot"
+import {
+  maxLength,
+  minLength,
+  nullish,
+  object,
+  pipe,
+  string,
+} from "valibot"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { postFormMessages } from "~/routes/($lang)._main.new.image/validations/post-image-form"
@@ -26,7 +33,8 @@ export const createPostTextFormSchema = (i18n: I18n) =>
       string(),
       maxLength(6000, i18n._(postFormMessages.enCaptionTooLong)),
     ),
-    thumbnailBase64: string(i18n._(postFormMessages.thumbnailRequired)),
+    // 表紙は任意（なければ本文の最初の画像、それもなければタイトル入りの画像を使う）
+    thumbnailBase64: nullish(string()),
     md: pipe(
       string(),
       minLength(1, i18n._(msg`本文を入力してください`)),

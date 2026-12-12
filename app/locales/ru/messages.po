@@ -27963,6 +27963,11 @@ msgstr "Пока нет рекордов. Станьте первым!"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "Сброс через {hours} ч. {minutes} мин. (в понедельник в 00:00)"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/components/edit-text-form-uploader.tsx
+msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
+msgstr "Обложка необязательна. Если её не добавить, обложкой станет первое изображение в тексте (а если его нет — изображение с названием). Первое изображение — это обложка; кнопками удаления и замены у каждого изображения её можно убрать или заменить."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -35213,8 +35218,8 @@ msgid "水中"
 msgstr "Под водой"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
-msgid "カバー画像を選ぶ"
-msgstr "Выбрать обложку"
+#~ msgid "カバー画像を選ぶ"
+#~ msgstr "Выбрать обложку"
 
 #: app/components/model-library/model-library.tsx
 msgid "ドロップしてアップロード"
@@ -39156,8 +39161,8 @@ msgid "光・色調"
 msgstr "Освещение и цвет"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
-msgid "カバー画像を1枚以上入れてください"
-msgstr "Добавьте как минимум одно изображение для обложки"
+#~ msgid "カバー画像を1枚以上入れてください"
+#~ msgstr "Добавьте как минимум одно изображение для обложки"
 
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
@@ -39244,8 +39249,6 @@ msgstr "В день можно добавлять не более 5 моделе
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-#: app/routes/($lang)._main.new.text/route.tsx
-#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像"
 msgstr "Обложка"
@@ -43591,6 +43594,10 @@ msgstr "Если укажете, он будет виден в профиле. �
 msgctxt "prompt-keyword"
 msgid "魔法少女"
 msgstr "Девочка-волшебница"
+
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+msgid "カバー画像を選ぶ（任意）"
+msgstr "Выбрать обложку (необязательно)"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"

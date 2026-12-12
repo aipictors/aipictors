@@ -313,10 +313,6 @@ export default function NewText() {
         <PostFormSubmitBar
           requirements={[
             {
-              label: tl`カバー画像`,
-              isDone: state.thumbnailBase64 !== null,
-            },
-            {
               label: tl`タイトル`,
               isDone: inputState.title.trim().length > 0,
             },

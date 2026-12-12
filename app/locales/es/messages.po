@@ -27963,6 +27963,11 @@ msgstr "Aún no hay récords. ¡Sé el primero!"
 msgid "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgstr "El límite se reinicia en {hours} horas y {minutes} minutos (lunes a medianoche)"
 
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/components/edit-text-form-uploader.tsx
+msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
+msgstr "La portada es opcional. Si no añades una, se usará la primera imagen del texto (o una imagen con el título si no hay ninguna). La primera imagen es la portada; con los botones de eliminar y reemplazar de cada imagen puedes quitarla o cambiarla."
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -35213,8 +35218,8 @@ msgid "水中"
 msgstr "Bajo el agua"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
-msgid "カバー画像を選ぶ"
-msgstr "Elegir imagen de portada"
+#~ msgid "カバー画像を選ぶ"
+#~ msgstr "Elegir imagen de portada"
 
 #: app/components/model-library/model-library.tsx
 msgid "ドロップしてアップロード"
@@ -39156,8 +39161,8 @@ msgid "光・色調"
 msgstr "Iluminación y color"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
-msgid "カバー画像を1枚以上入れてください"
-msgstr "Añade al menos una imagen de portada"
+#~ msgid "カバー画像を1枚以上入れてください"
+#~ msgstr "Añade al menos una imagen de portada"
 
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
@@ -39244,8 +39249,6 @@ msgstr "Puedes añadir hasta 5 modelos al día"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
-#: app/routes/($lang)._main.new.text/route.tsx
-#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "カバー画像"
 msgstr "Imagen de portada"
@@ -43591,6 +43594,10 @@ msgstr "Si lo ingresas, se mostrará públicamente en tu perfil. Es distinto de 
 msgctxt "prompt-keyword"
 msgid "魔法少女"
 msgstr "Chica mágica"
+
+#: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+msgid "カバー画像を選ぶ（任意）"
+msgstr "Elegir imagen de portada (opcional)"
 
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "プロンプトに入れる例"
