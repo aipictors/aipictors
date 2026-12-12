@@ -16,6 +16,7 @@ import {
   DownloadIcon,
   FileIcon,
   FlagIcon,
+  HeartIcon,
   Loader2Icon,
   PencilIcon,
   Share2Icon,
@@ -70,6 +71,7 @@ import { toWwwUrl } from "~/lib/market/market-host"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
+import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -241,6 +243,7 @@ export default function MarketProductPage() {
   const [purchaseCoinsOpen, setPurchaseCoinsOpen] = useState(false)
   const [buying, setBuying] = useState(false)
   const [clientKey, setClientKey] = useState(newClientKey)
+  const [favoriteBusy, setFavoriteBusy] = useState(false)
 
   // ログインしていれば、買ったか・ファイル・本人かを読み直す
   useEffect(() => {
@@ -340,6 +343,41 @@ export default function MarketProductPage() {
       toast.error(marketErrorMessage(error, i18n))
     } finally {
       setBuying(false)
+    }
+  }
+
+  const favorited = detail.favorited === true
+  const favoriteCount = product.favoriteCount ?? 0
+  const onFavorite = async () => {
+    if (!auth.isLoggedIn) {
+      window.location.href = toMarketLoginUrl(location.pathname)
+      return
+    }
+    // 押したらすぐ見た目を変え、失敗したら戻す
+    const next = !favorited
+    const apply = (on: boolean, count: number) =>
+      setDetail((prev) =>
+        prev
+          ? {
+              ...prev,
+              favorited: on,
+              product: { ...prev.product, favoriteCount: count },
+            }
+          : prev,
+      )
+    apply(next, Math.max(0, favoriteCount + (next ? 1 : -1)))
+    setFavoriteBusy(true)
+    try {
+      const result = await marketPost<{
+        favorited: boolean
+        favoriteCount: number
+      }>({ op: "favorite", id: product.id, on: next })
+      apply(result.favorited, result.favoriteCount)
+    } catch (error) {
+      apply(favorited, favoriteCount)
+      toast.error(marketErrorMessage(error, i18n))
+    } finally {
+      setFavoriteBusy(false)
     }
   }
 
@@ -491,6 +529,35 @@ export default function MarketProductPage() {
                 {t`シェア`}
               </Button>
             </div>
+            {!detail.isOwner ? (
+              <Button
+                variant="outline"
+                size="sm"
+                aria-pressed={favorited}
+                onClick={onFavorite}
+                disabled={favoriteBusy}
+                className={cn(
+                  "h-9 gap-1.5 rounded-full",
+                  favorited &&
+                    "border-rose-300 bg-rose-50 text-rose-600 hover:bg-rose-100 hover:text-rose-700 dark:border-rose-900 dark:bg-rose-950/40",
+                )}
+              >
+                <HeartIcon
+                  className={cn("size-4", favorited && "fill-current")}
+                />
+                {favorited ? t`お気に入り済み` : t`お気に入り`}
+                <span className="tabular-nums">
+                  {favoriteCount.toLocaleString()}
+                </span>
+              </Button>
+            ) : (
+              favoriteCount > 0 && (
+                <p className="flex items-center gap-1 text-muted-foreground text-sm">
+                  <HeartIcon className="size-4 fill-rose-500 text-rose-500" />
+                  {t`${favoriteCount.toLocaleString()}人がお気に入り`}
+                </p>
+              )
+            )}
             <p className="py-2 text-center font-bold text-3xl">
               {product.priceCoins.toLocaleString()}
               <span className="ml-1 text-base">{t`コイン`}</span>

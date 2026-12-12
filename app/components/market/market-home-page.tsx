@@ -8,24 +8,21 @@ import {
 import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
 import {
+  ArrowRightIcon,
   BanknoteIcon,
-  BookOpenIcon,
-  CameraIcon,
   ChevronRightIcon,
-  ClapperboardIcon,
   CoinsIcon,
-  ImageIcon,
-  LayoutGridIcon,
+  DownloadIcon,
   type LucideIcon,
-  MonitorIcon,
-  PackageIcon,
+  ShieldCheckIcon,
   ShoppingBagIcon,
   SparklesIcon,
   StoreIcon,
   TagIcon,
   WandSparklesIcon,
 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react"
+import { MarketCategoryNav } from "~/components/market/market-category-nav"
 import { MarketLayout } from "~/components/market/market-layout"
 import {
   isVisibleInMode,
@@ -33,19 +30,19 @@ import {
 } from "~/components/market/market-mode"
 import {
   MarketProductGrid,
+  MarketProductGridSkeleton,
   MarketSectionHeading,
   MarketUserAvatar,
 } from "~/components/market/market-product-card"
-import { Skeleton } from "~/components/ui/skeleton"
 import {
-  MARKET_CATEGORY_LABELS,
-  type MarketCategory,
   type MarketHomeData,
   type MarketProduct,
   marketGet,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
+
+export { MARKET_CATEGORY_ICONS } from "~/components/market/market-category-nav"
 
 const EMPTY: MarketHomeData = {
   recommended: [],
@@ -57,69 +54,75 @@ const EMPTY: MarketHomeData = {
   users: {},
 }
 
-export const MARKET_CATEGORY_ICONS: Record<MarketCategory, LucideIcon> = {
-  ILLUSTRATION: ImageIcon,
-  MANGA: BookOpenIcon,
-  PHOTO: CameraIcon,
-  VIDEO: ClapperboardIcon,
-  WALLPAPER: MonitorIcon,
-  OTHER: PackageIcon,
-}
-
 /**
- * 上の 3 つの案内（販売する・換金・つくる）。低く、アイコンと 2 行だけ。
- * 出品のボタンはヘッダーと下の「出品のしくみ」にあるので、ここは説明の入口にする
+ * 上の 3 つの案内。買う人向け 1 つ・売る人向け 2 つを、小さな見出し（買う / 売る）で分ける。
+ * 商品を探すのを邪魔しないよう低くし、詳しい説明は下の「マーケットのしくみ」に任せる
  */
 function MarketHeroBanners() {
   const { t } = useLingui()
   const items: Array<{
     to: string
     icon: LucideIcon
+    audience: "buy" | "sell"
     title: string
     text: string
-    tone: string
   }> = [
+    {
+      to: "#how-to-buy",
+      icon: ShoppingBagIcon,
+      audience: "buy",
+      title: t`コインで購入`,
+      text: t`何度でもダウンロードできる`,
+    },
     {
       to: "/sell",
       icon: StoreIcon,
+      audience: "sell",
       title: t`AI作品を販売しよう`,
-      text: t`画像集・マンガ・壁紙を、10コインから`,
-      tone: "bg-sky-500/10 text-sky-600 dark:text-sky-300",
-    },
-    {
-      to: "#how-to-sell",
-      icon: BanknoteIcon,
-      title: t`売上は換金できる`,
-      text: t`1コイン0.5円で銀行口座へ`,
-      tone: "bg-amber-500/10 text-amber-600 dark:text-amber-300",
+      text: t`画像集・マンガを10コインから`,
     },
     {
       to: toWwwUrl("/generation"),
       icon: WandSparklesIcon,
+      audience: "sell",
       title: t`Aipictorsでつくる`,
-      text: t`無料で画像生成して、そのまま出品`,
-      tone: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300",
+      text: t`無料で生成して、そのまま出品`,
     },
   ]
+  const audienceLabel = { buy: t`買う`, sell: t`売る` }
   // スマホでは横に送る 1 行にして、商品の一覧が最初の画面に入るようにする
   return (
-    <div className="-mx-3 flex snap-x scroll-px-3 gap-3 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0">
+    <div className="-mx-3 flex snap-x scroll-px-3 gap-2.5 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:px-0">
       {items.map((item) => {
         const className =
-          "group flex w-[80%] shrink-0 snap-start items-center gap-3 rounded-xl border bg-card p-3 transition-colors hover:border-foreground/20 hover:bg-muted/40 sm:w-auto"
+          "group flex w-[76%] shrink-0 snap-start items-center gap-2.5 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-foreground/20 hover:bg-muted/40 sm:w-auto"
         const inner = (
           <>
             <span
               className={cn(
-                "flex size-10 shrink-0 items-center justify-center rounded-lg",
-                item.tone,
+                "flex size-8 shrink-0 items-center justify-center rounded-lg",
+                item.audience === "buy"
+                  ? "bg-sky-500/10 text-sky-600 dark:text-sky-300"
+                  : "bg-muted text-foreground/70",
               )}
             >
-              <item.icon className="size-5" />
+              <item.icon className="size-4" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-bold text-sm leading-tight">
-                {item.title}
+              <span className="flex items-center gap-1.5">
+                <span
+                  className={cn(
+                    "shrink-0 rounded px-1 font-bold text-[10px] leading-4",
+                    item.audience === "buy"
+                      ? "bg-sky-500/10 text-sky-700 dark:text-sky-300"
+                      : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  {audienceLabel[item.audience]}
+                </span>
+                <span className="truncate font-bold text-[13px] leading-tight">
+                  {item.title}
+                </span>
               </span>
               <span className="mt-0.5 block truncate text-muted-foreground text-xs">
                 {item.text}
@@ -142,187 +145,231 @@ function MarketHeroBanners() {
   )
 }
 
-/** カテゴリと人気のタグの入口（商品を探す） */
-function MarketBrowseBar(props: { tags: MarketHomeData["tags"] }) {
-  const { t, i18n } = useLingui()
+/** 人気のタグ（商品を探す入口） */
+function MarketTagBar(props: { tags: MarketHomeData["tags"] }) {
+  if (props.tags.length === 0) return null
   return (
-    <div className="space-y-3">
-      <div className="-mx-3 flex gap-2 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+    <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+      <TagIcon className="size-4 shrink-0 text-muted-foreground" />
+      {props.tags.map((tag) => (
         <Link
-          to="/items"
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 font-bold text-sm transition-colors hover:bg-muted"
+          key={tag.tag}
+          to={`/items?tag=${encodeURIComponent(tag.tag)}`}
+          className="inline-flex h-7 shrink-0 items-center rounded-full bg-muted px-3 text-xs transition-colors hover:bg-muted-foreground/15"
         >
-          <LayoutGridIcon className="size-4" />
-          {t`すべての商品`}
+          #{tag.tag}
         </Link>
-        {(Object.keys(MARKET_CATEGORY_LABELS) as MarketCategory[]).map(
-          (value) => {
-            const Icon = MARKET_CATEGORY_ICONS[value]
-            return (
-              <Link
-                key={value}
-                to={`/items?category=${value}`}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition-colors hover:bg-muted"
-              >
-                <Icon className="size-4 text-muted-foreground" />
-                {i18n._(MARKET_CATEGORY_LABELS[value])}
-              </Link>
-            )
-          },
-        )}
-      </div>
-      {props.tags.length > 0 && (
-        <div className="-mx-3 flex items-center gap-2 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-          <TagIcon className="size-4 shrink-0 text-muted-foreground" />
-          {props.tags.map((tag) => (
-            <Link
-              key={tag.tag}
-              to={`/items?tag=${encodeURIComponent(tag.tag)}`}
-              className="inline-flex h-7 shrink-0 items-center rounded-full bg-muted px-3 text-xs transition-colors hover:bg-muted-foreground/15"
-            >
-              #{tag.tag}
-            </Link>
-          ))}
-        </div>
-      )}
+      ))}
     </div>
   )
 }
 
-/** 出品のしくみ（メリット・価格・換金）と、出品のボタン。ここが出品の入口の本体 */
-function MarketSellGuide(props: { isEmpty: boolean }) {
+/**
+ * マーケットのしくみ（買う・売る）。上の案内カードの続きの、詳しい説明。
+ * 出品の入口はヘッダー・空状態・案内カードにもあるので、ここは理解してもらうための補助
+ */
+function MarketHowItWorks() {
   const { t } = useLingui()
-  const points: Array<{ icon: LucideIcon; title: string; text: string }> = [
+  const buy: Array<{ icon: LucideIcon; title: string; text: string }> = [
+    {
+      icon: CoinsIcon,
+      title: t`プレミアムコインで購入`,
+      text: t`価格はすべてコイン表示。足りないときは購入画面からそのままコインを買えます（フリーコインは使えません）。`,
+    },
+    {
+      icon: DownloadIcon,
+      title: t`買ったらすぐダウンロード`,
+      text: t`高画質の元データや差分を保存できます。「購入した商品」からいつでも保存し直せます。`,
+    },
+    {
+      icon: ShieldCheckIcon,
+      title: t`R-18 は切り替えで表示`,
+      text: t`右上の「すべて / 全年齢」で表示を選べます。デジタル商品のため、購入後のキャンセル・返金はできません。`,
+    },
+  ]
+  const sell: Array<{ icon: LucideIcon; title: string; text: string }> = [
     {
       icon: SparklesIcon,
       title: t`投稿した作品から、すぐ出品`,
-      text: t`Aipictors に投稿した作品を選ぶと、画像・タイトル・タグが入ります。販売するのは高画質の元データや差分、まとめた画像集など。`,
+      text: t`作品を選ぶと画像・タイトル・タグが入ります。高画質の元データや差分、画像集などを販売できます。`,
     },
     {
       icon: CoinsIcon,
-      title: t`価格は10〜50,000コインで自由に`,
-      text: t`手数料は売上の10%だけ。300コインの商品なら1件売れるごとに270コインが入ります。R-18 の作品も出品できます。`,
+      title: t`価格は10〜50,000コイン・手数料10%`,
+      text: t`300コインの商品なら、1件売れるごとに270コインが入ります。R-18 の作品も出品できます。`,
     },
     {
       icon: BanknoteIcon,
-      title: t`売上は円で受け取れる`,
-      text: t`購入者が買ったコインで払った分は1コイン0.5円で換金。全年齢はクリエイター報酬（Stripe）、R-18 は運営から銀行振込。`,
+      title: t`売上は1コイン0.5円で換金`,
+      text: t`購入者が買ったコインで払った分が対象。全年齢はクリエイター報酬（Stripe）、R-18 は運営から銀行振込。`,
     },
   ]
-  return (
-    <section
-      id="how-to-sell"
-      className="scroll-mt-20 rounded-2xl border bg-muted/30 p-5 md:p-7"
-    >
-      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="font-bold text-primary text-xs">
-            {t`クリエイターのみなさんへ`}
-          </p>
-          <h2 className="mt-1 font-bold text-xl md:text-2xl">
-            {props.isEmpty
-              ? t`最初の出品者になりませんか？`
-              : t`あなたの作品も販売してみませんか？`}
-          </h2>
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <Link
-            to="/sell"
-            className="inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-6 font-bold text-primary-foreground text-sm transition-opacity hover:opacity-90"
-          >
-            <StoreIcon className="size-4" />
-            {t`出品する`}
-          </Link>
-          <a
-            href={toWwwUrl("/market/terms")}
-            className="inline-flex h-11 items-center rounded-full border bg-background px-4 text-sm transition-colors hover:bg-muted"
-          >
-            {t`規約`}
-          </a>
-        </div>
-      </div>
-      <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+  const column = (
+    id: string,
+    label: string,
+    title: string,
+    points: typeof buy,
+    footer: ReactNode,
+  ) => (
+    <div id={id} className="flex scroll-mt-20 flex-col">
+      <p className="font-bold text-muted-foreground text-xs">{label}</p>
+      <h3 className="mt-0.5 font-bold text-base">{title}</h3>
+      <ul className="mt-3 flex-1 space-y-3">
         {points.map((point) => (
-          <li
-            key={point.title}
-            className="flex gap-3 rounded-xl bg-background p-4"
-          >
-            <point.icon className="mt-0.5 size-5 shrink-0 text-primary" />
+          <li key={point.title} className="flex gap-2.5">
+            <point.icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
             <div className="min-w-0">
               <p className="font-bold text-sm">{point.title}</p>
-              <p className="mt-1 text-muted-foreground text-xs leading-relaxed">
+              <p className="mt-0.5 text-muted-foreground text-xs leading-relaxed">
                 {point.text}
               </p>
             </div>
           </li>
         ))}
       </ul>
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        {footer}
+      </div>
+    </div>
+  )
+  return (
+    <section
+      id="how-to-sell"
+      aria-labelledby="market-how-it-works"
+      className="scroll-mt-20 rounded-2xl border bg-muted/20 p-5 md:p-6"
+    >
+      <h2 id="market-how-it-works" className="font-bold text-lg md:text-xl">
+        {t`マーケットのしくみ`}
+      </h2>
+      <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-0 md:divide-x">
+        <div className="md:pr-6">
+          {column(
+            "how-to-buy",
+            t`買いたい方`,
+            t`作品を買う`,
+            buy,
+            <Link
+              to="/items"
+              className="inline-flex min-h-6 items-center gap-1 font-bold text-primary text-sm hover:underline"
+            >
+              {t`商品をさがす`}
+              <ArrowRightIcon className="size-3.5" />
+            </Link>,
+          )}
+        </div>
+        <div className="border-t pt-6 md:border-t-0 md:pt-0 md:pl-6">
+          {column(
+            "how-to-sell-detail",
+            t`売りたい方`,
+            t`作品を売る`,
+            sell,
+            <>
+              <Link
+                to="/sell"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-4 font-bold text-primary-foreground text-sm transition-opacity hover:opacity-90"
+              >
+                <StoreIcon className="size-4" />
+                {t`出品する`}
+              </Link>
+              <a
+                href={toWwwUrl("/market/terms")}
+                className="inline-flex min-h-6 items-center text-muted-foreground text-xs underline-offset-2 hover:underline"
+              >
+                {t`マーケット利用規約`}
+              </a>
+            </>,
+          )}
+        </div>
+      </div>
     </section>
   )
 }
 
-/** 商品がまだ無いとき。ダミーの商品は出さず、並ぶ予定の場所を形だけ見せて出品へ誘う */
+/**
+ * 商品がまだ無いとき。ぴくたーちゃんのイラストと、出品までの 3 ステップで「次にすること」を見せる。
+ * 出品する（塗り）＞ しくみを見る（文字のリンク）の順に目立たせる
+ */
 function MarketEmptyShowcase() {
   const { t } = useLingui()
+  const steps = [
+    { title: t`作品を選ぶ`, text: t`投稿した作品から選ぶだけ` },
+    { title: t`価格を決める`, text: t`10〜50,000コイン` },
+    { title: t`販売スタート`, text: t`売上は円で受け取れる` },
+  ]
   return (
-    <section className="relative overflow-hidden rounded-2xl border">
-      <div
-        aria-hidden
-        className="grid grid-cols-3 gap-3 p-4 opacity-60 sm:grid-cols-5"
-      >
-        {Array.from({ length: 10 }, (_, index) => (
-          <div
-            // biome-ignore lint/suspicious/noArrayIndexKey: 形だけの枠
-            key={index}
-            className={cn("space-y-2", index >= 6 && "hidden sm:block")}
-          >
-            <div className="aspect-square rounded-xl bg-gradient-to-br from-muted to-muted/40" />
-            <div className="h-2.5 w-4/5 rounded bg-muted" />
-            <div className="h-2.5 w-2/5 rounded bg-muted" />
-          </div>
-        ))}
-      </div>
-      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-background via-background/85 to-background/30 p-4">
-        <div className="max-w-md text-center">
-          <ShoppingBagIcon className="mx-auto size-8 text-primary" />
-          <p className="mt-2 font-bold text-lg md:text-xl">
-            {t`マーケットは、はじまったばかり`}
+    <section className="overflow-hidden rounded-2xl border bg-gradient-to-br from-sky-50/70 via-background to-amber-50/50 dark:from-sky-950/20 dark:to-amber-950/10">
+      <div className="flex items-center gap-4 p-4 sm:gap-8 sm:px-8 sm:py-10 lg:gap-10 lg:px-12 lg:py-12">
+        <img
+          src="/images/market/pictor-chan-gallery.webp"
+          alt=""
+          width={480}
+          height={480}
+          loading="lazy"
+          decoding="async"
+          className="size-32 shrink-0 self-start rounded-xl max-[359px]:size-20 object-cover shadow-sm ring-1 ring-black/5 sm:size-48 sm:self-center lg:size-[272px]"
+        />
+        <div className="min-w-0 flex-1">
+          <p className="font-bold text-lg leading-snug sm:text-2xl">
+            {/* 日本語は「、」の後でだけ折り返す（狭い幅で「はじま / ったばかり」と切れないように） */}
+            {t`マーケットは、はじまったばかり`.split(/(?<=、)/).map((part) => (
+              <span key={part} className="inline-block">
+                {part}
+              </span>
+            ))}
           </p>
-          <p className="mt-1 text-muted-foreground text-sm leading-relaxed">
-            {t`ここに並ぶ最初の作品は、あなたの作品かもしれません。投稿した作品から数分で出品できます。`}
+          <p className="mt-1 text-muted-foreground text-xs leading-relaxed sm:mt-2 sm:text-sm">
+            {t`ここに並ぶ最初の作品は、あなたの作品かもしれません。Aipictors に投稿した作品から、数分で出品できます。`}
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <Link
-              to="/sell"
-              className="inline-flex h-10 items-center rounded-full bg-primary px-5 font-bold text-primary-foreground text-sm transition-opacity hover:opacity-90"
-            >
-              {t`出品する`}
-            </Link>
-            <a
-              href="#how-to-sell"
-              className="inline-flex h-10 items-center rounded-full border bg-background px-4 text-sm transition-colors hover:bg-muted"
-            >
-              {t`しくみを見る`}
-            </a>
+          <ol className="mt-5 hidden max-w-2xl grid-cols-3 gap-2 sm:grid">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="rounded-xl border bg-background/80 px-3 py-2.5"
+              >
+                <p className="flex items-center gap-1.5 font-bold text-sm">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-foreground font-bold text-[11px] text-background">
+                    {index + 1}
+                  </span>
+                  {step.title}
+                </p>
+                <p className="mt-1 truncate text-muted-foreground text-xs">
+                  {step.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 hidden items-center gap-4 sm:flex">
+            <EmptyActions />
           </div>
         </div>
+      </div>
+      {/* スマホ: ボタンは画像の下に横幅いっぱいで */}
+      <div className="flex items-center gap-3 border-t bg-background/60 px-4 py-3 sm:hidden">
+        <EmptyActions />
       </div>
     </section>
   )
 }
 
-function MarketHomeSkeleton() {
+function EmptyActions() {
+  const { t } = useLingui()
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-4 lg:grid-cols-4 xl:grid-cols-5">
-      {Array.from({ length: 10 }, (_, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠
-        <div key={index} className="space-y-2">
-          <Skeleton className="aspect-square w-full rounded-xl" />
-          <Skeleton className="h-3.5 w-4/5" />
-          <Skeleton className="h-3 w-2/5" />
-        </div>
-      ))}
-    </div>
+    <>
+      <Link
+        to="/sell"
+        className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-primary px-4 font-bold text-primary-foreground text-sm shadow-sm transition-opacity hover:opacity-90 sm:flex-none sm:px-6"
+      >
+        <StoreIcon className="size-4" />
+        {t`作品を出品する`}
+      </Link>
+      <a
+        href="#how-to-sell"
+        className="inline-flex min-h-10 shrink-0 items-center gap-1 px-1 text-muted-foreground text-sm underline-offset-4 hover:text-foreground hover:underline"
+      >
+        {t`しくみを見る`}
+        <ChevronRightIcon className="size-4" />
+      </a>
+    </>
   )
 }
 
@@ -381,10 +428,15 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
         ]}
       />
       <div className="space-y-8 md:space-y-10">
-        <MarketHeroBanners />
-        <MarketBrowseBar tags={data.tags} />
+        <div className="space-y-5">
+          <MarketHeroBanners />
+          <div className="space-y-3">
+            <MarketCategoryNav selected="" />
+            <MarketTagBar tags={data.tags} />
+          </div>
+        </div>
 
-        {loading && <MarketHomeSkeleton />}
+        {loading && <MarketProductGridSkeleton />}
         {isEmpty && <MarketEmptyShowcase />}
 
         {!fewProducts && recommended.length > 0 && (
@@ -484,7 +536,7 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
           )
         })}
 
-        <MarketSellGuide isEmpty={isEmpty} />
+        <MarketHowItWorks />
       </div>
     </MarketLayout>
   )

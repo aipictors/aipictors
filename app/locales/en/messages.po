@@ -1248,6 +1248,10 @@ msgstr "Fantasy"
 msgid "ほかの作品も見る（{0}）"
 msgstr "Show more titles ({0})"
 
+#: app/components/market/market-home-page.tsx
+msgid "販売スタート"
+msgstr "Start selling"
+
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞: 指定なし"
 msgstr "Awards: any"
@@ -1721,6 +1725,10 @@ msgstr "Hold to see the original"
 msgid "簡単に生成できる！"
 msgstr "with ease!"
 
+#: app/components/market/market-home-page.tsx
+msgid "投稿した作品から選ぶだけ"
+msgstr "Just pick from your posts"
+
 #: app/utils/leave-survey.ts
 msgid "投稿・編集ができない"
 msgstr "Can't post or edit works"
@@ -1763,6 +1771,10 @@ msgstr "Your works, coins and passes are kept. Log in again any time to restore 
 msgctxt "server-error"
 msgid "シリーズの作品の削除に失敗しました。"
 msgstr "Failed to delete the work from the series."
+
+#: app/components/market/market-home-page.tsx
+msgid "マーケットのしくみ"
+msgstr "How the Market works"
 
 #: app/components/home-international-hero.tsx
 msgid "アニメ風の AI アートを無料で生成して、好きな人たちと共有しよう"
@@ -2083,6 +2095,10 @@ msgstr "Models often used with this tag"
 msgctxt "meta"
 msgid "List of contributors to Aipictors"
 msgstr "View the list of contributors to Aipictors"
+
+#: app/components/market/market-home-page.tsx
+msgid "画像集・マンガを10コインから"
+msgstr "Image sets & manga from 10 coins"
 
 #: app/routes/($lang).settings.color/route.tsx
 #~ msgid "タブ1"
@@ -3251,6 +3267,7 @@ msgid "パスの期限"
 msgstr "Pass ends"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/market/market-category-nav.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/style-gallery/style-gallery-view.tsx
@@ -3422,8 +3439,8 @@ msgid "公園"
 msgstr "Park"
 
 #: app/components/market/market-home-page.tsx
-msgid "購入者が買ったコインで払った分は1コイン0.5円で換金。全年齢はクリエイター報酬（Stripe）、R-18 は運営から銀行振込。"
-msgstr "Earnings from coins spent by buyers are exchangeable at 0.5 JPY per coin. All-ages content uses creator rewards (Stripe), while R-18 content is paid via bank transfer from management."
+#~ msgid "購入者が買ったコインで払った分は1コイン0.5円で換金。全年齢はクリエイター報酬（Stripe）、R-18 は運営から銀行振込。"
+#~ msgstr "Earnings from coins spent by buyers are exchangeable at 0.5 JPY per coin. All-ages content uses creator rewards (Stripe), while R-18 content is paid via bank transfer from management."
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{strengthLabel}が光る"
@@ -4532,8 +4549,8 @@ msgid "2枚目から2割引"
 msgstr "20% off from the 2nd image"
 
 #: app/components/market/market-home-page.tsx
-msgid "売上は換金できる"
-msgstr "Sales can be cashed out."
+#~ msgid "売上は換金できる"
+#~ msgstr "Sales can be cashed out."
 
 #. placeholder {0}: toMoneyNumberText(Math.round(spec.yearlyPrice / 12))
 #. placeholder {1}: toMoneyNumberText(spec.yearlyPrice)
@@ -7608,6 +7625,10 @@ msgstr "Revisions"
 msgid "Exponential"
 msgstr "Exponential"
 
+#: app/components/market/market-home-page.tsx
+msgid "買う"
+msgstr "Buy"
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コーヒーカップを持っている"
 msgstr "Holding a coffee cup"
@@ -8285,6 +8306,11 @@ msgstr "Views are the number of times the work page is opened. Showing up in a l
 msgid "プランの更新のお支払いが完了していません"
 msgstr "Your renewal payment didn't go through"
 
+#. placeholder {0}: favoriteCount.toLocaleString()
+#: app/routes/($lang).products.$id/route.tsx
+msgid "{0}人がお気に入り"
+msgstr "{0} favorites"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "ホラー"
@@ -8393,6 +8419,7 @@ msgstr "Max"
 msgid "新着の{typeLabel}"
 msgstr "New {typeLabel}"
 
+#: app/components/market/market-category-nav.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
@@ -8675,6 +8702,10 @@ msgstr "An AI answers right away using your plan and coin status (login required
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "参加作品はありませんでした"
 msgstr "There were no entries"
+
+#: app/components/market/market-home-page.tsx
+msgid "買ったらすぐダウンロード"
+msgstr "Download right after buying"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベント詳細ページ上部に横長で表示される画像です。推奨比率は 1200 x 630 です。"
@@ -9196,6 +9227,10 @@ msgstr "Broken / can't be used for generation"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "タイトルを入れてください"
 msgstr "Please enter a title"
+
+#: app/components/market/market-home-page.tsx
+msgid "右上の「すべて / 全年齢」で表示を選べます。デジタル商品のため、購入後のキャンセル・返金はできません。"
+msgstr "Use the \"All / All ages\" switch at the top right to choose what is shown. As these are digital goods, purchases cannot be canceled or refunded."
 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "PC はスペースキーかクリック、スマホは画面をタップでジャンプします。空中でもう一度押すと 2 段ジャンプができます。ハートは 3 つで、障害物に 3 回ぶつかると終わりです。"
@@ -10093,6 +10128,10 @@ msgstr "Community 3D scenes & assets"
 msgid "1回で4枚まとめて作れます。画像から生成も使えます。"
 msgstr "Make 4 images at once, and generate from your own images too."
 
+#: app/components/market/market-home-page.tsx
+msgid "高画質の元データや差分を保存できます。「購入した商品」からいつでも保存し直せます。"
+msgstr "Save high-resolution originals and variations. You can download them again anytime from \"Purchased items\"."
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #~ msgid "表示・通知"
 #~ msgstr "Display & Notifications"
@@ -10713,6 +10752,10 @@ msgstr "Not accepting support (nobody can support you)"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "プランを出品する"
 msgstr "List a plan"
+
+#: app/components/market/market-home-page.tsx
+msgid "何度でもダウンロードできる"
+msgstr "Download as many times as you like"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルのバッジか、好きな実績のバッジがサーバーの名前の横に付きます"
@@ -11923,6 +11966,10 @@ msgstr "Bath"
 msgid "Webサイト"
 msgstr "Website"
 
+#: app/components/market/market-home-page.tsx
+msgid "購入者が買ったコインで払った分が対象。全年齢はクリエイター報酬（Stripe）、R-18 は運営から銀行振込。"
+msgstr "Applies to sales paid with purchased coins. All-ages items pay out via Creator Rewards (Stripe); R-18 items by bank transfer from Aipictors."
+
 #: app/root.tsx
 msgid "メンテナンス中 | Aipictors"
 msgstr "Under Maintenance | Aipictors"
@@ -13129,6 +13176,7 @@ msgstr "Generation could not be prepared. Please try again."
 msgid "もう一度試す"
 msgstr "Try again"
 
+#: app/components/market/market-home-page.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "作品を選ぶ"
@@ -15138,8 +15186,8 @@ msgid "{count} 日"
 msgstr "{count} days"
 
 #: app/components/market/market-home-page.tsx
-msgid "画像集・マンガ・壁紙を、10コインから"
-msgstr "Image collections, manga, and wallpapers from 10 coins"
+#~ msgid "画像集・マンガ・壁紙を、10コインから"
+#~ msgstr "Image collections, manga, and wallpapers from 10 coins"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。"
@@ -15630,6 +15678,10 @@ msgstr "Coin expiry and order"
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "スタンダードプランで{upgradeLimit}作品まで追加できます"
 msgstr "With the Standard plan, you can add up to {upgradeLimit} works"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "お気に入り済み"
+msgstr "Favorited"
 
 #: app/components/book-reader/book-reader.tsx
 msgctxt "Theme"
@@ -16693,8 +16745,8 @@ msgid "ライトプランは毎月 1 回、スタンダード・プレミアム�
 msgstr "The Lite plan allows for 1 free training session per month, while the Standard and Premium plans allow for 2."
 
 #: app/components/market/market-home-page.tsx
-msgid "1コイン0.5円で銀行口座へ"
-msgstr "1 coin = 0.5 JPY to bank account"
+#~ msgid "1コイン0.5円で銀行口座へ"
+#~ msgstr "1 coin = 0.5 JPY to bank account"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "抽出"
@@ -18771,6 +18823,10 @@ msgstr "Your entry is visible to everyone. If picked, you receive the reward min
 msgid "新しい作品"
 msgstr "Newer"
 
+#: app/components/market/market-home-page.tsx
+msgid "売りたい方"
+msgstr "For sellers"
+
 #: app/lib/legal-pages.ts
 msgid "Cookie とアクセス解析ツールの使用についても書かれています。"
 msgstr "It also covers cookies and analytics tools."
@@ -20784,6 +20840,11 @@ msgstr "Plan change complete. You have been switched to {nextPassName} immediate
 msgid "コレクションはまだありません"
 msgstr "No collections yet"
 
+#: app/routes/($lang).favorites/route.tsx
+msgctxt "meta"
+msgid "お気に入り"
+msgstr "Favorites"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "じこベスト {best} m"
 msgstr "Best {best} m"
@@ -21229,6 +21290,10 @@ msgstr "Symmetric (bend both sides at once)"
 #: app/routes/($lang).dashboard/route.tsx
 msgid "振込を申請しました。運営が確認して振り込みます"
 msgstr "Transfer requested. Operations will review and process your transfer."
+
+#: app/components/market/market-home-page.tsx
+msgid "10〜50,000コイン"
+msgstr "10–50,000 coins"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録は、報酬が振込の最低額（{minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。"
@@ -21885,6 +21950,7 @@ msgstr "“3D” here means works posted with the “Real” taste: mainly photo
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang).dashboard/route.tsx
+#: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).purchases/route.tsx
 #: app/routes/($lang).requests.new/route.tsx
@@ -23057,8 +23123,8 @@ msgid "プロンプトまとめ"
 msgstr "Prompt collection"
 
 #: app/components/market/market-home-page.tsx
-msgid "あなたの作品も販売してみませんか？"
-msgstr "Would you like to sell your works too?"
+#~ msgid "あなたの作品も販売してみませんか？"
+#~ msgstr "Would you like to sell your works too?"
 
 #. placeholder {0}: props.remaining
 #: app/routes/($lang).requests.open.$id/route.tsx
@@ -24001,8 +24067,8 @@ msgid "過去のお題と比べています"
 msgstr "Checking past themes"
 
 #: app/components/market/market-home-page.tsx
-msgid "Aipictors に投稿した作品を選ぶと、画像・タイトル・タグが入ります。販売するのは高画質の元データや差分、まとめた画像集など。"
-msgstr "Choose a work you posted on Aipictors to import the image, title, and tags. You can sell high-resolution source data, variations, image sets, and more."
+#~ msgid "Aipictors に投稿した作品を選ぶと、画像・タイトル・タグが入ります。販売するのは高画質の元データや差分、まとめた画像集など。"
+#~ msgstr "Choose a work you posted on Aipictors to import the image, title, and tags. You can sell high-resolution source data, variations, image sets, and more."
 
 #. placeholder {0}: PRICE_MAX.toLocaleString()
 #: app/components/market/market-product-editor.tsx
@@ -25659,6 +25725,10 @@ msgstr "⇄ Swap roles"
 #: app/components/paint-canvas.tsx
 msgid "色相: {hue}°"
 msgstr "Hue: {hue}°"
+
+#: app/components/market/market-home-page.tsx
+msgid "作品を出品する"
+msgstr "List your work"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "画像/文字にフィルタ適用"
@@ -27826,6 +27896,10 @@ msgstr "LoRAs are made for SD1.5 or the SDXL family (SDXL, Illustrious, NoobAI, 
 msgid "画像を追加"
 msgstr "Add Image"
 
+#: app/components/market/market-home-page.tsx
+msgid "作品を選ぶと画像・タイトル・タグが入ります。高画質の元データや差分、画像集などを販売できます。"
+msgstr "Pick a post and the images, title and tags are filled in. Sell high-resolution originals, variations, image sets and more."
+
 #. placeholder {0}: request.revisionLeft
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "修正 残り {0} 回"
@@ -29897,6 +29971,10 @@ msgstr "participation theme"
 msgid "出典"
 msgstr "Attribution"
 
+#: app/components/market/market-home-page.tsx
+msgid "作品を買う"
+msgstr "Buying"
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "プロバイダー"
 msgstr "ISP"
@@ -31122,6 +31200,10 @@ msgstr "¥{price} ({usd})"
 msgid "{imageCount, plural, other {{imageCount} 枚}}"
 msgstr "{imageCount, plural, one {{imageCount} image} other {{imageCount} images}}"
 
+#: app/components/market/market-home-page.tsx
+msgid "作品を売る"
+msgstr "Selling"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid ".safetensors 形式のファイルを選択してください（.ckpt / .pt は安全のため使えません）"
 msgstr "Choose a .safetensors file (.ckpt / .pt files aren't allowed for safety reasons)"
@@ -32006,7 +32088,9 @@ msgctxt "meta"
 msgid "R18 AIイラスト（2.5D）一覧"
 msgstr "R18 2.5D AI Illustrations"
 
+#: app/components/market/market-home-page.tsx
 #: app/components/market/market-layout.tsx
+#: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).purchases/route.tsx
 msgid "商品をさがす"
 msgstr "Browse products"
@@ -32302,6 +32386,10 @@ msgstr "Nano Banana 2, scheduled generation"
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "100 枚 {coinLocalPrice} から。1,000 枚以上は 1 割おまけ"
 msgstr "From 100 for {coinLocalPrice}; 10% extra on 1,000+"
+
+#: app/routes/($lang).favorites/route.tsx
+msgid "気になる商品は、商品ページの「お気に入り」でここに集められます"
+msgstr "Tap \"Favorites\" on an item page to collect items you like here"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り幅"
@@ -32944,8 +33032,8 @@ msgid " ともつながっています。"
 msgstr " on Discord."
 
 #: app/components/market/market-home-page.tsx
-msgid "手数料は売上の10%だけ。300コインの商品なら1件売れるごとに270コインが入ります。R-18 の作品も出品できます。"
-msgstr "The fee is only 10% of sales. If you sell a product for 300 coins, you receive 270 coins per sale. R-18 works can also be listed."
+#~ msgid "手数料は売上の10%だけ。300コインの商品なら1件売れるごとに270コインが入ります。R-18 の作品も出品できます。"
+#~ msgstr "The fee is only 10% of sales. If you sell a product for 300 coins, you receive 270 coins per sale. R-18 works can also be listed."
 
 #: app/lib/generation-sampler.ts
 msgid "自動（おすすめ）"
@@ -33789,8 +33877,8 @@ msgid "違反理由を選択し、詳細を記入"
 msgstr "Select violation reason and provide details"
 
 #: app/components/market/market-home-page.tsx
-msgid "無料で画像生成して、そのまま出品"
-msgstr "Generate images for free and list them immediately"
+#~ msgid "無料で画像生成して、そのまま出品"
+#~ msgstr "Generate images for free and list them immediately"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "購入したプレミアムコインでの依頼だけを受け付けます。全年齢の依頼は報酬（円）になります。"
@@ -34028,6 +34116,10 @@ msgstr "List your own plan"
 #: app/components/market/market-product-editor.tsx
 msgid "中身が伝わる数枚を。全部を見せたくないときは、縮小・一部だけ・透かし入りの画像がおすすめです"
 msgstr "Include a few files that convey the content. If you prefer not to show everything, we recommend using shrunken, partial, or watermarked images."
+
+#: app/components/market/market-home-page.tsx
+msgid "買いたい方"
+msgstr "For buyers"
 
 #: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
@@ -35232,6 +35324,10 @@ msgstr "You have not created any events yet"
 msgid "開催中の企画"
 msgstr "Ongoing events"
 
+#: app/components/market/market-home-page.tsx
+msgid "300コインの商品なら、1件売れるごとに270コインが入ります。R-18 の作品も出品できます。"
+msgstr "For a 300-coin item, you receive 270 coins per sale. R-18 works can be listed too."
+
 #: app/routes/($lang).generation._index/components/submission-view/in-painting-setting.tsx
 msgid "もとに近い"
 msgstr "Close to the original"
@@ -35818,6 +35914,10 @@ msgstr "We couldn't take the renewal payment for {unpaidPassName} (¥{unpaidAmou
 #: app/components/checkout-recovery-dialog.tsx
 msgid "{prepaidPlan}の1か月パスを先払いで買う（{prepaidPrice}・自動更新なし）"
 msgstr "Buy a {prepaidPlan} 1-month pass upfront ({prepaidPrice}, no auto-renewal)"
+
+#: app/components/market/market-home-page.tsx
+msgid "売る"
+msgstr "Sell"
 
 #: app/components/verification-dialog.tsx
 msgid "LINE でうまくいかないときは、Google アカウントでも本人確認できます。"
@@ -36989,7 +37089,6 @@ msgstr "Not selected"
 msgid "SNSシェア時のサムネイル調整"
 msgstr "Adjust the thumbnail when sharing on SNS"
 
-#: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "すべての商品"
 msgstr "All products"
@@ -39401,8 +39500,8 @@ msgid "4周年の記念作品"
 msgstr "4th Anniversary Artwork"
 
 #: app/components/market/market-home-page.tsx
-msgid "ここに並ぶ最初の作品は、あなたの作品かもしれません。投稿した作品から数分で出品できます。"
-msgstr "The first work listed here could be yours. You can list items in minutes using your posted works."
+#~ msgid "ここに並ぶ最初の作品は、あなたの作品かもしれません。投稿した作品から数分で出品できます。"
+#~ msgstr "The first work listed here could be yours. You can list items in minutes using your posted works."
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "みんなに表示される名前"
@@ -39580,7 +39679,6 @@ msgstr "We couldn't load your invite link. Please reload the page in a moment."
 msgid "報告した返信です"
 msgstr "You reported this reply"
 
-#: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "最初の出品者になりませんか？"
 msgstr "Want to be the first seller?"
@@ -40542,6 +40640,7 @@ msgstr "Set thumbnail only"
 msgid "素材一覧"
 msgstr "Asset list"
 
+#: app/components/market/market-home-page.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-seller-onboarding.tsx
@@ -40670,8 +40769,8 @@ msgstr "All time"
 
 #. placeholder {0}: product.salesCount.toLocaleString()
 #: app/components/market/market-product-card.tsx
-msgid "{0}件購入"
-msgstr "{0} purchased"
+#~ msgid "{0}件購入"
+#~ msgstr "{0} purchased"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "登録済みのファイルでした"
@@ -41695,8 +41794,8 @@ msgid "拡大縮小"
 msgstr "Scale"
 
 #: app/components/market/market-home-page.tsx
-msgid "クリエイターのみなさんへ"
-msgstr "To all creators"
+#~ msgid "クリエイターのみなさんへ"
+#~ msgstr "To all creators"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "いいねが多い参加作品"
@@ -42007,6 +42106,10 @@ msgstr "Cancel anytime · charged in JPY"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
 msgstr "Contact Support Here"
+
+#: app/components/market/market-home-page.tsx
+msgid "売上は1コイン0.5円で換金"
+msgstr "Cash out at ¥0.5 per coin"
 
 #. placeholder {0}: item.label
 #: app/routes/($lang).items/route.tsx
@@ -43455,6 +43558,10 @@ msgstr "Enter details, reference images and confirm coins on one screen. Buy coi
 msgid "すべての作品"
 msgstr "All works"
 
+#: app/components/market/market-home-page.tsx
+msgid "価格は10〜50,000コイン・手数料10%"
+msgstr "Price 10–50,000 coins, 10% fee"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "モデルの情報"
 msgstr "Model information"
@@ -44830,8 +44937,12 @@ msgid "{unit} 枚増やす（長押しで連続）"
 msgstr "Add {unit} (hold to repeat)"
 
 #: app/components/album/public-album-list.tsx
+#: app/components/market/market-layout.tsx
+#: app/components/market/market-product-card.tsx
+#: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "お気に入り"
 msgstr "Favorite"
 
@@ -45619,6 +45730,10 @@ msgstr "Post one more entry"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "次の月"
 msgstr "Next month"
+
+#: app/components/market/market-home-page.tsx
+msgid "価格を決める"
+msgstr "Set a price"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "Stripe の請求内容を確認しています..."
@@ -47004,6 +47119,10 @@ msgstr " followed you"
 msgid "を開く"
 msgstr "Expand"
 
+#: app/components/market/market-home-page.tsx
+msgid "プレミアムコインで購入"
+msgstr "Pay with Premium Coins"
+
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
@@ -48030,6 +48149,10 @@ msgstr "Password"
 msgctxt "Help guide"
 msgid "/help のガイド"
 msgstr "Help guide"
+
+#: app/components/market/market-home-page.tsx
+msgid "価格はすべてコイン表示。足りないときは購入画面からそのままコインを買えます（フリーコインは使えません）。"
+msgstr "All prices are in coins. If you are short, you can buy coins right from the checkout (Free Coins cannot be used)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
@@ -49825,6 +49948,10 @@ msgstr "Search"
 msgid "2,000円くらい"
 msgstr "About ¥2,000"
 
+#: app/components/market/market-home-page.tsx
+msgid "無料で生成して、そのまま出品"
+msgstr "Generate for free, then list it"
+
 #: app/routes/($lang).generation._index/components/config-view/config-lora-model.tsx
 msgid "LoRAの強さ"
 msgstr "LoRA strength"
@@ -50560,6 +50687,10 @@ msgctxt "prompt-keyword"
 msgid "雨の街"
 msgstr "Rainy street"
 
+#: app/components/market/market-home-page.tsx
+msgid "R-18 は切り替えで表示"
+msgstr "R-18 is shown via a switch"
+
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "Skip"
@@ -50575,6 +50706,10 @@ msgstr "Exchange for a frame of your choice at 200 pulls"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "腕の長さ"
 msgstr "Arm length"
+
+#: app/components/market/market-home-page.tsx
+msgid "ここに並ぶ最初の作品は、あなたの作品かもしれません。Aipictors に投稿した作品から、数分で出品できます。"
+msgstr "The first work listed here could be yours. List from your Aipictors posts in just a few minutes."
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "プレミアム 1 回"
@@ -50755,7 +50890,6 @@ msgid "向いている：{hint}"
 msgstr "Good for: {hint}"
 
 #: app/components/creator-rewards-notice.tsx
-#: app/components/market/market-home-page.tsx
 msgid "規約"
 msgstr "Terms"
 
@@ -51145,6 +51279,10 @@ msgctxt "meta"
 msgid "AI evaluation monthly ranking information"
 msgstr "View the AI evaluation monthly ranking information"
 
+#: app/components/market/market-home-page.tsx
+msgid "コインで購入"
+msgstr "Buy with coins"
+
 #. placeholder {0}: request.deliveryDays
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納期 {0} 日"
@@ -51198,8 +51336,8 @@ msgid "カード登録なし"
 msgstr "No card needed"
 
 #: app/components/market/market-home-page.tsx
-msgid "価格は10〜50,000コインで自由に"
-msgstr "Set prices freely between 10–50,000 coins"
+#~ msgid "価格は10〜50,000コインで自由に"
+#~ msgstr "Set prices freely between 10–50,000 coins"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "夜の森の魔女"

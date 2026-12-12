@@ -36,6 +36,8 @@ export type MarketProduct = {
   fileBytes: number
   status: MarketProductStatus
   salesCount: number
+  /** お気に入りの数（古い API の応答には無い） */
+  favoriteCount?: number
   publishedAt: number | null
   createdAt: number
   updatedAt: number
@@ -90,6 +92,8 @@ export type MarketProductDetail = {
   product: MarketProduct
   files: MarketFile[] | null
   purchased: boolean
+  /** 見ている人がお気に入りにしているか（ログインしていなければ false） */
+  favorited?: boolean
   isOwner: boolean
   seller: { bio: string } | null
   moreFromSeller: MarketProduct[]

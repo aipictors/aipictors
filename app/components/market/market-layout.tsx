@@ -6,6 +6,7 @@ import {
   BanknoteIcon,
   CoinsIcon,
   GemIcon,
+  HeartIcon,
   HomeIcon,
   LayoutDashboardIcon,
   LogOutIcon,
@@ -181,6 +182,10 @@ function MarketHeader() {
                     <ShoppingBagIcon className="mr-2 size-4" />
                     {t`購入した商品`}
                   </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => navigate("/favorites")}>
+                    <HeartIcon className="mr-2 size-4" />
+                    {t`お気に入り`}
+                  </DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => navigate("/dashboard")}>
                     <LayoutDashboardIcon className="mr-2 size-4" />
                     {t`出品の管理・売上`}
@@ -273,33 +278,53 @@ function MarketFooter() {
             {t`AIで作ったイラスト・マンガ・壁紙などを、プレミアムコインで売り買いできます。売上はクリエイター報酬として換金できます。`}
           </p>
         </div>
-        <ul className="space-y-2 text-sm">
+        <ul className="space-y-1 text-sm">
           <li>
-            <Link to="/items" className="hover:text-white">
+            <Link
+              to="/items"
+              className="inline-flex min-h-6 items-center hover:text-white"
+            >
               {t`商品をさがす`}
             </Link>
           </li>
           <li>
-            <Link to="/sell" className="hover:text-white">
+            <Link
+              to="/favorites"
+              className="inline-flex min-h-6 items-center hover:text-white"
+            >
+              {t`お気に入り`}
+            </Link>
+          </li>
+          <li>
+            <Link
+              to="/sell"
+              className="inline-flex min-h-6 items-center hover:text-white"
+            >
               {t`出品する`}
             </Link>
           </li>
           <li>
-            <Link to="/dashboard" className="hover:text-white">
+            <Link
+              to="/dashboard"
+              className="inline-flex min-h-6 items-center hover:text-white"
+            >
               {t`出品の管理・売上`}
             </Link>
           </li>
         </ul>
-        <ul className="space-y-2 text-sm">
+        <ul className="space-y-1 text-sm">
           <li>
-            <a href={toWwwUrl("/market/terms")} className="hover:text-white">
+            <a
+              href={toWwwUrl("/market/terms")}
+              className="inline-flex min-h-6 items-center hover:text-white"
+            >
               {t`マーケット利用規約`}
             </a>
           </li>
           <li>
             <a
               href={toWwwUrl("/premium-coins/policy")}
-              className="hover:text-white"
+              className="inline-flex min-h-6 items-center hover:text-white"
             >
               {t`プレミアムコイン規約`}
             </a>
@@ -307,7 +332,7 @@ function MarketFooter() {
           <li>
             <a
               href={toWwwUrl("/creator-rewards/terms")}
-              className="hover:text-white"
+              className="inline-flex min-h-6 items-center hover:text-white"
             >
               {t`クリエイター報酬規約`}
             </a>
@@ -315,13 +340,16 @@ function MarketFooter() {
           <li>
             <a
               href={toWwwUrl("/specified-commercial-transaction-act")}
-              className="hover:text-white"
+              className="inline-flex min-h-6 items-center hover:text-white"
             >
               {t`特定商取引法に基づく表記`}
             </a>
           </li>
           <li>
-            <a href={toWwwUrl("/")} className="hover:text-white">
+            <a
+              href={toWwwUrl("/")}
+              className="inline-flex min-h-6 items-center hover:text-white"
+            >
               {t`Aipictors トップへ`}
             </a>
           </li>

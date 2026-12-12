@@ -1,12 +1,13 @@
 import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
-import { ChevronRightIcon } from "lucide-react"
+import { ChevronRightIcon, HeartIcon } from "lucide-react"
 import {
   type MarketProduct,
   type MarketUsers,
   isAdultRating,
   marketCategoryLabel,
 } from "~/lib/market/market-api"
+import { Skeleton } from "~/components/ui/skeleton"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -72,7 +73,7 @@ export function MarketUserAvatar(props: {
   )
 }
 
-/** 一覧の商品カード。画像を主役に、作品名・クリエイター・価格だけを出す（年齢区分は画像の上に小さく） */
+/** 一覧の商品カード。画像を主役に、作品名・クリエイター・価格・お気に入りの数だけを出す（年齢区分は画像の上に小さく） */
 export function MarketProductCard(props: {
   product: MarketProduct
   users: MarketUsers
@@ -82,10 +83,11 @@ export function MarketProductCard(props: {
   const { product } = props
   const user = props.users[product.userId]
   const cover = product.coverUrl ?? product.sampleUrls[0] ?? null
+  const favoriteCount = product.favoriteCount ?? 0
   return (
     <Link
       to={`/products/${product.id}`}
-      className="group flex min-w-0 flex-col gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex min-w-0 flex-col gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted ring-1 ring-black/5 transition-shadow duration-200 group-hover:shadow-lg dark:ring-white/10">
         {cover && (
@@ -106,25 +108,34 @@ export function MarketProductCard(props: {
           </span>
         )}
       </div>
-      <div className="min-w-0 space-y-1 px-0.5">
-        <p className="line-clamp-2 min-h-[2.5em] font-bold text-sm leading-tight group-hover:text-primary">
+      <div className="min-w-0 space-y-1.5 px-0.5">
+        <p className="line-clamp-1 font-bold text-sm leading-snug group-hover:text-primary">
           {product.title}
         </p>
         <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
           <MarketUserAvatar user={user} size={18} />
           <span className="truncate">{user?.name ?? ""}</span>
         </div>
-        <p className="flex items-baseline gap-1">
-          <span className="font-bold text-base tabular-nums">
+        <div className="flex items-center gap-1">
+          <span className="font-bold text-base tabular-nums leading-none">
             {product.priceCoins.toLocaleString()}
           </span>
           <span className="text-muted-foreground text-xs">{t`コイン`}</span>
-          {product.salesCount > 0 && (
-            <span className="ml-auto text-muted-foreground text-[11px]">
-              {t`${product.salesCount.toLocaleString()}件購入`}
-            </span>
-          )}
-        </p>
+          <span
+            className="ml-auto inline-flex items-center gap-0.5 text-muted-foreground text-xs tabular-nums"
+            title={t`お気に入り`}
+          >
+            <HeartIcon
+              className={cn(
+                "size-3.5",
+                favoriteCount > 0 && "fill-rose-500 text-rose-500",
+              )}
+              aria-hidden
+            />
+            <span className="sr-only">{t`お気に入り`}</span>
+            {favoriteCount.toLocaleString()}
+          </span>
+        </div>
       </div>
     </Link>
   )
@@ -141,7 +152,7 @@ export function MarketProductGrid(props: {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-4 lg:grid-cols-4 xl:grid-cols-5",
+        "grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:gap-x-5 md:gap-y-8 lg:grid-cols-4 xl:grid-cols-5",
         props.mobileLimit === 4 && "max-sm:[&>*:nth-child(n+5)]:hidden",
         props.mobileLimit === 6 && "max-sm:[&>*:nth-child(n+7)]:hidden",
         props.className,
@@ -185,6 +196,22 @@ export function MarketSectionHeading(props: {
           <ChevronRightIcon className="size-4" />
         </Link>
       )}
+    </div>
+  )
+}
+
+/** 読み込み中の一覧（カードと同じ並び） */
+export function MarketProductGridSkeleton(props: { count?: number }) {
+  return (
+    <div className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 md:gap-x-5 md:gap-y-8 lg:grid-cols-4 xl:grid-cols-5">
+      {Array.from({ length: props.count ?? 10 }, (_, index) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠
+        <div key={index} className="space-y-2.5">
+          <Skeleton className="aspect-square w-full rounded-xl" />
+          <Skeleton className="h-3.5 w-4/5" />
+          <Skeleton className="h-3 w-2/5" />
+        </div>
+      ))}
     </div>
   )
 }

@@ -141,7 +141,14 @@ ${body}
 
 /** robots.txt（マーケットのドメイン）。出品・購入・ログインのページと並び替え・絞り込みの URL は巡回しない */
 export const marketRobotsTxt = () => {
-  const privatePaths = ["/api/", "/sell", "/dashboard", "/purchases", "/auth/"]
+  const privatePaths = [
+    "/api/",
+    "/sell",
+    "/dashboard",
+    "/purchases",
+    "/favorites",
+    "/auth/",
+  ]
   const prefixes = [
     "",
     ...LOCALES.flatMap((locale) =>

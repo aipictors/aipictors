@@ -22,7 +22,7 @@ import {
   XIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
-import { MARKET_CATEGORY_ICONS } from "~/components/market/market-home-page"
+import { MarketCategoryNav } from "~/components/market/market-category-nav"
 import { MarketLayout } from "~/components/market/market-layout"
 import { marketMeta } from "~/components/market/market-meta"
 import {
@@ -30,9 +30,11 @@ import {
   useMarketRatingMode,
   writeMarketRatingMode,
 } from "~/components/market/market-mode"
-import { MarketProductGrid } from "~/components/market/market-product-card"
+import {
+  MarketProductGrid,
+  MarketProductGridSkeleton,
+} from "~/components/market/market-product-card"
 import { Button } from "~/components/ui/button"
-import { Skeleton } from "~/components/ui/skeleton"
 import {
   MARKET_CATEGORY_LABELS,
   type MarketCategory,
@@ -318,33 +320,14 @@ export default function MarketItemsPage() {
         </div>
 
         {/* カテゴリ */}
-        <div className="-mx-3 flex gap-2 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-          <button
-            type="button"
-            className={chip(category === "")}
-            onClick={() => update({ category: null })}
-          >
-            {t`すべて`}
-          </button>
-          {(Object.keys(MARKET_CATEGORY_LABELS) as MarketCategory[]).map(
-            (value) => {
-              const Icon = MARKET_CATEGORY_ICONS[value]
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  className={chip(category === value)}
-                  onClick={() =>
-                    update({ category: category === value ? null : value })
-                  }
-                >
-                  <Icon className="size-4" />
-                  {i18n._(MARKET_CATEGORY_LABELS[value])}
-                </button>
-              )
-            },
-          )}
-        </div>
+        <MarketCategoryNav
+          selected={
+            category in MARKET_CATEGORY_LABELS
+              ? (category as MarketCategory)
+              : ""
+          }
+          onSelect={(value) => update({ category: value || null })}
+        />
 
         <button
           type="button"
@@ -524,16 +507,7 @@ export default function MarketItemsPage() {
         )}
 
         {loading && visible.length === 0 ? (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-4 lg:grid-cols-4 xl:grid-cols-5">
-            {Array.from({ length: 10 }, (_, index) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠
-              <div key={index} className="space-y-2">
-                <Skeleton className="aspect-square w-full rounded-xl" />
-                <Skeleton className="h-3.5 w-4/5" />
-                <Skeleton className="h-3 w-2/5" />
-              </div>
-            ))}
-          </div>
+          <MarketProductGridSkeleton />
         ) : visible.length === 0 ? (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-14 text-center">
             <SearchXIcon className="size-8 text-muted-foreground" />

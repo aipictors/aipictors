@@ -13,8 +13,8 @@ import {
  * マーケット（aipictors-api の /internal/market へ、ログインを確かめてから転送する）
  *
  * GET  /api/market?op=config | home&rating= | products&sort=&rating=&category=&tag=&q=&userId=&limit=&offset= | product&id= | tags | seller&userId=
- *      （ここまでログインしなくてよい）| me | mine | purchases | manual-payouts | files&id= | admin-products&status= | admin-manual-payouts&status=
- * POST /api/market { op: "seller" | "save" | "status" | "remove-file" | "purchase" | "report" | "manual-payout-request" | "admin-product-status" | "admin-manual-payout", ... }
+ *      （ここまでログインしなくてよい）| me | mine | purchases | favorites | manual-payouts | files&id= | admin-products&status= | admin-manual-payouts&status=
+ * POST /api/market { op: "seller" | "save" | "status" | "remove-file" | "purchase" | "favorite" | "report" | "manual-payout-request" | "admin-product-status" | "admin-manual-payout", ... }
  */
 
 const call = async (
@@ -93,6 +93,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     )
   }
   if (op === "purchases") return call(context, `/purchases/${me}`)
+  if (op === "favorites") return call(context, `/favorites/${me}`)
   if (op === "manual-payouts") return call(context, `/manual-payouts/${me}`)
   if (op === "files") {
     const staff = viewer.isModerator ? "&staff=1" : ""
@@ -154,6 +155,11 @@ export async function action({ request, context }: ActionFunctionArgs) {
           clientKey: rest.clientKey,
           priceCoins: rest.priceCoins,
         },
+      })
+    case "favorite":
+      return call(context, `${productPath}/favorite`, {
+        method: "POST",
+        body: { userId: me, on: rest.on !== false },
       })
     case "report":
       return call(context, `${productPath}/report`, {
