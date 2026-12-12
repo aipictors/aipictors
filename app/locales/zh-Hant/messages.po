@@ -1039,6 +1039,12 @@ msgstr "解除 #{0}"
 msgid "こんな画像を自分でも作れます（無料で1日{0}枚）"
 msgstr "你也能自己生成這樣的圖片（每天免費 {0} 張）"
 
+#. placeholder {0}: min.toLocaleString()
+#. placeholder {1}: max.toLocaleString()
+#: app/routes/items/route.tsx
+msgid "{0}〜{1}"
+msgstr "{0}〜{1}"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "高解像度（1 回 1 枚）"
 msgstr "高解析度（每次 1 張）"
@@ -1340,6 +1346,10 @@ msgstr "重新載入"
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "Aipictorsを運営する会社の基本情報です"
 msgstr "營運 Aipictors 之公司的基本資訊"
+
+#: app/components/market/market-home-page.tsx
+msgid "購入の多い作品"
+msgstr "熱銷作品"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "みんなのモデルで生成"
@@ -3234,6 +3244,7 @@ msgid "パスの期限"
 msgstr "通行證到期日"
 
 #: app/components/gallery-search-filters.tsx
+#: app/components/market/market-layout.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/components/user-models/user-model-browser.tsx
@@ -3402,6 +3413,10 @@ msgstr "要不要自己試試這些 {0} 的提示詞？"
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "公園"
 msgstr "公園"
+
+#: app/components/market/market-home-page.tsx
+msgid "購入者が買ったコインで払った分は1コイン0.5円で換金。全年齢はクリエイター報酬（Stripe）、R-18 は運営から銀行振込。"
+msgstr "買家購買金幣支付的金額，可以 1 金幣兌換 0.5 日圓。全年齡作品使用創作者獎勵（Stripe）支付，R-18 作品則由營運方進行銀行匯款。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{strengthLabel}が光る"
@@ -4295,6 +4310,10 @@ msgstr "成就設定"
 msgid "生成に使ったモデルが新しい順に並びます"
 msgstr "生成使用的模型將依最新順序排列"
 
+#: app/routes/products.$id/route.tsx
+msgid "見るには、ヘッダーの切り替えで「すべて」を選んでください（18歳以上の方のみ）"
+msgstr "若要瀏覽，請在頁首設定中選擇「全部」（僅限 18 歲以上使用者）"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "上半身"
@@ -4485,6 +4504,7 @@ msgstr "即使關閉頁面，重新選擇相同檔案即可繼續上傳"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/items/route.tsx
 msgid "表示"
 msgstr "顯示"
 
@@ -6345,6 +6365,7 @@ msgstr "無法取得 IP 位址資訊，請檢查網路連線。"
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-layout.tsx
 #: app/routes/dashboard/route.tsx
+#: app/routes/items/route.tsx
 msgid "出品する"
 msgstr "開始販售"
 
@@ -7261,8 +7282,8 @@ msgid "追加済み"
 msgstr "已新增"
 
 #: app/components/market/market-home-page.tsx
-msgid "価格は10コインから自由に決められます。全年齢の作品の売上はクリエイター報酬（1コイン0.5円）として、R-18の作品の売上は運営からの銀行振込で換金できます。"
-msgstr "價格可自 10 金幣起自由設定。全年齡作品的銷售額可作為創作者獎勵（1 金幣為 0.5 日圓）提領，R-18 作品的銷售額則可由營運方透過銀行匯款換現。"
+#~ msgid "価格は10コインから自由に決められます。全年齢の作品の売上はクリエイター報酬（1コイン0.5円）として、R-18の作品の売上は運営からの銀行振込で換金できます。"
+#~ msgstr "價格可自 10 金幣起自由設定。全年齡作品的銷售額可作為創作者獎勵（1 金幣為 0.5 日圓）提領，R-18 作品的銷售額則可由營運方透過銀行匯款換現。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
@@ -7659,6 +7680,10 @@ msgstr "為你推薦"
 msgid "AI評価レーダーチャート"
 msgstr "AI 評價雷達圖"
 
+#: app/routes/items/route.tsx
+msgid "価格の下限"
+msgstr "價格下限"
+
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "必要なモザイク加工がされていない"
 msgstr "未進行必要的馬賽克處理"
@@ -7781,6 +7806,7 @@ msgstr "請指定 0 到 5 的整數作為圖片生成類型"
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/items/route.tsx
 msgid "おすすめ順"
 msgstr "推薦排序"
 
@@ -8553,7 +8579,6 @@ msgid "バイオレット"
 msgstr "紫羅蘭色"
 
 #: app/components/market/market-product-editor.tsx
-#: app/routes/items/route.tsx
 #: app/routes/products.$id/route.tsx
 msgid "商品が見つかりませんでした"
 msgstr "找不到商品"
@@ -9202,6 +9227,7 @@ msgstr "限定公開"
 msgid "年齢種別を変更して通知する"
 msgstr "變更年齡分級並通知"
 
+#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
@@ -9211,7 +9237,6 @@ msgstr "變更年齡分級並通知"
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 #: app/routes/($lang).requests._index/route.tsx
-#: app/routes/items/route.tsx
 msgid "人気"
 msgstr "熱門"
 
@@ -9301,6 +9326,11 @@ msgstr "僅限 Lite 會員"
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "歴代の{seasonName}"
 msgstr "歷年的{seasonName}"
+
+#. placeholder {0}: (max ?? 0).toLocaleString()
+#: app/routes/items/route.tsx
+msgid "〜{0}"
+msgstr "〜{0}"
 
 #. placeholder {0}: toYen(current.price)
 #: app/components/plan-upsell/member-limit-upsell.tsx
@@ -10602,6 +10632,10 @@ msgstr "開啟時的 {totalUnread} 則未讀通知已標上顏色"
 msgid "通報を受け付けました。確認します"
 msgstr "已收到檢舉，我們將進行確認"
 
+#: app/routes/items/route.tsx
+msgid "・全年齢のみ"
+msgstr "・僅全年齡"
+
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 #~ msgid "(センシティブモード時)R18G作品を表示する"
 #~ msgstr "（敏感內容模式時）顯示 R18G 作品"
@@ -10638,6 +10672,10 @@ msgstr "吃飯中"
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 msgid "生成画面に戻る"
 msgstr "返回生成畫面"
+
+#: app/routes/items/route.tsx
+msgid "・価格"
+msgstr "・價格"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -11051,6 +11089,10 @@ msgstr "搜尋標籤"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "描画は生成する画像の枠に重ねて描きます。プランにより、写真・線を元にした生成（ライト以上）か、線の形だけの反映になります"
 msgstr "繪圖將會疊加在生成的圖片框上。根據方案不同，可使用以照片或線條為基礎的生成（Lite 方案以上），或僅反映線條形狀。"
+
+#: app/routes/items/route.tsx
+msgid "下限"
+msgstr "下限"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "見つめ合う"
@@ -12384,7 +12426,6 @@ msgid "クリップボードから貼り付けも可能"
 msgstr "也可以從剪貼簿貼上"
 
 #: app/components/app/app-not-found-page.tsx
-#: app/components/market/market-home-page.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
@@ -13118,8 +13159,8 @@ msgid "過去の名作"
 msgstr "往日名作"
 
 #: app/routes/items/route.tsx
-msgid "商品一覧"
-msgstr "商品列表"
+#~ msgid "商品一覧"
+#~ msgstr "商品列表"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
@@ -13373,6 +13414,11 @@ msgstr "使用擦除可縮小範圍"
 #: app/components/requests/request-showcase.tsx
 msgid "依頼者の許可を得て、透かしを入れて公開しています。"
 msgstr "經委託人同意，加上浮水印公開。"
+
+#. placeholder {0}: seller.productCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点を出品中"
+msgstr "上架中作品：{0} 件"
 
 #. placeholder {0}: loyaltyStatus.months
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
@@ -13898,8 +13944,8 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "標有「P」的作品公開了提示詞。開啟作品即可查看使用的詞語與模型，作為創作的起點。"
 
 #: app/components/market/market-home-page.tsx
-msgid "おすすめ商品"
-msgstr "推薦商品"
+#~ msgid "おすすめ商品"
+#~ msgstr "推薦商品"
 
 #: app/routes/dashboard/route.tsx
 msgid "売れた数"
@@ -13928,6 +13974,7 @@ msgid "描画（2D）"
 msgstr "繪圖（2D）"
 
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
+#: app/routes/items/route.tsx
 msgid "キーワード・タグで探す"
 msgstr "透過關鍵字／標籤搜尋"
 
@@ -14150,8 +14197,8 @@ msgid "モデル登録 毎月{modelSlots}GBまで"
 msgstr "每月最多可上傳 {modelSlots}GB 的自訂模型"
 
 #: app/components/market/market-home-page.tsx
-msgid "画像集・マンガ・壁紙をプレミアムコインで販売"
-msgstr "以進階金幣販售圖片集、漫畫與桌布"
+#~ msgid "画像集・マンガ・壁紙をプレミアムコインで販売"
+#~ msgstr "以進階金幣販售圖片集、漫畫與桌布"
 
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "以前からある 5 つのスタンプを、スタンプの一覧に足します。"
@@ -14633,8 +14680,8 @@ msgid "向きの箱（面を押すとその向きから見ます）"
 msgstr "方位盒（點擊面即可從該角度觀看）"
 
 #: app/components/market/market-home-page.tsx
-msgid "新着商品"
-msgstr "最新商品"
+#~ msgid "新着商品"
+#~ msgstr "最新商品"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "累計貢献 pt"
@@ -15058,6 +15105,10 @@ msgctxt "4th anniversary stats"
 msgid "{count} 日"
 msgstr "{count} 天"
 
+#: app/components/market/market-home-page.tsx
+msgid "画像集・マンガ・壁紙を、10コインから"
+msgstr "圖片集、漫畫、桌布，10 金幣起"
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "日本語でも英語でもOK。送信後にタイトルを整えて翻訳します。"
 msgstr "日文或英文都可以。送出後我們會整理標題並翻譯。"
@@ -15099,6 +15150,7 @@ msgstr "依讚數排序"
 
 #: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
+#: app/routes/items/route.tsx
 msgid "並び替え"
 msgstr "排序"
 
@@ -15607,8 +15659,8 @@ msgid "作品がありません。"
 msgstr "沒有作品。"
 
 #: app/components/market/market-home-page.tsx
-msgid "おすすめのユーザー"
-msgstr "推薦使用者"
+#~ msgid "おすすめのユーザー"
+#~ msgstr "推薦使用者"
 
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 msgid "{label}は {until} まで 停止されています（理由: {reason}）"
@@ -16317,6 +16369,10 @@ msgstr "不註冊也能瀏覽作品、排行榜與標籤。"
 msgid "毎月1日"
 msgstr "每月1日"
 
+#: app/components/market/market-home-page.tsx
+msgid "よく売れている・新しい作品"
+msgstr "熱銷與最新作品"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "詳しくは<0>利用規約</0>をご確認ください。"
@@ -16604,6 +16660,10 @@ msgstr "侵犯隱私"
 msgid "ライトプランは毎月 1 回、スタンダード・プレミアムプランは毎月 2 回まで無料で学習できます"
 msgstr "Lite 方案每月可免費學習 1 次，Standard 與 Premium 方案每月最多可免費學習 2 次。"
 
+#: app/components/market/market-home-page.tsx
+msgid "1コイン0.5円で銀行口座へ"
+msgstr "1 金幣等於 0.5 日圓，可匯入銀行帳戶"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "抽出"
 msgstr "擷取"
@@ -16781,6 +16841,10 @@ msgstr "退出計畫"
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 msgid "運営からのお知らせ"
 msgstr "營運團隊公告"
+
+#: app/routes/items/route.tsx
+msgid "上限"
+msgstr "上限"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約しても期間の終わりまでは使えます。終わる少し前にメールでお知らせするので、続けたくなったらそこから取り消せます。"
@@ -17523,8 +17587,8 @@ msgid "素材画像IDが無効です"
 msgstr "素材圖片 ID 無效"
 
 #: app/components/market/market-home-page.tsx
-msgid "Aipictorsで作品をつくる"
-msgstr "在 Aipictors 製作作品"
+#~ msgid "Aipictorsで作品をつくる"
+#~ msgstr "在 Aipictors 製作作品"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "18歳未満"
@@ -18116,6 +18180,10 @@ msgstr "開啟 {0} 的頁面"
 msgid "この LoRA で生成した作例"
 msgstr "使用此 LoRA 生成的作品範例"
 
+#: app/routes/items/route.tsx
+msgid "価格の高い順"
+msgstr "價格由高到低"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "使えます。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま生成できます。"
 msgstr "可以。不需安裝 App，直接在手機或電腦的瀏覽器中即可生成。"
@@ -18426,6 +18494,7 @@ msgstr "此電子郵件地址已透過其他方式註冊。請使用之前的方
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.posts._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
+#: app/routes/items/route.tsx
 msgid "人気順"
 msgstr "熱門"
 
@@ -19713,7 +19782,6 @@ msgid "紅薔薇の金冠"
 msgstr "紅玫瑰金冠"
 
 #: app/routes/($lang).requests._index/route.tsx
-#: app/routes/items/route.tsx
 msgid "安い順"
 msgstr "價格由低到高"
 
@@ -19949,6 +20017,10 @@ msgstr "分享此收藏集"
 msgid "詳しく"
 msgstr "詳細資訊"
 
+#: app/components/market/market-home-page.tsx
+msgid "投稿した作品から、すぐ出品"
+msgstr "將發布的作品，立即上架販售"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "予期しない不具合が発生しました。"
@@ -20070,6 +20142,10 @@ msgstr "原始長寬比"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "/help のガイド"
 msgstr "/help 的指南"
+
+#: app/components/market/market-home-page.tsx
+msgid "AI作品を販売しよう"
+msgstr "販售 AI 作品"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22938,6 +23014,10 @@ msgstr "特定商業交易法相關資訊"
 msgid "プロンプトまとめ"
 msgstr "提示詞總結"
 
+#: app/components/market/market-home-page.tsx
+msgid "あなたの作品も販売してみませんか？"
+msgstr "不考慮販售你的作品嗎？"
+
 #. placeholder {0}: props.remaining
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案する（あと {0} 件）"
@@ -23878,6 +23958,10 @@ msgstr "排序請按「排序」，或長按圖片（電腦請拖曳）"
 msgid "過去のお題と比べています"
 msgstr "正在與過去的主題比對"
 
+#: app/components/market/market-home-page.tsx
+msgid "Aipictors に投稿した作品を選ぶと、画像・タイトル・タグが入ります。販売するのは高画質の元データや差分、まとめた画像集など。"
+msgstr "選擇在 Aipictors 發布的作品，即可匯入圖片、標題與標籤。你可以販售高畫質原始檔案、差異圖、合集圖片包等。"
+
 #. placeholder {0}: PRICE_MAX.toLocaleString()
 #: app/components/market/market-product-editor.tsx
 msgid "価格（{PRICE_MIN}〜{0} コイン）"
@@ -24144,6 +24228,7 @@ msgstr "輸入回覆"
 msgid "{plan}の無料お試し（お試しのあとは {price}/月）"
 msgstr "{plan}免費試用（試用後 {price}/月）"
 
+#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-plan-section.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-container.tsx
@@ -24151,7 +24236,6 @@ msgstr "{plan}免費試用（試用後 {price}/月）"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
-#: app/routes/items/route.tsx
 msgid "おすすめ"
 msgstr "推薦"
 
@@ -25765,13 +25849,13 @@ msgctxt "Next"
 msgid "次の画像"
 msgstr "下一張"
 
+#: app/components/market/market-home-page.tsx
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang)._main._index/route.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
 #: app/routes/($lang).r._index/route.tsx
-#: app/routes/items/route.tsx
 msgid "新着"
 msgstr "最新"
 
@@ -26247,8 +26331,8 @@ msgid "めぐる惑星と星雲の輪、白金の王冠"
 msgstr "環繞行星與星雲光環，白金王冠"
 
 #: app/components/market/market-home-page.tsx
-msgid "あなたのAI作品を販売しよう"
-msgstr "販售你的 AI 作品"
+#~ msgid "あなたのAI作品を販売しよう"
+#~ msgstr "販售你的 AI 作品"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "モデルの権利は作者にあります。登録者と作者は別の人の場合があります"
@@ -26847,6 +26931,7 @@ msgstr "圖片審核中"
 #: app/routes/($lang).settings.points/route.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 #: app/routes/dashboard/route.tsx
+#: app/routes/items/route.tsx
 #: app/routes/products.$id/route.tsx
 #: app/routes/purchases/route.tsx
 msgid "コイン"
@@ -28261,6 +28346,10 @@ msgstr "更多樂趣"
 msgid "メッセージ（任意）"
 msgstr "訊息（選填）"
 
+#: app/components/market/market-home-page.tsx
+msgid "しくみを見る"
+msgstr "查看運作機制"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "{minYenText} 以上たまったら振り込みます（それまでは次回に持ち越し）。1か月 {maxYenText} までです。"
 msgstr "累積達 {minYenText} 以上時匯款（未達則延至下次）。每月上限為 {maxYenText}。"
@@ -28518,6 +28607,10 @@ msgstr "將使用進階金幣"
 msgid "スタンプ・うごき"
 msgstr "貼圖與動作"
 
+#: app/routes/items/route.tsx
+msgid "価格の安い順"
+msgstr "價格由低到高"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ミュートは自分の画面でだけ相手の作品・コメントを見えにくくし、相手には影響しません。ブロックはお互いの作品が一覧に出なくなり、いいね・コメント・フォローができなくなります。どちらも相手のユーザーページのメニューからでき、設定で解除できます。規約に反する作品は作品ページの「…」→「問題を報告する」、コメントはコメントの「問題を報告」から知らせてください。Discord など公開の場所に違反作品の URL を貼らず、通報機能を使ってください。対応の結果を個別にお知らせすることはできません。"
 msgstr "靜音只會在你的畫面上隱藏對方的作品與留言，不影響對方。封鎖則會讓彼此的作品不出現在列表中，也無法按讚、留言或追蹤。兩者都可以從對方使用者頁面的選單操作，並在設定中解除。違反規則的作品請從作品頁面的「…」→「檢舉問題」回報，留言請從留言的「檢舉問題」回報。請不要在 Discord 等公開場所貼上違規作品的網址，請使用檢舉功能。我們無法個別告知處理結果。"
@@ -28759,6 +28852,7 @@ msgid "チェックポイント"
 msgstr "Checkpoint"
 
 #: app/components/paint-canvas.tsx
+#: app/routes/items/route.tsx
 msgid "適用"
 msgstr "套用"
 
@@ -29674,6 +29768,12 @@ msgstr "{tagLabel}的 AI 插畫、圖片"
 msgid "{0}・効き{strengthLabel}"
 msgstr "{0}、強度{strengthLabel}"
 
+#. placeholder {0}: data.stats.productCount.toLocaleString()
+#. placeholder {1}: data.stats.sellerCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点の作品・{1}人のクリエイター"
+msgstr "{0} 件作品、{1} 位創作者"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "18 歳未満に見える人物の性的な表現は、年齢区分にかかわらず投稿できません"
 msgstr "無論年齡分級為何，皆無法發布看似未滿 18 歲人物的性表現"
@@ -29710,7 +29810,7 @@ msgstr "Aipictors - AI 插畫與 AI 圖片發布、生成網站"
 msgid "実写風・R18"
 msgstr "寫實風／R18"
 
-#: app/components/market/market-home-page.tsx
+#: app/routes/items/route.tsx
 msgid "まだ商品がありません"
 msgstr "暫無商品"
 
@@ -29997,6 +30097,7 @@ msgid "広告なしで作品を楽しめる"
 msgstr "無廣告瀏覽作品"
 
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
+#: app/routes/items/route.tsx
 msgid "キーワード"
 msgstr "關鍵字"
 
@@ -30387,8 +30488,8 @@ msgid "#ぴくたーちゃん の作品を見る"
 msgstr "查看 #ぴくたーちゃん 的作品"
 
 #: app/components/market/market-home-page.tsx
-msgid "クリエイター報酬で銀行口座へ振込"
-msgstr "透過創作者獎勵匯款至銀行帳戶"
+#~ msgid "クリエイター報酬で銀行口座へ振込"
+#~ msgstr "透過創作者獎勵匯款至銀行帳戶"
 
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。（{code}）"
@@ -32124,6 +32225,10 @@ msgstr "從銀環延伸出的紫水晶結晶"
 msgid "認証マークの表示"
 msgstr "顯示認證徽章"
 
+#: app/components/market/market-home-page.tsx
+msgid "売上は円で受け取れる"
+msgstr "銷售額可領取日圓"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラを外す"
 msgstr "移除角色"
@@ -32249,6 +32354,7 @@ msgstr "學生"
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/dashboard/route.tsx
+#: app/routes/items/route.tsx
 #: app/routes/products.$id/route.tsx
 msgid "価格"
 msgstr "價格"
@@ -32770,6 +32876,10 @@ msgstr "若儲存未自動開始，請按下「儲存」"
 msgid " ともつながっています。"
 msgstr " 互通。"
 
+#: app/components/market/market-home-page.tsx
+msgid "手数料は売上の10%だけ。300コインの商品なら1件売れるごとに270コインが入ります。R-18 の作品も出品できます。"
+msgstr "手續費僅佔銷售額的 10%。若是 300 金幣的商品，每賣出一件即可獲得 270 金幣。同時也開放販售 R-18 作品。"
+
 #: app/lib/generation-sampler.ts
 msgid "自動（おすすめ）"
 msgstr "自動（推薦）"
@@ -32797,6 +32907,11 @@ msgstr "廣角校正"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "已建立 AI 構圖。您可以自由移動人物與家具"
+
+#. placeholder {0}: min.toLocaleString()
+#: app/routes/items/route.tsx
+msgid "{0}〜"
+msgstr "{0}〜"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
@@ -34166,6 +34281,7 @@ msgid "今週のピックアップモデルで作った画像なので、お題�
 msgstr "因為是使用本週精選模型生成的圖片，所以加上了「{eventTag}」主題標籤"
 
 #: app/components/album/albums-recommend-shelves.tsx
+#: app/components/market/market-product-card.tsx
 #: app/components/requests/user-request-plans-section.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/components/style-creators/style-creators-shelf.tsx
@@ -34751,6 +34867,10 @@ msgstr "拿著涼鞋走路"
 msgid "しおり済み"
 msgstr "已加書籤"
 
+#: app/routes/items/route.tsx
+msgid "条件をゆるめるか、別のキーワードで探してみてください"
+msgstr "請嘗試放寬搜尋條件或使用其他關鍵字搜尋"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-quick-stickers.tsx
 msgid "タップですぐ送信されます"
 msgstr "點一下就會立即送出"
@@ -34950,8 +35070,8 @@ msgstr "應援顏色"
 
 #. placeholder {0}: seller.productCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
-msgid "{0} 点を出品中"
-msgstr "已發布 {0} 件商品"
+#~ msgid "{0} 点を出品中"
+#~ msgstr "已發布 {0} 件商品"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品されたらお知らせします。メッセージでやり取りもできます。"
@@ -35068,6 +35188,10 @@ msgstr "每日入選"
 #: app/routes/($lang).settings.blocked.users/components/blocked-user-list.tsx
 msgid "ユーザーページの「…」からブロックすると、ここに並びます。"
 msgstr "從使用者頁面的「…」進行封鎖後，會列在這裡。"
+
+#: app/components/market/market-home-page.tsx
+msgid "Aipictorsでつくる"
+msgstr "使用 Aipictors 創作"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-rating.tsx
 msgid "全年齢（性的描写あり）"
@@ -35440,6 +35564,10 @@ msgstr "已更新狀態"
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "{activeCount, plural, other {{activeCount} 件を取り込み中}}"
 msgstr "{activeCount, plural, other {正在匯入 {activeCount} 件}}"
+
+#: app/routes/items/route.tsx
+msgid "条件をすべてはずす"
+msgstr "清除所有條件"
 
 #. placeholder {0}: PRICE_MAX.toLocaleString()
 #: app/components/market/market-product-editor.tsx
@@ -36172,6 +36300,10 @@ msgstr "重新傳送（{resendSeconds} 秒後）"
 msgid "顔を自動で修正"
 msgstr "自動修正臉部"
 
+#: app/routes/items/route.tsx
+msgid "並び替え・絞り込み"
+msgstr "排序與篩選"
+
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレスをコピー"
 msgstr "複製 IP 位址"
@@ -36784,6 +36916,11 @@ msgstr "未採用"
 #: app/routes/($lang)._main.new.image/components/post-form-item-ogp.tsx
 msgid "SNSシェア時のサムネイル調整"
 msgstr "調整在社群網站分享時的縮圖"
+
+#: app/components/market/market-home-page.tsx
+#: app/routes/items/route.tsx
+msgid "すべての商品"
+msgstr "所有商品"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "SSR を引く"
@@ -37469,6 +37606,10 @@ msgstr "官方的修改要求：{guideTitle}"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作ってはいけないものはありますか？"
 msgstr "有什麼不能製作的東西嗎？"
+
+#: app/components/market/market-home-page.tsx
+msgid "注目のクリエイター"
+msgstr "精選創作者"
 
 #: app/components/work/viewer-next-work-card.tsx
 msgid "次の作品へ"
@@ -38598,8 +38739,8 @@ msgid "取り消す"
 msgstr "撤回"
 
 #: app/routes/products.$id/route.tsx
-msgid "見るには、ヘッダーの切り替えで R-18 を選んでください（18歳以上の方のみ）"
-msgstr "若要瀏覽此內容，請在標頭設定中選擇 R-18（僅限 18 歲以上）"
+#~ msgid "見るには、ヘッダーの切り替えで R-18 を選んでください（18歳以上の方のみ）"
+#~ msgstr "若要瀏覽此內容，請在標頭設定中選擇 R-18（僅限 18 歲以上）"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "出力"
@@ -39035,8 +39176,8 @@ msgid "この機能をオフにする"
 msgstr "關閉此功能"
 
 #: app/components/market/market-home-page.tsx
-msgid "出品してみませんか？"
-msgstr "要不要嘗試發布商品？"
+#~ msgid "出品してみませんか？"
+#~ msgstr "要不要嘗試發布商品？"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -39186,6 +39327,10 @@ msgstr "參考圖片"
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4周年の記念作品"
 msgstr "4 週年紀念作品"
+
+#: app/components/market/market-home-page.tsx
+msgid "ここに並ぶ最初の作品は、あなたの作品かもしれません。投稿した作品から数分で出品できます。"
+msgstr "這裡陳列的第一件作品，或許就是你的作品。從已發布的作品中，只需幾分鐘即可完成上架。"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "みんなに表示される名前"
@@ -39364,6 +39509,7 @@ msgid "報告した返信です"
 msgstr "你已檢舉此回覆"
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/items/route.tsx
 msgid "最初の出品者になりませんか？"
 msgstr "要不要成為首位賣家？"
 
@@ -40240,6 +40386,7 @@ msgstr "影片發布（每支／每日合計）"
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
+#: app/routes/items/route.tsx
 msgid "年齢区分"
 msgstr "年齡分級"
 
@@ -40306,8 +40453,9 @@ msgid "ぴくたーちゃん"
 msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
+#. placeholder {0}: product.sampleUrls.length + (product.coverUrl ? 1 : 0)
 #. placeholder {0}: row.count
-#. placeholder {0}: spec.dailyImages
+#: app/components/market/market-product-card.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -40447,6 +40595,11 @@ msgstr "數值越小越接近原圖，數值越大變化越大（0.10：幾乎�
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "歴代の人気"
 msgstr "歷代熱門"
+
+#. placeholder {0}: product.salesCount.toLocaleString()
+#: app/components/market/market-product-card.tsx
+msgid "{0}件購入"
+msgstr "已售出 {0} 件"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "登録済みのファイルでした"
@@ -41459,6 +41612,10 @@ msgstr "夜色圓環與小星星"
 msgid "拡大縮小"
 msgstr "縮放"
 
+#: app/components/market/market-home-page.tsx
+msgid "クリエイターのみなさんへ"
+msgstr "給各位創作者"
+
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "いいねが多い参加作品"
 msgstr "讚數最多的參加作品"
@@ -41768,6 +41925,11 @@ msgstr "可隨時解約"
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "サポートへのお問い合わせはこちら"
 msgstr "聯絡客服請按這裡"
+
+#. placeholder {0}: item.label
+#: app/routes/items/route.tsx
+msgid "{0} をはずす"
+msgstr "移除 {0}"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "完了予定"
@@ -43006,6 +43168,10 @@ msgstr "插圖"
 msgid "お断りしました"
 msgstr "已婉拒"
 
+#: app/components/market/market-home-page.tsx
+msgid "マーケットは、はじまったばかり"
+msgstr "市集才剛開始"
+
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好きなクリエイターをフォロー"
 msgstr "追蹤喜愛的創作者"
@@ -43968,6 +44134,10 @@ msgctxt "meta"
 msgid "コメント履歴"
 msgstr "留言紀錄"
 
+#: app/routes/items/route.tsx
+msgid "全年齢のみ"
+msgstr "僅全年齡"
+
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
 msgid "イエロー"
@@ -44305,6 +44475,7 @@ msgstr "生成紀錄保護上限"
 #: app/routes/($lang).events.posts._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-work-action-dropdown-menu.tsx
+#: app/routes/items/route.tsx
 msgid "新着順"
 msgstr "最新"
 
@@ -45068,7 +45239,6 @@ msgctxt "Specified Commercial Transaction Act Details"
 msgid "特定商取引法に基づく表記"
 msgstr "依《特定商取引法》之標示"
 
-#: app/components/market/market-home-page.tsx
 #: app/components/market/market-product-editor.tsx
 msgid "販売を始める"
 msgstr "開始銷售"
@@ -45367,6 +45537,10 @@ msgstr "下個月"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "正在向 Stripe 確認費用…"
 
+#: app/routes/items/route.tsx
+msgid "条件に合う商品が見つかりませんでした"
+msgstr "找不到符合條件的商品"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 msgid "サブスクに入っていない場合は 2048×2048（約4メガピクセル）までです。"
 msgstr "未訂閱方案時，最大為 2048×2048（約 4 百萬像素）。"
@@ -45396,8 +45570,8 @@ msgid "二重に請求された・カードを変えたい・更新の支払い�
 msgstr "重複扣款、想更換卡片、續訂付款失敗"
 
 #: app/routes/items/route.tsx
-msgid "条件をはずす"
-msgstr "清除篩選條件"
+#~ msgid "条件をはずす"
+#~ msgstr "清除篩選條件"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "まだ動画はありません。"
@@ -46198,6 +46372,10 @@ msgstr "無法變更書籤"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "無料で生成"
 msgstr "免費生成"
+
+#: app/routes/items/route.tsx
+msgid "価格の上限"
+msgstr "價格上限"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ぴくたーちゃんは Aipictors の公式キャラクター。ロビーでみんなとおしゃべりしたり、ミニゲームで遊んだりできます。"
@@ -48805,8 +48983,8 @@ msgid "特典をたたむ"
 msgstr "收起福利"
 
 #: app/components/market/market-product-card.tsx
-msgid "すべてを見る"
-msgstr "查看全部"
+#~ msgid "すべてを見る"
+#~ msgstr "查看全部"
 
 #: app/utils/pictor-chan-lines.ts
 msgid "URL をすみずみまで探したのですが、見つかりませんでした…ごめんなさい！"
@@ -50480,6 +50658,7 @@ msgid "向いている：{hint}"
 msgstr "適合：{hint}"
 
 #: app/components/creator-rewards-notice.tsx
+#: app/components/market/market-home-page.tsx
 msgid "規約"
 msgstr "條款"
 
@@ -50920,6 +51099,10 @@ msgstr "禁止在網站外交易或交換聯絡方式。"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "カード登録なし"
 msgstr "無須綁定信用卡"
+
+#: app/components/market/market-home-page.tsx
+msgid "価格は10〜50,000コインで自由に"
+msgstr "價格可在 10 至 50,000 金幣間自由設定"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "夜の森の魔女"
