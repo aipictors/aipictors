@@ -36661,7 +36661,7 @@ msgstr "Ditt överklagande har skickats in."
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "Nästa vara"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

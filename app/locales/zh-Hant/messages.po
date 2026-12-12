@@ -36660,7 +36660,7 @@ msgstr "已送出申訴，請等候確認。"
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "下一個商品"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

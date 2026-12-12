@@ -36661,7 +36661,7 @@ msgstr "Votre contestation a été envoyée. Veuillez patienter pendant sa véri
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "Article suivant"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

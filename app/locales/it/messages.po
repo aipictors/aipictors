@@ -36662,7 +36662,7 @@ msgstr "Il tuo ricorso è stato inviato. Attendi la nostra verifica."
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "Prossimo articolo"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

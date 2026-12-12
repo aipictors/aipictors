@@ -36659,7 +36659,7 @@ msgstr "이의 신청을 보냈어요. 확인될 때까지 기다려 주세요."
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "다음 상품"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

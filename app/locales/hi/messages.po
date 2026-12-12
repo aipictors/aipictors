@@ -36659,7 +36659,7 @@ msgstr "आपकी अपील सबमिट कर दी गई है।
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "अगला आइटम"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

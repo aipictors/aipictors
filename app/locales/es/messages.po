@@ -36659,7 +36659,7 @@ msgstr "Se envió tu apelación."
 
 #: app/components/market/market-shop-preview.tsx
 msgid "次の商品"
-msgstr ""
+msgstr "Siguiente artículo"
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx
