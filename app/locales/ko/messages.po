@@ -4964,8 +4964,8 @@ msgid "{date} から {trialMonthlyPrice}/月"
 msgstr "{date}부터 {trialMonthlyPrice}/월"
 
 #: app/components/market/market-shop-preview.tsx
-msgid "価格は出品時に"
-msgstr "가격은 판매 등록 시 설정"
+#~ msgid "価格は出品時に"
+#~ msgstr "가격은 판매 등록 시 설정"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -36656,6 +36656,10 @@ msgstr "실수 방지를 위해 여러 번의 확인이 필요해요"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立てを送信しました。確認までお待ちください。"
 msgstr "이의 신청을 보냈어요. 확인될 때까지 기다려 주세요."
+
+#: app/components/market/market-shop-preview.tsx
+msgid "次の商品"
+msgstr ""
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

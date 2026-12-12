@@ -4964,8 +4964,8 @@ msgid "{date} から {trialMonthlyPrice}/月"
 msgstr "{date} — от {trialMonthlyPrice}/мес."
 
 #: app/components/market/market-shop-preview.tsx
-msgid "価格は出品時に"
-msgstr "Цена устанавливается при добавлении товара"
+#~ msgid "価格は出品時に"
+#~ msgstr "Цена устанавливается при добавлении товара"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -36656,6 +36656,10 @@ msgstr "Во избежание случайных действий требуе
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立てを送信しました。確認までお待ちください。"
 msgstr "Ваша апелляция отправлена. Пожалуйста, подождите проверки."
+
+#: app/components/market/market-shop-preview.tsx
+msgid "次の商品"
+msgstr ""
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

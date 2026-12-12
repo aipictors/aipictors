@@ -4964,8 +4964,8 @@ msgid "{date} から {trialMonthlyPrice}/月"
 msgstr "Mulai {date} seharga {trialMonthlyPrice}/bulan"
 
 #: app/components/market/market-shop-preview.tsx
-msgid "価格は出品時に"
-msgstr "Harga ditentukan saat pendaftaran produk"
+#~ msgid "価格は出品時に"
+#~ msgstr "Harga ditentukan saat pendaftaran produk"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠など、投稿にうれしい特典も"
@@ -36658,6 +36658,10 @@ msgstr "Beberapa konfirmasi diperlukan untuk mencegah kesalahan operasi"
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立てを送信しました。確認までお待ちください。"
 msgstr "Banding Anda telah dikirim. Harap tunggu konfirmasi."
+
+#: app/components/market/market-shop-preview.tsx
+msgid "次の商品"
+msgstr ""
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx

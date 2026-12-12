@@ -109,9 +109,22 @@ export function MarketShopPreview(props: { bio: string; className?: string }) {
               product={product}
               users={users}
               preview
-              previewPriceLabel={t`価格は出品時に`}
+              previewPriceLabel="—"
             />
           ))}
+          {/* 作品が少ないときは、残りを空の枠で埋めて並び方を見せる */}
+          {Array.from(
+            { length: Math.max(0, 3 - products.length) },
+            (_, index) => (
+              <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: 形だけの枠
+                key={index}
+                className="flex aspect-square items-center justify-center rounded-xl border border-dashed text-center text-muted-foreground text-[11px]"
+              >
+                {t`次の商品`}
+              </div>
+            ),
+          )}
         </div>
       )}
     </div>

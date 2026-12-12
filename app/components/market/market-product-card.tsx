@@ -116,12 +116,12 @@ export function MarketProductCard(props: {
             />
           </>
         )}
-        <div className="absolute top-2 left-2 flex gap-1">
+        <div className="absolute top-2 right-2 left-2 flex flex-wrap gap-1">
           <MarketRatingBadge rating={product.rating} />
           <MarketCategoryBadge category={product.category} />
         </div>
         {props.preview && (
-          <span className="absolute top-2 right-2 rounded-full bg-background/90 px-2 py-0.5 font-bold text-[10px] text-foreground shadow-sm">
+          <span className="absolute bottom-2 left-2 rounded-full bg-background/90 px-2 py-0.5 font-bold text-[10px] text-foreground shadow-sm">
             {t`見本`}
           </span>
         )}
