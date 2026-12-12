@@ -2,6 +2,10 @@ import { useLingui } from "@lingui/react/macro"
 import { useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useContext } from "react"
+import {
+  AlbumViewModeToggle,
+  useAlbumViewMode,
+} from "~/components/album/album-view-mode"
 import { ResponsivePagination } from "~/components/responsive-pagination"
 import { AuthContext } from "~/contexts/auth-context"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -29,6 +33,7 @@ export function AlbumsListContainer(props: Props) {
   const albumsCountText = props.albumsMaxCount.toLocaleString()
   const authContext = useContext(AuthContext)
   const isManualOrder = props.orderBy === "MANUAL"
+  const [viewMode, setViewMode] = useAlbumViewMode()
 
   if (
     authContext.isLoading ||
@@ -67,7 +72,12 @@ export function AlbumsListContainer(props: Props) {
           <p className="text-muted-foreground text-sm tabular-nums">
             {t`${albumsCountText}件のシリーズ`}
           </p>
-          <WorksSeriesAddButton refetch={refetchAlbums} />
+          <div className="flex items-center gap-2">
+            {!isManualOrder && (
+              <AlbumViewModeToggle mode={viewMode} onChange={setViewMode} />
+            )}
+            <WorksSeriesAddButton refetch={refetchAlbums} />
+          </div>
         </div>
       )}
       {albums.length > 0 && (
@@ -75,6 +85,7 @@ export function AlbumsListContainer(props: Props) {
           albums={albums}
           refetch={refetchAlbums}
           orderBy={props.orderBy}
+          viewMode={viewMode}
         />
       )}
       {albums.length === 0 && props.rating !== null && (

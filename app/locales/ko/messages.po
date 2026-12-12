@@ -5667,6 +5667,10 @@ msgstr "코인은 실제로 생성된 장수만큼만 사용돼요. ‘생성 �
 msgid "買う →"
 msgstr "구매 →"
 
+#: app/components/album/album-view-mode.tsx
+msgid "サムネ"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "画像から生成（img2img）はライト以上で使えます"
 msgstr "이미지에서 생성(img2img)은 Lite 이상에서 사용할 수 있어요"
@@ -5810,6 +5814,7 @@ msgstr "선택한 인물은"
 msgid "大まかな輪郭だけをなぞる"
 msgstr "대략적인 윤곽만 따라 그려요"
 
+#: app/components/album/album-view-mode.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "表示の切り替え"
 msgstr "보기 전환"
@@ -10564,6 +10569,7 @@ msgstr "핵심 포인트"
 msgid "テキストから生成"
 msgstr "텍스트로 생성"
 
+#: app/components/album/album-view-mode.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
 msgid "リスト"
@@ -12063,7 +12069,8 @@ msgstr "🔢 숫자 한눈에 보기"
 
 #. placeholder {0}: album.worksCount.toLocaleString()
 #. placeholder {0}: props.worksCount
-#. placeholder {0}: theme.worksCount
+#. placeholder {0}: props.worksCount.toLocaleString()
+#: app/components/album/album-view-mode.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
@@ -46035,6 +46042,14 @@ msgstr "화면에 맞추기"
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "生成情報"
 msgstr "생성 정보"
+
+#. placeholder {0}: props.album.viewsCount.toLocaleString()
+#. placeholder {0}: props.viewsCount.toLocaleString()
+#: app/components/album/album-view-mode.tsx
+#: app/routes/($lang).my._index/components/albums-sortable-list.tsx
+#: app/routes/($lang).my._index/components/my-collection-card.tsx
+msgid "{0}回閲覧"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"

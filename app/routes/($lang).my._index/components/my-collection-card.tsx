@@ -21,6 +21,8 @@ import { toDateText } from "~/utils/to-date-text"
 type Props = {
   to: string
   title: string
+  /** シリーズの閲覧数（自分だけのシリーズも含む） */
+  viewsCount?: number | null
   thumbnailUrl?: string | null
   worksCount?: number | null
   createdAt: number
@@ -70,53 +72,69 @@ export function MyCollectionCard(props: Props): React.ReactNode {
           </Link>
           <p className="text-[11px] text-muted-foreground tabular-nums">
             {toDateText(props.createdAt)}
+            {typeof props.viewsCount === "number" && (
+              <span className="ml-2">{t`${props.viewsCount.toLocaleString()}回閲覧`}</span>
+            )}
           </p>
         </div>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              type="button"
-              size="icon"
-              variant="ghost"
-              aria-label={t`その他の操作`}
-              className="-mr-1 size-8 shrink-0 rounded-full"
-            >
-              <EllipsisIcon className="size-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem asChild>
-              <Link to={props.to}>
-                <ExternalLinkIcon className="mr-2 size-4" />
-                {t`開く`}
-              </Link>
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onSelect={() => {
-                void navigator.clipboard
-                  .writeText(`${window.location.origin}${props.to}`)
-                  .then(() => toast(t`URLをコピーしました`))
-              }}
-            >
-              <CopyIcon className="mr-2 size-4" />
-              {t`URLをコピー`}
-            </DropdownMenuItem>
-            {props.onDelete && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  className="text-destructive focus:text-destructive"
-                  onSelect={props.onDelete}
-                >
-                  <Trash2Icon className="mr-2 size-4" />
-                  {t`削除する`}
-                </DropdownMenuItem>
-              </>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <MyCollectionMenu to={props.to} onDelete={props.onDelete} />
       </div>
     </li>
+  )
+}
+
+/**
+ * カードの「…」メニュー（開く・URLをコピー・削除する）
+ */
+export function MyCollectionMenu(props: {
+  to: string
+  onDelete?: () => void
+}): React.ReactNode {
+  const { t } = useLingui()
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          size="icon"
+          variant="ghost"
+          aria-label={t`その他の操作`}
+          className="-mr-1 size-8 shrink-0 rounded-full"
+        >
+          <EllipsisIcon className="size-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem asChild>
+          <Link to={props.to}>
+            <ExternalLinkIcon className="mr-2 size-4" />
+            {t`開く`}
+          </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onSelect={() => {
+            void navigator.clipboard
+              .writeText(`${window.location.origin}${props.to}`)
+              .then(() => toast(t`URLをコピーしました`))
+          }}
+        >
+          <CopyIcon className="mr-2 size-4" />
+          {t`URLをコピー`}
+        </DropdownMenuItem>
+        {props.onDelete && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              onSelect={props.onDelete}
+            >
+              <Trash2Icon className="mr-2 size-4" />
+              {t`削除する`}
+            </DropdownMenuItem>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 

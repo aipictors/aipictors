@@ -15,8 +15,13 @@ import {
 import { Button } from "~/components/ui/button"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import {
+  AlbumListRow,
+  type AlbumViewMode,
+} from "~/components/album/album-view-mode"
+import {
   MY_COLLECTION_GRID_CLASS,
   MyCollectionCard,
+  MyCollectionMenu,
 } from "~/routes/($lang).my._index/components/my-collection-card"
 import {
   SortableAlbumListItemFragment,
@@ -30,6 +35,8 @@ type Album = {
   thumbnailImageURL?: string | null
   slug?: string | null
   worksCount?: number | null
+  viewsCount?: number | null
+  description?: string | null
   user: { login: string }
 }
 
@@ -37,6 +44,7 @@ type Props = {
   albums: Album[]
   refetch: () => void
   orderBy: IntrospectionEnum<"AlbumOrderBy">
+  viewMode: AlbumViewMode
 }
 
 /**
@@ -70,6 +78,27 @@ export function AlbumsList(props: Props) {
 
   return (
     <>
+      {props.viewMode === "list" ? (
+        <ul className="flex flex-col gap-3">
+          {props.albums.map((album) => (
+            <AlbumListRow
+              key={album.id}
+              to={`/${album.user.login}/albums/${album.slug}`}
+              title={album.title}
+              description={album.description}
+              thumbnailUrl={album.thumbnailImageURL}
+              worksCount={album.worksCount}
+              viewsCount={album.viewsCount}
+              trailing={
+                <MyCollectionMenu
+                  to={`/${album.user.login}/albums/${album.slug}`}
+                  onDelete={() => setDeletingAlbum(album)}
+                />
+              }
+            />
+          ))}
+        </ul>
+      ) : (
       <ul className={MY_COLLECTION_GRID_CLASS}>
         {props.albums.map((album) => (
           <MyCollectionCard
@@ -78,11 +107,13 @@ export function AlbumsList(props: Props) {
             title={album.title}
             thumbnailUrl={album.thumbnailImageURL}
             worksCount={album.worksCount}
+            viewsCount={album.viewsCount}
             createdAt={album.createdAt}
             onDelete={() => setDeletingAlbum(album)}
           />
         ))}
       </ul>
+      )}
       <AlertDialog
         open={deletingAlbum !== null}
         onOpenChange={(open) => {
@@ -120,6 +151,8 @@ export const AlbumListItemFragment = graphql(
     thumbnailImageURL
     slug
     worksCount
+    viewsCount
+    description
     userId
     user {
       login

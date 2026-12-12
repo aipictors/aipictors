@@ -2,6 +2,11 @@ import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ImagesIcon, LibraryBigIcon } from "lucide-react"
 import type { ReactNode } from "react"
+import {
+  AlbumListRow,
+  AlbumViewModeToggle,
+  useAlbumViewMode,
+} from "~/components/album/album-view-mode"
 import { Link } from "~/lib/app/locale-router"
 
 type Props = {
@@ -19,6 +24,7 @@ type Props = {
  */
 export function UserAlbumList(props: Props) {
   const { t } = useLingui()
+  const [viewMode, setViewMode] = useAlbumViewMode()
 
   // 作品が 1 つもないシリーズは開いても何もないので出さない
   const albums = props.albums.filter((album) => album.works.length > 0)
@@ -34,7 +40,12 @@ export function UserAlbumList(props: Props) {
             </span>
           )}
         </h2>
-        {props.action}
+        <div className="flex items-center gap-2">
+          {albums.length > 0 && (
+            <AlbumViewModeToggle mode={viewMode} onChange={setViewMode} />
+          )}
+          {props.action}
+        </div>
       </div>
       {props.notice}
 
@@ -46,6 +57,23 @@ export function UserAlbumList(props: Props) {
             {t`シリーズは、作品をまとめて順番に見られるようにしたものです`}
           </p>
         </div>
+      ) : viewMode === "list" ? (
+        <ul className="flex flex-col gap-3">
+          {albums.map((album) => (
+            <AlbumListRow
+              key={album.id}
+              to={`/${album.user.login}/albums/${album.slug}`}
+              title={album.title}
+              description={album.description}
+              thumbnailUrl={
+                album.thumbnailImageURL ??
+                album.works[0]?.smallThumbnailImageURL
+              }
+              worksCount={album.worksCount}
+              viewsCount={album.viewsCount}
+            />
+          ))}
+        </ul>
       ) : (
         <ul className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 md:grid-cols-3 xl:grid-cols-4">
           {albums.map((album) => {
@@ -98,6 +126,8 @@ export const UserAlbumListItemFragment = graphql(
     thumbnailImageURL
     slug
     worksCount
+    viewsCount
+    description
     title
     user {
       login
