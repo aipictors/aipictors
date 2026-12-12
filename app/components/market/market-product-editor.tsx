@@ -285,7 +285,14 @@ export function MarketProductEditor(props: { productId: string | null }) {
         setTagInput("")
       }
       if (!options?.silent) toast.success(t`保存しました`)
-      if (!product) navigate(`/sell/${result.product.id}`, { replace: true })
+      // URL だけ /sell/:id にする（navigate すると別のルートに替わって画面が作り直され、送信中のファイルが失われる）
+      if (!product) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `/sell/${result.product.id}`,
+        )
+      }
       return result.product
     } catch (error) {
       toast.error(marketErrorMessage(error, i18n))
