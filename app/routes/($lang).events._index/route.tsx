@@ -354,6 +354,8 @@ export async function loader(props: LoaderFunctionArgs) {
   const resp = await loaderClient.query({
     query: eventsQuery,
     variables: {
+      // 運営のイベントのサムネは言語ごとのものがあればそれ
+      locale: toLocaleFromLang(props.params.lang),
       offset: page * EVENTS_PAGE_LIMIT,
       limit: EVENTS_PAGE_LIMIT,
       appEventWhere: {
@@ -912,13 +914,14 @@ const eventsQuery = gql`
     $offset: Int!
     $appEventWhere: AppEventsWhereInput
     $userEventWhere: UserEventsWhereInput
+    $locale: String!
   ) {
     appEvents(limit: $limit, offset: $offset, where: $appEventWhere) {
       id
       description
       title
       slug
-      thumbnailImageUrl
+      thumbnailImageUrl: localizedThumbnailImageUrl(locale: $locale)
       startAt
       endAt
       tag

@@ -511,6 +511,8 @@ export async function loader(props: LoaderFunctionArgs) {
   const eventsResp = await loaderClient.query({
     query: eventDetailQuery,
     variables: {
+      // 運営のイベントの画像は言語ごとのものがあればそれ（なければ元の画像）
+      locale: toLocaleFromLang(props.params.lang),
       limit: 64,
       offset: page * 64,
       slug: event,
@@ -1613,7 +1615,7 @@ function XLogo(props: { className?: string }) {
 }
 
 const eventDetailQuery = graphql(
-  `query EventDetail($slug: String!, $offset: Int!, $limit: Int!, $where: WorksWhereInput!, $isSensitive: Boolean!, $indexLocales: [String!]) {
+  `query EventDetail($slug: String!, $offset: Int!, $limit: Int!, $where: WorksWhereInput!, $isSensitive: Boolean!, $indexLocales: [String!], $locale: String!) {
     appEvent(slug: $slug) {
       id
       description
@@ -1632,8 +1634,8 @@ const eventDetailQuery = graphql(
         text
       }
       slug
-      thumbnailImageUrl
-      headerImageUrl
+      thumbnailImageUrl: localizedThumbnailImageUrl(locale: $locale)
+      headerImageUrl: localizedHeaderImageUrl(locale: $locale)
       startAt
       endAt
       tag

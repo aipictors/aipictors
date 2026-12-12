@@ -239,6 +239,8 @@ export async function homeLoader(props: LoaderFunctionArgs) {
         query: query,
         errorPolicy: "all",
         variables: {
+          // 運営のイベントのサムネは言語ごとのものがあればそれ
+          locale: toLocaleFromLang(props.params.lang),
           day: now.getDate(),
           month: now.getMonth() + 1,
           year: now.getFullYear(),
@@ -541,6 +543,7 @@ const query = graphql(
     $userRankingDate: String!
     $olderUserRankingDate: String!
     $topCreatorsLimit: Int!
+    $locale: String!
   ) {
     newWorksShelf: works(
       offset: 0
@@ -669,7 +672,7 @@ const query = graphql(
       id
       slug
       title
-      thumbnailImageUrl
+      thumbnailImageUrl: localizedThumbnailImageUrl(locale: $locale)
       status
       startAt
       endAt

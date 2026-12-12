@@ -714,6 +714,12 @@ type AppEventNode implements Node {
   """画面の言語の説明（決め方は localizedTitle と同じ）。なければ null"""
   localizedDescription(locale: String!): String
 
+  """画面の言語のヘッダー画像（決め方は localizedThumbnailImageUrl と同じ）"""
+  localizedHeaderImageUrl(locale: String!): String!
+
+  """画面の言語のサムネイル。その言語の画像 →（日本語以外は）英語の画像 → thumbnailImageUrl"""
+  localizedThumbnailImageUrl(locale: String!): String!
+
   """
   画面の言語の題名。その言語の訳 → 原文がその言語なら原文（日本語は訳がなければ原文）→ 英語の訳 → 日本語を含まない原文。なければ null
   """
