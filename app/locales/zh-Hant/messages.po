@@ -2331,6 +2331,10 @@ msgstr "比較方案（可年繳）"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "作者允許販售所生成的圖片"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "サムネイルを新しい動画から作り直す"
+msgstr "用新影片重新產生縮圖"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "這裡收集了像照片的 AI 圖片與 3D 風格作品：人像、寫真風、料理、夜景等等，找一張能感受光線與氛圍的作品吧。"
@@ -3697,6 +3701,11 @@ msgstr "西裝"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 #~ msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
 #~ msgstr "目前累計第 {0} 天。若取消退訂，目前的特典將會持續。"
+
+#. placeholder {0}: config.post.maxImageCount
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+msgid "画像は{0}枚までのため、入りきらない分は追加しませんでした"
+msgstr "圖片最多 {0} 張，放不下的圖片沒有加入"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
@@ -8909,6 +8918,10 @@ msgctxt "server-error"
 msgid "メッセージが見つかりません"
 msgstr "找不到訊息"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "今は動画を差し替えられません"
+msgstr "目前無法替換影片"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "表情データの取得に失敗しました"
@@ -10821,6 +10834,7 @@ msgstr "Aipictors+ 的功能"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "生成履歴から選ぶ"
 msgstr "從生成紀錄中選擇"
 
@@ -12430,6 +12444,10 @@ msgstr "匯入失敗"
 #: app/routes/($lang).my.events/route.tsx
 msgid "非公開にしますか？"
 msgstr "要設為不公開嗎？"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "動画を差し替える"
+msgstr "替換影片"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランで依頼する"
@@ -27969,6 +27987,12 @@ msgstr "再過 {hours} 小時 {minutes} 分（週一 0 點）額度將重置"
 msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
 msgstr "封面圖片為選填。未加入時，會使用內文中的第一張圖片（沒有則使用帶標題的圖片）作為封面。第一張圖片即為封面，可透過每張圖片的刪除、替換按鈕移除或更換。"
 
+#. placeholder {0}: availability.remainingForWork
+#. placeholder {1}: availability.remainingForMonth
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "差し替えは、この作品であと{0}回・今月あと{1}回できます。コメント・いいね・閲覧数・URL はそのままです"
+msgstr "這件作品還可以替換 {0} 次，本月還可以替換 {1} 次。留言、按讚、瀏覽數和網址維持不變"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -41202,6 +41226,11 @@ msgstr "沒有紀錄"
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "可以用 Google 帳號或 LINE 任一種驗證（沒有 LINE 也沒關係）。"
 
+#. placeholder {0}: props.replaceQuota?.limitPerWork ?? 3
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "この作品の動画は差し替えの上限（{0}回）に達しています"
+msgstr "這件作品的影片已達替換次數上限（{0} 次）"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
 msgstr "每年獲得最多讚的全年齡作品（每人 1 件）。"
@@ -42095,6 +42124,11 @@ msgstr "取消生成退還"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "更貼合姿勢"
+
+#. placeholder {0}: props.replaceQuota?.limitPerMonth ?? 10
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "今月の差し替えの上限（{0}回）に達しています"
+msgstr "本月的替換次數已達上限（{0} 次）"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -44552,6 +44586,7 @@ msgstr "歡迎回來！第一次來的朋友，也歡迎來到 Aipictors！"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -48003,6 +48038,10 @@ msgstr "沒有即將到期的金幣"
 #: app/components/user-models/user-model-card.tsx
 msgid "作者: {0}"
 msgstr "作者：{0}"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "プランに入ると動画を差し替えられます"
+msgstr "加入方案後即可替換影片"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12"

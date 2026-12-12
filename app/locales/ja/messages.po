@@ -2331,6 +2331,10 @@ msgstr "プランを比べる（年払いあり）"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "生成した画像の販売は、作者が認めています"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "サムネイルを新しい動画から作り直す"
+msgstr "サムネイルを新しい動画から作り直す"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
@@ -3697,6 +3701,11 @@ msgstr "スーツ"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 #~ msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
 #~ msgstr "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
+
+#. placeholder {0}: config.post.maxImageCount
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+msgid "画像は{0}枚までのため、入りきらない分は追加しませんでした"
+msgstr "画像は{0}枚までのため、入りきらない分は追加しませんでした"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
@@ -8909,6 +8918,10 @@ msgctxt "server-error"
 msgid "メッセージが見つかりません"
 msgstr "メッセージが見つかりません"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "今は動画を差し替えられません"
+msgstr "今は動画を差し替えられません"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "表情データの取得に失敗しました"
@@ -10821,6 +10834,7 @@ msgstr "Aipictors+ でできること"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "生成履歴から選ぶ"
 msgstr "生成履歴から選ぶ"
 
@@ -12430,6 +12444,10 @@ msgstr "取り込みに失敗しました"
 #: app/routes/($lang).my.events/route.tsx
 msgid "非公開にしますか？"
 msgstr "非公開にしますか？"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "動画を差し替える"
+msgstr "動画を差し替える"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランで依頼する"
@@ -27969,6 +27987,12 @@ msgstr "あと{hours}時間{minutes}分（月曜0時）で枠が戻ります"
 msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
 msgstr "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
 
+#. placeholder {0}: availability.remainingForWork
+#. placeholder {1}: availability.remainingForMonth
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "差し替えは、この作品であと{0}回・今月あと{1}回できます。コメント・いいね・閲覧数・URL はそのままです"
+msgstr "差し替えは、この作品であと{0}回・今月あと{1}回できます。コメント・いいね・閲覧数・URL はそのままです"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -41202,6 +41226,11 @@ msgstr "ログはありません"
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 
+#. placeholder {0}: props.replaceQuota?.limitPerWork ?? 3
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "この作品の動画は差し替えの上限（{0}回）に達しています"
+msgstr "この作品の動画は差し替えの上限（{0}回）に達しています"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
 msgstr "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
@@ -42095,6 +42124,11 @@ msgstr "生成キャンセルの返却"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "もっとポーズ通りに"
+
+#. placeholder {0}: props.replaceQuota?.limitPerMonth ?? 10
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "今月の差し替えの上限（{0}回）に達しています"
+msgstr "今月の差し替えの上限（{0}回）に達しています"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -44552,6 +44586,7 @@ msgstr "おかえりなさい！はじめての方も、ようこそAipictorsへ
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -48003,6 +48038,10 @@ msgstr "失効予定のコインはありません"
 #: app/components/user-models/user-model-card.tsx
 msgid "作者: {0}"
 msgstr "作者: {0}"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "プランに入ると動画を差し替えられます"
+msgstr "プランに入ると動画を差し替えられます"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12"

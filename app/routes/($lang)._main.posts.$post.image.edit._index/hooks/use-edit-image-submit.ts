@@ -6,6 +6,7 @@ import type { SafeParseResult } from "valibot"
 import type { PostImageFormAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-action"
 import type { PostImageFormInputState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-input-state"
 import type { PostImageFormState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-state"
+import { LinkWorkToGenerationsMutation } from "~/routes/($lang)._main.new.image/utils/new-image-queries"
 import { toPostReservedAt } from "~/routes/($lang)._main.new.image/utils/post-form-event"
 import type { vPostImageForm } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 import type { EditImageWork } from "~/routes/($lang)._main.posts.$post.image.edit._index/utils/edit-image-form-state"
@@ -37,6 +38,7 @@ export function useEditImageSubmit(props: Props) {
   const { work, state, inputState, dispatch, formResult, token, userId } = props
 
   const [updateWork] = useMutation(updateWorkMutation)
+  const [linkWorkToGenerations] = useMutation(LinkWorkToGenerationsMutation)
 
   /** 編集前の画像（修正完了の報告に、何枚消した・足したかを書くため） */
   const originalImageUrls = [
@@ -257,6 +259,19 @@ export function useEditImageSubmit(props: Props) {
       if (updatedWork?.data?.updateWork === undefined) {
         toast(t`作品の更新に失敗しました`)
         return
+      }
+
+      // 生成履歴から足した画像に「投稿済み」の印を付ける（失敗しても更新には関係ない）
+      const generationNanoidsOfWork = state.items.flatMap((item) =>
+        item.generationNanoid ? [item.generationNanoid] : [],
+      )
+      if (generationNanoidsOfWork.length > 0) {
+        void linkWorkToGenerations({
+          variables: {
+            workId: updatedWork.data.updateWork.id,
+            generationNanoids: generationNanoidsOfWork,
+          },
+        }).catch(() => {})
       }
 
       dispatch({

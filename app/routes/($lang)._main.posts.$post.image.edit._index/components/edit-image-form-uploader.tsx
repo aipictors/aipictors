@@ -12,6 +12,7 @@ import { PostFormItemOgp } from "~/routes/($lang)._main.new.image/components/pos
 import { PostFormItemThumbnailPositionAdjust } from "~/routes/($lang)._main.new.image/components/post-form-item-thumbnail-position-adjust"
 import type { PostImageFormAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-action"
 import type { PostImageFormState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-state"
+import { limitGenerationSelection } from "~/routes/($lang)._main.posts.$post.image.edit._index/utils/limit-generation-selection"
 import {
   getExtractInfoFromBase64,
   getExtractInfoFromPNG,
@@ -154,6 +155,18 @@ export function EditImageFormUploader(props: Props) {
         >
           {t`画像から生成情報のみ反映`}
         </Button>
+        <Button
+          variant={"secondary"}
+          className="block"
+          onClick={() => {
+            props.dispatch({
+              type: "OPEN_IMAGE_GENERATION_DIALOG",
+              payload: true,
+            })
+          }}
+        >
+          {t`生成履歴から選ぶ`}
+        </Button>
       </div>
 
       <ImageGenerationSelectorDialog
@@ -171,35 +184,55 @@ export function EditImageFormUploader(props: Props) {
           _lastSelectedResult,
           selectedNanoids: string[],
         ) => {
+          // 追加できる枚数は画像の上限まで（上限を超える分は足さない）
+          const limited = limitGenerationSelection({
+            currentCount: props.state.items.length,
+            maxCount: config.post.maxImageCount,
+            urls: selectedImage,
+            ids: selectedIds,
+            nanoids: selectedNanoids,
+          })
+          if (limited.isTruncated) {
+            toast(
+              t`画像は${config.post.maxImageCount}枚までのため、入りきらない分は追加しませんでした`,
+            )
+          }
           props.dispatch({
             type: "SUBMIT_IMAGE_GENERATION_DIALOG",
             payload: {
-              selectedImageGenerationUrls: selectedImage,
-              selectedImageGenerationIds: selectedIds,
-              selectedImageGenerationNanoids: selectedNanoids,
+              selectedImageGenerationUrls: limited.urls,
+              selectedImageGenerationIds: limited.ids,
+              selectedImageGenerationNanoids: limited.nanoids,
             },
           })
-          if (selectedImage.length === 0) {
-            props.dispatch({
-              type: "IS_SELECTED_GENERATION_IMAGE",
-              payload: false,
-            })
+          if (limited.urls.length === 0) {
+            return
+          }
+
+          // すでに生成情報（プロンプトなど）が入っている作品は、その情報を残す。
+          // 入っていない作品だけ、最後に選んだ画像の生成情報を入れる
+          const hasExistingInfo =
+            (props.state.pngInfo?.params?.prompt ?? "").trim() !== "" ||
+            (props.state.pngInfo?.src ?? "").trim() !== ""
+          if (hasExistingInfo) {
             return
           }
           props.dispatch({
             type: "IS_SELECTED_GENERATION_IMAGE",
             payload: true,
           })
-
-          const pngInfo = await getExtractInfoFromBase64(
-            lastSelectedOriginalImage,
-          )
-          if (pngInfo.src !== null) {
-            props.dispatch({
-              type: "SET_PNG_INFO",
-              payload: pngInfo,
-            })
-            return
+          try {
+            const pngInfo = await getExtractInfoFromBase64(
+              lastSelectedOriginalImage,
+            )
+            if (pngInfo.src !== null) {
+              props.dispatch({
+                type: "SET_PNG_INFO",
+                payload: pngInfo,
+              })
+            }
+          } catch {
+            // 生成画像から生成情報を取れないときは、そのまま追加だけする
           }
         }}
       />

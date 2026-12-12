@@ -2331,6 +2331,10 @@ msgstr "So sánh các gói (có thanh toán năm)"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "Tác giả cho phép bán hình ảnh được tạo"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "サムネイルを新しい動画から作り直す"
+msgstr "Tạo lại ảnh thu nhỏ từ video mới"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "Bộ sưu tập ảnh AI chân thực và tác phẩm 3D. Bạn có thể tìm thấy các bức ảnh chụp chân dung, phong cách gravure, ẩm thực, hay cảnh đêm với ánh sáng và bầu không khí tuyệt vời."
@@ -3697,6 +3701,11 @@ msgstr "Bộ vest"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 #~ msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
 #~ msgstr "Bạn đã đạt tổng cộng {0} ngày. Nếu bạn hủy bỏ yêu cầu hủy gói, các ưu đãi hiện tại sẽ được tiếp tục."
+
+#. placeholder {0}: config.post.maxImageCount
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+msgid "画像は{0}枚までのため、入りきらない分は追加しませんでした"
+msgstr "Tối đa {0} ảnh nên những ảnh không vừa đã không được thêm"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
@@ -8910,6 +8919,10 @@ msgctxt "server-error"
 msgid "メッセージが見つかりません"
 msgstr "Không tìm thấy tin nhắn."
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "今は動画を差し替えられません"
+msgstr "Hiện không thể thay video"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "表情データの取得に失敗しました"
@@ -10822,6 +10835,7 @@ msgstr "Bạn có thể làm gì với Aipictors+"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "生成履歴から選ぶ"
 msgstr "Chọn từ lịch sử tạo"
 
@@ -12431,6 +12445,10 @@ msgstr "Nhập thất bại"
 #: app/routes/($lang).my.events/route.tsx
 msgid "非公開にしますか？"
 msgstr "Chuyển thành riêng tư?"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "動画を差し替える"
+msgstr "Thay video"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランで依頼する"
@@ -27970,6 +27988,12 @@ msgstr "Khôi phục sau {hours} giờ {minutes} phút (0h thứ Hai giờ Nhậ
 msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
 msgstr "Ảnh bìa là tùy chọn. Nếu không thêm, ảnh đầu tiên trong nội dung (hoặc ảnh có tiêu đề nếu không có ảnh nào) sẽ được dùng làm bìa. Ảnh đầu tiên là ảnh bìa; dùng nút xóa và thay thế trên từng ảnh để gỡ hoặc đổi."
 
+#. placeholder {0}: availability.remainingForWork
+#. placeholder {1}: availability.remainingForMonth
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "差し替えは、この作品であと{0}回・今月あと{1}回できます。コメント・いいね・閲覧数・URL はそのままです"
+msgstr "Bạn có thể thay thêm {0} lần cho tác phẩm này và {1} lần trong tháng này. Bình luận, lượt thích, lượt xem và URL được giữ nguyên"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -41203,6 +41227,11 @@ msgstr "Chưa có nhật ký nào"
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "Bạn có thể xác minh bằng tài khoản Google hoặc LINE (không có LINE cũng không sao)."
 
+#. placeholder {0}: props.replaceQuota?.limitPerWork ?? 3
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "この作品の動画は差し替えの上限（{0}回）に達しています"
+msgstr "Video của tác phẩm này đã đạt giới hạn số lần thay ({0} lần)"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
 msgstr "Các tác phẩm mọi lứa tuổi thu hút nhiều lượt thích nhất mỗi năm (mỗi người 1 tác phẩm)."
@@ -42096,6 +42125,11 @@ msgstr "Hoàn xu do hủy tạo"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "Trung thực với tư thế hơn"
+
+#. placeholder {0}: props.replaceQuota?.limitPerMonth ?? 10
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "今月の差し替えの上限（{0}回）に達しています"
+msgstr "Bạn đã đạt giới hạn số lần thay của tháng này ({0} lần)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -44553,6 +44587,7 @@ msgstr "Chào mừng bạn trở lại! Nếu là người mới, chào mừng b
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -48004,6 +48039,10 @@ msgstr "Không có xu nào sắp hết hạn"
 #: app/components/user-models/user-model-card.tsx
 msgid "作者: {0}"
 msgstr "Tác giả: {0}"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "プランに入ると動画を差し替えられます"
+msgstr "Đăng ký gói để thay video"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12"

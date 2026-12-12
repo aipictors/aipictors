@@ -2331,6 +2331,10 @@ msgstr "เปรียบเทียบแพ็กเกจ (มีแบบ�
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "ผู้สร้างอนุญาตให้ขายรูปภาพที่สร้างขึ้นได้"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "サムネイルを新しい動画から作り直す"
+msgstr "สร้างภาพขนาดย่อใหม่จากวิดีโอใหม่"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "รวบรวมผลงานภาพถ่าย AI และงานสไตล์ 3D เสมือนจริง ตั้งแต่ภาพพอร์ตเทรต สไตล์กราเวียร์ อาหาร ไปจนถึงทิวทัศน์ยามค่ำคืน ให้คุณค้นหาภาพที่เต็มไปด้วยแสงและบรรยากาศ"
@@ -3697,6 +3701,11 @@ msgstr "ชุดสูท"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 #~ msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
 #~ msgstr "ตอนนี้คุณใช้งานต่อเนื่องมา {0} วันแล้ว หากยกเลิกการยกเลิก สิทธิประโยชน์ปัจจุบันของคุณจะดำเนินต่อไป"
+
+#. placeholder {0}: config.post.maxImageCount
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+msgid "画像は{0}枚までのため、入りきらない分は追加しませんでした"
+msgstr "รูปภาพได้สูงสุด {0} รูป จึงไม่ได้เพิ่มรูปที่เกินมา"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
@@ -8910,6 +8919,10 @@ msgctxt "server-error"
 msgid "メッセージが見つかりません"
 msgstr "ไม่พบข้อความ"
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "今は動画を差し替えられません"
+msgstr "ตอนนี้ยังเปลี่ยนวิดีโอไม่ได้"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "表情データの取得に失敗しました"
@@ -10822,6 +10835,7 @@ msgstr "สิ่งที่คุณทำได้ด้วย Aipictors+"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "生成履歴から選ぶ"
 msgstr "เลือกจากประวัติการสร้าง"
 
@@ -12431,6 +12445,10 @@ msgstr "การนำเข้าล้มเหลว"
 #: app/routes/($lang).my.events/route.tsx
 msgid "非公開にしますか？"
 msgstr "ตั้งค่าเป็นส่วนตัวไหม?"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "動画を差し替える"
+msgstr "เปลี่ยนวิดีโอ"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランで依頼する"
@@ -27971,6 +27989,12 @@ msgstr "สิทธิ์จะรีเซ็ตในอีก {hours} ชั
 msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
 msgstr "ภาพปกไม่บังคับ หากไม่ใส่ ระบบจะใช้ภาพแรกในเนื้อหา (หรือภาพที่มีชื่อเรื่องหากไม่มีภาพ) เป็นปก ภาพแรกคือภาพปก สามารถนำออกหรือเปลี่ยนได้ด้วยปุ่มลบและปุ่มเปลี่ยนของแต่ละภาพ"
 
+#. placeholder {0}: availability.remainingForWork
+#. placeholder {1}: availability.remainingForMonth
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "差し替えは、この作品であと{0}回・今月あと{1}回できます。コメント・いいね・閲覧数・URL はそのままです"
+msgstr "ผลงานนี้เปลี่ยนวิดีโอได้อีก {0} ครั้ง และเดือนนี้เปลี่ยนได้อีก {1} ครั้ง ความคิดเห็น ไลก์ ยอดดู และ URL จะคงเดิม"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -41204,6 +41228,11 @@ msgstr "ไม่มีบันทึก"
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "สามารถยืนยันด้วยบัญชี Google หรือ LINE อย่างใดอย่างหนึ่ง (ไม่จำเป็นต้องมีบัญชี LINE ก็ได้)"
 
+#. placeholder {0}: props.replaceQuota?.limitPerWork ?? 3
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "この作品の動画は差し替えの上限（{0}回）に達しています"
+msgstr "วิดีโอของผลงานนี้ถึงขีดจำกัดการเปลี่ยนแล้ว ({0} ครั้ง)"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
 msgstr "ผลงานทุกวัยที่รวบรวมยอดถูกใจได้มากที่สุดในแต่ละปี (1 ผลงานต่อ 1 คน)"
@@ -42097,6 +42126,11 @@ msgstr "คืนเหรียญจากการยกเลิกการ
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "ตามท่าทางมากขึ้น"
+
+#. placeholder {0}: props.replaceQuota?.limitPerMonth ?? 10
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "今月の差し替えの上限（{0}回）に達しています"
+msgstr "เดือนนี้ถึงขีดจำกัดการเปลี่ยนแล้ว ({0} ครั้ง)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -44554,6 +44588,7 @@ msgstr "ยินดีต้อนรับกลับมา! และยิ�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -48005,6 +48040,10 @@ msgstr "ไม่มีเหรียญที่กำลังจะหมด
 #: app/components/user-models/user-model-card.tsx
 msgid "作者: {0}"
 msgstr "ผู้สร้าง: {0}"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "プランに入ると動画を差し替えられます"
+msgstr "สมัครแพ็กเกจเพื่อเปลี่ยนวิดีโอ"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12"

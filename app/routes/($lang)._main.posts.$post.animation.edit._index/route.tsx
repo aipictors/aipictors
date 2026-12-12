@@ -12,7 +12,7 @@ import { SuccessCreatedWorkDialog } from "~/routes/($lang)._main.new.image/compo
 import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 import { useQuery, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { useContext, useEffect, useReducer } from "react"
+import { useContext, useEffect, useReducer, useState } from "react"
 import { toast } from "sonner"
 import { safeParse } from "valibot"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
@@ -30,6 +30,12 @@ import { postAnimationFormInputReducer } from "~/routes/($lang)._main.new.animat
 import React from "react"
 import { getJstDate } from "~/utils/jst-date"
 import { PostImageFormRecentlyUsedTagsFragment } from "~/routes/($lang)._main.new.image/components/post-image-form-input"
+import { getVideoUploadToken } from "~/utils/get-video-upload-token"
+import { uploadPublicVideo } from "~/utils/upload-public-video"
+import {
+  getVideoReplaceAvailability,
+  toVideoUpdateFields,
+} from "~/routes/($lang)._main.posts.$post.animation.edit._index/utils/video-replace"
 import { getReservationDetails } from "~/utils/get-reservation-details"
 import { toUpdateFanzaUrl } from "~/routes/($lang)._main.new.image/utils/fanza-url-input"
 
@@ -209,6 +215,11 @@ export default function EditImage() {
 
   const [updateWork] = useMutation(updateWorkMutation)
 
+  // 差し替える動画の長さ（秒）
+  const [videoDurationSeconds, setVideoDurationSeconds] = useState<
+    number | null
+  >(null)
+
   const formResult = safeParse(createPostImageFormSchema(i18n), {
     title: inputState.title,
     caption: inputState.caption,
@@ -252,6 +263,18 @@ export default function EditImage() {
     ) {
       toast(t`予約投稿の時間を入力してください`)
       return
+    }
+
+    // 動画を差し替えるときの条件（画面でも止める。同じ条件をサーバーでも止めている）
+    if (state.videoFile !== null) {
+      const availability = getVideoReplaceAvailability({
+        passType: viewer?.viewer?.currentPass?.type ?? null,
+        quota: work?.replaceQuota,
+      })
+      if (availability.status !== "ok") {
+        toast(t`今は動画を差し替えられません`)
+        return
+      }
     }
 
     const uploadedImageUrls = []
@@ -349,6 +372,23 @@ export default function EditImage() {
 
       dispatch({ type: "SET_PROGRESS", payload: 70 })
 
+      // 動画を差し替えるときは、新規の動画投稿と同じ仕組みで先に送る
+      const uploadedVideo =
+        state.videoFile === null
+          ? null
+          : await uploadPublicVideo(
+              state.videoFile as File,
+              await getVideoUploadToken(viewer?.viewer?.token),
+              {
+                onProgress: (ratio) => {
+                  dispatch({
+                    type: "SET_PROGRESS",
+                    payload: Math.round(70 + ratio * 25),
+                  })
+                },
+              },
+            )
+
       const updatedWork = await updateWork({
         variables: {
           input: {
@@ -400,8 +440,11 @@ export default function EditImage() {
             largeThumbnailImageHeight: largeThumbnail
               ? largeThumbnail.height
               : (work.largeThumbnailImageHeight ?? 0),
-            videoUrl: work?.url ?? "",
-            streamUid: work?.streamUid ?? null,
+            ...toVideoUpdateFields({
+              work,
+              uploaded: uploadedVideo,
+              durationSeconds: videoDurationSeconds,
+            }),
             ogpImageUrl: ogpBase64Url,
             imageHeight: mainImageSize.height,
             imageWidth: mainImageSize.width,
@@ -467,6 +510,14 @@ export default function EditImage() {
           dispatch={dispatch}
           currentPassType={viewer?.viewer?.currentPass?.type ?? null}
           previewVideoUrl={work?.url ?? ""}
+          replaceQuota={work?.replaceQuota ?? null}
+          originalThumbnailUrl={work?.largeThumbnailImageURL ?? null}
+          originalOgpUrl={work?.ogpThumbnailImageUrl ?? null}
+          originalIsThumbnailLandscape={
+            (work?.smallThumbnailImageWidth ?? 0) >
+            (work?.smallThumbnailImageHeight ?? 0)
+          }
+          onChangeVideoDuration={setVideoDurationSeconds}
         />
         <PostAnimationFormInput
           state={inputState}
@@ -661,6 +712,12 @@ const workQuery = graphql(
       style
       url
       streamUid
+      replaceQuota {
+        remainingForWork
+        remainingForMonth
+        limitPerWork
+        limitPerMonth
+      }
       relatedUrl
       fanzaUrl
       user {

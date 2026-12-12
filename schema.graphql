@@ -7882,6 +7882,21 @@ type VideoGenerationTask {
   width: Int!
 }
 
+"""動画の差し替えの残り回数（作品の投稿者本人のみ）"""
+type VideoReplaceQuota {
+  """1か月あたりの上限"""
+  limitPerMonth: Int!
+
+  """1作品あたりの上限"""
+  limitPerWork: Int!
+
+  """今月（日本時間）あと何回差し替えられるか"""
+  remainingForMonth: Int!
+
+  """この作品であと何回差し替えられるか"""
+  remainingForWork: Int!
+}
+
 """ログイン中のユーザ"""
 type Viewer {
   """
@@ -8690,6 +8705,9 @@ type WorkNode implements Node {
 
   """関連する作品"""
   relatedWorks(limit: Int!, offset: Int!): [WorkNode!]!
+
+  """動画の差し替えの残り回数。投稿者本人以外・動画でない作品は null"""
+  replaceQuota: VideoReplaceQuota
 
   """画像生成関連の設定"""
   sampler: String

@@ -2331,6 +2331,10 @@ msgstr "Tarife vergleichen (auch jährlich)"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "Der Autor erlaubt den Verkauf von generierten Bildern."
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "サムネイルを新しい動画から作り直す"
+msgstr "Vorschaubild aus dem neuen Video neu erstellen"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAIフォトや3D調の作品を集めました。ポートレートやグラビア風、料理、夜景まで、光と空気感を楽しめる一枚を探せます。"
 msgstr "Eine Sammlung fotoähnlicher KI-Bilder und Werke im 3D-Stil: Porträts, Gravure-Aufnahmen, Essen, Nachtansichten und mehr."
@@ -3697,6 +3701,11 @@ msgstr "Anzug"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 #~ msgid "いま累計{0}日目です。解約を取り消せば今の特典がそのまま続きます。"
 #~ msgstr "Du bist bei insgesamt {0} Tagen. Wenn du die Kündigung rückgängig machst, bleiben deine aktuellen Vorteile erhalten."
+
+#. placeholder {0}: config.post.maxImageCount
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+msgid "画像は{0}枚までのため、入りきらない分は追加しませんでした"
+msgstr "Es sind höchstens {0} Bilder möglich, daher wurden Bilder, die nicht mehr passten, nicht hinzugefügt"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "昨日のライト体験、いかがでしたか？"
@@ -8909,6 +8918,10 @@ msgctxt "server-error"
 msgid "メッセージが見つかりません"
 msgstr "Nachricht nicht gefunden."
 
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "今は動画を差し替えられません"
+msgstr "Das Video kann gerade nicht ersetzt werden"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "表情データの取得に失敗しました"
@@ -10821,6 +10834,7 @@ msgstr "Das bietet Aipictors+"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
+#: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
 msgid "生成履歴から選ぶ"
 msgstr "Aus generierten Bildern wählen"
 
@@ -12430,6 +12444,10 @@ msgstr "Import fehlgeschlagen"
 #: app/routes/($lang).my.events/route.tsx
 msgid "非公開にしますか？"
 msgstr "Möchtest du dies privat machen?"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "動画を差し替える"
+msgstr "Video ersetzen"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "このプランで依頼する"
@@ -27969,6 +27987,12 @@ msgstr "Das Kontingent wird in {hours} Std. {minutes} Min. (Montag 0 Uhr) zurüc
 msgid "カバー画像は任意です。入れない場合は、本文の最初の画像（なければタイトル入りの画像）が表紙になります。1枚目の画像が表紙で、各画像の削除・差し替えボタンで外したり替えたりできます。"
 msgstr "Das Titelbild ist optional. Ohne Titelbild wird das erste Bild im Text (oder, falls keins vorhanden ist, ein Titelbild mit dem Titel) verwendet. Das erste Bild ist das Titelbild; mit den Löschen- und Ersetzen-Schaltflächen jedes Bildes kannst du es entfernen oder austauschen."
 
+#. placeholder {0}: availability.remainingForWork
+#. placeholder {1}: availability.remainingForMonth
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "差し替えは、この作品であと{0}回・今月あと{1}回できます。コメント・いいね・閲覧数・URL はそのままです"
+msgstr "Du kannst das Video bei diesem Werk noch {0}-mal und in diesem Monat noch {1}-mal ersetzen. Kommentare, Likes, Aufrufe und die URL bleiben erhalten"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "フォルダの作品の削除に失敗しました。"
@@ -41202,6 +41226,11 @@ msgstr "Noch keine Logs"
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "Du kannst dich entweder mit einem Google-Konto oder LINE verifizieren (ein LINE-Konto ist nicht zwingend erforderlich)."
 
+#. placeholder {0}: props.replaceQuota?.limitPerWork ?? 3
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "この作品の動画は差し替えの上限（{0}回）に達しています"
+msgstr "Das Video dieses Werks hat das Austauschlimit erreicht ({0}-mal)"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "毎年、いいねがたくさん集まった全年齢の作品です（1人1作品）。"
 msgstr "Werke für alle Altersgruppen, die jedes Jahr die meisten Likes gesammelt haben (ein Werk pro Person)."
@@ -42095,6 +42124,11 @@ msgstr "Rückerstattung für abgebrochene Generierung"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "Mehr Pose-Treue"
+
+#. placeholder {0}: props.replaceQuota?.limitPerMonth ?? 10
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "今月の差し替えの上限（{0}回）に達しています"
+msgstr "Du hast das Austauschlimit dieses Monats erreicht ({0}-mal)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -44552,6 +44586,7 @@ msgstr "Willkommen zurück! Und falls du neu bist, willkommen bei Aipictors!"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -48003,6 +48038,10 @@ msgstr "Keine Münzen verfallen in Kürze"
 #: app/components/user-models/user-model-card.tsx
 msgid "作者: {0}"
 msgstr "Ersteller: {0}"
+
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
+msgid "プランに入ると動画を差し替えられます"
+msgstr "Mit einem Plan kannst du das Video ersetzen"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル12-12"
