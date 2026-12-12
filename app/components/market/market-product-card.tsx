@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { Link } from "@remix-run/react"
+import { ChevronRightIcon } from "lucide-react"
 import {
   type MarketProduct,
   type MarketUsers,
@@ -71,7 +72,7 @@ export function MarketUserAvatar(props: {
   )
 }
 
-/** 一覧の商品カード（表紙・年齢区分・カテゴリ・タイトル・出品者・価格） */
+/** 一覧の商品カード。画像を主役に、作品名・クリエイター・価格だけを出す（年齢区分は画像の上に小さく） */
 export function MarketProductCard(props: {
   product: MarketProduct
   users: MarketUsers
@@ -84,34 +85,47 @@ export function MarketProductCard(props: {
   return (
     <Link
       to={`/products/${product.id}`}
-      className="group flex min-w-0 flex-col gap-1.5"
+      className="group flex min-w-0 flex-col gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-muted">
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted ring-1 ring-black/5 transition-shadow duration-200 group-hover:shadow-lg dark:ring-white/10">
         {cover && (
           <img
             src={toResizedImageUrl(cover, 480) ?? cover}
             alt={product.title}
             loading={props.priority ? "eager" : "lazy"}
             decoding="async"
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
           />
         )}
+        <div className="absolute top-2 left-2 flex gap-1">
+          <MarketRatingBadge rating={product.rating} />
+        </div>
+        {product.sampleUrls.length > 0 && (
+          <span className="absolute right-2 bottom-2 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[10px] text-white">
+            {t`${product.sampleUrls.length + (product.coverUrl ? 1 : 0)}枚`}
+          </span>
+        )}
       </div>
-      <div className="flex flex-wrap items-center gap-1">
-        <MarketRatingBadge rating={product.rating} />
-        <MarketCategoryBadge category={product.category} />
+      <div className="min-w-0 space-y-1 px-0.5">
+        <p className="line-clamp-2 min-h-[2.5em] font-bold text-sm leading-tight group-hover:text-primary">
+          {product.title}
+        </p>
+        <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
+          <MarketUserAvatar user={user} size={18} />
+          <span className="truncate">{user?.name ?? ""}</span>
+        </div>
+        <p className="flex items-baseline gap-1">
+          <span className="font-bold text-base tabular-nums">
+            {product.priceCoins.toLocaleString()}
+          </span>
+          <span className="text-muted-foreground text-xs">{t`コイン`}</span>
+          {product.salesCount > 0 && (
+            <span className="ml-auto text-muted-foreground text-[11px]">
+              {t`${product.salesCount.toLocaleString()}件購入`}
+            </span>
+          )}
+        </p>
       </div>
-      <p className="line-clamp-2 font-bold text-sm leading-snug group-hover:underline">
-        {product.title}
-      </p>
-      <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
-        <MarketUserAvatar user={user} size={18} />
-        <span className="truncate">{user?.name ?? ""}</span>
-      </div>
-      <p className="font-bold text-sm">
-        {product.priceCoins.toLocaleString()}
-        {t`コイン`}
-      </p>
     </Link>
   )
 }
@@ -121,11 +135,15 @@ export function MarketProductGrid(props: {
   users: MarketUsers
   className?: string
   priorityCount?: number
+  /** スマホ（2 列）で出す数。トップの段がスマホで長くなりすぎないように */
+  mobileLimit?: number
 }) {
   return (
     <div
       className={cn(
-        "grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4",
+        "grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-4 lg:grid-cols-4 xl:grid-cols-5",
+        props.mobileLimit === 4 && "max-sm:[&>*:nth-child(n+5)]:hidden",
+        props.mobileLimit === 6 && "max-sm:[&>*:nth-child(n+7)]:hidden",
         props.className,
       )}
     >
@@ -141,21 +159,30 @@ export function MarketProductGrid(props: {
   )
 }
 
-/** 見出しと「すべてを見る」 */
+/** 見出しと「すべて見る」 */
 export function MarketSectionHeading(props: {
   title: string
+  note?: string
   moreTo?: string
 }) {
   const { t } = useLingui()
   return (
-    <div className="mb-3 flex items-center justify-between gap-2">
-      <h2 className="font-bold text-lg">{props.title}</h2>
+    <div className="mb-4 flex items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h2 className="font-bold text-lg leading-tight md:text-xl">
+          {props.title}
+        </h2>
+        {props.note && (
+          <p className="mt-0.5 text-muted-foreground text-xs">{props.note}</p>
+        )}
+      </div>
       {props.moreTo && (
         <Link
           to={props.moreTo}
-          className="rounded-md bg-primary px-3 py-1.5 font-bold text-primary-foreground text-xs hover:opacity-90"
+          className="inline-flex min-h-8 shrink-0 items-center gap-0.5 rounded-full px-2 font-bold text-primary text-sm transition-colors hover:bg-primary/10"
         >
-          {t`すべてを見る`}
+          {t`すべて見る`}
+          <ChevronRightIcon className="size-4" />
         </Link>
       )}
     </div>

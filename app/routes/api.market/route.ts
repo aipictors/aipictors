@@ -42,6 +42,8 @@ const PRODUCT_QUERY_KEYS = [
   "category",
   "tag",
   "q",
+  "minPrice",
+  "maxPrice",
   "userId",
   "limit",
   "offset",

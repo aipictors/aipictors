@@ -71,6 +71,8 @@ export type MarketSeller = {
 
 export type MarketHomeData = {
   recommended: MarketProduct[]
+  /** 売れたものだけ（まだ無いと空） */
+  popular?: MarketProduct[]
   latest: MarketProduct[]
   sellers: Array<{
     userId: string
@@ -80,6 +82,7 @@ export type MarketHomeData = {
   }>
   tags: Array<{ tag: string; count: number }>
   tagSections: Array<{ tag: string; products: MarketProduct[] }>
+  stats?: { productCount: number; sellerCount: number }
   users: MarketUsers
 }
 

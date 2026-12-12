@@ -8,7 +8,6 @@ import {
   HomeIcon,
   LayoutDashboardIcon,
   LogOutIcon,
-  PackageIcon,
   PlusIcon,
   SearchIcon,
   ShoppingBagIcon,
@@ -73,29 +72,30 @@ function MarketModeToggle() {
       role="group"
       aria-label={t`表示する商品`}
     >
-      {(
-        [
-          ["safe", t`全年齢`],
-          ["all", "R-18"],
-        ] as const
-      ).map(([value, label]) => (
-        <button
-          key={value}
-          type="button"
-          aria-pressed={mode === value}
-          onClick={() => writeMarketRatingMode(value)}
-          className={cn(
-            "h-full rounded-full px-2 font-bold transition-colors sm:px-2.5",
-            mode === value
-              ? value === "all"
-                ? "bg-rose-600 text-white"
-                : "bg-foreground text-background"
-              : "text-muted-foreground",
-          )}
-        >
-          {label}
-        </button>
-      ))}
+      {
+        // すべて = 全年齢と R-18 を混ぜて出す（年齢確認で「はい」の人の既定）
+        (
+          [
+            ["all", t`すべて`],
+            ["safe", t`全年齢`],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={mode === value}
+            onClick={() => writeMarketRatingMode(value)}
+            className={cn(
+              "h-full rounded-full px-2 font-bold transition-colors sm:px-2.5",
+              mode === value
+                ? "bg-foreground text-background"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {label}
+          </button>
+        ))
+      }
     </div>
   )
 }
@@ -180,10 +180,6 @@ function MarketHeader() {
                   <DropdownMenuItem onSelect={() => navigate("/dashboard")}>
                     <LayoutDashboardIcon className="mr-2 size-4" />
                     {t`出品の管理・売上`}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => navigate("/sell")}>
-                    <PackageIcon className="mr-2 size-4" />
-                    {t`出品する`}
                   </DropdownMenuItem>
                   {auth.userId && (
                     <DropdownMenuItem

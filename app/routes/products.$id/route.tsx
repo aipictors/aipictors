@@ -382,7 +382,7 @@ export default function MarketProductPage() {
         <div className="py-20 text-center">
           <p className="font-bold">{t`R-18 の商品です`}</p>
           <p className="mt-1 text-muted-foreground text-sm">
-            {t`見るには、ヘッダーの切り替えで R-18 を選んでください（18歳以上の方のみ）`}
+            {t`見るには、ヘッダーの切り替えで「すべて」を選んでください（18歳以上の方のみ）`}
           </p>
         </div>
       ) : (
