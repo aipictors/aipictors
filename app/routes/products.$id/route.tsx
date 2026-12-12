@@ -324,8 +324,6 @@ export default function MarketProductPage() {
 
   const buyButton = () => {
     if (detail.isOwner) {
-      const shareUrl = `https://market.aipictors.com/products/${product.id}`
-      const shareText = t`「${product.title}」を Aipictors マーケットで販売中です`
       return (
         <div className="space-y-2">
           <Button asChild className="h-12 w-full font-bold">
@@ -334,31 +332,6 @@ export default function MarketProductPage() {
               {t`商品を編集する`}
             </Link>
           </Button>
-          {product.status === "ACTIVE" && (
-            <div className="grid grid-cols-2 gap-2">
-              <Button asChild variant="outline" className="h-10">
-                <a
-                  href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}&hashtags=Aipictors`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t`X でシェア`}
-                </a>
-              </Button>
-              <Button
-                variant="outline"
-                className="h-10"
-                onClick={() => {
-                  navigator.clipboard
-                    .writeText(shareUrl)
-                    .then(() => toast.success(t`URL をコピーしました`))
-                    .catch(() => {})
-                }}
-              >
-                {t`URL をコピー`}
-              </Button>
-            </div>
-          )}
         </div>
       )
     }
@@ -420,7 +393,7 @@ export default function MarketProductPage() {
                 {t`販売を始めました！`}
               </p>
               <p className="text-muted-foreground text-sm">
-                {t`X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。`}
+                {t`右上の「シェア」から X などで知らせると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。`}
               </p>
             </div>
           )}
@@ -564,6 +537,26 @@ export default function MarketProductPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+      {/* スマホ: 説明を読みながらでも買えるよう、価格と購入ボタンを下に固定する */}
+      {!hiddenByMode &&
+        !detail.isOwner &&
+        !detail.purchased &&
+        product.status === "ACTIVE" && (
+          <>
+            <div className="h-20 lg:hidden" />
+            <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-3 py-2.5 backdrop-blur lg:hidden">
+              <div className="mx-auto flex max-w-6xl items-center gap-3">
+                <p className="shrink-0 font-bold text-lg tabular-nums">
+                  {product.priceCoins.toLocaleString()}
+                  <span className="ml-0.5 font-normal text-muted-foreground text-xs">
+                    {t`コイン`}
+                  </span>
+                </p>
+                <div className="min-w-0 flex-1">{buyButton()}</div>
+              </div>
+            </div>
+          </>
+        )}
       {auth.isLoggedIn && (
         <PurchasePremiumCoinsDialog
           currentBalance={premium}
