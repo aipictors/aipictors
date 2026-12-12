@@ -9957,7 +9957,7 @@ msgstr "你的回答將用於日後的改善。除了刪除帳號，你也可以
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "用金幣購買，立即儲存"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13871,7 +13871,7 @@ msgstr "每張圖片的金幣數"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount} 張"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14731,7 +14731,7 @@ msgstr "想了解方案價格？"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "發布方式與銷售秘訣"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17979,7 +17979,7 @@ msgstr "女高中生"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "熱門商品"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19408,7 +19408,7 @@ msgstr "Gemini 圖片的生成成本較高，因此每日免費金幣每週只�
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "購買的作品可無限次下載"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21225,7 +21225,7 @@ msgstr "以 {0} 金幣購買"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "第 {page} 頁"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27269,7 +27269,7 @@ msgstr "特別框轉蛋"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "想販售你的作品嗎？"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38358,7 +38358,7 @@ msgstr "{TRIAL_DAYS} 天免費"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "首次進行 AI 作品販售"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44757,7 +44757,7 @@ msgstr "「{word}」"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "{0} 的市場"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50846,7 +50846,7 @@ msgstr "手指開合"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "自動填入圖片、標題與標籤"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

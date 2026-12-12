@@ -9958,7 +9958,7 @@ msgstr "คำตอบของคุณจะช่วยเราในกา
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "ซื้อด้วยเหรียญแล้วบันทึกได้ทันที"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13872,7 +13872,7 @@ msgstr "จำนวนเหรียญต่อรูปภาพ"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount} รูป"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14732,7 +14732,7 @@ msgstr "อยากทราบราคาแพ็กเกจ"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "วิธีลงขายและเคล็ดลับขายดี"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17981,7 +17981,7 @@ msgstr "นักเรียนหญิงมัธยมปลาย"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "สินค้าขายดี"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19410,7 +19410,7 @@ msgstr "ภาพจาก Gemini มีราคาสูง ดังนั้
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "ดาวน์โหลดผลงานที่ซื้อไปได้ไม่จำกัดจำนวนครั้ง"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21227,7 +21227,7 @@ msgstr "ซื้อในราคา {0} เหรียญ"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "หน้า {page}"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27271,7 +27271,7 @@ msgstr "กาชากรอบรูปพิเศษ"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "อยากวางขายผลงานของคุณไหม?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38360,7 +38360,7 @@ msgstr "ใช้งานฟรี {TRIAL_DAYS} วัน"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "ขายผลงาน AI ครั้งแรก"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44759,7 +44759,7 @@ msgstr "“{word}”"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "ตลาดของ {0}"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50848,7 +50848,7 @@ msgstr "การกางนิ้ว"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "กรอกภาพ ชื่อเรื่อง และแท็กโดยอัตโนมัติ"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

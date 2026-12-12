@@ -9958,7 +9958,7 @@ msgstr "Câu trả lời của bạn sẽ giúp chúng tôi cải thiện hệ t
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "Mua bằng xu và lưu ngay"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13872,7 +13872,7 @@ msgstr "Xu cho mỗi hình ảnh"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount} ảnh"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14732,7 +14732,7 @@ msgstr "Bạn muốn biết về các gói cước?"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "Cách đăng bán và mẹo bán chạy"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17981,7 +17981,7 @@ msgstr "Nữ sinh trung học"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "Sản phẩm phổ biến"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19410,7 +19410,7 @@ msgstr "Chi phí tạo ảnh trên Gemini khá cao, vì thế xu miễn phí hà
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "Tải xuống tác phẩm đã mua bất cứ lúc nào"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21227,7 +21227,7 @@ msgstr "Mua với {0} xu"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "Trang {page}"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27270,7 +27270,7 @@ msgstr "Gacha khung đặc biệt"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "Bạn có muốn bán tác phẩm của mình không?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38359,7 +38359,7 @@ msgstr "Miễn phí {TRIAL_DAYS} ngày"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "Bán tác phẩm AI lần đầu"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44758,7 +44758,7 @@ msgstr "“{word}”"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "Chợ của {0}"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50847,7 +50847,7 @@ msgstr "Độ xòe của ngón tay"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "Tự động điền hình ảnh, tiêu đề và thẻ"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

@@ -9957,7 +9957,7 @@ msgstr "你的反馈将用于改进服务。除了注销账号，你也可以选
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "使用金币购买，立即保存"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13871,7 +13871,7 @@ msgstr "每张所需金币数"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount}张"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14731,7 +14731,7 @@ msgstr "想了解价格方案？"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "如何上架与销售技巧"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17979,7 +17979,7 @@ msgstr "女高中生"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "热门商品"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19408,7 +19408,7 @@ msgstr "Gemini 每张成本较高，因此每天的免费金币每周只能生�
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "已购买的作品可多次下载"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21225,7 +21225,7 @@ msgstr "使用 {0} 金币购买"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "第{page}页"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27269,7 +27269,7 @@ msgstr "特别框扭蛋"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "想要出售你的作品吗？"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38358,7 +38358,7 @@ msgstr "免费 {TRIAL_DAYS} 天"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "首次尝试AI作品销售"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44757,7 +44757,7 @@ msgstr "“{word}”"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "{0}的市场"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50846,7 +50846,7 @@ msgstr "手指张开"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "自动填充图片、标题和标签"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

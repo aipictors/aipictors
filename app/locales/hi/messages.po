@@ -9957,7 +9957,7 @@ msgstr "आपका जवाब हमें बेहतर बनाने �
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "कॉइन से खरीदें, तुरंत सेव करें"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13871,7 +13871,7 @@ msgstr "प्रति इमेज कॉइन"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount} इमेज"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14731,7 +14731,7 @@ msgstr "प्राइसिंग प्लान जानना चाहत
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "लिस्ट कैसे करें और बेचने के टिप्स"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17979,7 +17979,7 @@ msgstr "हाई स्कूल की छात्रा"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "लोकप्रिय आइटम"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19408,7 +19408,7 @@ msgstr "Gemini इमेज बनाने में ज़्यादा ख�
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "खरीदी गई कृतियों को जितनी बार चाहें डाउनलोड करें"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21225,7 +21225,7 @@ msgstr "{0} कॉइन में खरीदें"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "पेज {page}"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27268,7 +27268,7 @@ msgstr "स्पेशल फ़्रेम गाचा"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "क्या आप अपनी कृति बेचना चाहते हैं?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38357,7 +38357,7 @@ msgstr "{TRIAL_DAYS} दिन फ़्री"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "पहली बार AI कृति बेचना"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44756,7 +44756,7 @@ msgstr "\"{word}\""
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "{0} का मार्केट"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50845,7 +50845,7 @@ msgstr "उंगलियों का फैलाव"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "इमेज, टाइटल और टैग अपने आप भरें"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

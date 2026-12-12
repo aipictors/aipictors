@@ -9957,7 +9957,7 @@ msgstr "Deine Antwort hilft uns, uns zu verbessern. Anstatt dein Konto zu lösch
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "Mit Münzen kaufen, sofort speichern"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13871,7 +13871,7 @@ msgstr "Münzen pro Bild"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount} Bilder"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14731,7 +14731,7 @@ msgstr "Möchtest du mehr über die Tarife erfahren?"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "So verkaufst du・Tipps für den Verkauf"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17979,7 +17979,7 @@ msgstr "Schülerin"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "Beliebte Artikel"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19408,7 +19408,7 @@ msgstr "Gemini-Bilder sind teurer in der Erstellung, daher decken deine täglich
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "Gekaufte Werke beliebig oft herunterladen"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21225,7 +21225,7 @@ msgstr "Für {0} Münzen kaufen"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "Seite {page}"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27269,7 +27269,7 @@ msgstr "Spezial-Rahmen-Gacha"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "Möchtest du deine Werke verkaufen?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38358,7 +38358,7 @@ msgstr "{TRIAL_DAYS} Tage kostenlos"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "KI-Kunst verkaufen – Dein Einstieg"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44757,7 +44757,7 @@ msgstr "„{word}“"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "Marktplatz von {0}"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50846,7 +50846,7 @@ msgstr "Fingerabstand"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "Bilder, Titel und Tags automatisch ausfüllen"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

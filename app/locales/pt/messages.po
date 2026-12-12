@@ -9957,7 +9957,7 @@ msgstr "Sua resposta nos ajuda a melhorar. Em vez de excluir sua conta, você ta
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "Compre com moedas e salve agora mesmo"
 
 #: app/config.ts
 msgctxt "meta"
@@ -13871,7 +13871,7 @@ msgstr "Moedas por imagem"
 
 #: app/components/market/market-product-card.tsx
 msgid "{imageCount}枚"
-msgstr ""
+msgstr "{imageCount} imagens"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "好きなタグを探す"
@@ -14731,7 +14731,7 @@ msgstr "Quer conhecer os planos de preços?"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "Como colocar à venda e dicas de sucesso"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17979,7 +17979,7 @@ msgstr "Estudante do ensino médio"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "Produtos populares"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19408,7 +19408,7 @@ msgstr "Imagens do Gemini custam mais para gerar, então suas moedas grátis di�
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "Baixe suas obras compradas quantas vezes quiser"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21225,7 +21225,7 @@ msgstr "Comprar por {0} moedas"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "Página {page}"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27269,7 +27269,7 @@ msgstr "Gacha de moldura especial"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "Quer vender a sua obra?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38358,7 +38358,7 @@ msgstr "{TRIAL_DAYS} dias grátis"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "Vendendo obras de IA pela primeira vez"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44757,7 +44757,7 @@ msgstr "“{word}”"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "Mercado de {0}"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50846,7 +50846,7 @@ msgstr "Abertura dos dedos"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "Preenchimento automático de imagem, título e tags"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"

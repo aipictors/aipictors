@@ -9957,7 +9957,7 @@ msgstr "Ваш ответ поможет нам стать лучше. Вмес�
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
-msgstr ""
+msgstr "Купите за монеты и сразу сохраните"
 
 #: app/config.ts
 msgctxt "meta"
@@ -14731,7 +14731,7 @@ msgstr "Хотите узнать о тарифах?"
 
 #: app/components/market/market-home-page.tsx
 msgid "出品のしかた・売れるコツ"
-msgstr ""
+msgstr "Как выставить на продажу и советы по продажам"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "タグを付けると見つけてもらいやすいよ"
@@ -17979,7 +17979,7 @@ msgstr "Старшеклассница"
 
 #: app/components/market/market-home-page.tsx
 msgid "人気の商品"
-msgstr ""
+msgstr "Популярные товары"
 
 #. placeholder {0}: pull.shards
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
@@ -19408,7 +19408,7 @@ msgstr "Изображения Gemini дороже в создании, поэт
 
 #: app/components/market/market-home-page.tsx
 msgid "買った作品は何度でもダウンロード"
-msgstr ""
+msgstr "Скачивайте купленные работы сколько угодно раз"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Stickers"
@@ -21225,7 +21225,7 @@ msgstr "Купить за {0} монет"
 
 #: app/routes/($lang).items/route.tsx
 msgid "{page}ページ目"
-msgstr ""
+msgstr "Страница {page}"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 20"
@@ -27268,7 +27268,7 @@ msgstr "Гача со специальными рамками"
 
 #: app/components/market/market-sidebar.tsx
 msgid "あなたの作品を販売しませんか？"
-msgstr ""
+msgstr "Хотите продавать свои работы?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -38357,7 +38357,7 @@ msgstr "{TRIAL_DAYS} дн. бесплатно"
 
 #: app/components/market/market-home-page.tsx
 msgid "はじめてのAI作品販売"
-msgstr ""
+msgstr "Первая продажа ИИ-работы"
 
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
@@ -44756,7 +44756,7 @@ msgstr "«{word}»"
 #. placeholder {0}: user?.name ?? ""
 #: app/components/market/market-sidebar.tsx
 msgid "{0}のマーケット"
-msgstr ""
+msgstr "Маркет {0}"
 
 #: app/components/login-dialog-content.tsx
 msgid "アプリ内のブラウザでは Google などでログインできないことがあります。うまくいかないときは、この画面を Safari や Chrome で開いてください。"
@@ -50845,7 +50845,7 @@ msgstr "Расстановка пальцев"
 
 #: app/components/market/market-home-page.tsx
 msgid "画像・タイトル・タグを自動で入力"
-msgstr ""
+msgstr "Автоматическое заполнение изображения, названия и тегов"
 
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "投稿ガイドライン"
