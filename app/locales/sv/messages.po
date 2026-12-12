@@ -1686,6 +1686,10 @@ msgstr "Prova Lite-abonnemanget gratis bara idag – inget kort behövs."
 msgid "{0}枚目"
 msgstr "Bild {0}"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "Eftersom du har postat flera verk i snabb följd har detta verk satts som ”dolt från nya inlägg”. Det visas på din verk-sida och profil, men inte i listan över nya inlägg."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "Ta emot stödmynt"
@@ -12338,6 +12342,10 @@ msgstr "Dagens populära verk"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "Lär ut en karaktär. Använd bilder där samma karaktär visas med olika uttryck, poser och bakgrunder."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "Om du postar 2 eller fler offentliga verk inom en 30-minutersperiod, kommer efterföljande verk automatiskt att sättas som ”dolt från nya inlägg” (de visas inte i listan över nya inlägg, men är synliga på din verk-sida och profil)."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx

@@ -1693,6 +1693,10 @@ msgstr "Try the Lite plan free for today — no card needed."
 msgid "{0}枚目"
 msgstr "Image {0}"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "Because you posted in rapid succession, this work has been set to \"hidden from new arrivals.\" It will appear on your work page and profile, but will not be shown in the new arrivals list."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "Receive support coins"
@@ -12344,6 +12348,10 @@ msgstr "Today's popular works"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "Teaches a character. Use images of the same character with various expressions, poses and backgrounds."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "If you post 2 or more public works within a 30-minute window, subsequent works will be automatically set to \"hidden from new arrivals\" (they will not appear in the new arrivals list, but will be visible on your work page and profile)."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx

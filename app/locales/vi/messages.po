@@ -1686,6 +1686,10 @@ msgstr "Dùng thử miễn phí gói Lite trong hôm nay — không cần thẻ.
 msgid "{0}枚目"
 msgstr "Ảnh {0}"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "Vì bạn đã đăng bài liên tiếp trong thời gian ngắn, tác phẩm này đã được đặt ở trạng thái \"ẩn khỏi danh sách mới\". Tác phẩm vẫn sẽ hiển thị trên trang cá nhân và trang chi tiết, nhưng sẽ không xuất hiện trong danh sách bài đăng mới."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "Nhận xu ủng hộ"
@@ -12338,6 +12342,10 @@ msgstr "Tác phẩm phổ biến hôm nay"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "Dạy về nhân vật. Hãy chuẩn bị các hình ảnh cùng một nhân vật với nhiều biểu cảm, tư thế và bối cảnh khác nhau."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "Nếu bạn đăng từ 2 tác phẩm \"công khai\" trở lên trong vòng 30 phút, các tác phẩm từ thứ 3 trở đi sẽ tự động được chuyển sang trạng thái \"ẩn khỏi danh sách mới\" (không hiển thị trong danh sách mới, nhưng vẫn xem được trên trang cá nhân và trang chi tiết)."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx

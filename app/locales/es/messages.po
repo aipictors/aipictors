@@ -1686,6 +1686,10 @@ msgstr "Prueba el plan Lite gratis por hoy, sin necesidad de tarjeta."
 msgid "{0}枚目"
 msgstr "Imagen {0}"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "Debido a que has publicado obras en un periodo de tiempo muy corto, esta obra se ha publicado como \"oculta de las novedades\". Aparecerá en tu página de obra y perfil, pero no se mostrará en la lista de novedades."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "Recibe monedas de apoyo"
@@ -12337,6 +12341,10 @@ msgstr "Obras populares de hoy"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "Entrena un personaje. Prepara imágenes dibujando al mismo personaje con varias expresiones, poses y fondos."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "Si publicas 2 o más obras como \"públicas\" en un intervalo de 30 minutos, a partir de la tercera se configurarán automáticamente como \"ocultas de las novedades\" (no aparecerán en la lista de novedades, pero sí serán visibles en tu página de obra y perfil)."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx

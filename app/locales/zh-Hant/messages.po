@@ -1686,6 +1686,10 @@ msgstr "無需登錄信用卡，今天即可免費試用 Lite 方案。"
 msgid "{0}枚目"
 msgstr "第 {0} 張"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "由於您在短時間內連續發布，此作品已設為「隱藏於最新發布」。該作品將會顯示在您的作品頁面與個人檔案中，僅不會顯示於最新發布列表中。"
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "收到應援金幣"
@@ -12337,6 +12341,10 @@ msgstr "今日熱門作品"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "讓模型學習角色。請準備同一角色在各種表情、姿勢、背景下的畫作。"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "若您在前後 30 分鐘內發布 2 件以上「公開」作品，第 3 件之後的作品將自動設為「隱藏於最新發布」（不會出現在最新發布列表，但會顯示在您的作品頁面與個人檔案中）。"
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx

@@ -1686,6 +1686,10 @@ msgstr "카드 등록 없이 오늘 하루 Lite 플랜을 무료로 체험할 �
 msgid "{0}枚目"
 msgstr "이미지 {0}"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "짧은 시간 내에 연속으로 게시하여, 이 작품은 '신규 게시물 비공개'로 설정되었습니다. 작품 페이지나 프로필에는 표시되지만, 신규 게시물 목록에는 표시되지 않습니다."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "응원 코인 받기"
@@ -12337,6 +12341,10 @@ msgstr "오늘의 인기 작품"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "캐릭터를 학습시킵니다. 같은 캐릭터를 다양한 표정·포즈·배경으로 그린 이미지를 준비해 주세요."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "30분 이내에 '공개' 작품을 2건 이상 게시하는 경우, 3번째 게시물부터는 자동으로 '신규 게시물 비공개'(신규 게시물 목록에는 나타나지 않으며, 작품 페이지나 프로필에는 표시됨)로 처리됩니다."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx

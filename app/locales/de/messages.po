@@ -1686,6 +1686,10 @@ msgstr "Teste den Lite-Tarif heute kostenlos — keine Karte erforderlich."
 msgid "{0}枚目"
 msgstr "Bild {0}"
 
+#: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
+msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
+msgstr "Da du kurz hintereinander gepostet hast, wurde dieses Werk als „Neuheit ausgeblendet“ veröffentlicht. Es erscheint auf deiner Werk-Seite und in deinem Profil, jedoch nicht in der Liste der neuen Beiträge."
+
 #: app/lib/achievements/achievement-ui.ts
 msgid "推しコインを受け取る"
 msgstr "Unterstützungs-Münzen erhalten"
@@ -12337,6 +12341,10 @@ msgstr "Beliebte Werke von heute"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "キャラクターを覚えさせます。同じキャラをいろいろな表情・ポーズ・背景で描いた画像をそろえてください"
 msgstr "Trainiere einen Charakter. Bereite Bilder desselben Charakters mit verschiedenen Ausdrücken, Posen und Hintergründen vor."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
+msgid "前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。"
+msgstr "Wenn du innerhalb von 30 Minuten zwei oder mehr öffentliche Werke veröffentlichst, werden nachfolgende Werke automatisch als „Neuheit ausgeblendet“ gesetzt (sie erscheinen nicht in der Liste der neuen Beiträge, sind aber auf deiner Werk-Seite und in deinem Profil sichtbar)."
 
 #: app/components/achievements/achievement-share-dialog.tsx
 #: app/components/pose-library/pose-library-parts.tsx
