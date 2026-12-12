@@ -11142,6 +11142,10 @@ msgstr "Filtered"
 msgid "このリアクションは使えません"
 msgstr "This reaction is not available"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "Daily ranking type"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "Aggregating prompts of popular works by character, tag, and model"
@@ -34182,6 +34186,10 @@ msgstr "Sound: on"
 msgid "前後に曲げる"
 msgstr "Bend forward/backward"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "Exclude theme entries"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Warm colors, for sunsets or lights"
@@ -35478,6 +35486,10 @@ msgstr "Something went wrong. Please try again later"
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "You get {0} coins ({1} images) every day. Unused daily coins don't carry over"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "Daily ranking without works entered in that day's theme"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42181,6 +42193,7 @@ msgstr "Enter details, reference images and confirm coins on one screen. Buy coi
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "All works"
 

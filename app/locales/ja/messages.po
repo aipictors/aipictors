@@ -11135,6 +11135,10 @@ msgstr "絞り込み中"
 msgid "このリアクションは使えません"
 msgstr "このリアクションは使えません"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "日間ランキングの集計"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
@@ -34175,6 +34179,10 @@ msgstr "音: オン"
 msgid "前後に曲げる"
 msgstr "前後に曲げる"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "お題の作品を除く"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "夕焼けや灯りの、あたたかい色に"
@@ -35471,6 +35479,10 @@ msgstr "うまくいきませんでした。時間をおいてお試しくださ
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "その日のお題に参加した作品を除いた日間ランキングです"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42174,6 +42186,7 @@ msgstr "依頼の内容・参考画像・コインの確認は 1 画面で。コ
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "すべての作品"
 

@@ -6,6 +6,10 @@ import type {
 import { redirect } from "@remix-run/cloudflare"
 import { useLoaderData, useParams, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
+import {
+  DailyNoThemeToggle,
+  isDailyNoThemeUrl,
+} from "~/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle"
 import { config, META } from "~/config"
 import { ParamsError } from "~/errors/params-error"
 import { loaderClient } from "~/lib/loader-client"
@@ -65,6 +69,9 @@ export async function loader(props: LoaderFunctionArgs) {
         month: month,
         day: day,
         isSensitive: true,
+        ...(isDailyNoThemeUrl(props.request.url)
+          ? { type: "DAILY_NO_THEME" as const }
+          : {}),
       },
     },
   })
@@ -139,6 +146,7 @@ export default function SensitiveAwardsPage() {
           defaultPathnamePrefix="/r/rankings"
           aiPathnamePrefix="/r/ai-rankings"
         />
+      {rankingType !== "users" && <DailyNoThemeToggle />}
       {rankingType === "users" ? (
         <RankingSensitiveUserList
           year={year}
@@ -154,6 +162,7 @@ export default function SensitiveAwardsPage() {
           day={day}
           awards={data.workAwards}
           weekIndex={null}
+          isDailyNoTheme={searchParams.get("daily") === "no-theme"}
         />
       )}
       </div>

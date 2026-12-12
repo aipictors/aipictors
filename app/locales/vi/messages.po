@@ -11136,6 +11136,10 @@ msgstr "Đang lọc"
 msgid "このリアクションは使えません"
 msgstr "Không thể dùng cảm xúc này"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "Loại bảng xếp hạng ngày"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "Tổng hợp prompt của các tác phẩm phổ biến theo nhân vật, thẻ và mô hình"
@@ -34176,6 +34180,10 @@ msgstr "Âm thanh: bật"
 msgid "前後に曲げる"
 msgstr "Uốn cong về phía trước/sau"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "Bỏ tác phẩm theo chủ đề"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Tông ấm cho cảnh hoàng hôn hoặc ánh đèn"
@@ -35472,6 +35480,10 @@ msgstr "Đã xảy ra lỗi. Vui lòng thử lại sau"
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "Bạn sẽ nhận {0} xu (tương đương {1} ảnh) mỗi ngày. Số xu chưa dùng sẽ không được cộng dồn sang ngày hôm sau"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "Bảng xếp hạng ngày không gồm tác phẩm tham gia chủ đề hôm đó"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42175,6 +42187,7 @@ msgstr "Xác nhận nội dung đặt hàng, ảnh tham khảo và xu trên cùn
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "Tất cả tác phẩm"
 

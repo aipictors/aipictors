@@ -7,6 +7,10 @@ import type {
 import { redirect } from "@remix-run/cloudflare"
 import { useLoaderData, useParams, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
+import {
+  DailyNoThemeToggle,
+  isDailyNoThemeUrl,
+} from "~/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle"
 import { config, META } from "~/config"
 import { loaderClient } from "~/lib/loader-client"
 import { fetchSupportPeriodRanking } from "~/lib/server/support-rankings.server"
@@ -100,6 +104,9 @@ export async function loader(props: LoaderFunctionArgs) {
         year,
         month,
         day,
+        ...(isDailyNoThemeUrl(props.request.url)
+          ? { type: "DAILY_NO_THEME" as const }
+          : {}),
       },
     },
   })
@@ -209,13 +216,16 @@ export default function DayAwards() {
         ) : rankingType === "users" ? (
           <RankingUserList year={data.year} month={data.month} day={data.day} />
         ) : (
-          <RankingWorkList
+          <>
+            <DailyNoThemeToggle />
+            <RankingWorkList
             year={data.year}
             month={data.month}
             day={data.day}
             awards={data.workAwards?.data.workAwards ?? []}
             weekIndex={null}
           />
+          </>
         )}
       </div>
     </>

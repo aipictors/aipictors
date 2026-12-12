@@ -14,6 +14,8 @@ type Props = {
   month: number
   day: number | null
   weekIndex: number | null
+  /** 日間で、お題の作品を除いた集計（DAILY_NO_THEME）を出す */
+  isDailyNoTheme?: boolean
 }
 
 export function RankingSensitiveWorkList(props: Props) {
@@ -32,6 +34,9 @@ export function RankingSensitiveWorkList(props: Props) {
         ...(props.day && { day: props.day }),
         ...(props.weekIndex && { weekIndex: props.weekIndex }),
         isSensitive: true,
+        ...(props.day && props.isDailyNoTheme
+          ? { type: "DAILY_NO_THEME" as const }
+          : {}),
       },
     },
   })

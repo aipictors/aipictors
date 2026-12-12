@@ -11135,6 +11135,10 @@ msgstr "Filtrando"
 msgid "このリアクションは使えません"
 msgstr "Esta reacción no está disponible"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "Tipo de ranking diario"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "Prompts de obras populares agrupados por personaje, etiqueta y modelo"
@@ -34174,6 +34178,10 @@ msgstr "Sonido: activado"
 msgid "前後に曲げる"
 msgstr "Doblar hacia adelante o atrás"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "Excluir obras del tema"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Colores cálidos, para atardeceres o luces"
@@ -35470,6 +35478,10 @@ msgstr "Algo salió mal. Inténtalo más tarde"
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "Recibes {0} monedas ({1} imágenes) cada día. Las monedas diarias no usadas no se acumulan"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "Ranking diario sin las obras del tema del día"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42173,6 +42185,7 @@ msgstr "Escribe los detalles, añade imágenes de referencia y confirma las mone
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "Todas las obras"
 

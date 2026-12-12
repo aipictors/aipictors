@@ -11136,6 +11136,10 @@ msgstr "Filtrerat"
 msgid "このリアクションは使えません"
 msgstr "Den här reaktionen är inte tillgänglig"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "Typ av dagsrankning"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "Sammanställer prompter för populära verk per karaktär, tagg och modell"
@@ -34176,6 +34180,10 @@ msgstr "Ljud: på"
 msgid "前後に曲げる"
 msgstr "Böj framåt/bakåt"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "Utan temabidrag"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "Varma färger, för solnedgångar eller belysning"
@@ -35472,6 +35480,10 @@ msgstr "Något gick fel. Försök igen senare"
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "Du får {0} mynt ({1} bilder) varje dag. Oanvända mynt sparas inte till nästa dag"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "Dagsrankning utan verk som deltar i dagens tema"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42175,6 +42187,7 @@ msgstr "Ange detaljer, referensbilder och bekräfta mynt på samma skärm. Köp 
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "Alla verk"
 

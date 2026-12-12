@@ -11135,6 +11135,10 @@ msgstr "फ़िल्टर किया गया"
 msgid "このリアクションは使えません"
 msgstr "यह रिएक्शन उपलब्ध नहीं है"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "दैनिक रैंकिंग का प्रकार"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "कैरेक्टर, टैग और मॉडल के आधार पर लोकप्रिय कृतियों के प्रॉम्प्ट का संग्रह"
@@ -34174,6 +34178,10 @@ msgstr "साउंड: चालू"
 msgid "前後に曲げる"
 msgstr "आगे या पीछे मोड़ें"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "थीम वाली कृतियाँ हटाएँ"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "सूर्यास्त या लाइट्स के लिए, वॉर्म कलर्स"
@@ -35470,6 +35478,10 @@ msgstr "कुछ गड़बड़ हो गई। कृपया थोड�
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "आपको हर दिन {0} कॉइन ({1} इमेज) मिलते हैं। इस्तेमाल न किए गए दैनिक कॉइन अगले दिन नहीं जुड़ते"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "उस दिन की थीम में भाग लेने वाली कृतियों के बिना दैनिक रैंकिंग"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42173,6 +42185,7 @@ msgstr "एक ही स्क्रीन पर विवरण, रेफ़
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "सभी कृतियाँ"
 

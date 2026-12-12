@@ -11135,6 +11135,10 @@ msgstr "필터 적용 중"
 msgid "このリアクションは使えません"
 msgstr "이 리액션은 사용할 수 없어요"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "日間ランキングの集計"
+msgstr "일간 랭킹 종류"
+
 #: app/components/guides/guide-article-view.tsx
 msgid "キャラクター・タグ・モデルごとに、人気作品の呪文を集計"
 msgstr "캐릭터, 태그, 모델별 인기 작품의 프롬프트 집계"
@@ -34174,6 +34178,10 @@ msgstr "소리: 켜짐"
 msgid "前後に曲げる"
 msgstr "앞뒤로 굽히기"
 
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "お題の作品を除く"
+msgstr "주제 작품 제외"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "夕焼けや灯りの、あたたかい色に"
 msgstr "노을이나 조명처럼 따뜻한 색으로 만들어요."
@@ -35470,6 +35478,10 @@ msgstr "문제가 발생했어요. 잠시 후 다시 시도해 주세요"
 #: app/components/plus-member-notice.tsx
 msgid "毎日 {0} コイン（{1}枚分）が届きます。使わなかった分は翌日に持ち越せません"
 msgstr "매일 {0}코인({1}장 분량)이 지급돼요. 사용하지 않은 일일 코인은 이월되지 않아요"
+
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
+msgid "その日のお題に参加した作品を除いた日間ランキングです"
+msgstr "그날의 주제에 참여한 작품을 제외한 일간 랭킹입니다"
 
 #: app/components/work/work-promotion.tsx
 msgid "作品の画像"
@@ -42173,6 +42185,7 @@ msgstr "의뢰 내용, 참고 이미지, 코인 확인을 한 화면에서. 코�
 #: app/components/home-footer.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
+#: app/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle.tsx
 msgid "すべての作品"
 msgstr "모든 작품"
 
