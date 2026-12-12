@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { ShoppingBagIcon } from "lucide-react"
-import { toMarketUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
 
 /**
- * マーケット（market.aipictors.com）への入口のバナー。ホームの右カラムの広告枠に出す
+ * マーケット（market.aipictors.com）への入口のバナー。ホームの右カラムの広告枠に出す。
+ * www の /market を通して、ログインしていればマーケットでもログインした状態で開く
  */
 export function MarketPromoBanner(props: {
   className?: string
@@ -14,7 +14,7 @@ export function MarketPromoBanner(props: {
   const { t } = useLingui()
   return (
     <a
-      href={toMarketUrl("/")}
+      href="/market"
       className={cn(
         "group relative block overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 via-sky-500 to-emerald-400 p-4 text-white shadow-sm",
         props.className,

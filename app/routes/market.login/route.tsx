@@ -17,7 +17,7 @@ const toSafePath = (value: string | null) =>
   value && /^\/(?!\/)/.test(value) ? value : "/"
 
 /**
- * マーケット（market.aipictors.com）へログインを引き継ぐ（www の画面）。
+ * マーケット（market.aipictors.com）へログインを引き継ぐ（www の画面）。/market（www）もここへ来る。
  * 未ログインならログイン画面へ回し、戻ってきたらトークンを作ってマーケットの /auth/handoff へフラグメントで渡す
  */
 export default function MarketLoginPage() {
@@ -25,6 +25,8 @@ export default function MarketLoginPage() {
   const auth = useContext(AuthContext)
   const [searchParams] = useSearchParams()
   const to = toSafePath(searchParams.get("to"))
+  // optional=1: ログインしていなければ、ログイン画面へ回さずそのままマーケットへ（サイドメニューなどの入口）
+  const optional = searchParams.get("optional") === "1"
   const [failed, setFailed] = useState(false)
   const [createToken] = useMutation(createLoginHandoffTokenMutation)
   const started = useRef(false)
@@ -32,6 +34,10 @@ export default function MarketLoginPage() {
   useEffect(() => {
     if (auth.isLoading || started.current) return
     started.current = true
+    if (auth.isNotLoggedIn && optional) {
+      window.location.replace(toMarketUrl(to))
+      return
+    }
     if (auth.isNotLoggedIn) {
       const next = `/market/login?to=${encodeURIComponent(to)}`
       window.location.replace(`/login?next=${encodeURIComponent(next)}`)
@@ -47,7 +53,7 @@ export default function MarketLoginPage() {
         )
       })
       .catch(() => setFailed(true))
-  }, [auth.isLoading, auth.isNotLoggedIn, createToken, to])
+  }, [auth.isLoading, auth.isNotLoggedIn, createToken, to, optional])
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-3 p-6 text-center">

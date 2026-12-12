@@ -204,25 +204,70 @@ export const marketPost = async <T>(
   )
 }
 
-/** 商品のファイルを 1 つ送る（そのまま R2 へ） */
+/** 販売できるファイルの形式（aipictors-api の MARKET_FILE_TYPES と同じ） */
+const MARKET_FILE_TYPES_BY_EXT: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  gif: "image/gif",
+  zip: "application/zip",
+  pdf: "application/pdf",
+  mp4: "video/mp4",
+  webm: "video/webm",
+}
+
+export const MARKET_FILE_MAX_BYTES = 95 * 1024 * 1024
+
+/**
+ * 送るときの形式。ブラウザによって ZIP などが空や octet-stream になるので、拡張子から決める。売れない形式は null
+ */
+export const toMarketFileType = (file: File): string | null => {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? ""
+  const byExt = MARKET_FILE_TYPES_BY_EXT[ext]
+  const type = file.type.toLowerCase()
+  if (Object.values(MARKET_FILE_TYPES_BY_EXT).includes(type)) return type
+  if (type === "application/x-zip-compressed") return "application/zip"
+  return byExt ?? null
+}
+
+/** 商品のファイルを 1 つ送る（そのまま R2 へ）。onProgress は 0〜1 */
 export const uploadMarketFile = async (
   productId: string,
   file: File,
+  onProgress?: (ratio: number) => void,
 ): Promise<{ files: MarketFile[] }> => {
-  const headers = await getViewerRequestHeaders()
-  return parse(
-    await fetch(
+  const type = toMarketFileType(file)
+  if (!type) throw new MarketApiError("INVALID_FILE_TYPE", 400)
+  if (file.size > MARKET_FILE_MAX_BYTES) {
+    throw new MarketApiError("FILE_TOO_LARGE", 413)
+  }
+  const headers = (await getViewerRequestHeaders()) as Record<string, string>
+  // fetch は送信の進みが分からないので XMLHttpRequest で送る
+  const response = await new Promise<Response>((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open(
+      "PUT",
       `/api/market/upload?productId=${encodeURIComponent(productId)}&name=${encodeURIComponent(file.name)}`,
-      {
-        method: "PUT",
-        headers: {
-          ...headers,
-          "content-type": file.type || "application/octet-stream",
-        },
-        body: file,
-      },
-    ),
-  )
+    )
+    for (const [key, value] of Object.entries(headers)) {
+      xhr.setRequestHeader(key, value)
+    }
+    xhr.setRequestHeader("content-type", type)
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(event.loaded / event.total)
+    }
+    xhr.onload = () =>
+      resolve(
+        new Response(xhr.responseText, {
+          status: xhr.status,
+          headers: { "content-type": "application/json" },
+        }),
+      )
+    xhr.onerror = () => reject(new MarketApiError("NETWORK_ERROR", 0))
+    xhr.send(file)
+  })
+  return parse(response)
 }
 
 /** 買ったファイルを保存する（ログインのトークンが要るので、fetch してから保存する） */
@@ -327,6 +372,7 @@ export const marketErrorMessage = (error: unknown, i18n: I18n) => {
     UNDER_18: msg`18歳未満の方は換金できません`,
     MANUAL_PAYOUT_DISABLED: msg`いまは振込の申請を受け付けていません`,
     DISABLED: msg`マーケットはいま停止中です`,
+    NETWORK_ERROR: msg`通信が切れました。電波のよい所でもう一度お試しください`,
     Unauthorized: msg`ログインしてください`,
   }
   const message =

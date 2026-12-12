@@ -90,7 +90,7 @@ export default function MarketSellerPage() {
           {user && (
             <a
               href={toWwwUrl(`/users/${encodeURIComponent(user.login)}`)}
-              className="text-primary text-sm hover:underline"
+              className="inline-flex min-h-6 items-center text-primary text-sm hover:underline"
             >
               {t`Aipictors のプロフィールを見る`}
             </a>

@@ -12,6 +12,7 @@ import { useContext, useState } from "react"
 import { UserAchievementShowcase } from "~/components/achievements/user-achievement-showcase"
 import { AutoTranslationToggle } from "~/components/auto-translated-text"
 import { FollowButton } from "~/components/button/follow-button"
+import { UserMarketStrip } from "~/components/market/user-market-strip"
 import { OfficialBadge } from "~/components/official-badge"
 import { UserNameReading } from "~/components/user-name-reading"
 import { OmissionNumber } from "~/components/omission-number"
@@ -291,6 +292,11 @@ export function UserProfileNameIcon(props: Props) {
           {sensitiveLinks.length > 0 && (
             <UserProfileSensitiveLinks links={sensitiveLinks} />
           )}
+          <UserMarketStrip
+            userId={user.id}
+            isMyPage={isMyPage}
+            isSensitive={props.mode === "r18"}
+          />
         </div>
 
         <div className="flex shrink-0 flex-col gap-3 md:items-end">

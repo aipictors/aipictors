@@ -18,6 +18,7 @@ import {
   ImageIcon,
   LibraryIcon,
   MessageSquareTextIcon,
+  ShoppingBagIcon,
   ThumbsUpIcon,
 } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
@@ -76,6 +77,12 @@ const NAV_ITEMS: NavItem[] = [
     to: "/requests/manage",
     label: msg`リクエスト`,
     icon: HandCoinsIcon,
+  },
+  // マーケットの出品・売上（market.aipictors.com。/market がログインを引き継いで開く）
+  {
+    to: "/market?to=/dashboard",
+    label: msg`マーケットの出品・売上`,
+    icon: ShoppingBagIcon,
   },
   {
     to: "/settings/creator-rewards",

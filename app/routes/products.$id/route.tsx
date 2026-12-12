@@ -324,13 +324,42 @@ export default function MarketProductPage() {
 
   const buyButton = () => {
     if (detail.isOwner) {
+      const shareUrl = `https://market.aipictors.com/products/${product.id}`
+      const shareText = t`「${product.title}」を Aipictors マーケットで販売中です`
       return (
-        <Button asChild className="h-12 w-full font-bold">
-          <Link to={`/sell/${product.id}`}>
-            <PencilIcon className="mr-1 size-4" />
-            {t`商品を編集する`}
-          </Link>
-        </Button>
+        <div className="space-y-2">
+          <Button asChild className="h-12 w-full font-bold">
+            <Link to={`/sell/${product.id}`}>
+              <PencilIcon className="mr-1 size-4" />
+              {t`商品を編集する`}
+            </Link>
+          </Button>
+          {product.status === "ACTIVE" && (
+            <div className="grid grid-cols-2 gap-2">
+              <Button asChild variant="outline" className="h-10">
+                <a
+                  href={`https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}&hashtags=Aipictors`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t`X でシェア`}
+                </a>
+              </Button>
+              <Button
+                variant="outline"
+                className="h-10"
+                onClick={() => {
+                  navigator.clipboard
+                    .writeText(shareUrl)
+                    .then(() => toast.success(t`URL をコピーしました`))
+                    .catch(() => {})
+                }}
+              >
+                {t`URL をコピー`}
+              </Button>
+            </div>
+          )}
+        </div>
       )
     }
     if (detail.purchased) {
@@ -384,7 +413,17 @@ export default function MarketProductPage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+          {detail.isOwner && searchParams.get("published") === "1" && (
+            <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-4 lg:col-span-2">
+              <p className="font-bold text-emerald-700 dark:text-emerald-300">
+                {t`販売を始めました！`}
+              </p>
+              <p className="text-muted-foreground text-sm">
+                {t`X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。`}
+              </p>
+            </div>
+          )}
           <div className="min-w-0 space-y-4">
             <ProductGallery images={images} title={product.title} />
             {product.tags.length > 0 && (

@@ -2,13 +2,18 @@ import { useLingui } from "@lingui/react/macro"
 import { Link, useLocation, useNavigate } from "@remix-run/react"
 import { getAuth, signOut } from "firebase/auth"
 import {
+  BanknoteIcon,
   CoinsIcon,
+  GemIcon,
+  HomeIcon,
   LayoutDashboardIcon,
   LogOutIcon,
   PackageIcon,
   PlusIcon,
   SearchIcon,
   ShoppingBagIcon,
+  StoreIcon,
+  UserIcon,
 } from "lucide-react"
 import { useContext, useState } from "react"
 import { MarketAgeGate } from "~/components/market/market-age-gate"
@@ -180,10 +185,52 @@ function MarketHeader() {
                     <PackageIcon className="mr-2 size-4" />
                     {t`出品する`}
                   </DropdownMenuItem>
+                  {auth.userId && (
+                    <DropdownMenuItem
+                      onSelect={() => navigate(`/sellers/${auth.userId}`)}
+                    >
+                      <StoreIcon className="mr-2 size-4" />
+                      {t`自分のショップ`}
+                    </DropdownMenuItem>
+                  )}
                   <DropdownMenuItem asChild>
                     <a href={toWwwUrl("/settings/points")}>
                       <CoinsIcon className="mr-2 size-4" />
-                      {t`コインを購入（Aipictors）`}
+                      {t`コインを購入`}
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <p className="px-2 pt-1 pb-0.5 font-bold text-[11px] text-muted-foreground">
+                    Aipictors
+                  </p>
+                  <DropdownMenuItem asChild>
+                    <a href={toWwwUrl("/my")}>
+                      <HomeIcon className="mr-2 size-4" />
+                      {t`マイページ`}
+                    </a>
+                  </DropdownMenuItem>
+                  {auth.login && (
+                    <DropdownMenuItem asChild>
+                      <a
+                        href={toWwwUrl(
+                          `/users/${encodeURIComponent(auth.login)}`,
+                        )}
+                      >
+                        <UserIcon className="mr-2 size-4" />
+                        {t`プロフィール`}
+                      </a>
+                    </DropdownMenuItem>
+                  )}
+                  <DropdownMenuItem asChild>
+                    <a href={toWwwUrl("/settings/creator-rewards")}>
+                      <BanknoteIcon className="mr-2 size-4" />
+                      {t`クリエイター報酬（換金）`}
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <a href={toWwwUrl("/plus")}>
+                      <GemIcon className="mr-2 size-4" />
+                      {t`Aipictors+ プラン`}
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

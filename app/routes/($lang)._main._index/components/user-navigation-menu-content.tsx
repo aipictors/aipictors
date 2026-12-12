@@ -14,6 +14,7 @@ import {
   MessageCircleIcon,
   MoonIcon,
   SettingsIcon,
+  ShoppingBagIcon,
   SquareKanbanIcon,
   SunIcon,
   UserCircleIcon,
@@ -369,6 +370,11 @@ function UserNavigationMenuContent(props: Props) {
           href="/requests/manage"
           icon={<HandCoinsIcon className={userNavigationStyles.menuIcon} />}
           label={t`リクエスト`}
+        />
+        <MenuItemLink
+          href="/market"
+          icon={<ShoppingBagIcon className={userNavigationStyles.menuIcon} />}
+          label={t`マーケット（出品・購入）`}
         />
         <MenuItemLink
           href="/settings/creator-rewards"

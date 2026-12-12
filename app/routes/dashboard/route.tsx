@@ -47,9 +47,23 @@ function ProductsTab(props: { sales: MarketSales }) {
   }
   if (props.sales.products.length === 0) {
     return (
-      <div className="py-12 text-center">
-        <p className="text-muted-foreground">{t`まだ出品していません`}</p>
-        <Button asChild className="mt-4">
+      <div className="mx-auto max-w-lg space-y-4 py-10 text-center">
+        <p className="font-bold text-lg">{t`はじめての出品`}</p>
+        <ol className="space-y-2 text-left text-sm">
+          <li className="rounded-lg bg-muted/60 p-3">
+            <span className="font-bold">1.</span>{" "}
+            {t`表紙・サンプル画像とタイトルを決める（Aipictors に投稿した作品からも作れます）`}
+          </li>
+          <li className="rounded-lg bg-muted/60 p-3">
+            <span className="font-bold">2.</span>{" "}
+            {t`価格（10コイン〜）と年齢区分を選ぶ`}
+          </li>
+          <li className="rounded-lg bg-muted/60 p-3">
+            <span className="font-bold">3.</span>{" "}
+            {t`販売するファイル（画像・ZIP・PDF・動画）を入れて販売開始`}
+          </li>
+        </ol>
+        <Button asChild size="lg" className="font-bold">
           <Link to="/sell">{t`出品する`}</Link>
         </Button>
       </div>

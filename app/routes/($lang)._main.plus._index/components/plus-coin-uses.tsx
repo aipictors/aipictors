@@ -8,6 +8,7 @@ import {
   HandHeartIcon,
   type LucideIcon,
   MegaphoneIcon,
+  ShoppingBagIcon,
   SparklesIcon,
   WalletIcon,
 } from "lucide-react"
@@ -156,6 +157,16 @@ export function PlusCoinUses() {
       link: tl`リクエストを見る`,
     },
     {
+      id: "market",
+      icon: ShoppingBagIcon,
+      tone: "text-indigo-500 bg-indigo-500/10",
+      title: tl`マーケットで買う・売る`,
+      body: tl`クリエイターの画像集・マンガ・壁紙などをプレミアムコインで購入できます。自分の作品を出品すれば、売上は換金できます（全年齢はクリエイター報酬、R-18 は銀行振込）。`,
+      coins: "premium",
+      to: "/market",
+      link: tl`マーケットを見る`,
+    },
+    {
       id: "rewards",
       icon: WalletIcon,
       tone: "text-teal-600 bg-teal-500/10",
@@ -178,7 +189,7 @@ export function PlusCoinUses() {
           {tl`コインの使い道は、生成だけじゃない`}
         </h2>
         <p className="text-muted-foreground text-sm">
-          {tl`プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。`}
+          {tl`プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。プレミアムコインはマーケットの作品の購入にも。`}
         </p>
       </div>
 
@@ -196,7 +207,9 @@ export function PlusCoinUses() {
             key={use.id}
             className={cn(
               "flex flex-col gap-2 rounded-2xl border bg-card p-4",
-              // 7 つ目（受け取る側の使い道）は横いっぱいにして、一覧の終わりをそろえる
+              // 終わりの 2 つ（マーケット・受け取る側の使い道）は横いっぱいにして、一覧の終わりをそろえる
+              use.id === "market" &&
+                "bg-gradient-to-r from-indigo-500/10 to-transparent sm:col-span-2 lg:col-span-3",
               use.id === "rewards" &&
                 "bg-gradient-to-r from-teal-500/10 to-transparent sm:col-span-2 lg:col-span-3",
             )}

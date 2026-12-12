@@ -24,6 +24,7 @@ import {
   RocketIcon,
   SearchIcon,
   Shield,
+  ShoppingBagIcon,
   SparklesIcon,
   StampIcon,
   StarIcon,
@@ -219,6 +220,15 @@ export function getHomeNavigationSections(
           href: "/new/image",
           label: msg({ message: "作品を投稿", context: "Post" }),
           icon: ImagePlusIcon,
+        },
+        // マーケット（market.aipictors.com）。作品を販売する・買う入口（/market がログインを引き継いで開く）
+        {
+          key: "market",
+          href: "/market",
+          label: msg`マーケット`,
+          icon: ShoppingBagIcon,
+          badge: msg({ message: "NEW", context: "New feature badge" }),
+          growthEvent: "nav_market_click",
         },
         // リクエストの入口が右上のメニューとマイページにしかなく、プランを探す人がたどり着けなかった
         {

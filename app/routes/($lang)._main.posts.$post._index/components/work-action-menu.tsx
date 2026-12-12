@@ -14,7 +14,9 @@ import {
   MoreHorizontal,
   SendIcon,
   ShieldAlert,
+  ShoppingBagIcon,
 } from "lucide-react"
+import { Link } from "~/lib/app/locale-router"
 import { useContext, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
 import { toast } from "sonner"
@@ -171,6 +173,21 @@ export function WorkActionMenu(props: Props) {
                   {t`通知を送信`}
                 </Button>
               </div>
+            )}
+            {/* 自分の作品: この作品の画像・タイトル・タグを入れた状態でマーケットの出品を始める */}
+            {props.isEnabledDelete && (
+              <Button
+                asChild
+                className="flex items-center gap-2"
+                variant="outline"
+              >
+                <Link
+                  to={`/market?to=${encodeURIComponent(`/sell?fromWork=${props.postId}`)}`}
+                >
+                  <ShoppingBagIcon className="size-4" />
+                  {t`マーケットで販売する`}
+                </Link>
+              </Button>
             )}
             {props.isEnabledDelete && (
               <DeleteWorkConfirmDialog postId={props.postId} />
