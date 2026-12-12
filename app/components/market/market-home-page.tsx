@@ -46,23 +46,25 @@ function MarketHeroBanners() {
       className: "from-emerald-400 to-teal-600",
     },
   ]
+  // スマホでは横に送る 1 行にして、商品の一覧が最初の画面に入るようにする
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="-mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
       {items.map((item) => {
+        const className = `flex h-20 w-[78%] shrink-0 snap-start flex-col justify-end rounded-xl bg-gradient-to-br p-3.5 text-white shadow-sm transition-transform hover:scale-[1.01] sm:h-28 sm:w-auto sm:p-4 ${item.className}`
         const inner = (
-          <div
-            className={`flex h-28 flex-col justify-end rounded-xl bg-gradient-to-br p-4 text-white shadow-sm transition-transform hover:scale-[1.01] ${item.className}`}
-          >
-            <p className="font-bold text-base leading-tight">{item.title}</p>
+          <>
+            <p className="font-bold text-sm leading-tight sm:text-base">
+              {item.title}
+            </p>
             <p className="mt-1 text-white/90 text-xs">{item.text}</p>
-          </div>
+          </>
         )
         return item.to.startsWith("http") ? (
-          <a key={item.title} href={item.to}>
+          <a key={item.title} href={item.to} className={className}>
             {inner}
           </a>
         ) : (
-          <Link key={item.title} to={item.to}>
+          <Link key={item.title} to={item.to} className={className}>
             {inner}
           </Link>
         )
