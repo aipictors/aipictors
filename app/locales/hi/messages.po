@@ -45,6 +45,7 @@ msgstr "स्कूल"
 msgid "ミュート解除"
 msgstr "अनम्यूट करें"
 
+#: app/components/market/market-layout.tsx
 #: app/lib/legal-pages.ts
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "クリエイター報酬規約"
@@ -97,6 +98,10 @@ msgstr "कैरेक्टर जोड़ें"
 msgid "募集の一覧に戻る"
 msgstr "ओपन कमीशन पर वापस जाएँ"
 
+#: app/lib/market/market-api.ts
+msgid "いまは振込の申請を受け付けていません"
+msgstr "वर्तमान में ट्रांसफर आवेदन स्वीकार नहीं किए जा रहे हैं"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "機能の使い方について"
 msgstr "फ़ीचर्स इस्तेमाल करने का तरीका"
@@ -110,6 +115,7 @@ msgstr "#{0} के क्रिएटर"
 msgid "人前で開くときに"
 msgstr "अन्य लोगों के सामने उपयोग के लिए"
 
+#: app/components/market/market-product-editor.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -173,6 +179,10 @@ msgstr "ट्रेंडिंग टैग"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "表示する優先度（全体の数字で均等割りして確率を算出、高いほど確率が高くなる）"
 msgstr "डिस्प्ले प्राथमिकता (अधिक संख्या से संभावना बढ़ती है)"
+
+#: app/components/market/market-product-editor.tsx
+msgid "価格（コイン）"
+msgstr "कीमत (कॉइन)"
 
 #: app/lib/legal-pages.ts
 msgid "参加できるのは 18 歳以上で、日本国内の銀行口座を持ち、Stripe で本人確認と口座登録をした方です。"
@@ -253,6 +263,10 @@ msgstr "वापस ले लिया गया। आपके कॉइन 
 #: app/utils/leave-survey.ts
 msgid "AI イラストへの興味が薄れた"
 msgstr "मेरी AI आर्ट में दिलचस्पी खत्म हो गई"
+
+#: app/routes/dashboard/route.tsx
+msgid "クリエイター報酬の設定・明細"
+msgstr "क्रिएटर रिवॉर्ड सेटिंग्स और विवरण"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "奇跡の一枚"
@@ -447,6 +461,10 @@ msgstr "अंतरिक्ष"
 msgid "このページには作品がありません"
 msgstr "इस पेज पर कोई कृति नहीं है"
 
+#: app/lib/market/market-api.ts
+msgid "販売するファイルを1つ以上アップロードしてください"
+msgstr "कृपया बेचने के लिए कम से कम एक फ़ाइल अपलोड करें"
+
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 msgid "まとめてフォロー"
 msgstr "सभी को फ़ॉलो करें"
@@ -588,6 +606,10 @@ msgstr "शीर्षक और विवरण से खोजें ({0} �
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）ガイド"
 msgstr "आयु वर्गीकरण (सभी उम्र, R-15, R-18, R-18G) गाइड"
 
+#: app/lib/market/market-api.ts
+msgid "1商品のファイルは合計 4GB までです"
+msgstr "प्रति प्रोडक्ट फ़ाइल का कुल आकार 4GB तक सीमित है"
+
 #. placeholder {0}: dailyGrant[1]
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "毎日のコイン（{0}）"
@@ -691,6 +713,10 @@ msgstr "अगले दिन की थीम"
 #: app/components/guides/guide-article-view.tsx
 msgid "更新日 <0>{0}</0>"
 msgstr "अपडेट किया गया <0>{0}</0>"
+
+#: app/routes/dashboard/route.tsx
+msgid "申請できる額"
+msgstr "आवेदन के लिए पात्र राशि"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "ドロップしてこの人形のキャラに"
@@ -1248,6 +1274,7 @@ msgctxt "meta"
 msgid "You can configure your login settings"
 msgstr "अपनी लॉग इन सेटिंग्स मैनेज करें"
 
+#: app/lib/market/market-api.ts
 #: app/lib/requests-api.ts
 msgid "壁紙"
 msgstr "वॉलपेपर"
@@ -1331,6 +1358,7 @@ msgid "画像をコピー"
 msgstr "इमेज कॉपी करें"
 
 #: app/components/achievements/achievement-watcher.tsx
+#: app/routes/products.$id/route.tsx
 msgid "シェア"
 msgstr "शेयर करें"
 
@@ -1346,6 +1374,10 @@ msgstr "पेमेंट कार्ड बदलें"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "プロフィール画像を変更"
 msgstr "प्रोफ़ाइल इमेज बदलें"
+
+#: app/lib/market/market-api.ts
+msgid "表紙の画像を選んでください"
+msgstr "कृपया कवर इमेज चुनें"
 
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
 msgid "パスワードを変更しました"
@@ -1897,6 +1929,10 @@ msgstr "कुछ फ़ाइलें अपलोड नहीं की ज�
 #: app/routes/($lang)._main.rankings._index/components/featured-rankings-showcase.tsx
 msgid "AIランキング {rank}位"
 msgstr "AI रैंकिंग #{rank}"
+
+#: app/lib/market/market-api.ts
+msgid "R-18 の商品を出品するには、18歳以上であることの確認が必要です"
+msgstr "R-18 प्रोडक्ट बेचने के लिए आयु सत्यापन (18+) आवश्यक है"
 
 #: app/components/guides/guide-features.tsx
 msgid "お題・ランキング・イベントで作品を見てもらう"
@@ -3004,6 +3040,10 @@ msgstr "इस टैग वाली कृतियाँ प्रविष�
 msgid "できた作品をみんなに見てほしい！"
 msgstr "मैं चाहती हूँ कि सब मेरी बनाई कृति देखें!"
 
+#: app/lib/market/market-api.ts
+msgid "1ファイル 95MB までです"
+msgstr "प्रत्येक फ़ाइल 95MB तक सीमित है"
+
 #: app/lib/generation-sampler.ts
 msgid "やわらかく細かい。少し時間がかかる"
 msgstr "सॉफ़्ट और विस्तृत। थोड़ा धीमा"
@@ -3068,6 +3108,10 @@ msgstr "10 URL तक जैसे FANZA, Fantia, FANBOX, DLsite या Ci-en।
 #: app/components/genre-works/genre-works-config.ts
 msgid "人ならざるものたち"
 msgstr "अनोखे जीव"
+
+#: app/components/market/market-seller-onboarding.tsx
+msgid "同意して出品をはじめる"
+msgstr "सहमति दें और बेचना शुरू करें"
 
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -3206,6 +3250,7 @@ msgstr "पास खत्म होने की तारीख"
 #: app/routes/($lang).settings.profile/components/frame-rarity-filter.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/items/route.tsx
 #: app/utils/user-avatar-frame.ts
 msgid "すべて"
 msgstr "सभी"
@@ -3596,6 +3641,7 @@ msgstr "कंपोज़िशन रद्द करें"
 #~ msgid "入力済み"
 #~ msgstr "भरा हुआ"
 
+#: app/components/market/market-age-gate.tsx
 #: app/components/requests/request-showcase.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -3826,6 +3872,7 @@ msgstr "गार्टर बेल्ट"
 msgid "新しいログインパスワード"
 msgstr "नया लॉग इन पासवर्ड"
 
+#: app/lib/market/market-api.ts
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "プレミアムコインが足りません"
@@ -3839,6 +3886,10 @@ msgstr "प्रबंधन को सूचित करने में व�
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "💬 チャットをひらく"
 msgstr "💬 चैट खोलें"
+
+#: app/routes/products.$id/route.tsx
+msgid "この商品は18歳以上の方向けです。"
+msgstr "यह प्रोडक्ट 18 वर्ष और उससे अधिक आयु के यूज़र्स के लिए है।"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "選んだ {tagCount} 個のタグの新しい作品"
@@ -3967,6 +4018,10 @@ msgstr "रंग बदलें"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステータスを消す"
 msgstr "स्टेटस हटाएँ"
+
+#: app/components/market/market-product-editor.tsx
+msgid "内容・枚数・画像サイズ・使ったモデルなど"
+msgstr "सामग्री, गिनती, इमेज साइज़, इस्तेमाल किए गए मॉडल, आदि"
 
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "全年齢作品のいいねを匿名にする"
@@ -4185,6 +4240,10 @@ msgstr "जनरेशन की जानकारी कॉपी करे�
 msgid "ふつうの生成"
 msgstr "सामान्य जनरेशन"
 
+#: app/routes/dashboard/route.tsx
+msgid "郵便番号"
+msgstr "पिन कोड"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "詳しく（関節・向き・大きさ・生成への反映方法）"
 msgstr "डिटेल्स (जॉइंट्स, ओरिएंटेशन, साइज़, और जनरेशन में कैसे लागू करें)"
@@ -4233,6 +4292,7 @@ msgstr "3D और फ़ोटो-जैसी AI इमेज"
 msgid "評価タイプ"
 msgstr "रेटिंग का प्रकार"
 
+#: app/lib/market/market-api.ts
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
@@ -4414,6 +4474,10 @@ msgstr "व्यस्त"
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
 msgid "2枚目から2割引"
 msgstr "दूसरी इमेज से 20% की छूट"
+
+#: app/components/market/market-home-page.tsx
+msgid "売上は換金できる"
+msgstr "बिक्री को कैश आउट किया जा सकता है"
 
 #. placeholder {0}: toMoneyNumberText(Math.round(spec.yearlyPrice / 12))
 #. placeholder {1}: toMoneyNumberText(spec.yearlyPrice)
@@ -4603,6 +4667,10 @@ msgstr "हमेशा के लिए उपयोग करें: Lite {TRI
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ライト（月額{liteLocalPrice}）に変えるのはいかがですか？"
 msgstr "क्या आप लाइट (मासिक {liteLocalPrice}) में बदलना चाहेंगे?"
+
+#: app/routes/dashboard/route.tsx
+msgid "銀行名"
+msgstr "बैंक का नाम"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "まだ報酬はありません"
@@ -4911,6 +4979,10 @@ msgctxt "Fri"
 msgid "金"
 msgstr "शुक्र"
 
+#: app/components/market/market-promo-banner.tsx
+msgid "マーケットを見る"
+msgstr "मार्केट पर जाएँ"
+
 #: app/utils/leave-survey.ts
 msgid "例: 高画質化を1日20回ほど使うと昼にはなくなる"
 msgstr "उदाहरण: दिन में लगभग 20 बार अपस्केल करने पर दोपहर तक कॉइन खत्म हो जाते हैं"
@@ -4937,6 +5009,10 @@ msgstr "{0} के लिए योगदान रैंकिंग"
 #: app/utils/leave-survey.ts
 msgid "欲しいモデル・画風がなかった"
 msgstr "मुझे जो मॉडल या स्टाइल चाहिए था, वह वहाँ नहीं था"
+
+#: app/components/market/market-seller-onboarding.tsx
+msgid "に同意します"
+msgstr "मैं शर्तों से सहमत हूँ"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "限定実績を見る"
@@ -5630,6 +5706,7 @@ msgstr "इरादा या हिंट लिखें"
 msgid "利用規約により、投稿者は自分が投稿する作品の著作権を保持していることを保証し、第三者の著作権を侵害しないようにする必要があります。作品を紹介するときは、作品ページのURLと投稿者名を添えてください。"
 msgstr "उपयोग की शर्तों के अनुसार, पोस्ट करने वालों को यह गारंटी देनी होगी कि वे अपनी पोस्ट की गई कृतियों के कॉपीराइट रखते हैं और किसी तीसरे पक्ष के कॉपीराइट का उल्लंघन नहीं करते हैं। किसी कृति का परिचय देते समय, कृपया कृति पेज का यूआरएल और क्रिएटर का नाम शामिल करें।"
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).requests.$request/route.tsx
@@ -6230,6 +6307,12 @@ msgstr "पीछे"
 msgid "IPアドレス情報の取得に失敗しました。ネットワーク接続を確認してください。"
 msgstr "IP पते की जानकारी प्राप्त करने में विफल। कृपया अपना नेटवर्क कनेक्शन जांचें।"
 
+#: app/components/market/market-home-page.tsx
+#: app/components/market/market-layout.tsx
+#: app/routes/dashboard/route.tsx
+msgid "出品する"
+msgstr "बेचें"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "できあがったら画像（アニメーション画像・動画も可）を納品してください。依頼者が受け取りを完了すると取引完了です。"
 msgstr "तैयार होने पर इमेज डिलीवर करें। जब अनुरोधकर्ता प्राप्ति की पुष्टि कर देता है, तो अनुरोध पूरा हो जाता है।"
@@ -6326,6 +6409,10 @@ msgstr "फ़्री साइन अप करें और AI इमेज 
 msgid "保護済み"
 msgstr "सुरक्षित किया गया"
 
+#: app/routes/dashboard/route.tsx
+msgid "R-18 の商品の売上（有料で購入されたコイン分、1コイン0.5円）は、Stripe を使わず運営から銀行口座へ振り込みます。報酬が 3,000 円以上になったら申請できます。振込手数料 500 円、個人の方は源泉徴収税 10.21% を差し引きます。申請からおおむね2週間以内に振り込みます。"
+msgstr "R-18 प्रोडक्ट से हुई कमाई (पेड कॉइन, 1 कॉइन = 0.5 JPY) को Stripe के बजाय प्रबंधन द्वारा सीधे आपके बैंक अकाउंट में ट्रांसफर किया जाता है। जब आपका बैलेंस 3,000 JPY तक पहुँच जाता है, तब आप आवेदन कर सकते हैं। 500 JPY का ट्रांसफर शुल्क और 10.21% विदहोल्डिंग टैक्स (व्यक्तियों के लिए) काटा जाएगा। ट्रांसफर आम तौर पर आवेदन के 2 सप्ताह के भीतर पूरे कर दिए जाते हैं।"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "なりすまし"
 msgstr "किसी और का रूप धारण करना"
@@ -6406,6 +6493,10 @@ msgstr "अवतार फ़्रेम"
 #: app/routes/($lang)._main.rankings.$year.$month.$day._index/components/ranking-user-list.tsx
 msgid "最高いいね数でランキング"
 msgstr "सबसे ज़्यादा लाइक्स के अनुसार रैंकिंग"
+
+#: app/routes/dashboard/route.tsx
+msgid "口座の種類"
+msgstr "अकाउंट का प्रकार"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "描画レイヤー"
@@ -6657,6 +6748,10 @@ msgctxt "prompt-keyword"
 msgid "体の崩れ"
 msgstr "एनाटॉमी में गड़बड़ी"
 
+#: app/routes/market.login/route.tsx
+msgid "マーケットへログインできませんでした"
+msgstr "मार्केट में लॉग इन करने में विफल"
+
 #: app/components/model-library/model-library-detail-panel.tsx
 msgid "種類の違うモデルを選んでいるため、この LoRA は今のモデルでは効きません"
 msgstr "विभिन्न प्रकार के मॉडल चुने जाने के कारण, यह LoRA वर्तमान मॉडल के साथ काम नहीं करेगा"
@@ -6684,6 +6779,10 @@ msgstr "पीछे से खड़े होकर"
 #: app/routes/($lang).settings.color/route.tsx
 msgid "ピンク"
 msgstr "गुलाबी"
+
+#: app/routes/sellers.$userId/route.tsx
+msgid "販売中の商品はありません"
+msgstr "बिक्री के लिए कोई प्रोडक्ट नहीं है"
 
 #: app/utils/leave-survey.ts
 msgid "欲しいモデル・LoRA がない"
@@ -6847,6 +6946,10 @@ msgstr "आज की थीम में हिस्सा लें"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
 msgstr "इस हफ़्ते के रिकॉर्ड साइनबोर्ड बनकर वहाँ खड़े होते हैं जहाँ तक हर खिलाड़ी पहुँचा"
+
+#: app/components/market/market-seller-onboarding.tsx
+msgid "18歳以上です（R-18 の商品を出品・換金するのに必要です）"
+msgstr "मैं 18 वर्ष या उससे अधिक का हूँ (R-18 प्रोडक्ट बेचने/कैश आउट करने के लिए आवश्यक है)"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).requests.new/route.tsx
@@ -7118,6 +7221,10 @@ msgctxt "Already Added"
 msgid "追加済み"
 msgstr "पहले से जोड़ा गया"
 
+#: app/components/market/market-home-page.tsx
+msgid "価格は10コインから自由に決められます。全年齢の作品の売上はクリエイター報酬（1コイン0.5円）として、R-18の作品の売上は運営からの銀行振込で換金できます。"
+msgstr "कीमत 10 कॉइन से शुरू करके स्वतंत्र रूप से तय की जा सकती है। सभी उम्र की कृतियों की बिक्री को क्रिएटर रिवॉर्ड (1 कॉइन = 0.5 JPY) के रूप में कैश आउट किया जा सकता है, जबकि R-18 कृतियों की बिक्री को प्रबंधन से बैंक ट्रांसफर के माध्यम से कैश आउट किया जा सकता है।"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-transparent-background.tsx
 msgid "生成した画像から人物や物だけを切り抜いて、背景が透明な PNG にします。背景が抜けやすいよう「simple background, white background」を自動で足します。履歴では市松模様の上に表示されます。"
 msgstr "जनरेट की गई इमेज से लोगों या चीज़ों को काटकर पारदर्शी बैकग्राउंड वाली PNG बनाएँ। बैकग्राउंड हटाने में मदद के लिए प्रॉम्प्ट में \"simple background, white background\" अपने आप जोड़ दिया जाएगा। हिस्ट्री में, यह चेकर्ड पैटर्न पर दिखाई देगा।"
@@ -7281,6 +7388,10 @@ msgstr "SVG फ़ाइलें और अन्य लोगो फ़ॉर�
 msgid "画像や細かい設定もするならこちら"
 msgstr "इमेज या और सेटिंग्स चाहिए?"
 
+#: app/routes/products.$id/route.tsx
+msgid "すべて保存"
+msgstr "सब सेव करें"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "ログイン"
@@ -7311,6 +7422,10 @@ msgstr "रेस्तरां"
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価をランキングに使用する"
 msgstr "रैंकिंग के लिए AI रेटिंग का उपयोग करें"
+
+#: app/lib/market/market-api.ts
+msgid "生年月日を確かめてください"
+msgstr "कृपया अपनी जन्मतिथि की जाँच करें"
 
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "リリースの進み具合"
@@ -7360,6 +7475,10 @@ msgstr "कब, किस मॉडल के साथ, और आपने क
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "प्रोफ़ाइल सेट करें"
+
+#: app/routes/products.$id/route.tsx
+msgid "販売開始"
+msgstr "बिक्री शुरू करें"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見つけた場合は削除し、アカウントの利用を止めることがあります。該当する作品を見かけたら、保存せずに作品ページの通報からお知らせください。"
@@ -8029,6 +8148,10 @@ msgstr "म्यूट, ब्लॉक, रिपोर्ट, कौन-स�
 msgid "トリガーワード: {words}。"
 msgstr "ट्रिगर वर्ड: {words}।"
 
+#: app/components/market/market-layout.tsx
+msgid "AIで作ったイラスト・マンガ・壁紙などを、プレミアムコインで売り買いできます。売上はクリエイター報酬として換金できます。"
+msgstr "आप प्रीमियम कॉइन का उपयोग करके AI-जनरेटेड इलस्ट्रेशन, मंगा, और वॉलपेपर खरीद और बेच सकते हैं। कमाई को क्रिएटर रिवॉर्ड के रूप में कैश आउट किया जा सकता है।"
+
 #: app/routes/($lang).posts.$post.reader/route.tsx
 msgid "本文を読み込めませんでした"
 msgstr "टेक्स्ट लोड नहीं किया जा सका"
@@ -8066,6 +8189,11 @@ msgstr "Discord पर डेवलपमेंट से जुड़ें"
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもん"
 msgstr "डेल्टामोन"
+
+#: app/components/market/market-product-editor.tsx
+#: app/routes/dashboard/route.tsx
+msgid "運営が停止中"
+msgstr "प्रबंधन द्वारा रोका गया"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページが開かれた回数です。一覧にサムネイルが出ただけでは増えません。投稿した本人が自分の作品を開いた分と、検索エンジンなどの巡回は数えません。"
@@ -8127,6 +8255,11 @@ msgctxt "meta"
 msgid "You can manage your collections"
 msgstr "Aipictors पर अपने कलेक्शन मैनेज करें"
 
+#. placeholder {0}: p.salesCount
+#: app/routes/dashboard/route.tsx
+msgid "{0} 件売れました"
+msgstr "{0} बिका"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "観葉植物"
 msgstr "हाउसप्लांट"
@@ -8178,6 +8311,7 @@ msgstr "अधिकतम"
 msgid "新着の{typeLabel}"
 msgstr "नई {typeLabel}"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
@@ -8379,6 +8513,12 @@ msgstr "नेटवर्क एरर। अपना कनेक्शन �
 msgid "バイオレット"
 msgstr "वॉयलेट"
 
+#: app/components/market/market-product-editor.tsx
+#: app/routes/items/route.tsx
+#: app/routes/products.$id/route.tsx
+msgid "商品が見つかりませんでした"
+msgstr "प्रोडक्ट नहीं मिला"
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "タイトル、タグ、開催期間、ランキング設定を入力して企画を公開できます。"
 msgstr "अपना इवेंट पब्लिश करने के लिए टाइटल, टैग, अवधि और रैंकिंग सेटिंग्स डालें।"
@@ -8401,6 +8541,10 @@ msgctxt "4th anniversary stats"
 msgid "記録のある全期間（2025年7月〜）"
 msgstr "सभी रिकॉर्ड (जुलाई 2025 से)"
 
+#: app/routes/products.$id/route.tsx
+msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
+msgstr "कृपया रिपोर्ट करने का कारण लिखें (उदाहरण के लिए: कॉपीराइट उल्लंघन, उपयोग की शर्तों का उल्लंघन, आदि)"
+
 #: app/components/gallery-search-filters.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -8410,6 +8554,10 @@ msgstr "साफ़ करें"
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "設定（サイズ・守り方・おまかせ）"
 msgstr "सेटिंग्स (साइज़, फ्रेमिंग, ऑटो)"
+
+#: app/components/market/market-product-editor.tsx
+msgid "商品を編集"
+msgstr "प्रोडक्ट एडिट करें"
 
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
@@ -8421,6 +8569,14 @@ msgstr "नाम दर्ज करें"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "Xで告知する"
 msgstr "X पर घोषणा करें"
+
+#: app/routes/products.$id/route.tsx
+msgid "ログインして購入する"
+msgstr "खरीदने के लिए लॉग इन करें"
+
+#: app/routes/market.login/route.tsx
+msgid "マーケットへ移動しています…"
+msgstr "मार्केट पर रीडायरेक्ट किया जा रहा है..."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -8660,6 +8816,10 @@ msgstr "कैंसिलेशन वापस लें और प्ला�
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "頭"
 msgstr "सिर"
+
+#: app/routes/dashboard/route.tsx
+msgid "氏名（法人は法人名）"
+msgstr "नाम (कंपनियों के लिए कानूनी इकाई का नाम)"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "写真のような質感や、イラストと写真の中間の 2.5D を作れるモデル。みんなが登録したモデルや LoRA も使えます。"
@@ -8940,6 +9100,7 @@ msgctxt "server-error"
 msgid "表情データの取得に失敗しました"
 msgstr "एक्सप्रेशन डेटा प्राप्त करने में विफल।"
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "ログアウト"
 msgstr "लॉग आउट"
@@ -8948,6 +9109,7 @@ msgstr "लॉग आउट"
 msgid "壊れている・生成に使えない"
 msgstr "काम नहीं कर रहा / जनरेशन के लिए उपयोग नहीं किया जा सकता"
 
+#: app/lib/market/market-api.ts
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
@@ -9010,6 +9172,7 @@ msgstr "आयु रेटिंग बदलें और सूचित क�
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 #: app/routes/($lang).requests._index/route.tsx
+#: app/routes/items/route.tsx
 msgid "人気"
 msgstr "लोकप्रिय"
 
@@ -9592,6 +9755,10 @@ msgctxt "works"
 msgid "作品"
 msgstr "कृतियाँ"
 
+#: app/components/market/market-product-editor.tsx
+msgid "R-18 の売上は、運営からの銀行振込で換金できます（出品の管理 > 振込）。"
+msgstr "R-18 की बिक्री को बैंक ट्रांसफर के माध्यम से कैश आउट किया जा सकता है (बिक्री प्रबंधन > ट्रांसफर)।"
+
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "ヘルプ内を検索（例: コイン 期限、解約、閲覧数）"
 msgstr "गाइड में खोजें (जैसे कॉइन की समाप्ति, कैंसिल, व्यूज़)"
@@ -9695,6 +9862,8 @@ msgstr "एक्सेसरीज़"
 msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
 msgstr "कृपया शीर्षक, विवरण या टैग में अत्यधिक स्पष्ट शब्दों का उपयोग न करें, और ऐसे टैग लगाएं जो कंटेंट को गलत तरीके से प्रस्तुत न करें।"
 
+#: app/components/market/market-layout.tsx
+#: app/components/market/market-product-editor.tsx
 #: app/components/popular-works/popular-works-page.tsx
 #: app/lib/user-models/constants.ts
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -10332,10 +10501,15 @@ msgstr "यह प्लान iPhone ऐप (App Store) में खरीद�
 msgid "お題・ランキング"
 msgstr "थीम और रैंकिंग"
 
+#: app/components/market/market-product-editor.tsx
+msgid "この商品を削除しますか？（購入した人は引き続きダウンロードできます）"
+msgstr "क्या आप इस प्रोडक्ट को हटाना चाहते हैं? (खरीदार इसे डाउनलोड करना जारी रख सकेंगे)"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "空行を詰める"
 msgstr "खाली लाइनें कम करें"
 
+#: app/components/market/market-product-editor.tsx
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -10429,6 +10603,7 @@ msgstr "प्लान लिस्ट करें"
 msgid "レベルのバッジか、好きな実績のバッジがサーバーの名前の横に付きます"
 msgstr "सर्वर में आपके नाम के बगल में आपका लेवल बैज या पसंदीदा उपलब्धि दिखाई देती है"
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
@@ -11462,6 +11637,7 @@ msgid "{uploadSpeed}/s ・ 残り {remainingTime}"
 msgstr "{uploadSpeed}/s · {remainingTime} बाकी"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
+#: app/routes/auth.handoff/route.tsx
 msgid "ログインしています…"
 msgstr "लॉग इन हो रहा है…"
 
@@ -12108,6 +12284,7 @@ msgstr "सबसे कम लाइक"
 msgid "動画にする"
 msgstr "वीडियो बनाएँ"
 
+#: app/components/market/market-age-gate.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "はい（18歳以上）"
@@ -12134,11 +12311,16 @@ msgctxt "meta"
 msgid "{style}の絵柄で投稿しているAIイラストの作家の一覧です。代表作・よく付けるタグ・最後に投稿した日を見比べて、好みの作家を見つけられます。最近アクティブな作家から、前に投稿していた作家まで探せます。"
 msgstr "{style} स्टाइल में AI इमेज पोस्ट करने वाले क्रिएटर्स की सूची। उनकी प्रमुख कृतियाँ, इस्तेमाल किए गए टैग और पिछली पोस्ट की तारीख देखकर आप अपने पसंदीदा क्रिएटर्स खोज सकते हैं। यहाँ आप हाल ही में सक्रिय क्रिएटर्स से लेकर पुराने क्रिएटर्स तक सभी को खोज सकते हैं।"
 
+#: app/routes/dashboard/route.tsx
+msgid "当座"
+msgstr "चेकिंग"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "クリップボードから貼り付けも可能"
 msgstr "आप क्लिपबोर्ड से पेस्ट भी कर सकते हैं"
 
 #: app/components/app/app-not-found-page.tsx
+#: app/components/market/market-home-page.tsx
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-discovery-sections.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
@@ -12273,6 +12455,10 @@ msgstr "पहले से जोड़ा गया"
 msgid "マスコットキャラクター"
 msgstr "शुभंकर पात्र"
 
+#: app/components/market/market-product-editor.tsx
+msgid "全年齢・R-15 の売上は、クリエイター報酬に参加していれば換金できます（参加していなければプレミアムコインで受け取ります）。"
+msgstr "यदि आप क्रिएटर रिवॉर्ड प्रोग्राम में भाग लेते हैं तो सभी उम्र/R-15 कार्यों की बिक्री को कैश आउट किया जा सकता है (यदि भाग नहीं लेते हैं, तो वे प्रीमियम कॉइन के रूप में प्राप्त होंगे)।"
+
 #. placeholder {0}: names[kind]
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "やり直しました: {0}"
@@ -12328,6 +12514,10 @@ msgstr "रिपोर्ट करने में विफल"
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "非表示にする"
 msgstr "छिपाएँ"
+
+#: app/routes/dashboard/route.tsx
+msgid "日付"
+msgstr "तारीख"
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "この日のお題はありません"
@@ -12517,6 +12707,10 @@ msgstr "इमेज जनरेशन अपडेट हो रहा है"
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "こんなふうに表示されます"
 msgstr "यह कैसा दिखता है"
+
+#: app/components/market/market-seller-onboarding.tsx
+msgid "価格はプレミアムコインで決めます（10〜50,000）。運営の手数料は売上の 10% です。"
+msgstr "कीमत प्रीमियम कॉइन (10–50,000) में तय की जाती है। प्रबंधन शुल्क बिक्री का 10% है।"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgctxt " times"
@@ -12859,6 +13053,10 @@ msgctxt "Past masterpieces"
 msgid "過去の名作"
 msgstr "पुरानी बेहतरीन रचनाएँ"
 
+#: app/routes/items/route.tsx
+msgid "商品一覧"
+msgstr "प्रोडक्ट सूची"
+
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
 msgstr "इमेज में सुधार करने का टास्क बनाने में विफल"
@@ -13168,6 +13366,7 @@ msgstr "विज्ञापन प्रति माह 40 तक सीम�
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
+#: app/routes/dashboard/route.tsx
 msgid "編集"
 msgstr "एडिट करें"
 
@@ -13486,6 +13685,11 @@ msgstr "उदाहरण: क्लासरूम में आमने-स�
 msgid "メンテナンス中"
 msgstr "रखरखाव जारी है"
 
+#: app/components/market/market-product-editor.tsx
+#: app/routes/dashboard/route.tsx
+msgid "販売中"
+msgstr "बिक्री के लिए"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "小説・コラムを投稿"
 msgstr "कहानी या कॉलम पोस्ट करें"
@@ -13624,6 +13828,14 @@ msgstr "सभी संबंधित कृतियाँ लोड हो �
 msgid "「P」のマークが付いた作品はプロンプトが公開されています。作品ページで使われた言葉やモデルを確認して、自分の生成の参考にできます。"
 msgstr "“P” वाली कृतियाँ अपने प्रॉम्प्ट शेयर करती हैं। कृति पेज पर इस्तेमाल किए गए शब्द और मॉडल देखें, और उन्हें अपने जनरेशन के लिए इस्तेमाल करें।"
 
+#: app/components/market/market-home-page.tsx
+msgid "おすすめ商品"
+msgstr "अनुशंसित प्रोडक्ट"
+
+#: app/routes/dashboard/route.tsx
+msgid "売れた数"
+msgstr "बेची गई इकाइयाँ"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "2.5Dとセミリアルは同じですか？"
 msgstr "क्या 2.5D और सेमी-रियल एक ही हैं?"
@@ -13676,6 +13888,10 @@ msgstr "नाम बदलने के लिए क्लिक करें"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込んでいます…"
 msgstr "वीडियो लोड हो रहा है…"
+
+#: app/components/market/market-promo-banner.tsx
+msgid "AI作品を、"
+msgstr "AI कृति,"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "スナップ（グリッドに合わせて動かす）"
@@ -13856,6 +14072,10 @@ msgstr "क्या आप इसे AI द्वारा जेनरेट �
 msgid "モデル登録 毎月{modelSlots}GBまで"
 msgstr "हर महीने अपने {modelSlots}GB तक मॉडल अपलोड करें"
 
+#: app/components/market/market-home-page.tsx
+msgid "画像集・マンガ・壁紙をプレミアムコインで販売"
+msgstr "इमेज सेट, मंगा, और वॉलपेपर प्रीमियम कॉइन के लिए बेचें"
+
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "以前からある 5 つのスタンプを、スタンプの一覧に足します。"
 msgstr "पिछले पाँच डिफ़ॉल्ट स्टिकर को स्टिकर लिस्ट में जोड़ता है।"
@@ -13900,6 +14120,10 @@ msgstr "R18 कमीशन"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "あり"
 msgstr "हाँ"
+
+#: app/routes/dashboard/route.tsx
+msgid "保留中（7日）"
+msgstr "लंबित (7 दिन)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "バランス（迷ったらここ）"
@@ -14281,6 +14505,7 @@ msgstr "कॉन्फ़िगरेशन में उपयोग किय
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/items/route.tsx
 msgid "もっと見る"
 msgstr "और दिखाएँ"
 
@@ -14296,6 +14521,7 @@ msgstr "Step 1: अपनी कृति तैयार करें"
 msgid "みんなが参加中"
 msgstr "लोग शामिल हो रहे हैं"
 
+#: app/lib/market/market-api.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "フォト"
 msgstr "फ़ोटो"
@@ -14327,6 +14553,10 @@ msgstr "{value} कॉलम"
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "向きの箱（面を押すとその向きから見ます）"
 msgstr "दिशा वाला बॉक्स (किसी फेस पर दबाने पर उस एंगल से दिखेगा)"
+
+#: app/components/market/market-home-page.tsx
+msgid "新着商品"
+msgstr "नए प्रोडक्ट"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "累計貢献 pt"
@@ -14724,6 +14954,10 @@ msgstr "मुख्य टैग बदलने से मौजूदा इ�
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "あなたのプランやコイン、最近の生成の記録、運営からのメッセージを確認しながら AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
 msgstr "AI आपके प्लान, कॉइन, हालिया जनरेशन के रिकॉर्ड और मैनेजमेंट के मैसेज की जाँच करते हुए जवाब देगा। जो समस्याएँ AI नहीं सुलझा सकता, जैसे रिफ़ंड या बग की जाँच, उन्हें मैनेजमेंट जाँचकर इस चैट में जवाब देगा।"
+
+#: app/routes/products.$id/route.tsx
+msgid "購入済みです"
+msgstr "पहले ही खरीदा जा चुका है"
 
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}にメッセージが届きました"
@@ -15294,6 +15528,10 @@ msgstr "प्रॉम्प्ट से \"{words}\" को भी हटा �
 msgid "作品がありません。"
 msgstr "कोई कृति उपलब्ध नहीं है।"
 
+#: app/components/market/market-home-page.tsx
+msgid "おすすめのユーザー"
+msgstr "अनुशंसित यूज़र्स"
+
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 msgid "{label}は {until} まで 停止されています（理由: {reason}）"
 msgstr "{label} {until} तक निलंबित है (कारण: {reason})"
@@ -15428,6 +15666,10 @@ msgstr "अपने खुद के मॉडल या LoRA अपलोड �
 msgctxt "meta"
 msgid "Aipictors の有料リクエスト（プラン）の規約・禁止事項・トラブルのときの扱い"
 msgstr "Aipictors पर पेड कमीशन (प्लान) की शर्तें, मना की गई चीज़ें और विवाद होने पर क्या होता है"
+
+#: app/routes/dashboard/route.tsx
+msgid "コインで受け取り"
+msgstr "कॉइन में प्राप्त करें"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "新着・お題・検索などの作品一覧の見え方です。この端末（ブラウザ）だけの設定です。"
@@ -15587,6 +15829,10 @@ msgstr "हर महीने की 10 और 25 तारीख को भु
 msgctxt "prompt-keyword"
 msgid "バイク"
 msgstr "मोटरसाइकिल"
+
+#: app/components/market/market-product-editor.tsx
+msgid "オリジナル 壁紙 ファンタジー"
+msgstr "ओरिजिनल वॉलपेपर फैंटेसी"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成した画像はいつまで残りますか？"
@@ -15776,6 +16022,11 @@ msgstr "20 नवंबर, 23:59 तक। अन्य बोनस के स
 msgid "URL から取り込んだモデルには、元のモデルへのリンクと作者が表示されます"
 msgstr "URL से इंपोर्ट किए गए मॉडल में असली मॉडल का लिंक और क्रिएटर दिखाई देगा।"
 
+#: app/lib/market/market-api.ts
+#: app/routes/products.$id/route.tsx
+msgid "この商品はいま販売していません"
+msgstr "यह प्रोडक्ट वर्तमान में बिक्री के लिए नहीं है"
+
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "物語調の説明文を生成（デフォルト）"
 msgstr "कहानी जैसे अंदाज़ में विवरण जनरेट करें (डिफ़ॉल्ट)"
@@ -15855,6 +16106,7 @@ msgid "有料プランについて"
 msgstr "पेड प्लान"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
+#: app/routes/dashboard/route.tsx
 msgid "電話番号"
 msgstr "फ़ोन नंबर"
 
@@ -16052,6 +16304,10 @@ msgstr "भेजा जा रहा है…"
 #: app/routes/($lang).posts.gallery.users.$user/components/user-gallery-view.tsx
 msgid "作品を読み込み中..."
 msgstr "और कृतियाँ लोड हो रही हैं..."
+
+#: app/routes/dashboard/route.tsx
+msgid "状態"
+msgstr "स्थिति"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
 msgid "ダウンロードに失敗しました"
@@ -16317,6 +16573,10 @@ msgstr "Google अकाउंट लिंक नहीं है।"
 msgid "毎日のコインで推し・ガチャ"
 msgstr "सपोर्ट और गाचा के लिए रोज़ के कॉइन"
 
+#: app/routes/purchases/route.tsx
+msgid "まだ購入した商品はありません"
+msgstr "अभी तक कोई प्रोडक्ट नहीं खरीदा गया है"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コインで推そう"
 msgstr "कॉइन से सपोर्ट करें"
@@ -16469,6 +16729,10 @@ msgstr "लॉग इन करें या एक मुफ़्त अका
 #~ msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、60万件以上の作品が投稿されています。"
 #~ msgstr "Aipictors एक जापानी AI इमेज पोस्टिंग साइट है जहाँ आप AI द्वारा बनाई गई इllustrations, फ़ोटो, वीडियो और कहानियाँ पोस्ट और देख सकते हैं। इसे नवंबर 2022 में लॉन्च किया गया था, और 600,000 से अधिक कृतियाँ पोस्ट की जा चुकी हैं।"
 
+#: app/lib/market/market-api.ts
+msgid "口座番号を確かめてください"
+msgstr "कृपया अपने अकाउंट नंबर की जाँच करें"
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "リクエストするにはログインしてください"
 msgstr "कमीशन भेजने के लिए कृपया लॉग इन करें"
@@ -16545,8 +16809,13 @@ msgstr "R-18G कृतियाँ भी प्रदर्शित करे
 msgid "順番待ち（あと{0}件）"
 msgstr "कतार में ({0} आगे हैं)"
 
+#: app/routes/auth.handoff/route.tsx
+msgid "ログインできませんでした。もう一度お試しください"
+msgstr "लॉग इन विफल रहा। कृपया फिर से प्रयास करें"
+
 #: app/components/support-button.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/products.$id/route.tsx
 msgid "購入する"
 msgstr "खरीदें"
 
@@ -16582,6 +16851,7 @@ msgstr "नया URL:"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/genre-works/genre-works-config.ts
+#: app/lib/market/market-api.ts
 #: app/lib/model-genre-label.ts
 #: app/lib/requests-api.ts
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
@@ -16594,6 +16864,10 @@ msgstr "इलस्ट्रेशन"
 #: app/components/drag/sortable-item.tsx
 msgid "この画像を外す"
 msgstr "यह इमेज हटाएँ"
+
+#: app/routes/items/route.tsx
+msgid "「{q}」の検索結果"
+msgstr "\"{q}\" के लिए सर्च परिणाम"
 
 #: app/routes/($lang).generation._index/components/config-view/config-model-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/image-model-card.tsx
@@ -16936,6 +17210,10 @@ msgstr "जब आप कोई प्रविष्टि चुनते ह�
 msgid "日本語・英語で探す"
 msgstr "जापानी या अंग्रेज़ी में खोजें"
 
+#: app/routes/dashboard/route.tsx
+msgid "振込（R-18）"
+msgstr "ट्रांसफर (R-18)"
+
 #. placeholder {0}: formatGachaRate(GACHA_RATES.UR)
 #. placeholder {1}: GACHA_POOL.length
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-lineup.tsx
@@ -16948,6 +17226,7 @@ msgid "回る歯車と時計の文字盤、四色の宝石"
 msgstr "घूमते हुए गियर, घड़ी का डायल, और चार रंग के रत्न"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
+#: app/routes/dashboard/route.tsx
 msgid "住所"
 msgstr "पता"
 
@@ -17134,6 +17413,10 @@ msgstr "परी"
 msgid "Aipictors動画生成"
 msgstr "Aipictors वीडियो जनरेशन"
 
+#: app/components/market/market-product-editor.tsx
+msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
+msgstr "इमेज, ZIP, PDF या MP4। प्रति फ़ाइल 95MB तक, कुल 4GB तक। सेल के बाद आप फ़ाइलें डिलीट नहीं कर सकते (लेकिन और जोड़ सकते हैं)।"
+
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "小さく表示"
@@ -17147,6 +17430,10 @@ msgstr "इमेज जनरेशन (रिज़र्व्ड)"
 msgctxt "server-error"
 msgid "素材画像IDが無効です"
 msgstr "अमान्य मटेरियल इमेज ID"
+
+#: app/components/market/market-home-page.tsx
+msgid "Aipictorsで作品をつくる"
+msgstr "Aipictors पर कृति बनाएँ"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "18歳未満"
@@ -17223,6 +17510,10 @@ msgstr "मुफ़्त इस्तेमाल करें"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "対象は、あなた（ユーザー）への推しのうち購入したプレミアムコインの分（R18・R18G の作品を公開している人は対象外）と、有料リクエストの報酬です。権利者さんと作者さんへの配慮として、作品にお金がひもづかないようにしています（推しはユーザーへの推しだけで、作品への推しはありません）。フリーコインの推しは対象外です。"
 msgstr "इसमें खरीदे गए प्रीमियम कॉइन से आपको (यूज़र के रूप में) मिला सपोर्ट (अगर आप R18 / R18G कृतियाँ पब्लिश करते हैं तो शामिल नहीं) और पेड कमीशन की कमाई शामिल है। अधिकार धारकों और क्रिएटर्स का ध्यान रखते हुए, हम पैसे को कृतियों से नहीं जोड़ते (सपोर्ट सिर्फ़ यूज़र्स को जाता है, कृतियों को नहीं)। फ़्री कॉइन वाला सपोर्ट शामिल नहीं है।"
+
+#: app/components/market/market-seller-onboarding.tsx
+msgid "出品をはじめる"
+msgstr "बेचना शुरू करें"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -17339,6 +17630,10 @@ msgstr "पाथ को अमान्य करने में विफल"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "AI画像修正"
 msgstr "AI इमेज मॉडिफ़िकेशन"
+
+#: app/lib/market/market-api.ts
+msgid "報酬が更新されました。もう一度お試しください"
+msgstr "रिवॉर्ड अपडेट हो गए हैं। कृपया फिर से प्रयास करें"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
@@ -17538,6 +17833,10 @@ msgstr "शामिल होने के बाद आपको मिलन�
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "レベル"
 msgstr "लेवल"
+
+#: app/routes/products.$id/route.tsx
+msgid "ファイル"
+msgstr "फ़ाइल"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "イベント一覧に表示され、誰でも見られるようになります。"
@@ -17836,6 +18135,8 @@ msgstr "प्रेस किट"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+#: app/routes/products.$id/route.tsx
+#: app/routes/purchases/route.tsx
 msgid "ダウンロード"
 msgstr "डाउनलोड करें"
 
@@ -18277,6 +18578,10 @@ msgstr "नई कृतियाँ"
 msgid "Cookie とアクセス解析ツールの使用についても書かれています。"
 msgstr "इसमें कुकीज़ और एनालिटिक्स टूल की जानकारी भी है।"
 
+#: app/components/market/market-promo-banner.tsx
+msgid "画像集・マンガ・壁紙を販売。売上は換金できます"
+msgstr "इमेज कलेक्शन, मंगा और वॉलपेपर बेचें। कमाई को कैश आउट किया जा सकता है"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "3D人物"
 msgstr "3D कैरेक्टर"
@@ -18296,6 +18601,12 @@ msgstr "आपका एक ड्राफ़्ट सेव नहीं ह�
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "使った"
 msgstr "इस्तेमाल किए गए"
+
+#: app/components/market/market-product-editor.tsx
+#: app/components/market/market-seller-onboarding.tsx
+#: app/routes/dashboard/route.tsx
+msgid "出品者の設定"
+msgstr "सेलर सेटिंग्स"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "まだフォロワーはいません"
@@ -18659,6 +18970,10 @@ msgstr "किसी विशिष्ट व्यक्ति को पर�
 msgid "#{0} の{name}"
 msgstr "#{0} की {name}"
 
+#: app/components/market/market-seller-onboarding.tsx
+msgid "購入時のおまけのコイン分は、換金ではなくプレミアムコインで受け取ります。"
+msgstr "खरीद से मिलने वाले बोनस कॉइन प्रीमियम कॉइन के रूप में प्राप्त होते हैं, न कि कैश के रूप में।"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "1回の生成で何枚できる？"
 msgstr "एक बार में कितनी इमेज बनती हैं?"
@@ -18843,6 +19158,10 @@ msgstr "Aipictors पर पोस्ट किए गए AI इलस्ट्�
 msgid "推してくれている人"
 msgstr "टॉप सपोर्टर्स"
 
+#: app/components/market/market-layout.tsx
+msgid "表示する商品"
+msgstr "दिखाने के लिए उत्पाद"
+
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 msgid "背景を外す"
 msgstr "बैकग्राउंड हटाएं"
@@ -18988,6 +19307,10 @@ msgstr "मुझसे किस करेंसी में चार्ज �
 #: app/utils/user-avatar-frame.ts
 msgid "スイーツ"
 msgstr "मिठाई"
+
+#: app/routes/dashboard/route.tsx
+msgid "申請日"
+msgstr "आवेदन की तारीख"
 
 #. placeholder {0}: (item.plays ?? 0).toLocaleString()
 #: app/components/pictor-run/pictor-run-ranking.tsx
@@ -19283,8 +19606,13 @@ msgid "紅薔薇の金冠"
 msgstr "लाल गुलाबों का गोल्डन क्राउन"
 
 #: app/routes/($lang).requests._index/route.tsx
+#: app/routes/items/route.tsx
 msgid "安い順"
 msgstr "सबसे कम कीमत"
+
+#: app/routes/sellers.$userId/route.tsx
+msgid "Aipictors のプロフィールを見る"
+msgstr "Aipictors प्रोफ़ाइल देखें"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "同意して参加する"
@@ -20023,6 +20351,10 @@ msgstr "विज्ञापन हटाएँ"
 msgid "連続{streak}日"
 msgstr "लगातार {streak} दिन"
 
+#: app/routes/dashboard/route.tsx
+msgid "商品"
+msgstr "उत्पाद"
+
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "ふつう1分ほどで完成します"
 msgstr "आमतौर पर लगभग एक मिनट में तैयार"
@@ -20095,6 +20427,10 @@ msgstr "फुल-बॉडी स्टैंडिंग"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案"
 msgstr "आपके प्रस्ताव"
+
+#: app/routes/dashboard/route.tsx
+msgid "まだ出品していません"
+msgstr "अभी तक कोई उत्पाद लिस्ट नहीं किया है"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "達成した人"
@@ -20252,6 +20588,10 @@ msgstr "21 नवंबर से कृतियाँ यहाँ दिख�
 #: app/utils/leave-survey.ts
 msgid "作品・同人誌などの制作のため"
 msgstr "प्रोजेक्ट (कृति, डौजिनशी, आदि) के लिए"
+
+#: app/routes/dashboard/route.tsx
+msgid "全年齢・R-15 の売上の報酬は「クリエイター報酬」（毎月10日・25日に Stripe で振込）、R-18 の売上は「振込」タブから申請します。報酬は売れてから7日間保留されます。"
+msgstr "सभी उम्र और R-15 सेल की कमाई 'क्रिएटर रिवॉर्ड' (हर महीने की 10 और 25 तारीख को Stripe के माध्यम से ट्रांसफर) के रूप में दी जाती है, R-18 सेल की कमाई के लिए 'ट्रांसफर' टैब से आवेदन करें। सेल के बाद कमाई 7 दिनों के लिए होल्ड पर रहती है।"
 
 #: app/components/feed-load-error.tsx
 msgctxt "Back to first page"
@@ -20654,6 +20994,10 @@ msgstr "हवा में किस करना"
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "対称（左右同時に曲げる）"
 msgstr "सिमेट्रिक (दोनों तरफ एक साथ मोड़ें)"
+
+#: app/routes/dashboard/route.tsx
+msgid "振込を申請しました。運営が確認して振り込みます"
+msgstr "ट्रांसफर के लिए आवेदन कर दिया गया है। एडमिन समीक्षा करके इसे प्रोसेस करेंगे"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "口座の登録は、報酬が振込の最低額（{minYenText}）に届いてからで大丈夫です。届いたらこの画面とマイページでご案内します。それまでの分もきちんと記録されます。"
@@ -21294,6 +21638,8 @@ msgstr "उपयोग के सुझाव (वैकल्पिक)"
 msgid "このページの3Dは、投稿するときにテイスト「リアル」が選ばれた作品です。写真のように見えるAIフォトを中心に、3DCG調の作品も含まれます。"
 msgstr "यहाँ “3D” का मतलब है “रियल” शैली के साथ पोस्ट की गई कृतियाँ: मुख्य रूप से फ़ोटो जैसी AI इमेज, साथ में 3DCG-स्टाइल कृतियाँ।"
 
+#: app/components/market/market-layout.tsx
+#: app/components/market/market-product-editor.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/password-login-form.tsx
@@ -21308,6 +21654,8 @@ msgstr "यहाँ “3D” का मतलब है “रियल” श�
 #: app/routes/($lang).requests.open.new/route.tsx
 #: app/routes/($lang).settings/components/settings-login-prompt.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/dashboard/route.tsx
+#: app/routes/purchases/route.tsx
 msgid "ログイン"
 msgstr "लॉग इन करें"
 
@@ -21614,6 +21962,10 @@ msgstr "जनरेशन की हिस्ट्री से एक कै�
 msgid "反映まで少しお待ちください"
 msgstr "बस थोड़ा और"
 
+#: app/lib/market/market-api.ts
+msgid "出品が停止されています。お問い合わせください"
+msgstr "सेल्स सस्पेंड कर दी गई हैं। कृपया हमसे संपर्क करें"
+
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "できました"
 msgstr "हो गया"
@@ -21836,6 +22188,10 @@ msgstr "आपके द्वारा जनरेट किए गए वी�
 #: app/routes/($lang)._main._index/components/home-notifications-menu.tsx
 msgid "通知（未読 {total} 件）"
 msgstr "सूचनाएँ ({total} अपठित)"
+
+#: app/components/market/market-product-editor.tsx
+msgid "出品するにはログインしてください"
+msgstr "उत्पाद लिस्ट करने के लिए कृपया लॉग इन करें"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-badges.tsx
 msgid "運営の自動判定で区分を変更"
@@ -22076,6 +22432,10 @@ msgstr "आइकन"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "このリンクを消す"
 msgstr "यह लिंक हटाएँ"
+
+#: app/routes/products.$id/route.tsx
+msgid "購入の確認"
+msgstr "खरीद की पुष्टि करें"
 
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
@@ -22786,6 +23146,10 @@ msgstr "सरल और स्थिर। टर्बो / लाइटनि
 msgid "ログインしてガチャを引こう"
 msgstr "गाचा पुल करने के लिए लॉग इन करें"
 
+#: app/components/market/market-product-editor.tsx
+msgid "R-18 を出品するには、出品者の設定で18歳以上であることを確認してください。"
+msgstr "R-18 कंटेंट लिस्ट करने के लिए, कृपया सेलर सेटिंग्स में पुष्टि करें कि आपकी आयु 18 वर्ष या उससे अधिक है।"
+
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "その後 ¥480/月（税込）"
 msgstr "फिर ¥480/महीना (टैक्स सहित)"
@@ -23037,6 +23401,10 @@ msgstr "क्या {0} कृतियों को डिलीट करन�
 msgid "新規ユーザ"
 msgstr "नए यूज़र"
 
+#: app/components/market/market-product-editor.tsx
+msgid "販売を始めました"
+msgstr "सेल्स शुरू हो गई हैं"
+
 #: app/components/legal-page-nav.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
@@ -23085,6 +23453,7 @@ msgstr "फ़ीड को अपने हिसाब से बनाएँ!
 msgid "レイヤーをドラッグで移動。右上で回転、右下で拡大縮小。"
 msgstr "लेयर को ले जाने के लिए ड्रैग करें। ऊपर दाएँ से घुमाएँ, नीचे दाएँ से स्केल करें।"
 
+#: app/components/market/market-seller-onboarding.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
@@ -23094,6 +23463,7 @@ msgstr "लेयर को ले जाने के लिए ड्रैग
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/products.$id/route.tsx
 msgid "保存"
 msgstr "सेव करें"
 
@@ -23288,6 +23658,10 @@ msgstr "चुना गया (अपने-आप)"
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "コメント順"
 msgstr "कमेंट की संख्या"
+
+#: app/lib/market/market-api.ts
+msgid "下書きが多すぎます"
+msgstr "बहुत सारे ड्राफ़्ट हैं"
 
 #: app/components/coin-help-content.tsx
 msgid "プレミアムコインとは"
@@ -23588,6 +23962,10 @@ msgstr "लाइक"
 msgid "作品を見る"
 msgstr "कृतियाँ देखें"
 
+#: app/components/market/market-seller-onboarding.tsx
+msgid "全年齢・R-15 の売上は、クリエイター報酬（Stripe での振込）に参加していれば 1 コイン 0.5 円で換金できます。"
+msgstr "यदि आपने क्रिएटर रिवॉर्ड प्रोग्राम (Stripe ट्रांसफर) जॉइन किया है, तो सभी उम्र और R-15 सेल की कमाई को 1 कॉइन के बदले 0.5 येन की दर से कैश आउट किया जा सकता है।"
+
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "あなたの実績"
 msgstr "आपकी उपलब्धियाँ"
@@ -23642,6 +24020,7 @@ msgstr "{plan} मुफ़्त ट्रायल (ट्रायल के 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/items/route.tsx
 msgid "おすすめ"
 msgstr "सुझाया गया"
 
@@ -23988,6 +24367,10 @@ msgstr "फिर से करें"
 #~ msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
 #~ msgstr "AI द्वारा निर्मित R18 आर्ट के उदाहरण (मोज़ेक के साथ)"
 
+#: app/routes/dashboard/route.tsx
+msgid "口座名義（カナ）"
+msgstr "अकाउंट नाम (काना)"
+
 #: app/routes/($lang).events._index/route.tsx
 msgid "いま開催中のイベントはありません。もうすぐ始まるイベントをのぞいてみよう。"
 msgstr "अभी कोई इवेंट नहीं चल रहा है। आने वाले इवेंट्स चेक करें।"
@@ -24253,6 +24636,10 @@ msgstr "प्रोफ़ाइल अपडेट हो गई है।"
 msgid "1 つの描画レイヤーに入れられる写真は {maxDrawingImages} 枚までです"
 msgstr "आप एक ड्रॉइंग लेयर में अधिकतम {maxDrawingImages} इमेज डाल सकते हैं"
 
+#: app/lib/market/market-api.ts
+msgid "自分の商品は購入できません"
+msgstr "आप अपना स्वयं का उत्पाद नहीं खरीद सकते"
+
 #: app/components/requests/requests-hub-nav.tsx
 #: app/components/requests/user-request-plans-section.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -24358,6 +24745,10 @@ msgstr "आपकी कृतियों से हटा दिया गय�
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーション"
 msgstr "मोशन"
+
+#: app/lib/market/market-api.ts
+msgid "売れたあとの商品のファイルは削除できません（追加はできます）"
+msgstr "सेल के बाद उत्पाद की फ़ाइलें डिलीट नहीं की जा सकतीं (लेकिन आप और जोड़ सकते हैं)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "すべてのモデルを見る"
@@ -24714,6 +25105,16 @@ msgstr "स्पोर्ट्स"
 msgid "元にした画像"
 msgstr "मूल इमेज"
 
+#. placeholder {0}: user.name
+#: app/routes/sellers.$userId/route.tsx
+msgid "{0}さんのマーケット"
+msgstr "{0} का मार्केट"
+
+#: app/components/market/market-layout.tsx
+#: app/routes/dashboard/route.tsx
+msgid "出品の管理・売上"
+msgstr "उत्पाद प्रबंधन और सेल"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "よくあるご質問"
 msgstr "अक्सर पूछे जाने वाले सवाल"
@@ -24755,6 +25156,10 @@ msgstr "नवीनतम"
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "{0}について"
 msgstr "{0} के बारे में"
+
+#: app/lib/market/market-api.ts
+msgid "18歳未満の方は換金できません"
+msgstr "18 वर्ष से कम आयु के यूज़र कमाई कैश आउट नहीं कर सकते"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
@@ -24818,6 +25223,12 @@ msgstr "सूचनाएँ बंद नहीं हो सकीं। क�
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "全15ステージ"
 msgstr "15 स्टेज"
+
+#. placeholder {0}: uploading.done + 1
+#. placeholder {1}: uploading.total
+#: app/components/market/market-product-editor.tsx
+msgid "アップロード中 {0}/{1}"
+msgstr "अपलोड हो रहा है {0}/{1}"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "が参加"
@@ -25000,6 +25411,10 @@ msgstr "देखें क्या शामिल है"
 #~ msgid "ghost"
 #~ msgstr "गोस्ट"
 
+#: app/lib/market/market-api.ts
+msgid "売れたあとの商品は年齢区分を変えられません"
+msgstr "एक बार बिक जाने के बाद आप उत्पाद की आयु रेटिंग नहीं बदल सकते"
+
 #: app/components/button/tag-follow-button.tsx
 msgid "タグのついた新着作品をタイムラインでチェックできるようになります"
 msgstr "इस टैग वाली नई कृतियाँ आप अपनी टाइमलाइन में देख सकेंगे"
@@ -25098,6 +25513,10 @@ msgstr "Aipictors कमीशन"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "例: 「アイコン 1 枚 1,000 コイン・納期 7 日・修正 1 回」"
 msgstr "उदा: \"1 अवतार, 1,000 कॉइन, 7 दिन की डिलीवरी, 1 संशोधन\""
+
+#: app/routes/products.$id/route.tsx
+msgid "この商品を通報する"
+msgstr "इस उत्पाद की रिपोर्ट करें"
 
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "どんなシリーズか、ひとことで"
@@ -25204,6 +25623,7 @@ msgstr "अगली"
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
 #: app/routes/($lang).r._index/route.tsx
+#: app/routes/items/route.tsx
 msgid "新着"
 msgstr "नए"
 
@@ -25652,6 +26072,10 @@ msgstr "टूल से बनाएँ"
 msgid "{shownMonthText}月まで"
 msgstr "{shownMonthText} तक"
 
+#: app/routes/products.$id/route.tsx
+msgid "購入後"
+msgstr "खरीदने के बाद"
+
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "Aipictors の作品は 4 つの年齢区分に分かれています。どの区分の作品を一覧に出すかを選べます。"
 msgstr "Aipictors की कृतियाँ 4 आयु वर्गों में विभाजित हैं। आप चुन सकते हैं कि सूची में कौन से वर्ग की कृतियाँ दिखाई दें।"
@@ -25660,6 +26084,10 @@ msgstr "Aipictors की कृतियाँ 4 आयु वर्गों �
 msgctxt "gacha-prize"
 msgid "めぐる惑星と星雲の輪、白金の王冠"
 msgstr "घूमते हुए ग्रह और नेबुला रिंग, प्लैटिनम क्राउन"
+
+#: app/components/market/market-home-page.tsx
+msgid "あなたのAI作品を販売しよう"
+msgstr "अपनी AI कृति बेचें"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "モデルの権利は作者にあります。登録者と作者は別の人の場合があります"
@@ -26220,6 +26648,10 @@ msgstr "{succeeded} इमेज सुरक्षित की गईं"
 msgid "お気に入りタグ"
 msgstr "पसंदीदा टैग"
 
+#: app/components/market/market-seller-onboarding.tsx
+msgid "R-18 の売上は、運営からの銀行振込で換金できます（3,000 円から、振込手数料 500 円、個人は源泉徴収 10.21%）。"
+msgstr "R-18 सेल की कमाई को मैनेजमेंट की तरफ से बैंक ट्रांसफर के जरिए कैश आउट किया जा सकता है (3,000 येन से शुरू, 500 येन ट्रांसफर फ़ीस, व्यक्तिगत लोगों के लिए 10.21% विदहोल्डिंग टैक्स)।"
+
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 msgid "ミュートとブロックの違い"
 msgstr "म्यूट और ब्लॉक के बीच का अंतर"
@@ -26237,6 +26669,7 @@ msgstr "\"{tagLabel}\" के AI इलस्ट्रेशन"
 msgid "画像を確認中"
 msgstr "इमेज की जाँच हो रही है"
 
+#: app/components/market/market-product-card.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
@@ -26247,6 +26680,9 @@ msgstr "इमेज की जाँच हो रही है"
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 #: app/routes/($lang).settings.points/route.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/dashboard/route.tsx
+#: app/routes/products.$id/route.tsx
+#: app/routes/purchases/route.tsx
 msgid "コイン"
 msgstr "कॉइन"
 
@@ -26656,6 +27092,10 @@ msgstr "UI छिपाएँ"
 msgid "フォロワー {0}"
 msgstr "{0} फ़ॉलोअर"
 
+#: app/routes/products.$id/route.tsx
+msgid "購入にはプレミアムコインを使います（フリーコインは使えません）。デジタル商品のため、購入後のキャンセル・返金はできません。"
+msgstr "खरीद के लिए प्रीमियम कॉइन का उपयोग किया जाता है (फ़्री कॉइन का उपयोग नहीं किया जा सकता)। डिजिटल उत्पाद होने के कारण, खरीद के बाद इसे कैंसिल या रिफ़ंड नहीं किया जा सकता।"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "人物写真の定番"
 msgstr "पोर्ट्रेट शॉट"
@@ -26859,6 +27299,10 @@ msgstr "अपील"
 msgid "ツール"
 msgstr "टूल्स"
 
+#: app/routes/dashboard/route.tsx
+msgid "フリガナ"
+msgstr "फुरिगाना"
+
 #: app/utils/leave-survey.ts
 msgid "生成した絵の品質が合わなかった"
 msgstr "जनरेट की गई इमेज की क्वालिटी अच्छी नहीं थी"
@@ -26958,6 +27402,7 @@ msgstr "लॉग इन करें"
 msgid "アンコモン"
 msgstr "अनकॉमन"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title.tsx
@@ -27205,6 +27650,10 @@ msgstr "ओवरले"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "通報の理由（運営だけが見ます）"
 msgstr "रिपोर्ट करने का कारण (केवल स्टाफ़ को दिखेगा)"
+
+#: app/lib/market/market-api.ts
+msgid "必要な項目を入れてください"
+msgstr "कृपया आवश्यक फ़ील्ड भरें"
 
 #: app/components/style-creators/style-creator-card.tsx
 msgid "{months}か月前に投稿"
@@ -27729,6 +28178,10 @@ msgstr "- समान सेटिंग्स होने पर भी, Seed
 msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
 msgstr "आप इमेज को स्क्रीन पर ड्रैग करके या पेस्ट (Ctrl/Cmd+V) करके भी डाल सकते हैं। जोड़ी गई इमेज 3D स्क्रीन सैंपल/थंबनेल के ऊपर दिखाई देंगी, लेकिन वे अभी जनरेशन के लिए नहीं भेजी गई हैं और सीन शेयर करने पर भी शामिल नहीं होंगी (वे केवल इस ब्राउज़र में सेव रहती हैं)। दूसरों द्वारा ली गई फोटो या असली लोगों की फोटो का उपयोग करते समय अधिकारों और पोर्ट्रेट अधिकारों का ध्यान रखें।"
 
+#: app/routes/products.$id/route.tsx
+msgid "R-18 の商品です"
+msgstr "R-18 उत्पाद"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "生成機能のプラン"
@@ -28200,6 +28653,11 @@ msgstr "समाप्ति तिथि शुरू होने के ब�
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "いいねやコメントがどこにいても届きます"
 msgstr "लाइक और कमेंट आप तक कहीं भी पहुँचेंगे"
+
+#. placeholder {0}: seller?.name ?? ""
+#: app/routes/products.$id/route.tsx
+msgid "{0}さんの他の商品"
+msgstr "{0} के अन्य उत्पाद"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-tags-works.tsx
 msgid "該当する作品がありません"
@@ -29071,6 +29529,10 @@ msgstr "Aipictors - AI इलस्ट्रेशन और इमेज पो
 msgid "実写風・R18"
 msgstr "फ़ोटोरियलिस्टिक · R18"
 
+#: app/components/market/market-home-page.tsx
+msgid "まだ商品がありません"
+msgstr "अभी तक कोई उत्पाद नहीं है"
+
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 msgid "この生成結果を表示"
@@ -29201,6 +29663,10 @@ msgstr "अनम्यूट करें"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "確定枠では、UUR が残っていれば UUR が {0}、残りの {1} を {GACHA_TEN_PULL_GUARANTEE} 以上で分けます。UUR は {GACHA_TEN_PULL_GUARANTEE} 以上として数えます。"
 msgstr "गारंटीड स्लॉट में, यदि UUR बचा है, तो UUR {0} है, और बचे हुए {1} को {GACHA_TEN_PULL_GUARANTEE} और उससे ऊपर में बाँटा जाएगा। UUR को {GACHA_TEN_PULL_GUARANTEE} या उससे ऊपर गिना जाता है।"
+
+#: app/routes/dashboard/route.tsx
+msgid "支店コード（3桁・任意）"
+msgstr "शाखा कोड (3 अंक, वैकल्पिक)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約せずに、来月だけお休みしませんか？"
@@ -29429,6 +29895,11 @@ msgctxt "meta"
 msgid "AI評価デイリーランキング"
 msgstr "AI मूल्यांकन दैनिक रैंकिंग"
 
+#: app/components/market/market-product-editor.tsx
+#: app/routes/dashboard/route.tsx
+msgid "販売停止中"
+msgstr "सेल्स सस्पेंडेड"
+
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-mute-button.tsx
 msgid "ミュート"
@@ -29594,6 +30065,10 @@ msgstr "\"{0}\" के लिए नतीजे"
 msgid "2D AIイラスト"
 msgstr "2D AI इलस्ट्रेशन"
 
+#: app/components/market/market-product-editor.tsx
+msgid "販売を止めました"
+msgstr "सेल्स रोक दी गई हैं"
+
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgctxt "meta"
 msgid "スペシャル枠ガチャの提供割合・ご注意"
@@ -29725,6 +30200,10 @@ msgstr "प्रोसेस हो रहा है"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "#ぴくたーちゃん の作品を見る"
 msgstr "#ぴくたーちゃん की कृतियाँ देखें"
+
+#: app/components/market/market-home-page.tsx
+msgid "クリエイター報酬で銀行口座へ振込"
+msgstr "क्रिएटर रिवॉर्ड के जरिए बैंक ट्रांसफर"
 
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。（{code}）"
@@ -30367,6 +30846,10 @@ msgstr "स्क्रॉल व्यू"
 msgid "紅葉の里"
 msgstr "पतझड़ का गाँव"
 
+#: app/routes/products.$id/route.tsx
+msgid "購入数"
+msgstr "खरीद की संख्या"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ランキングにのるには？"
 msgstr "मैं रैंकिंग में कैसे आऊँ?"
@@ -30412,6 +30895,10 @@ msgstr "चौथी सालगिरह की पूर्व संध्�
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "次回更新日 {nextDateText} 以降は、月額 {renewalLocalPrice} で継続されます。"
 msgstr "अगली रिन्यूअल तारीख {nextDateText} से, यह {renewalLocalPrice} प्रति माह के हिसाब से जारी रहेगा।"
+
+#: app/routes/dashboard/route.tsx
+msgid "生年月日（個人のみ・YYYY-MM-DD）"
+msgstr "जन्म तिथि (केवल व्यक्तिगत, YYYY-MM-DD)"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "R18のモザイクを外す"
@@ -31165,6 +31652,11 @@ msgctxt "meta"
 msgid "R18 AIイラスト（2.5D）一覧"
 msgstr "R18 2.5D AI इलस्ट्रेशन"
 
+#: app/components/market/market-layout.tsx
+#: app/routes/purchases/route.tsx
+msgid "商品をさがす"
+msgstr "उत्पाद ब्राउज़ करें"
+
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "モデルを探す"
 msgstr "मॉडल ब्राउज़ करें"
@@ -31185,6 +31677,10 @@ msgstr "विवरण देखें"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推された累計・受け取りの設定"
 msgstr "मिला सपोर्ट और सेटिंग्स"
+
+#: app/lib/market/market-api.ts
+msgid "振込できる金額が最低額に届いていません"
+msgstr "कमाई ट्रांसफर के लिए न्यूनतम सीमा तक नहीं पहुँची है"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
@@ -31312,6 +31808,14 @@ msgstr "पार्ट्स चुनें और मोड़ें"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お断り・期限切れならコインは全額戻る"
 msgstr "अस्वीकार या देरी? कॉइन पूरे रिफ़ंड होते हैं"
+
+#: app/lib/market/market-api.ts
+msgid "この形式のファイルはアップロードできません（画像・ZIP・PDF・MP4）"
+msgstr "इस फ़ॉर्मैट की फ़ाइलें अपलोड नहीं की जा सकतीं (अनुमत: इमेज, ZIP, PDF, MP4)"
+
+#: app/components/market/market-product-editor.tsx
+msgid "サンプル画像（購入前に誰でも見られます。20枚まで）"
+msgstr "सैंपल इमेज (खरीद से पहले सभी देख सकते हैं। 20 तक)"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "コード"
@@ -31491,6 +31995,10 @@ msgstr "- कॉइन को नकद या गिफ़्ट कार्�
 msgid "AI IDOL PROJECTは、AIがアイドルとして活動することで、AIの可能性を広げることを目指しています。"
 msgstr "AI IDOL PROJECT का उद्देश्य AI को एक आइडल के रूप में काम करने की अनुमति देकर AI की संभावनाओं का विस्तार करना है।"
 
+#: app/routes/products.$id/route.tsx
+msgid "デジタル商品のため、購入後のキャンセル・返金はできません。"
+msgstr "डिजिटल उत्पाद होने के कारण, खरीद के बाद इसे कैंसिल या रिफ़ंड नहीं किया जा सकता।"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けモデル多数"
 msgstr "R18 के लिए कई मॉडल"
@@ -31548,6 +32056,8 @@ msgid "学生"
 msgstr "छात्र"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
+#: app/routes/dashboard/route.tsx
+#: app/routes/products.$id/route.tsx
 msgid "価格"
 msgstr "कीमत"
 
@@ -31795,6 +32305,10 @@ msgstr "रोज़ाना कॉइन पाएं और विज्ञ�
 msgid "R18の作品として投稿できます。性器などにはモザイクが必要で、投稿画面にはモザイクをかける場所をおすすめする機能があります。"
 msgstr "हाँ, आप इसे R18 कृति के रूप में पोस्ट कर सकते हैं। गुप्तांगों आदि पर मोज़ेक लगाना ज़रूरी है, और पोस्टिंग स्क्रीन में मोज़ेक लगाने के लिए सुझाव देने वाला फ़ीचर भी है।"
 
+#: app/routes/dashboard/route.tsx
+msgid "銀行コード（4桁・任意）"
+msgstr "बैंक कोड (4 अंक, वैकल्पिक)"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ミルク色の輪にゆれるいちごと白い花"
@@ -31806,6 +32320,7 @@ msgstr "आप प्रति जनरेशन कितना इंतज�
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
+#: app/routes/dashboard/route.tsx
 msgid "クリエイター報酬"
 msgstr "क्रिएटर रिवॉर्ड"
 
@@ -31845,6 +32360,10 @@ msgstr "रंग को पारदर्शी नहीं बनाया �
 #: app/lib/user-models/constants.ts
 msgid "画風やキャラクターを追加する小さなモデル（最大 1GB）"
 msgstr "एक छोटा मॉडल जो आर्ट स्टाइल या कैरेक्टर जोड़ता है (अधिकतम 1GB)"
+
+#: app/components/market/market-product-editor.tsx
+msgid "販売を止める"
+msgstr "सेल्स रोकें"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "Stripe だから安心だよ！"
@@ -32182,6 +32701,10 @@ msgstr "थंबनेल के लिए फ़्रेम की स्थ�
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "同じキャラ・同じ画風で別の絵を描きたいとき"
 msgstr "नई इमेज में समान कैरेक्टर या स्टाइल"
+
+#: app/routes/dashboard/route.tsx
+msgid "申請中"
+msgstr "पेंडिंग"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "アングルの言葉もプロンプトに足す"
@@ -32791,6 +33314,7 @@ msgstr "{followCount} क्रिएटर्स की नई कृतिय�
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/products.$id/route.tsx
 msgid "URLをコピーしました"
 msgstr "URL कॉपी किया गया"
 
@@ -32868,6 +33392,10 @@ msgstr "क्षमा करें, वर्तमान में ऑटो�
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "違反理由を選択し、詳細を記入"
 msgstr "उल्लंघन का कारण चुनें और विवरण दें"
+
+#: app/components/market/market-home-page.tsx
+msgid "無料で画像生成して、そのまま出品"
+msgstr "फ़्री में इमेज जनरेट करें और तुरंत लिस्ट करें"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "購入したプレミアムコインでの依頼だけを受け付けます。全年齢の依頼は報酬（円）になります。"
@@ -33052,6 +33580,11 @@ msgstr "बिना विज्ञापन, वेरिफ़ाइड ब�
 msgid "生成が終わらない・途中で止まる"
 msgstr "जनरेशन कभी खत्म नहीं होती या अटक जाती है"
 
+#. placeholder {0}: product.fileCount
+#: app/routes/products.$id/route.tsx
+msgid "{0} 個"
+msgstr "{0} आइटम"
+
 #: app/components/user/follow-suggestions.tsx
 msgid "こちらもおすすめ"
 msgstr "आपको ये भी पसंद आ सकते हैं"
@@ -33182,6 +33715,10 @@ msgstr "आप पोस्ट शेड्यूल भी कर सकते 
 msgid "AIで生成する"
 msgstr "AI से जनरेट करना"
 
+#: app/components/market/market-promo-banner.tsx
+msgid "R-18 の画像集・マンガも。売上は換金できます"
+msgstr "R-18 इमेज कलेक्शन और मंगा भी बेचें। कमाई को कैश आउट किया जा सकता है"
+
 #: app/routes/($lang)._main.ai-rankings._index/components/ai-evaluation-ranking-work-list.tsx
 msgid "TOP10"
 msgstr "TOP10"
@@ -33218,6 +33755,10 @@ msgstr "बर्फ़ से ढके शहर में दौड़ता 
 msgctxt "server-error"
 msgid "画像を判定できませんでした"
 msgstr "इमेज का विश्लेषण नहीं किया जा सका"
+
+#: app/routes/products.$id/route.tsx
+msgid "購入しました。ファイルを保存できます"
+msgstr "खरीद लिया गया। अब आप फ़ाइलें सेव कर सकते हैं"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "この情報は外部のIPアドレス情報提供サービスから取得されています。個人を特定する情報は含まれておらず、この画面以外に保存されることはありません。"
@@ -33506,6 +34047,10 @@ msgstr "बैकग्राउंड इमेज को 3D सीन के �
 msgid "雑談"
 msgstr "गपशप"
 
+#: app/components/market/market-layout.tsx
+msgid "コインを購入（Aipictors）"
+msgstr "कॉइन खरीदें (Aipictors)"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に同意したことになります。サイトの外でのやり取り・支払いはできません。"
 msgstr ". साइट के बाहर संचार और भुगतान की अनुमति नहीं है।"
@@ -33522,6 +34067,10 @@ msgstr "नेटवर्क जानकारी"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "取り込んだモデルは「みんなのモデル」に公開され、元のモデルと作者が表示されます。説明やサンプル画像はあとから編集できます"
 msgstr "इम्पोर्ट किए गए मॉडल \"कम्युनिटी मॉडल\" में पब्लिश किए जाएँगे और उनमें मूल मॉडल व लेखक दिखाई देंगे। विवरण और सैंपल इमेज बाद में एडिट की जा सकती हैं।"
+
+#: app/routes/sellers.$userId/route.tsx
+msgid "出品者"
+msgstr "विक्रेता"
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "いまの状態: "
@@ -33742,11 +34291,13 @@ msgstr "लॉग इन हो गया।"
 msgid "お断りする"
 msgstr "अस्वीकार करें"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).my.events/route.tsx
+#: app/routes/dashboard/route.tsx
 #: app/utils/work/to-access-type-text.ts
 msgid "下書き"
 msgstr "ड्राफ़्ट"
@@ -33841,6 +34392,10 @@ msgstr "शॉपिंग बैग पकड़े हुए हैं"
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "通知を受け取る"
 msgstr "सूचनाएँ प्राप्त करें"
+
+#: app/routes/products.$id/route.tsx
+msgid "商品を編集する"
+msgstr "प्रोडक्ट एडिट करें"
 
 #. placeholder {0}: (payableBalance ?? 0).toLocaleString()
 #. placeholder {1}: ((payableBalance ?? 0) - price).toLocaleString()
@@ -33996,6 +34551,10 @@ msgstr "थीम होस्ट करें"
 msgctxt " images"
 msgid "枚"
 msgstr " इमेज"
+
+#: app/routes/dashboard/route.tsx
+msgid "出品した商品"
+msgstr "मेरे प्रोडक्ट"
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ始まる"
@@ -34171,6 +34730,11 @@ msgstr "स्टैंडर्ड जनरेशन"
 #: app/components/support-button.tsx
 msgid "この推しの色"
 msgstr "सपोर्ट का रंग"
+
+#. placeholder {0}: seller.productCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0} 点を出品中"
+msgstr "{0} आइटम लिस्ट किए गए हैं"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "納品されたらお知らせします。メッセージでやり取りもできます。"
@@ -34470,6 +35034,7 @@ msgid "公式SNS・コミュニティ"
 msgstr "आधिकारिक सोशल मीडिया और कम्युनिटी"
 
 #: app/components/plus-entry-notice.tsx
+#: app/routes/dashboard/route.tsx
 msgid "見る"
 msgstr "प्लान देखें"
 
@@ -34610,6 +35175,10 @@ msgctxt "View"
 msgid "表示の切り替え"
 msgstr "व्यू"
 
+#: app/components/market/market-seller-onboarding.tsx
+msgid "紹介文（出品者のページに出ます）"
+msgstr "परिचय (आपके विक्रेता पेज पर दिखेगा)"
+
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "例文を入れました。このまま「生成する」を押すか、好きな言葉に書きかえてください"
 msgstr "हमने एक उदाहरण जोड़ा है। ऐसे ही जनरेट करें दबाएँ, या इसे अपने शब्दों में फिर से लिखें"
@@ -34723,6 +35292,10 @@ msgstr "बिल्ली (बैठी)"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "開催状態"
 msgstr "स्टेटस"
+
+#: app/routes/products.$id/route.tsx
+msgid "マーケットのトップへ"
+msgstr "मार्केट टॉप पर जाएं"
 
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
 msgid "フリーコイン 1ポイント / プレミアムコイン 10ポイント、週間集計。"
@@ -35330,6 +35903,10 @@ msgstr "पसंदीदा टैग की नई कृतियाँ"
 msgid "差し支えない範囲で、心配なことを具体的に教えてください"
 msgstr "अपनी सुविधा के अनुसार बताएं कि आपको किस बात की चिंता है"
 
+#: app/components/market/market-seller-onboarding.tsx
+msgid "Aipictors のアカウントで、そのまま出品できます。はじめにマーケットの規約に同意してください。"
+msgstr "आप अपने Aipictors अकाउंट से तुरंत बिक्री शुरू कर सकते हैं। कृपया पहले मार्केट के उपयोग की शर्तों से सहमत हों।"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "今日のお題はなにかな？"
 msgstr "आज की थीम क्या है?"
@@ -35430,6 +36007,11 @@ msgstr "गलती से बचने के लिए कई बार प�
 msgid "異議申し立てを送信しました。確認までお待ちください。"
 msgstr "आपकी अपील सबमिट कर दी गई है। कृपया हमारी समीक्षा की प्रतीक्षा करें।"
 
+#. placeholder {0}: net.toLocaleString()
+#: app/components/market/market-product-editor.tsx
+msgid "10〜50,000 コイン。手数料 10% を引いた {0} コイン分が売上になります"
+msgstr "10 से 50,000 कॉइन। 10% शुल्क कटने के बाद आपको {0} कॉइन मिलेंगे।"
+
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開しています…"
 msgstr "फिर से चालू हो रहा है…"
@@ -35521,6 +36103,7 @@ msgctxt "server-error"
 msgid "自分の提案にはいいねできません"
 msgstr "आप अपने स्वयं के प्रस्ताव को लाइक नहीं कर सकते"
 
+#: app/lib/market/market-api.ts
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
 msgid "うまくいきませんでした。時間をおいてお試しください"
@@ -35730,6 +36313,12 @@ msgstr "{0} की समय सीमा {when} को समाप्त ह�
 msgid "ほかの人のぴくたーちゃんが、リアルタイムで見える休憩場"
 msgstr "एक विश्राम स्थल जहाँ आप दूसरे खिलाड़ियों की Pictor-chan को रियल टाइम में देखते हैं"
 
+#: app/components/market/market-age-gate.tsx
+#: app/components/market/market-layout.tsx
+#: app/components/market/market-promo-banner.tsx
+msgid "マーケット"
+msgstr "मार्केट"
+
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/routes/($lang)._main.search/components/search-explore.tsx
 #: app/routes/($lang)._main.search/route.tsx
@@ -35817,6 +36406,10 @@ msgctxt "4th anniversary stats"
 msgid "この1年で投稿された作品"
 msgstr "पिछले एक साल में पोस्ट की गई कृतियाँ"
 
+#: app/routes/dashboard/route.tsx
+msgid "法人"
+msgstr "कॉर्पोरेट"
+
 #: app/utils/leave-survey.ts
 msgid "コイン・特典のため"
 msgstr "कॉइन या फ़ायदों के लिए"
@@ -35864,6 +36457,10 @@ msgstr "पैर की मोटाई"
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "押すとその場に置きます。右のパネルでポーズ・表情を付けます"
 msgstr "सीन में रखने के लिए दबाएं। पोज़ और एक्सप्रेशन सेट करने के लिए दाईं ओर के पैनल का उपयोग करें"
+
+#: app/routes/dashboard/route.tsx
+msgid "口座・住所は暗号化して保存し、振込・税務（支払調書）のためだけに使います。"
+msgstr "बैंक विवरण और पते एन्क्रिप्ट करके सुरक्षित रखे जाते हैं और इनका उपयोग केवल ट्रांसफर और टैक्स (पेमेंट रिकॉर्ड) उद्देश्यों के लिए किया जाता है।"
 
 #: app/components/model-library/model-library-add-dialog.tsx
 msgid "今月の登録容量を使い切りました"
@@ -36345,6 +36942,7 @@ msgstr "चुना गया"
 msgid "もっと"
 msgstr "और अधिक"
 
+#: app/lib/market/market-api.ts
 #: app/lib/model-genre-label.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
@@ -36560,6 +37158,8 @@ msgstr "दूसरे लोग आपका उपलब्धि लेव�
 msgid "R18 AI評価ランキング"
 msgstr "R18 AI रैंकिंग"
 
+#: app/components/market/market-product-editor.tsx
+#: app/components/market/market-seller-onboarding.tsx
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
@@ -37189,6 +37789,10 @@ msgstr "यह पेज प्रीमियम कॉइन की समा�
 msgid "このキャラの見た目・表情（例: 銀髪ロング、笑顔、ウィンク）"
 msgstr "इस कैरेक्टर के लिए दिखावट/एक्सप्रेशन (जैसे: लंबे सिल्वर बाल, मुस्कुराना, आँख मारना)"
 
+#: app/routes/dashboard/route.tsx
+msgid "個人・個人事業主"
+msgstr "व्यक्तिगत / एकल स्वामित्व"
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "トリガーワード<0>任意・カンマ区切り</0>"
 msgstr "ट्रिगर वर्ड्स<0>वैकल्पिक, अल्पविराम द्वारा अलग किए गए</0>"
@@ -37762,6 +38366,10 @@ msgstr "बुनियादी जानकारी"
 msgid "取り消す"
 msgstr "वापस लें"
 
+#: app/routes/products.$id/route.tsx
+msgid "見るには、ヘッダーの切り替えで R-18 を選んでください（18歳以上の方のみ）"
+msgstr "इसे देखने के लिए, कृपया हेडर सेटिंग्स में R-18 चुनें (केवल 18+ के लिए)"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 msgid "出力"
 msgstr "आउटपुट"
@@ -38152,6 +38760,7 @@ msgstr "क्वालिटी और स्टाइल के शब्द"
 msgid "表示名、アイコン画像、ヘッダー画像、自己紹介、SNSなどのリンク"
 msgstr "डिस्प्ले नाम, आइकन इमेज, हेडर इमेज, बायो, और सोशल अकाउंट जैसे लिंक"
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "メニュー"
 msgstr "मेन्यू"
@@ -38193,6 +38802,10 @@ msgstr "\"{query}\" के लिए इमेज जनरेट करें"
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "この機能をオフにする"
 msgstr "इस सुविधा को बंद करें"
+
+#: app/components/market/market-home-page.tsx
+msgid "出品してみませんか？"
+msgstr "क्या आप बेचने के इच्छुक हैं?"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -38373,6 +38986,7 @@ msgid "猫"
 msgstr "बिल्लियाँ"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+#: app/routes/dashboard/route.tsx
 msgid "振込額"
 msgstr "शुद्ध राशि"
 
@@ -38517,6 +39131,10 @@ msgstr "हम आपका इनवाइट लिंक लोड नही�
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "報告した返信です"
 msgstr "आपने इस रिप्लाई की रिपोर्ट की है"
+
+#: app/components/market/market-home-page.tsx
+msgid "最初の出品者になりませんか？"
+msgstr "क्या आप पहले विक्रेता बनना चाहते हैं?"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "とんがりぼうし"
@@ -39102,6 +39720,7 @@ msgstr "आर्ट स्टाइल के अनुसार देखे�
 msgid "今月の上限です・プランを上げて続ける"
 msgstr "इस महीने की लिमिट पूरी हुई, जारी रखने के लिए अपग्रेड करें"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
 msgid "変更を保存"
@@ -39128,6 +39747,7 @@ msgid "半目"
 msgstr "आधी बंद आँखें"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
+#: app/routes/dashboard/route.tsx
 msgid "振込済み"
 msgstr "भुगतान किया गया"
 
@@ -39183,6 +39803,10 @@ msgstr "पुरानी उत्कृष्ट कृतियाँ"
 msgid "AIで構図を作る"
 msgstr "AI कंपोज़िशन बनाएं"
 
+#: app/components/market/market-product-editor.tsx
+msgid "タグ（スペース区切り・10個まで）"
+msgstr "टैग (स्पेस से अलग करें, अधिकतम 10)"
+
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱かれる側"
 msgstr "उठाया जाने वाला पक्ष"
@@ -39216,6 +39840,10 @@ msgstr "लाइटिंग और कलर"
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #~ msgid "カバー画像を1枚以上入れてください"
 #~ msgstr "कृपया कम से कम एक कवर इमेज जोड़ें"
+
+#: app/routes/dashboard/route.tsx
+msgid "受け取り"
+msgstr "प्राप्ति"
 
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
@@ -39274,6 +39902,10 @@ msgstr "एनीवर्सरी गैलरी"
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "この日のルーキーランキングはありません"
 msgstr "इस दिन के लिए कोई रूकी रैंकिंग नहीं है"
+
+#: app/lib/market/market-api.ts
+msgid "マンガ"
+msgstr "मंगा"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgctxt "See her profile"
@@ -39353,6 +39985,7 @@ msgstr "सभी हिस्ट्री दिखाएँ"
 msgid "動画投稿（1本 / 1日合計）"
 msgstr "वीडियो अपलोड (प्रति वीडियो / प्रति दिन)"
 
+#: app/components/market/market-product-editor.tsx
 #: app/components/model-library/model-library-import-dialog.tsx
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
@@ -39441,6 +40074,13 @@ msgstr "केवल थंबनेल सेट करें"
 #: app/routes/($lang)._main.stickers._index/components/sticker-asset-panel.tsx
 msgid "素材一覧"
 msgstr "एसेट सूची"
+
+#: app/components/market/market-layout.tsx
+#: app/components/market/market-product-editor.tsx
+#: app/components/market/market-seller-onboarding.tsx
+#: app/routes/products.$id/route.tsx
+msgid "マーケット利用規約"
+msgstr "मार्केट के उपयोग की शर्तें"
 
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
 msgid "一覧やSNSで共有したときに表示される表紙です"
@@ -39946,6 +40586,10 @@ msgstr "प्लान देखें"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "टैग \"{0}\" के साथ पोस्ट करने पर आपकी कृति इस हफ़्ते की रैंकिंग में शामिल होगी।"
 
+#: app/lib/market/market-api.ts
+msgid "価格が変わりました。画面を更新してください"
+msgstr "कीमत बदल गई है। कृपया स्क्रीन रिफ्रेश करें"
+
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "いいね順のランキングを出す"
 msgstr "लाइक के अनुसार रैंकिंग दिखाएँ"
@@ -40002,6 +40646,10 @@ msgstr "सभी उम्र के लिए देखने हेतु स
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "有料プランは解約予約済みです。今の期間の終わりで終了し、停止中に請求はありません。"
 msgstr "आपका प्लान पहले से ही अवधि के अंत में रद्द होने के लिए सेट है, इसलिए रुके हुए समय के दौरान आपसे शुल्क नहीं लिया जाएगा।"
+
+#: app/components/market/market-product-editor.tsx
+msgid "下書きを保存"
+msgstr "ड्राफ़्ट सेव करें"
 
 #: app/routes/($lang)._main.stickers._index/utils/sticker-text-layout.ts
 msgctxt "Font"
@@ -40124,6 +40772,10 @@ msgstr "प्रॉम्प्ट कॉपी करें"
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "5日プラン"
 msgstr "5-दिन का पास"
+
+#: app/routes/market.login/route.tsx
+msgid "マーケットへ戻る"
+msgstr "मार्केट पर वापस जाएं"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
@@ -40286,6 +40938,10 @@ msgstr "कॉइन लोड करने में विफल"
 msgid "ほかのサービスより見劣りする"
 msgstr "अन्य सेवाओं से ख़राब"
 
+#: app/routes/products.$id/route.tsx
+msgid "コインを購入しました。続けて商品を購入できます"
+msgstr "कॉइन खरीदे गए। आप प्रोडक्ट खरीदना जारी रख सकते हैं"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "{asOfText} 時点"
 msgstr "{asOfText} के अनुसार"
@@ -40388,6 +41044,10 @@ msgstr "जोड़ने के लिए टैग दर्ज करें"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "正方形に切り抜いて表示"
 msgstr "चौकोर थंबनेल"
+
+#: app/components/market/market-age-gate.tsx
+msgid "いいえ（全年齢の商品だけ見る）"
+msgstr "नहीं (केवल सभी उम्र के प्रोडक्ट देखें)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
@@ -40614,6 +41274,11 @@ msgstr "Aipictors+"
 msgid "{position} 番目・{start} ごろ開始の見込み"
 msgstr "क्रम संख्या {position}, {start} के आसपास शुरू होने की उम्मीद है"
 
+#. placeholder {0}: summary.availableYen.toLocaleString()
+#: app/routes/dashboard/route.tsx
+msgid "¥{0} の振込を申請"
+msgstr "¥{0} के ट्रांसफर का अनुरोध करें"
+
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」を追加できませんでした"
 msgstr "\"{name}\" को जोड़ा नहीं जा सका"
@@ -40666,6 +41331,10 @@ msgstr "रजिस्ट्रेशन के लिए इमेज नह�
 #: app/lib/achievements/achievement-ui.ts
 msgid "ゴールド"
 msgstr "गोल्ड"
+
+#: app/routes/products.$id/route.tsx
+msgid "通報しました。運営で確認します"
+msgstr "रिपोर्ट किया गया। मैनेजमेंट टीम इसकी समीक्षा करेगी"
 
 #: app/components/requests/request-ui.tsx
 msgid "申し込み"
@@ -40872,6 +41541,10 @@ msgstr "अभी तक कोई सीरीज़ नहीं है"
 msgid "どの機能で起きましたか？"
 msgstr "किस फ़ीचर में समस्या आई?"
 
+#: app/lib/market/market-api.ts
+msgid "価格は 10〜50,000 コインで指定してください"
+msgstr "कृपया 10 से 50,000 कॉइन के बीच कीमत निर्धारित करें"
+
 #: app/routes/($lang)._main.models.upload/route.tsx
 msgid "アップロードのルール"
 msgstr "अपलोड के नियम"
@@ -40944,6 +41617,10 @@ msgctxt "Bookmarked"
 msgid "ブックマーク"
 msgstr "बुकमार्क"
 
+#: app/components/market/market-product-editor.tsx
+msgid "販売するファイル（購入した人だけが保存できます）"
+msgstr "बिक्री के लिए फाइल (केवल खरीदार ही इसे सेव कर सकते हैं)"
+
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "通報とブロック"
 msgstr "रिपोर्ट करना और ब्लॉक करना"
@@ -41001,6 +41678,8 @@ msgstr "एक से ज़्यादा अकाउंट की अनु�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/dashboard/route.tsx
+#: app/routes/products.$id/route.tsx
 msgid "やめる"
 msgstr "रद्द करें"
 
@@ -41017,6 +41696,10 @@ msgstr "Aipictors पर पोस्ट किए गए कॉलम देख
 msgctxt "All"
 msgid "すべて見る"
 msgstr "सभी देखें"
+
+#: app/lib/market/market-api.ts
+msgid "マーケットはいま停止中です"
+msgstr "मार्केट अभी बंद है"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgctxt "Reversed"
@@ -41164,9 +41847,17 @@ msgctxt "server-error"
 msgid "児童ポルノと誤認される恐れがあったため、非公開とさせていただきました。判断例については規約をご参照ください。"
 msgstr "इसे प्राइवेट कर दिया गया है क्योंकि इसे बाल पोर्नोग्राफी के रूप में गलत समझा जा सकता है। कृपया निर्णय मानदंडों के लिए हमारी शर्तें देखें।"
 
+#: app/components/market/market-product-editor.tsx
+msgid "ファイルを追加"
+msgstr "फाइल जोड़ें"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
 msgstr "बदलने या रद्द करने के लिए, Google Play Store ऐप खोलें और Profile → Payments & subscriptions → Subscriptions पर जाएँ। बिलिंग Google संभालता है, इसलिए इसे इस पेज से बदला या रद्द नहीं किया जा सकता।"
+
+#: app/routes/dashboard/route.tsx
+msgid "差し戻し"
+msgstr "वापस किया गया"
 
 #: app/config.ts
 msgctxt "meta"
@@ -42574,6 +43265,10 @@ msgstr "फ़ुल स्क्रीन से बाहर निकले�
 msgid "すべて含む言葉"
 msgstr "ऐसे शब्द जो सभी मैच होने चाहिए"
 
+#: app/components/market/market-product-editor.tsx
+msgid "表紙の画像（必須）"
+msgstr "कवर इमेज (अनिवार्य)"
+
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"
 msgstr "{requiredPlanLabel} प्लान पर उपलब्ध है। प्लान देखें"
@@ -42828,6 +43523,10 @@ msgctxt "Text For Generation"
 msgid "つくりたい画像"
 msgstr "आप जो इमेज बनाना चाहते हैं"
 
+#: app/components/market/market-product-editor.tsx
+msgid "自分の商品だけ編集できます"
+msgstr "आप केवल अपने प्रोडक्ट एडिट कर सकते हैं"
+
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"
 msgstr "हिलाने के लिए ड्रैग करें, ज़ूम के लिए पिंच करें"
@@ -42857,6 +43556,7 @@ msgid "無料で試す"
 msgstr "मुफ़्त आज़माएँ"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/dashboard/route.tsx
 msgid "普通"
 msgstr "मध्यम"
 
@@ -43012,6 +43712,10 @@ msgstr "कमेंट हिस्ट्री"
 msgid "イエロー"
 msgstr "पीला"
 
+#: app/lib/market/market-api.ts
+msgid "マーケットの規約への同意が必要です"
+msgstr "मार्केट की शर्तों से सहमति आवश्यक है"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "公開時期"
 msgstr "लॉन्च का समय"
@@ -43158,6 +43862,10 @@ msgstr "ड्राइंग डॉल (महिला)"
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿 {count} 件以上"
 msgstr "{count}+ पोस्ट"
+
+#: app/lib/market/market-api.ts
+msgid "この商品は運営により販売停止になっています"
+msgstr "यह प्रोडक्ट मैनेजमेंट द्वारा सस्पेंड कर दिया गया है"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "ログインしてお題を立てる"
@@ -43320,6 +44028,10 @@ msgstr "कृपया विवरण दर्ज करें"
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #~ msgid "今日あと{0}回使えます"
 #~ msgstr "आज {0} बार और उपयोग कर सकते हैं"
+
+#: app/components/market/market-product-editor.tsx
+msgid "商品を出品"
+msgstr "प्रोडक्ट लिस्ट करें"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -44086,6 +44798,11 @@ msgctxt "Specified Commercial Transaction Act Details"
 msgid "特定商取引法に基づく表記"
 msgstr "निर्दिष्ट वाणिज्यिक लेनदेन अधिनियम विवरण"
 
+#: app/components/market/market-home-page.tsx
+#: app/components/market/market-product-editor.tsx
+msgid "販売を始める"
+msgstr "बिक्री शुरू करें"
+
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "スマートフォン"
 msgstr "स्मार्टफ़ोन"
@@ -44408,6 +45125,10 @@ msgstr "इस व्यक्ति का लुक (उदाहरण: स�
 msgid "二重に請求された・カードを変えたい・更新の支払いに失敗した"
 msgstr "दोहरा शुल्क, कार्ड बदलना, या रिन्यूअल भुगतान फ़ेल होना"
 
+#: app/routes/items/route.tsx
+msgid "条件をはずす"
+msgstr "फिल्टर हटाएं"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "まだ動画はありません。"
 msgstr "अभी कोई वीडियो नहीं है।"
@@ -44582,6 +45303,10 @@ msgstr "{minYenText} जमा होने पर हम आपको अका
 msgid "同じ人物・同じ構図で、光だけ変えた生成の見本です。押すとその光に合わせます"
 msgstr "समान कैरेक्टर और कम्पोज़िशन के साथ अलग-अलग लाइटिंग के उदाहरण। इसे लागू करने के लिए क्लिक करें"
 
+#: app/components/market/market-promo-banner.tsx
+msgid "コインで売り買い"
+msgstr "कॉइन के साथ खरीदें और बेचें"
+
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "反対側へコピー"
 msgstr "दूसरी तरफ कॉपी करें"
@@ -44695,6 +45420,10 @@ msgstr "ओपन कमीशन स्वीकार करें"
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
 msgid "生成でプレミアムコインを使う前に確認する"
 msgstr "जनरेशन में प्रीमियम कॉइन इस्तेमाल करने से पहले पूछें"
+
+#: app/lib/market/market-api.ts
+msgid "申請中の振込があります"
+msgstr "आपके पास एक लंबित ट्रांसफर अनुरोध है"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
@@ -44972,6 +45701,10 @@ msgctxt "Go to lobby"
 msgid "ロビーへ"
 msgstr "लॉबी में जाएँ"
 
+#: app/routes/dashboard/route.tsx
+msgid "売上"
+msgstr "सेल्स"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "画像をコピーできませんでした"
 msgstr "इमेज कॉपी नहीं की जा सकी"
@@ -45005,6 +45738,10 @@ msgstr "Aipictors पर मेरा कस्टम स्टिकर डा�
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "このイベントはまだ開始されていません。"
 msgstr "यह इवेंट अभी शुरू नहीं हुआ है।"
+
+#: app/routes/dashboard/route.tsx
+msgid "口座番号"
+msgstr "अकाउंट नंबर"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品を探す・ランキング"
@@ -45336,6 +46073,10 @@ msgstr "टैग हटाएं"
 msgid "{0}コイン"
 msgstr "{0} कॉइन"
 
+#: app/components/market/market-layout.tsx
+msgid "商品を探す"
+msgstr "प्रोडक्ट खोजें"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgctxt "Illust"
 msgid "イラスト"
@@ -45509,6 +46250,10 @@ msgstr "एंट्रीज़"
 #: app/utils/image-filter-utils.ts
 msgid "ディープブルー"
 msgstr "डीप ब्लू"
+
+#: app/components/market/market-layout.tsx
+msgid "Aipictors トップへ"
+msgstr "Aipictors टॉप पर जाएं"
 
 #: app/components/home-footer.tsx
 msgid "ランキング（作品）"
@@ -45854,6 +46599,7 @@ msgstr "ट्विन टेल्स"
 msgid "初月 ¥240"
 msgstr "पहला महीना ¥240"
 
+#: app/components/market/market-age-gate.tsx
 #: app/components/requests/request-showcase.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
 msgid "年齢の確認"
@@ -46068,6 +46814,10 @@ msgstr "स्क्रीन में फ़िट करें"
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "生成情報"
 msgstr "जनरेशन जानकारी"
+
+#: app/components/market/market-product-editor.tsx
+msgid "他人の作品・実在の人物・版権キャラクターの権利を侵害するもの、児童を性的に描いたものなどは出品できません。"
+msgstr "आप ऐसी कृतियों को लिस्ट नहीं कर सकते जो दूसरों के अधिकारों, वास्तविक व्यक्तियों या कॉपीराइट वाले पात्रों का उल्लंघन करती हैं, या नाबालिगों के यौन स्पष्ट चित्रण हैं।"
 
 #. placeholder {0}: props.album.pageViewsCount.toLocaleString()
 #. placeholder {0}: props.viewsCount.toLocaleString()
@@ -46518,6 +47268,10 @@ msgctxt "prompt-keyword"
 msgid "【東方】魂魄妖夢"
 msgstr "[तोहो] कोन्पाकू योमु"
 
+#: app/routes/dashboard/route.tsx
+msgid "振込を申請する"
+msgstr "ट्रांसफर का अनुरोध करें"
+
 #. placeholder {0}: toDateTimeText(state.endsAt, locale)
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品は宣伝中です（{0} まで）"
@@ -46654,6 +47408,7 @@ msgstr "खास अवतार और हेडर फ़्रेम के 
 msgid "プロフィールの上の方に出す作品です。それぞれ 3 つまで選べます。"
 msgstr "वे कृतियाँ जो आपकी प्रोफ़ाइल के ऊपरी भाग में दिखती हैं। प्रत्येक के लिए 3 तक चुनें।"
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 msgid "プレミアムコイン規約"
 msgstr "प्रीमियम कॉइन पॉलिसी"
@@ -46774,6 +47529,10 @@ msgstr "अगली इमेज (D / →)"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会の代わりに、一時停止もできます"
 msgstr "आप इसके बजाय अपना अकाउंट पॉज़ कर सकते हैं"
+
+#: app/components/market/market-age-gate.tsx
+msgid "AIで作ったイラスト・マンガなどを、プレミアムコインで売り買いできるマーケットです。"
+msgstr "यह एक मार्केटप्लेस है जहाँ आप प्रीमियम कॉइन का उपयोग करके AI-जनरेटेड इलस्ट्रेशन, मंगा और बहुत कुछ खरीद और बेच सकते हैं।"
 
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "AIで構図"
@@ -47218,6 +47977,10 @@ msgstr "{seasonName} {year}"
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 msgid "この週はまだデータがありません。"
 msgstr "इस हफ़्ते का अभी कोई डेटा नहीं है।"
+
+#: app/routes/products.$id/route.tsx
+msgid "いまのプレミアムコイン"
+msgstr "आपके मौजूदा प्रीमियम कॉइन"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "このページの作例の「この呪文で作る」から、その作例のモデルと呪文を入れた状態で生成画面を開けます。R18の呪文まとめでは、ジャンルごとに人気の呪文を探せます。"
@@ -47753,6 +48516,10 @@ msgstr "पहले पेज पर जाएँ"
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "特典をたたむ"
 msgstr "शामिल चीज़ें छिपाएँ"
+
+#: app/components/market/market-product-card.tsx
+msgid "すべてを見る"
+msgstr "सभी देखें"
 
 #: app/utils/pictor-chan-lines.ts
 msgid "URL をすみずみまで探したのですが、見つかりませんでした…ごめんなさい！"
@@ -48628,6 +49395,7 @@ msgstr "सबके बनाए AI इलस्ट्रेशन स्टि
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
+#: app/routes/dashboard/route.tsx
 msgid "報酬"
 msgstr "रिवॉर्ड"
 
@@ -48664,8 +49432,10 @@ msgstr "यह थीम होस्ट करें"
 msgid "絵柄の土台になるモデルです。まずこれを 1 つ選びます。"
 msgstr "यह आर्ट स्टाइल का बेस मॉडल है। सबसे पहले इसे चुनें"
 
+#: app/lib/market/market-api.ts
 #: app/lib/open-requests-api.ts
 #: app/lib/requests-api.ts
+#: app/routes/($lang)._main.market.admin/route.tsx
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
@@ -48918,6 +49688,10 @@ msgctxt "server-error"
 msgid "統合先には表示中の別のモデルを選んでください"
 msgstr "कृपया मर्ज टारगेट के रूप में वर्तमान में प्रदर्शित किसी अन्य मॉडल को चुनें।"
 
+#: app/components/market/market-age-gate.tsx
+msgid "18歳以上向けの商品を含みます。あなたは18歳以上ですか？"
+msgstr "इसमें 18+ कंटेंट शामिल है। क्या आप 18 वर्ष या उससे अधिक के हैं?"
+
 #: app/components/work/work-viewer-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "次の作品"
@@ -49098,6 +49872,10 @@ msgstr "स्टेप्स"
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開しました"
 msgstr "पब्लिश किया गया"
+
+#: app/lib/market/market-api.ts
+msgid "ファイルは 500 個までです"
+msgstr "500 फाइलों की सीमा"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"
@@ -49556,6 +50334,10 @@ msgstr "यह हेडर इमेज के किनारे को सज
 msgid "フリーコイン {0}枚"
 msgstr "{0} फ़्री कॉइन"
 
+#: app/routes/dashboard/route.tsx
+msgid "支店名"
+msgstr "शाखा का नाम"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています。キャンセルボタンが表示される場合でも、表示キャッシュの可能性があるためご安心ください。"
 msgstr "आपका प्लान पहले ही रद्द हो चुका है। अगर आपको अभी भी रद्द करने का बटन दिखता है, तो यह शायद सिर्फ़ कैश किया गया पेज है।"
@@ -49675,6 +50457,11 @@ msgstr "आधिकारिक इवेंट्स"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "② 場面"
 msgstr "② सीन"
+
+#: app/components/market/market-layout.tsx
+#: app/routes/purchases/route.tsx
+msgid "購入した商品"
+msgstr "खरीदे गए प्रोडक्ट"
 
 #: app/components/model-library/model-library.tsx
 msgid "生成に使ったモデルがここに並びます。"
