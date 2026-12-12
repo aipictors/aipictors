@@ -13,6 +13,7 @@ import type { UserModelPickup } from "~/lib/user-models/types"
 import type { PostImageFormAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-action"
 import type { PostImageFormInputState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-input-state"
 import type { PostImageFormState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-state"
+import { notifyAutoSilent } from "~/routes/($lang)._main.new.image/utils/auto-silent-notice"
 import {
   CreateWorkMutation,
   LinkWorkToGenerationsMutation,
@@ -412,6 +413,12 @@ export function usePostImageSubmit(props: Props) {
           throw new Error(i18n._(msg`作品の投稿に失敗しました`))
         }
 
+        notifyAutoSilent(
+          i18n,
+          inputState.accessType,
+          work.data.createWork.accessType,
+        )
+
         // 生成履歴に「投稿済み」の印を付ける（失敗しても投稿には関係ない）
         const generationNanoidsOfWork = state.items.flatMap((item) =>
           item.generationNanoid ? [item.generationNanoid] : [],
@@ -655,6 +662,11 @@ export function usePostImageSubmit(props: Props) {
           throw new Error(i18n._(msg`作品の投稿に失敗しました`))
         }
 
+        notifyAutoSilent(
+          i18n,
+          postInputState.accessType,
+          work.data.createWork.accessType,
+        )
         await completePost(work.data.createWork.id, work.data.createWork.uuid)
       } catch (error) {
         if (retryCount < MAX_RETRIES) {

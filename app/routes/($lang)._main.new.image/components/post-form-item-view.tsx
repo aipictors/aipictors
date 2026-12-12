@@ -60,6 +60,11 @@ export function PostFormItemView(props: Props) {
             </label>
           ))}
         </RadioGroup>
+        {props.accessType === "PUBLIC" && (
+          <p className="text-muted-foreground text-xs">
+            {t`前後30分以内に「公開」の作品を2件以上投稿している場合、3件目からは自動で「新着非公開」（新着一覧には出ず、作品ページやプロフィールには表示）になります。`}
+          </p>
+        )}
       </CardContent>
     </Card>
   )

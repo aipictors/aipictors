@@ -3,6 +3,7 @@ import { msg } from "@lingui/core/macro"
 import { useMutation } from "@apollo/client/index"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
+import { notifyAutoSilent } from "~/routes/($lang)._main.new.image/utils/auto-silent-notice"
 import type { SafeParseResult } from "valibot"
 import {
   type EventOption,
@@ -224,6 +225,8 @@ export function usePostTextSubmit(props: Props) {
         toast(i18n._(msg`作品の投稿に失敗しました`))
         return
       }
+
+      notifyAutoSilent(i18n, inputState.accessType, work.data.createWork.accessType)
 
       dispatch({
         type: "MARK_AS_DONE",
