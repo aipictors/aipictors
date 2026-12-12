@@ -252,6 +252,9 @@ export function HomeFooter(): React.ReactNode {
                   context: "Legal Notice",
                 })}
               </Link>
+              <Link className="hover:text-foreground" to="/copyright">
+                {t`著作権ポリシー`}
+              </Link>
               <Link className="hover:text-foreground" to="/guideline">
                 {t`コインの利用に関するガイドライン`}
               </Link>

@@ -1,3 +1,4 @@
+import { ModelPermissionNotice } from "~/components/user-models/model-permission-notice"
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
   AlertTriangleIcon,
@@ -395,6 +396,10 @@ export function ModelLibraryImportDialog(props: Props) {
                 {t`同じファイルが保存済みなので、すぐに使えます`}
               </p>
             )}
+            <ModelPermissionNotice
+              isImport
+              allowsOtherServices={preview.licenseAllowsOtherServices}
+            />
             {baseNote && (
               <div className="space-y-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-amber-800 text-xs leading-relaxed dark:text-amber-300">
                 <p className="flex gap-1.5">

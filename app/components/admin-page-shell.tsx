@@ -66,6 +66,12 @@ const adminNavItems: readonly AdminNavItem[] = [
     icon: Headset,
   },
   {
+    href: "/admin/copyright",
+    title: "著作権の申請",
+    description: "権利者の申請・異議申し立ての確認",
+    icon: Gavel,
+  },
+  {
     href: "/admin/comments",
     title: "コメント審査",
     description: "通報・異議申し立ての確認",

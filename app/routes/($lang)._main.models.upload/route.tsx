@@ -5,6 +5,7 @@ import { ArrowLeftIcon, ShieldCheckIcon } from "lucide-react"
 import { ClientOnly } from "remix-utils/client-only"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
+import { ModelPermissionNotice } from "~/components/user-models/model-permission-notice"
 import { UserModelImportCallout } from "~/routes/($lang)._main.models.upload/components/user-model-import-callout"
 import { UserModelUploadForm } from "~/routes/($lang)._main.models.upload/components/user-model-upload-form"
 import { createMeta } from "~/utils/create-meta"
@@ -39,6 +40,7 @@ export default function UserModelUploadPage() {
         <p className="text-muted-foreground text-sm">
           {t`LoRA やチェックポイントを公開すると、みんなが Aipictors の生成機で使えるようになります。`}
         </p>
+        <ModelPermissionNotice className="mt-3" />
         <section className="mt-3 rounded-xl border bg-muted/40 p-4 text-sm">
           <h2 className="mb-2 flex items-center gap-1.5 font-semibold">
             <ShieldCheckIcon className="size-4" />

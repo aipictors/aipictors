@@ -3120,6 +3120,10 @@ msgstr "สมัคร {targetPlan}"
 msgid "メニューを開く"
 msgstr "ขยายเมนู"
 
+#: app/lib/legal-pages.ts
+msgid "公開停止や削除が誤りだと考える方は、異議申し立てができます。復元までの流れと、繰り返し侵害する方の扱いも書かれています。"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "作者のページ"
 msgstr "หน้าผู้สร้าง"
@@ -5267,6 +5271,10 @@ msgstr "ยกเลิกการส่งข้อความแล้ว"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
 msgstr "ใช้งานพื้นฐานได้ฟรี การสร้างรูปภาพฟรีสูงสุด 10 รูปต่อวัน หากสมัครแพ็กเกจพรีเมียม \"Aipictors+\" (Lite 480 เยน/เดือน, Standard 1,980 เยน/เดือน, Premium 3,980 เยน/เดือน) จะสามารถสร้างได้ครั้งละ 4 รูป และสูงสุด 200 รูปต่อวัน"
+
+#: app/routes/($lang)._main.copyright/route.tsx
+#~ msgid "規約・ポリシーの一覧は下のリンクからご覧ください。"
+#~ msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "下のプレビューで確かめて、直したい画像は鉛筆ボタンから（範囲の追加・削除、種類、濃さ）。"
@@ -9592,6 +9600,10 @@ msgstr "ค้นหาในวิธีใช้ (เช่น วันหม
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "作品へのお知らせ・修正依頼を見る"
 msgstr "ดูการแจ้งเตือนและคำขอให้แก้ไขสำหรับผลงาน"
+
+#: app/lib/legal-pages.ts
+msgid "みんなのモデル（LoRA・チェックポイント）をアップロードする方は、作者の許諾（再配布・有料の画像生成サービスでの利用）を自分で確かめる責任があります。"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Do you want to delete this stamp?"
@@ -35588,6 +35600,11 @@ msgstr "เลิกถูกใจ"
 msgid "検索する言葉"
 msgstr "ค้นหา"
 
+#: app/components/home-footer.tsx
+#: app/lib/legal-pages.ts
+msgid "著作権ポリシー"
+msgstr ""
+
 #: app/components/rating-illustrations.tsx
 msgid "R18 には切り替えられません"
 msgstr "ไม่สามารถสลับเป็น R-18 ได้"
@@ -42523,6 +42540,10 @@ msgstr "ไม่ค่อยได้ใช้งานแล้ว"
 msgctxt "prompt-keyword"
 msgid "雨"
 msgstr "ฝน"
+
+#: app/lib/legal-pages.ts
+msgid "権利者の方が、自分の著作物が許可なく使われているときに申請できる窓口（申請フォーム）です。確認のうえ、公開停止・非公開・削除などに対応します。"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx

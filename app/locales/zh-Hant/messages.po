@@ -3120,6 +3120,10 @@ msgstr "登入並訂閱{targetPlan}"
 msgid "メニューを開く"
 msgstr "展開選單"
 
+#: app/lib/legal-pages.ts
+msgid "公開停止や削除が誤りだと考える方は、異議申し立てができます。復元までの流れと、繰り返し侵害する方の扱いも書かれています。"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "作者のページ"
 msgstr "作者頁面"
@@ -5267,6 +5271,10 @@ msgstr "此訊息已收回"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
 msgstr "基本功能免費使用。圖片生成每日免費 10 張。升級為付費方案「Aipictors+」（Lite 每月 480 日圓、Standard 每月 1,980 日圓、Premium 每月 3,980 日圓）後，每次可生成 4 張，每日最多可生成 200 張。"
+
+#: app/routes/($lang)._main.copyright/route.tsx
+#~ msgid "規約・ポリシーの一覧は下のリンクからご覧ください。"
+#~ msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "下のプレビューで確かめて、直したい画像は鉛筆ボタンから（範囲の追加・削除、種類、濃さ）。"
@@ -9591,6 +9599,10 @@ msgstr "在說明中搜尋（例：金幣 期限、解約、瀏覽數）"
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "作品へのお知らせ・修正依頼を見る"
 msgstr "查看作品通知與修改要求"
+
+#: app/lib/legal-pages.ts
+msgid "みんなのモデル（LoRA・チェックポイント）をアップロードする方は、作者の許諾（再配布・有料の画像生成サービスでの利用）を自分で確かめる責任があります。"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Do you want to delete this stamp?"
@@ -35586,6 +35598,11 @@ msgstr "收回讚"
 msgid "検索する言葉"
 msgstr "搜尋字詞"
 
+#: app/components/home-footer.tsx
+#: app/lib/legal-pages.ts
+msgid "著作権ポリシー"
+msgstr ""
+
 #: app/components/rating-illustrations.tsx
 msgid "R18 には切り替えられません"
 msgstr "無法切換至 R-18"
@@ -42521,6 +42538,10 @@ msgstr "不太常用了"
 msgctxt "prompt-keyword"
 msgid "雨"
 msgstr "雨"
+
+#: app/lib/legal-pages.ts
+msgid "権利者の方が、自分の著作物が許可なく使われているときに申請できる窓口（申請フォーム）です。確認のうえ、公開停止・非公開・削除などに対応します。"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx

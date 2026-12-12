@@ -98,6 +98,7 @@ const STATIC_PAGES: {
     priority: 0.3,
   })),
   { path: "/guideline", changefreq: "monthly", priority: 0.3 },
+  { path: "/copyright", changefreq: "monthly", priority: 0.3 },
   { path: "/presskit", changefreq: "monthly", priority: 0.3 },
   { path: "/terms", changefreq: "monthly", priority: 0.2 },
   { path: "/privacy", changefreq: "monthly", priority: 0.2 },
