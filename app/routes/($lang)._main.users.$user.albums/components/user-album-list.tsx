@@ -70,7 +70,8 @@ export function UserAlbumList(props: Props) {
                 album.works[0]?.smallThumbnailImageURL
               }
               worksCount={album.worksCount}
-              viewsCount={album.viewsCount}
+              viewsCount={album.pageViewsCount}
+              worksViewsCount={album.viewsCount}
             />
           ))}
         </ul>
@@ -127,6 +128,7 @@ export const UserAlbumListItemFragment = graphql(
     slug
     worksCount
     viewsCount
+    pageViewsCount
     description
     title
     user {

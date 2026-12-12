@@ -36,6 +36,7 @@ type Album = {
   slug?: string | null
   worksCount?: number | null
   viewsCount?: number | null
+  pageViewsCount?: number | null
   description?: string | null
   user: { login: string }
 }
@@ -88,7 +89,8 @@ export function AlbumsList(props: Props) {
               description={album.description}
               thumbnailUrl={album.thumbnailImageURL}
               worksCount={album.worksCount}
-              viewsCount={album.viewsCount}
+              viewsCount={album.pageViewsCount}
+              worksViewsCount={album.viewsCount}
               trailing={
                 <MyCollectionMenu
                   to={`/${album.user.login}/albums/${album.slug}`}
@@ -107,7 +109,7 @@ export function AlbumsList(props: Props) {
             title={album.title}
             thumbnailUrl={album.thumbnailImageURL}
             worksCount={album.worksCount}
-            viewsCount={album.viewsCount}
+            viewsCount={album.pageViewsCount}
             createdAt={album.createdAt}
             onDelete={() => setDeletingAlbum(album)}
           />
@@ -152,6 +154,7 @@ export const AlbumListItemFragment = graphql(
     slug
     worksCount
     viewsCount
+    pageViewsCount
     description
     userId
     user {

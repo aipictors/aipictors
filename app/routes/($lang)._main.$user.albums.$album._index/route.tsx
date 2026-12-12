@@ -13,6 +13,7 @@ import { useContext } from "react"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { useCountAlbumView } from "~/hooks/use-count-album-view"
 import { loaderClient } from "~/lib/loader-client"
 import {
   ALBUM_WORKS_PER_PAGE,
@@ -157,6 +158,15 @@ export default function AlbumPage() {
   })
 
   const album = viewerData?.album ?? data.album
+
+  // シリーズのページの閲覧数（作者本人は数えない）
+  useCountAlbumView({
+    albumId: data.album.id,
+    isAlbumOwner:
+      authContext.userId !== null &&
+      authContext.userId !== undefined &&
+      authContext.userId === data.album.user.id,
+  })
 
   const jsonLd = toAlbumJsonLd({
     album: data.album,

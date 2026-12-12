@@ -46064,7 +46064,7 @@ msgstr "स्क्रीन में फ़िट करें"
 msgid "生成情報"
 msgstr "जनरेशन जानकारी"
 
-#. placeholder {0}: props.album.viewsCount.toLocaleString()
+#. placeholder {0}: props.album.pageViewsCount.toLocaleString()
 #. placeholder {0}: props.viewsCount.toLocaleString()
 #: app/components/album/album-view-mode.tsx
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
@@ -47575,6 +47575,13 @@ msgstr "जारी है"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "エロ画像は無料で生成できますか？"
 msgstr "क्या मैं मुफ़्त में R18 इमेज जनरेट कर सकता हूँ?"
+
+#. placeholder {0}: props.album.viewsCount.toLocaleString()
+#. placeholder {0}: props.worksViewsCount.toLocaleString()
+#: app/components/album/album-view-mode.tsx
+#: app/routes/($lang).my._index/components/albums-sortable-list.tsx
+msgid "作品の閲覧 計{0}回"
+msgstr "कृतियों के कुल व्यू: {0}"
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total

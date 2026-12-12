@@ -73,7 +73,9 @@ function SortableItem(props: SortableItemProps) {
             {toDateTimeText(props.album.createdAt)}
           </div>
           <div className="text-muted-foreground text-xs tabular-nums">
-            {t`${props.album.viewsCount.toLocaleString()}回閲覧`}
+            {t`${props.album.pageViewsCount.toLocaleString()}回閲覧`}
+            {" ・ "}
+            {t`作品の閲覧 計${props.album.viewsCount.toLocaleString()}回`}
           </div>
         </div>
       </Link>
@@ -189,6 +191,7 @@ export const SortableAlbumListItemFragment = graphql(
     title
     createdAt
     viewsCount
+    pageViewsCount
     thumbnailImageURL
     slug
     user {

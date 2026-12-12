@@ -367,7 +367,10 @@ type AlbumNode implements Node {
   userId: ID!
   viewer: AlbumViewerNode @deprecated(reason: "isLikedを使用する")
 
-  """閲覧数"""
+  """シリーズのページそのものが見られた回数（series.view。2026-12-12 から数える。作者本人は数えない）"""
+  pageViewsCount: Int!
+
+  """シリーズ内の作品の閲覧数の合計"""
   viewsCount: Int!
 
   """作品ID一覧（削除した作品は除く）"""
@@ -4386,6 +4389,9 @@ type Mutation {
 
   """Google アカウントで本人確認する"""
   verifyAccountWithGoogle: Boolean!
+
+  """シリーズのページを開いたときの閲覧数を 1 足す（作者本人は数えない）"""
+  viewAlbum(albumId: ID!): Boolean!
 
   """作品ページを開いたときの閲覧数を 1 足す（投稿者本人は数えない）"""
   viewWork(workId: ID!): Boolean!

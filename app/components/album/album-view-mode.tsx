@@ -91,7 +91,10 @@ type RowProps = {
   description?: string | null
   thumbnailUrl?: string | null
   worksCount?: number | null
+  /** シリーズのページの閲覧数 */
   viewsCount?: number | null
+  /** シリーズ内の作品の閲覧数の合計 */
+  worksViewsCount?: number | null
   /** 右端に出す操作（メニューなど） */
   trailing?: React.ReactNode
 }
@@ -148,6 +151,9 @@ export function AlbumListRow(props: RowProps): React.ReactNode {
               <EyeIcon className="size-3.5" />
               {t`${props.viewsCount.toLocaleString()}回閲覧`}
             </span>
+          )}
+          {typeof props.worksViewsCount === "number" && (
+            <span>{t`作品の閲覧 計${props.worksViewsCount.toLocaleString()}回`}</span>
           )}
         </div>
       </div>

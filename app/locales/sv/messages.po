@@ -46066,7 +46066,7 @@ msgstr "Anpassa till skärmen"
 msgid "生成情報"
 msgstr "Genereringsinformation"
 
-#. placeholder {0}: props.album.viewsCount.toLocaleString()
+#. placeholder {0}: props.album.pageViewsCount.toLocaleString()
 #. placeholder {0}: props.viewsCount.toLocaleString()
 #: app/components/album/album-view-mode.tsx
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
@@ -47577,6 +47577,13 @@ msgstr "Under utveckling"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "エロ画像は無料で生成できますか？"
 msgstr "Kan jag generera R18-bilder gratis?"
+
+#. placeholder {0}: props.album.viewsCount.toLocaleString()
+#. placeholder {0}: props.worksViewsCount.toLocaleString()
+#: app/components/album/album-view-mode.tsx
+#: app/routes/($lang).my._index/components/albums-sortable-list.tsx
+msgid "作品の閲覧 計{0}回"
+msgstr "Visningar av verk: {0} totalt"
 
 #. placeholder {0}: progress.done
 #. placeholder {1}: progress.total
