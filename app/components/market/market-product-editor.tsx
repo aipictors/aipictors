@@ -21,12 +21,10 @@ import {
   MarketLayout,
   toMarketLoginUrl,
 } from "~/components/market/market-layout"
-import {
-  MarketCategoryBadge,
-  MarketRatingBadge,
-  MarketUserAvatar,
-} from "~/components/market/market-product-card"
+import { MarketProductCard } from "~/components/market/market-product-card"
+import { MarketSellableGuide } from "~/components/market/market-sell-guide"
 import { MarketSellerOnboarding } from "~/components/market/market-seller-onboarding"
+import { useMyWorkSamples } from "~/components/market/market-shop-preview"
 import {
   MarketWorkPicker,
   type MarketWorkPrefill,
@@ -55,7 +53,6 @@ import {
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Draft = {
   title: string
@@ -512,6 +509,8 @@ export function MarketProductEditor(props: { productId: string | null }) {
           </Button>
         </div>
 
+        <MarketSellableGuide collapsible className="mb-6" />
+
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px]">
           <div className="min-w-0 space-y-6">
             <EditorStep
@@ -816,7 +815,7 @@ export function MarketProductEditor(props: { productId: string | null }) {
             <EditorStep
               step={4}
               title={t`販売するファイル`}
-              note={t`購入した人だけが保存できます。画像・ZIP・PDF・MP4・WebM、1ファイル 95MB まで（合計 4GB）`}
+              note={t`購入した人だけが保存できます。画像・ZIP・PDF・MP4・WebM、1ファイル 95MB まで（合計 4GB）。画像の ZIP とスマホで読みやすい PDF の両方を入れると親切です`}
             >
               <input
                 ref={fileInputRef}
@@ -937,9 +936,15 @@ export function MarketProductEditor(props: { productId: string | null }) {
 
           <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
             <div className="space-y-3 rounded-xl border p-4">
-              <p className="font-bold text-sm">{t`一覧での見え方`}</p>
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="font-bold text-sm">{t`一覧での見え方`}</p>
+                <span className="text-muted-foreground text-[11px]">
+                  {t`まわりは見本`}
+                </span>
+              </div>
               <ProductPreview
                 draft={draft}
+                userId={auth.userId ?? ""}
                 userName={auth.displayName ?? ""}
                 userIconUrl={auth.avatarPhotoURL ?? null}
               />
@@ -1091,48 +1096,67 @@ function ChoiceChip(props: {
   )
 }
 
-/** 一覧のカードと同じ見た目のプレビュー */
+/**
+ * 一覧のカードと同じ見た目のプレビュー。いま作っている商品を、投稿作品の画像で作った見本 3 つと並べて
+ * 一覧に並んだときの感じを見せる
+ */
 function ProductPreview(props: {
   draft: Draft
+  userId: string
   userName: string
   userIconUrl: string | null
 }) {
   const { t } = useLingui()
-  const cover = props.draft.coverUrl[0] ?? props.draft.sampleUrls[0] ?? null
+  const { products: samples } = useMyWorkSamples(3)
   const price = Math.floor(Number(props.draft.priceCoins))
+  const users = {
+    [props.userId]: {
+      id: props.userId,
+      login: "",
+      name: props.userName,
+      iconUrl: props.userIconUrl,
+    },
+  }
+  const mine: MarketProduct = {
+    id: "draft",
+    userId: props.userId,
+    title: props.draft.title || t`タイトル`,
+    description: "",
+    category: props.draft.category,
+    rating: props.draft.rating,
+    priceCoins: Number.isFinite(price) ? price : 0,
+    tags: props.draft.tags,
+    coverUrl: props.draft.coverUrl[0] ?? null,
+    sampleUrls: props.draft.sampleUrls,
+    fileCount: 0,
+    fileBytes: 0,
+    status: "DRAFT",
+    salesCount: 0,
+    favoriteCount: 0,
+    publishedAt: null,
+    createdAt: 0,
+    updatedAt: 0,
+  }
   return (
-    <div className="flex min-w-0 flex-col gap-1.5">
-      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-lg bg-muted">
-        {cover ? (
-          <img
-            src={toResizedImageUrl(cover, 480) ?? cover}
-            alt=""
-            className="size-full object-cover"
+    <div className="grid grid-cols-2 gap-x-2.5 gap-y-3">
+      <div className="relative rounded-xl ring-2 ring-primary ring-offset-2 ring-offset-background">
+        {!mine.coverUrl && mine.sampleUrls.length === 0 && (
+          <span className="pointer-events-none absolute inset-x-0 top-[38%] z-10 text-center text-muted-foreground text-xs">
+            {t`表紙の画像`}
+          </span>
+        )}
+        <MarketProductCard product={mine} users={users} preview />
+      </div>
+      {samples.map((sample) => (
+        <div key={sample.id} className="opacity-60">
+          <MarketProductCard
+            product={sample}
+            users={users}
+            preview
+            previewPriceLabel="—"
           />
-        ) : (
-          <span className="text-muted-foreground text-xs">{t`表紙の画像`}</span>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center gap-1">
-        <MarketRatingBadge rating={props.draft.rating} />
-        <MarketCategoryBadge category={props.draft.category} />
-      </div>
-      <p className="line-clamp-2 font-bold text-sm leading-snug">
-        {props.draft.title || (
-          <span className="text-muted-foreground">{t`タイトル`}</span>
-        )}
-      </p>
-      <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
-        <MarketUserAvatar
-          user={{ name: props.userName, iconUrl: props.userIconUrl }}
-          size={18}
-        />
-        <span className="truncate">{props.userName}</span>
-      </div>
-      <p className="font-bold text-sm">
-        {Number.isFinite(price) ? price.toLocaleString() : "-"}
-        {t`コイン`}
-      </p>
+        </div>
+      ))}
     </div>
   )
 }

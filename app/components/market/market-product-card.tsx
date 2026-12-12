@@ -34,7 +34,7 @@ export function MarketRatingBadge(props: {
 export function MarketCategoryBadge(props: { category: string }) {
   const { i18n } = useLingui()
   return (
-    <span className="inline-flex h-5 items-center rounded bg-neutral-800 px-1.5 font-bold text-[11px] text-white dark:bg-neutral-200 dark:text-neutral-900">
+    <span className="inline-flex h-5 items-center rounded bg-neutral-800/85 px-1.5 font-bold text-[11px] text-white dark:bg-neutral-200 dark:text-neutral-900">
       {marketCategoryLabel(props.category, i18n)}
     </span>
   )
@@ -73,35 +73,58 @@ export function MarketUserAvatar(props: {
   )
 }
 
-/** 一覧の商品カード。画像を主役に、作品名・クリエイター・価格・お気に入りの数だけを出す（年齢区分は画像の上に小さく） */
+/**
+ * 一覧の商品カード。画像を主役に、作品名・クリエイター・価格・お気に入りの数だけを出す。
+ * 表紙はちちぷいのように切らずに全体を見せる（縦長のイラスト集・マンガの表紙が多いので）。
+ * preview は出品画面の「見え方」の見本（リンクにせず、価格を伏せて「見本」を付ける）
+ */
 export function MarketProductCard(props: {
   product: MarketProduct
   users: MarketUsers
   priority?: boolean
+  preview?: boolean
+  /** 見本で価格の代わりに出す文 */
+  previewPriceLabel?: string
 }) {
   const { t } = useLingui()
   const { product } = props
   const user = props.users[product.userId]
   const cover = product.coverUrl ?? product.sampleUrls[0] ?? null
   const favoriteCount = product.favoriteCount ?? 0
-  return (
-    <Link
-      to={`/products/${product.id}`}
-      className="group flex min-w-0 flex-col gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    >
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted ring-1 ring-black/5 transition-shadow duration-200 group-hover:shadow-lg dark:ring-white/10">
+  const className =
+    "group flex min-w-0 flex-col gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  const body = (
+    <>
+      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted ring-1 ring-black/5 transition-shadow duration-200 group-hover:shadow-lg dark:bg-neutral-800 dark:ring-white/10">
         {cover && (
-          <img
-            src={toResizedImageUrl(cover, 480) ?? cover}
-            alt={product.title}
-            loading={props.priority ? "eager" : "lazy"}
-            decoding="async"
-            className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-          />
+          <>
+            {/* 余白に表紙をぼかして敷き、切らずに全体を載せる */}
+            <img
+              src={toResizedImageUrl(cover, 160) ?? cover}
+              alt=""
+              aria-hidden
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 size-full scale-110 object-cover opacity-30 blur-xl"
+            />
+            <img
+              src={toResizedImageUrl(cover, 480) ?? cover}
+              alt={product.title}
+              loading={props.priority ? "eager" : "lazy"}
+              decoding="async"
+              className="relative size-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+            />
+          </>
         )}
         <div className="absolute top-2 left-2 flex gap-1">
           <MarketRatingBadge rating={product.rating} />
+          <MarketCategoryBadge category={product.category} />
         </div>
+        {props.preview && (
+          <span className="absolute top-2 right-2 rounded-full bg-background/90 px-2 py-0.5 font-bold text-[10px] text-foreground shadow-sm">
+            {t`見本`}
+          </span>
+        )}
         {product.sampleUrls.length > 0 && (
           <span className="absolute right-2 bottom-2 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[10px] text-white">
             {t`${product.sampleUrls.length + (product.coverUrl ? 1 : 0)}枚`}
@@ -117,10 +140,18 @@ export function MarketProductCard(props: {
           <span className="truncate">{user?.name ?? ""}</span>
         </div>
         <div className="flex items-center gap-1">
-          <span className="font-bold text-base tabular-nums leading-none">
-            {product.priceCoins.toLocaleString()}
-          </span>
-          <span className="text-muted-foreground text-xs">{t`コイン`}</span>
+          {props.preview && props.previewPriceLabel ? (
+            <span className="text-muted-foreground text-xs">
+              {props.previewPriceLabel}
+            </span>
+          ) : (
+            <>
+              <span className="font-bold text-base tabular-nums leading-none">
+                {product.priceCoins.toLocaleString()}
+              </span>
+              <span className="text-muted-foreground text-xs">{t`コイン`}</span>
+            </>
+          )}
           <span
             className="ml-auto inline-flex items-center gap-0.5 text-muted-foreground text-xs tabular-nums"
             title={t`お気に入り`}
@@ -137,6 +168,14 @@ export function MarketProductCard(props: {
           </span>
         </div>
       </div>
+    </>
+  )
+  if (props.preview) {
+    return <div className={className}>{body}</div>
+  }
+  return (
+    <Link to={`/products/${product.id}`} className={className}>
+      {body}
     </Link>
   )
 }

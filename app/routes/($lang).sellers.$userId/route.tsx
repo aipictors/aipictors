@@ -30,14 +30,16 @@ import {
 } from "~/components/market/market-product-card"
 import {
   type MarketProduct,
+  type MarketSellerBio,
   type MarketUsers,
   marketGet,
+  pickSellerBio,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
 
 type SellerData = {
-  seller: { bio: string; status: string } | null
+  seller: (MarketSellerBio & { status: string }) | null
   products: MarketProduct[]
   users: MarketUsers
 }
@@ -82,8 +84,8 @@ export const meta: MetaFunction<typeof loader> = (props) => {
   return marketMeta({
     lang: props.params.lang,
     title,
-    description: props.data?.data?.seller?.bio
-      ? `${summary}${props.data.data.seller.bio}`
+    description: pickSellerBio(props.data?.data?.seller, i18n.locale)
+      ? `${summary}${pickSellerBio(props.data?.data?.seller, i18n.locale)}`
       : summary,
     image: marketSellerCardUrl(props.params.lang, userId),
     imageAlt: title,
@@ -127,7 +129,7 @@ export default function MarketSellerPage() {
               name: user.name,
               login: user.login,
               iconUrl: user.iconUrl,
-              bio: data?.seller?.bio ?? "",
+              bio: pickSellerBio(data?.seller, i18n.locale),
               products: data?.products ?? [],
             }),
             marketBreadcrumbJsonLd(locale, i18n, [
@@ -145,9 +147,9 @@ export default function MarketSellerPage() {
           <h1 className="font-bold text-xl">
             {user ? t`${user.name}さんのマーケット` : t`出品者`}
           </h1>
-          {data?.seller?.bio && (
+          {pickSellerBio(data?.seller, i18n.locale) && (
             <p className="whitespace-pre-wrap text-muted-foreground text-sm">
-              {data.seller.bio}
+              {pickSellerBio(data?.seller, i18n.locale)}
             </p>
           )}
           {user && (

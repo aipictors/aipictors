@@ -38,6 +38,7 @@ import {
   type MarketHomeData,
   type MarketProduct,
   marketGet,
+  pickSellerBio,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
@@ -507,7 +508,7 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
                       {user?.name ?? ""}
                     </p>
                     <p className="line-clamp-2 min-h-[2.5em] text-muted-foreground text-xs">
-                      {seller.bio ||
+                      {pickSellerBio(seller, i18n.locale) ||
                         t`${seller.productCount.toLocaleString()}点を出品中`}
                     </p>
                   </Link>

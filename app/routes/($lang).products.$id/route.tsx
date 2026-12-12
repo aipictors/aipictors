@@ -13,6 +13,8 @@ import {
 import { useLoaderData, useLocation, useSearchParams } from "@remix-run/react"
 import { Link } from "~/lib/app/locale-router"
 import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
   DownloadIcon,
   FileIcon,
   FlagIcon,
@@ -129,17 +131,49 @@ const newClientKey = () =>
   `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 
 function ProductGallery(props: { images: string[]; title: string }) {
+  const { t } = useLingui()
   const [index, setIndex] = useState(0)
   const current = props.images[index] ?? null
   return (
     <div className="space-y-2">
-      <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-muted">
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-muted">
         {current && (
           <img
             src={toResizedImageUrl(current, 1280) ?? current}
             alt={props.title}
             className="max-h-full max-w-full object-contain"
           />
+        )}
+        {/* ちちぷいのように、画像の上の矢印でも前後へ送れる */}
+        {props.images.length > 1 && (
+          <>
+            <button
+              type="button"
+              aria-label={t`前の画像`}
+              onClick={() =>
+                setIndex(
+                  (value) =>
+                    (value - 1 + props.images.length) % props.images.length,
+                )
+              }
+              className="-translate-y-1/2 absolute top-1/2 left-2 flex size-10 items-center justify-center rounded-full bg-background/80 shadow-sm backdrop-blur transition-colors hover:bg-background"
+            >
+              <ChevronLeftIcon className="size-5" />
+            </button>
+            <button
+              type="button"
+              aria-label={t`次の画像`}
+              onClick={() =>
+                setIndex((value) => (value + 1) % props.images.length)
+              }
+              className="-translate-y-1/2 absolute top-1/2 right-2 flex size-10 items-center justify-center rounded-full bg-background/80 shadow-sm backdrop-blur transition-colors hover:bg-background"
+            >
+              <ChevronRightIcon className="size-5" />
+            </button>
+            <span className="absolute right-2 bottom-2 rounded-full bg-black/55 px-2 py-0.5 font-bold text-[11px] text-white tabular-nums">
+              {index + 1} / {props.images.length}
+            </span>
+          </>
         )}
       </div>
       {props.images.length > 1 && (

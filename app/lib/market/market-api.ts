@@ -67,8 +67,32 @@ export type MarketSeller = {
   termsVersion: string
   agreedAt: number
   adultDeclared: boolean
+  /** 紹介文（bioLang の言語） */
   bio: string
+  /** 紹介文の英語版（ほかの言語の人に出す） */
+  bioEn?: string
+  bioLang?: string
   needsReagree: boolean
+}
+
+/** 紹介文の 2 つの版（本人の言語・英語） */
+export type MarketSellerBio = {
+  bio: string
+  bioEn?: string
+  bioLang?: string
+}
+
+/**
+ * 見る人の言語に合う紹介文。紹介文と同じ言語ならその文、違えば英語版（無ければ元の文）
+ */
+export const pickSellerBio = (
+  seller: MarketSellerBio | null | undefined,
+  locale: string,
+) => {
+  if (!seller) return ""
+  const lang = seller.bioLang ?? "ja"
+  if (lang === locale) return seller.bio || seller.bioEn || ""
+  return seller.bioEn || seller.bio || ""
 }
 
 export type MarketHomeData = {
@@ -81,6 +105,8 @@ export type MarketHomeData = {
     productCount: number
     salesCount: number
     bio: string
+    bioEn?: string
+    bioLang?: string
   }>
   tags: Array<{ tag: string; count: number }>
   tagSections: Array<{ tag: string; products: MarketProduct[] }>
@@ -95,7 +121,7 @@ export type MarketProductDetail = {
   /** 見ている人がお気に入りにしているか（ログインしていなければ false） */
   favorited?: boolean
   isOwner: boolean
-  seller: { bio: string } | null
+  seller: MarketSellerBio | null
   moreFromSeller: MarketProduct[]
   users: MarketUsers
 }
@@ -379,6 +405,9 @@ export const marketErrorMessage = (error: unknown, i18n: I18n) => {
     UNDER_18: msg`18歳未満の方は換金できません`,
     MANUAL_PAYOUT_DISABLED: msg`いまは振込の申請を受け付けていません`,
     DISABLED: msg`マーケットはいま停止中です`,
+    LIMIT: msg`AI で作れるのは 1 日 5 回までです。明日またお試しください`,
+    AI_FAILED: msg`AI で作れませんでした。もう一度お試しください（回数は減りません）`,
+    AI_UNAVAILABLE: msg`いまは AI で作れません`,
     NETWORK_ERROR: msg`通信が切れました。電波のよい所でもう一度お試しください`,
     Unauthorized: msg`ログインしてください`,
   }
