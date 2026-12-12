@@ -181,8 +181,8 @@ msgid "表示する優先度（全体の数字で均等割りして確率を算�
 msgstr "Prioritas tampilan (probabilitas dihitung dari total angka, makin tinggi makin besar probabilitasnya)"
 
 #: app/components/market/market-product-editor.tsx
-msgid "価格（コイン）"
-msgstr "Harga (koin)"
+#~ msgid "価格（コイン）"
+#~ msgstr "Harga (koin)"
 
 #: app/lib/legal-pages.ts
 msgid "参加できるのは 18 歳以上で、日本国内の銀行口座を持ち、Stripe で本人確認と口座登録をした方です。"
@@ -782,6 +782,10 @@ msgstr "Gagal memperbarui urutan seri"
 msgid "クリップボードにコピーしました"
 msgstr "Disalin ke papan klip"
 
+#: app/components/market/market-product-editor.tsx
+msgid "クリエイター報酬の設定"
+msgstr "Pengaturan hadiah kreator"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "呪文まとめ"
@@ -1341,6 +1345,10 @@ msgstr "Informasi dasar mengenai perusahaan yang mengoperasikan Aipictors"
 msgid "みんなのモデルで生成"
 msgstr "Buat dengan model komunitas"
 
+#: app/components/market/market-product-editor.tsx
+msgid "ここにファイルをドロップ"
+msgstr "Jatuhkan file di sini"
+
 #: app/components/seo-hubs/seo-hub-index-view.tsx
 msgid "名前で絞り込む"
 msgstr "Saring berdasarkan nama"
@@ -1592,6 +1600,10 @@ msgstr "Siapa saja dapat berpartisipasi dalam pengembangan dan menambahkan fitur
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "自分の絵からスタンプを作る・保存する・固定する"
 msgstr "Membuat, menyimpan, dan menyematkan stiker dari gambar Anda"
+
+#: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
+msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。プレミアムコインはマーケットの作品の購入にも。"
+msgstr "Koin gratis yang diterima setiap hari dari paket Anda dapat digunakan untuk dukungan, gacha, bingkai avatar, dan komisi. Sangat disarankan untuk menghabiskannya pada hari yang sama. Koin premium juga dapat digunakan untuk membeli karya di pasar."
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
 #: app/components/user/follow-relation-view.tsx
@@ -2415,6 +2427,7 @@ msgstr "Mahkota bintang aurora"
 msgid "作品一覧にいいね数を表示する"
 msgstr "Tampilkan jumlah suka pada daftar karya"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "{tag} を外す"
 msgstr "Hapus {tag}"
@@ -2675,6 +2688,10 @@ msgstr "Aturan (Ketentuan Hadiah Kreator)"
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgid "元に戻す"
 msgstr "Urungkan"
+
+#: app/components/market/market-product-editor.tsx
+msgid "例：夏のオリジナル壁紙集 30枚"
+msgstr "Contoh: Koleksi wallpaper asli musim panas 30 item"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "感想を書く"
@@ -3350,6 +3367,10 @@ msgstr "Daftar Paket (Komisi)"
 msgid "貢献度ランキング"
 msgstr "Peringkat kontribusi"
 
+#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+msgid "マーケット（出品・購入）"
+msgstr "Pasar (jual/beli)"
+
 #: app/components/support-super-chat.tsx
 msgctxt ", "
 msgid "・"
@@ -3636,6 +3657,10 @@ msgstr "Pengunggahan belum selesai. <0>Pilih file yang sama lagi untuk melanjutk
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "合成をやめる"
 msgstr "Batalkan komposisi"
+
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "マーケットの出品・売上"
+msgstr "Daftar dan penjualan pasar"
 
 #: app/routes/($lang).settings.color/route.tsx
 #~ msgid "入力済み"
@@ -4393,6 +4418,10 @@ msgstr "Dukungan obrolan (AI)"
 msgid "年齢区分について詳しく"
 msgstr "Lebih lanjut tentang klasifikasi usia"
 
+#: app/components/market/market-product-editor.tsx
+msgid "18歳以上向け"
+msgstr "Untuk usia 18 tahun ke atas"
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていた方へ"
 msgstr "Sudah memiliki akun Aipictors?"
@@ -4980,6 +5009,7 @@ msgid "金"
 msgstr "Jum"
 
 #: app/components/market/market-promo-banner.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "マーケットを見る"
 msgstr "Kunjungi pasar"
 
@@ -6122,6 +6152,11 @@ msgstr "Jika Anda memiliki pertanyaan atau permintaan, jangan ragu untuk menghub
 msgid "ブラウザだけで AI 画像を生成できます。毎日もらえるフリーコインで無料で試せて、できた画像はそのまま投稿できます。"
 msgstr "Buat gambar AI langsung di peramban Anda. Coba gratis dengan koin gratis setiap hari, lalu posting hasilnya."
 
+#. placeholder {0}: formatBytes(totalBytes)
+#: app/components/market/market-product-editor.tsx
+msgid "合計 {0}"
+msgstr "Total {0}"
+
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "作品一覧に「R-15」「R18G」ボタンを表示する"
 msgstr "Tampilkan tombol R-15 dan R-18G dalam daftar karya"
@@ -6788,6 +6823,10 @@ msgstr "Tidak ada produk untuk dijual."
 #: app/utils/leave-survey.ts
 msgid "欲しいモデル・LoRA がない"
 msgstr "Model atau LoRA yang diinginkan tidak ada"
+
+#: app/components/market/market-product-editor.tsx
+msgid "一覧での見え方"
+msgstr "Pratinjau dalam daftar"
 
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
 msgid "みんなの作品を見る"
@@ -9500,6 +9539,10 @@ msgstr "Gagal mempublikasikan"
 msgid "連携すると自動で反映されます。はじめての連携でフリーコインのプレゼントも"
 msgstr "Otomatis diperbarui setelah ditautkan, plus koin gratis pada penautan pertama"
 
+#: app/components/market/market-product-editor.tsx
+msgid "18歳以上・過激な表現"
+msgstr "18+ dan konten eksplisit"
+
 #: app/routes/($lang)._main.models.upload/components/user-model-import-callout.tsx
 msgid "Civitai のモデルは URL から追加できます"
 msgstr "Model Civitai dapat ditambahkan melalui URL."
@@ -9524,6 +9567,10 @@ msgstr "Memulihkan draf postingan Anda sebelumnya"
 msgctxt "server-error"
 msgid "AI判定の再依頼は現在できません"
 msgstr "Penilaian ulang oleh AI saat ini tidak tersedia."
+
+#: app/components/market/market-layout.tsx
+msgid "自分のショップ"
+msgstr "Toko saya"
 
 #. placeholder {0}: rows.length
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -9607,6 +9654,7 @@ msgstr "Profil Pictor-chan, model 3D, dan materi ilustrasi ada di sini"
 msgid "画像をドロップ、またはタップして選ぶ"
 msgstr "Seret gambar ke sini atau ketuk untuk memilih"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "手数料（10%）"
 msgstr "Biaya (10%)"
@@ -10129,6 +10177,10 @@ msgctxt "server-error"
 msgid "AI判定のリクエストに失敗しました"
 msgstr "Permintaan penilaian AI gagal."
 
+#: app/routes/dashboard/route.tsx
+msgid "表紙・サンプル画像とタイトルを決める（Aipictors に投稿した作品からも作れます）"
+msgstr "Tentukan sampul/gambar sampel dan judul (Anda juga dapat membuatnya dari karya yang telah diposting di Aipictors)"
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-generation-recipe-button.tsx
 msgid "3Dスタジオで作った作品は、ポーズやカメラなどのシーンごとスタジオで開きます。"
 msgstr "Untuk karya yang dibuat di 3D Studio, adegan termasuk pose dan kamera akan dibuka di studio."
@@ -10460,6 +10512,10 @@ msgstr "Rambut merah muda"
 msgid "アカウント"
 msgstr "Akun"
 
+#: app/routes/products.$id/route.tsx
+msgid "販売を始めました！"
+msgstr "Mulai dijual!"
+
 #: app/utils/leave-survey.ts
 msgid "Android アプリ"
 msgstr "Aplikasi Android"
@@ -10510,7 +10566,6 @@ msgstr "Hapus produk ini? (Pembeli akan tetap dapat mengunduhnya.)"
 msgid "空行を詰める"
 msgstr "Rapatkan baris kosong"
 
-#: app/components/market/market-product-editor.tsx
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -11338,6 +11393,10 @@ msgstr "Lihat gambar lebih besar"
 msgid "手を振っている"
 msgstr "Melambaikan tangan"
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
+msgid "マーケットで買う・売る"
+msgstr "Beli/jual di pasar"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "絞り込み中"
@@ -11617,6 +11676,7 @@ msgctxt "4th anniversary stats"
 msgid "投稿された作品"
 msgstr "Karya diposting"
 
+#: app/components/market/market-work-picker.tsx
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "作品を読み込めませんでした"
 msgstr "Tidak dapat memuat karya Anda"
@@ -11995,6 +12055,10 @@ msgstr "Buram"
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんは実績を {unlockedCount} 個達成しています。投稿・いいね・毎日のログインでバッジを集めよう"
 msgstr "{name} telah membuka {unlockedCount} pencapaian. Kumpulkan lencana dengan memposting, menyukai, dan masuk setiap hari"
+
+#: app/components/market/market-product-editor.tsx
+msgid "一覧に出る表紙は必須。サンプルは購入前に誰でも見られます（20枚まで）"
+msgstr "Sampul yang terlihat di daftar wajib diisi. Sampel dapat dilihat oleh siapa saja sebelum membeli (maksimum 20 gambar)"
 
 #: app/components/work/work-viewer-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
@@ -12457,8 +12521,8 @@ msgid "マスコットキャラクター"
 msgstr "Karakter Maskot"
 
 #: app/components/market/market-product-editor.tsx
-msgid "全年齢・R-15 の売上は、クリエイター報酬に参加していれば換金できます（参加していなければプレミアムコインで受け取ります）。"
-msgstr "Penjualan karya untuk semua umur/R-15 dapat dicairkan jika Anda berpartisipasi dalam program hadiah kreator (jika tidak, akan diterima sebagai koin premium)."
+#~ msgid "全年齢・R-15 の売上は、クリエイター報酬に参加していれば換金できます（参加していなければプレミアムコインで受け取ります）。"
+#~ msgstr "Penjualan karya untuk semua umur/R-15 dapat dicairkan jika Anda berpartisipasi dalam program hadiah kreator (jika tidak, akan diterima sebagai koin premium)."
 
 #. placeholder {0}: names[kind]
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
@@ -13133,6 +13197,7 @@ msgstr "Bingkai avatar eksklusif"
 msgid "動くアイコン・ヘッダー（GIF など）は "
 msgstr "Avatar dan header animasi (GIF, dll.) adalah "
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "クリエイター報酬（換金）"
 msgstr "Hadiah kreator (cairkan uang)"
@@ -13707,6 +13772,10 @@ msgstr "Musim Semi"
 msgid "関連リンク"
 msgstr "Tautan Terkait"
 
+#: app/components/market/market-product-editor.tsx
+msgid "軽い露出・流血"
+msgstr "Eksposur ringan/darah"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "Aipictorsのロゴ素材をダウンロードしていただけます。メディア掲載や紹介記事などでご活用ください。"
 msgstr "Unduh materi logo Aipictors. Gunakan untuk liputan media, artikel, dan keperluan promosi lainnya."
@@ -13972,6 +14041,10 @@ msgstr "Kandidat teks diterapkan"
 msgid "前の作品"
 msgstr "Karya sebelumnya"
 
+#: app/components/market/market-product-editor.tsx
+msgid "商品の情報"
+msgstr "Informasi produk"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "通報の理由を書いてください"
 msgstr "Harap tuliskan alasan pelaporan"
@@ -13993,6 +14066,10 @@ msgstr "Bonus rujukan Aipictors. Teman yang mendaftar dari tautan Anda dapat 300
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "スタンダードから"
 msgstr "Mulai dari Standard"
+
+#: app/lib/market/market-api.ts
+msgid "通信が切れました。電波のよい所でもう一度お試しください"
+msgstr "Koneksi terputus. Silakan coba lagi di area dengan sinyal yang lebih baik."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-bot-grading.tsx
 msgctxt "AI grading"
@@ -14494,6 +14571,7 @@ msgid "構成で使われたモデルは、いまは生成に使えません"
 msgstr "Model yang digunakan dalam konfigurasi saat ini tidak dapat digunakan untuk pembuatan."
 
 #: app/components/genre-works/genre-new-works.tsx
+#: app/components/market/market-work-picker.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -16173,6 +16251,10 @@ msgctxt "server-error"
 msgid "ユーザーが見つかりませんでした。"
 msgstr "Pengguna tidak ditemukan."
 
+#: app/components/market/market-product-editor.tsx
+msgid "ひな形を入れる"
+msgstr "Gunakan templat"
+
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "プランに加入している間は、達成でもらえるフリーコインがすべて2倍になります"
 msgstr "Selama berlangganan paket, setiap pencapaian akan memberikan dua kali lipat koin gratis"
@@ -16570,6 +16652,10 @@ msgctxt "server-error"
 msgid "Google アカウントが連携されていません。"
 msgstr "Akun Google belum ditautkan."
 
+#: app/components/market/market-product-editor.tsx
+msgid "価格と年齢区分"
+msgstr "Harga dan kategori usia"
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "毎日のコインで推し・ガチャ"
 msgstr "Koin harian untuk dukung & gacha"
@@ -16738,6 +16824,7 @@ msgstr "Harap periksa nomor rekening Anda."
 msgid "リクエストするにはログインしてください"
 msgstr "Masuk untuk mengirimkan komisi"
 
+#: app/components/market/market-layout.tsx
 #: app/components/onboarding-steps.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
@@ -17208,6 +17295,10 @@ msgstr "Karya terpopuler minggu ini adalah “{weeklyTopTitle}”."
 msgid "気に入った提案を採用すると、手数料を引いた報酬がその人に届きます。締切までに採用しないと、いいねが一番多い提案が自動で採用されます。"
 msgstr "Jika Anda memilih usulan yang Anda sukai, hadiah (dikurangi biaya) akan diberikan kepada kreatornya. Jika Anda tidak memilih usulan sebelum batas waktu, usulan yang paling banyak disukai akan otomatis terpilih."
 
+#: app/components/market/user-market-strip.tsx
+msgid "マーケットで販売中"
+msgstr "Dijual di pasar"
+
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "日本語・英語で探す"
 msgstr "Cari dalam bahasa Jepang atau Inggris"
@@ -17416,8 +17507,8 @@ msgid "Aipictors動画生成"
 msgstr "Pembuatan Video Aipictors"
 
 #: app/components/market/market-product-editor.tsx
-msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
-msgstr "Gambar, ZIP, PDF, atau MP4. Maks. 95MB per file, total maks. 4GB. Anda tidak dapat menghapus file setelah ada penjualan (namun bisa menambah file baru)."
+#~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
+#~ msgstr "Gambar, ZIP, PDF, atau MP4. Maks. 95MB per file, total maks. 4GB. Anda tidak dapat menghapus file setelah ada penjualan (namun bisa menambah file baru)."
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -18604,6 +18695,10 @@ msgstr "Anda memiliki draf yang belum selesai"
 msgid "使った"
 msgstr "Digunakan"
 
+#: app/routes/dashboard/route.tsx
+msgid "販売するファイル（画像・ZIP・PDF・動画）を入れて販売開始"
+msgstr "Unggah file (gambar, ZIP, PDF, video) untuk mulai menjual"
+
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-seller-onboarding.tsx
 #: app/routes/dashboard/route.tsx
@@ -18897,6 +18992,10 @@ msgstr "Pangkuan"
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AIによる作品の評価とコメントを受け取れます"
 msgstr "Terima penilaian AI dan komentar untuk karya Anda"
+
+#: app/components/market/market-product-editor.tsx
+msgid "1件売れると"
+msgstr "Untuk setiap penjualan"
 
 #. placeholder {0}: toDateText(activePass.periodEnd)
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
@@ -19386,6 +19485,10 @@ msgstr "※Pengaturan ControlNet tidak akan dipulihkan."
 msgid "公式 LoRA"
 msgstr "LoRA Resmi"
 
+#: app/components/market/market-work-picker.tsx
+msgid "まだ投稿した作品がありません"
+msgstr "Belum ada karya yang diposting"
+
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-tag-textarea.tsx
 msgid "タグ候補"
 msgstr "Saran Tag"
@@ -19412,6 +19515,10 @@ msgstr "Tekan “Promosikan” di halaman karya Anda yang dipublikasikan"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid " を読んで同意します"
 msgstr " dan saya setuju"
+
+#: app/routes/products.$id/route.tsx
+msgid "X などでシェアすると見てもらいやすくなります。売上は「出品の管理・売上」で確認できます。"
+msgstr "Membagikan di X atau platform lain membantu orang lain menemukan karya Anda. Anda dapat memeriksa penjualan di \"Kelola daftar dan penjualan.\""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 msgid "Seeds"
@@ -20431,8 +20538,8 @@ msgid "あなたの提案"
 msgstr "Usulan Anda"
 
 #: app/routes/dashboard/route.tsx
-msgid "まだ出品していません"
-msgstr "Belum ada produk yang diposting"
+#~ msgid "まだ出品していません"
+#~ msgstr "Belum ada produk yang diposting"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "達成した人"
@@ -20463,6 +20570,10 @@ msgstr "Bahasa/Language"
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
 msgid "限定公開（URLを知っているユーザのみ公開）"
 msgstr "Terbatas (Hanya pengguna dengan URL yang dapat melihat)"
+
+#: app/components/market/market-product-editor.tsx
+msgid "保存していない変更があります"
+msgstr "Anda memiliki perubahan yang belum disimpan"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お題やイベントのタグを付けて投稿するだけで参加"
@@ -20687,7 +20798,9 @@ msgstr "Bingkai hati rose gold dengan Pictor-chan di kanan bawah"
 msgid "開始日"
 msgstr "Mulai"
 
+#. placeholder {0}: Math.floor(net * YEN_PER_COIN).toLocaleString()
 #. placeholder {0}: item.price
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).r.users.$user._index/components/user-fanza-items-section.tsx
 msgid "{0} 円"
 msgstr "¥{0}"
@@ -21531,6 +21644,10 @@ msgctxt "server-error"
 msgid "イベントIDが不正です"
 msgstr "ID event tidak valid"
 
+#: app/components/market/market-product-editor.tsx
+msgid "全年齢・R-15 の売上は、クリエイター報酬に参加していれば換金できます。"
+msgstr "Penjualan dari karya semua umur/R-15 dapat dicairkan jika Anda berpartisipasi dalam hadiah kreator."
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgctxt "days"
 msgid "日"
@@ -21641,7 +21758,6 @@ msgid "このページの3Dは、投稿するときにテイスト「リアル�
 msgstr "“3D” di sini berarti karya yang diunggah dengan gaya “Real”: terutama gambar AI mirip foto, beserta karya bergaya 3DCG."
 
 #: app/components/market/market-layout.tsx
-#: app/components/market/market-product-editor.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/password-login-form.tsx
@@ -23187,6 +23303,11 @@ msgstr "Daftar ilustrasi AI R18 dengan tag “{tagLabel}”"
 msgid "続けて投稿"
 msgstr "Posting lagi"
 
+#. placeholder {0}: file.name
+#: app/components/market/market-product-editor.tsx
+msgid "{0} を削除"
+msgstr "Hapus {0}"
+
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "履歴を読み込めませんでした"
 msgstr "Gagal memuat riwayat"
@@ -23537,6 +23658,10 @@ msgctxt "server-error"
 msgid "対象コメントは審査待ちではありません。"
 msgstr "Komentar target tidak sedang menunggu peninjauan."
 
+#: app/components/market/market-product-editor.tsx
+msgid "作品の画像とタイトル・タグを入れました"
+msgstr "Gambar, judul, dan tag karya telah diimpor"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "作られたスタンプ"
@@ -23753,6 +23878,11 @@ msgstr "Ketuk Urutkan atau tekan lama pada gambar untuk mengurutkan ulang (geser
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "過去のお題と比べています"
 msgstr "Memeriksa tema harian sebelumnya"
+
+#. placeholder {0}: PRICE_MAX.toLocaleString()
+#: app/components/market/market-product-editor.tsx
+msgid "価格（{PRICE_MIN}〜{0} コイン）"
+msgstr "Harga ({PRICE_MIN} hingga {0} koin)"
 
 #: app/components/like-button.tsx
 #: app/components/work/dialog-like-button.tsx
@@ -24662,6 +24792,10 @@ msgstr "Anda setuju dengan ketentuan penggunaan pembuatan gambar"
 msgid "「{0}」に当てはまる設定は見つかりませんでした"
 msgstr "Tidak ada pengaturan yang cocok dengan \"{0}\""
 
+#: app/components/market/market-product-editor.tsx
+msgid "売れたあとはファイルを削除できません（追加はできます）"
+msgstr "File tidak dapat dihapus setelah terjual (tetapi Anda bisa menambahkan lebih banyak)"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "関節を自由に曲げる"
 msgstr "Tekuk sendi secara bebas"
@@ -24814,6 +24948,10 @@ msgstr "Ingin buat lebih banyak?"
 msgid "画像の生成に失敗しました。コイン消費なしで同じ条件の再リクエストができます。"
 msgstr "Pembuatan gambar gagal. Anda dapat memintanya lagi dengan pengaturan yang sama tanpa menggunakan koin."
 
+#: app/components/market/market-work-picker.tsx
+msgid "自分の作品だけ使えます"
+msgstr "Gunakan hanya karya Anda sendiri"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "プランに加入した人"
 msgstr "Orang yang bergabung ke paket"
@@ -24914,6 +25052,10 @@ msgstr "Pembuatan dari gambar, perbaikan gambar AI, dan Gemini Nano Banana"
 msgctxt "meta"
 msgid "表示コンテンツ設定"
 msgstr "Pengaturan Tampilan Konten"
+
+#: app/components/market/market-product-editor.tsx
+msgid "販売中です"
+msgstr "Sedang dijual"
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -25226,7 +25368,7 @@ msgstr "Tidak dapat mematikan notifikasi. Coba lagi nanti."
 msgid "全15ステージ"
 msgstr "15 stage"
 
-#. placeholder {0}: uploading.done + 1
+#. placeholder {0}: uploading.index + 1
 #. placeholder {1}: uploading.total
 #: app/components/market/market-product-editor.tsx
 msgid "アップロード中 {0}/{1}"
@@ -25413,6 +25555,7 @@ msgstr "Lihat semua keuntungan"
 #~ msgid "ghost"
 #~ msgstr "Ghost"
 
+#: app/components/market/market-product-editor.tsx
 #: app/lib/market/market-api.ts
 msgid "売れたあとの商品は年齢区分を変えられません"
 msgstr "Anda tidak dapat mengubah kategori usia produk setelah terjual"
@@ -25491,6 +25634,10 @@ msgstr "Thumbnail / gambar sampel"
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields.tsx
 msgid "タグを入力して Enter"
 msgstr "Ketik tag dan tekan Enter"
+
+#: app/routes/dashboard/route.tsx
+msgid "はじめての出品"
+msgstr "Pertama kali menjual"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
@@ -25828,6 +25975,10 @@ msgstr "Ditambahkan oleh"
 msgid "StableDiffusionなど"
 msgstr "Termasuk StableDiffusion"
 
+#: app/components/market/market-product-editor.tsx
+msgid "だれでも見られる"
+msgstr "Terlihat oleh semua orang"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "女神"
@@ -26081,6 +26232,11 @@ msgstr "Setelah pembelian"
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "Aipictors の作品は 4 つの年齢区分に分かれています。どの区分の作品を一覧に出すかを選べます。"
 msgstr "Karya Aipictors dibagi menjadi 4 klasifikasi usia. Anda dapat memilih klasifikasi mana yang ditampilkan dalam daftar."
+
+#. placeholder {0}: products.length
+#: app/components/market/user-market-strip.tsx
+msgid "{0} 件の商品"
+msgstr "{0} item"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -26384,6 +26540,10 @@ msgstr "Segmen"
 msgid "下書きを自動保存しました"
 msgstr "Draf disimpan otomatis"
 
+#: app/components/market/market-product-editor.tsx
+msgid "換金するとおよそ"
+msgstr "Estimasi jumlah pencairan"
+
 #: app/components/app/app-not-found-page.tsx
 msgid "風景"
 msgstr "Pemandangan"
@@ -26672,6 +26832,7 @@ msgid "画像を確認中"
 msgstr "Sedang memeriksa gambar"
 
 #: app/components/market/market-product-card.tsx
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
@@ -27425,6 +27586,7 @@ msgstr "Judul"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/home-footer.tsx
+#: app/components/market/market-product-editor.tsx
 #: app/components/pose-library/pose-library-parts.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -27648,6 +27810,10 @@ msgstr "Bisakah aku melihat prompt-nya?"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "オーバーレイ"
 msgstr "Overlay"
+
+#: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
+msgid "クリエイターの画像集・マンガ・壁紙などをプレミアムコインで購入できます。自分の作品を出品すれば、売上は換金できます（全年齢はクリエイター報酬、R-18 は銀行振込）。"
+msgstr "Anda dapat membeli koleksi gambar, manga, wallpaper, dan lainnya dari kreator dengan koin premium. Jika Anda menjual karya Anda sendiri, Anda dapat mencairkan penghasilan Anda (semua umur melalui hadiah kreator, R-18 melalui transfer bank)."
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "通報の理由（運営だけが見ます）"
@@ -28057,6 +28223,10 @@ msgstr "Maks {maxSizeLabel} per gambar, maks 200 gambar"
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "フリー受取内訳"
 msgstr "Rincian dukungan gratis"
+
+#: app/components/market/market-product-editor.tsx
+msgid "表紙とサンプル"
+msgstr "Sampul dan sampel"
 
 #: app/lib/generation-sampler.ts
 msgid "やわらかい絵柄。同じ Seed でも毎回少し変わる"
@@ -28670,6 +28840,11 @@ msgstr "Karya tidak ditemukan."
 msgid "ガチャを引く"
 msgstr "Tarik gacha"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+msgctxt "New feature badge"
+msgid "NEW"
+msgstr "BARU"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
 msgstr "Pose untuk tipe tubuh dewasa. Harap ikuti pengaturan R18 dan ketentuan penggunaan saat melakukan pembuatan."
@@ -29087,6 +29262,7 @@ msgid "同じ画像・プロンプトで動画を作る"
 msgstr "Buat video dengan gambar dan prompt yang sama"
 
 #: app/components/app/app-mobile-tab-bar.tsx
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "マイページ"
 msgstr "Halamanku"
@@ -29759,6 +29935,10 @@ msgstr "Konten yang dilarang"
 msgid "プロンプトを大きく編集します"
 msgstr "Edit prompt secara ekstensif"
 
+#: app/components/market/user-market-strip.tsx
+msgid "画像集・壁紙・差分などをコインで販売。売上は換金できます"
+msgstr "Jual koleksi gambar, wallpaper, varian, dll. dengan koin. Anda dapat mencairkan penghasilan."
+
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "24か月目"
 #~ msgstr "Bulan ke-24"
@@ -30360,6 +30540,10 @@ msgctxt "Added"
 msgid "追加"
 msgstr "Ditambahkan"
 
+#: app/components/market/market-product-editor.tsx
+msgid "販売するファイル"
+msgstr "File untuk dijual"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作った動画の権利や商用利用はどうなりますか？"
 msgstr "Bagaimana dengan hak cipta dan penggunaan komersial dari video yang dibuat?"
@@ -30626,6 +30810,8 @@ msgstr "Otot"
 
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)
+#. placeholder {0}: net.toLocaleString()
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "{0} コイン"
 msgstr "{0} koin"
@@ -31816,8 +32002,8 @@ msgid "この形式のファイルはアップロードできません（画像�
 msgstr "Format file ini tidak dapat diunggah (tersedia: Gambar, ZIP, PDF, MP4)"
 
 #: app/components/market/market-product-editor.tsx
-msgid "サンプル画像（購入前に誰でも見られます。20枚まで）"
-msgstr "Gambar sampel (dapat dilihat siapa saja sebelum membeli, maks. 20)"
+#~ msgid "サンプル画像（購入前に誰でも見られます。20枚まで）"
+#~ msgstr "Gambar sampel (dapat dilihat siapa saja sebelum membeli, maks. 20)"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "コード"
@@ -32057,6 +32243,7 @@ msgctxt "prompt-keyword"
 msgid "学生"
 msgstr "Pelajar"
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/dashboard/route.tsx
 #: app/routes/products.$id/route.tsx
@@ -32165,6 +32352,10 @@ msgstr "Masuk untuk melihat peringkat kontribusi."
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "広告なしで見て、毎日のコインで推せる"
 msgstr "Bebas iklan dan dukung dengan koin harian"
+
+#: app/components/market/market-product-editor.tsx
+msgid "Aipictors のアカウントでそのまま出品できます。"
+msgstr "Anda dapat mulai menjual dengan akun Aipictors Anda sekarang juga."
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "説明やサンプル画像はアップロード後に「編集」から追加できます"
@@ -32836,6 +33027,10 @@ msgstr "Masukkan URL halaman lingkaran doujin FANZA Anda untuk menampilkan karya
 msgid "終わる"
 msgstr "Selesai"
 
+#: app/components/market/market-product-editor.tsx
+msgid "またはクリックして選ぶ（まとめて選べます）"
+msgstr "Atau klik untuk memilih (dapat memilih banyak file)"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "夜光くらげ"
@@ -32864,6 +33059,10 @@ msgstr "Saring berdasarkan jenis"
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "タグ {count} ・ クリエイター {0}"
 msgstr "Tag {count} · Kreator {0}"
+
+#: app/components/market/market-product-editor.tsx
+msgid "この商品を削除"
+msgstr "Hapus produk ini"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "口座は Stripe が管理（Aipictors は保存しません）"
@@ -32912,6 +33111,10 @@ msgstr "Tidak ada apa-apa"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "履歴・生成中 {runningCount}"
 msgstr "Riwayat · {runningCount} sedang dibuat"
+
+#: app/routes/products.$id/route.tsx
+msgid "URL をコピーしました"
+msgstr "URL disalin"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -33632,6 +33835,10 @@ msgstr "Isi"
 msgid "自分のプランを出品する"
 msgstr "Daftarkan paket Anda"
 
+#: app/components/market/market-product-editor.tsx
+msgid "中身が伝わる数枚を。全部を見せたくないときは、縮小・一部だけ・透かし入りの画像がおすすめです"
+msgstr "Sertakan beberapa file yang menunjukkan isinya. Jika Anda tidak ingin menampilkan semuanya, kami sarankan menggunakan gambar yang diperkecil, parsial, atau dengan tanda air."
+
 #: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.models.train/route.tsx
 msgid "LoRA を学習する"
@@ -34050,8 +34257,8 @@ msgid "雑談"
 msgstr "Obrolan santai"
 
 #: app/components/market/market-layout.tsx
-msgid "コインを購入（Aipictors）"
-msgstr "Beli koin (Aipictors)"
+#~ msgid "コインを購入（Aipictors）"
+#~ msgstr "Beli koin (Aipictors)"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に同意したことになります。サイトの外でのやり取り・支払いはできません。"
@@ -34321,6 +34528,11 @@ msgstr "Untuk mempertahankan perspektif ruangan atau jalan"
 #: app/components/image-filter-panel.tsx
 msgid "レンズ"
 msgstr "Lensa"
+
+#: app/components/market/market-product-editor.tsx
+#: app/components/market/market-work-picker.tsx
+msgid "投稿した作品から作る"
+msgstr "Buat dari karya yang diposting"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -35123,8 +35335,8 @@ msgid "いいね・コメント・作品の投稿"
 msgstr "Suka, komentar, dan posting karya"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
-msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
-msgstr "Koin gratis yang didapat setiap hari dari paket juga dapat digunakan untuk dukungan, gacha, bingkai avatar, dan komisi. Gunakan di hari yang sama agar lebih menguntungkan."
+#~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
+#~ msgstr "Koin gratis yang didapat setiap hari dari paket juga dapat digunakan untuk dukungan, gacha, bingkai avatar, dan komisi. Gunakan di hari yang sama agar lebih menguntungkan."
 
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
@@ -35225,6 +35437,11 @@ msgstr "Status diperbarui"
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "{activeCount, plural, other {{activeCount} 件を取り込み中}}"
 msgstr "{activeCount, plural, other {Mengimpor {activeCount} model}}"
+
+#. placeholder {0}: PRICE_MAX.toLocaleString()
+#: app/components/market/market-product-editor.tsx
+msgid "価格は {PRICE_MIN}〜{0} コインで入れてください"
+msgstr "Masukkan harga antara {PRICE_MIN} dan {0} koin"
 
 #: app/components/user-models/user-model-report-dialog.tsx
 msgid "通報に失敗しました"
@@ -36011,8 +36228,8 @@ msgstr "Banding Anda telah dikirim. Harap tunggu konfirmasi."
 
 #. placeholder {0}: net.toLocaleString()
 #: app/components/market/market-product-editor.tsx
-msgid "10〜50,000 コイン。手数料 10% を引いた {0} コイン分が売上になります"
-msgstr "10–50.000 koin. Anda akan menerima {0} koin setelah dipotong biaya 10%"
+#~ msgid "10〜50,000 コイン。手数料 10% を引いた {0} コイン分が売上になります"
+#~ msgstr "10–50.000 koin. Anda akan menerima {0} koin setelah dipotong biaya 10%"
 
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開しています…"
@@ -36318,6 +36535,7 @@ msgstr "Area istirahat tempat Anda bisa melihat Pictor-chan milik orang lain sec
 #: app/components/market/market-age-gate.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-promo-banner.tsx
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "マーケット"
 msgstr "Market"
 
@@ -36940,6 +37158,10 @@ msgctxt "Picked"
 msgid "採用"
 msgstr "Terpilih"
 
+#: app/components/market/market-work-picker.tsx
+msgid "選んだ作品の画像を表紙とサンプルに、タイトル・タグ・年齢区分も入れます。販売するファイル（高画質の元データや差分など）は、このあと追加してください。"
+msgstr "Menggunakan gambar dari karya yang dipilih sebagai sampul dan sampel, serta mengisi judul, tag, dan kategori usia. Harap tambahkan file yang akan dijual (data asli beresolusi tinggi, varian, dll.) setelah ini."
+
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "もっと"
 msgstr "Lainnya"
@@ -37123,6 +37345,10 @@ msgstr "Ilustrasi AI 2D dan Karya Bergaya Anime Populer"
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "プランごとの累計でランクが上がり、プロフィールの実績に並びます"
 msgstr "Peringkat Anda naik berdasarkan total akumulasi untuk setiap paket dan ditampilkan di pencapaian profil Anda"
+
+#: app/components/market/market-product-editor.tsx
+msgid "購入した人だけが保存できます。画像・ZIP・PDF・MP4・WebM、1ファイル 95MB まで（合計 4GB）"
+msgstr "Hanya pembeli yang dapat mengunduh. Gambar, ZIP, PDF, MP4, WebM; hingga 95MB per file (total 4GB)"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "有料プラン"
@@ -37917,6 +38143,7 @@ msgid "{TRIAL_DAYS}日間無料で試す"
 msgstr "Coba gratis selama {TRIAL_DAYS} hari"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
+#: app/routes/products.$id/route.tsx
 msgid "X でシェア"
 msgstr "Bagikan di X"
 
@@ -39181,6 +39408,10 @@ msgstr "Model ini meminta pencantuman nama penulis"
 msgid "あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。"
 msgstr "Ikuti Hadiah Kreator untuk mengubah dukungan koin premium berbayar yang Anda terima menjadi hadiah yang ditransfer ke rekening bank (jika Anda tidak mempublikasikan karya R18 / R18G)."
 
+#: app/components/market/market-work-picker.tsx
+msgid "Aipictors に作品を投稿"
+msgstr "Posting karya ke Aipictors"
+
 #: app/components/gacha/gacha-performance.tsx
 msgid "画像を保存しました"
 msgstr "Gambar disimpan"
@@ -39292,6 +39523,10 @@ msgstr "Ada {plannedCount} yang sedang dikembangkan saat ini. Tidak sabar menung
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "房"
 msgstr "Kuncir"
+
+#: app/components/market/market-product-editor.tsx
+msgid "販売までのチェック"
+msgstr "Daftar periksa pra-penjualan"
 
 #: app/routes/($lang)._main.contributors/assets/contributors.ts
 msgid "広報、ぴくたーちゃんLoRAの開発などにコントリビュート頂いております。"
@@ -39660,6 +39895,10 @@ msgstr "Peringkat total"
 msgid "ぴくたーちゃんランの結果"
 msgstr "Hasil Pictor-chan Run"
 
+#: app/components/market/market-product-editor.tsx
+msgid "あと{remaining}項目で販売できます"
+msgstr "{remaining} langkah lagi untuk mulai menjual"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "生成・推し・ガチャなどに好きに分けて使えます。毎日のフリーコインはその日の24時（日本時間）に失効します。"
 msgstr "Bisa dibagi sesuka hati untuk pembuatan, dukungan, gacha, dll. Koin gratis harian kedaluwarsa pada pukul 24:00 (JST) hari itu."
@@ -39806,8 +40045,8 @@ msgid "AIで構図を作る"
 msgstr "Buat Komposisi AI"
 
 #: app/components/market/market-product-editor.tsx
-msgid "タグ（スペース区切り・10個まで）"
-msgstr "Tag (dipisahkan spasi, maksimal 10)"
+#~ msgid "タグ（スペース区切り・10個まで）"
+#~ msgstr "Tag (dipisahkan spasi, maksimal 10)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱かれる側"
@@ -39860,6 +40099,10 @@ msgstr "Spam / promosi"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "作品を投稿する"
 msgstr "Posting karya"
+
+#: app/components/market/market-product-editor.tsx
+msgid "下書き保存"
+msgstr "Simpan draf"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang)._main.presskit._index/route.tsx
@@ -40709,6 +40952,11 @@ msgstr "Lihat paket ini"
 msgctxt "server-error"
 msgid "スタンプの削除に失敗しました。"
 msgstr "Gagal menghapus stiker."
+
+#. placeholder {0}: product.title
+#: app/routes/products.$id/route.tsx
+msgid "「{0}」を Aipictors マーケットで販売中です"
+msgstr "\"{0}\" sedang dijual di pasar Aipictors"
 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "ランドセル"
@@ -41620,8 +41868,8 @@ msgid "ブックマーク"
 msgstr "Markah"
 
 #: app/components/market/market-product-editor.tsx
-msgid "販売するファイル（購入した人だけが保存できます）"
-msgstr "File untuk dijual (hanya pembeli yang dapat menyimpannya)"
+#~ msgid "販売するファイル（購入した人だけが保存できます）"
+#~ msgstr "File untuk dijual (hanya pembeli yang dapat menyimpannya)"
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "通報とブロック"
@@ -41728,6 +41976,11 @@ msgstr "Aktif"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "ポーズを左右反転"
 msgstr "Cerminkan pose"
+
+#. placeholder {0}: file.name
+#: app/components/market/market-product-editor.tsx
+msgid "{0}: この形式は販売できません（画像・ZIP・PDF・MP4・WebM）"
+msgstr "{0}: Format ini tidak dapat dijual (Gambar, ZIP, PDF, MP4, WebM)"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgctxt "Posts"
@@ -41850,8 +42103,8 @@ msgid "児童ポルノと誤認される恐れがあったため、非公開と�
 msgstr "Konten telah disetel ke privat karena dikhawatirkan disalahartikan sebagai pornografi anak. Silakan lihat ketentuan penggunaan untuk kriteria penilaian."
 
 #: app/components/market/market-product-editor.tsx
-msgid "ファイルを追加"
-msgstr "Tambah file"
+#~ msgid "ファイルを追加"
+#~ msgstr "Tambah file"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
@@ -41878,6 +42131,10 @@ msgstr "Terakhir digunakan"
 #: app/routes/($lang).settings/components/settings-search.tsx
 msgid "検索をやめる"
 msgstr "Hapus pencarian"
+
+#: app/components/market/market-product-editor.tsx
+msgid "スペースか Enter で区切ります。探されやすい言葉を入れましょう"
+msgstr "Pisahkan dengan spasi atau Enter. Gunakan kata kunci yang memudahkan pencarian."
 
 #: app/components/user-models/user-model-edit-dialog.tsx
 msgid "ファイル以外の情報はいつでも変更できます"
@@ -43268,8 +43525,8 @@ msgid "すべて含む言葉"
 msgstr "Kata-kata yang harus cocok semua"
 
 #: app/components/market/market-product-editor.tsx
-msgid "表紙の画像（必須）"
-msgstr "Gambar sampul (wajib)"
+#~ msgid "表紙の画像（必須）"
+#~ msgstr "Gambar sampul (wajib)"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"
@@ -44173,6 +44430,11 @@ msgstr "Bukan mutual"
 msgid "ER SDE や新しいモデル向け"
 msgstr "Untuk ER SDE dan model baru"
 
+#. placeholder {0}: files.length
+#: app/components/market/market-product-editor.tsx
+msgid "{0} ファイル"
+msgstr "{0} file"
+
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "語の効き方はモデルによって違います。書き方の基本は"
 msgstr "Cara kerja kata bergantung pada model. Pelajari dasar-dasarnya di"
@@ -44750,6 +45012,10 @@ msgstr "Peringkat diaktifkan"
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
 msgstr "Terima kasih telah membaca halaman penting ini! Nikmati beberapa karya sebagai istirahat singkat."
 
+#: app/components/market/market-product-editor.tsx
+msgid "表紙の画像"
+msgstr "Gambar sampul"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・商用・非商用問わず、自由にご利用いただけます"
 msgstr "Bebas digunakan untuk tujuan komersial maupun nonkomersial"
@@ -45234,6 +45500,10 @@ msgstr "Tag, peringkat, tema, dan event"
 msgid "元の画像と比べる"
 msgstr "Bandingkan dengan aslinya"
 
+#: app/components/market/market-layout.tsx
+msgid "Aipictors+ プラン"
+msgstr "Paket Aipictors+"
+
 #: app/components/image-filter-panel.tsx
 msgid "適用済みフィルター"
 msgstr "Filter yang diterapkan"
@@ -45288,6 +45558,7 @@ msgstr "Event yang sedang berlangsung"
 msgid "まだ提案した募集はありません"
 msgstr "Anda belum mengirim entri apa pun"
 
+#: app/components/market/market-layout.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "コインを購入"
@@ -46186,6 +46457,10 @@ msgstr "Gagal membuat komposisi (koin tidak dipotong). Silakan ubah sedikit prom
 msgid "R18 AI小説の一覧"
 msgstr "Daftar Novel AI R18"
 
+#: app/components/market/market-product-editor.tsx
+msgid "Aipictors でログイン"
+msgstr "Masuk dengan Aipictors"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "リクエスト"
@@ -46403,6 +46678,10 @@ msgstr "Tindakan yang Dilarang"
 #: app/routes/($lang).settings.account._index/components/account-moderation-status.tsx
 msgid "{label}は 運営が解除するまで 停止されています（理由: {reason}）"
 msgstr "{label} ditangguhkan hingga dicabut oleh staf (alasan: {reason})"
+
+#: app/routes/products.$id/route.tsx
+msgid "URL をコピー"
+msgstr "Salin URL"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"
@@ -48423,6 +48702,10 @@ msgctxt "meta"
 msgid "Aipictors の{title}。イベントのタグを付けて投稿すると、AIイラストのイベント・コンテストに参加できます。"
 msgstr "{title} di Aipictors. Ikuti event dan kontes gambar AI dengan memposting pakai tag event."
 
+#: app/components/market/market-product-editor.tsx
+msgid "サンプル画像"
+msgstr "Gambar contoh"
+
 #: app/components/leave-survey-fields.tsx
 msgid "（任意）"
 msgstr "(opsional)"
@@ -48644,6 +48927,10 @@ msgstr "{imagesPerRequest, plural, other {{imagesPerRequest} gambar sekali buat}
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "追加すると、作品のコメント欄のスタンプボタンから使えるようになります。"
 msgstr "Setelah ditambahkan, Anda bisa menggunakannya dari tombol stiker di kolom komentar."
+
+#: app/routes/dashboard/route.tsx
+msgid "価格（10コイン〜）と年齢区分を選ぶ"
+msgstr "Pilih harga (mulai 10 koin) dan kategori usia"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "作りたい内容を書きます。英語のキーワードでも、日本語の文章でも大丈夫です。"
@@ -48874,6 +49161,10 @@ msgstr "Anda tidak memiliki koin premium"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "コインを買う"
 msgstr "Beli koin"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
+msgid "マーケットで販売する"
+msgstr "Jual di marketplace"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "いつ振り込まれますか？"
@@ -49865,6 +50156,10 @@ msgstr "Lihat dari atas"
 msgid "会社情報"
 msgstr "Informasi Perusahaan"
 
+#: app/components/market/market-product-editor.tsx
+msgid "換金できるのは、購入者が買ったプレミアムコインで払った分です（無料でもらったコインの分はプレミアムコインで受け取ります）。"
+msgstr "Anda hanya dapat mencairkan jumlah yang dibayarkan pembeli dengan koin premium (pendapatan dari koin gratis akan diterima sebagai koin premium)."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "ステップ数"
 msgstr "Langkah"
@@ -50272,6 +50567,10 @@ msgstr "Pertahankan tata letak secara kasar saja"
 msgid "解決しない"
 msgstr "Tidak terselesaikan"
 
+#: app/components/market/user-market-strip.tsx
+msgid "マーケットで作品を販売"
+msgstr "Jual karya di marketplace"
+
 #: app/components/works-index/reading-works-config.ts
 msgid "プロンプトのコツや制作の裏話が読めますよ！"
 msgstr "Anda bisa membaca tips prompt dan cerita di balik layarnya!"
@@ -50421,6 +50720,7 @@ msgstr "Anda yakin ingin keluar?"
 msgid "Aipictors は AI で作ったイラストの投稿・生成サイトです。"
 msgstr "Aipictors adalah situs untuk memposting dan membuat ilustrasi yang dibuat dengan AI."
 
+#: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 msgid "新規"
 msgstr "Baru"
