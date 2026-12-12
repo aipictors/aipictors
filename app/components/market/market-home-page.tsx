@@ -48,7 +48,7 @@ function MarketHeroBanners() {
   ]
   // スマホでは横に送る 1 行にして、商品の一覧が最初の画面に入るようにする
   return (
-    <div className="-mx-3 flex snap-x gap-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
+    <div className="-mx-3 flex snap-x scroll-px-3 gap-3 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
       {items.map((item) => {
         const className = `flex h-20 w-[78%] shrink-0 snap-start flex-col justify-end rounded-xl bg-gradient-to-br p-3.5 text-white shadow-sm transition-transform hover:scale-[1.01] sm:h-28 sm:w-auto sm:p-4 ${item.className}`
         const inner = (
