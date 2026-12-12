@@ -32262,6 +32262,7 @@ msgctxt "gacha-prize"
 msgid "夜光くらげ"
 msgstr "Medusa luminosa"
 
+#: app/components/work/viewer-next-work-card.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "最後の画像です"
 msgstr "Questa era l'ultima immagine"
@@ -36570,6 +36571,10 @@ msgstr "Richiesta di correzione dallo staff: {guideTitle}"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作ってはいけないものはありますか？"
 msgstr "Ci sono cose che non posso creare?"
+
+#: app/components/work/viewer-next-work-card.tsx
+msgid "次の作品へ"
+msgstr "Prossima opera"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 msgid "よく使われる呪文"

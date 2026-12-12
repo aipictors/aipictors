@@ -32261,6 +32261,7 @@ msgctxt "gacha-prize"
 msgid "夜光くらげ"
 msgstr "Sứa phát sáng"
 
+#: app/components/work/viewer-next-work-card.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "最後の画像です"
 msgstr "Đây là hình ảnh cuối cùng"
@@ -36569,6 +36570,10 @@ msgstr "Yêu cầu chỉnh sửa từ ban quản trị: {guideTitle}"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作ってはいけないものはありますか？"
 msgstr "Có nội dung nào bị cấm tạo không?"
+
+#: app/components/work/viewer-next-work-card.tsx
+msgid "次の作品へ"
+msgstr "Tác phẩm tiếp theo"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 msgid "よく使われる呪文"

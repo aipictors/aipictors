@@ -32259,6 +32259,7 @@ msgctxt "gacha-prize"
 msgid "夜光くらげ"
 msgstr "야광 해파리"
 
+#: app/components/work/viewer-next-work-card.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 msgid "最後の画像です"
 msgstr "마지막 이미지예요"
@@ -36567,6 +36568,10 @@ msgstr "운영진의 수정 요청: {guideTitle}"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "作ってはいけないものはありますか？"
 msgstr "만들면 안 되는 것이 있나요?"
+
+#: app/components/work/viewer-next-work-card.tsx
+msgid "次の作品へ"
+msgstr "다음 작품으로"
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 msgid "よく使われる呪文"
