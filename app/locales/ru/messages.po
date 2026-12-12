@@ -33583,7 +33583,7 @@ msgstr "Генерация не завершается или зависает"
 #. placeholder {0}: product.fileCount
 #: app/routes/products.$id/route.tsx
 msgid "{0} 個"
-msgstr ""
+msgstr "{0} шт."
 
 #: app/components/user/follow-suggestions.tsx
 msgid "こちらもおすすめ"
