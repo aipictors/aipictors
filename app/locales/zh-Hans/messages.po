@@ -3122,7 +3122,7 @@ msgstr "展开菜单"
 
 #: app/lib/legal-pages.ts
 msgid "公開停止や削除が誤りだと考える方は、異議申し立てができます。復元までの流れと、繰り返し侵害する方の扱いも書かれています。"
-msgstr ""
+msgstr "如果你认为公开停止或删除操作有误，可以提出申诉。页面中说明了恢复内容的流程，以及针对重复侵权行为的处理方式。"
 
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "作者のページ"
@@ -9602,7 +9602,7 @@ msgstr "查看对作品的通知和修改请求"
 
 #: app/lib/legal-pages.ts
 msgid "みんなのモデル（LoRA・チェックポイント）をアップロードする方は、作者の許諾（再配布・有料の画像生成サービスでの利用）を自分で確かめる責任があります。"
-msgstr ""
+msgstr "上传社区模型（LoRA、Checkpoint）的用户，有责任自行确认创作者的授权许可（包括再发布、在付费图像生成服务中使用等）。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Do you want to delete this stamp?"
@@ -35601,7 +35601,7 @@ msgstr "搜索词"
 #: app/components/home-footer.tsx
 #: app/lib/legal-pages.ts
 msgid "著作権ポリシー"
-msgstr ""
+msgstr "版权政策"
 
 #: app/components/rating-illustrations.tsx
 msgid "R18 には切り替えられません"
@@ -42541,7 +42541,7 @@ msgstr "雨"
 
 #: app/lib/legal-pages.ts
 msgid "権利者の方が、自分の著作物が許可なく使われているときに申請できる窓口（申請フォーム）です。確認のうえ、公開停止・非公開・削除などに対応します。"
-msgstr ""
+msgstr "这是供权利人处理未经许可使用其版权作品时的申请渠道（申请表单）。我们将进行核实，并采取包括停止公开、转为非公开或删除在内的处理措施。"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx

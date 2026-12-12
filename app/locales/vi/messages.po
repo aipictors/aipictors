@@ -3122,7 +3122,7 @@ msgstr "Mở menu"
 
 #: app/lib/legal-pages.ts
 msgid "公開停止や削除が誤りだと考える方は、異議申し立てができます。復元までの流れと、繰り返し侵害する方の扱いも書かれています。"
-msgstr ""
+msgstr "Nếu bạn cho rằng việc tạm dừng hoặc xóa tác phẩm là sai sót, bạn có thể gửi đơn phản đối. Trang này cũng giải thích quy trình khôi phục và cách xử lý đối với những người vi phạm nhiều lần."
 
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "作者のページ"
@@ -9603,7 +9603,7 @@ msgstr "Xem thông báo và yêu cầu chỉnh sửa cho tác phẩm"
 
 #: app/lib/legal-pages.ts
 msgid "みんなのモデル（LoRA・チェックポイント）をアップロードする方は、作者の許諾（再配布・有料の画像生成サービスでの利用）を自分で確かめる責任があります。"
-msgstr ""
+msgstr "Những người tải lên mô hình cộng đồng (LoRA, checkpoint) có trách nhiệm tự xác minh sự cho phép của tác giả (về việc phân phối lại và sử dụng trong các dịch vụ tạo ảnh trả phí)."
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Do you want to delete this stamp?"
@@ -35602,7 +35602,7 @@ msgstr "Từ khóa tìm kiếm"
 #: app/components/home-footer.tsx
 #: app/lib/legal-pages.ts
 msgid "著作権ポリシー"
-msgstr ""
+msgstr "Chính sách bản quyền"
 
 #: app/components/rating-illustrations.tsx
 msgid "R18 には切り替えられません"
@@ -42542,7 +42542,7 @@ msgstr "Mưa"
 
 #: app/lib/legal-pages.ts
 msgid "権利者の方が、自分の著作物が許可なく使われているときに申請できる窓口（申請フォーム）です。確認のうえ、公開停止・非公開・削除などに対応します。"
-msgstr ""
+msgstr "Đây là cổng tiếp nhận (biểu mẫu gửi đơn) dành cho chủ sở hữu quyền khi tác phẩm của họ bị sử dụng trái phép. Sau khi xác minh, chúng tôi sẽ xử lý bằng cách tạm dừng, ẩn hoặc xóa nội dung tương ứng."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx

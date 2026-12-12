@@ -3122,7 +3122,7 @@ msgstr "मेन्यू खोलें"
 
 #: app/lib/legal-pages.ts
 msgid "公開停止や削除が誤りだと考える方は、異議申し立てができます。復元までの流れと、繰り返し侵害する方の扱いも書かれています。"
-msgstr ""
+msgstr "यदि आपको लगता है कि सस्पेंशन या रिमूवल एक गलती है, तो आप प्रतिवाद (काउंटर-नोटिस) दायर कर सकते हैं। इस पेज पर बहाली की प्रक्रिया और बार-बार उल्लंघन करने वालों के खिलाफ कार्रवाई के बारे में भी बताया गया है।"
 
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 msgid "作者のページ"
@@ -9602,7 +9602,7 @@ msgstr "कृति के लिए सूचनाएँ और सुधा�
 
 #: app/lib/legal-pages.ts
 msgid "みんなのモデル（LoRA・チェックポイント）をアップロードする方は、作者の許諾（再配布・有料の画像生成サービスでの利用）を自分で確かめる責任があります。"
-msgstr ""
+msgstr "जो यूज़र कम्युनिटी मॉडल (LoRA और चेकपॉइंट) अपलोड करते हैं, उनकी यह जिम्मेदारी है कि वे स्वयं लेखक की अनुमति (रिडिस्ट्रिब्यूशन और पेड इमेज जनरेशन सेवाओं पर उपयोग) की जाँच करें।"
 
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 msgctxt "Do you want to delete this stamp?"
@@ -35600,7 +35600,7 @@ msgstr "खोजें"
 #: app/components/home-footer.tsx
 #: app/lib/legal-pages.ts
 msgid "著作権ポリシー"
-msgstr ""
+msgstr "कॉपीराइट पॉलिसी"
 
 #: app/components/rating-illustrations.tsx
 msgid "R18 には切り替えられません"
@@ -42540,7 +42540,7 @@ msgstr "बारिश"
 
 #: app/lib/legal-pages.ts
 msgid "権利者の方が、自分の著作物が許可なく使われているときに申請できる窓口（申請フォーム）です。確認のうえ、公開停止・非公開・削除などに対応します。"
-msgstr ""
+msgstr "यह अधिकार धारकों के लिए एक नोटिफ़िकेशन फ़ॉर्म है, यदि उनकी कॉपीराइट वाली सामग्री का उपयोग बिना अनुमति के किया गया है। जाँच के बाद, हम आवश्यकतानुसार कंटेंट को सस्पेंड, प्राइवेट या डिलीट करते हैं।"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
