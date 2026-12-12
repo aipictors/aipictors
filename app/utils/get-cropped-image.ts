@@ -14,6 +14,11 @@ const createImage = (url: string): Promise<HTMLImageElement> =>
   })
 
 /**
+ * 切り抜き結果の canvas の最大画素数
+ */
+const MAX_CANVAS_PIXELS = 16_000_000
+
+/**
  * 画像トリミングを行い新たな画像urlを作成
  */
 export async function getCroppedImage(
@@ -29,27 +34,32 @@ export async function getCroppedImage(
     return ""
   }
 
-  // canvasサイズを設定
-  canvas.width = image.width
-  canvas.height = image.height
+  // 画像全体を canvas に描いて getImageData で全画素を読むと、大きい画像では
+  // メモリが足りずに画面が固まって落ちる。切り抜く範囲だけを canvas に描く
+  const sourceX = Math.max(0, Math.round(pixelCrop.x))
+  const sourceY = Math.max(0, Math.round(pixelCrop.y))
+  const sourceWidth = Math.max(1, Math.round(pixelCrop.width))
+  const sourceHeight = Math.max(1, Math.round(pixelCrop.height))
 
-  // canvas上に画像を描画
-  ctx.drawImage(image, 0, 0)
-
-  // トリミング後の画像を抽出
-  const data = ctx.getImageData(
-    pixelCrop.x,
-    pixelCrop.y,
-    pixelCrop.width,
-    pixelCrop.height,
+  // ブラウザの canvas の上限（スマートフォンは約 1677 万画素）を超えるときは縮める
+  const scale = Math.min(
+    1,
+    Math.sqrt(MAX_CANVAS_PIXELS / (sourceWidth * sourceHeight)),
   )
+  canvas.width = Math.max(1, Math.floor(sourceWidth * scale))
+  canvas.height = Math.max(1, Math.floor(sourceHeight * scale))
 
-  // canvasのサイズ指定(切り取り後の画像サイズに更新)
-  canvas.width = pixelCrop.width
-  canvas.height = pixelCrop.height
-
-  // 抽出した画像データをcanvasの左隅に貼り付け
-  ctx.putImageData(data, 0, 0)
+  ctx.drawImage(
+    image,
+    sourceX,
+    sourceY,
+    sourceWidth,
+    sourceHeight,
+    0,
+    0,
+    canvas.width,
+    canvas.height,
+  )
 
   // canvasを画像に変換してBase64形式で返す
   return new Promise((resolve, reject) => {
