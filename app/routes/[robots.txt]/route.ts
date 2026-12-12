@@ -12,7 +12,8 @@ export function loader({ request }: LoaderFunctionArgs) {
   return new Response(isMarket ? marketRobotsTxt() : wwwRobots, {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      // www とマーケットで同じパスなので、拠点のキャッシュ（Worker の前のキャッシュはドメインを見ない）に置かない
+      "Cache-Control": "private, max-age=3600",
     },
   })
 }

@@ -13,7 +13,15 @@ import {
  * サイトマップのインデックス
  * 固定ページ・タグ・モデルと、投稿日ごとの作品のサイトマップをまとめる（日本語・英語以外の言語版は *-intl.xml）
  */
-export async function loader({ request, context }: LoaderFunctionArgs) {
+export async function loader(args: LoaderFunctionArgs) {
+  const response = await buildSitemapIndex(args)
+  // マーケット（market.aipictors.com）の /sitemap.xml と同じパスで、Worker の前のキャッシュはドメインを見ないので、拠点に置かない
+  const headers = new Headers(response.headers)
+  headers.set("Cache-Control", "private, max-age=3600")
+  return new Response(response.body, { status: response.status, headers })
+}
+
+async function buildSitemapIndex({ request, context }: LoaderFunctionArgs) {
   // マーケット（market.aipictors.com）は別のサイトマップ
   if (isMarketHostname(new URL(request.url).hostname)) {
     return marketSitemapIndexResponse()

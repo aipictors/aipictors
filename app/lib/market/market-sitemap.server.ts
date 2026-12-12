@@ -36,11 +36,14 @@ const toDate = (unixSeconds: number) =>
     ? new Date(unixSeconds * 1000).toISOString().slice(0, 10)
     : undefined
 
-const xml = (body: string) =>
+const xml = (body: string, shared = true) =>
   new Response(body, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+      // /sitemap.xml は www と同じパスなので拠点のキャッシュに置かない（Worker の前のキャッシュはドメインを見ない）
+      "Cache-Control": shared
+        ? "public, max-age=3600, s-maxage=3600"
+        : "private, max-age=3600",
       "X-Robots-Tag": "noindex",
     },
   })
@@ -50,13 +53,16 @@ const localeFileName = (locale: SupportedLocale) =>
 
 /** /sitemap.xml（マーケットのドメイン） */
 export const marketSitemapIndexResponse = () =>
-  xml(`<?xml version="1.0" encoding="UTF-8"?>
+  xml(
+    `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${INDEXED_LOCALES.map(
   (locale) =>
     `<sitemap><loc>${MARKET_ORIGIN}/sitemaps/${localeFileName(locale)}</loc></sitemap>`,
 ).join("\n")}
-</sitemapindex>`)
+</sitemapindex>`,
+    false,
+  )
 
 type Entry = { path: string; lastmod?: string; priority: number }
 
