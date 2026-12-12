@@ -330,7 +330,7 @@ function MarketEmptyShowcase() {
                   </span>
                   {step.title}
                 </p>
-                <p className="mt-1 truncate text-muted-foreground text-xs">
+                <p className="mt-1 text-muted-foreground text-xs leading-snug">
                   {step.text}
                 </p>
               </li>
