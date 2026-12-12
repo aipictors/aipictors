@@ -5669,7 +5669,7 @@ msgstr "Купить →"
 
 #: app/components/album/album-view-mode.tsx
 msgid "サムネ"
-msgstr ""
+msgstr "Миниатюры"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "画像から生成（img2img）はライト以上で使えます"

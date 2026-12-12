@@ -5669,7 +5669,7 @@ msgstr "Compra →"
 
 #: app/components/album/album-view-mode.tsx
 msgid "サムネ"
-msgstr ""
+msgstr "Miniature"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "画像から生成（img2img）はライト以上で使えます"
@@ -46052,7 +46052,7 @@ msgstr "Informazioni di generazione"
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 msgid "{0}回閲覧"
-msgstr ""
+msgstr "{0} visualizzazioni"
 
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
