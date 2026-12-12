@@ -5426,7 +5426,7 @@ msgstr "턱 괴기"
 #: app/routes/($lang).sell._index/route.tsx
 msgctxt "meta"
 msgid "商品を出品"
-msgstr ""
+msgstr "상품 등록"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -7435,7 +7435,7 @@ msgstr "이 탭에는 아직 스티커가 없어요"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AIで作った{category}を Aipictors マーケットで販売・購入。クリエイターの作品をプレミアムコインで買って、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Aipictors 마켓에서 AI로 만든 {category}를 판매·구매해 보세요. 크리에이터의 작품을 프리미엄 코인으로 구매하면 고화질 파일을 다운로드할 수 있습니다."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する"
@@ -10247,7 +10247,7 @@ msgstr "누적 응원한"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "商品が見つかりません"
-msgstr ""
+msgstr "상품을 찾을 수 없습니다"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "登録が新しい順"
@@ -11940,7 +11940,7 @@ msgstr "교류 규칙"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット | AIイラスト・画像集の販売と購入"
-msgstr ""
+msgstr "Aipictors 마켓 | AI 일러스트·이미지 모음집 판매 및 구매"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告をクリックした際の遷移先"
@@ -12272,7 +12272,7 @@ msgstr "동영상 생성을 접수했습니다"
 #: app/routes/($lang).dashboard/route.tsx
 msgctxt "meta"
 msgid "出品の管理・売上"
-msgstr ""
+msgstr "상품 관리·매출"
 
 #: app/components/app/app-development-page.tsx
 msgid "ホームに戻る"
@@ -18156,7 +18156,7 @@ msgstr "인형"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AI{category}の販売・購入"
-msgstr ""
+msgstr "AI {category} 판매·구매"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -19723,7 +19723,7 @@ msgstr "민트 셔츠"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "{creator}さんの{category}「{title}」。{price}コインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "{creator} 님의 {category} ‘{title}’. {price} 코인으로 구매하여 고화질 파일을 다운로드할 수 있습니다."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "日本の銀行口座（円）と日本の住所で登録できます"
@@ -24639,7 +24639,7 @@ msgstr "태그나 사용자를 뮤트하면 목록에서 숨겨져요."
 #. placeholder {0}: user.name
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgid "{0}さんのショップ"
-msgstr ""
+msgstr "{0} 님의 숍"
 
 #: app/components/home-international-hero.tsx
 msgid "日本発の AI アートのコミュニティ"
@@ -26172,7 +26172,7 @@ msgstr "광고"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "出品者"
-msgstr ""
+msgstr "판매자"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "自分だけが使えます。押すと見え方の確認や公開ができます。"
@@ -29087,7 +29087,7 @@ msgstr "태그 복사"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "タグ「{tag}」の AI イラスト・画像集・壁紙を Aipictors マーケットで。プレミアムコインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Aipictors 마켓에서 태그 ‘{tag}’가 포함된 AI 일러스트, 이미지 모음집, 배경화면을 만나보세요. 프리미엄 코인으로 구매하면 고화질 파일을 다운로드할 수 있습니다."
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "出している広告の内容と表示の状況"
@@ -30995,7 +30995,7 @@ msgstr "게시일"
 #: app/routes/($lang).sell.$id/route.tsx
 msgctxt "meta"
 msgid "商品を編集"
-msgstr ""
+msgstr "상품 수정"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品をモデレーター権限で非公開にしました"
@@ -32356,7 +32356,7 @@ msgstr "다양한 R18용 모델"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
-msgstr ""
+msgstr "#{tag}의 작품·이미지 모음집"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "前夜祭"
@@ -32946,7 +32946,7 @@ msgstr "자동(추천)"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんが Aipictors マーケットで販売している AI 作品（{count}点）。"
-msgstr ""
+msgstr "{name} 님이 Aipictors 마켓에서 판매 중인 AI 작품({count}건)."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あなたの実績を。"
@@ -40842,7 +40842,7 @@ msgstr "{title}({page}페이지)"
 #: app/routes/($lang).purchases/route.tsx
 msgctxt "meta"
 msgid "購入した商品"
-msgstr ""
+msgstr "구매한 상품"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "離席中"
@@ -41003,7 +41003,7 @@ msgstr "{0} 해제"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんのショップ"
-msgstr ""
+msgstr "{name} 님의 숍"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "作品は公開されたままです。直す必要はありません"
@@ -44008,7 +44008,7 @@ msgstr "큰 크기로 생성하기"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレミアムコインで売り買いできる Aipictors のマーケット。クリエイターは投稿した作品からすぐ出品でき、売上は換金できます。"
-msgstr ""
+msgstr "AI로 만든 일러스트, 만화, 사진집, 배경화면을 프리미엄 코인으로 사고팔 수 있는 Aipictors 마켓입니다. 크리에이터는 게시한 작품을 바로 상품으로 등록할 수 있으며, 매출은 현금으로 환전할 수 있습니다."
 
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
@@ -48133,7 +48133,7 @@ msgstr "추천 중인 작품이 없어요"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット"
-msgstr ""
+msgstr "Aipictors 마켓"
 
 #: app/components/model-library/model-library.tsx
 msgid "グリッドで表示"
@@ -50310,7 +50310,7 @@ msgstr "하루에 3개까지 임시저장 및 아카이브할 수 있습니다."
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "すべての商品"
-msgstr ""
+msgstr "모든 상품"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "弱め: いつもの絵に近い"

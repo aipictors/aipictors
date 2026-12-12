@@ -5426,7 +5426,7 @@ msgstr "Подперев голову"
 #: app/routes/($lang).sell._index/route.tsx
 msgctxt "meta"
 msgid "商品を出品"
-msgstr ""
+msgstr "Выставить товар"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -7435,7 +7435,7 @@ msgstr "Здесь пока нет стикеров"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AIで作った{category}を Aipictors マーケットで販売・購入。クリエイターの作品をプレミアムコインで買って、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Продажа и покупка {category}, созданных ИИ, на рынке Aipictors. Покупайте работы авторов за премиум-монеты и скачивайте файлы в высоком качестве."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する"
@@ -10247,7 +10247,7 @@ msgstr "Всего отправлено"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "商品が見つかりません"
-msgstr ""
+msgstr "Товар не найден"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "登録が新しい順"
@@ -11940,7 +11940,7 @@ msgstr "Правила общения"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット | AIイラスト・画像集の販売と購入"
-msgstr ""
+msgstr "Рынок Aipictors | Покупка и продажа ИИ-иллюстраций и сборников изображений"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告をクリックした際の遷移先"
@@ -12272,7 +12272,7 @@ msgstr "Запрос на создание видео принят"
 #: app/routes/($lang).dashboard/route.tsx
 msgctxt "meta"
 msgid "出品の管理・売上"
-msgstr ""
+msgstr "Управление товарами и продажи"
 
 #: app/components/app/app-development-page.tsx
 msgid "ホームに戻る"
@@ -18156,7 +18156,7 @@ msgstr "Фигуры"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AI{category}の販売・購入"
-msgstr ""
+msgstr "Продажа и покупка {category} ИИ"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -19723,7 +19723,7 @@ msgstr "Мятная рубашка"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "{creator}さんの{category}「{title}」。{price}コインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "{category} «{title}» от {creator}. Купите за {price} монет, чтобы скачать файл в высоком качестве."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "日本の銀行口座（円）と日本の住所で登録できます"
@@ -24639,7 +24639,7 @@ msgstr "Скройте нежелательные теги и пользоват
 #. placeholder {0}: user.name
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgid "{0}さんのショップ"
-msgstr ""
+msgstr "Магазин пользователя {0}"
 
 #: app/components/home-international-hero.tsx
 msgid "日本発の AI アートのコミュニティ"
@@ -26172,7 +26172,7 @@ msgstr "Реклама"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "出品者"
-msgstr ""
+msgstr "Продавец"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "自分だけが使えます。押すと見え方の確認や公開ができます。"
@@ -29087,7 +29087,7 @@ msgstr "Копировать тег"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "タグ「{tag}」の AI イラスト・画像集・壁紙を Aipictors マーケットで。プレミアムコインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "ИИ-иллюстрации, сборники изображений и обои с тегом «{tag}» на рынке Aipictors. Покупайте за премиум-монеты и скачивайте файлы в высоком качестве."
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "出している広告の内容と表示の状況"
@@ -30995,7 +30995,7 @@ msgstr "Дата публикации"
 #: app/routes/($lang).sell.$id/route.tsx
 msgctxt "meta"
 msgid "商品を編集"
-msgstr ""
+msgstr "Редактировать товар"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品をモデレーター権限で非公開にしました"
@@ -32356,7 +32356,7 @@ msgstr "Множество моделей для R18"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
-msgstr ""
+msgstr "Работы и сборники изображений по тегу #{tag}"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "前夜祭"
@@ -32946,7 +32946,7 @@ msgstr "Автоматически (рекомендуется)"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんが Aipictors マーケットで販売している AI 作品（{count}点）。"
-msgstr ""
+msgstr "ИИ-работы ({count} шт.), выставленные на продажу на рынке Aipictors пользователем {name}."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あなたの実績を。"
@@ -40842,7 +40842,7 @@ msgstr "{title} (Страница {page})"
 #: app/routes/($lang).purchases/route.tsx
 msgctxt "meta"
 msgid "購入した商品"
-msgstr ""
+msgstr "Купленные товары"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "離席中"
@@ -41003,7 +41003,7 @@ msgstr "Убрать {0}"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんのショップ"
-msgstr ""
+msgstr "Магазин пользователя {name}"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "作品は公開されたままです。直す必要はありません"
@@ -44008,7 +44008,7 @@ msgstr "Создать в большом размере"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレミアムコインで売り買いできる Aipictors のマーケット。クリエイターは投稿した作品からすぐ出品でき、売上は換金できます。"
-msgstr ""
+msgstr "Рынок Aipictors — это платформа для покупки и продажи ИИ-иллюстраций, манги, фотоальбомов и обоев за премиум-монеты. Авторы могут моментально выставлять свои публикации на продажу и выводить заработанные средства."
 
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
@@ -48133,7 +48133,7 @@ msgstr "Нет рекомендуемых работ"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット"
-msgstr ""
+msgstr "Рынок Aipictors"
 
 #: app/components/model-library/model-library.tsx
 msgid "グリッドで表示"
@@ -50310,7 +50310,7 @@ msgstr "Вы можете сохранять в черновики или арх
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "すべての商品"
-msgstr ""
+msgstr "Все товары"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "弱め: いつもの絵に近い"

@@ -5426,7 +5426,7 @@ msgstr "हाथ पर ठोड़ी"
 #: app/routes/($lang).sell._index/route.tsx
 msgctxt "meta"
 msgid "商品を出品"
-msgstr ""
+msgstr "प्रोडक्ट लिस्ट करें"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -7435,7 +7435,7 @@ msgstr "यहाँ अभी तक कोई स्टिकर नहीं 
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AIで作った{category}を Aipictors マーケットで販売・購入。クリエイターの作品をプレミアムコインで買って、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Aipictors मार्केट में AI-जनरेटेड {category} बेचें और खरीदें। क्रिएटर्स की कृतियों को प्रीमियम कॉइन से खरीदें और हाई-क्वालिटी फाइलें डाउनलोड करें।"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する"
@@ -10247,7 +10247,7 @@ msgstr "कुल दिया गया सपोर्ट"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "商品が見つかりません"
-msgstr ""
+msgstr "प्रोडक्ट नहीं मिला"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "登録が新しい順"
@@ -11940,7 +11940,7 @@ msgstr "बातचीत के नियम"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット | AIイラスト・画像集の販売と購入"
-msgstr ""
+msgstr "Aipictors मार्केट | AI इलस्ट्रेशन और इमेज कलेक्शन की बिक्री और खरीद"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告をクリックした際の遷移先"
@@ -12272,7 +12272,7 @@ msgstr "वीडियो जनरेशन का अनुरोध स्�
 #: app/routes/($lang).dashboard/route.tsx
 msgctxt "meta"
 msgid "出品の管理・売上"
-msgstr ""
+msgstr "प्रोडक्ट प्रबंधन और कमाई"
 
 #: app/components/app/app-development-page.tsx
 msgid "ホームに戻る"
@@ -18156,7 +18156,7 @@ msgstr "फ़िगर"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AI{category}の販売・購入"
-msgstr ""
+msgstr "AI {category} की बिक्री और खरीद"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -19723,7 +19723,7 @@ msgstr "मिंट शर्ट"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "{creator}さんの{category}「{title}」。{price}コインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "{creator} की {category} \"{title}\"। इसे {price} कॉइन में खरीदें और हाई-क्वालिटी फाइलें डाउनलोड करें।"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "日本の銀行口座（円）と日本の住所で登録できます"
@@ -24639,7 +24639,7 @@ msgstr "टैग या यूज़र्स को लिस्ट से छ
 #. placeholder {0}: user.name
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgid "{0}さんのショップ"
-msgstr ""
+msgstr "{0} की शॉप"
 
 #: app/components/home-international-hero.tsx
 msgid "日本発の AI アートのコミュニティ"
@@ -26172,7 +26172,7 @@ msgstr "विज्ञापन"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "出品者"
-msgstr ""
+msgstr "विक्रेता"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "自分だけが使えます。押すと見え方の確認や公開ができます。"
@@ -29087,7 +29087,7 @@ msgstr "टैग कॉपी करें"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "タグ「{tag}」の AI イラスト・画像集・壁紙を Aipictors マーケットで。プレミアムコインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Aipictors मार्केट में टैग \"{tag}\" वाले AI इलस्ट्रेशन, इमेज कलेक्शन और वॉलपेपर। प्रीमियम कॉइन से खरीदें और हाई-क्वालिटी फाइलें डाउनलोड करें।"
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "出している広告の内容と表示の状況"
@@ -30995,7 +30995,7 @@ msgstr "पोस्ट की तारीख"
 #: app/routes/($lang).sell.$id/route.tsx
 msgctxt "meta"
 msgid "商品を編集"
-msgstr ""
+msgstr "प्रोडक्ट एडिट करें"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品をモデレーター権限で非公開にしました"
@@ -32356,7 +32356,7 @@ msgstr "R18 के लिए कई मॉडल"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
-msgstr ""
+msgstr "#{tag} की कृतियाँ और इमेज कलेक्शन"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "前夜祭"
@@ -32946,7 +32946,7 @@ msgstr "ऑटोमैटिक (सुझाया गया)"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんが Aipictors マーケットで販売している AI 作品（{count}点）。"
-msgstr ""
+msgstr "Aipictors मार्केट में {name} द्वारा बेची जा रही AI कृतियाँ ({count} आइटम)।"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あなたの実績を。"
@@ -40842,7 +40842,7 @@ msgstr "{title} (पेज {page})"
 #: app/routes/($lang).purchases/route.tsx
 msgctxt "meta"
 msgid "購入した商品"
-msgstr ""
+msgstr "खरीदे गए प्रोडक्ट"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "離席中"
@@ -41003,7 +41003,7 @@ msgstr "{0} हटाएँ"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんのショップ"
-msgstr ""
+msgstr "{name} की शॉप"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "作品は公開されたままです。直す必要はありません"
@@ -44008,7 +44008,7 @@ msgstr "बड़े साइज़ में जनरेट करें"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレミアムコインで売り買いできる Aipictors のマーケット。クリエイターは投稿した作品からすぐ出品でき、売上は換金できます。"
-msgstr ""
+msgstr "Aipictors मार्केट, जहाँ आप प्रीमियम कॉइन का उपयोग करके AI-जनरेटेड इलस्ट्रेशन, मंगा, फोटो कलेक्शन और वॉलपेपर खरीद और बेच सकते हैं। क्रिएटर्स अपनी पोस्ट तुरंत लिस्ट कर सकते हैं और कमाई को कैश में बदल सकते हैं।"
 
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
@@ -48133,7 +48133,7 @@ msgstr "कोई रेकमंडेड पोस्ट नहीं"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット"
-msgstr ""
+msgstr "Aipictors मार्केट"
 
 #: app/components/model-library/model-library.tsx
 msgid "グリッドで表示"
@@ -50310,7 +50310,7 @@ msgstr "आप प्रति दिन 3 ड्राफ़्ट या आ�
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "すべての商品"
-msgstr ""
+msgstr "सभी प्रोडक्ट"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "弱め: いつもの絵に近い"

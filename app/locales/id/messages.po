@@ -5426,7 +5426,7 @@ msgstr "Menopang dagu"
 #: app/routes/($lang).sell._index/route.tsx
 msgctxt "meta"
 msgid "商品を出品"
-msgstr ""
+msgstr "Jual produk"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -7436,7 +7436,7 @@ msgstr "Belum ada stiker di tab ini"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AIで作った{category}を Aipictors マーケットで販売・購入。クリエイターの作品をプレミアムコインで買って、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Jual dan beli {category} buatan AI di Aipictors Market. Beli karya kreator dengan koin premium untuk mengunduh file berkualitas tinggi."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する"
@@ -10248,7 +10248,7 @@ msgstr "Total dukungan"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "商品が見つかりません"
-msgstr ""
+msgstr "Produk tidak ditemukan"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "登録が新しい順"
@@ -11941,7 +11941,7 @@ msgstr "Aturan Interaksi"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット | AIイラスト・画像集の販売と購入"
-msgstr ""
+msgstr "Aipictors Market | Jual beli ilustrasi AI dan koleksi gambar"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告をクリックした際の遷移先"
@@ -12273,7 +12273,7 @@ msgstr "Permintaan pembuatan video diterima"
 #: app/routes/($lang).dashboard/route.tsx
 msgctxt "meta"
 msgid "出品の管理・売上"
-msgstr ""
+msgstr "Kelola produk dan penjualan"
 
 #: app/components/app/app-development-page.tsx
 msgid "ホームに戻る"
@@ -18158,7 +18158,7 @@ msgstr "Figur"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "AI{category}の販売・購入"
-msgstr ""
+msgstr "Jual beli {category} AI"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-composer.tsx
 msgid "生成（{shortcutLabel}）"
@@ -19725,7 +19725,7 @@ msgstr "Kemeja mint"
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
 msgid "{creator}さんの{category}「{title}」。{price}コインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "{category} «{title}» oleh {creator}. Beli seharga {price} koin untuk mengunduh file berkualitas tinggi."
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "日本の銀行口座（円）と日本の住所で登録できます"
@@ -24641,7 +24641,7 @@ msgstr "Bisukan tag atau pengguna agar tidak muncul di daftar."
 #. placeholder {0}: user.name
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgid "{0}さんのショップ"
-msgstr ""
+msgstr "Toko {0}"
 
 #: app/components/home-international-hero.tsx
 msgid "日本発の AI アートのコミュニティ"
@@ -26174,7 +26174,7 @@ msgstr "Iklan"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "出品者"
-msgstr ""
+msgstr "Penjual"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "自分だけが使えます。押すと見え方の確認や公開ができます。"
@@ -29089,7 +29089,7 @@ msgstr "Salin tag"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "タグ「{tag}」の AI イラスト・画像集・壁紙を Aipictors マーケットで。プレミアムコインで購入して、高画質のファイルをダウンロードできます。"
-msgstr ""
+msgstr "Ilustrasi AI, koleksi gambar, dan wallpaper dengan tag «{tag}» di Aipictors Market. Beli dengan koin premium untuk mengunduh file berkualitas tinggi."
 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "出している広告の内容と表示の状況"
@@ -30997,7 +30997,7 @@ msgstr "Tanggal Unggah"
 #: app/routes/($lang).sell.$id/route.tsx
 msgctxt "meta"
 msgid "商品を編集"
-msgstr ""
+msgstr "Edit produk"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 msgid "作品をモデレーター権限で非公開にしました"
@@ -32358,7 +32358,7 @@ msgstr "Banyak pilihan model R18"
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
-msgstr ""
+msgstr "Karya dan koleksi gambar #{tag}"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "前夜祭"
@@ -32948,7 +32948,7 @@ msgstr "Otomatis (disarankan)"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんが Aipictors マーケットで販売している AI 作品（{count}点）。"
-msgstr ""
+msgstr "Karya AI ({count} item) yang dijual oleh {name} di Aipictors Market."
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "あなたの実績を。"
@@ -40844,7 +40844,7 @@ msgstr "{title} (Halaman {page})"
 #: app/routes/($lang).purchases/route.tsx
 msgctxt "meta"
 msgid "購入した商品"
-msgstr ""
+msgstr "Produk yang dibeli"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "離席中"
@@ -41005,7 +41005,7 @@ msgstr "Hapus {0}"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgctxt "meta"
 msgid "{name}さんのショップ"
-msgstr ""
+msgstr "Toko {name}"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "作品は公開されたままです。直す必要はありません"
@@ -44010,7 +44010,7 @@ msgstr "Buat dalam ukuran besar"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレミアムコインで売り買いできる Aipictors のマーケット。クリエイターは投稿した作品からすぐ出品でき、売上は換金できます。"
-msgstr ""
+msgstr "Aipictors Market memungkinkan Anda menjual dan membeli ilustrasi, manga, koleksi foto, dan wallpaper buatan AI menggunakan koin premium. Kreator dapat segera menjual karya yang diunggah dan mencairkan hasil penjualannya."
 
 #: app/components/login-dialog-content.tsx
 msgid "もう一度送る"
@@ -48135,7 +48135,7 @@ msgstr "Tidak ada karya yang direkomendasikan"
 #: app/components/market/market-meta.ts
 msgctxt "meta"
 msgid "Aipictors マーケット"
-msgstr ""
+msgstr "Aipictors Market"
 
 #: app/components/model-library/model-library.tsx
 msgid "グリッドで表示"
@@ -50312,7 +50312,7 @@ msgstr "Anda dapat menyimpan draf atau mengarsipkan hingga 3 item per hari."
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "すべての商品"
-msgstr ""
+msgstr "Semua produk"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "弱め: いつもの絵に近い"
