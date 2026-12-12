@@ -1,0 +1,543 @@
+import { useLingui } from "@lingui/react/macro"
+import {
+  json,
+  type LoaderFunctionArgs,
+  type MetaFunction,
+} from "@remix-run/cloudflare"
+import {
+  Link,
+  useLoaderData,
+  useLocation,
+  useSearchParams,
+} from "@remix-run/react"
+import {
+  DownloadIcon,
+  FileIcon,
+  FlagIcon,
+  Loader2Icon,
+  PencilIcon,
+  Share2Icon,
+} from "lucide-react"
+import { useContext, useEffect, useMemo, useState } from "react"
+import { toast } from "sonner"
+import {
+  MarketLayout,
+  toMarketLoginUrl,
+} from "~/components/market/market-layout"
+import { marketMeta } from "~/components/market/market-meta"
+import {
+  isVisibleInMode,
+  useMarketRatingMode,
+} from "~/components/market/market-mode"
+import {
+  MarketCategoryBadge,
+  MarketProductGrid,
+  MarketRatingBadge,
+  MarketSectionHeading,
+  MarketUserAvatar,
+} from "~/components/market/market-product-card"
+import { Button } from "~/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "~/components/ui/dialog"
+import { AuthContext } from "~/contexts/auth-context"
+import { useCoinBalance } from "~/hooks/use-coin-balance"
+import {
+  type MarketFile,
+  type MarketProductDetail,
+  downloadMarketFile,
+  formatBytes,
+  formatMarketDate,
+  isAdultRating,
+  marketErrorMessage,
+  marketGet,
+  marketPost,
+} from "~/lib/market/market-api"
+import { toWwwUrl } from "~/lib/market/market-host"
+import { fetchMarketInternal } from "~/lib/server/market-api.server"
+import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
+
+export async function loader(props: LoaderFunctionArgs) {
+  const id = props.params.id ?? ""
+  if (!/^\d+$/.test(id)) throw new Response("Not Found", { status: 404 })
+  const detail = await fetchMarketInternal<MarketProductDetail>(
+    props.context,
+    `/products/${id}`,
+  )
+  // 販売中でないもの（下書き・削除）は、本人・買った人だけ画面で読み直して出す
+  return json(
+    { id, detail },
+    { headers: { "Cache-Control": "private, no-store" } },
+  )
+}
+
+export const meta: MetaFunction<typeof loader> = (props) => {
+  const product = props.data?.detail?.product
+  if (!product) return marketMeta({ title: "商品", noindex: true })
+  return marketMeta({
+    title: product.title,
+    description: product.description,
+    path: `/products/${product.id}`,
+    image: isAdultRating(product.rating) ? null : product.coverUrl,
+  })
+}
+
+const newClientKey = () =>
+  `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
+
+function ProductGallery(props: { images: string[]; title: string }) {
+  const [index, setIndex] = useState(0)
+  const current = props.images[index] ?? null
+  return (
+    <div className="space-y-2">
+      <div className="flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-xl bg-muted">
+        {current && (
+          <img
+            src={toResizedImageUrl(current, 1280) ?? current}
+            alt={props.title}
+            className="max-h-full max-w-full object-contain"
+          />
+        )}
+      </div>
+      {props.images.length > 1 && (
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {props.images.map((image, i) => (
+            <button
+              key={image}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`${i + 1}`}
+              className={`size-16 shrink-0 overflow-hidden rounded-md border-2 ${i === index ? "border-primary" : "border-transparent opacity-70"}`}
+            >
+              <img
+                src={toResizedImageUrl(image, 160) ?? image}
+                alt=""
+                loading="lazy"
+                className="size-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function PurchasedFiles(props: { files: MarketFile[] }) {
+  const { t, i18n } = useLingui()
+  const [busy, setBusy] = useState<string | null>(null)
+  const download = async (file: MarketFile) => {
+    setBusy(file.id)
+    try {
+      await downloadMarketFile(file)
+    } catch (error) {
+      toast.error(marketErrorMessage(error, i18n))
+    } finally {
+      setBusy(null)
+    }
+  }
+  const downloadAll = async () => {
+    for (const file of props.files) {
+      await download(file)
+    }
+  }
+  return (
+    <div className="space-y-3 rounded-xl border bg-card p-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-bold">{t`ダウンロード`}</p>
+        {props.files.length > 1 && (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={downloadAll}
+            disabled={busy !== null}
+          >
+            {t`すべて保存`}
+          </Button>
+        )}
+      </div>
+      <ul className="max-h-80 divide-y overflow-y-auto">
+        {props.files.map((file) => (
+          <li key={file.id} className="flex items-center gap-2 py-2 text-sm">
+            <FileIcon className="size-4 shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 truncate">{file.name}</span>
+            <span className="shrink-0 text-muted-foreground text-xs">
+              {formatBytes(file.bytes)}
+            </span>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="size-8"
+              aria-label={t`保存`}
+              onClick={() => download(file)}
+              disabled={busy !== null}
+            >
+              {busy === file.id ? (
+                <Loader2Icon className="size-4 animate-spin" />
+              ) : (
+                <DownloadIcon className="size-4" />
+              )}
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default function MarketProductPage() {
+  const { t, i18n } = useLingui()
+  const loaderData = useLoaderData<typeof loader>()
+  const auth = useContext(AuthContext)
+  const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const mode = useMarketRatingMode()
+  const { balance, refresh: reloadBalance } = useCoinBalance()
+  const [detail, setDetail] = useState<MarketProductDetail | null>(
+    loaderData.detail,
+  )
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [purchaseCoinsOpen, setPurchaseCoinsOpen] = useState(false)
+  const [buying, setBuying] = useState(false)
+  const [clientKey, setClientKey] = useState(newClientKey)
+
+  // ログインしていれば、買ったか・ファイル・本人かを読み直す
+  useEffect(() => {
+    if (!auth.isLoggedIn) return
+    marketGet<MarketProductDetail>({ op: "product", id: loaderData.id })
+      .then(setDetail)
+      .catch(() => {})
+  }, [auth.isLoggedIn, loaderData.id])
+
+  // コインを買って戻ってきたとき: 購入を確かめて残高を取り直す
+  const checkout = searchParams.get("checkout")
+  const sessionId = searchParams.get("session_id")
+  useEffect(() => {
+    if (!checkout || !auth.isLoggedIn) return
+    const clear = () => {
+      const next = new URLSearchParams(searchParams)
+      next.delete("checkout")
+      next.delete("session_id")
+      setSearchParams(next, { replace: true, preventScrollReset: true })
+    }
+    if (checkout === "premium-success" && sessionId) {
+      void (async () => {
+        try {
+          const headers = await getViewerRequestHeaders({
+            includeJsonContentType: true,
+          })
+          await fetch("/api/stripe/premium-coins-confirm", {
+            method: "POST",
+            headers,
+            body: JSON.stringify({ sessionId }),
+          })
+        } catch {}
+        reloadBalance()
+        toast.success(t`コインを購入しました。続けて商品を購入できます`)
+        clear()
+      })()
+    } else {
+      clear()
+    }
+  }, [checkout, sessionId, auth.isLoggedIn])
+
+  const images = useMemo(() => {
+    if (!detail) return []
+    const list = [detail.product.coverUrl, ...detail.product.sampleUrls]
+    return [...new Set(list.filter((v): v is string => Boolean(v)))]
+  }, [detail])
+
+  if (!detail) {
+    return (
+      <MarketLayout>
+        <div className="py-20 text-center">
+          <p className="font-bold">{t`商品が見つかりませんでした`}</p>
+          <Link to="/" className="mt-4 inline-block text-primary underline">
+            {t`マーケットのトップへ`}
+          </Link>
+        </div>
+      </MarketLayout>
+    )
+  }
+
+  const { product, users } = detail
+  const seller = users[product.userId]
+  const premium = balance?.premiumCoinsBalance ?? 0
+  const isAdult = isAdultRating(product.rating)
+  const hiddenByMode = !isVisibleInMode(product.rating, mode)
+  const purchasePath = `${location.pathname}`
+
+  const onShare = async () => {
+    const url = `https://market.aipictors.com/products/${product.id}`
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: product.title, url })
+      } else {
+        await navigator.clipboard.writeText(url)
+        toast.success(t`URLをコピーしました`)
+      }
+    } catch {}
+  }
+
+  const onBuy = async () => {
+    setBuying(true)
+    try {
+      await marketPost({
+        op: "purchase",
+        id: product.id,
+        clientKey,
+        priceCoins: product.priceCoins,
+      })
+      toast.success(t`購入しました。ファイルを保存できます`)
+      setConfirmOpen(false)
+      setClientKey(newClientKey())
+      reloadBalance()
+      setDetail(
+        await marketGet<MarketProductDetail>({ op: "product", id: product.id }),
+      )
+    } catch (error) {
+      toast.error(marketErrorMessage(error, i18n))
+    } finally {
+      setBuying(false)
+    }
+  }
+
+  const onReport = async () => {
+    const reason = window.prompt(
+      t`通報の理由を書いてください（権利の侵害・規約違反など）`,
+    )
+    if (!reason) return
+    try {
+      await marketPost({ op: "report", id: product.id, reason })
+      toast.success(t`通報しました。運営で確認します`)
+    } catch (error) {
+      toast.error(marketErrorMessage(error, i18n))
+    }
+  }
+
+  const buyButton = () => {
+    if (detail.isOwner) {
+      return (
+        <Button asChild className="h-12 w-full font-bold">
+          <Link to={`/sell/${product.id}`}>
+            <PencilIcon className="mr-1 size-4" />
+            {t`商品を編集する`}
+          </Link>
+        </Button>
+      )
+    }
+    if (detail.purchased) {
+      return (
+        <p className="rounded-lg bg-muted py-3 text-center font-bold text-sm">
+          {t`購入済みです`}
+        </p>
+      )
+    }
+    if (product.status !== "ACTIVE") {
+      return (
+        <p className="rounded-lg bg-muted py-3 text-center font-bold text-sm">
+          {t`この商品はいま販売していません`}
+        </p>
+      )
+    }
+    if (!auth.isLoggedIn) {
+      return (
+        <Button asChild className="h-12 w-full font-bold text-base">
+          <a href={toMarketLoginUrl(location.pathname)}>
+            {t`ログインして購入する`}
+          </a>
+        </Button>
+      )
+    }
+    return (
+      <Button
+        className="h-12 w-full font-bold text-base"
+        onClick={() =>
+          premium >= product.priceCoins
+            ? setConfirmOpen(true)
+            : setPurchaseCoinsOpen(true)
+        }
+      >
+        {t`購入する`}
+      </Button>
+    )
+  }
+
+  const moreFromSeller = detail.moreFromSeller.filter((p) =>
+    isVisibleInMode(p.rating, mode),
+  )
+
+  return (
+    <MarketLayout>
+      {hiddenByMode ? (
+        <div className="py-20 text-center">
+          <p className="font-bold">{t`R-18 の商品です`}</p>
+          <p className="mt-1 text-muted-foreground text-sm">
+            {t`見るには、ヘッダーの切り替えで R-18 を選んでください（18歳以上の方のみ）`}
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+          <div className="min-w-0 space-y-4">
+            <ProductGallery images={images} title={product.title} />
+            {product.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {product.tags.map((tag) => (
+                  <Link
+                    key={tag}
+                    to={`/items?tag=${encodeURIComponent(tag)}`}
+                    className="font-bold text-sm hover:underline"
+                  >
+                    #{tag}
+                  </Link>
+                ))}
+              </div>
+            )}
+            {product.description && (
+              <div className="whitespace-pre-wrap break-words rounded-xl border bg-card p-4 text-sm leading-relaxed">
+                {product.description}
+              </div>
+            )}
+          </div>
+          <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+            <div className="flex flex-wrap items-center gap-1">
+              <MarketRatingBadge rating={product.rating} />
+              <MarketCategoryBadge category={product.category} />
+            </div>
+            <Link
+              to={`/sellers/${product.userId}`}
+              className="flex items-center gap-2 text-sm hover:underline"
+            >
+              <MarketUserAvatar user={seller} size={28} />
+              <span className="truncate">{seller?.name ?? ""}</span>
+            </Link>
+            <div className="flex items-start justify-between gap-2">
+              <h1 className="font-bold text-xl leading-snug">
+                {product.title}
+              </h1>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onShare}
+                className="shrink-0"
+              >
+                <Share2Icon className="mr-1 size-4" />
+                {t`シェア`}
+              </Button>
+            </div>
+            <p className="py-2 text-center font-bold text-3xl">
+              {product.priceCoins.toLocaleString()}
+              <span className="ml-1 text-base">{t`コイン`}</span>
+            </p>
+            {buyButton()}
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted-foreground text-xs">
+              <dt>{t`ファイル`}</dt>
+              <dd>
+                {t`${product.fileCount} 個`}（{formatBytes(product.fileBytes)}）
+              </dd>
+              <dt>{t`販売開始`}</dt>
+              <dd>{formatMarketDate(product.publishedAt)}</dd>
+              {product.salesCount > 0 && (
+                <>
+                  <dt>{t`購入数`}</dt>
+                  <dd>{product.salesCount.toLocaleString()}</dd>
+                </>
+              )}
+            </dl>
+            {detail.files && detail.files.length > 0 && (
+              <PurchasedFiles files={detail.files} />
+            )}
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              {t`購入にはプレミアムコインを使います（フリーコインは使えません）。デジタル商品のため、購入後のキャンセル・返金はできません。`}
+              {isAdult && t`この商品は18歳以上の方向けです。`}{" "}
+              <a
+                href={toWwwUrl("/market/terms")}
+                className="underline"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {t`マーケット利用規約`}
+              </a>
+            </p>
+            {auth.isLoggedIn && !detail.isOwner && (
+              <button
+                type="button"
+                onClick={onReport}
+                className="flex items-center gap-1 text-muted-foreground text-xs hover:underline"
+              >
+                <FlagIcon className="size-3" />
+                {t`この商品を通報する`}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+      {moreFromSeller.length > 0 && (
+        <section className="mt-12">
+          <MarketSectionHeading
+            title={t`${seller?.name ?? ""}さんの他の商品`}
+            moreTo={`/sellers/${product.userId}`}
+          />
+          <MarketProductGrid products={moreFromSeller} users={users} />
+        </section>
+      )}
+
+      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t`購入の確認`}</DialogTitle>
+            <DialogDescription>{product.title}</DialogDescription>
+          </DialogHeader>
+          <dl className="grid grid-cols-[1fr_auto] gap-y-2 text-sm">
+            <dt>{t`価格`}</dt>
+            <dd className="text-right font-bold">
+              {product.priceCoins.toLocaleString()} {t`コイン`}
+            </dd>
+            <dt>{t`いまのプレミアムコイン`}</dt>
+            <dd className="text-right">{premium.toLocaleString()}</dd>
+            <dt>{t`購入後`}</dt>
+            <dd className="text-right">
+              {(premium - product.priceCoins).toLocaleString()}
+            </dd>
+          </dl>
+          <p className="text-muted-foreground text-xs">
+            {t`デジタル商品のため、購入後のキャンセル・返金はできません。`}
+          </p>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => setConfirmOpen(false)}
+              disabled={buying}
+            >
+              {t`やめる`}
+            </Button>
+            <Button onClick={onBuy} disabled={buying}>
+              {buying && <Loader2Icon className="mr-1 size-4 animate-spin" />}
+              {t`購入する`}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      {auth.isLoggedIn && (
+        <PurchasePremiumCoinsDialog
+          currentBalance={premium}
+          open={purchaseCoinsOpen}
+          onOpenChange={(open) => {
+            setPurchaseCoinsOpen(open)
+            if (!open) reloadBalance()
+          }}
+          hideTrigger
+          successPath={purchasePath}
+          cancelPath={purchasePath}
+        />
+      )}
+    </MarketLayout>
+  )
+}

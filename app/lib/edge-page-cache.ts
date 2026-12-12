@@ -402,7 +402,9 @@ export const createEdgePageCache = (version: string) => {
     key.protocol = "https:"
     // 端末の種類で描画する一覧が違う（app/utils/layout-hint.ts）
     // サムネイルの並べ方（cookie）でも描画が違う（app/utils/grid-layout.ts）
-    key.pathname = `/__edge/${version}/${getLocale(request)}/${getLayoutHint(request)}/${getGridLayout(request)}${url.pathname}`
+    // マーケット（market.aipictors.com）のトップは www のトップと同じパスなので、ドメインで分ける
+    const hostTag = url.hostname.startsWith("market.") ? "/__market" : ""
+    key.pathname = `/__edge/${version}/${getLocale(request)}/${getLayoutHint(request)}/${getGridLayout(request)}${hostTag}${url.pathname}`
     key.searchParams.sort()
     return new Request(key.toString(), { method: "GET" })
   }

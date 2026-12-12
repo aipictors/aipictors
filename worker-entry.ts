@@ -4,6 +4,7 @@ import { missingFileCacheControl } from "./app/utils/missing-file-cache-control"
 import { handleEmbedRequest } from "./app/lib/work-embed"
 import { type EventLogEnv, handleEventLog } from "./app/lib/event-log-server"
 import { submitRecentWorksToIndexNow } from "./app/lib/indexnow"
+import { resolveMarketHostRoute } from "./app/lib/market/market-host"
 
 type Env = EventLogEnv & {
   INTERNAL_PURGE_TOKEN?: string
@@ -202,6 +203,19 @@ export default {
   async fetch(request: Request, env: Env, ctx: CacheContext) {
     const auth = proxyFirebaseAuth(request)
     if (auth) return auth
+    // マーケット（market.aipictors.com）と www のページを、それぞれのドメインに振り分ける（app/lib/market/market-host.ts）
+    if (request.method === "GET" || request.method === "HEAD") {
+      const route = resolveMarketHostRoute(new URL(request.url))
+      if (route.kind === "redirect") {
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: route.location,
+            "Cache-Control": "public, max-age=3600",
+          },
+        })
+      }
+    }
     // 拡張子付きのキーもあるので、無いファイルの 404 より先に見る
     const variant = await serveSameOriginVariant(request)
     if (variant) return variant

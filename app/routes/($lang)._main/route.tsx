@@ -3,7 +3,8 @@ import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { SensitiveAgeGate } from "~/components/sensitive/sensitive-age-gate"
 import { SensitiveBlurToggle } from "~/components/sensitive/sensitive-blur"
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
-import { Outlet, useLocation } from "@remix-run/react"
+import { Outlet, useLoaderData, useLocation } from "@remix-run/react"
+import { isMarketHostname } from "~/lib/market/market-host"
 import {
   LOCALE_PREFIX_PATTERN,
   PREFIXED_LOCALE_PATTERN,
@@ -35,6 +36,10 @@ export function loader(props: LoaderFunctionArgs) {
   ) {
     throw new Response("Not Found", { status: 404 })
   }
+  // market.aipictors.com のトップ（マーケット）は、Aipictors のヘッダー・サイドバーを出さない
+  if (isMarketHostname(new URL(props.request.url).hostname)) {
+    return { isMarketHost: true }
+  }
   return null
 }
 
@@ -44,10 +49,11 @@ export function HydrateFallback() {
 
 export default function MainLayout() {
   const location = useLocation()
+  const data = useLoaderData<typeof loader>()
   const isAdminRoute = ADMIN_ROUTE_PATTERN.test(location.pathname)
   const isR18Page = R18_PAGE_IN_MAIN_PATTERN.test(location.pathname)
 
-  if (isAdminRoute) {
+  if (isAdminRoute || data?.isMarketHost) {
     return <Outlet />
   }
 

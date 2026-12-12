@@ -29,12 +29,19 @@ import {
   type HomeTab,
 } from "~/routes/($lang)._main._index/utils/home-tabs"
 import { createMeta } from "~/utils/create-meta"
+import { MarketHomePage } from "~/components/market/market-home-page"
+import { marketHomeMeta } from "~/components/market/market-meta"
+import { loadMarketHome } from "~/lib/market/market-home.server"
 
-export const meta: MetaFunction = (props) => {
+export const meta: MetaFunction<typeof loader> = (props) => {
+  if (props.data && "marketHome" in props.data) return marketHomeMeta()
   return createMeta(META.HOME, undefined, props.params.lang)
 }
 
+/** market.aipictors.com のトップはマーケット（app/lib/market/market-host.ts）。それ以外は Aipictors のトップ */
 export async function loader(props: LoaderFunctionArgs) {
+  const market = await loadMarketHome(props)
+  if (market) return market
   return homeLoader(props)
 }
 
@@ -45,7 +52,7 @@ type HomeIndexPageProps = {
 }
 
 export function HomeIndexPage(props: HomeIndexPageProps = {}) {
-  const data = useLoaderData<typeof loader>()
+  const data = useLoaderData<typeof homeLoader>()
 
   const { t } = useLingui()
   const checkboxId = useId()
@@ -215,6 +222,10 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
 }
 
 export default function Index() {
+  const data = useLoaderData<typeof loader>()
+  if ("marketHome" in data) {
+    return <MarketHomePage initial={data.marketHome} />
+  }
   return <HomeIndexPage forcedTab="home" />
 }
 

@@ -1,0 +1,335 @@
+import type { I18n, MessageDescriptor } from "@lingui/core"
+import { msg } from "@lingui/core/macro"
+import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+
+/**
+ * マーケットの API（/api/market）。画面はすべてここを通す
+ */
+
+export type MarketRating = "G" | "R15" | "R18" | "R18G"
+export type MarketCategory =
+  | "ILLUSTRATION"
+  | "MANGA"
+  | "PHOTO"
+  | "VIDEO"
+  | "WALLPAPER"
+  | "OTHER"
+export type MarketProductStatus =
+  | "DRAFT"
+  | "ACTIVE"
+  | "HIDDEN"
+  | "DELETED"
+  | "BANNED"
+
+export type MarketProduct = {
+  id: string
+  userId: string
+  title: string
+  description: string
+  category: MarketCategory
+  rating: MarketRating
+  priceCoins: number
+  tags: string[]
+  coverUrl: string | null
+  sampleUrls: string[]
+  fileCount: number
+  fileBytes: number
+  status: MarketProductStatus
+  salesCount: number
+  publishedAt: number | null
+  createdAt: number
+  updatedAt: number
+  reportCount?: number
+}
+
+export type MarketUser = {
+  id: string
+  login: string
+  name: string
+  iconUrl: string | null
+}
+
+export type MarketUsers = Record<string, MarketUser>
+
+export type MarketFile = {
+  id: string
+  name: string
+  contentType: string
+  bytes: number
+  sort: number
+}
+
+export type MarketSeller = {
+  userId: string
+  status: "ACTIVE" | "SUSPENDED"
+  termsVersion: string
+  agreedAt: number
+  adultDeclared: boolean
+  bio: string
+  needsReagree: boolean
+}
+
+export type MarketHomeData = {
+  recommended: MarketProduct[]
+  latest: MarketProduct[]
+  sellers: Array<{
+    userId: string
+    productCount: number
+    salesCount: number
+    bio: string
+  }>
+  tags: Array<{ tag: string; count: number }>
+  tagSections: Array<{ tag: string; products: MarketProduct[] }>
+  users: MarketUsers
+}
+
+export type MarketProductDetail = {
+  product: MarketProduct
+  files: MarketFile[] | null
+  purchased: boolean
+  isOwner: boolean
+  seller: { bio: string } | null
+  moreFromSeller: MarketProduct[]
+  users: MarketUsers
+}
+
+export type MarketSales = {
+  totals: {
+    count: number
+    coins: number
+    coinIncome: number
+    stripeYen: number
+    manualYen: number
+  }
+  recent: Array<{
+    purchaseId: string
+    productId: string
+    title: string
+    priceCoins: number
+    coinIncome: number
+    earnedYen: number
+    payoutChannel: "STRIPE" | "MANUAL" | "COIN"
+    createdAt: number
+  }>
+  products: MarketProduct[]
+}
+
+export type MarketManualPayoutSummary = {
+  minYen: number
+  availableYen: number
+  holdingYen: number
+  requestedYen: number
+  paidYen: number
+  canRequest: boolean
+  requests: Array<{
+    id: string
+    status: "REQUESTED" | "PAID" | "REJECTED"
+    taxKind: "INDIVIDUAL" | "CORPORATION"
+    grossYen: number
+    withholdingYen: number
+    feeYen: number
+    netYen: number
+    earningsCount: number
+    note: string | null
+    paidAt: number | null
+    createdAt: number
+  }>
+}
+
+export type MarketManualPayoutAdminRequest =
+  MarketManualPayoutSummary["requests"][number] & {
+    userId: string
+    bank: Record<string, string> | null
+    handledByUserId: string | null
+  }
+
+export type MarketConfig = {
+  enabled: boolean
+  feePpm: number
+  manualPayoutEnabled: boolean
+  rateMilliyen: number
+  minCoins: number
+  maxCoins: number
+  fileMaxBytes: number
+  fileTypes: string[]
+}
+
+export class MarketApiError extends Error {
+  constructor(
+    public code: string,
+    public status: number,
+  ) {
+    super(code)
+  }
+}
+
+const parse = async <T>(response: Response): Promise<T> => {
+  const json = (await response.json().catch(() => null)) as {
+    error: string | null
+    data: T
+  } | null
+  if (!response.ok || !json || json.error) {
+    throw new MarketApiError(
+      json?.error ?? `HTTP_${response.status}`,
+      response.status,
+    )
+  }
+  return json.data
+}
+
+export const marketGet = async <T>(
+  params: Record<string, string | number | boolean | null | undefined>,
+): Promise<T> => {
+  const search = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) {
+    if (value === null || value === undefined || value === "") continue
+    search.set(key, String(value))
+  }
+  const headers = await getViewerRequestHeaders().catch(() => ({}))
+  return parse<T>(await fetch(`/api/market?${search.toString()}`, { headers }))
+}
+
+export const marketPost = async <T>(
+  body: Record<string, unknown>,
+): Promise<T> => {
+  const headers = await getViewerRequestHeaders({
+    includeJsonContentType: true,
+  })
+  return parse<T>(
+    await fetch("/api/market", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(body),
+    }),
+  )
+}
+
+/** 商品のファイルを 1 つ送る（そのまま R2 へ） */
+export const uploadMarketFile = async (
+  productId: string,
+  file: File,
+): Promise<{ files: MarketFile[] }> => {
+  const headers = await getViewerRequestHeaders()
+  return parse(
+    await fetch(
+      `/api/market/upload?productId=${encodeURIComponent(productId)}&name=${encodeURIComponent(file.name)}`,
+      {
+        method: "PUT",
+        headers: {
+          ...headers,
+          "content-type": file.type || "application/octet-stream",
+        },
+        body: file,
+      },
+    ),
+  )
+}
+
+/** 買ったファイルを保存する（ログインのトークンが要るので、fetch してから保存する） */
+export const downloadMarketFile = async (file: MarketFile) => {
+  const headers = await getViewerRequestHeaders()
+  const response = await fetch(
+    `/api/market/files/${encodeURIComponent(file.id)}`,
+    { headers },
+  )
+  if (!response.ok) throw new MarketApiError("DOWNLOAD_FAILED", response.status)
+  const blob = await response.blob()
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement("a")
+  a.href = url
+  a.download = file.name
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 30_000)
+}
+
+/** 画像のファイルをその場で見る（購入者・出品者だけ） */
+export const fetchMarketFileObjectUrl = async (file: MarketFile) => {
+  const headers = await getViewerRequestHeaders()
+  const response = await fetch(
+    `/api/market/files/${encodeURIComponent(file.id)}?inline=1`,
+    { headers },
+  )
+  if (!response.ok) throw new MarketApiError("DOWNLOAD_FAILED", response.status)
+  return URL.createObjectURL(await response.blob())
+}
+
+export const isAdultRating = (rating: MarketRating) =>
+  rating === "R18" || rating === "R18G"
+
+export const MARKET_CATEGORY_LABELS: Record<MarketCategory, MessageDescriptor> =
+  {
+    ILLUSTRATION: msg`イラスト`,
+    MANGA: msg`マンガ`,
+    PHOTO: msg`フォト`,
+    VIDEO: msg`動画`,
+    WALLPAPER: msg`壁紙`,
+    OTHER: msg`その他`,
+  }
+
+export const marketCategoryLabel = (category: string, i18n: I18n) =>
+  i18n._(
+    MARKET_CATEGORY_LABELS[category as MarketCategory] ??
+      MARKET_CATEGORY_LABELS.OTHER,
+  )
+
+export const MARKET_RATING_LABELS: Record<MarketRating, string> = {
+  G: "全年齢",
+  R15: "R-15",
+  R18: "R-18",
+  R18G: "R-18G",
+}
+
+export const formatBytes = (bytes: number) => {
+  if (bytes >= 1024 * 1024 * 1024)
+    return `${(bytes / 1024 / 1024 / 1024).toFixed(1)}GB`
+  if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(1)}MB`
+  if (bytes >= 1024) return `${Math.ceil(bytes / 1024)}KB`
+  return `${bytes}B`
+}
+
+export const formatMarketDate = (unixSeconds: number | null) => {
+  if (!unixSeconds) return ""
+  const d = new Date(unixSeconds * 1000)
+  return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`
+}
+
+/** エラーの文言（画面の言語で） */
+export const marketErrorMessage = (error: unknown, i18n: I18n) => {
+  const code = error instanceof MarketApiError ? error.code : ""
+  const messages: Record<string, MessageDescriptor> = {
+    INSUFFICIENT_COINS: msg`プレミアムコインが足りません`,
+    PRICE_CHANGED: msg`価格が変わりました。画面を更新してください`,
+    NOT_FOR_SALE: msg`この商品はいま販売していません`,
+    SELF_PURCHASE: msg`自分の商品は購入できません`,
+    TERMS_REQUIRED: msg`マーケットの規約への同意が必要です`,
+    ADULT_REQUIRED: msg`R-18 の商品を出品するには、18歳以上であることの確認が必要です`,
+    INVALID_PRICE: msg`価格は 10〜50,000 コインで指定してください`,
+    TITLE_REQUIRED: msg`タイトルを入れてください`,
+    COVER_REQUIRED: msg`表紙の画像を選んでください`,
+    FILES_REQUIRED: msg`販売するファイルを1つ以上アップロードしてください`,
+    RATING_LOCKED: msg`売れたあとの商品は年齢区分を変えられません`,
+    SOLD_FILES_LOCKED: msg`売れたあとの商品のファイルは削除できません（追加はできます）`,
+    INVALID_FILE_TYPE: msg`この形式のファイルはアップロードできません（画像・ZIP・PDF・MP4）`,
+    FILE_TOO_LARGE: msg`1ファイル 95MB までです`,
+    TOO_MANY_FILES: msg`ファイルは 500 個までです`,
+    PRODUCT_TOO_LARGE: msg`1商品のファイルは合計 4GB までです`,
+    TOO_MANY_DRAFTS: msg`下書きが多すぎます`,
+    BANNED: msg`この商品は運営により販売停止になっています`,
+    SUSPENDED: msg`出品が停止されています。お問い合わせください`,
+    BELOW_MINIMUM: msg`振込できる金額が最低額に届いていません`,
+    ALREADY_REQUESTED: msg`申請中の振込があります`,
+    CHANGED_RETRY: msg`報酬が更新されました。もう一度お試しください`,
+    MISSING_FIELDS: msg`必要な項目を入れてください`,
+    INVALID_ACCOUNT_NUMBER: msg`口座番号を確かめてください`,
+    INVALID_BIRTH_DATE: msg`生年月日を確かめてください`,
+    UNDER_18: msg`18歳未満の方は換金できません`,
+    MANUAL_PAYOUT_DISABLED: msg`いまは振込の申請を受け付けていません`,
+    DISABLED: msg`マーケットはいま停止中です`,
+    Unauthorized: msg`ログインしてください`,
+  }
+  const message =
+    messages[code] ?? msg`うまくいきませんでした。時間をおいてお試しください`
+  return i18n._(message)
+}

@@ -3934,6 +3934,9 @@ type Mutation {
   """画像生成のタスクを作成する"""
   createImageGenerationTask(input: CreateImageGenerationTaskInput!): ImageGenerationTaskNode!
 
+  """サブドメインへログインを引き継ぐためのトークン"""
+  createLoginHandoffToken: LoginResult!
+
   """メッセージを作成する"""
   createMessage(input: CreateMessageInput!): MessageNode!
 

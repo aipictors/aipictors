@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import type { FragmentOf } from "gql.tada"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
+import { MarketPromoBanner } from "~/components/market/market-promo-banner"
 import { Skeleton } from "~/components/ui/skeleton"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
@@ -63,20 +64,8 @@ export function HomeSidebar(
               </div>
             </div>
           )}
-        {!isSubscriptionUser && (
-          <Link to="/generation">
-            <img
-              src="https://assets.aipictors.com/Aipictors_01_640.webp"
-              alt="Aipictors Logo"
-              width={640}
-              height={640}
-              loading="lazy"
-              decoding="async"
-              fetchPriority="low"
-              className="h-auto w-full"
-            />
-          </Link>
-        )}
+        {/* 広告枠: マーケット（market.aipictors.com）への入口。会員にも出す */}
+        <MarketPromoBanner isSensitive={props.isSensitive} />
         {/* ここから下は PC だけ（スマホはアプリと同じく作品の一覧で終える）。新規クリエイターはスマホでは左の作品の一覧の後ろに出す */}
         {isHomeSidebarLoading && sidebarNewComments.length === 0 && (
           <div className="hidden space-y-3 md:block">
