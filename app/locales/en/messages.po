@@ -37522,6 +37522,10 @@ msgstr "Bangs"
 msgid "右の上腕"
 msgstr "Right upper arm"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr "Buyer view (staff preview)"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "If you cancel, all your coins are returned. It is canceled automatically 3 days after the due date."

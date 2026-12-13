@@ -37517,6 +37517,10 @@ msgstr "Frangia"
 msgid "右の上腕"
 msgstr "Braccio superiore destro"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "Se annulli, tutte le monete ti vengono restituite. Verrà annullata automaticamente 3 giorni dopo la scadenza."

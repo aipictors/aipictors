@@ -37514,6 +37514,10 @@ msgstr "앞머리"
 msgid "右の上腕"
 msgstr "오른쪽 위팔"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "취소하면 코인이 전액 반환돼요. 납기로부터 3일이 지나면 자동으로 취소돼요."

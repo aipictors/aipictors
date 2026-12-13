@@ -37516,6 +37516,10 @@ msgstr "Frange"
 msgid "右の上腕"
 msgstr "Haut du bras droit"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "Si vous annulez, toutes vos pièces vous sont restituées. La commande est automatiquement annulée 3 jours après la date d'échéance."

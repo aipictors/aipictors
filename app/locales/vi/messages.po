@@ -37516,6 +37516,10 @@ msgstr "Tóc mái"
 msgid "右の上腕"
 msgstr "Bắp tay phải"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "Nếu bạn hủy, toàn bộ xu sẽ được hoàn lại. Sẽ tự động hủy 3 ngày sau thời hạn giao."

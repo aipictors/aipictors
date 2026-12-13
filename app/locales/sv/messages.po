@@ -37516,6 +37516,10 @@ msgstr "Lugg"
 msgid "右の上腕"
 msgstr "Höger överarm"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "Om du avbryter returneras alla dina mynt. Den avbryts automatiskt 3 dagar efter förfallodatumet."

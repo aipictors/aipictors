@@ -156,9 +156,11 @@ export default function MarketProductViewPage() {
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 font-bold text-[11px] text-emerald-900 dark:bg-emerald-500/20 dark:text-emerald-200">
                 <LockIcon className="size-3" />
-                {detail.isOwner && !detail.purchased
-                  ? t`購入者に見えるページ（本人の確認用）`
-                  : t`購入済み`}
+                {detail.purchased
+                  ? t`購入済み`
+                  : detail.isOwner
+                    ? t`購入者に見えるページ（本人の確認用）`
+                    : t`購入者に見えるページ（運営の確認用）`}
               </span>
               <MarketRatingBadge rating={product.rating} />
             </div>

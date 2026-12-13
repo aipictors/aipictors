@@ -37515,6 +37515,10 @@ msgstr "瀏海"
 msgid "右の上腕"
 msgstr "右上臂"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "取消後金幣會全額退還。超過交期 3 天後會自動取消。"

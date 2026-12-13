@@ -37516,6 +37516,10 @@ msgstr "Poni"
 msgid "右の上腕"
 msgstr "Lengan atas kanan"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "Jika Anda membatalkan, semua koin Anda akan dikembalikan. Komisi ini dibatalkan secara otomatis 3 hari setelah batas waktu."

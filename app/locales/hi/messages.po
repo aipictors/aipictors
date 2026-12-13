@@ -37514,6 +37514,10 @@ msgstr "बैंग्स"
 msgid "右の上腕"
 msgstr "दाहिनी ऊपरी बांह"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（運営の確認用）"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
 msgstr "यदि आप रद्द करते हैं, तो आपके सभी कॉइन वापस कर दिए जाते हैं। नियत तारीख के 3 दिन बाद यह अपने-आप रद्द हो जाता है।"
