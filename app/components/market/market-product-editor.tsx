@@ -56,6 +56,7 @@ import {
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
+import { FILE_DROP_ZONE_ATTRIBUTE } from "~/utils/file-drop-zone"
 import { getPathLocale } from "~/utils/locale-path"
 
 type Draft = {
@@ -862,6 +863,7 @@ export function MarketProductEditor(props: { productId: string | null }) {
                 type="button"
                 disabled={busy}
                 onClick={() => fileInputRef.current?.click()}
+                {...{ [FILE_DROP_ZONE_ATTRIBUTE]: "" }}
                 onDragOver={(event) => {
                   event.preventDefault()
                   setDragging(true)

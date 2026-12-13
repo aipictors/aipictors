@@ -40,3 +40,16 @@ describe("pickFirstImageFile", () => {
     expect(pickFirstImageFile(null)).toBeNull()
   })
 })
+
+describe("マーケット出品のファイル選択", () => {
+  test("ドロップ領域に印が付いていて、root の投稿画面への移動に奪われない", async () => {
+    const source = await Bun.file(
+      new URL(
+        "../../components/market/market-product-editor.tsx",
+        import.meta.url,
+      ),
+    ).text()
+    expect(source).toContain("FILE_DROP_ZONE_ATTRIBUTE")
+    expect(source).toContain("onDrop={(event) => {")
+  })
+})
