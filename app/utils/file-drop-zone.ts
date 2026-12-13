@@ -17,6 +17,15 @@ export const isInsideFileDropZone = (target: unknown): boolean => {
 }
 
 /**
+ * ファイルをドラッグ中に「投稿画面へ移る」案内（水色の画面と＋）を出すか
+ * dragenter でも dragover でも同じ判定にする（dragenter だけ領域を見ないと、領域の中で子の要素をまたぐたびに一瞬点滅する）
+ */
+export const shouldShowFileDropOverlay = (
+  enterCount: number,
+  target: unknown,
+): boolean => enterCount > 0 && !isInsideFileDropZone(target)
+
+/**
  * ドロップされたファイルのうち最初の画像
  */
 export const pickFirstImageFile = (

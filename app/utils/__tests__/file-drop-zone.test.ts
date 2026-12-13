@@ -3,6 +3,7 @@ import {
   FILE_DROP_ZONE_ATTRIBUTE,
   isInsideFileDropZone,
   pickFirstImageFile,
+  shouldShowFileDropOverlay,
 } from "~/utils/file-drop-zone"
 
 const element = (insideZone: boolean) => ({
@@ -64,5 +65,20 @@ describe("リクエスト・マーケットの画像選択", () => {
     ).text()
     expect(source).toContain("FILE_DROP_ZONE_ATTRIBUTE")
     expect(source).toContain("onDrop={(e) => {")
+  })
+})
+
+describe("shouldShowFileDropOverlay", () => {
+  test("領域の外でドラッグ中なら出す", () => {
+    expect(shouldShowFileDropOverlay(1, element(false))).toBe(true)
+  })
+
+  test("領域の中では出さない（子の要素へ入った直後も）", () => {
+    expect(shouldShowFileDropOverlay(1, element(true))).toBe(false)
+    expect(shouldShowFileDropOverlay(3, element(true))).toBe(false)
+  })
+
+  test("ドラッグが終わっていれば出さない", () => {
+    expect(shouldShowFileDropOverlay(0, element(false))).toBe(false)
   })
 })

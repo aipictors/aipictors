@@ -65,7 +65,10 @@ import {
 } from "~/utils/dead-click"
 import { stashDroppedImageFiles } from "~/utils/dropped-image-files"
 import { currentSessionId, logPageView, startEventLog } from "~/utils/event-log"
-import { isInsideFileDropZone } from "~/utils/file-drop-zone"
+import {
+  isInsideFileDropZone,
+  shouldShowFileDropOverlay,
+} from "~/utils/file-drop-zone"
 import { type GridLayout, getGridLayout } from "~/utils/grid-layout"
 import {
   HEADER_USER_INLINE_SCRIPT,
@@ -591,7 +594,10 @@ export function Layout(props: Props): React.ReactNode {
       if (isInPostFormPage) return
 
       dragCounterRef.current += 1
-      setIsDraggingFiles(true)
+      // 領域の中の子の要素へ入るたびに案内が一瞬出ないよう、dragover と同じ判定にする
+      setIsDraggingFiles(
+        shouldShowFileDropOverlay(dragCounterRef.current, event.target),
+      )
     }
 
     const handleDragLeave = (event: DragEvent) => {
@@ -618,7 +624,7 @@ export function Layout(props: Props): React.ReactNode {
 
       // スタンプ追加などその場で受け取る領域の上では、投稿画面へ移る案内を出さない
       setIsDraggingFiles(
-        dragCounterRef.current > 0 && !isInsideFileDropZone(event.target),
+        shouldShowFileDropOverlay(dragCounterRef.current, event.target),
       )
     }
 
