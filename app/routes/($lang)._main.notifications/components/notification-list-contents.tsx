@@ -26,6 +26,8 @@ import { toast } from "sonner"
 import { CreatorRewardsJoinHint } from "~/components/creator-reward-badge"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
+import { PUSH_RECEIVED_EVENT } from "~/utils/foreground-push-notification"
+import { pickNewNotifications } from "~/routes/($lang)._main.notifications/components/notification-history-utils"
 import {
   CreatorRewardEarningsContext,
   useCreatorRewardEarnings,
@@ -49,6 +51,9 @@ import {
 } from "~/routes/($lang)._main._index/components/home-notifications-panel-utils"
 
 const PAGE_SIZE = 40
+
+/** 開いたままの履歴に、あとから届いた通知を足すために取り直す間隔（見えている間だけ） */
+const HISTORY_REFRESH_INTERVAL_MS = 60 * 1000
 
 /** サーバーが読める位置の上限 */
 const MAX_OFFSET = 1024
@@ -382,6 +387,75 @@ function NotificationHistory(props: {
   useEffect(() => {
     void loadMore()
   }, [loadMore])
+
+  // 開いたままでも、あとから届いた通知（いいね・コメントなど）を先頭に足す
+  // - 見えている間は 1 分おき、隠れていたタブに戻ったとき、プッシュが届いたときに先頭の 1 ページだけ取り直す
+  const [markAsRead] = useMutation(markNotificationsAsReadMutation, {
+    refetchQueries: ["ViewerUnreadNotificationCounts"],
+  })
+  const itemsRef = useRef<PanelItem[]>([])
+  itemsRef.current = items
+  useEffect(() => {
+    let lastFetchedAt = Date.now()
+    let isRunning = false
+    const refreshLatest = async (minIntervalMs: number) => {
+      if (isRunning || isFetchingRef.current) return
+      if (Date.now() - lastFetchedAt < minIntervalMs) return
+      lastFetchedAt = Date.now()
+      isRunning = true
+      try {
+        const result = await client.query({
+          query: panelNotificationsQuery,
+          fetchPolicy: "no-cache",
+          variables: {
+            offset: 0,
+            limit: PAGE_SIZE,
+            where: {
+              ...TAB_WHERE[TAB_TO_WHERE[props.tab]],
+              ...(props.replyFilter !== "all" && {
+                isReplied: props.replyFilter === "replied",
+              }),
+            },
+          },
+        })
+        const fresh = pickNewNotifications(
+          itemsRef.current,
+          toPanelItems(result.data?.viewer?.notifications ?? []),
+        )
+        if (fresh.length === 0) return
+        // 先頭に足した分、続きを読む位置も進める（進めないと同じ通知を読み直す）
+        offsetRef.current += fresh.length
+        setItems((current) => {
+          const known = new Set(current.map((item) => item.id))
+          return [...fresh.filter((item) => !known.has(item.id)), ...current]
+        })
+        void markAsRead().catch(() => {})
+      } catch {
+        // 取れなかったときは次の機会に取り直す（今の一覧はそのまま）
+      } finally {
+        isRunning = false
+      }
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== "visible") return
+      void refreshLatest(30 * 1000)
+    }
+    const onPushReceived = () => {
+      // 通知の書き込みがプッシュより少し遅れることがあるので、少し待つ
+      window.setTimeout(() => void refreshLatest(3 * 1000), 1500)
+    }
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return
+      void refreshLatest(HISTORY_REFRESH_INTERVAL_MS - 5 * 1000)
+    }, HISTORY_REFRESH_INTERVAL_MS)
+    document.addEventListener("visibilitychange", onVisibilityChange)
+    window.addEventListener(PUSH_RECEIVED_EVENT, onPushReceived)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener("visibilitychange", onVisibilityChange)
+      window.removeEventListener(PUSH_RECEIVED_EVENT, onPushReceived)
+    }
+  }, [client, props.tab, props.replyFilter, markAsRead])
 
   // 下のフッターに画面が追従すると、足した分だけ下へ送られて全部読み続けてしまう
   useEffect(() => {
