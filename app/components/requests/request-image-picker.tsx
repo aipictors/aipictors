@@ -7,6 +7,7 @@ import { toast } from "sonner"
 import { RequestMediaThumb } from "~/components/requests/request-media-thumb"
 import { cn } from "~/lib/utils"
 import { isAnimatedImageFile } from "~/utils/animated-gif-to-webp"
+import { FILE_DROP_ZONE_ATTRIBUTE } from "~/utils/file-drop-zone"
 import {
   REQUEST_VIDEO_TYPES,
   toRequestRawUploadType,
@@ -139,6 +140,7 @@ export function RequestImagePicker(props: {
         "-m-1 flex flex-wrap gap-2 rounded-2xl p-1 transition-colors",
         dragging && "bg-primary/10 outline-dashed outline-2 outline-primary",
       )}
+      {...{ [FILE_DROP_ZONE_ATTRIBUTE]: "" }}
       onDragOver={(e) => {
         if (!hasFiles(e)) return
         e.preventDefault()
