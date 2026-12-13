@@ -37517,7 +37517,7 @@ msgstr "Braço superior direito"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者に見えるページ（運営の確認用）"
-msgstr ""
+msgstr "Página visível ao comprador (para verificação da equipe)"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "キャンセルするとコインは全額戻ります。納期から 3 日たつと自動でキャンセルされます。"
