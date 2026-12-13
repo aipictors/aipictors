@@ -1,7 +1,5 @@
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
-import { Link, toLocalePathname, useNavigate } from "~/lib/app/locale-router"
-import { getPathLocale } from "~/utils/locale-path"
 import {
   CheckCircle2Icon,
   CircleIcon,
@@ -21,6 +19,10 @@ import {
   MarketLayout,
   toMarketLoginUrl,
 } from "~/components/market/market-layout"
+import {
+  MARKET_WORKS_MAX,
+  MarketLinkedWorksEditor,
+} from "~/components/market/market-linked-works"
 import { MarketProductCard } from "~/components/market/market-product-card"
 import { MarketSellableGuide } from "~/components/market/market-sell-guide"
 import { MarketSellerOnboarding } from "~/components/market/market-seller-onboarding"
@@ -35,7 +37,10 @@ import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
+import { Link, toLocalePathname, useNavigate } from "~/lib/app/locale-router"
 import {
+  formatBytes,
+  isAdultRating,
   MARKET_CATEGORY_LABELS,
   type MarketCategory,
   type MarketFile,
@@ -43,8 +48,6 @@ import {
   type MarketProductDetail,
   type MarketRating,
   type MarketSeller,
-  formatBytes,
-  isAdultRating,
   marketErrorMessage,
   marketGet,
   marketPost,
@@ -53,6 +56,7 @@ import {
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
+import { getPathLocale } from "~/utils/locale-path"
 
 type Draft = {
   title: string
@@ -63,6 +67,8 @@ type Draft = {
   tags: string[]
   coverUrl: string[]
   sampleUrls: string[]
+  /** 紐づける Aipictors の作品（購入者だけが見られる） */
+  workIds: string[]
 }
 
 const EMPTY: Draft = {
@@ -74,9 +80,10 @@ const EMPTY: Draft = {
   tags: [],
   coverUrl: [],
   sampleUrls: [],
+  workIds: [],
 }
 
-const toDraft = (p: MarketProduct): Draft => ({
+const toDraft = (p: MarketProduct, workIds: string[] = []): Draft => ({
   title: p.title,
   description: p.description,
   category: p.category,
@@ -85,6 +92,7 @@ const toDraft = (p: MarketProduct): Draft => ({
   tags: p.tags,
   coverUrl: p.coverUrl ? [p.coverUrl] : [],
   sampleUrls: p.sampleUrls,
+  workIds,
 })
 
 const TITLE_MAX = 80
@@ -169,7 +177,7 @@ export function MarketProductEditor(props: { productId: string | null }) {
           }
           setProduct(detail.product)
           setFiles(detail.files ?? [])
-          setDraft(toDraft(detail.product))
+          setDraft(toDraft(detail.product, detail.workIds ?? []))
         })
         .catch(() => toast.error(t`商品が見つかりませんでした`))
     }
@@ -251,9 +259,16 @@ export function MarketProductEditor(props: { productId: string | null }) {
       sampleUrls: Array.from(
         new Set([...prev.sampleUrls, ...work.sampleUrls]),
       ).slice(0, 20),
+      // 選んだ作品そのものも、購入者が見られる中身として紐づける
+      workIds:
+        work.workId && !prev.workIds.includes(work.workId)
+          ? [...prev.workIds, work.workId].slice(0, MARKET_WORKS_MAX)
+          : prev.workIds,
     }))
     setDirty(true)
-    toast.success(t`作品の画像とタイトル・タグを入れました`)
+    toast.success(
+      t`作品の画像とタイトル・タグを入れ、作品を中身として紐づけました（「販売する中身」で外せます）`,
+    )
   }
 
   // 入力を保存する（新しい商品はここで作る）。作った・更新した商品を返す
@@ -265,7 +280,10 @@ export function MarketProductEditor(props: { productId: string | null }) {
         0,
         TAGS_MAX,
       )
-      const result = await marketPost<{ product: MarketProduct }>({
+      const result = await marketPost<{
+        product: MarketProduct
+        workIds?: string[]
+      }>({
         op: "save",
         id: product?.id ?? null,
         title: draft.title,
@@ -276,6 +294,7 @@ export function MarketProductEditor(props: { productId: string | null }) {
         tags,
         coverUrl: draft.coverUrl[0] ?? null,
         sampleUrls: draft.sampleUrls,
+        workIds: draft.workIds,
       })
       setProduct(result.product)
       setDirty(false)
@@ -408,7 +427,10 @@ export function MarketProductEditor(props: { productId: string | null }) {
       done: priceValid,
       label: t`価格（${PRICE_MIN}〜${PRICE_MAX.toLocaleString()} コイン）`,
     },
-    { done: files.length > 0, label: t`販売するファイル` },
+    {
+      done: files.length > 0 || draft.workIds.length > 0,
+      label: t`販売する中身（ファイルか作品）`,
+    },
   ]
   const ready = checklist.every((item) => item.done)
   const remaining = checklist.filter((item) => !item.done).length
@@ -814,9 +836,20 @@ export function MarketProductEditor(props: { productId: string | null }) {
 
             <EditorStep
               step={4}
-              title={t`販売するファイル`}
-              note={t`購入した人だけが保存できます。画像・ZIP・PDF・MP4・WebM、1ファイル 95MB まで（合計 4GB）。画像の ZIP とスマホで読みやすい PDF の両方を入れると親切です`}
+              title={t`販売する中身`}
+              note={t`購入した人だけが受け取れます。Aipictors の作品を紐づける・ファイルを入れる、のどちらか（両方でも）で販売できます`}
             >
+              <MarketLinkedWorksEditor
+                workIds={draft.workIds}
+                rating={draft.rating}
+                onChange={(ids) => update("workIds", ids)}
+              />
+              <div className="space-y-1">
+                <p className="font-bold text-sm">{t`ファイルを入れる`}</p>
+                <p className="text-muted-foreground text-xs leading-relaxed">
+                  {t`購入した人だけが保存できます。画像・ZIP・PDF・MP4・WebM、1ファイル 95MB まで（合計 4GB）。画像の ZIP とスマホで読みやすい PDF の両方を入れると親切です`}
+                </p>
+              </div>
               <input
                 ref={fileInputRef}
                 type="file"

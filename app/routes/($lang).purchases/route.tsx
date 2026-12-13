@@ -87,7 +87,11 @@ export default function MarketPurchasesPage() {
             return (
               <li key={purchaseId}>
                 <Link
-                  to={`/products/${product.id}`}
+                  to={
+                    (product.workCount ?? 0) > 0
+                      ? `/products/${product.id}/view`
+                      : `/products/${product.id}`
+                  }
                   className="flex items-center gap-3 py-3 hover:bg-muted/40"
                 >
                   <div className="size-16 shrink-0 overflow-hidden rounded-md bg-muted">
@@ -114,7 +118,7 @@ export default function MarketPurchasesPage() {
                     </p>
                   </div>
                   <span className="shrink-0 text-primary text-sm">
-                    {t`ダウンロード`}
+                    {(product.workCount ?? 0) > 0 ? t`作品を見る` : t`ダウンロード`}
                   </span>
                 </Link>
               </li>

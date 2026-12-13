@@ -17,7 +17,7 @@ export const isMarketHostname = (hostname: string) =>
  * トップの / と /en は www と同じルートを使い、ドメインで出し分ける
  */
 export const MARKET_PATH_PATTERN = new RegExp(
-  String.raw`^(?:\/${PREFIXED_LOCALE_PATTERN})?\/(?:products\/[^/]+|sellers\/[^/]+|items|sell(?:\/[^/]+)?|dashboard|purchases|favorites|auth\/handoff)\/?$`,
+  String.raw`^(?:\/${PREFIXED_LOCALE_PATTERN})?\/(?:products\/[^/]+(?:\/view)?|sellers\/[^/]+|items|sell(?:\/[^/]+)?|dashboard|purchases|favorites|auth\/handoff)\/?$`,
 )
 
 /** マーケットのトップ（/ と /en などの言語のトップ） */

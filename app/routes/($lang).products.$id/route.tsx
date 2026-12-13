@@ -1,9 +1,4 @@
-import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
-import { getPathLocale } from "~/utils/locale-path"
-import {
-  marketBreadcrumbJsonLd,
-  marketProductJsonLd,
-} from "~/components/market/market-jsonld"
+import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
   json,
@@ -11,7 +6,6 @@ import {
   type MetaFunction,
 } from "@remix-run/cloudflare"
 import { useLoaderData, useLocation, useSearchParams } from "@remix-run/react"
-import { Link } from "~/lib/app/locale-router"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -19,12 +13,19 @@ import {
   FileIcon,
   FlagIcon,
   HeartIcon,
+  ImagesIcon,
   Loader2Icon,
+  LockIcon,
   PencilIcon,
   Share2Icon,
 } from "lucide-react"
 import { useContext, useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
+import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
+import {
+  marketBreadcrumbJsonLd,
+  marketProductJsonLd,
+} from "~/components/market/market-jsonld"
 import {
   MarketLayout,
   toMarketLoginUrl,
@@ -33,8 +34,6 @@ import {
   marketMeta,
   marketProductCardUrl,
 } from "~/components/market/market-meta"
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
-import { msg } from "@lingui/core/macro"
 import {
   isVisibleInMode,
   useMarketRatingMode,
@@ -57,23 +56,27 @@ import {
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
+import { Link } from "~/lib/app/locale-router"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import {
-  type MarketFile,
-  type MarketProductDetail,
   downloadMarketFile,
   formatBytes,
   formatMarketDate,
   isAdultRating,
+  type MarketFile,
+  type MarketLinkedWork,
+  type MarketProductDetail,
+  marketCategoryLabel,
   marketErrorMessage,
   marketGet,
   marketPost,
-  marketCategoryLabel,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
+import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
-import { cn } from "~/lib/utils"
+import { getPathLocale } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -197,6 +200,46 @@ function ProductGallery(props: { images: string[]; title: string }) {
         </div>
       )}
     </div>
+  )
+}
+
+/** 紐づけた Aipictors の作品: 買った人・本人は専用ページへ、それ以外は「購入すると見られる」 */
+function LinkedWorksNotice(props: {
+  productId: string
+  workCount: number
+  works: MarketLinkedWork[] | null
+  canOpen: boolean
+}) {
+  const { t } = useLingui()
+  const images = props.works?.reduce((sum, w) => sum + w.images.length, 0) ?? 0
+  if (!props.canOpen) {
+    return (
+      <div className="flex items-start gap-2.5 rounded-xl border border-dashed p-3 text-sm">
+        <LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+        <p className="text-muted-foreground text-xs leading-relaxed">
+          {t`Aipictors の作品 ${props.workCount} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。`}
+        </p>
+      </div>
+    )
+  }
+  return (
+    <Link
+      to={`/products/${props.productId}/view`}
+      className="group flex items-center gap-3 rounded-xl border bg-card p-3 transition-colors hover:bg-muted/60"
+    >
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <ImagesIcon className="size-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-bold text-sm">{t`購入者限定の作品を見る`}</span>
+        <span className="block text-muted-foreground text-xs">
+          {images > 0
+            ? t`作品 ${props.workCount} 点・画像 ${images} 枚`
+            : t`作品 ${props.workCount} 点`}
+        </span>
+      </span>
+      <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+    </Link>
   )
 }
 
@@ -597,11 +640,30 @@ export default function MarketProductPage() {
               <span className="ml-1 text-base">{t`コイン`}</span>
             </p>
             {buyButton()}
+            {(product.workCount ?? 0) > 0 && (
+              <LinkedWorksNotice
+                productId={product.id}
+                workCount={product.workCount ?? 0}
+                works={detail.works ?? null}
+                canOpen={detail.isOwner || detail.purchased}
+              />
+            )}
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted-foreground text-xs">
-              <dt>{t`ファイル`}</dt>
-              <dd>
-                {t`${product.fileCount} 個`}（{formatBytes(product.fileBytes)}）
-              </dd>
+              {(product.workCount ?? 0) > 0 && (
+                <>
+                  <dt>{t`作品`}</dt>
+                  <dd>{t`Aipictors の作品 ${product.workCount ?? 0} 点`}</dd>
+                </>
+              )}
+              {(product.fileCount > 0 || !(product.workCount ?? 0)) && (
+                <>
+                  <dt>{t`ファイル`}</dt>
+                  <dd>
+                    {t`${product.fileCount} 個`}（
+                    {formatBytes(product.fileBytes)}）
+                  </dd>
+                </>
+              )}
               <dt>{t`販売開始`}</dt>
               <dd>{formatMarketDate(product.publishedAt)}</dd>
               {product.salesCount > 0 && (

@@ -13,7 +13,7 @@ import {
  * マーケット（aipictors-api の /internal/market へ、ログインを確かめてから転送する）
  *
  * GET  /api/market?op=config | home&rating= | products&sort=&rating=&category=&tag=&q=&userId=&limit=&offset= | product&id= | tags | seller&userId=
- *      （ここまでログインしなくてよい）| me | mine | purchases | favorites | manual-payouts | files&id= | admin-products&status= | admin-manual-payouts&status=
+ *      （ここまでログインしなくてよい）| me | mine | purchases | favorites | manual-payouts | files&id= | seller-works&offset= | product-works&id= | admin-products&status= | admin-manual-payouts&status=
  * POST /api/market { op: "seller" | "ai-bio" | "save" | "status" | "remove-file" | "purchase" | "favorite" | "report" | "manual-payout-request" | "admin-product-status" | "admin-manual-payout", ... }
  */
 
@@ -98,6 +98,16 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   if (op === "files") {
     const staff = viewer.isModerator ? "&staff=1" : ""
     return call(context, `/products/${enc(q("id"))}/files?userId=${me}${staff}`)
+  }
+  if (op === "seller-works") {
+    return call(
+      context,
+      `/seller-works/${me}?limit=48&offset=${enc(q("offset") || "0")}`,
+    )
+  }
+  if (op === "product-works") {
+    const staff = viewer.isModerator ? "&staff=1" : ""
+    return call(context, `/products/${enc(q("id"))}/works?userId=${me}${staff}`)
   }
   if (op === "admin-products" || op === "admin-manual-payouts") {
     if (!viewer.isModerator) {

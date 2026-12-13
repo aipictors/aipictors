@@ -34,6 +34,8 @@ export type MarketProduct = {
   sampleUrls: string[]
   fileCount: number
   fileBytes: number
+  /** 紐づけた Aipictors の投稿作品の数（古い API の応答には無い） */
+  workCount?: number
   status: MarketProductStatus
   salesCount: number
   /** お気に入りの数（古い API の応答には無い） */
@@ -42,6 +44,41 @@ export type MarketProduct = {
   createdAt: number
   updatedAt: number
   reportCount?: number
+  /** 出品の管理（/me）だけ: 商品ごとの売上（コイン）と直近 30 日に売れた数 */
+  revenueCoins?: number
+  recentSales?: number
+}
+
+export type MarketWorkAccessType =
+  | "PUBLIC"
+  | "SILENT"
+  | "PRIVATE"
+  | "LIMITED"
+  | "DRAFT"
+
+/** 出品者が紐づけられる自分の Aipictors の作品 */
+export type MarketSellerWork = {
+  id: string
+  title: string
+  rating: MarketRating
+  accessType: MarketWorkAccessType
+  thumbnailUrl: string
+  imageCount: number
+  postType: string
+}
+
+/** 商品に紐づけた作品（購入者・出品者本人だけに返る）。画像の URL は /api/market/work-image の中継 */
+export type MarketLinkedWork = {
+  id: string
+  title: string
+  rating: MarketRating
+  /** 本人・運営だけ */
+  accessType: MarketWorkAccessType | null
+  /** Aipictors で開ける URL（公開・限定公開のときだけ） */
+  aipictorsUrl: string | null
+  width: number
+  height: number
+  images: Array<{ url: string; thumbnailUrl: string }>
 }
 
 export type MarketUser = {
@@ -117,6 +154,10 @@ export type MarketHomeData = {
 export type MarketProductDetail = {
   product: MarketProduct
   files: MarketFile[] | null
+  /** 紐づけた作品（見られない人には null） */
+  works?: MarketLinkedWork[] | null
+  /** 編集用の紐づけた作品の id（本人だけ） */
+  workIds?: string[] | null
   purchased: boolean
   /** 見ている人がお気に入りにしているか（ログインしていなければ false） */
   favorited?: boolean
@@ -333,6 +374,24 @@ export const fetchMarketFileObjectUrl = async (file: MarketFile) => {
   return URL.createObjectURL(await response.blob())
 }
 
+/** 紐づけた作品の画像（ログインのトークンが要るので fetch して blob の URL にする。同じ画像は使い回す） */
+const workImageCache = new Map<string, Promise<string>>()
+export const fetchMarketWorkImageUrl = (path: string) => {
+  const cached = workImageCache.get(path)
+  if (cached) return cached
+  const task = (async () => {
+    const headers = await getViewerRequestHeaders()
+    const response = await fetch(path, { headers })
+    if (!response.ok) {
+      throw new MarketApiError("DOWNLOAD_FAILED", response.status)
+    }
+    return URL.createObjectURL(await response.blob())
+  })()
+  task.catch(() => workImageCache.delete(path))
+  workImageCache.set(path, task)
+  return task
+}
+
 export const isAdultRating = (rating: MarketRating) =>
   rating === "R18" || rating === "R18G"
 
@@ -386,7 +445,10 @@ export const marketErrorMessage = (error: unknown, i18n: I18n) => {
     INVALID_PRICE: msg`価格は 10〜50,000 コインで指定してください`,
     TITLE_REQUIRED: msg`タイトルを入れてください`,
     COVER_REQUIRED: msg`表紙の画像を選んでください`,
-    FILES_REQUIRED: msg`販売するファイルを1つ以上アップロードしてください`,
+    FILES_REQUIRED: msg`販売する中身（ファイルか Aipictors の作品）を1つ以上入れてください`,
+    WORK_NOT_OWNED: msg`紐づけられるのは自分の作品だけです`,
+    WORK_RATING: msg`商品の年齢区分より上の作品が入っています。年齢区分を上げるか、その作品を外してください`,
+    TOO_MANY_WORKS: msg`紐づけられる作品は 50 点までです`,
     RATING_LOCKED: msg`売れたあとの商品は年齢区分を変えられません`,
     SOLD_FILES_LOCKED: msg`売れたあとの商品のファイルは削除できません（追加はできます）`,
     INVALID_FILE_TYPE: msg`この形式のファイルはアップロードできません（画像・ZIP・PDF・MP4）`,

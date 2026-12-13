@@ -18,6 +18,8 @@ import { toWwwUrl } from "~/lib/market/market-host"
 
 /** 作品から出品の画面へ入れる中身 */
 export type MarketWorkPrefill = {
+  /** 選んだ作品（購入者が見られる中身として紐づける） */
+  workId?: string
   title: string
   description: string
   rating: MarketRating
@@ -76,6 +78,7 @@ export function MarketWorkPicker(props: {
         .map((sub) => sub.imageUrl)
         .filter((url): url is string => Boolean(url))
       props.onPick({
+        workId: work.id,
         title: work.title,
         description: work.description ?? "",
         rating: (work.rating ?? "G") as MarketRating,

@@ -296,6 +296,10 @@ msgstr "Pick a realistic model and add light and camera terms such as “natural
 msgid "新着コメント"
 msgstr "New Comments"
 
+#: app/components/market/market-dashboard-products.tsx
+msgid "出品物を探す"
+msgstr "Search listings"
+
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "明日"
 msgstr "Tomorrow"
@@ -411,6 +415,15 @@ msgstr "Couldn't load motions. Please wait a moment and open it again."
 msgid "「{0}」のお知らせ {1}件"
 msgstr "{1} results for \"{0}\""
 
+#: app/lib/market/market-api.ts
+msgid "販売する中身（ファイルか Aipictors の作品）を1つ以上入れてください"
+msgstr "Add at least one item to sell (a file or an Aipictors post)"
+
+#. placeholder {0}: p.fileCount
+#: app/components/market/market-dashboard-products.tsx
+msgid "ファイル {0}"
+msgstr "Files {0}"
+
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "友だちがはじめて生成・投稿したときの特典は、数分ほどで届きます。"
 msgstr "The bonus for a friend's first generation or post arrives within a few minutes."
@@ -469,8 +482,8 @@ msgid "このページには作品がありません"
 msgstr "No works on this page"
 
 #: app/lib/market/market-api.ts
-msgid "販売するファイルを1つ以上アップロードしてください"
-msgstr "Please upload at least one file to sell."
+#~ msgid "販売するファイルを1つ以上アップロードしてください"
+#~ msgstr "Please upload at least one file to sell."
 
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 msgid "まとめてフォロー"
@@ -2561,6 +2574,10 @@ msgstr "Use it in your comments. You can publish it later"
 msgid "予約投稿の時間を入力してください"
 msgstr "Please enter a time for the scheduled post"
 
+#: app/components/market/market-dashboard-products.tsx
+msgid "購入した人は、削除・販売停止のあとも中身を見られます"
+msgstr "Buyers can still access the content after you delete or pause a listing"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
 msgstr "Readers see it first, like a foreword or a content note. When off, it appears after the text."
@@ -2909,6 +2926,7 @@ msgstr "Blue sky"
 msgid "登録の画面を開き直しています…"
 msgstr "Reopening the registration screen..."
 
+#: app/components/market/market-linked-works.tsx
 #: app/components/paint-canvas.tsx
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
@@ -3276,7 +3294,9 @@ msgstr "Pass ends"
 
 #: app/components/gallery-search-filters.tsx
 #: app/components/market/market-category-nav.tsx
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-layout.tsx
+#: app/components/market/market-linked-works.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/components/user-models/user-model-browser.tsx
@@ -4906,6 +4926,10 @@ msgstr "All-ages works appear on the regular home page, R18 works on the R18 hom
 msgid "ダークモード"
 msgstr "Dark mode"
 
+#: app/components/market/market-work-viewer.tsx
+msgid "Aipictors で開く"
+msgstr "Open on Aipictors"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "最新メッセージがユーザからのものではありません"
@@ -6005,6 +6029,7 @@ msgstr "Change view"
 msgid "{coins}コイン"
 msgstr "{coins} coins"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "操作"
 msgstr "Actions"
@@ -6409,6 +6434,7 @@ msgstr "Back"
 msgid "IPアドレス情報の取得に失敗しました。ネットワーク接続を確認してください。"
 msgstr "Failed to fetch IP address information. Please check your network connection."
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-sidebar.tsx
@@ -6436,6 +6462,8 @@ msgstr "Yearly (per month)"
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
+#: app/routes/($lang).products.$id_.view/route.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "作品"
 msgstr "Works"
 
@@ -7241,6 +7269,10 @@ msgstr "Get views"
 msgid "プランの機能を試してみませんか"
 msgstr "Want to try your plan's features?"
 
+#: app/lib/market/market-api.ts
+msgid "紐づけられる作品は 50 点までです"
+msgstr "You can link up to 50 posts"
+
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
@@ -7517,9 +7549,15 @@ msgstr "SVG files and other logo formats are available on Google Drive."
 msgid "画像や細かい設定もするならこちら"
 msgstr "Need images or more settings?"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).products.$id/route.tsx
 msgid "すべて保存"
 msgstr "Save all"
+
+#. placeholder {0}: openWorks.length
+#: app/components/market/market-linked-works.tsx
+msgid "公開中の作品が {0} 点あります。購入しなくても Aipictors で見られるので、購入者だけに見せたいときは Aipictors で「限定公開」か「非公開」に変えてください。"
+msgstr "{0} linked post(s) are public, so anyone can see them on Aipictors without buying. To show them only to buyers, change them to \"Limited\" or \"Private\" on Aipictors."
 
 #: app/config.ts
 msgctxt "meta"
@@ -7846,6 +7884,11 @@ msgctxt "prompt-keyword"
 msgid "ボブカット"
 msgstr "Bob cut"
 
+#. placeholder {0}: p.recentSales
+#: app/components/market/market-dashboard-products.tsx
+msgid "+{0}（30日）"
+msgstr "+{0} (30 days)"
+
 #: app/components/creator-reward-badge.tsx
 msgid "保留中"
 msgstr "on hold"
@@ -7940,6 +7983,10 @@ msgstr "Which day?"
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "大量の流血・身体の損壊"
 msgstr "Large amounts of blood or bodily mutilation"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "タイトル・タグで探す"
+msgstr "Search by title or tag"
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -8328,8 +8375,8 @@ msgstr "Join Development on Discord"
 msgid "デルタもん"
 msgstr "Deltamon"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
-#: app/routes/($lang).dashboard/route.tsx
 msgid "運営が停止中"
 msgstr "Management stopped"
 
@@ -8345,6 +8392,10 @@ msgstr "Your renewal payment didn't go through"
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0}人がお気に入り"
 msgstr "{0} favorites"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "新しく出品する"
+msgstr "Create a new listing"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -8400,8 +8451,8 @@ msgstr "Manage your collections on Aipictors"
 
 #. placeholder {0}: p.salesCount
 #: app/routes/($lang).dashboard/route.tsx
-msgid "{0} 件売れました"
-msgstr "{0} sold"
+#~ msgid "{0} 件売れました"
+#~ msgstr "{0} sold"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "観葉植物"
@@ -8854,6 +8905,7 @@ msgstr "No public stickers"
 msgid "気になるところだけ描き直せます。プランに入ると、すぐ使えます。画像の生成はこれまでどおり無料で使えます。"
 msgstr "Redo just the parts you want to fix. Subscribe and use it right away. Image generation stays free as before."
 
+#: app/components/market/market-linked-works.tsx
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -9305,6 +9357,13 @@ msgstr "Tags on this week's popular works"
 msgid "新人さんだけの毎日のランキングです"
 msgstr "A daily ranking just for newcomers"
 
+#. placeholder {0}: MARKET_RATING_LABELS[props.rating]
+#. placeholder {1}: overRated.length
+#: app/components/market/market-linked-works.tsx
+msgid "商品の年齢区分（{0}）より上の作品が {1} 点あります。年齢区分を上げるか、外してください。"
+msgstr "{1} post(s) have a higher age rating than this listing ({0}). Raise the listing rating or remove them."
+
+#: app/components/market/market-linked-works.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/utils/work/to-access-type-text.ts
@@ -9539,6 +9598,7 @@ msgid "画像生成・投稿"
 msgstr "Generate & post"
 
 #: app/components/achievements/achievement-settings-card.tsx
+#: app/components/market/market-linked-works.tsx
 #: app/components/requests/request-image-picker.tsx
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
@@ -10307,7 +10367,7 @@ msgctxt "server-error"
 msgid "AI判定のリクエストに失敗しました"
 msgstr "AI evaluation request failed."
 
-#: app/routes/($lang).dashboard/route.tsx
+#: app/components/market/market-dashboard-products.tsx
 msgid "表紙・サンプル画像とタイトルを決める（Aipictors に投稿した作品からも作れます）"
 msgstr "Set cover/sample images and a title (you can also create from works posted on Aipictors)"
 
@@ -10334,6 +10394,10 @@ msgstr "Added angle words to the prompt"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推した"
 msgstr "Given in total"
+
+#: app/components/market/market-linked-works.tsx
+msgid "限定公開・非公開"
+msgstr "Limited / Private"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgctxt "meta"
@@ -10701,6 +10765,7 @@ msgstr "Delete this product? (Purchasers will still be able to download it.)"
 msgid "空行を詰める"
 msgstr "Compact blank lines"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -11375,6 +11440,10 @@ msgstr "No daily limit"
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 msgid "素材を追加してドラッグ・回転・拡大縮小ができます。"
 msgstr "Add materials to drag, rotate, and scale them."
+
+#: app/lib/market/market-api.ts
+msgid "商品の年齢区分より上の作品が入っています。年齢区分を上げるか、その作品を外してください"
+msgstr "Some linked posts have a higher age rating than this listing. Raise the rating or remove those posts."
 
 #: app/components/model-library/model-library.tsx
 msgid "すべてのモデル"
@@ -12316,6 +12385,10 @@ msgstr "Past due"
 msgid "SDXL・Illustrious 系のアニメモデルが選べます。迷ったら好きな作品のページで使われているモデルを見てみましょう。"
 msgstr "Choose from SDXL and Illustrious anime models. Not sure? See which model your favorite works used."
 
+#: app/components/market/market-dashboard-products.tsx
+msgid "そのほかの操作"
+msgstr "More actions"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "布の質感と和の美"
 msgstr "Texture of silk"
@@ -13227,6 +13300,7 @@ msgid "もう一度試す"
 msgstr "Try again"
 
 #: app/components/market/market-home-page.tsx
+#: app/components/market/market-linked-works.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "作品を選ぶ"
@@ -13597,13 +13671,13 @@ msgctxt "server-error"
 msgid "広告は月40件までです"
 msgstr "Ads are limited to 40 per month."
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
-#: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).my._index/components/reported-list-container.tsx
 #: app/routes/($lang).requests.my-plans/route.tsx
@@ -13750,6 +13824,10 @@ msgstr "No theme available."
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "動画生成は毎月{liteVideoFree}〜{premiumVideoFree}本、LoRA の学習は毎月{liteLoraTraining}〜{standardLoraTraining}回まで無料"
 msgstr "Up to {liteVideoFree}–{premiumVideoFree} free video generations and {liteLoraTraining}–{standardLoraTraining} free LoRA training sessions per month"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "売れた数が多い順"
+msgstr "Most sold"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "される側"
@@ -13930,8 +14008,8 @@ msgstr "e.g., Two people facing each other in a classroom"
 msgid "メンテナンス中"
 msgstr "Under maintenance"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
-#: app/routes/($lang).dashboard/route.tsx
 msgid "販売中"
 msgstr "For sale"
 
@@ -14337,6 +14415,10 @@ msgstr "Upload up to {modelSlots}GB of your own models per month"
 #: app/components/market/market-home-page.tsx
 #~ msgid "画像集・マンガ・壁紙をプレミアムコインで販売"
 #~ msgstr "Sell image sets, manga, and wallpapers for premium coins"
+
+#: app/components/market/market-linked-works.tsx
+msgid "Aipictors の作品を紐づける"
+msgstr "Link your Aipictors posts"
 
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
 msgid "以前からある 5 つのスタンプを、スタンプの一覧に足します。"
@@ -14767,6 +14849,7 @@ msgid "構成で使われたモデルは、いまは生成に使えません"
 msgstr "The model used in the configuration is currently unavailable for generation."
 
 #: app/components/genre-works/genre-new-works.tsx
+#: app/components/market/market-linked-works.tsx
 #: app/components/market/market-work-picker.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
@@ -15310,6 +15393,11 @@ msgstr "A badge next to your name"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "登録が済んでいます"
 msgstr "Your bank account is registered"
+
+#. placeholder {0}: props.workIds.length
+#: app/components/market/market-linked-works.tsx
+msgid "{0} 点・画像 {totalImages} 枚（この順に購入者へ表示されます）"
+msgstr "{0} posts, {totalImages} images (shown to buyers in this order)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -17853,6 +17941,10 @@ msgstr "You have too many pending requests to this creator"
 msgid "無料でできることが少ない"
 msgstr "Not enough for free"
 
+#: app/components/market/market-dashboard-products.tsx
+msgid "作品 {works}"
+msgstr "Posts {works}"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "チアガール"
@@ -17957,6 +18049,7 @@ msgstr "Rewards updated. Please try again."
 msgid "払えるのはプレミアムコインだけです（日次のフリーコインは使えません）"
 msgstr "Only premium coins can be used (daily free coins can't be used)"
 
+#: app/components/market/market-linked-works.tsx
 #: app/components/user-models/user-model-badges.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "公開中"
@@ -18017,6 +18110,10 @@ msgstr "Arch back"
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "性的・暴力的な表現を含まない作品"
 msgstr "Works that do not contain sexual or violent content"
+
+#: app/components/market/market-product-editor.tsx
+msgid "販売する中身（ファイルか作品）"
+msgstr "Content to sell (files or posts)"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "地域"
@@ -18155,6 +18252,7 @@ msgstr "Supports you receive after joining are recorded as money. You must be 18
 msgid "レベル"
 msgstr "Level"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).products.$id/route.tsx
 msgid "ファイル"
 msgstr "File"
@@ -18230,7 +18328,12 @@ msgctxt "server-error"
 msgid "システム内部でエラーが発生しました。"
 msgstr "An internal system error has occurred."
 
+#: app/components/market/market-product-editor.tsx
+msgid "ファイルを入れる"
+msgstr "Add files"
+
 #: app/components/album/albums-index-page.tsx
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "更新が新しい順"
 msgstr "Recently updated"
@@ -18565,6 +18668,10 @@ msgstr "Plan frames are available while subscribed. Coin frames are yours to kee
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "見られた数"
 msgstr "Views received"
+
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入した人だけが見られるページです"
+msgstr "Only buyers can view this page"
 
 #. placeholder {0}: Math.round(COIN_CAMPAIGN.rate * 100)
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
@@ -18938,8 +19045,8 @@ msgid "使った"
 msgstr "Used"
 
 #: app/routes/($lang).dashboard/route.tsx
-msgid "販売するファイル（画像・ZIP・PDF・動画）を入れて販売開始"
-msgstr "Upload files (images, ZIP, PDF, video) to start selling"
+#~ msgid "販売するファイル（画像・ZIP・PDF・動画）を入れて販売開始"
+#~ msgstr "Upload files (images, ZIP, PDF, video) to start selling"
 
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-seller-onboarding.tsx
@@ -20133,6 +20240,7 @@ msgstr "Their new works will no longer appear in your following feed."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/link-pagination.tsx
+#: app/components/market/market-linked-works.tsx
 #: app/components/responsive-pagination.tsx
 #: app/components/user-works/user-works-tab-layout.tsx
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
@@ -20264,6 +20372,10 @@ msgstr "Double bed"
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "タスク作成をリクエストしました"
 msgstr "Task creation requested"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "購入者のページを確かめる"
+msgstr "Preview the buyer page"
 
 #: app/components/sensitive/sensitive-age-gate.tsx
 msgid "このページは18歳以上向けの作品を含みます。あなたは18歳以上ですか？"
@@ -20705,6 +20817,10 @@ msgstr "then {0}/mo"
 msgid "達成済みだけ"
 msgstr "Unlocked only"
 
+#: app/components/market/market-dashboard-products.tsx
+msgid "該当する出品物がありません"
+msgstr "No matching listings"
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Images"
 msgid "画像"
@@ -20731,6 +20847,7 @@ msgstr "Remove ads"
 msgid "連続{streak}日"
 msgstr "{streak}-day streak"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang).dashboard/route.tsx
 msgid "商品"
 msgstr "Product"
@@ -20947,6 +21064,11 @@ msgstr "Favorites"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "じこベスト {best} m"
 msgstr "Best {best} m"
+
+#. placeholder {0}: props.workCount
+#: app/routes/($lang).products.$id/route.tsx
+msgid "作品 {0} 点"
+msgstr "{0} posts"
 
 #: app/routes/($lang).generation._index/components/config-view/controlnet-method-picker.tsx
 msgid "{methodLabel}の見本"
@@ -22370,6 +22492,11 @@ msgstr "Almost there"
 msgid "出品が停止されています。お問い合わせください"
 msgstr "Sales have been suspended. Please contact us."
 
+#. placeholder {0}: formatMarketDate(p.updatedAt)
+#: app/components/market/market-dashboard-products.tsx
+msgid "更新 {0}"
+msgstr "Updated {0}"
+
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "できました"
 msgstr "Done"
@@ -22964,6 +23091,10 @@ msgstr "Free-coin support only, and no coins are given to you (only support poin
 msgid "個人的な恨みでの報告は控えてください"
 msgstr "Refrain from reporting based on personal grudges"
 
+#: app/components/market/market-linked-works.tsx
+msgid "紐づける作品を選ぶ"
+msgstr "Choose posts to link"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告を削除しました"
 msgstr "Advertisement deleted"
@@ -22973,6 +23104,7 @@ msgid "足されるプロンプトを見る"
 msgstr "Show the prompts"
 
 #: app/components/album/albums-index-page.tsx
+#: app/components/market/market-dashboard-products.tsx
 msgid "作成が新しい順"
 msgstr "Recently created"
 
@@ -23085,6 +23217,7 @@ msgid "ホスト名"
 msgstr "Hostname"
 
 #: app/components/images-preview.tsx
+#: app/components/market/market-work-viewer.tsx
 #: app/components/release/release-image-lightbox.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 #: app/routes/($lang).products.$id/route.tsx
@@ -23274,6 +23407,11 @@ msgstr "More options"
 msgid "続きから書く"
 msgstr "Restore"
 
+#. placeholder {0}: props.workIds.length
+#: app/components/market/market-linked-works.tsx
+msgid "購入した人だけが、マーケットの中で作品の画像（差分も）を見られます。購入前は「作品 {0} 点」とだけ表示されます。作品は限定公開・非公開のままで大丈夫です。"
+msgstr "Only buyers can see the images of these posts (including variations) inside the Market. Before purchase, only \"{0} posts\" is shown. The posts can stay Limited or Private."
+
 #: app/components/trial-terms.tsx
 msgid "カードの登録が必要です（今日は請求されません）。{days}日後から ¥{price}/月（税込）{usd}で自動更新。解約はプランのページからいつでもできます。"
 msgstr "A card is required, but you won't be charged today. After {days} days, ¥{price}/mo ({usd}, tax included), renews automatically. Cancel anytime on the plan page."
@@ -23398,6 +23536,11 @@ msgstr "No violation found"
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "コピーできませんでした。リンクを長押しして選択してください。"
 msgstr "Couldn't copy. Please select the link manually."
+
+#. placeholder {0}: props.workCount
+#: app/routes/($lang).products.$id/route.tsx
+msgid "作品 {0} 点・画像 {images} 枚"
+msgstr "{0} posts, {images} images"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -23819,6 +23962,7 @@ msgstr "Delete {0} works?"
 msgid "新規ユーザ"
 msgstr "New Users"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 msgid "販売を始めました"
 msgstr "Sales started"
@@ -23880,6 +24024,7 @@ msgstr "Drag the layer to move. Rotate at the top right, scale at the bottom rig
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).products.$id/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "保存"
@@ -23954,8 +24099,8 @@ msgid "対象コメントは審査待ちではありません。"
 msgstr "The target comment is not awaiting review."
 
 #: app/components/market/market-product-editor.tsx
-msgid "作品の画像とタイトル・タグを入れました"
-msgstr "Imported work images, title, and tags"
+#~ msgid "作品の画像とタイトル・タグを入れました"
+#~ msgstr "Imported work images, title, and tags"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -24391,6 +24536,7 @@ msgstr "Likes"
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-images-end-card.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
+#: app/routes/($lang).purchases/route.tsx
 msgid "作品を見る"
 msgstr "View work"
 
@@ -24823,6 +24969,11 @@ msgstr "Mute tags or users to hide them from lists."
 msgid "{0}さんのショップ"
 msgstr "{0}'s shop"
 
+#. placeholder {0}: picked.length
+#: app/components/market/market-linked-works.tsx
+msgid "{0} 点を選択中"
+msgstr "{0} selected"
+
 #: app/components/home-international-hero.tsx
 msgid "日本発の AI アートのコミュニティ"
 msgstr "AI art community from Japan"
@@ -24864,6 +25015,10 @@ msgstr "Strong"
 msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "Blue Ice Crystal Array"
+
+#: app/components/market/market-linked-works.tsx
+msgid "公開（新着なし）"
+msgstr "Public (not in new posts)"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
@@ -25046,7 +25201,9 @@ msgstr "Promote your work here"
 msgid "今日のAIで構図は上限に達しました。明日また使えます"
 msgstr "AI Composition limit reached for today. You can use it again tomorrow."
 
+#. placeholder {0}: MARKET_RATING_LABELS[work.rating]
 #. placeholder {0}: props.user.name
+#: app/components/market/market-linked-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
 msgid "{0} の作品"
 msgstr "More from {0}"
@@ -25561,7 +25718,6 @@ msgid "{0}さんのマーケット"
 msgstr "{0}'s market"
 
 #: app/components/market/market-layout.tsx
-#: app/routes/($lang).dashboard/route.tsx
 msgid "出品の管理・売上"
 msgstr "Manage products / Sales"
 
@@ -25945,7 +26101,7 @@ msgstr "Thumbnail / sample images"
 msgid "タグを入力して Enter"
 msgstr "Type a tag and press Enter"
 
-#: app/routes/($lang).dashboard/route.tsx
+#: app/components/market/market-dashboard-products.tsx
 msgid "はじめての出品"
 msgstr "First time selling"
 
@@ -26225,6 +26381,10 @@ msgstr "Report"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "選んだ画像をまとめて削除"
 msgstr "Delete the selected images"
+
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者に見えるページ（本人の確認用）"
+msgstr "Buyer view (preview for you)"
 
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
@@ -27630,6 +27790,11 @@ msgctxt "prompt-keyword"
 msgid "目"
 msgstr "Eyes"
 
+#. placeholder {0}: props.workCount
+#: app/routes/($lang).products.$id/route.tsx
+msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
+msgstr "Includes {0} Aipictors posts. After purchase you can view all images on a dedicated page in the Market."
+
 #: app/utils/leave-survey.ts
 msgid "不具合・エラーで使えなかった"
 msgstr "Bugs or errors got in the way"
@@ -28101,6 +28266,10 @@ msgstr "English text (optional)"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ログイン用のメールアドレスはこちら"
 msgstr "Manage your login email"
+
+#: app/lib/market/market-api.ts
+msgid "紐づけられるのは自分の作品だけです"
+msgstr "You can only link your own posts"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひじ"
@@ -28585,6 +28754,10 @@ msgstr "Replies"
 msgctxt "server-error"
 msgid "公開状態のスタンプが見つかりませんでした。"
 msgstr "Public sticker not found."
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "売上が多い順"
+msgstr "Highest revenue"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "もっと楽しむ"
@@ -29176,6 +29349,7 @@ msgstr "Likes and comments reach you anywhere"
 msgid "{0}さんの他の商品"
 msgstr "{0}'s other products"
 
+#: app/components/market/market-linked-works.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tags-works.tsx
 msgid "該当する作品がありません"
 msgstr "No works found."
@@ -29198,6 +29372,10 @@ msgstr "Poses for adult body types. Please follow the R18 settings and terms of 
 msgctxt "server-error"
 msgid "権限がありません"
 msgstr "Unauthorized."
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "購入者限定の作品を見る"
+msgstr "View buyer-only posts"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -29419,6 +29597,7 @@ msgstr "Show with works"
 #: app/components/gacha/gacha-performance.tsx
 #: app/components/locale-suggestion.tsx
 #: app/components/market/market-sell-guide.tsx
+#: app/components/market/market-work-viewer.tsx
 #: app/components/member-thanks-banner.tsx
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
@@ -30447,8 +30626,8 @@ msgctxt "meta"
 msgid "AI評価デイリーランキング"
 msgstr "AI Evaluation Daily Rankings"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
-#: app/routes/($lang).dashboard/route.tsx
 msgid "販売停止中"
 msgstr "Sales suspended"
 
@@ -30621,6 +30800,7 @@ msgstr "Results for \"{0}\""
 msgid "2D AIイラスト"
 msgstr "2D AI illustrations"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 msgid "販売を止めました"
 msgstr "Sales stopped"
@@ -30916,8 +31096,8 @@ msgid "追加"
 msgstr "Added"
 
 #: app/components/market/market-product-editor.tsx
-msgid "販売するファイル"
-msgstr "Files to sell"
+#~ msgid "販売するファイル"
+#~ msgstr "Files to sell"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作った動画の権利や商用利用はどうなりますか？"
@@ -31183,9 +31363,10 @@ msgstr "Unauthorized operation."
 msgid "筋肉"
 msgstr "Muscle"
 
+#. placeholder {0}: (p.revenueCoins ?? 0).toLocaleString()
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedFreeCoins ?? 0)
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedPremiumCoins ?? 0)
-#. placeholder {0}: net.toLocaleString()
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "{0} コイン"
@@ -31626,6 +31807,7 @@ msgctxt "Made private"
 msgid "非公開にしました"
 msgstr "Made private"
 
+#: app/components/market/market-linked-works.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -32524,6 +32706,11 @@ msgstr "Remove character"
 msgid "Nano Banana 2・予約生成"
 msgstr "Nano Banana 2, scheduled generation"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgctxt "meta"
+msgid "購入者限定のページ"
+msgstr "Buyer-only page"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "マンガ・イラスト本"
 msgstr "Manga and art books"
@@ -32651,6 +32838,7 @@ msgctxt "prompt-keyword"
 msgid "学生"
 msgstr "Student"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).items/route.tsx
@@ -32963,6 +33151,7 @@ msgstr "Couldn’t make the color transparent (external images may not be proces
 msgid "画風やキャラクターを追加する小さなモデル（最大 1GB）"
 msgstr "A small model that adds an art style or character (up to 1GB)"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 msgid "販売を止める"
 msgstr "Stop sales"
@@ -32991,6 +33180,10 @@ msgstr "Browse AI novels posted on Aipictors. Read stories written with AI and i
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "{localYearlyPrice}/年・解約すると更新日まで使えます"
 msgstr "{localYearlyPrice}/year · cancel anytime"
+
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "購入者限定のページです"
+msgstr "This page is for buyers only"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "4年間でつくったもの"
@@ -33221,6 +33414,11 @@ msgstr "{0} and up"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "まだ提案はありません。最初の提案をしてみませんか？"
 msgstr "No entries yet. Be the first!"
+
+#. placeholder {0}: product.title
+#: app/components/market/market-dashboard-products.tsx
+msgid "「{0}」を削除しますか？（購入した人は引き続き見られます）"
+msgstr "Delete \"{0}\"? (Buyers can still access it)"
 
 #: app/components/model-library/model-library.tsx
 msgid "合わない LoRA を {hiddenUnusableCount} 件隠しています。モデルを切り替えると使える LoRA が出てきます。"
@@ -33496,6 +33694,7 @@ msgid "・1枚 約{generationSeconds}秒"
 msgstr " · about {generationSeconds}s per image"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+#: app/routes/($lang).dashboard/route.tsx
 msgid "ダッシュボード"
 msgstr "Dashboard"
 
@@ -33672,6 +33871,11 @@ msgstr "Not sure / overall"
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-user-model-badges.tsx
 msgid "作者"
 msgstr "Creator"
+
+#. placeholder {0}: MARKET_RATING_LABELS[props.rating]
+#: app/components/market/market-linked-works.tsx
+msgid "選んだ順に購入者へ表示されます（{MARKET_WORKS_MAX} 点まで）。商品の年齢区分（{0}）より上の作品は選べません。"
+msgstr "Posts are shown to buyers in the order you pick them (up to {MARKET_WORKS_MAX}). Posts rated above this listing ({0}) cannot be selected."
 
 #: app/components/logout-dialog-legacy.tsx
 msgid "やめとく"
@@ -33897,6 +34101,10 @@ msgstr "3rd Place"
 msgctxt "meta"
 msgid "プロフィール設定"
 msgstr "Profile Settings"
+
+#: app/components/market/market-product-editor.tsx
+msgid "作品の画像とタイトル・タグを入れ、作品を中身として紐づけました（「販売する中身」で外せます）"
+msgstr "Filled in the images, title and tags, and linked the post as content (you can remove it under \"Content to sell\")"
 
 #: app/config.ts
 msgctxt "meta"
@@ -34939,10 +35147,11 @@ msgstr "Login successful."
 msgid "お断りする"
 msgstr "Decline"
 
+#: app/components/market/market-dashboard-products.tsx
+#: app/components/market/market-linked-works.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/post-acess-type-banner.tsx
-#: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).my.events/route.tsx
@@ -35214,8 +35423,8 @@ msgid "枚"
 msgstr " images"
 
 #: app/routes/($lang).dashboard/route.tsx
-msgid "出品した商品"
-msgstr "My products"
+#~ msgid "出品した商品"
+#~ msgstr "My products"
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "もうすぐ始まる"
@@ -35266,6 +35475,7 @@ msgctxt "prompt-keyword"
 msgid "ジャージ"
 msgstr "Jersey"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "ログインして見る"
@@ -35693,6 +35903,7 @@ msgid "浴衣でお参りに来た"
 msgstr "Visiting a shrine wearing yukata"
 
 #: app/components/images-preview.tsx
+#: app/components/market/market-work-viewer.tsx
 #: app/components/release/release-image-lightbox.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 #: app/routes/($lang).products.$id/route.tsx
@@ -35704,7 +35915,6 @@ msgid "公式SNS・コミュニティ"
 msgstr "Official social media and community"
 
 #: app/components/plus-entry-notice.tsx
-#: app/routes/($lang).dashboard/route.tsx
 msgid "見る"
 msgstr "See plans"
 
@@ -35748,6 +35958,10 @@ msgstr "Reward {amount} ({status})"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画生成は準備中です。もうしばらくお待ちください。"
 msgstr "Video generation is coming soon. Please wait a little longer."
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "商品ページの URL をコピーしました"
+msgstr "Copied the listing URL"
 
 #. placeholder {0}: user.name
 #: app/hooks/use-follow-nudge.ts
@@ -36022,6 +36236,10 @@ msgstr "Untitled post"
 msgctxt "prompt-keyword"
 msgid "ベッドルーム"
 msgstr "Bedroom"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "中身を入れて販売開始（Aipictors の作品を紐づける・ファイルを入れる）"
+msgstr "Add content and start selling (link Aipictors posts or upload files)"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "システムの脆弱性を突く行為"
@@ -36585,6 +36803,10 @@ msgstr "A list of {count} {category} poses (page {page}). Apply any pose to a fi
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
 msgstr "From your favorite tags"
+
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "商品ページへ"
+msgstr "Back to listing"
 
 #: app/utils/leave-survey.ts
 msgid "差し支えない範囲で、心配なことを具体的に教えてください"
@@ -37536,6 +37758,7 @@ msgstr "Uses standard white light if no color is selected"
 msgid "募集を取り下げる"
 msgstr "Cancel request"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "購入済み"
 msgstr "Owned"
@@ -37874,6 +38097,10 @@ msgstr "Others can't see your achievement level, badges or achievements page"
 #: app/routes/($lang).r._index/components/sensitive-home-about.tsx
 msgid "R18 AI評価ランキング"
 msgstr "R18 AI rankings"
+
+#: app/components/market/market-product-editor.tsx
+msgid "購入した人だけが受け取れます。Aipictors の作品を紐づける・ファイルを入れる、のどちらか（両方でも）で販売できます"
+msgstr "Only buyers receive this. You can sell by linking Aipictors posts, uploading files, or both."
 
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-seller-onboarding.tsx
@@ -39090,6 +39317,10 @@ msgctxt "Basic details"
 msgid "基本情報"
 msgstr "Basic details"
 
+#: app/routes/($lang).dashboard/route.tsx
+msgid "出品物の管理・売上・振込"
+msgstr "Listings, sales and payouts"
+
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "取り消す"
@@ -39916,6 +40147,7 @@ msgstr "This model requires credit to the creator"
 msgid "あなたへの推しのうち購入したプレミアムコインの分は、クリエイター報酬に参加すると銀行振込の報酬になります（R18・R18G の作品を公開していない人）。"
 msgstr "Join Creator Rewards to turn the purchased Premium Coin support you receive into bank-paid rewards (if you don't publish R18 / R18G works)."
 
+#: app/components/market/market-linked-works.tsx
 #: app/components/market/market-work-picker.tsx
 msgid "Aipictors に作品を投稿"
 msgstr "Post work to Aipictors"
@@ -40179,6 +40411,10 @@ msgstr "Inactive"
 #: app/lib/legal-pages.ts
 msgid "児童の保護のため、年齢区分にかかわらず投稿・生成が禁止されている作品があります。"
 msgstr "To protect children, some content is prohibited to post or generate regardless of rating."
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "下書き {drafts}"
+msgstr "Drafts {drafts}"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 #~ msgid "当サービスはAIで生成されたイラストのコンテンツをテーマにコミュニケーション、創作活動するプラットフォームです。"
@@ -40657,6 +40893,11 @@ msgstr "Anniversary gallery"
 msgid "この日のルーキーランキングはありません"
 msgstr "No rookie ranking for this day"
 
+#. placeholder {0}: work.title.slice(0, 16) || t`無題`
+#: app/components/market/market-linked-works.tsx
+msgid "「{0}」の公開範囲を変える"
+msgstr "Change visibility of \"{0}\""
+
 #: app/lib/market/market-api.ts
 msgid "マンガ"
 msgstr "Manga"
@@ -40816,6 +41057,8 @@ msgstr "Pictor-chan"
 #. placeholder {0}: images.count
 #. placeholder {0}: row.count
 #. placeholder {0}: spec.dailyImages
+#: app/components/market/market-linked-works.tsx
+#: app/components/market/market-work-viewer.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -40911,6 +41154,10 @@ msgstr "About Creator Rewards"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ログインすると、自分で書いたステータスも出せます"
 msgstr "Log in to write your own status"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "直近30日"
+msgstr "Last 30 days"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "作品ページで使われているモデルやプロンプトが公開されていれば、同じものから試せます。"
@@ -41058,6 +41305,11 @@ msgstr "Daily · until 24:00"
 #: app/routes/($lang).settings.account.withdrawal/route.tsx
 msgid "退会"
 msgstr "Withdraw Account"
+
+#. placeholder {0}: works.length
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "作品 {0} 点・画像 {imageCount} 枚"
+msgstr "{0} posts, {imageCount} images"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "配信日"
@@ -41432,6 +41684,11 @@ msgctxt "Font"
 msgid "手書き風"
 msgstr "Handwritten"
 
+#: app/components/market/market-linked-works.tsx
+#: app/components/market/market-work-viewer.tsx
+msgid "無題"
+msgstr "Untitled"
+
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
@@ -41586,6 +41843,10 @@ msgstr "{freeAmount} pt (free)"
 msgid "1年"
 msgstr "1 year"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "このページの画像は購入した方だけが見られます。個人で楽しむ範囲でご利用ください（再配布・転載はできません）。"
+msgstr "Only buyers can see the images on this page. For personal use only (no redistribution or reposting)."
+
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 msgid "削除された作品"
 msgstr "Deleted work"
@@ -41617,7 +41878,8 @@ msgstr "Undo (Ctrl+Z)"
 
 #. placeholder {0}: clips.length
 #. placeholder {0}: items.length
-#. placeholder {0}: results.length
+#. placeholder {0}: p.salesCount
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/style-gallery/style-gallery-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library-browser.tsx
@@ -42183,6 +42445,7 @@ msgstr "{completedParts}/{totalParts} parts"
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
+#: app/components/market/market-linked-works.tsx
 msgid "後ろへ"
 msgstr "Move later"
 
@@ -43536,6 +43799,10 @@ msgctxt "meta"
 msgid "クリエイターのプラン（イラスト・アイコン・キャラクターなど）を選んで、コインでリクエスト。お断り・期限切れのときはコインを全額返却"
 msgstr "Pick a creator's plan and request artwork with coins"
 
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "商品を購入すると、紐づけられた作品の画像とファイルをここで見られます。"
+msgstr "After purchase, you can view the linked posts and files here."
+
 #: app/utils/leave-survey.ts
 msgid "例: 仕事が忙しく、週末に少し触っただけだった"
 msgstr "e.g. Work got busy and I only tried it on weekends"
@@ -44478,6 +44745,12 @@ msgstr "Negative prompt"
 msgid "イベントのページから投稿すると、参加用のタグが自動で入ります。予約投稿で参加するときは、予約の公開日時をイベントの開催期間の中にしてください（開始の時刻まで合わせます）。開催期間はイベントのページにあります。"
 msgstr "Post from the event page and the event tag is filled in for you. For a scheduled post, set the publish time within the event period (including the start time). The period is shown on the event page."
 
+#. placeholder {0}: work.title || t`無題`
+#. placeholder {1}: index + 1
+#: app/components/market/market-work-viewer.tsx
+msgid "{0} の {1} 枚目を大きく見る"
+msgstr "View image {1} of {0} larger"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "受け取って報酬に"
 msgstr "Earn rewards"
@@ -44781,6 +45054,11 @@ msgstr "Choose the author (for someone else's model, also enter the original URL
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "募集するにはログインしてください"
 msgstr "Please log in to post a request"
+
+#. placeholder {0}: files.length
+#: app/routes/($lang).products.$id_.view/route.tsx
+msgid "ファイル {0} 個"
+msgstr "{0} files"
 
 #: app/components/responsive-pagination.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
@@ -45146,6 +45424,7 @@ msgid "{unit} 枚増やす（長押しで連続）"
 msgstr "Add {unit} (hold to repeat)"
 
 #: app/components/album/public-album-list.tsx
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-product-card.tsx
 #: app/routes/($lang).favorites/route.tsx
@@ -45381,6 +45660,7 @@ msgstr "Starts"
 msgid "タスクをキャンセルしました"
 msgstr "Task canceled"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替え"
 msgstr "Reorder"
@@ -45646,6 +45926,7 @@ msgctxt "Specified Commercial Transaction Act Details"
 msgid "特定商取引法に基づく表記"
 msgstr "Specified Commercial Transaction Act Details"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 msgid "販売を始める"
 msgstr "Start selling"
@@ -46269,6 +46550,10 @@ msgstr "Preserve silhouette"
 msgid "まとめて本文に入れる（{0}枚）"
 msgstr "Insert all ({0})"
 
+#: app/components/market/market-dashboard-products.tsx
+msgid "商品ページを見る"
+msgstr "View listing page"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "モデルの一覧"
 msgstr "Model list"
@@ -46387,6 +46672,7 @@ msgstr "If in doubt, please choose the stricter category."
 msgid "本人確認は Google または LINE でできます。うまくいかない場合は、お手数ですが、サポートまでお問い合わせください。"
 msgstr "You can verify with Google or LINE. If you are having trouble, please contact support."
 
+#: app/components/market/market-linked-works.tsx
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -46565,6 +46851,7 @@ msgctxt "Go to lobby"
 msgid "ロビーへ"
 msgstr "Go to lobby"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang).dashboard/route.tsx
 msgid "売上"
 msgstr "Sales"
@@ -46774,6 +47061,10 @@ msgstr "Free LoRA training"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "全部消す"
 msgstr "Clear all"
+
+#: app/components/market/market-linked-works.tsx
+msgid "作品を選び直す"
+msgstr "Change posts"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "プロフィール・アイコン枠・ヘッダー枠"
@@ -47279,9 +47570,9 @@ msgstr "Prohibited Actions"
 msgid "{label}は 運営が解除するまで 停止されています（理由: {reason}）"
 msgstr "{label} is restricted until lifted by the staff (reason: {reason})"
 
-#: app/routes/products.$id/route.tsx
-#~ msgid "URL をコピー"
-#~ msgstr "Copy URL"
+#: app/components/market/market-dashboard-products.tsx
+msgid "URL をコピー"
+msgstr "Copy URL"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "みんなで作る、みんなのぴくたーちゃん"
@@ -47449,6 +47740,10 @@ msgstr "Post novels"
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
 msgid "作品の開き方"
 msgstr "How to open works"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "価格が高い順"
+msgstr "Highest price"
 
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -49079,6 +49374,7 @@ msgstr "Request works ({0})"
 msgid "おまかせで構図を作りますか？"
 msgstr "Would you like us to generate a composition for you?"
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "停止中"
 msgstr "Paused"
@@ -49534,6 +49830,7 @@ msgstr "Close (will reappear when new features are added)"
 msgid "AIによる作品の評価とコメントを受け取ります。評価の設定を選択してください。"
 msgstr "Receive AI evaluation and comments for your work. Please select the evaluation settings."
 
+#: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view.tsx
@@ -49557,7 +49854,7 @@ msgstr "{imagesPerRequest, plural, one {1 image per click} other {{imagesPerRequ
 msgid "追加すると、作品のコメント欄のスタンプボタンから使えるようになります。"
 msgstr "Once added, you can use it from the sticker button in comment boxes."
 
-#: app/routes/($lang).dashboard/route.tsx
+#: app/components/market/market-dashboard-products.tsx
 msgid "価格（10コイン〜）と年齢区分を選ぶ"
 msgstr "Select price (from 10 coins) and age rating"
 
@@ -49656,6 +49953,10 @@ msgstr "{countText} R18 works on the R18 page"
 msgctxt "Normal"
 msgid "標準"
 msgstr "Normal"
+
+#: app/components/market/market-dashboard-products.tsx
+msgid "売上（累計）"
+msgstr "Sales (total)"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "どんなものが出品できる？"
@@ -49876,6 +50177,11 @@ msgstr "Weekly Rankings"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
 msgstr "Pause cancelled. Your plan continues as before."
+
+#. placeholder {0}: product.workCount ?? 0
+#: app/routes/($lang).products.$id/route.tsx
+msgid "Aipictors の作品 {0} 点"
+msgstr "{0} Aipictors posts"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"
@@ -50794,6 +51100,10 @@ msgstr "Advertisement List"
 msgid "上から見る"
 msgstr "Look from above"
 
+#: app/components/market/market-product-editor.tsx
+msgid "販売する中身"
+msgstr "Content to sell"
+
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "会社情報"
 msgstr "Company Information"
@@ -51577,9 +51887,18 @@ msgstr "Transactions outside the site and exchanging contact details are prohibi
 msgid "カード登録なし"
 msgstr "No card needed"
 
+#: app/routes/($lang).dashboard/route.tsx
+msgid "出品物"
+msgstr "Listings"
+
 #: app/components/market/market-home-page.tsx
 #~ msgid "価格は10〜50,000コインで自由に"
 #~ msgstr "Set prices freely between 10–50,000 coins"
+
+#. placeholder {0}: p.salesCount
+#: app/components/market/market-dashboard-products.tsx
+msgid "{0} 件売れた"
+msgstr "{0} sold"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "夜の森の魔女"

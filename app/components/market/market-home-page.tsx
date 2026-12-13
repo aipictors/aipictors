@@ -115,7 +115,7 @@ function MarketGuideBanners() {
                   "rounded px-1.5 py-0.5 font-bold text-[10px]",
                   item.label === t`買う`
                     ? "bg-sky-500 text-white"
-                    : "bg-white text-foreground",
+                    : "bg-white text-neutral-900",
                 )}
               >
                 {item.label}

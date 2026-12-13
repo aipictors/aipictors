@@ -1,36 +1,38 @@
-import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
-import { Link } from "~/lib/app/locale-router"
-import { Loader2Icon } from "lucide-react"
+import { Loader2Icon, PlusIcon } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
+import {
+  MarketDashboardOverview,
+  MarketDashboardProducts,
+} from "~/components/market/market-dashboard-products"
 import {
   MarketLayout,
   toMarketLoginUrl,
 } from "~/components/market/market-layout"
 import { marketMeta } from "~/components/market/market-meta"
-import { MarketRatingBadge } from "~/components/market/market-product-card"
 import { MarketSellerOnboarding } from "~/components/market/market-seller-onboarding"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Label } from "~/components/ui/label"
 import { AuthContext } from "~/contexts/auth-context"
+import { Link } from "~/lib/app/locale-router"
+import { getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import {
+  formatMarketDate,
   type MarketManualPayoutSummary,
   type MarketSales,
   type MarketSeller,
-  formatMarketDate,
   marketErrorMessage,
   marketGet,
   marketPost,
 } from "~/lib/market/market-api"
 import { toWwwUrl } from "~/lib/market/market-host"
 import { cn } from "~/lib/utils"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 export const meta: MetaFunction = (props) =>
   marketMeta({
@@ -44,80 +46,6 @@ export const meta: MetaFunction = (props) =>
 type Me = { seller: MarketSeller | null; sales: MarketSales }
 const TABS = ["products", "sales", "payout", "seller"] as const
 type Tab = (typeof TABS)[number]
-
-function ProductsTab(props: { sales: MarketSales }) {
-  const { t } = useLingui()
-  const statusLabel: Record<string, string> = {
-    ACTIVE: t`販売中`,
-    DRAFT: t`下書き`,
-    HIDDEN: t`販売停止中`,
-    BANNED: t`運営が停止中`,
-  }
-  if (props.sales.products.length === 0) {
-    return (
-      <div className="mx-auto max-w-lg space-y-4 py-10 text-center">
-        <p className="font-bold text-lg">{t`はじめての出品`}</p>
-        <ol className="space-y-2 text-left text-sm">
-          <li className="rounded-lg bg-muted/60 p-3">
-            <span className="font-bold">1.</span>{" "}
-            {t`表紙・サンプル画像とタイトルを決める（Aipictors に投稿した作品からも作れます）`}
-          </li>
-          <li className="rounded-lg bg-muted/60 p-3">
-            <span className="font-bold">2.</span>{" "}
-            {t`価格（10コイン〜）と年齢区分を選ぶ`}
-          </li>
-          <li className="rounded-lg bg-muted/60 p-3">
-            <span className="font-bold">3.</span>{" "}
-            {t`販売するファイル（画像・ZIP・PDF・動画）を入れて販売開始`}
-          </li>
-        </ol>
-        <Button asChild size="lg" className="font-bold">
-          <Link to="/sell">{t`出品する`}</Link>
-        </Button>
-      </div>
-    )
-  }
-  return (
-    <ul className="divide-y">
-      {props.sales.products.map((p) => (
-        <li key={p.id} className="flex items-center gap-3 py-3">
-          <div className="size-16 shrink-0 overflow-hidden rounded-md bg-muted">
-            {p.coverUrl && (
-              <img
-                src={toResizedImageUrl(p.coverUrl, 160) ?? p.coverUrl}
-                alt=""
-                className="size-full object-cover"
-              />
-            )}
-          </div>
-          <div className="min-w-0 flex-1 space-y-1">
-            <div className="flex items-center gap-1">
-              <MarketRatingBadge rating={p.rating} />
-              <span className="rounded bg-muted px-1.5 text-[11px]">
-                {statusLabel[p.status] ?? p.status}
-              </span>
-            </div>
-            <p className="truncate font-bold text-sm">{p.title}</p>
-            <p className="text-muted-foreground text-xs">
-              {p.priceCoins.toLocaleString()} {t`コイン`}・
-              {t`${p.salesCount} 件売れました`}
-            </p>
-          </div>
-          <div className="flex shrink-0 flex-col gap-1 sm:flex-row">
-            <Button asChild size="sm" variant="outline">
-              <Link to={`/sell/${p.id}`}>{t`編集`}</Link>
-            </Button>
-            {p.status === "ACTIVE" && (
-              <Button asChild size="sm" variant="ghost">
-                <Link to={`/products/${p.id}`}>{t`見る`}</Link>
-              </Button>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-  )
-}
 
 function SalesTab(props: { sales: MarketSales }) {
   const { t } = useLingui()
@@ -415,7 +343,7 @@ export default function MarketDashboardPage() {
   }
 
   const labels: Record<Tab, string> = {
-    products: t`出品した商品`,
+    products: t`出品物`,
     sales: t`売上`,
     payout: t`振込（R-18）`,
     seller: t`出品者の設定`,
@@ -424,11 +352,18 @@ export default function MarketDashboardPage() {
   return (
     <MarketLayout>
       <div className="mb-4 flex items-center justify-between gap-2">
-        <h1 className="font-bold text-xl">{t`出品の管理・売上`}</h1>
-        <Button asChild size="sm">
-          <Link to="/sell">{t`出品する`}</Link>
+        <div>
+          <h1 className="font-bold text-xl md:text-2xl">{t`ダッシュボード`}</h1>
+          <p className="text-muted-foreground text-xs">{t`出品物の管理・売上・振込`}</p>
+        </div>
+        <Button asChild size="sm" className="gap-1 rounded-full">
+          <Link to="/sell">
+            <PlusIcon className="size-4" />
+            {t`出品する`}
+          </Link>
         </Button>
       </div>
+      {me && me.seller && <MarketDashboardOverview sales={me.sales} />}
       <div className="-mx-3 mb-6 flex gap-1 overflow-x-auto border-b px-3">
         {TABS.map((value) => (
           <button
@@ -449,7 +384,12 @@ export default function MarketDashboardPage() {
       {!me ? (
         <Loader2Icon className="mx-auto my-10 size-6 animate-spin" />
       ) : tab === "products" ? (
-        <ProductsTab sales={me.sales} />
+        <MarketDashboardProducts
+          sales={me.sales}
+          onChange={(products) =>
+            setMe({ ...me, sales: { ...me.sales, products } })
+          }
+        />
       ) : tab === "sales" ? (
         <SalesTab sales={me.sales} />
       ) : tab === "payout" ? (
