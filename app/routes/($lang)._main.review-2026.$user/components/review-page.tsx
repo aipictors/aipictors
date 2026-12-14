@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { useContext, useState } from "react"
 import { Button } from "~/components/ui/button"
+import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { AuthContext } from "~/contexts/auth-context"
 import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
@@ -25,6 +26,9 @@ import {
   toYearReviewPageUrl,
   toYearReviewShareText,
 } from "~/lib/year-review-share"
+
+/** いいねが多かった作品の 1〜3 位の印（金・銀・銅） */
+const MEDAL_CLASS_NAMES = ["bg-amber-300", "bg-slate-200", "bg-amber-600"]
 
 /**
  * 2026年の振り返り。その年に投稿した公開作品だけで数える
@@ -109,7 +113,25 @@ export function ReviewPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-8 pb-16">
-      <header className="space-y-2 rounded-2xl bg-gradient-to-br from-pink-500 via-fuchsia-500 to-sky-500 p-6 text-center text-white shadow">
+      <header className="space-y-3 rounded-2xl bg-gradient-to-br from-pink-500 via-fuchsia-500 to-sky-500 p-6 text-center text-white shadow">
+        <Link
+          to={`/users/${user.login}`}
+          className="mx-auto flex w-fit flex-col items-center gap-2"
+        >
+          <UserAvatarWithFrame
+            src={user.iconUrl}
+            alt={user.name}
+            frame={user.avatarFrame}
+            isDecorationAnimated={true}
+            sizeClassName="size-20 md:size-24"
+          />
+          <span className="font-bold text-base leading-tight">
+            {user.name}
+            <span className="block font-normal text-white/80 text-xs">
+              @{user.login}
+            </span>
+          </span>
+        </Link>
         <p className="font-black text-sm tracking-widest">2026</p>
         <h1 className="font-black text-2xl md:text-3xl">
           {isOwn
@@ -137,6 +159,38 @@ export function ReviewPage() {
         </div>
       ) : (
         <>
+          {review.topSafeWorks.length > 0 && (
+            <section className="space-y-2">
+              <h2 className="font-bold">{t`いいねが多かった作品`}</h2>
+              <div className="grid grid-cols-3 gap-2 md:gap-3">
+                {review.topSafeWorks.slice(0, 3).map((work, index) => (
+                  <Link
+                    key={work.id}
+                    to={`/posts/${work.id}`}
+                    className="group block space-y-1"
+                  >
+                    <span className="relative block overflow-hidden rounded-xl border">
+                      <img
+                        src={work.largeThumbnailImageURL}
+                        alt={work.title}
+                        className="aspect-square w-full object-cover transition-transform group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <span
+                        className={`absolute top-1.5 left-1.5 flex size-7 items-center justify-center rounded-full font-black text-slate-900 text-sm shadow ${MEDAL_CLASS_NAMES[index] ?? "bg-white"}`}
+                      >
+                        {index + 1}
+                      </span>
+                    </span>
+                    <span className="line-clamp-1 text-center text-xs md:text-sm">
+                      {work.title}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+
           {(review.worksTopPercent !== null ||
             review.likesTopPercent !== null) && (
             <section className="grid gap-3 sm:grid-cols-2">
@@ -221,27 +275,6 @@ export function ReviewPage() {
             </section>
           )}
 
-          {review.topSafeWorks.length > 0 && (
-            <section className="space-y-2">
-              <h2 className="font-bold">{t`いいねが多かった作品`}</h2>
-              <div className="grid grid-cols-3 gap-2">
-                {review.topSafeWorks.map((work) => (
-                  <Link
-                    key={work.id}
-                    to={`/posts/${work.id}`}
-                    className="block overflow-hidden rounded-xl border"
-                  >
-                    <img
-                      src={work.smallThumbnailImageURL}
-                      alt={work.title}
-                      className="aspect-square w-full object-cover"
-                      loading="lazy"
-                    />
-                  </Link>
-                ))}
-              </div>
-            </section>
-          )}
         </>
       )}
 
@@ -299,7 +332,16 @@ const reviewPageQuery = graphql(
   `query YearReviewPage($userId: ID!) {
     user(id: $userId) {
       id
+      login
       name
+      iconUrl
+      avatarFrame {
+        id
+        frameType
+        backgroundStyle
+        overlayImageUrl
+        borderPadding
+      }
     }
     yearReview(userId: $userId, year: 2026) {
       year
@@ -319,7 +361,7 @@ const reviewPageQuery = graphql(
       topSafeWorks {
         id
         title
-        smallThumbnailImageURL
+        largeThumbnailImageURL
       }
     }
   }`,
