@@ -2468,7 +2468,7 @@ msgstr "कमेंट जोड़ें"
 
 #: app/components/model-library/model-library.tsx
 msgid "このバージョンを読み込めませんでした"
-msgstr ""
+msgstr "इस वर्ज़न को लोड नहीं किया जा सका"
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "極光の星冠"
@@ -2966,7 +2966,7 @@ msgstr "शर्तें और नीतियाँ"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "バージョン名を入力してください"
-msgstr ""
+msgstr "वर्ज़न का नाम दर्ज करें"
 
 #. placeholder {0}: selectedIds.indexOf(preview.id) + 1
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -3842,7 +3842,7 @@ msgstr "इस मॉडल से जनरेट करें"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "同じモデルのバージョン違いを、1 つのモデルにまとめられます。まとめても、それぞれのモデルのページ・生成履歴・お気に入りはそのまま使えます。"
-msgstr ""
+msgstr "आप एक ही मॉडल के अलग-अलग वर्ज़न को एक मॉडल में मिला सकते हैं। मिलाने के बाद भी, प्रत्येक मॉडल का पेज, जनरेशन हिस्ट्री और बुकमार्क पहले की तरह काम करते रहेंगे।"
 
 #: app/utils/leave-survey.ts
 msgid "300円くらい"
@@ -4418,7 +4418,7 @@ msgstr "वीडियो"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "追加先のモデル"
-msgstr ""
+msgstr "मॉडल जिसमें जोड़ना है"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -9778,7 +9778,7 @@ msgstr "Civitai मॉडल URL के ज़रिए जोड़े जा �
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名"
-msgstr ""
+msgstr "वर्ज़न का नाम"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
@@ -10382,7 +10382,7 @@ msgstr "EasyNegative, आदि"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとまりから外しました"
-msgstr ""
+msgstr "ग्रुप से हटा दिया गया"
 
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
@@ -10459,7 +10459,7 @@ msgstr "प्रॉम्प्ट में एंगल वाले शब�
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "このファイルのバージョン名"
-msgstr ""
+msgstr "इस फ़ाइल के लिए वर्ज़न का नाम"
 
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推した"
@@ -10619,7 +10619,7 @@ msgstr ", पेड-कॉइन का हिस्सा रिवॉर्ड
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめられるモデルがありません（自分の、同じ種類（LoRA / チェックポイント）の別のモデルとまとめられます）。"
-msgstr ""
+msgstr "मिलाने के लिए कोई मॉडल उपलब्ध नहीं है (आप अपने खुद के एक ही प्रकार (LoRA / चेकपॉइंट) के अन्य मॉडल मिला सकते हैं)।"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ポーズ集のポーズを人物に当てました"
@@ -16451,7 +16451,7 @@ msgstr "विवरण दिखाएँ"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンを代表にしました"
-msgstr ""
+msgstr "इस वर्ज़न को मुख्य वर्ज़न के रूप में सेट किया गया"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間"
@@ -16543,7 +16543,7 @@ msgstr "ईमेल ऑथेंटिकेशन नहीं हो सक�
 
 #: app/components/model-library/model-library-version-select.tsx
 msgid "バージョンを選ぶ"
-msgstr ""
+msgstr "वर्ज़न चुनें"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "枠のボタン"
@@ -17224,7 +17224,7 @@ msgstr "सिर्फ डेप्थ। शेप और लेआउट क�
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のモデル"
-msgstr ""
+msgstr "वह मॉडल जिसमें मिलाना है"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "です。"
@@ -17640,7 +17640,7 @@ msgstr "रिवेंज पॉर्न या बिना अनुमत�
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "別のモデルのバージョンにまとめる"
-msgstr ""
+msgstr "किसी अन्य मॉडल के वर्ज़न के रूप में मिलाएं"
 
 #. placeholder {0}: shortage.shortage.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
@@ -18676,7 +18676,7 @@ msgstr "{customGenerationSizeMin} से {customGenerationSizeMax} तक की
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンが代表です（一覧に出る顔）。"
-msgstr ""
+msgstr "यह मुख्य वर्ज़न है (जो लिस्ट में दिखता है)।"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "選択中・並び順"
@@ -19029,7 +19029,7 @@ msgstr "एक समय में प्रति व्यक्ति सभ�
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "操作に失敗しました"
-msgstr ""
+msgstr "ऑपरेशन विफल रहा"
 
 #. placeholder {0}: group.year
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
@@ -19399,7 +19399,7 @@ msgstr "आधिकारिक मॉडल के अलावा, आप क
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このモデルのバージョン名"
-msgstr ""
+msgstr "इस मॉडल का वर्ज़न नाम"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -19945,7 +19945,7 @@ msgstr "इस्तेमाल किए गए प्रॉम्प्ट �
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "バージョン違いのモデルを、1 つのモデルにまとめて出せます。選ばなければ、新しいモデルとして登録します。"
-msgstr ""
+msgstr "आप अलग-अलग वर्ज़न वाले मॉडल्स को एक ही मॉडल के रूप में प्रकाशित कर सकते हैं। यदि आप नहीं चुनते हैं, तो इसे नए मॉडल के रूप में रजिस्टर किया जाएगा।"
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
@@ -21070,7 +21070,7 @@ msgstr "आपको किस बात की चिंता है?"
 #. placeholder {0}: versions.length
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "バージョン（{0}）"
-msgstr ""
+msgstr "वर्ज़न ({0})"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "できます。生成した画像はそのまま作品として投稿でき、使ったモデルやプロンプトなどの生成情報も公開できます。"
@@ -21416,7 +21416,7 @@ msgstr "नए कमेंट"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このモデルは、他のバージョンと 1 つのモデルにまとまっています。一覧には代表の 1 枚だけが出て、詳細ページでバージョンを切り替えられます。"
-msgstr ""
+msgstr "यह मॉडल अन्य वर्ज़न के साथ एक मॉडल के रूप में ग्रुप किया गया है। लिस्ट में केवल मुख्य वर्ज़न दिखाई देता है, और आप डीटेल पेज पर वर्ज़न बदल सकते हैं।"
 
 #: app/config.ts
 msgctxt "meta"
@@ -21508,7 +21508,7 @@ msgstr "और दिखाएँ ({0})"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "自分の既存のモデルの新しいバージョンとして追加"
-msgstr ""
+msgstr "मेरे मौजूदा मॉडल्स में से एक के नए वर्ज़न के रूप में जोड़ें"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -21865,7 +21865,7 @@ msgstr "/साल"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名は下の「保存」で反映されます（{MAX_VERSION_NAME_LENGTH}文字まで）。"
-msgstr ""
+msgstr "वर्ज़न का नाम नीचे 'सेव' दबाने पर लागू होता है (अधिकतम {MAX_VERSION_NAME_LENGTH} अक्षर)।"
 
 #: app/lib/legal-pages.ts
 msgid "R18・R18G の追加規約"
@@ -22188,7 +22188,7 @@ msgstr "इवेंट बन गया"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "バージョンを切り替える"
-msgstr ""
+msgstr "वर्ज़न बदलें"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日500〜2,000コイン、1回4枚まとめて生成、混んでいるときも優先して生成。はじめての方はライトを7日間無料で試せます。"
@@ -25057,7 +25057,7 @@ msgstr "बस देख रहे हैं"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のモデルを選ぶ"
-msgstr ""
+msgstr "वह मॉडल चुनें जिसमें मिलाना है"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "宣伝できるのは全年齢と R18 でそれぞれ1作品ずつです"
@@ -25528,7 +25528,7 @@ msgstr "जो नहीं देखना चाहते, उसे म्य
 #. placeholder {0}: target.name
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "「{0}」のバージョンにまとめました"
-msgstr ""
+msgstr "\"{0}\" के वर्ज़न के रूप में मिलाया गया"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgctxt "See details"
@@ -31556,7 +31556,7 @@ msgstr "कमेंट मॉडरेशन के ख़िलाफ़ अ�
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のバージョン名"
-msgstr ""
+msgstr "टारगेट मॉडल का वर्ज़न नाम"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -32366,7 +32366,7 @@ msgstr "पैरों को पकड़कर"
 
 #: app/components/user-models/user-model-badges.tsx
 msgid "{count}バージョン"
-msgstr ""
+msgstr "{count} वर्ज़न"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
@@ -33730,7 +33730,7 @@ msgstr "कृपया विवरण लिखें"
 #. placeholder {0}: mates.map((item) => item.versionName || item.name).join("、")
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "同じまとまりのバージョン: {0}"
-msgstr ""
+msgstr "इस ग्रुप के अन्य वर्ज़न: {0}"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "自分で書く（16 文字まで）"
@@ -34032,7 +34032,7 @@ msgstr "इतिहास · {runningCount} चल रहे हैं"
 
 #: app/components/model-library/model-library-version-select.tsx
 msgid "使えるバージョンがありません"
-msgstr ""
+msgstr "कोई वर्ज़न उपलब्ध नहीं है"
 
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
@@ -35296,7 +35296,7 @@ msgstr "Lite या उससे ऊपर"
 
 #: app/components/user-models/user-model-edit-dialog.tsx
 msgid "バージョン名を入力してください（{MAX_VERSION_NAME_LENGTH}文字まで）"
-msgstr ""
+msgstr "वर्ज़न का नाम दर्ज करें (अधिकतम {MAX_VERSION_NAME_LENGTH} अक्षर)"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "全画面"
@@ -36459,7 +36459,7 @@ msgstr "{days} दिन"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめる"
-msgstr ""
+msgstr "मिलाएं"
 
 #: app/components/gallery-search-filters.tsx
 msgid "基本検索"
@@ -43553,7 +43553,7 @@ msgstr "<0>📣</0>घोषणाएँ"
 #: app/components/model-library/model-library-version-select.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "代表"
-msgstr ""
+msgstr "मुख्य"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "適切な措置を実施"
@@ -49904,7 +49904,7 @@ msgstr "पेज 1 पर जाएँ"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとまりから外す"
-msgstr ""
+msgstr "ग्रुप से हटाएं"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "管理画面"
@@ -50743,7 +50743,7 @@ msgstr "कॉइन +{0}%"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "新しいモデルとして登録する"
-msgstr ""
+msgstr "नए मॉडल के रूप में रजिस्टर करें"
 
 #: app/utils/leave-survey.ts
 msgid "SeaArt"
@@ -52288,7 +52288,7 @@ msgstr "भुगतान हो गया"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンを代表にする"
-msgstr ""
+msgstr "इसे मुख्य वर्ज़न बनाएं"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"

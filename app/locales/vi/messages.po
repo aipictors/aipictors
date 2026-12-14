@@ -2468,7 +2468,7 @@ msgstr "Bình luận"
 
 #: app/components/model-library/model-library.tsx
 msgid "このバージョンを読み込めませんでした"
-msgstr ""
+msgstr "Không thể tải phiên bản này"
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "極光の星冠"
@@ -2966,7 +2966,7 @@ msgstr "Điều khoản & chính sách"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "バージョン名を入力してください"
-msgstr ""
+msgstr "Vui lòng nhập tên phiên bản"
 
 #. placeholder {0}: selectedIds.indexOf(preview.id) + 1
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -3842,7 +3842,7 @@ msgstr "Tạo bằng mô hình này"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "同じモデルのバージョン違いを、1 つのモデルにまとめられます。まとめても、それぞれのモデルのページ・生成履歴・お気に入りはそのまま使えます。"
-msgstr ""
+msgstr "Bạn có thể gộp các phiên bản khác nhau của cùng một mô hình thành một mô hình duy nhất. Sau khi gộp, các trang, lịch sử tạo ảnh và mục yêu thích của từng mô hình vẫn hoạt động bình thường."
 
 #: app/utils/leave-survey.ts
 msgid "300円くらい"
@@ -4418,7 +4418,7 @@ msgstr "Video"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "追加先のモデル"
-msgstr ""
+msgstr "Mô hình thêm vào"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -9779,7 +9779,7 @@ msgstr "Có thể thêm mô hình Civitai thông qua URL."
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名"
-msgstr ""
+msgstr "Tên phiên bản"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
@@ -10383,7 +10383,7 @@ msgstr "EasyNegative, v.v."
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとまりから外しました"
-msgstr ""
+msgstr "Đã loại bỏ khỏi nhóm"
 
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
@@ -10460,7 +10460,7 @@ msgstr "Đã thêm từ ngữ về góc máy vào prompt"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "このファイルのバージョン名"
-msgstr ""
+msgstr "Tên phiên bản cho tệp này"
 
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推した"
@@ -10620,7 +10620,7 @@ msgstr ", phần xu trả phí sẽ trở thành phần thưởng (Yên))."
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめられるモデルがありません（自分の、同じ種類（LoRA / チェックポイント）の別のモデルとまとめられます）。"
-msgstr ""
+msgstr "Không có mô hình nào để gộp (bạn có thể gộp các mô hình của riêng mình có cùng loại (LoRA / Checkpoint))."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ポーズ集のポーズを人物に当てました"
@@ -16452,7 +16452,7 @@ msgstr "Hiện chi tiết"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンを代表にしました"
-msgstr ""
+msgstr "Đã đặt phiên bản này làm đại diện"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間"
@@ -16544,7 +16544,7 @@ msgstr "Xác thực email thất bại."
 
 #: app/components/model-library/model-library-version-select.tsx
 msgid "バージョンを選ぶ"
-msgstr ""
+msgstr "Chọn phiên bản"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "枠のボタン"
@@ -17225,7 +17225,7 @@ msgstr "Chỉ chiều sâu. Giữ nguyên hình dạng và bố cục"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のモデル"
-msgstr ""
+msgstr "Mô hình đích để gộp"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "です。"
@@ -17642,7 +17642,7 @@ msgstr "Tranh ảnh khiêu dâm trả thù hoặc chụp lén"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "別のモデルのバージョンにまとめる"
-msgstr ""
+msgstr "Gộp như một phiên bản của mô hình khác"
 
 #. placeholder {0}: shortage.shortage.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
@@ -18678,7 +18678,7 @@ msgstr "Vui lòng chỉ định trong khoảng từ {customGenerationSizeMin} đ
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンが代表です（一覧に出る顔）。"
-msgstr ""
+msgstr "Đây là phiên bản đại diện (phiên bản hiển thị trong danh sách)."
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "選択中・並び順"
@@ -19031,7 +19031,7 @@ msgstr "Mỗi người chỉ có thể quảng bá 1 tác phẩm cho mọi lứa
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "操作に失敗しました"
-msgstr ""
+msgstr "Thao tác thất bại"
 
 #. placeholder {0}: group.year
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
@@ -19401,7 +19401,7 @@ msgstr "Ngoài mô hình chính thức, bạn có thể tạo từ các mô hìn
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このモデルのバージョン名"
-msgstr ""
+msgstr "Tên phiên bản của mô hình này"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -19947,7 +19947,7 @@ msgstr "Xem prompt và mô hình đã dùng"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "バージョン違いのモデルを、1 つのモデルにまとめて出せます。選ばなければ、新しいモデルとして登録します。"
-msgstr ""
+msgstr "Bạn có thể đăng các phiên bản khác nhau của cùng một mô hình dưới dạng một mô hình duy nhất. Nếu không chọn, mô hình sẽ được đăng ký mới."
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
@@ -21072,7 +21072,7 @@ msgstr "Bạn đang lo lắng điều gì?"
 #. placeholder {0}: versions.length
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "バージョン（{0}）"
-msgstr ""
+msgstr "Phiên bản ({0})"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "できます。生成した画像はそのまま作品として投稿でき、使ったモデルやプロンプトなどの生成情報も公開できます。"
@@ -21418,7 +21418,7 @@ msgstr "Danh sách bình luận mới"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このモデルは、他のバージョンと 1 つのモデルにまとまっています。一覧には代表の 1 枚だけが出て、詳細ページでバージョンを切り替えられます。"
-msgstr ""
+msgstr "Mô hình này được gộp với các phiên bản khác thành một. Danh sách chỉ hiển thị phiên bản đại diện, bạn có thể chuyển đổi phiên bản ở trang chi tiết."
 
 #: app/config.ts
 msgctxt "meta"
@@ -21510,7 +21510,7 @@ msgstr "Xem thêm ({0})"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "自分の既存のモデルの新しいバージョンとして追加"
-msgstr ""
+msgstr "Thêm dưới dạng phiên bản mới cho mô hình hiện có của bạn"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -21867,7 +21867,7 @@ msgstr "/năm"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名は下の「保存」で反映されます（{MAX_VERSION_NAME_LENGTH}文字まで）。"
-msgstr ""
+msgstr "Tên phiên bản sẽ được áp dụng khi bạn nhấn Lưu bên dưới (tối đa {MAX_VERSION_NAME_LENGTH} ký tự)."
 
 #: app/lib/legal-pages.ts
 msgid "R18・R18G の追加規約"
@@ -22190,7 +22190,7 @@ msgstr "Đã tạo sự kiện"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "バージョンを切り替える"
-msgstr ""
+msgstr "Chuyển đổi phiên bản"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日500〜2,000コイン、1回4枚まとめて生成、混んでいるときも優先して生成。はじめての方はライトを7日間無料で試せます。"
@@ -25059,7 +25059,7 @@ msgstr "Chỉ xem"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のモデルを選ぶ"
-msgstr ""
+msgstr "Chọn mô hình đích để gộp"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "宣伝できるのは全年齢と R18 でそれぞれ1作品ずつです"
@@ -25530,7 +25530,7 @@ msgstr "Có thể ẩn tác phẩm không muốn xem bằng cách tắt tiếng"
 #. placeholder {0}: target.name
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "「{0}」のバージョンにまとめました"
-msgstr ""
+msgstr "Đã gộp vào phiên bản của “{0}”"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgctxt "See details"
@@ -31558,7 +31558,7 @@ msgstr "Kháng nghị kiểm duyệt bình luận"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のバージョン名"
-msgstr ""
+msgstr "Tên phiên bản của mô hình đích"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -32368,7 +32368,7 @@ msgstr "Ôm chân"
 
 #: app/components/user-models/user-model-badges.tsx
 msgid "{count}バージョン"
-msgstr ""
+msgstr "{count} phiên bản"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
@@ -33732,7 +33732,7 @@ msgstr "Vui lòng nhập mô tả"
 #. placeholder {0}: mates.map((item) => item.versionName || item.name).join("、")
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "同じまとまりのバージョン: {0}"
-msgstr ""
+msgstr "Các phiên bản khác trong nhóm này: {0}"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "自分で書く（16 文字まで）"
@@ -34034,7 +34034,7 @@ msgstr "Lịch sử · {runningCount} đang tạo"
 
 #: app/components/model-library/model-library-version-select.tsx
 msgid "使えるバージョンがありません"
-msgstr ""
+msgstr "Không có phiên bản nào khả dụng"
 
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
@@ -35298,7 +35298,7 @@ msgstr "Lite trở lên"
 
 #: app/components/user-models/user-model-edit-dialog.tsx
 msgid "バージョン名を入力してください（{MAX_VERSION_NAME_LENGTH}文字まで）"
-msgstr ""
+msgstr "Vui lòng nhập tên phiên bản (tối đa {MAX_VERSION_NAME_LENGTH} ký tự)"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "全画面"
@@ -36461,7 +36461,7 @@ msgstr "{days} ngày"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめる"
-msgstr ""
+msgstr "Gộp"
 
 #: app/components/gallery-search-filters.tsx
 msgid "基本検索"
@@ -43555,7 +43555,7 @@ msgstr "<0>📣</0>Thông báo chung"
 #: app/components/model-library/model-library-version-select.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "代表"
-msgstr ""
+msgstr "Đại diện"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "適切な措置を実施"
@@ -49906,7 +49906,7 @@ msgstr "Đến trang 1"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとまりから外す"
-msgstr ""
+msgstr "Loại bỏ khỏi nhóm"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "管理画面"
@@ -50745,7 +50745,7 @@ msgstr "Xu +{0}%"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "新しいモデルとして登録する"
-msgstr ""
+msgstr "Đăng ký dưới dạng mô hình mới"
 
 #: app/utils/leave-survey.ts
 msgid "SeaArt"
@@ -52290,7 +52290,7 @@ msgstr "Đã thanh toán"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンを代表にする"
-msgstr ""
+msgstr "Đặt phiên bản này làm đại diện"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"

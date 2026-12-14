@@ -2468,7 +2468,7 @@ msgstr "Lägg till en kommentar"
 
 #: app/components/model-library/model-library.tsx
 msgid "このバージョンを読み込めませんでした"
-msgstr ""
+msgstr "Kunde inte ladda denna version"
 
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "極光の星冠"
@@ -2966,7 +2966,7 @@ msgstr "Villkor och policyer"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "バージョン名を入力してください"
-msgstr ""
+msgstr "Ange ett versionsnamn"
 
 #. placeholder {0}: selectedIds.indexOf(preview.id) + 1
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -3842,7 +3842,7 @@ msgstr "Generera med denna modell"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "同じモデルのバージョン違いを、1 つのモデルにまとめられます。まとめても、それぞれのモデルのページ・生成履歴・お気に入りはそのまま使えます。"
-msgstr ""
+msgstr "Du kan kombinera olika versioner av samma modell till en modell. Sidorna, genereringshistoriken och bokmärken för varje modell fortsätter att fungera som tidigare."
 
 #: app/utils/leave-survey.ts
 msgid "300円くらい"
@@ -4418,7 +4418,7 @@ msgstr "Video"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "追加先のモデル"
-msgstr ""
+msgstr "Modell att lägga till i"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -9779,7 +9779,7 @@ msgstr "Civitai-modeller kan läggas till via URL"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名"
-msgstr ""
+msgstr "Versionsnamn"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
@@ -10383,7 +10383,7 @@ msgstr "EasyNegative, etc."
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとまりから外しました"
-msgstr ""
+msgstr "Tog bort från gruppen"
 
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
@@ -10460,7 +10460,7 @@ msgstr "La till vinkelord i prompten"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "このファイルのバージョン名"
-msgstr ""
+msgstr "Versionsnamn för denna fil"
 
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推した"
@@ -10620,7 +10620,7 @@ msgstr ", blir den del som utgörs av betalda mynt en belöning i yen)."
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめられるモデルがありません（自分の、同じ種類（LoRA / チェックポイント）の別のモデルとまとめられます）。"
-msgstr ""
+msgstr "Det finns inga modeller att kombinera med (du kan kombinera dina egna modeller av samma typ, LoRA eller checkpoint)."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ポーズ集のポーズを人物に当てました"
@@ -16452,7 +16452,7 @@ msgstr "Visa detaljer"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンを代表にしました"
-msgstr ""
+msgstr "Valde denna version som huvudversion"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間"
@@ -16544,7 +16544,7 @@ msgstr "E-postautentisering misslyckades."
 
 #: app/components/model-library/model-library-version-select.tsx
 msgid "バージョンを選ぶ"
-msgstr ""
+msgstr "Välj en version"
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "枠のボタン"
@@ -17225,7 +17225,7 @@ msgstr "Endast djup. Behåll form och layout"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のモデル"
-msgstr ""
+msgstr "Modell att kombinera i"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "です。"
@@ -17642,7 +17642,7 @@ msgstr "Hämndporr eller olovlig fotografering"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "別のモデルのバージョンにまとめる"
-msgstr ""
+msgstr "Kombinera som en version av en annan modell"
 
 #. placeholder {0}: shortage.shortage.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
@@ -18678,7 +18678,7 @@ msgstr "Ange ett värde mellan {customGenerationSizeMin} och {customGenerationSi
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンが代表です（一覧に出る顔）。"
-msgstr ""
+msgstr "Detta är huvudversionen (den som visas i listor)."
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "選択中・並び順"
@@ -19031,7 +19031,7 @@ msgstr "Ett verk för alla åldrar (G/R15) och ett för R18 (R18/R18G) åt gång
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "操作に失敗しました"
-msgstr ""
+msgstr "Åtgärden misslyckades"
 
 #. placeholder {0}: group.year
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
@@ -19401,7 +19401,7 @@ msgstr "Generera med officiella modeller samt communitymodeller som laddats upp 
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このモデルのバージョン名"
-msgstr ""
+msgstr "Versionsnamn för denna modell"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -19947,7 +19947,7 @@ msgstr "Visa använda prompter och modeller"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "バージョン違いのモデルを、1 つのモデルにまとめて出せます。選ばなければ、新しいモデルとして登録します。"
-msgstr ""
+msgstr "Publicera olika versioner av en modell tillsammans som en modell. Om du inte väljer någon registreras den som en ny modell."
 
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
@@ -21072,7 +21072,7 @@ msgstr "Vad oroar dig?"
 #. placeholder {0}: versions.length
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "バージョン（{0}）"
-msgstr ""
+msgstr "Versioner ({0})"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "できます。生成した画像はそのまま作品として投稿でき、使ったモデルやプロンプトなどの生成情報も公開できます。"
@@ -21418,7 +21418,7 @@ msgstr "Nya kommentarer"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このモデルは、他のバージョンと 1 つのモデルにまとまっています。一覧には代表の 1 枚だけが出て、詳細ページでバージョンを切り替えられます。"
-msgstr ""
+msgstr "Denna modell är grupperad med andra versioner som en modell. Listor visar bara huvudversionen, och du kan växla mellan versioner på detaljsidan."
 
 #: app/config.ts
 msgctxt "meta"
@@ -21510,7 +21510,7 @@ msgstr "Visa mer ({0})"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "自分の既存のモデルの新しいバージョンとして追加"
-msgstr ""
+msgstr "Lägg till som en ny version av en av mina befintliga modeller"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -21867,7 +21867,7 @@ msgstr "/år"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名は下の「保存」で反映されます（{MAX_VERSION_NAME_LENGTH}文字まで）。"
-msgstr ""
+msgstr "Versionsnamnet tillämpas när du trycker på Spara nedan (upp till {MAX_VERSION_NAME_LENGTH} tecken)."
 
 #: app/lib/legal-pages.ts
 msgid "R18・R18G の追加規約"
@@ -22190,7 +22190,7 @@ msgstr "Evenemanget skapades"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "バージョンを切り替える"
-msgstr ""
+msgstr "Växla version"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日500〜2,000コイン、1回4枚まとめて生成、混んでいるときも優先して生成。はじめての方はライトを7日間無料で試せます。"
@@ -25059,7 +25059,7 @@ msgstr "Tittar bara"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のモデルを選ぶ"
-msgstr ""
+msgstr "Välj modell att kombinera i"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "宣伝できるのは全年齢と R18 でそれぞれ1作品ずつです"
@@ -25530,7 +25530,7 @@ msgstr "Dölj det du inte vill se"
 #. placeholder {0}: target.name
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "「{0}」のバージョンにまとめました"
-msgstr ""
+msgstr "Kombinerad som en version av \"{0}\""
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgctxt "See details"
@@ -31558,7 +31558,7 @@ msgstr "Överklaga moderering"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめ先のバージョン名"
-msgstr ""
+msgstr "Versionsnamn för målmodellen"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -32368,7 +32368,7 @@ msgstr "Hålla om benen"
 
 #: app/components/user-models/user-model-badges.tsx
 msgid "{count}バージョン"
-msgstr ""
+msgstr "{count} versioner"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
@@ -33732,7 +33732,7 @@ msgstr "Ange en beskrivning"
 #. placeholder {0}: mates.map((item) => item.versionName || item.name).join("、")
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "同じまとまりのバージョン: {0}"
-msgstr ""
+msgstr "Andra versioner i denna grupp: {0}"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "自分で書く（16 文字まで）"
@@ -34034,7 +34034,7 @@ msgstr "Historik - genererar {runningCount}"
 
 #: app/components/model-library/model-library-version-select.tsx
 msgid "使えるバージョンがありません"
-msgstr ""
+msgstr "Inga versioner tillgängliga"
 
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
@@ -35298,7 +35298,7 @@ msgstr "Lite eller högre"
 
 #: app/components/user-models/user-model-edit-dialog.tsx
 msgid "バージョン名を入力してください（{MAX_VERSION_NAME_LENGTH}文字まで）"
-msgstr ""
+msgstr "Ange ett versionsnamn (upp till {MAX_VERSION_NAME_LENGTH} tecken)"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "全画面"
@@ -36461,7 +36461,7 @@ msgstr "{days} dagar"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめる"
-msgstr ""
+msgstr "Kombinera"
 
 #: app/components/gallery-search-filters.tsx
 msgid "基本検索"
@@ -43555,7 +43555,7 @@ msgstr "<0>📣</0>Meddelanden"
 #: app/components/model-library/model-library-version-select.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 msgid "代表"
-msgstr ""
+msgstr "Huvud"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "適切な措置を実施"
@@ -49906,7 +49906,7 @@ msgstr "Gå till sida 1"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとまりから外す"
-msgstr ""
+msgstr "Ta bort från grupp"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "管理画面"
@@ -50745,7 +50745,7 @@ msgstr "Mynt +{0}%"
 
 #: app/components/user-models/user-model-version-of-field.tsx
 msgid "新しいモデルとして登録する"
-msgstr ""
+msgstr "Registrera som en ny modell"
 
 #: app/utils/leave-survey.ts
 msgid "SeaArt"
@@ -52290,7 +52290,7 @@ msgstr "utbetald"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "このバージョンを代表にする"
-msgstr ""
+msgstr "Gör detta till huvudversionen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
