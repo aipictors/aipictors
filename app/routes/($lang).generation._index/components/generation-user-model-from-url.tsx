@@ -1,3 +1,4 @@
+import { modelDisplayName } from "~/lib/user-models/versions"
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import { useEffect, useRef } from "react"
@@ -112,7 +113,7 @@ export function GenerationUserModelFromUrl() {
       return
     }
 
-    const modelName = model.name
+    const modelName = modelDisplayName(model)
     if (model.kind === "CHECKPOINT") {
       selection.selectCheckpoint(model)
       toast(t`「${modelName}」を選択しました`, { position: "top-center" })
@@ -120,7 +121,7 @@ export function GenerationUserModelFromUrl() {
       selection.toggleLora(model)
       toast(t`LoRA「${modelName}」を追加しました`, { position: "top-center" })
       switchModelForLora({
-        loraName: model.name,
+        loraName: modelName,
         family: userModelLoraFamily(model.baseModel),
         baseModel: model.baseModel,
       })

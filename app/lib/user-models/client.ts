@@ -293,6 +293,32 @@ export const publishUserModel = async (id: string): Promise<UserModel> => {
   return normalizeUserModel(data)
 }
 
+export type UserModelVersionAction =
+  | {
+      action: "join"
+      /** まとめ先のモデル（自分の同じ種類のモデル） */
+      targetId: string
+      /** このモデルのバージョン名 */
+      versionName: string
+      /** まとめ先が単独だったときの、まとめ先のバージョン名（空なら v1） */
+      targetVersionName?: string
+    }
+  | { action: "leave" }
+  | { action: "primary" }
+
+/**
+ * バージョンのまとめ操作（作者のみ）。まとめる / まとまりから外す / 代表にする
+ */
+export const changeUserModelVersions = async (
+  id: string,
+  input: UserModelVersionAction,
+): Promise<void> => {
+  await request<unknown>(
+    `/api/user-models/${encodeURIComponent(id)}/versions`,
+    { method: "POST", auth: "required", body: JSON.stringify(input) },
+  )
+}
+
 export const deleteUserModel = async (id: string): Promise<void> => {
   await request<{ id: string }>(`/api/user-models/${encodeURIComponent(id)}`, {
     method: "DELETE",

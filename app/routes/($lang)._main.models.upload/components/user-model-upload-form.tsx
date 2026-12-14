@@ -30,6 +30,7 @@ import {
 import { UserModelLimitCard } from "~/components/user-models/user-model-limit-card"
 import { UserModelLimitUpgradeDialog } from "~/components/user-models/user-model-limit-upgrade-dialog"
 import { UserModelMetadataFields } from "~/components/user-models/user-model-metadata-fields"
+import { UserModelVersionOfField } from "~/components/user-models/user-model-version-of-field"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import {
@@ -66,6 +67,10 @@ import {
   type MultipartUploadProgress,
   readSafetensorsInfo,
 } from "~/lib/user-models/upload-engine"
+import {
+  isValidVersionName,
+  versionParentCandidates,
+} from "~/lib/user-models/versions"
 import { cn } from "~/lib/utils"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
@@ -144,6 +149,10 @@ export function UserModelUploadForm() {
   const [hash, setHash] = useState<HashState>({ type: "none" })
   const [phase, setPhase] = useState<Phase>({ type: "idle" })
   const [isDragging, setIsDragging] = useState(false)
+  const [versionOf, setVersionOf] = useState({
+    versionOfId: "",
+    versionName: "",
+  })
   const [limitError, setLimitError] = useState<string | null>(null)
   const [isLimitDialogOpen, setIsLimitDialogOpen] = useState(false)
 
@@ -151,6 +160,18 @@ export function UserModelUploadForm() {
   const hashAbortRef = useRef<AbortController | null>(null)
   const uploaderRef = useRef<MultipartUploader | null>(null)
   const sessionRef = useRef<{ modelId: string; sha256: string } | null>(null)
+
+  // 種類（LoRA / チェックポイント）を変えたら、別の種類の追加先は無効にする
+  const versionCandidates = versionParentCandidates(
+    mine.data?.models ?? [],
+    kind,
+    authContext.userId,
+  )
+  const effectiveVersionOfId = versionCandidates.some(
+    (item) => item.id === versionOf.versionOfId,
+  )
+    ? versionOf.versionOfId
+    : ""
 
   const isBusy = phase.type === "uploading" || phase.type === "completing"
 
@@ -317,6 +338,10 @@ export function UserModelUploadForm() {
       toast(t`ダウンロードを許可するには、モデルの権利についての確認にチェックしてください`)
       return
     }
+    if (effectiveVersionOfId !== "" && !isValidVersionName(versionOf.versionName)) {
+      toast(t`バージョン名を入力してください`)
+      return
+    }
     setLimitError(null)
 
     const sha256 = hash.sha256
@@ -336,6 +361,12 @@ export function UserModelUploadForm() {
         filename: file.name,
         sizeBytes: file.size,
         sha256,
+        ...(effectiveVersionOfId !== ""
+          ? {
+              versionOfId: effectiveVersionOfId,
+              versionName: versionOf.versionName.trim(),
+            }
+          : {}),
       })
 
       if (started.deduplicated) {
@@ -701,6 +732,15 @@ export function UserModelUploadForm() {
             title={t`モデルの情報`}
             description={t`ファイルの確認中に入力できます。あとから編集もできます`}
           />
+          <div className="mb-6">
+            <UserModelVersionOfField
+              candidates={versionCandidates}
+              mine={mine.data?.models ?? []}
+              versionOfId={effectiveVersionOfId}
+              versionName={versionOf.versionName}
+              onChange={setVersionOf}
+            />
+          </div>
           <div className="mb-6">
             <UserModelAuthorshipFields
               value={fields}

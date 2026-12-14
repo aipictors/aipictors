@@ -94,6 +94,10 @@ export type ModelLibraryItem = {
   isOwn: boolean
   isFavorite: boolean
   userModel: UserModel | null
+  /**
+   * みんなのモデルのバージョン名（v2 など）。選択中の表示で「モデル名 v2」にする
+   */
+  versionName?: string | null
   officialCheckpoint: OfficialCheckpoint | null
   officialLora: OfficialLora | null
 }

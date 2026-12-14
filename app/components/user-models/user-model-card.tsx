@@ -6,6 +6,7 @@ import {
   UserModelBaseBadge,
   UserModelKindBadge,
   UserModelRatingBadge,
+  UserModelVersionBadge,
 } from "~/components/user-models/user-model-badges"
 import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
@@ -67,6 +68,7 @@ export function UserModelCard(props: Props) {
         <div className="absolute top-2 left-2 flex flex-wrap gap-1">
           <UserModelKindBadge kind={model.kind} />
           <UserModelRatingBadge rating={model.rating} />
+          <UserModelVersionBadge model={model} />
         </div>
         <div className="absolute top-2 right-2">
           <UserModelBaseBadge baseModel={model.baseModel} />

@@ -1,5 +1,6 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
+import { useQueryClient } from "@tanstack/react-query"
 import { useLingui } from "@lingui/react/macro"
 import {
   ClockIcon,
@@ -22,6 +23,7 @@ import { useContext, useEffect, useMemo, useRef, useState } from "react"
 import { toast } from "sonner"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { ModelLibraryDetailPanel } from "~/components/model-library/model-library-detail-panel"
+import { ModelLibraryVersionDialog } from "~/components/model-library/model-library-version-select"
 import {
   ModelLibraryKindHelp,
   KindIcon,
@@ -81,6 +83,7 @@ import {
   useToggleUserModelFavorite,
   useUserModelsCount,
   useUserModelsInfinite,
+  userModelsQueryKeys,
 } from "~/components/user-models/use-user-models"
 import { UserModelDeleteDialog } from "~/components/user-models/user-model-delete-dialog"
 import { UserModelEditDialog } from "~/components/user-models/user-model-edit-dialog"
@@ -96,7 +99,9 @@ import {
   USER_MODEL_BASE_MODELS,
   userModelOptionLabel,
 } from "~/lib/user-models/constants"
+import { fetchUserModel } from "~/lib/user-models/client"
 import { extractDroppedUrl } from "~/lib/user-models/import-utils"
+import { hasVersions } from "~/lib/user-models/versions"
 import {
   monthlyLimitOf,
   monthlyUsedOf,
@@ -314,6 +319,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
   const [isShowingUnusableLoras, setIsShowingUnusableLoras] = useState(false)
   // PC で右のパネルに詳細を出しているモデル
   const [previewItem, setPreviewItem] = useState<ModelLibraryItem | null>(null)
+  // まとまったモデルを選んだとき、使うバージョンを選ぶ（詳細パネルが無い画面）
+  const [versionPickItem, setVersionPickItem] =
+    useState<ModelLibraryItem | null>(null)
+  const queryClient = useQueryClient()
   const isDetailPanelWide = useIsDetailPanelWide()
   const hasDetailPanel = isDialog && isDetailPanelWide
   const kindDescriptions = useKindDescriptions()
@@ -599,6 +608,26 @@ export function ModelLibrary(props: ModelLibraryProps) {
     props.onUse(item)
   }
 
+  /**
+   * まとまったモデルのバージョンを選んで使う（選んだバージョンの id で生成する）
+   */
+  const applyVersion = async (item: ModelLibraryItem, versionId: string) => {
+    if (!item.userModel || versionId === item.userModel.id) {
+      applyItem(item)
+      return
+    }
+    try {
+      const version = await queryClient.fetchQuery({
+        queryKey: userModelsQueryKeys.detail(versionId),
+        queryFn: () => fetchUserModel(versionId),
+        staleTime: 60_000,
+      })
+      applyItem(fromUserModel(version, viewerUserId, favoriteUserModelIds))
+    } catch {
+      toast(t`このバージョンを読み込めませんでした`)
+    }
+  }
+
   const actions: ModelLibraryItemActions = {
     onUse: props.onUse ? applyItem : undefined,
     onEdit: (item) => {
@@ -669,6 +698,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
     }
     // ダイアログではクリックで生成に使う。ページでは公開ページを開く
     if (isDialog && props.onUse && canUseLibraryItem(item)) {
+      if (item.userModel && hasVersions(item.userModel)) {
+        setVersionPickItem(item)
+        return
+      }
       applyItem(item)
       return
     }
@@ -1331,9 +1364,18 @@ export function ModelLibrary(props: ModelLibraryProps) {
                 : null
             }
             onUse={props.onUse ? applyItem : undefined}
+            onUseVersion={props.onUse ? applyVersion : undefined}
+            isSelectedKey={(key) => selectedKeys.includes(key)}
           />
         )}
       </div>
+
+      <ModelLibraryVersionDialog
+        item={versionPickItem}
+        isSelectedKey={(key) => selectedKeys.includes(key)}
+        onClose={() => setVersionPickItem(null)}
+        onUse={applyVersion}
+      />
 
       {isDragging && (
         <div className="pointer-events-none absolute inset-2 z-40 flex flex-col items-center justify-center rounded-2xl border-2 border-primary border-dashed bg-primary/10 backdrop-blur-[2px]">

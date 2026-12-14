@@ -5,6 +5,7 @@ import { ModelLibraryScrollRow } from "~/components/model-library/model-library-
 import type { ModelLibraryItem } from "~/components/model-library/model-library-types"
 import { fromUserModel } from "~/components/model-library/model-library-utils"
 import { useUserModel } from "~/components/user-models/use-user-models"
+import { modelDisplayName } from "~/lib/user-models/versions"
 import { cn } from "~/lib/utils"
 
 function SelectedChip(props: {
@@ -13,7 +14,11 @@ function SelectedChip(props: {
 }) {
   const { t } = useLingui()
   const { item } = props
-  const itemName = item.name
+  // まとまったモデルのバージョンは「モデル名 v2」と出す
+  const itemName = modelDisplayName({
+    name: item.name,
+    versionName: item.versionName,
+  })
   return (
     <span
       data-testid={
@@ -48,8 +53,8 @@ function SelectedChip(props: {
           item.kind === "LORA" ? "text-violet-500" : "text-sky-500"
         )}
       />
-      <span className="min-w-0 truncate font-medium" title={item.name}>
-        {item.name}
+      <span className="min-w-0 truncate font-medium" title={itemName}>
+        {itemName}
       </span>
       {props.onRemove && (
         <button

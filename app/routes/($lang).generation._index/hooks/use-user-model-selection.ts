@@ -1,3 +1,4 @@
+import { modelDisplayName } from "~/lib/user-models/versions"
 import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
 import { useLocalStorage } from "usehooks-ts"
@@ -54,7 +55,8 @@ export function useUserModelSelection() {
     const anchorModelId = resolveAnchorModelId(modelType)
     setSelection({
       id: model.id,
-      name: model.name,
+      // まとまったモデルのバージョンは「モデル名 v2」と出す
+      name: modelDisplayName(model),
       baseModel: model.baseModel,
       thumbnailUrl: model.thumbnailUrl,
       rating: model.rating,

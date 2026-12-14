@@ -20,7 +20,14 @@ import {
   toLibraryItemGenerationCost,
 } from "~/components/model-library/model-library-items"
 import type { ModelLibraryItem } from "~/components/model-library/model-library-types"
+import {
+  ModelLibraryVersionSelect,
+  useLibraryItemVersions,
+} from "~/components/model-library/model-library-version-select"
 import { Button } from "~/components/ui/button"
+import type { UserModelVersion } from "~/lib/user-models/types"
+import { hasVersions, resolveSelectedVersion } from "~/lib/user-models/versions"
+import { useState } from "react"
 import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
 import { formatBytes, splitTriggerWords } from "~/lib/user-models/generation"
@@ -141,13 +148,35 @@ export const libraryItemDescription = (
 /**
  * PC で、一覧で選んだモデルの説明と作例を出す右のパネル
  */
-export function ModelLibraryDetailPanel(props: {
+type PanelProps = {
   item: ModelLibraryItem | null
   isSelected: boolean
   isUsable: boolean | null
   onUse?(item: ModelLibraryItem): void
-}) {
+  /**
+   * まとまったモデルでバージョンを選んで使う（versionId は選んだバージョンの id）
+   */
+  onUseVersion?(item: ModelLibraryItem, versionId: string): void
+  /**
+   * そのキー（user:<id>）のモデルを今使っているか
+   */
+  isSelectedKey?(key: string): boolean
+}
+
+type BodyProps = PanelProps & {
+  /** まとまったモデルの、生成に使えるバージョン（まとまっていなければ空） */
+  versions: UserModelVersion[]
+  pickedVersionId: string | null
+  onPickVersion?(id: string): void
+}
+
+function ModelLibraryDetailPanelBody(props: BodyProps) {
+  const { versions } = props
   const { t } = useLingui()
+  const selectedVersion =
+    versions.length > 1
+      ? resolveSelectedVersion(versions, props.pickedVersionId)
+      : null
   const isR18Allowed = useR18Allowed()
   const kindDescriptions = useKindDescriptions()
   const { item } = props
@@ -177,7 +206,11 @@ export function ModelLibraryDetailPanel(props: {
       item.officialLora.triggerWord !== ""
     ? splitTriggerWords(item.officialLora.triggerWord)
     : []
-  const isRemoving = item.kind === "LORA" && props.isSelected
+  const isItemSelected =
+    selectedVersion && props.isSelectedKey
+      ? props.isSelectedKey(`user:${selectedVersion.id}`)
+      : props.isSelected
+  const isRemoving = item.kind === "LORA" && isItemSelected
   const description = libraryItemDescription(item, kindDescriptions[item.kind])
 
   return (
@@ -281,23 +314,34 @@ export function ModelLibraryDetailPanel(props: {
       </div>
 
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t bg-background/95 p-4 backdrop-blur">
+        {canUse && selectedVersion && (
+          <ModelLibraryVersionSelect
+            versions={versions}
+            value={selectedVersion.id}
+            onChange={(id) => props.onPickVersion?.(id)}
+          />
+        )}
         {canUse && (
           <Button
             data-testid="model-library-detail-use"
-            onClick={() => props.onUse?.(item)}
+            onClick={() =>
+              selectedVersion && props.onUseVersion
+                ? props.onUseVersion(item, selectedVersion.id)
+                : props.onUse?.(item)
+            }
             variant={isRemoving ? "outline" : "default"}
             className="w-full rounded-full"
           >
             {isRemoving ? (
               <MinusCircleIcon className="mr-1.5 size-4" />
-            ) : props.isSelected ? (
+            ) : isItemSelected ? (
               <CheckIcon className="mr-1.5 size-4" />
             ) : (
               <WandSparklesIcon className="mr-1.5 size-4" />
             )}
             {isRemoving
               ? t`LoRA から外す`
-              : props.isSelected
+              : isItemSelected
               ? t`使用中`
               : t`使う`}
           </Button>
@@ -315,5 +359,37 @@ export function ModelLibraryDetailPanel(props: {
         )}
       </div>
     </aside>
+  )
+}
+
+/**
+ * まとまったモデル（バージョンが 2 つ以上）: バージョンを取って選べるようにする
+ */
+function GroupedDetailPanel(props: PanelProps & { item: ModelLibraryItem }) {
+  const { versions } = useLibraryItemVersions(props.item)
+  const [picked, setPicked] = useState<{ itemKey: string; id: string } | null>(
+    null,
+  )
+  return (
+    <ModelLibraryDetailPanelBody
+      {...props}
+      versions={versions}
+      pickedVersionId={picked && picked.itemKey === props.item.key ? picked.id : null}
+      onPickVersion={(id) => setPicked({ itemKey: props.item.key, id })}
+    />
+  )
+}
+
+export function ModelLibraryDetailPanel(props: PanelProps) {
+  const model = props.item?.userModel
+  if (props.item && model && hasVersions(model)) {
+    return <GroupedDetailPanel {...props} item={props.item} />
+  }
+  return (
+    <ModelLibraryDetailPanelBody
+      {...props}
+      versions={[]}
+      pickedVersionId={null}
+    />
   )
 }

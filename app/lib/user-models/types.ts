@@ -109,6 +109,41 @@ export type UserModel = {
    */
   downloadIneligibleReason?: "IMPORTED" | "NOT_ORIGINAL" | "DUPLICATE_OF_IMPORT" | null
   downloadCount?: number
+  /**
+   * バージョン: まとまりの代表のモデルの id（単独は null）
+   */
+  versionGroupId?: string | null
+  /**
+   * このバージョンの名前（v1.0 など。単独は null）
+   */
+  versionName?: string | null
+  /**
+   * 詳細で返る、まとまりのバージョン（新しい順。他の人には公開中のものだけ）。単独は空
+   */
+  versions?: UserModelVersion[]
+  /**
+   * 一覧のカード・詳細: まとまりにある（見える）バージョンの数。単独は 1
+   */
+  versionCount?: number
+}
+
+/**
+ * まとまりの 1 バージョン（詳細の versions）
+ */
+export type UserModelVersion = {
+  id: string
+  versionName: string | null
+  versionOrder?: number
+  isPrimary: boolean
+  name: string
+  status: UserModelStatus
+  isPrivate: boolean
+  rating: UserModelRating
+  baseModel: UserModelBaseModel
+  thumbnailUrl: string | null
+  useCount: number
+  isDownloadAllowed: boolean
+  createdAt: number
 }
 
 export type UserModelRecommendedSettings = {
@@ -318,9 +353,18 @@ export type UserModelEditableFields = {
    * 「自分が作成し、配布する権利を持つモデルです」への同意
    */
   downloadConsent?: boolean
+  /**
+   * バージョン名（まとまりに入っているモデルの編集のみ。32 文字まで）
+   */
+  versionName?: string
 }
 
 export type StartUploadInput = UserModelEditableFields & {
+  /**
+   * 自分の既存のモデルの新しいバージョンとして追加するとき、そのモデルの id と、新しいバージョンの名前
+   */
+  versionOfId?: string
+  versionName?: string
   kind: UserModelKind
   filename: string
   sizeBytes: number

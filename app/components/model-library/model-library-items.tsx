@@ -26,6 +26,7 @@ import {
 import { Skeleton } from "~/components/ui/skeleton"
 import {
   UserModelRatingBadge,
+  UserModelVersionBadge,
   UserModelPrivateBadge,
   UserModelStatusBadge,
 } from "~/components/user-models/user-model-badges"
@@ -451,6 +452,7 @@ export function ModelLibraryGridItem(props: ItemProps) {
         {item.userModel && (
           <UserModelRatingBadge rating={item.userModel.rating} />
         )}
+        {item.userModel && <UserModelVersionBadge model={item.userModel} />}
       </div>
       {isSelected && <SelectedMark className="absolute top-2 right-2" />}
       <div className="flex items-start gap-1 p-2.5 pr-1.5">
@@ -557,6 +559,7 @@ export function ModelLibraryListItem(props: ItemProps) {
             {item.userModel && (
               <UserModelRatingBadge rating={item.userModel.rating} />
             )}
+            {item.userModel && <UserModelVersionBadge model={item.userModel} />}
           </span>
           <span className="mt-0.5 flex @2xl:hidden items-center gap-2 text-muted-foreground text-xs">
             <ModelKindLabel kind={item.kind} />

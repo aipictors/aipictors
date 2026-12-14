@@ -42,6 +42,7 @@ import { UserModelCard } from "~/components/user-models/user-model-card"
 import { UserModelPublishDialog } from "~/components/user-models/user-model-publish-dialog"
 import { UserModelDeleteDialog } from "~/components/user-models/user-model-delete-dialog"
 import { UserModelEditDialog } from "~/components/user-models/user-model-edit-dialog"
+import { UserModelVersionTabs } from "~/routes/($lang)._main.models.u.$id/components/user-model-version-tabs"
 import { UserModelGenerateFlow } from "~/components/user-models/user-model-generate-flow"
 import { useUserModelPickup } from "~/components/user-models/user-model-pickup-banner"
 import { UserModelReportDialog } from "~/components/user-models/user-model-report-dialog"
@@ -607,6 +608,7 @@ export function UserModelDetail(props: Props) {
             <h1 className="break-words font-bold text-2xl leading-tight tracking-tight">
               {model.name}
             </h1>
+            <UserModelVersionTabs model={model} />
             <UserModelLicenseConflictNote model={model} />
             <UserModelSource model={model} isOwner={isOwner} />
           </div>

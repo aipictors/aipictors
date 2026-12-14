@@ -118,6 +118,7 @@ export const fromUserModel = (
     isOwn: viewerUserId !== null && model.userId === viewerUserId,
     isFavorite: favoriteUserModelIds.includes(model.id),
     userModel: model,
+    versionName: model.versionName ?? null,
     officialCheckpoint: null,
     officialLora: null,
   }

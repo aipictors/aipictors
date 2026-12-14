@@ -22,11 +22,16 @@ import {
   isDownloadConsentComplete,
 } from "~/components/user-models/user-model-download-fields"
 import { UserModelMetadataFields } from "~/components/user-models/user-model-metadata-fields"
+import { UserModelVersionFields } from "~/components/user-models/user-model-version-fields"
 import { updateUserModel } from "~/lib/user-models/client"
 import type {
   UserModel,
   UserModelEditableFields,
 } from "~/lib/user-models/types"
+import {
+  isValidVersionName,
+  MAX_VERSION_NAME_LENGTH,
+} from "~/lib/user-models/versions"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
@@ -54,6 +59,7 @@ const toEditable = (model: UserModel): UserModelEditableFields => ({
   sourceCreator: model.sourceEditable ? (model.sourceCreator ?? "") : null,
   isDownloadAllowed: model.isDownloadAllowed === true,
   downloadConsent: false,
+  versionName: model.versionName ?? "",
 })
 
 /**
@@ -97,8 +103,15 @@ export function UserModelEditDialog(props: Props) {
     }
     setIsSaving(true)
     try {
+      const isGrouped = Boolean(props.model.versionGroupId)
+      if (isGrouped && !isValidVersionName(value.versionName ?? "")) {
+        toast(t`バージョン名を入力してください（${MAX_VERSION_NAME_LENGTH}文字まで）`)
+        setIsSaving(false)
+        return
+      }
       const updated = await updateUserModel(props.model.id, {
         ...value,
+        versionName: isGrouped ? value.versionName?.trim() : undefined,
         isDownloadAllowed:
           downloadEligible && value.isDownloadAllowed === true,
         name: value.name.trim(),
@@ -152,6 +165,19 @@ export function UserModelEditDialog(props: Props) {
               onChange={(download) => setValue({ ...value, ...download })}
               eligible={isDownloadEligible(props.model, value)}
               alreadyAllowed={props.model.isDownloadAllowed === true}
+            />
+          </div>
+          <div className="mb-6">
+            <UserModelVersionFields
+              model={props.model}
+              versionName={value.versionName ?? ""}
+              onVersionNameChange={(versionName) =>
+                setValue({ ...value, versionName })
+              }
+              onChanged={(model) => {
+                props.onUpdated?.(model)
+                props.onOpenChange(false)
+              }}
             />
           </div>
           <UserModelMetadataFields

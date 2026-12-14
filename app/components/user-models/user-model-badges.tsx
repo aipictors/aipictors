@@ -7,6 +7,7 @@ import {
   ratingLabel,
 } from "~/lib/user-models/constants"
 import type { UserModel } from "~/lib/user-models/types"
+import { Layers3Icon } from "lucide-react"
 import { cn } from "~/lib/utils"
 
 type KindProps = {
@@ -131,6 +132,36 @@ export function UserModelPrivateBadge(props: { className?: string }) {
       )}
     >
       {t`非公開`}
+    </span>
+  )
+}
+
+/**
+ * 「3バージョン」の印（バージョンをまとめたモデルのカード）。まとまりの中の 1 つを個別に出す一覧（自分のモデル）では、バージョン名を出す
+ */
+export function UserModelVersionBadge(props: {
+  model: Pick<UserModel, "versionCount" | "versionName" | "versionGroupId">
+  className?: string
+}) {
+  const { t } = useLingui()
+  const count = props.model.versionCount ?? 1
+  const label =
+    count > 1
+      ? t`${count}バージョン`
+      : props.model.versionGroupId
+        ? props.model.versionName
+        : null
+  if (!label) return null
+  return (
+    <span
+      data-testid="user-model-version-badge"
+      className={cn(
+        "inline-flex items-center gap-0.5 rounded-md bg-amber-600 px-1.5 py-0.5 font-bold text-[10px] text-white leading-none",
+        props.className,
+      )}
+    >
+      <Layers3Icon className="size-2.5" />
+      {label}
     </span>
   )
 }

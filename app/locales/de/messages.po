@@ -2466,6 +2466,10 @@ msgstr "Punktzahl"
 msgid "コメントする"
 msgstr "Kommentar hinzufügen"
 
+#: app/components/model-library/model-library.tsx
+msgid "このバージョンを読み込めませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "極光の星冠"
 msgstr "Polarlicht-Sternendiadem"
@@ -2959,6 +2963,10 @@ msgstr "Serie konnte nicht erstellt werden. Bitte warte einen Moment und versuch
 #: app/components/legal-page-nav.tsx
 msgid "規約・ポリシー"
 msgstr "Bedingungen & Richtlinien"
+
+#: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+msgid "バージョン名を入力してください"
+msgstr ""
 
 #. placeholder {0}: selectedIds.indexOf(preview.id) + 1
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
@@ -3832,6 +3840,10 @@ msgstr "Je höher dein Tarif, desto luxuriösere Rahmen kannst du wählen"
 msgid "このモデルで生成"
 msgstr "Mit diesem Modell generieren"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "同じモデルのバージョン違いを、1 つのモデルにまとめられます。まとめても、それぞれのモデルのページ・生成履歴・お気に入りはそのまま使えます。"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "300円くらい"
 msgstr "Etwa 300 ¥"
@@ -4403,6 +4415,10 @@ msgstr "Bewertungstyp"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "動画"
 msgstr "Videos"
+
+#: app/components/user-models/user-model-version-of-field.tsx
+msgid "追加先のモデル"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -8946,6 +8962,7 @@ msgstr "Zeichne nur die Stellen neu, die dich stören. Mit einem Tarif kannst du
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-view.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -9759,6 +9776,10 @@ msgstr "Ab 18 Jahren und explizite Inhalte"
 msgid "Civitai のモデルは URL から追加できます"
 msgstr "Modelle von Civitai können per URL hinzugefügt werden."
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "バージョン名"
+msgstr ""
+
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
 msgstr "Wird importiert: {percent} % (läuft auch bei geschlossener Seite weiter)"
@@ -10359,6 +10380,10 @@ msgstr "Event ansehen"
 msgid "EasyNegativeなど"
 msgstr "EasyNegative, usw."
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとまりから外しました"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/trial-status-banner.tsx
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "{date} まで"
@@ -10431,6 +10456,10 @@ msgstr "{errorMessage}. Mit „Fortsetzen“ kannst du das Senden an der Abbruch
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "アングルの言葉をプロンプトに足しました"
 msgstr "Kamerawinkel zum Prompt hinzugefügt"
+
+#: app/components/user-models/user-model-version-of-field.tsx
+msgid "このファイルのバージョン名"
+msgstr ""
 
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "累計 推した"
@@ -10587,6 +10616,10 @@ msgstr "Erste Rolle (Name links)"
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
 msgstr ", wird der Anteil der bezahlten Münzen zur Belohnung in Yen)."
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめられるモデルがありません（自分の、同じ種類（LoRA / チェックポイント）の別のモデルとまとめられます）。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ポーズ集のポーズを人物に当てました"
@@ -16416,6 +16449,10 @@ msgstr "Tipp: Liste „Was“, „Wie es aussieht“ und „Wo“ in kurzen Phra
 msgid "説明を開く"
 msgstr "Details anzeigen"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "このバージョンを代表にしました"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間"
 msgstr "Ab Standard: ein Werk pro Woche, 7 Tage lang mit PR-Kennzeichnung ganz vorne unter „Empfohlene Werke“ auf der Startseite"
@@ -16503,6 +16540,10 @@ msgstr "Verknüpft! Du hast {bonus} Gratis-Münzen erhalten"
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "E-Mail-Authentifizierung fehlgeschlagen."
+
+#: app/components/model-library/model-library-version-select.tsx
+msgid "バージョンを選ぶ"
+msgstr ""
 
 #: app/routes/($lang).settings.color/route.tsx
 msgid "枠のボタン"
@@ -17181,6 +17222,10 @@ msgstr "Werke hinzufügen / sortieren"
 msgid "奥行きだけ。形と配置を守る"
 msgstr "Nur Tiefe. Form und Layout beibehalten"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめ先のモデル"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "です。"
 msgstr "."
@@ -17592,6 +17637,10 @@ msgstr "Meistgenutzte Tags"
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "リベンジポルノや無断撮影画像"
 msgstr "Rachepornos oder unbefugt aufgenommene Fotos"
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "別のモデルのバージョンにまとめる"
+msgstr ""
 
 #. placeholder {0}: shortage.shortage.toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
@@ -18625,6 +18674,10 @@ msgstr "Es gibt noch keine Künstler für diesen Stil"
 msgid "{customGenerationSizeMin}〜{customGenerationSizeMax} の範囲で指定してください"
 msgstr "Verwende einen Wert von {customGenerationSizeMin} bis {customGenerationSizeMax}"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "このバージョンが代表です（一覧に出る顔）。"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "選択中・並び順"
 msgstr "Ausgewählt"
@@ -18973,6 +19026,10 @@ msgstr "Serien"
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "宣伝できるのは、ひとりにつき全年齢（全年齢・R15）と R18（R18・R18G）でそれぞれ1作品ずつです。7日たつと次の作品に入れ替えられます"
 msgstr "Du kannst pro Person je ein Werk für alle Altersgruppen (für alle Altersgruppen / R15) und R18 (R18 / R18G) gleichzeitig bewerben. Nach 7 Tagen kannst du zu einem anderen Werk wechseln."
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "操作に失敗しました"
+msgstr ""
 
 #. placeholder {0}: group.year
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
@@ -19339,6 +19396,10 @@ msgstr "Deine Werk-Seite erhält ein Werbebanner sowie einen Link-Button, und Vo
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。"
 msgstr "Generiere mit offiziellen Modellen und solchen, die von der Community hochgeladen wurden."
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "このモデルのバージョン名"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -19882,6 +19943,10 @@ msgstr "{sec} Sek."
 msgid "使った呪文とモデルを見る"
 msgstr "Verwendete Prompts und Modelle anzeigen"
 
+#: app/components/user-models/user-model-version-of-field.tsx
+msgid "バージョン違いのモデルを、1 つのモデルにまとめて出せます。選ばなければ、新しいモデルとして登録します。"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "反応すると、あなたの作品を見に来てもらえるきっかけになります"
 msgstr "Wenn du auf andere reagierst, schauen sie sich eher auch deine Werke an"
@@ -19987,6 +20052,8 @@ msgstr "Seeds"
 msgid "非表示"
 msgstr "Ausblenden"
 
+#: app/components/model-library/model-library-version-select.tsx
+#: app/components/user-models/user-model-version-fields.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 msgid "バージョン"
@@ -21000,6 +21067,11 @@ msgstr "Neue Werke von Creatorn, denen du folgst, und deinen favorisierten Tags.
 msgid "どんなことが心配ですか？"
 msgstr "Was besorgt dich?"
 
+#. placeholder {0}: versions.length
+#: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
+msgid "バージョン（{0}）"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "できます。生成した画像はそのまま作品として投稿でき、使ったモデルやプロンプトなどの生成情報も公開できます。"
 msgstr "Ja. Generierte Bilder können direkt als Werk veröffentlicht werden, und du kannst auch Generierungsinformationen wie das verwendete Modell und den Prompt veröffentlichen."
@@ -21342,6 +21414,10 @@ msgctxt "meta"
 msgid "新規コメント一覧"
 msgstr "Neue Kommentare"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "このモデルは、他のバージョンと 1 つのモデルにまとまっています。一覧には代表の 1 枚だけが出て、詳細ページでバージョンを切り替えられます。"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "月間ランキング"
@@ -21429,6 +21505,10 @@ msgstr "Tarif konnte nicht geändert werden."
 #: app/routes/($lang)._main._index/components/follow-user-feed-contents.tsx
 msgid "もっと見る({0})"
 msgstr "Mehr anzeigen ({0})"
+
+#: app/components/user-models/user-model-version-of-field.tsx
+msgid "自分の既存のモデルの新しいバージョンとして追加"
+msgstr ""
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -21784,6 +21864,10 @@ msgstr "Auf allen Vieren"
 msgid "/年"
 msgstr "/Jahr"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "バージョン名は下の「保存」で反映されます（{MAX_VERSION_NAME_LENGTH}文字まで）。"
+msgstr ""
+
 #: app/lib/legal-pages.ts
 msgid "R18・R18G の追加規約"
 msgstr "Zusatzbedingungen für R18/R18G"
@@ -22102,6 +22186,10 @@ msgstr "{feeCoinsText} Münzen"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "イベントを作成しました"
 msgstr "Event erstellt"
+
+#: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
+msgid "バージョンを切り替える"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "毎日500〜2,000コイン、1回4枚まとめて生成、混んでいるときも優先して生成。はじめての方はライトを7日間無料で試せます。"
@@ -23358,6 +23446,7 @@ msgstr "Vergangene Events"
 #: app/components/album/albums-index-page.tsx
 #: app/components/market/pictor-chan-walking.tsx
 #: app/components/modal-image-cropper.tsx
+#: app/components/model-library/model-library-version-select.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
@@ -24967,6 +25056,10 @@ msgstr "Name"
 msgid "見てるだけ"
 msgstr "Schaue nur zu"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめ先のモデルを選ぶ"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "宣伝できるのは全年齢と R18 でそれぞれ1作品ずつです"
 msgstr "Es kann gleichzeitig nur jeweils ein Werk für alle Altersgruppen und R18 beworben werden"
@@ -25432,6 +25525,11 @@ msgstr "Verwalte deine Kontoeinstellungen"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "見たくない作品はミュートで隠せる"
 msgstr "Verstecke unliebsame Werke durch Stummschalten"
+
+#. placeholder {0}: target.name
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "「{0}」のバージョンにまとめました"
+msgstr ""
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgctxt "See details"
@@ -26101,6 +26199,7 @@ msgid "プロフィールに出す実績"
 msgstr "Erfolge in deinem Profil"
 
 #: app/components/model-library/model-library-detail-panel.tsx
+#: app/components/model-library/model-library-version-select.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "使う"
 msgstr "Verwenden"
@@ -26620,6 +26719,7 @@ msgstr "Die Wörter für platzierte Personen, Objekte und Hintergründe werden h
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
+#: app/components/model-library/model-library-version-select.tsx
 msgid "使用中"
 msgstr "In Verwendung"
 
@@ -31455,6 +31555,10 @@ msgstr "Titelbild zugeschnitten"
 msgid "コメント審査に異議申し立て"
 msgstr "Einspruch gegen Moderation"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめ先のバージョン名"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "アカウントは一時停止中です。再開すると使えるようになります。"
@@ -32260,6 +32364,10 @@ msgstr "Mitglieder mit einem Tarif können Videos in Standardqualität bis zu 5 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "脚を抱える"
 msgstr "Beine umarmen"
+
+#: app/components/user-models/user-model-badges.tsx
+msgid "{count}バージョン"
+msgstr ""
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
@@ -33620,6 +33728,11 @@ msgstr "Gesetzeskonformität"
 msgid "説明を入れてください"
 msgstr "Bitte gib eine Beschreibung ein"
 
+#. placeholder {0}: mates.map((item) => item.versionName || item.name).join("、")
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "同じまとまりのバージョン: {0}"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "自分で書く（16 文字まで）"
 msgstr "Eigenen schreiben (16 Zeichen)"
@@ -33917,6 +34030,10 @@ msgstr "Nichts"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "履歴・生成中 {runningCount}"
 msgstr "Verlauf / {runningCount} werden generiert"
+
+#: app/components/model-library/model-library-version-select.tsx
+msgid "使えるバージョンがありません"
+msgstr ""
 
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
@@ -35178,6 +35295,10 @@ msgstr "Diese Einstellungen verwenden"
 msgid "ライト以上"
 msgstr "Lite oder höher"
 
+#: app/components/user-models/user-model-edit-dialog.tsx
+msgid "バージョン名を入力してください（{MAX_VERSION_NAME_LENGTH}文字まで）"
+msgstr ""
+
 #: app/components/book-reader/book-reader.tsx
 msgid "全画面"
 msgstr "Vollbild"
@@ -36336,6 +36457,10 @@ msgstr "Bitte warte einen Moment."
 #: app/routes/($lang).requests.new/route.tsx
 msgid "{days} 日"
 msgstr "{days} Tage"
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめる"
+msgstr ""
 
 #: app/components/gallery-search-filters.tsx
 msgid "基本検索"
@@ -43426,6 +43551,11 @@ msgstr "Event veranstalten"
 msgid "<0>📣</0>全体のお知らせ"
 msgstr "<0>📣</0>Ankündigungen"
 
+#: app/components/model-library/model-library-version-select.tsx
+#: app/routes/($lang)._main.models.u.$id/components/user-model-version-tabs.tsx
+msgid "代表"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "適切な措置を実施"
 msgstr "Angemessene Maßnahmen ergriffen"
@@ -49773,6 +49903,10 @@ msgstr "500 Premium-Münzen für 7 Tage ab diesem Zeitpunkt"
 msgid "1ページ目へ"
 msgstr "Gehe zu Seite 1"
 
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとまりから外す"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "管理画面"
 msgstr "Admin-Bereich"
@@ -50607,6 +50741,10 @@ msgstr "{0} Gratis-Münzen als Geschenk (7 Tage gültig)"
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 msgid "コイン+{0}%"
 msgstr "Münzen +{0} %"
+
+#: app/components/user-models/user-model-version-of-field.tsx
+msgid "新しいモデルとして登録する"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "SeaArt"
@@ -52148,6 +52286,10 @@ msgstr "Zusätzliche Tags"
 msgctxt "paid"
 msgid "振込済み"
 msgstr "ausgezahlt"
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "このバージョンを代表にする"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "ご請求は円の額を請求時の Stripe のレートで {dialogBillingCode} に換算した額です。（≈）は前回のお支払いのレートでの目安です。"
