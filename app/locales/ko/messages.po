@@ -5358,6 +5358,10 @@ msgctxt "Replies"
 msgid "返信"
 msgstr "답글"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+msgid "ダウンロード可"
+msgstr "다운로드 가능"
+
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Select images"
 msgid "画像を選んでください"
@@ -6908,6 +6912,10 @@ msgstr "스티커 광장 보기"
 #: app/routes/($lang).requests.showcase/route.tsx
 msgid "ユーザーページに戻る"
 msgstr "사용자 페이지로 돌아가기"
+
+#: app/components/user-models/user-model-download-fields.tsx
+msgid "ONにすると、ログインしたユーザーがこのモデルのファイルをダウンロードできます。いつでもOFFに戻せます。"
+msgstr "ON으로 설정하면 로그인한 사용자가 이 모델 파일을 다운로드할 수 있습니다. 언제든지 OFF로 되돌릴 수 있습니다."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "立ちバック"
@@ -12617,6 +12625,10 @@ msgstr "동영상으로 만들기"
 msgid "はい（18歳以上）"
 msgstr "네, 만 18세 이상이에요"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
+msgid "モデルをダウンロードするにはログインしてください"
+msgstr "모델을 다운로드하려면 로그인해 주세요"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "3D のぴくたーちゃん"
 msgstr "3D Pictor-chan"
@@ -16620,6 +16632,10 @@ msgctxt "What can coins do?"
 msgid "コインの使い道"
 msgstr "코인으로 무엇을 할 수 있나요?"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
+msgid "ダウンロード {count} 回"
+msgstr "다운로드 {count}회"
+
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "無料ではじめる"
 msgstr "무료로 시작하기"
@@ -18607,6 +18623,7 @@ msgstr "Aipictors에 게시된 칼럼을 둘러보세요. AI 일러스트 제작
 msgid "プレスキット"
 msgstr "프레스 키트"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-menu.tsx
 #: app/routes/($lang)._main.presskit._index/route.tsx
@@ -24743,6 +24760,10 @@ msgstr "가입하기"
 msgid "描き込みが増える、基本のノイズ法"
 msgstr "디테일이 늘어나는 기본 노이즈 기법이에요."
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
+msgid "利用条件は作者の説明に従ってください。"
+msgstr "이용 조건은 작성자의 설명을 따라 주세요."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{unpaidPassName}（{unpaidLocalPrice}）の更新のお支払いができなかったため、プランが一時停止しています。"
 msgstr "{unpaidPassName}({unpaidLocalPrice})의 갱신 결제가 이루어지지 않아 플랜이 일시 정지되었습니다."
@@ -25801,6 +25822,10 @@ msgstr "생성 이미지 보관 기간 (2027년 1월 1일부터)"
 msgid "読み込み中..."
 msgstr "불러오는 중..."
 
+#: app/components/user-models/user-model-download-fields.tsx
+msgid "ダウンロードを許可できるのは、自分で作ったモデルだけです（他の人のモデル・他のサイトから取り込んだモデルは許可できません）。"
+msgstr "직접 만든 모델만 다운로드를 허용할 수 있습니다(다른 사람의 모델이나 다른 사이트에서 가져온 모델은 허용할 수 없습니다)."
+
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgctxt "Latest"
@@ -26351,6 +26376,11 @@ msgstr "오렌지색 눈"
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 msgid "混み合っている可能性があります。少し待ってからお試しください。"
 msgstr "서버가 혼잡할 수 있어요. 잠시 후 다시 시도해 주세요."
+
+#: app/components/user-models/user-model-edit-dialog.tsx
+#: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+msgid "ダウンロードを許可するには、モデルの権利についての確認にチェックしてください"
+msgstr "다운로드를 허용하려면 모델 권리에 대한 확인란을 체크해 주세요"
 
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -36490,6 +36520,10 @@ msgstr "미니 게임 하기"
 #~ msgid "スタンダードなら1日4枚（Nano Banana 2 も）"
 #~ msgstr "Standard는 하루 4장(Nano Banana 2 포함)"
 
+#: app/components/user-models/user-model-download-fields.tsx
+msgid "ダウンロードを許可する"
+msgstr "다운로드 허용"
+
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 msgid "作品選択"
@@ -45192,6 +45226,10 @@ msgstr "조회"
 msgid "作品のプロンプトを読み込みました。"
 msgstr "작품의 프롬프트를 불러왔어요."
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
+msgid "R-18 のモデルは、R-18 表示に切り替えてからダウンロードできます"
+msgstr "R-18 모델은 R-18 표시로 전환한 후 다운로드할 수 있습니다"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "じゃがいも 🥔"
 msgstr "감자 🥔"
@@ -48091,6 +48129,10 @@ msgctxt "4th anniversary stats"
 msgid "直近1年"
 msgstr "최근 1년"
 
+#: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
+msgid "ダウンロードを開始できませんでした"
+msgstr "다운로드를 시작할 수 없었습니다"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ハート {hearts}"
 msgstr "하트 {hearts}"
@@ -50730,6 +50772,10 @@ msgstr "{premiumAmount} pt(프리미엄)"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "規約に反する作品・コメントは、作品ページの「…」→「問題を報告する」から。Discord などに作品の URL を貼らないでください。"
 msgstr "규칙을 위반한 작품이나 댓글은 작품 페이지의 ‘…’ → ‘문제 신고’에서 신고해 주세요. Discord 등에 작품 URL을 올리지 마세요."
+
+#: app/components/user-models/user-model-download-fields.tsx
+msgid "自分が作成し、配布する権利を持つモデルです"
+msgstr "직접 제작하였으며 배포할 권리를 가진 모델입니다"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "投稿した作品は削除されず、非公開になります。作品そのものを削除したい場合は、退会する前に各作品を削除してください。"
