@@ -25276,7 +25276,7 @@ msgstr "ब्लू आइस क्रिस्टल एरे"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Following tag works"
 msgid "作品を読み込めませんでした"
-msgstr ""
+msgstr "कृति लोड नहीं हो सकी"
 
 #: app/components/market/market-linked-works.tsx
 msgid "公開（新着なし）"

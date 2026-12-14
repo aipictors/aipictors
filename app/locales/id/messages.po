@@ -25278,7 +25278,7 @@ msgstr "Deretan Kristal Es Biru"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Following tag works"
 msgid "作品を読み込めませんでした"
-msgstr ""
+msgstr "Karya tidak dapat dimuat"
 
 #: app/components/market/market-linked-works.tsx
 msgid "公開（新着なし）"

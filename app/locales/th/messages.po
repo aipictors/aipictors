@@ -25279,7 +25279,7 @@ msgstr "ค่ายกลผลึกน้ำแข็งสีฟ้า"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Following tag works"
 msgid "作品を読み込めませんでした"
-msgstr ""
+msgstr "ไม่สามารถโหลดผลงานได้"
 
 #: app/components/market/market-linked-works.tsx
 msgid "公開（新着なし）"

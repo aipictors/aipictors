@@ -25276,7 +25276,7 @@ msgstr "Узор из синих ледяных кристаллов"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Following tag works"
 msgid "作品を読み込めませんでした"
-msgstr ""
+msgstr "Не удалось загрузить работы"
 
 #: app/components/market/market-linked-works.tsx
 msgid "公開（新着なし）"
