@@ -1,4 +1,4 @@
-import { useQuery } from "@apollo/client/index"
+import { useApolloClient, useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { useFetcher, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -10,6 +10,7 @@ import {
   PlusIcon,
   SlidersHorizontalIcon,
   SparklesIcon,
+  UsersIcon,
   XIcon,
 } from "lucide-react"
 import { useContext, useEffect, useMemo, useState } from "react"
@@ -23,6 +24,7 @@ import {
 import { TagFollowButton } from "~/components/button/tag-follow-button"
 import { GridLayoutToggle } from "~/components/grid-layout-toggle"
 import { LinkPagination } from "~/components/link-pagination"
+import { LoginDialogButton } from "~/components/login-dialog-button"
 import { ResponsivePhotoWorksAlbum } from "~/components/responsive-photo-works-album"
 import { Button } from "~/components/ui/button"
 import {
@@ -40,7 +42,11 @@ import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
 import type { loader } from "~/routes/($lang)._main.tags.$tag._index/route"
-import { TAG_WEEKLY_LIMIT } from "~/routes/($lang)._main.tags.$tag._index/tag-page-data"
+import {
+  TAG_WEEKLY_LIMIT,
+  tagPageWorksQuery,
+  toTagWorksWhere,
+} from "~/routes/($lang)._main.tags.$tag._index/tag-page-data"
 import {
   isTagPageNarrowed,
   TAG_PAGE_DEFAULT_RATING,
@@ -50,7 +56,9 @@ import {
   type TagPagePeriod,
   type TagPageQuery,
   type TagPageRating,
+  type TagPageStyle,
   type TagPageWorkType,
+  toRatings,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
 import { ALL_AGES_SWITCH_LINK_ATTRIBUTE } from "~/utils/content-mode"
@@ -140,7 +148,73 @@ function Segmented<T extends string>(props: {
 }
 
 /**
- * 年齢・期間・種類・プロンプトの絞り込みをまとめて開くボタン。選んでいる数を出す
+ * フォロー中のユーザーの作品（?following=1）。ログインしている人ごとに違うので、サーバーで描画せずブラウザで読む
+ */
+function useFollowingTagWorks(props: {
+  where: ReturnType<typeof toTagWorksWhere>
+  enabled: boolean
+}) {
+  const apolloClient = useApolloClient()
+  const { data, loading } = useQuery(tagPageWorksQuery, {
+    skip: !props.enabled,
+    variables: { offset: 0, limit: TAG_PAGE_SIZE, where: props.where },
+    fetchPolicy: "cache-and-network",
+  })
+  type Work = NonNullable<typeof data>["tagWorks"][number]
+  const [extraWorks, setExtraWorks] = useState<Work[]>([])
+  const [page, setPage] = useState(0)
+  const [lastBatchSize, setLastBatchSize] = useState(0)
+  const [isLoadingMore, setIsLoadingMore] = useState(false)
+  const whereKey = JSON.stringify(props.where)
+
+  // 条件が変わったら続きのページをリセット
+  useEffect(() => {
+    setExtraWorks([])
+    setPage(0)
+  }, [whereKey])
+
+  const firstWorks = data?.tagWorks ?? []
+  useEffect(() => {
+    if (page === 0) setLastBatchSize(firstWorks.length)
+  }, [firstWorks.length, page])
+
+  const loadMore = async () => {
+    if (isLoadingMore) return
+    setIsLoadingMore(true)
+    try {
+      const nextPage = page + 1
+      const resp = await apolloClient.query({
+        query: tagPageWorksQuery,
+        variables: {
+          offset: nextPage * TAG_PAGE_SIZE,
+          limit: TAG_PAGE_SIZE,
+          where: props.where,
+        },
+        fetchPolicy: "network-only",
+      })
+      const nextWorks = resp.data.tagWorks
+      setExtraWorks((current) => {
+        const ids = new Set([...firstWorks, ...current].map((work) => work.id))
+        return [...current, ...nextWorks.filter((work) => !ids.has(work.id))]
+      })
+      setPage(nextPage)
+      setLastBatchSize(nextWorks.length)
+    } finally {
+      setIsLoadingMore(false)
+    }
+  }
+
+  return {
+    works: [...firstWorks, ...extraWorks],
+    isLoading: loading && firstWorks.length === 0,
+    isLoadingMore,
+    hasMore: lastBatchSize >= TAG_PAGE_SIZE && page < TAG_PAGE_MAX_PAGE,
+    loadMore,
+  }
+}
+
+/**
+ * 年齢・絵柄・期間・種類・ユーザー・プロンプトの絞り込みをまとめて開くボタン。選んでいる数を出す
  */
 function TagPageFilterButton(props: {
   activeCount: number
@@ -240,10 +314,32 @@ export function TagPageView(props: Props) {
     setLastBatchSize(nextWorks.length)
   }, [fetcher.state, fetcher.data])
 
-  const works = useMemo(
+  const following = useFollowingTagWorks({
+    where: toTagWorksWhere({
+      tagName: props.tag,
+      orderBy: query.orderBy,
+      sort: query.sort,
+      ratings: props.isSensitive ? ["R18", "R18G"] : toRatings(query.rating),
+      hasPrompt: query.hasPrompt,
+      isSensitive: props.isSensitive === true,
+      period: query.period,
+      workType: query.workType,
+      style: query.style,
+      isFollowing: true,
+    }),
+    enabled: query.isFollowing && authContext.isLoggedIn,
+  })
+  // フォロー中で絞ったのにログインしていない（ログインを勧める）
+  const isFollowingLoginRequired =
+    query.isFollowing && authContext.isNotLoggedIn
+  const isFollowingLoading =
+    query.isFollowing && (authContext.isLoading || following.isLoading)
+
+  const serverWorks = useMemo(
     () => [...props.works, ...extraWorks],
     [props.works, extraWorks],
   )
+  const works = query.isFollowing ? following.works : serverWorks
 
   // R18 のタグページ（/r/tags/:tag）だけ、作品を R18 検索と同じダイアログで開く（URL に ?work= が付き、戻るで閉じる）。
   // 一覧→作品ページ→一覧の行き来が多く、戻るたびに一覧を読み直していた（/r/tags の quick back 約 50%）。
@@ -267,13 +363,22 @@ export function TagPageView(props: Props) {
     TAG_PAGE_MAX_PAGE,
   )
   const isNarrowed = isTagPageNarrowed(query)
-  const hasMore =
-    !props.isR18Fallback &&
-    (isNarrowed
-      ? lastBatchSize >= TAG_PAGE_SIZE && loadedPage < TAG_PAGE_MAX_PAGE
-      : loadedPage < lastPage)
+  const hasMore = query.isFollowing
+    ? following.hasMore
+    : !props.isR18Fallback &&
+      (isNarrowed
+        ? lastBatchSize >= TAG_PAGE_SIZE && loadedPage < TAG_PAGE_MAX_PAGE
+        : loadedPage < lastPage)
+
+  const isLoadingMore = query.isFollowing
+    ? following.isLoadingMore
+    : fetcher.state !== "idle"
 
   const loadMore = () => {
+    if (query.isFollowing) {
+      following.loadMore()
+      return
+    }
     fetcher.load(
       `${basePath}${toTagPageSearch({ ...query, page: loadedPage + 1 })}`,
     )
@@ -315,6 +420,15 @@ export function TagPageView(props: Props) {
     { value: "week", label: tl({ message: "今週", context: "This week" }) },
     { value: "month", label: tl({ message: "今月", context: "This month" }) },
   ]
+  const styleItems: { value: TagPageStyle | "all"; label: string }[] = [
+    { value: "all", label: tl`すべて` },
+    { value: "ILLUSTRATION", label: tl`イラスト` },
+    {
+      value: "SEMI_REAL",
+      label: tl({ message: "セミリアル", context: "SemiReal" }),
+    },
+    { value: "REAL", label: tl`リアル` },
+  ]
   const workTypeItems: { value: TagPageWorkType | "all"; label: string }[] = [
     { value: "all", label: tl`すべて` },
     { value: "WORK", label: tl({ message: "画像", context: "Images" }) },
@@ -330,6 +444,17 @@ export function TagPageView(props: Props) {
             key: "rating",
             label: ratingLabels[query.rating],
             clearTo: hrefWith({ rating: TAG_PAGE_DEFAULT_RATING }),
+          },
+        ]
+      : []),
+    ...(query.style
+      ? [
+          {
+            key: "style",
+            label:
+              styleItems.find((item) => item.value === query.style)?.label ??
+              "",
+            clearTo: hrefWith({ style: null }),
           },
         ]
       : []),
@@ -352,6 +477,15 @@ export function TagPageView(props: Props) {
               workTypeItems.find((item) => item.value === query.workType)
                 ?.label ?? "",
             clearTo: hrefWith({ workType: null }),
+          },
+        ]
+      : []),
+    ...(query.isFollowing
+      ? [
+          {
+            key: "following",
+            label: tl`フォロー中のユーザー`,
+            clearTo: hrefWith({ isFollowing: false }),
           },
         ]
       : []),
@@ -679,6 +813,18 @@ export function TagPageView(props: Props) {
                 />
               </FilterGroup>
             )}
+            <FilterGroup label={tl`絵柄`}>
+              <Segmented
+                legend={tl`絵柄`}
+                active={query.style ?? "all"}
+                items={styleItems.map((item) => ({
+                  ...item,
+                  to: hrefWith({
+                    style: item.value === "all" ? null : item.value,
+                  }),
+                }))}
+              />
+            </FilterGroup>
             <FilterGroup label={tl`期間`}>
               <Segmented
                 legend={tl`期間`}
@@ -703,21 +849,37 @@ export function TagPageView(props: Props) {
                 }))}
               />
             </FilterGroup>
-            <FilterGroup label={tl`プロンプト`}>
-              <NavButton
-                to={hrefWith({ hasPrompt: !query.hasPrompt })}
-                replace
-                aria-pressed={query.hasPrompt}
-                className={cn(
-                  "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
-                  query.hasPrompt
-                    ? "border-foreground bg-foreground text-background"
-                    : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
-                )}
-              >
-                <SparklesIcon className="size-3.5" />
-                {tl`プロンプトあり`}
-              </NavButton>
+            <FilterGroup label={tl`ユーザー・プロンプト`}>
+              <div className="flex flex-wrap gap-1.5">
+                <NavButton
+                  to={hrefWith({ isFollowing: !query.isFollowing })}
+                  replace
+                  aria-pressed={query.isFollowing}
+                  className={cn(
+                    "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
+                    query.isFollowing
+                      ? "border-foreground bg-foreground text-background"
+                      : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                  )}
+                >
+                  <UsersIcon className="size-3.5" />
+                  {tl`フォロー中のユーザー`}
+                </NavButton>
+                <NavButton
+                  to={hrefWith({ hasPrompt: !query.hasPrompt })}
+                  replace
+                  aria-pressed={query.hasPrompt}
+                  className={cn(
+                    "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
+                    query.hasPrompt
+                      ? "border-foreground bg-foreground text-background"
+                      : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+                  )}
+                >
+                  <SparklesIcon className="size-3.5" />
+                  {tl`プロンプトあり`}
+                </NavButton>
+              </div>
             </FilterGroup>
             <FilterGroup label={tl`サムネイルの並べ方`} className="sm:hidden">
               <GridLayoutToggle className="[&_button]:h-8" />
@@ -767,6 +929,8 @@ export function TagPageView(props: Props) {
                   : TAG_PAGE_DEFAULT_RATING,
                 period: null,
                 workType: null,
+                style: null,
+                isFollowing: false,
                 hasPrompt: false,
               })}
               replace
@@ -796,7 +960,26 @@ export function TagPageView(props: Props) {
           ? tl`「${tagLabel}」のR18 AIイラスト一覧`
           : tl`「${tagLabel}」のAIイラスト一覧`}
       </h2>
-      {works.length > 0 ? (
+      {isFollowingLoginRequired ? (
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-16 text-center">
+          <UsersIcon className="size-8 text-muted-foreground" />
+          <p className="font-semibold">
+            {tl`ログインすると、フォロー中のユーザーの作品だけを見られます`}
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <LoginDialogButton label={tl`ログイン`} />
+            <Button asChild variant="outline" className="rounded-full">
+              <Link to={hrefWith({ isFollowing: false })} replace>
+                {tl`すべてのユーザーの作品を見る`}
+              </Link>
+            </Button>
+          </div>
+        </div>
+      ) : isFollowingLoading ? (
+        <div className="flex justify-center py-16">
+          <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
+        </div>
+      ) : works.length > 0 ? (
         <ResponsivePhotoWorksAlbum
           works={works}
           isShowProfile={true}
@@ -812,9 +995,11 @@ export function TagPageView(props: Props) {
             })}
           </p>
           <p className="text-muted-foreground text-sm">
-            {query.hasPrompt || isRatingFiltered || isNarrowed
-              ? tl`絞り込みを外すと見つかるかもしれません`
-              : tl`このタグの作品はまだ投稿されていません`}
+            {query.isFollowing
+              ? tl`フォロー中のユーザーは、このタグの作品をまだ投稿していません`
+              : query.hasPrompt || isRatingFiltered || isNarrowed
+                ? tl`絞り込みを外すと見つかるかもしれません`
+                : tl`このタグの作品はまだ投稿されていません`}
           </p>
           {(query.hasPrompt || isRatingFiltered || isNarrowed) && (
             <Button asChild variant="outline" className="rounded-full">
@@ -827,6 +1012,8 @@ export function TagPageView(props: Props) {
                         hasPrompt: false,
                         period: null,
                         workType: null,
+                        style: null,
+                        isFollowing: false,
                       })
                 }
                 replace
@@ -872,9 +1059,9 @@ export function TagPageView(props: Props) {
               size="lg"
               className="h-12 w-full max-w-sm rounded-full font-semibold"
               onClick={loadMore}
-              disabled={fetcher.state !== "idle"}
+              disabled={isLoadingMore}
             >
-              {fetcher.state !== "idle" ? (
+              {isLoadingMore ? (
                 <Loader2Icon className="mr-2 size-4 animate-spin" />
               ) : null}
               {tl`もっと見る`}

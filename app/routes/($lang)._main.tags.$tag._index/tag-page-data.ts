@@ -5,6 +5,7 @@ import { loaderClient } from "~/lib/loader-client"
 import {
   TAG_PAGE_SIZE,
   type TagPagePeriod,
+  type TagPageStyle,
   type TagPageWorkType,
   toPeriodStartDate,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
@@ -15,9 +16,8 @@ import {
 
 type TagWork = NonNullable<Awaited<ReturnType<typeof fetchTagWorks>>>[number]
 
-export async function fetchTagWorks(props: {
+type TagWorksFilter = {
   tagName: string
-  page: number
   orderBy: IntrospectionEnum<"WorkOrderBy">
   sort: "ASC" | "DESC"
   ratings: ("G" | "R15" | "R18" | "R18G")[]
@@ -25,25 +25,38 @@ export async function fetchTagWorks(props: {
   isSensitive: boolean
   period?: TagPagePeriod | null
   workType?: TagPageWorkType | null
-}) {
+  style?: TagPageStyle | null
+  isFollowing?: boolean
+}
+
+/**
+ * tagWorks の条件（サーバーの一覧と、ブラウザで読むフォロー中の一覧で同じ条件にする）
+ */
+export const toTagWorksWhere = (props: TagWorksFilter) => ({
+  tagNames: [props.tagName],
+  orderBy: props.orderBy,
+  sort: props.sort,
+  ratings: props.ratings,
+  ...(props.hasPrompt && { hasPrompt: true, isPromptPublic: true }),
+  ...(props.isSensitive && { isSensitive: true }),
+  ...(props.period && {
+    createdAtAfter: toPeriodStartDate(props.period),
+  }),
+  ...(props.workType && { workTypes: [props.workType] }),
+  ...(props.style && { style: props.style }),
+  ...(props.isFollowing && { isFollowing: true }),
+  isNowCreatedAt: true,
+})
+
+export async function fetchTagWorks(
+  props: Omit<TagWorksFilter, "isFollowing"> & { page: number },
+) {
   const resp = await loaderClient.query({
     query: tagPageWorksQuery,
     variables: {
       offset: props.page * TAG_PAGE_SIZE,
       limit: TAG_PAGE_SIZE,
-      where: {
-        tagNames: [props.tagName],
-        orderBy: props.orderBy,
-        sort: props.sort,
-        ratings: props.ratings,
-        ...(props.hasPrompt && { hasPrompt: true, isPromptPublic: true }),
-        ...(props.isSensitive && { isSensitive: true }),
-        ...(props.period && {
-          createdAtAfter: toPeriodStartDate(props.period),
-        }),
-        ...(props.workType && { workTypes: [props.workType] }),
-        isNowCreatedAt: true,
-      },
+      where: toTagWorksWhere(props),
     },
   })
   return resp.data.tagWorks
@@ -192,7 +205,7 @@ export const toTagHighlights = (
   models: collectModels([...works, ...weeklyWorks]),
 })
 
-const tagPageWorksQuery = graphql(
+export const tagPageWorksQuery = graphql(
   `query TagPageWorks($offset: Int!, $limit: Int!, $where: WorksWhereInput) {
     tagWorks(offset: $offset, limit: $limit, where: $where) {
       ...PhotoAlbumWork

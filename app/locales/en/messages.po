@@ -3333,6 +3333,7 @@ msgstr "Pass ends"
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -7510,7 +7511,6 @@ msgstr "Models reproducing real people cannot be uploaded."
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -10179,6 +10179,7 @@ msgstr "Please do not use overly explicit words in titles, descriptions, or tags
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -11295,6 +11296,10 @@ msgstr "Direction (from camera)"
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
 msgstr "Exchange pts and shards have no expiration date. We will notify you of their handling at least 30 days before ending the gacha or changing the lineup."
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグからR18 AIイラストを探す"
+msgstr "Find R18 AI illustrations by tag"
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
 msgid "受付上限に達しています"
@@ -12174,6 +12179,10 @@ msgstr "Profile Image"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 msgstr "You get free coins every day at midnight Japan time (JST) and spend them as you generate. They don't roll over, so use them the same day."
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
+msgstr "Log in to see only works by users you follow"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -17403,6 +17412,8 @@ msgstr "New URL: "
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "イラスト"
 msgstr "Illustration"
@@ -19283,8 +19294,8 @@ msgid "上の側"
 msgstr "On top"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
-msgid "R18 のタグ"
-msgstr "R18 tags"
+#~ msgid "R18 のタグ"
+#~ msgstr "R18 tags"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "納品されたら中身を確かめて受け取ります。納品から 7 日たつと自動で完了になります。完了のときに 10% の手数料を引いた分がクリエイターに届きます。"
@@ -20986,6 +20997,10 @@ msgstr "Failed to retrieve user information"
 msgid "このメッセージの送信を取り消しますか？相手の画面からも消えます"
 msgstr "Unsend this message? It will also disappear for the other person."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "すべてのユーザーの作品を見る"
+msgstr "See works by all users"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
 #~ msgstr "Use without crediting the author"
@@ -22399,6 +22414,7 @@ msgstr "“3D” here means works posted with the “Real” taste: mainly photo
 #: app/components/popular-works/popular-works-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
@@ -31942,6 +31958,11 @@ msgstr "Open this pose in the studio: {name}"
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま使えます。"
 msgstr "Yes. After logging in you get 100 free coins every day, enough for 10 images a day (1 per run). No app is needed; it works in mobile and desktop browsers."
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザー"
+msgstr "Users you follow"
+
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
 msgstr "4th Anniversary Eve"
@@ -34395,6 +34416,10 @@ msgstr "4 formats: VRM, glTF, FBX and Blender"
 msgid "削除に失敗しました。"
 msgstr "Couldn't delete."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ユーザー・プロンプト"
+msgstr "Users & prompts"
+
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "Read tips on making AI art, behind-the-scenes stories, and hands-on impressions."
@@ -36688,6 +36713,11 @@ msgstr "500 premium coins shows your work first in Recommended works on the home
 msgid "さっそく生成する"
 msgstr "Start generating"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "絵柄"
+msgstr "Art style"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
 msgstr "Thank you"
@@ -37645,6 +37675,10 @@ msgstr "Popular works"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18の作品は18歳以上の方のみご覧いただけます。あなたは18歳以上ですか？"
 msgstr "R18 works are only for people aged 18 or older. Are you 18 or older?"
+
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
+msgstr "Opening a tag shows works filtered by the selected art style and users you follow"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -39613,6 +39647,8 @@ msgstr "Missing checkout session ID for premium coin confirmation"
 msgid "広告が多い"
 msgstr "Too many ads"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgctxt "SemiReal"
 msgid "セミリアル"
@@ -39942,6 +39978,8 @@ msgstr "Exhibition: 4th Floor Gallery, Tokai City Arts Theatre (137 Ota Town, To
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "Real"
@@ -41975,6 +42013,7 @@ msgstr "The work remains public. No changes are needed"
 msgid "よくある質問"
 msgstr "FAQ"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "年齢区分の切り替え"
 msgstr "Switch content rating"
@@ -43740,6 +43779,10 @@ msgstr "Cancel"
 #: app/components/book-reader/book-reader.tsx
 msgid "{pageNumber}ページ"
 msgstr "{pageNumber}"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
+msgstr "Users you follow haven't posted works with this tag yet"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

@@ -3326,6 +3326,7 @@ msgstr "Пропуск действует до"
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -7503,7 +7504,6 @@ msgstr "Нельзя загружать модели, воссоздающие �
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -10172,6 +10172,7 @@ msgstr "Пожалуйста, не используйте слишком отк�
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -11288,6 +11289,10 @@ msgstr "Направление (от камеры)"
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
 msgstr "Очки обмена и осколки не имеют срока действия. Если гача будет завершена или ассортимент изменится, мы сообщим, что будет с ними, не менее чем за 30 дней."
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグからR18 AIイラストを探す"
+msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
 msgid "受付上限に達しています"
@@ -12167,6 +12172,10 @@ msgstr "Изображение профиля"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 msgstr "Бесплатные монеты начисляются каждый день в полночь по японскому времени (JST) и тратятся на генерацию. Они не переносятся на следующий день, так что используйте их в тот же день."
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -17396,6 +17405,8 @@ msgstr "Новый URL:"
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "イラスト"
 msgstr "Иллюстрация"
@@ -19276,8 +19287,8 @@ msgid "上の側"
 msgstr "Сверху"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
-msgid "R18 のタグ"
-msgstr "Теги R18"
+#~ msgid "R18 のタグ"
+#~ msgstr "Теги R18"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "納品されたら中身を確かめて受け取ります。納品から 7 日たつと自動で完了になります。完了のときに 10% の手数料を引いた分がクリエイターに届きます。"
@@ -20979,6 +20990,10 @@ msgstr "Не удалось получить информацию о польз�
 msgid "このメッセージの送信を取り消しますか？相手の画面からも消えます"
 msgstr "Отменить отправку этого сообщения? Оно также исчезнет и у собеседника."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "すべてのユーザーの作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
 #~ msgstr "Использовать без указания автора"
@@ -22391,6 +22406,7 @@ msgstr "«3D» здесь — это работы со стилем «Реали
 #: app/components/popular-works/popular-works-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
@@ -31934,6 +31950,11 @@ msgstr "Открыть позу в студии: {name}"
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま使えます。"
 msgstr "Да. После входа вы каждый день получаете 100 бесплатных монет — этого хватает на 10 изображений в день (по 1 за запуск). Приложение не нужно: всё работает в мобильном и десктопном браузере."
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザー"
+msgstr ""
+
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
 msgstr "Канун 4-й годовщины"
@@ -34387,6 +34408,10 @@ msgstr "4 формата: VRM, glTF, FBX и Blender"
 msgid "削除に失敗しました。"
 msgstr "Не удалось удалить."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ユーザー・プロンプト"
+msgstr ""
+
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "Читайте советы по созданию ИИ-иллюстраций, истории создания и впечатления от использования."
@@ -36680,6 +36705,11 @@ msgstr "За 500 премиум-монет ваша работа 7 дней по
 msgid "さっそく生成する"
 msgstr "Начать генерацию"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "絵柄"
+msgstr ""
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
 msgstr "Спасибо"
@@ -37637,6 +37667,10 @@ msgstr "Популярные работы"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18の作品は18歳以上の方のみご覧いただけます。あなたは18歳以上ですか？"
 msgstr "Работы R18 предназначены только для лиц старше 18 лет. Вам уже исполнилось 18 лет?"
+
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
+msgstr ""
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -39605,6 +39639,8 @@ msgstr "Идентификатор сессии, необходимый для �
 msgid "広告が多い"
 msgstr "Слишком много рекламы"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgctxt "SemiReal"
 msgid "セミリアル"
@@ -39934,6 +39970,8 @@ msgstr "Выставка: Галерея на 4-м этаже театра ис�
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "Реализм"
@@ -41967,6 +42005,7 @@ msgstr "Работа остается публичной. Изменения н�
 msgid "よくある質問"
 msgstr "Частые вопросы"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "年齢区分の切り替え"
 msgstr "Переключение возрастной категории"
@@ -43732,6 +43771,10 @@ msgstr "Отмена"
 #: app/components/book-reader/book-reader.tsx
 msgid "{pageNumber}ページ"
 msgstr "Страница {pageNumber}"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
+msgstr ""
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

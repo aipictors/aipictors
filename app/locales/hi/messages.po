@@ -3326,6 +3326,7 @@ msgstr "पास खत्म होने की तारीख"
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -7503,7 +7504,6 @@ msgstr "असली लोगों को रीप्रोड्यूस �
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -10172,6 +10172,7 @@ msgstr "कृपया शीर्षक, विवरण या टैग म
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -11288,6 +11289,10 @@ msgstr "दिशा (कैमरा से)"
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
 msgstr "एक्सचेंज pt और शार्ड्स की कोई समाप्ति तिथि नहीं है। गाचा समाप्त होने या लाइनअप बदलने से कम से कम 30 दिन पहले हम आपको उनके प्रबंधन के बारे में सूचित करेंगे।"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグからR18 AIイラストを探す"
+msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
 msgid "受付上限に達しています"
@@ -12167,6 +12172,10 @@ msgstr "प्रोफ़ाइल इमेज"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 msgstr "आपको हर दिन जापान समय (JST) आधी रात को फ़्री कॉइन मिलते हैं और जनरेट करने पर ये खर्च होते हैं। ये अगले दिन नहीं जुड़ते, इसलिए उसी दिन इस्तेमाल करें।"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -17396,6 +17405,8 @@ msgstr "नया URL:"
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "イラスト"
 msgstr "इलस्ट्रेशन"
@@ -19276,8 +19287,8 @@ msgid "上の側"
 msgstr "ऊपर वाला पक्ष"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
-msgid "R18 のタグ"
-msgstr "R18 टैग"
+#~ msgid "R18 のタグ"
+#~ msgstr "R18 टैग"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "納品されたら中身を確かめて受け取ります。納品から 7 日たつと自動で完了になります。完了のときに 10% の手数料を引いた分がクリエイターに届きます。"
@@ -20979,6 +20990,10 @@ msgstr "यूज़र जानकारी प्राप्त करने
 msgid "このメッセージの送信を取り消しますか？相手の画面からも消えます"
 msgstr "क्या यह मैसेज अनसेंड करें? यह दूसरे व्यक्ति के लिए भी गायब हो जाएगा।"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "すべてのユーザーの作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
 #~ msgstr "ऑथर को क्रेडिट दिए बिना इस्तेमाल करें"
@@ -22391,6 +22406,7 @@ msgstr "यहाँ “3D” का मतलब है “रियल” श�
 #: app/components/popular-works/popular-works-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
@@ -31934,6 +31950,11 @@ msgstr "इस पोज़ को स्टूडियो में खोल�
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま使えます。"
 msgstr "हाँ। लॉग इन करने के बाद आपको रोज़ 100 फ़्री कॉइन मिलते हैं, जो दिन में 10 इमेज (हर बार 1) के लिए काफ़ी हैं। कोई ऐप ज़रूरी नहीं; यह मोबाइल और डेस्कटॉप ब्राउज़र में चलता है।"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザー"
+msgstr ""
+
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
 msgstr "चौथी सालगिरह की पूर्व संध्या"
@@ -34387,6 +34408,10 @@ msgstr "4 फ़ॉर्मेट: VRM, glTF, FBX और Blender"
 msgid "削除に失敗しました。"
 msgstr "डिलीट नहीं किया जा सका।"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ユーザー・プロンプト"
+msgstr ""
+
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "AI आर्ट बनाने के टिप्स, पर्दे के पीछे की कहानियाँ और इस्तेमाल के अनुभव पढ़ें।"
@@ -36680,6 +36705,11 @@ msgstr "500 प्रीमियम कॉइन से आपकी कृत�
 msgid "さっそく生成する"
 msgstr "जनरेट करना शुरू करें"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "絵柄"
+msgstr ""
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
 msgstr "धन्यवाद"
@@ -37637,6 +37667,10 @@ msgstr "लोकप्रिय कृतियाँ"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18の作品は18歳以上の方のみご覧いただけます。あなたは18歳以上ですか？"
 msgstr "R18 कृतियाँ सिर्फ़ 18 साल या उससे ज़्यादा उम्र के लोगों के लिए हैं। क्या आपकी उम्र 18 साल या उससे ज़्यादा है?"
+
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
+msgstr ""
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -39605,6 +39639,8 @@ msgstr "प्रीमियम कॉइन कन्फ़र्मेशन 
 msgid "広告が多い"
 msgstr "बहुत अधिक विज्ञापन"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgctxt "SemiReal"
 msgid "セミリアル"
@@ -39934,6 +39970,8 @@ msgstr "प्रदर्शनी: चौथी मंज़िल गैल�
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "रियल"
@@ -41967,6 +42005,7 @@ msgstr "कृति पब्लिक ही रहेगी। कोई ब�
 msgid "よくある質問"
 msgstr "FAQ"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "年齢区分の切り替え"
 msgstr "कंटेंट रेटिंग बदलें"
@@ -43732,6 +43771,10 @@ msgstr "रद्द करें"
 #: app/components/book-reader/book-reader.tsx
 msgid "{pageNumber}ページ"
 msgstr "{pageNumber}"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
+msgstr ""
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

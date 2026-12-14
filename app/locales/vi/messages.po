@@ -3326,6 +3326,7 @@ msgstr "Hạn của vé"
 #: app/routes/($lang)._main.releases._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -7504,7 +7505,6 @@ msgstr "Không thể tải lên mô hình tái tạo người thật."
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-update-contents.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -10173,6 +10173,7 @@ msgstr "Vui lòng không sử dụng từ ngữ quá thô tục trong tiêu đ�
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -11289,6 +11290,10 @@ msgstr "Hướng (nhìn từ camera)"
 msgid "交換 pt とかけらに有効期限はありません。ガチャを終える・ラインナップを入れ替えるときは、扱いを 30 日以上前にお知らせします。"
 msgstr "Điểm đổi và mảnh vỡ không có ngày hết hạn. Chúng tôi sẽ thông báo cho bạn về cách xử lý ít nhất 30 ngày trước khi kết thúc gacha hoặc thay đổi danh sách."
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグからR18 AIイラストを探す"
+msgstr ""
+
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
 msgid "受付上限に達しています"
@@ -12168,6 +12173,10 @@ msgstr "Ảnh hồ sơ"
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "毎日0時（日本時間）にフリーコインが届き、生成するとその分だけ使われます。使い切れなかったフリーコインはその日のうちに失効します。"
 msgstr "Xu miễn phí được phát lúc 0 giờ mỗi ngày (giờ Nhật Bản) và sẽ bị trừ khi bạn tạo ảnh. Xu miễn phí chưa dùng hết sẽ hết hạn ngay trong ngày."
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -17397,6 +17406,8 @@ msgstr "URL mới:"
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "イラスト"
 msgstr "Minh họa"
@@ -19278,8 +19289,8 @@ msgid "上の側"
 msgstr "Người bên trên"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
-msgid "R18 のタグ"
-msgstr "Thẻ R18"
+#~ msgid "R18 のタグ"
+#~ msgstr "Thẻ R18"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "納品されたら中身を確かめて受け取ります。納品から 7 日たつと自動で完了になります。完了のときに 10% の手数料を引いた分がクリエイターに届きます。"
@@ -20981,6 +20992,10 @@ msgstr "Lấy thông tin người dùng thất bại"
 msgid "このメッセージの送信を取り消しますか？相手の画面からも消えます"
 msgstr "Thu hồi tin nhắn này? Tin nhắn cũng sẽ biến mất trên màn hình của người kia"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "すべてのユーザーの作品を見る"
+msgstr ""
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
 #~ msgstr "Dùng không cần ghi tên tác giả"
@@ -22393,6 +22408,7 @@ msgstr "Mục 3D trên trang này gồm các tác phẩm đã chọn phong cách
 #: app/components/popular-works/popular-works-page.tsx
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
@@ -31936,6 +31952,11 @@ msgstr "Mở dáng này trong Studio: {name}"
 msgid "はい。ログインすると毎日100フリーコインが届き、1日10枚まで無料で生成できます（1回1枚）。アプリのインストールは不要で、スマホ・PCのブラウザからそのまま使えます。"
 msgstr "Có. Khi đăng nhập, bạn sẽ nhận được 100 xu miễn phí mỗi ngày, đủ để tạo 10 hình ảnh miễn phí (1 lần 1 ảnh). Không cần cài đặt ứng dụng, có thể dùng trực tiếp trên trình duyệt web của điện thoại và PC."
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザー"
+msgstr ""
+
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
 msgstr "Đêm trước kỷ niệm 4 năm"
@@ -34389,6 +34410,10 @@ msgstr "4 định dạng: VRM, glTF, FBX và Blender"
 msgid "削除に失敗しました。"
 msgstr "Không thể xóa."
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ユーザー・プロンプト"
+msgstr ""
+
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
 msgstr "Đọc các mẹo tạo ảnh AI, câu chuyện hậu trường và cảm nhận khi sử dụng."
@@ -36682,6 +36707,11 @@ msgstr "Sử dụng 500 xu premium để đưa tác phẩm lên đầu mục “
 msgid "さっそく生成する"
 msgstr "Bắt đầu tạo"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "絵柄"
+msgstr ""
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
 msgstr "Cảm ơn"
@@ -37639,6 +37669,10 @@ msgstr "Tác phẩm phổ biến"
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
 msgid "R18の作品は18歳以上の方のみご覧いただけます。あなたは18歳以上ですか？"
 msgstr "Tác phẩm R18 chỉ dành cho người từ 18 tuổi trở lên. Bạn đã đủ 18 tuổi chưa?"
+
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
+msgstr ""
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -39607,6 +39641,8 @@ msgstr "Không tìm thấy ID phiên để xác nhận thông tin mua hàng"
 msgid "広告が多い"
 msgstr "Quá nhiều quảng cáo"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgctxt "SemiReal"
 msgid "セミリアル"
@@ -39936,6 +39972,8 @@ msgstr "Triển lãm: Phòng trưng bày tầng 4, Nhà hát nghệ thuật Toka
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "Đời thực"
@@ -41969,6 +42007,7 @@ msgstr "Tác phẩm vẫn đang được công khai. Không cần phải sửa"
 msgid "よくある質問"
 msgstr "Câu hỏi thường gặp"
 
+#: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "年齢区分の切り替え"
 msgstr "Chuyển đổi phân loại độ tuổi"
@@ -43734,6 +43773,10 @@ msgstr "Hủy"
 #: app/components/book-reader/book-reader.tsx
 msgid "{pageNumber}ページ"
 msgstr "Trang {pageNumber}"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
+msgstr ""
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

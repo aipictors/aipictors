@@ -33,6 +33,9 @@ export type TagPagePeriod = "week" | "month"
 /** 作品の種類（null はすべて）。WORK は画像（動画も画像の投稿なので含む） */
 export type TagPageWorkType = "WORK" | "VIDEO" | "NOVEL"
 
+/** 絵柄（null はすべて）。投稿時に選んだテイスト */
+export type TagPageStyle = "ILLUSTRATION" | "SEMI_REAL" | "REAL"
+
 export type TagPageQuery = {
   page: number
   orderBy: TagPageOrderBy
@@ -41,6 +44,9 @@ export type TagPageQuery = {
   hasPrompt: boolean
   period: TagPagePeriod | null
   workType: TagPageWorkType | null
+  style: TagPageStyle | null
+  /** フォロー中のユーザーの作品だけ（ログインしている人ごとに違うので、一覧はブラウザで読む） */
+  isFollowing: boolean
 }
 
 export const TAG_PAGE_PERIOD_DAYS: Record<TagPagePeriod, number> = {
@@ -49,6 +55,12 @@ export const TAG_PAGE_PERIOD_DAYS: Record<TagPagePeriod, number> = {
 }
 
 const TAG_PAGE_WORK_TYPES: TagPageWorkType[] = ["WORK", "VIDEO", "NOVEL"]
+
+export const TAG_PAGE_STYLES: TagPageStyle[] = [
+  "ILLUSTRATION",
+  "SEMI_REAL",
+  "REAL",
+]
 
 const TAG_PAGE_ORDERS: TagPageOrderBy[] = [
   "LIKES_COUNT",
@@ -75,6 +87,7 @@ export function parseTagPageQuery(searchParams: URLSearchParams): TagPageQuery {
   const rating = searchParams.get("rating")
   const period = searchParams.get("period")
   const workType = searchParams.get("type")
+  const style = searchParams.get("style")
   return {
     page,
     orderBy: isOrderBy(orderByValue) ? orderByValue : "LIKES_COUNT",
@@ -88,15 +101,22 @@ export function parseTagPageQuery(searchParams: URLSearchParams): TagPageQuery {
     workType: (TAG_PAGE_WORK_TYPES as (string | null)[]).includes(workType)
       ? (workType as TagPageWorkType)
       : null,
+    style: (TAG_PAGE_STYLES as (string | null)[]).includes(style)
+      ? (style as TagPageStyle)
+      : null,
+    isFollowing: searchParams.get("following") === "1",
   }
 }
 
 /**
- * 期間・種類で絞った一覧か。件数を数えると重い（タグの全作品を読む）ので、絞った一覧は件数を出さず、
+ * 期間・種類・絵柄・フォロー中で絞った一覧か。件数を数えると重い（タグの全作品を読む）ので、絞った一覧は件数を出さず、
  * 番号のページ送りの代わりに「もっと見る」だけにする
  */
 export const isTagPageNarrowed = (query: TagPageQuery) =>
-  query.period !== null || query.workType !== null
+  query.period !== null ||
+  query.workType !== null ||
+  query.style !== null ||
+  query.isFollowing
 
 /**
  * 期間の始まりの日（日本時間の日付 YYYY-MM-DD）。
@@ -143,6 +163,8 @@ export function toTagPageSearch(query: Partial<TagPageQuery>): string {
   if (query.hasPrompt) params.set("prompt", "1")
   if (query.period) params.set("period", query.period)
   if (query.workType) params.set("type", query.workType)
+  if (query.style) params.set("style", query.style)
+  if (query.isFollowing) params.set("following", "1")
   if (query.page && query.page > 0) params.set("page", String(query.page))
   const search = params.toString()
   return search ? `?${search}` : ""

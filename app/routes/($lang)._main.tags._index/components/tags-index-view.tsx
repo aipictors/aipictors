@@ -1,11 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { useLocation } from "@remix-run/react"
+import { useLocation, useSearchParams } from "@remix-run/react"
 import {
   ChevronDownIcon,
   HashIcon,
   SearchIcon,
   SparklesIcon,
   TrendingUpIcon,
+  UsersIcon,
 } from "lucide-react"
 import { type FormEvent, useState } from "react"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
@@ -14,7 +15,14 @@ import { Input } from "~/components/ui/input"
 import { config } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link, useNavigate } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
 import type { FanWorkTagGroup } from "~/routes/($lang)._main.tags._index/fan-work-tags.server"
+import {
+  parseTagPageQuery,
+  type TagPageStyle,
+  toTagPageSearch,
+} from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import { ALL_AGES_SWITCH_LINK_ATTRIBUTE } from "~/utils/content-mode"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 
 type TagName = { name: string; enName: string | null }
@@ -74,6 +82,31 @@ export function TagsIndexView(props: Props) {
   const location = useLocation()
   const locale = getPathLocale(location.pathname)
   const [text, setText] = useState("")
+  const [searchParams, setSearchParams] = useSearchParams()
+
+  // 絵柄・フォロー中はタグページの絞り込みと同じ URL（?style= / ?following=1）。選ぶと各タグのリンクに付けて開く
+  // （一覧のタグやサムネイルはキャッシュしたものなので変えない）
+  const { style, isFollowing } = parseTagPageQuery(searchParams)
+  const filterSearch = toTagPageSearch({ style, isFollowing })
+  const setFilter = (patch: {
+    style?: TagPageStyle | null
+    isFollowing?: boolean
+  }) => {
+    const next = { style, isFollowing, ...patch }
+    setSearchParams(new URLSearchParams(toTagPageSearch(next)), {
+      replace: true,
+      preventScrollReset: true,
+    })
+  }
+  const styleItems: { value: TagPageStyle | null; label: string }[] = [
+    { value: null, label: tl`すべて` },
+    { value: "ILLUSTRATION", label: tl`イラスト` },
+    {
+      value: "SEMI_REAL",
+      label: tl({ message: "セミリアル", context: "SemiReal" }),
+    },
+    { value: "REAL", label: tl`リアル` },
+  ]
 
   // 英語の画面ではタグを英語名で出す。全年齢の一覧は英語名のないタグを出さない（R18 は訳さないので日本語のまま）
   const withLabel = <T extends TagName>(tags: T[]) =>
@@ -87,7 +120,7 @@ export function TagsIndexView(props: Props) {
   const commonTags = withLabel(props.commonTags)
 
   const tagPath = (name: string) =>
-    `${props.isSensitive ? "/r" : ""}/tags/${encodeURIComponent(name)}`
+    `${props.isSensitive ? "/r" : ""}/tags/${encodeURIComponent(name)}${filterSearch}`
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -133,7 +166,9 @@ export function TagsIndexView(props: Props) {
             {tl`タグ`}
           </p>
           <h1 className="font-bold text-2xl tracking-tight md:text-3xl">
-            {props.isSensitive ? tl`R18 のタグ` : tl`タグからAIイラストを探す`}
+            {props.isSensitive
+              ? tl`タグからR18 AIイラストを探す`
+              : tl`タグからAIイラストを探す`}
           </h1>
           <p className="text-muted-foreground text-sm leading-relaxed">
             {tl`作品に付けられたタグから、好きなジャンル・キャラクター・雰囲気のAIイラストを探せます。タグ名を入れるとそのタグの作品一覧を開きます。`}
@@ -154,6 +189,81 @@ export function TagsIndexView(props: Props) {
               {tl`開く`}
             </Button>
           </form>
+          {/* 全年齢 / R18・絵柄・フォロー中（タグページの切り替え・絞り込みと同じ見た目） */}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <nav
+              aria-label={tl`年齢区分の切り替え`}
+              className="inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5"
+            >
+              <Link
+                to={`/tags${filterSearch}`}
+                aria-current={props.isSensitive ? undefined : "page"}
+                {...{ [ALL_AGES_SWITCH_LINK_ATTRIBUTE]: "" }}
+                className={cn(
+                  "flex h-8 items-center rounded-full px-3.5 font-bold text-xs transition-colors",
+                  props.isSensitive
+                    ? "text-muted-foreground hover:text-foreground"
+                    : "bg-background text-foreground shadow-sm",
+                )}
+              >
+                {tl`全年齢`}
+              </Link>
+              <Link
+                to={`/r/tags${filterSearch}`}
+                aria-current={props.isSensitive ? "page" : undefined}
+                rel="nofollow"
+                className={cn(
+                  "flex h-8 items-center rounded-full px-3.5 font-bold text-xs transition-colors",
+                  props.isSensitive
+                    ? "bg-rose-600 text-white shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                R18
+              </Link>
+            </nav>
+            <fieldset className="inline-flex shrink-0 rounded-full border bg-muted/40 p-0.5">
+              <legend className="sr-only">{tl`絵柄`}</legend>
+              {styleItems.map((item) => {
+                const isActive = style === item.value
+                return (
+                  <button
+                    key={item.value ?? "all"}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setFilter({ style: item.value })}
+                    className={cn(
+                      "flex h-8 items-center whitespace-nowrap rounded-full px-2.5 font-medium text-xs transition-colors sm:px-3",
+                      isActive
+                        ? "bg-background text-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                )
+              })}
+            </fieldset>
+            <button
+              type="button"
+              aria-pressed={isFollowing}
+              onClick={() => setFilter({ isFollowing: !isFollowing })}
+              className={cn(
+                "inline-flex h-9 items-center gap-1 whitespace-nowrap rounded-full border px-3 font-medium text-xs transition-colors",
+                isFollowing
+                  ? "border-foreground bg-foreground text-background"
+                  : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+              )}
+            >
+              <UsersIcon className="size-3.5" />
+              {tl`フォロー中のユーザー`}
+            </button>
+          </div>
+          {(style !== null || isFollowing) && (
+            <p className="text-muted-foreground text-xs">
+              {tl`タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します`}
+            </p>
+          )}
           <p className="text-muted-foreground text-xs">
             <Trans>
               タイトルや説明からも探したいときは

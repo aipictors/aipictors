@@ -98,3 +98,29 @@ describe("期間・種類の絞り込み", () => {
     expect(toPeriodStartDate("month", now)).toBe("2026-11-10")
   })
 })
+
+describe("絵柄・フォロー中の絞り込み", () => {
+  test("style・following を読み、知らない値はすべてにする", () => {
+    expect(parse("style=SEMI_REAL&following=1")).toMatchObject({
+      style: "SEMI_REAL",
+      isFollowing: true,
+    })
+    expect(parse("style=ANIME&following=yes")).toMatchObject({
+      style: null,
+      isFollowing: false,
+    })
+  })
+
+  test("絞った一覧は既定の表示ではなく、件数の代わりに「もっと見る」にする", () => {
+    expect(isTagPageNarrowed(parse("style=REAL"))).toBe(true)
+    expect(isTagPageNarrowed(parse("following=1"))).toBe(true)
+    expect(isTagPageDefaultView(parse("style=ILLUSTRATION"))).toBe(false)
+  })
+
+  test("URL に出し、すべては省く", () => {
+    expect(toTagPageSearch({ style: "REAL", isFollowing: true })).toBe(
+      "?style=REAL&following=1",
+    )
+    expect(toTagPageSearch({ style: null, isFollowing: false })).toBe("")
+  })
+})

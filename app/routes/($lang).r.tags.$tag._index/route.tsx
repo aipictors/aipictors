@@ -57,7 +57,8 @@ export async function loader(props: LoaderFunctionArgs) {
     [
       fetchTagWorks({
         tagName: decodedTag,
-        page: query.page,
+        // フォロー中の一覧はログインしている人ごとに違うのでブラウザで読む。ここでは関連タグ・ユーザーのために 1 ページ目だけ読む
+        page: query.isFollowing ? 0 : query.page,
         orderBy: query.orderBy,
         sort: query.sort,
         ratings,
@@ -65,6 +66,7 @@ export async function loader(props: LoaderFunctionArgs) {
         isSensitive: true,
         period: query.period,
         workType: query.workType,
+        style: query.style,
       }),
       fetchTagWorksCount(decodedTag, ratings),
       query.page === 0 && !isTagPageNarrowed(query)
@@ -81,7 +83,7 @@ export async function loader(props: LoaderFunctionArgs) {
 
   return {
     tag: decodedTag,
-    works: toListWorks(works),
+    works: query.isFollowing ? [] : toListWorks(works),
     worksCount,
     allAgesWorksCount,
     r18WorksCount: worksCount,
