@@ -6519,7 +6519,7 @@ msgstr "แพ็กเกจไหนที่เหมาะกับการ
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}は運営により削除されました。理由: {reason}"
-msgstr ""
+msgstr "แพ็กเกจ {title} ถูกลบโดยผู้ดูแลระบบ เหตุผล: {reason}"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
@@ -49185,7 +49185,7 @@ msgstr "สัปดาห์นี้ยังไม่มีข้อมูล
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
-msgstr ""
+msgstr "ยกเลิกการลบแพ็กเกจ {title} แล้ว"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"

@@ -6519,7 +6519,7 @@ msgstr "Paket mana yang cocok dengan penggunaan Aipictors Anda?"
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}は運営により削除されました。理由: {reason}"
-msgstr ""
+msgstr "Paket {title} telah dihapus oleh pengelola. Alasan: {reason}"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
@@ -49184,7 +49184,7 @@ msgstr "Belum ada data untuk minggu ini."
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
-msgstr ""
+msgstr "Penghapusan paket {title} telah dibatalkan"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"

@@ -6519,7 +6519,7 @@ msgstr "आप Aipictors का जैसे इस्तेमाल करत�
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}は運営により削除されました。理由: {reason}"
-msgstr ""
+msgstr "आपका प्लान {title} एडमिन द्वारा हटा दिया गया है। कारण: {reason}"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
@@ -49182,7 +49182,7 @@ msgstr "इस हफ़्ते का अभी कोई डेटा नह
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
-msgstr ""
+msgstr "प्लान {title} को हटाने का निर्णय वापस ले लिया गया है"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"

@@ -6519,7 +6519,7 @@ msgstr "哪个方案适合你的使用方式？"
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}は運営により削除されました。理由: {reason}"
-msgstr ""
+msgstr "方案{title}已被管理员删除。原因：{reason}"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
@@ -49183,7 +49183,7 @@ msgstr "本周还没有数据。"
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
-msgstr ""
+msgstr "方案{title}的删除操作已被撤销"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"

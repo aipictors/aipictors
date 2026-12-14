@@ -6519,7 +6519,7 @@ msgstr "Какой тариф подходит именно вам?"
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}は運営により削除されました。理由: {reason}"
-msgstr ""
+msgstr "Ваш тариф {title} был удален администрацией. Причина: {reason}"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
@@ -49182,7 +49182,7 @@ msgstr "За эту неделю пока нет данных."
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
-msgstr ""
+msgstr "Удаление тарифа {title} было отменено"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"
@@ -51903,7 +51903,7 @@ msgstr "Товары"
 #. placeholder {0}: p.salesCount
 #: app/components/market/market-dashboard-products.tsx
 msgid "{0} 件売れた"
-msgstr ""
+msgstr "Продано: {0}"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "夜の森の魔女"

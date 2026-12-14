@@ -6519,7 +6519,7 @@ msgstr "Quale piano si adatta al tuo modo di usare Aipictors?"
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}は運営により削除されました。理由: {reason}"
-msgstr ""
+msgstr "Il piano {title} è stato rimosso dall'amministrazione. Motivo: {reason}"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
@@ -49185,7 +49185,7 @@ msgstr "Ancora nessun dato per questa settimana."
 
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
-msgstr ""
+msgstr "La rimozione del piano {title} è stata annullata"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"
