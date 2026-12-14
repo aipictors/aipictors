@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRight } from "lucide-react"
+import { useEffect } from "react"
 import { Button } from "~/components/ui/button"
 import { logEvent } from "~/utils/event-log"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -19,6 +20,11 @@ type Props = {
  */
 export function ViewerNextWorkCard(props: Props) {
   const { t } = useLingui()
+  // カードが出た回数（押された回数 viewer_next_work との比で、ボタンの使われ方を見る）
+  useEffect(() => {
+    const id = Number(props.workId)
+    if (Number.isFinite(id)) logEvent("viewer_end_card_view", { work: id })
+  }, [props.workId])
   return (
     <div className="space-y-3">
       <p className="text-center font-bold text-sm">{t`最後の画像です`}</p>

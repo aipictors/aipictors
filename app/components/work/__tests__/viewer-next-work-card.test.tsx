@@ -49,7 +49,10 @@ test("最後の画像までは出ず、最後の画像の次の操作で出る�
   fireEvent.click(nextImage)
   expect(screen.getByText("次の作品へ")).toBeTruthy()
   expect(onNext).not.toHaveBeenCalled()
-  expect(peekEventLogQueueForTest()).toEqual([])
+  // 出ただけでは viewer_next_work は記録しない
+  expect(peekEventLogQueueForTest().map((item) => item.e)).toEqual([
+    "viewer_end_card_view",
+  ])
 })
 
 test("押したときだけ次の作品へ進み、viewer_next_work を作品 ID つきで記録する", () => {
@@ -61,8 +64,13 @@ test("押したときだけ次の作品へ進み、viewer_next_work を作品 ID
   fireEvent.click(screen.getByRole("button", { name: /次の作品へ/ }))
   expect(onNext).toHaveBeenCalledTimes(1)
   const queue = peekEventLogQueueForTest()
-  expect(queue.map((item) => item.e)).toEqual(["viewer_next_work"])
+  // カードが出たとき viewer_end_card_view、押したとき viewer_next_work
+  expect(queue.map((item) => item.e)).toEqual([
+    "viewer_end_card_view",
+    "viewer_next_work",
+  ])
   expect(queue[0]?.x).toBe('{"work":123}')
+  expect(queue[1]?.x).toBe('{"work":123}')
 })
 
 test("次の作品のサムネイルがあれば小さく添える", () => {
