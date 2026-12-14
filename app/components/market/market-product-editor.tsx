@@ -1,3 +1,4 @@
+import { MarketLoading } from "~/components/market/pictor-chan-walking"
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import {
@@ -216,9 +217,7 @@ export function MarketProductEditor(props: { productId: string | null }) {
   if (auth.isLoading || seller === undefined) {
     return (
       <MarketLayout>
-        <div className="flex justify-center py-20">
-          <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
-        </div>
+        <MarketLoading className="py-20" />
       </MarketLayout>
     )
   }

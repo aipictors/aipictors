@@ -1501,6 +1501,10 @@ msgstr "ट्रांसफॉर्म"
 msgid "テキスト"
 msgstr "टेक्स्ट"
 
+#: app/components/market/pictor-chan-walking.tsx
+msgid "歩いているぴくたーちゃん"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
 msgstr "व्यस्त समय जैसे कि शाम"
@@ -22867,6 +22871,10 @@ msgstr "प्रमोट की गई कृति के रूप में
 msgid "自分で描いた・作った画像など、学習に使う権利のある画像だけを使ってください"
 msgstr "केवल उन इमेज का उपयोग करें जिन्हें इस्तेमाल करने का आपके पास अधिकार है, जैसे कि आपके द्वारा बनाई गई या ड्रॉ की गई इमेज"
 
+#: app/components/market/market-product-card.tsx
+msgid "作品を探しています…"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "R18 AIイラスト 月間ランキング"
@@ -23279,6 +23287,7 @@ msgid "終了したイベント・企画"
 msgstr "पिछले इवेंट"
 
 #: app/components/album/albums-index-page.tsx
+#: app/components/market/pictor-chan-walking.tsx
 #: app/components/modal-image-cropper.tsx
 #: app/components/pictor-run/pictor-run-sticker-panel.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx

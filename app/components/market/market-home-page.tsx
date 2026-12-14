@@ -488,7 +488,7 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
                 }
               />
               {following === null ? (
-                <MarketProductGridSkeleton count={4} />
+                <MarketProductGridSkeleton count={4} mascot={false} />
               ) : followingProducts.length > 0 ? (
                 <MarketProductGrid
                   products={followingProducts}

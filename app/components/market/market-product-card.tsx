@@ -9,6 +9,7 @@ import {
   marketCategoryLabel,
 } from "~/lib/market/market-api"
 import { Skeleton } from "~/components/ui/skeleton"
+import { PictorChanWalking } from "~/components/market/pictor-chan-walking"
 import { cn } from "~/lib/utils"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 
@@ -337,17 +338,33 @@ export function MarketSectionHeading(props: {
 }
 
 /** 読み込み中の一覧（カードと同じ並び） */
-export function MarketProductGridSkeleton(props: { count?: number }) {
+export function MarketProductGridSkeleton(props: {
+  count?: number
+  /** 歩くぴくたーちゃんを上に出す（小さな枠では出さない） */
+  mascot?: boolean
+}) {
+  const { t } = useLingui()
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4">
-      {Array.from({ length: props.count ?? 10 }, (_, index) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠
-        <div key={index} className="space-y-2.5">
-          <Skeleton className="aspect-square w-full rounded-xl" />
-          <Skeleton className="h-3.5 w-4/5" />
-          <Skeleton className="h-3 w-2/5" />
+    <div className="space-y-3">
+      {props.mascot !== false && (
+        <div
+          role="status"
+          className="flex items-center justify-center gap-2 text-muted-foreground text-sm"
+        >
+          <PictorChanWalking size={72} />
+          {t`作品を探しています…`}
         </div>
-      ))}
+      )}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4">
+        {Array.from({ length: props.count ?? 10 }, (_, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠
+          <div key={index} className="space-y-2.5">
+            <Skeleton className="aspect-square w-full rounded-xl" />
+            <Skeleton className="h-3.5 w-4/5" />
+            <Skeleton className="h-3 w-2/5" />
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

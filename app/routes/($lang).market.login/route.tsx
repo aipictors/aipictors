@@ -3,8 +3,8 @@ import { useMutation } from "@apollo/client/index"
 import type { MetaFunction } from "@remix-run/cloudflare"
 import { useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
-import { Loader2Icon } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
+import { PictorChanWalking } from "~/components/market/pictor-chan-walking"
 import { AuthContext } from "~/contexts/auth-context"
 import { toMarketUrl } from "~/lib/market/market-host"
 import { buildLocalePath, getPathLocale } from "~/utils/locale-path"
@@ -77,7 +77,7 @@ export default function MarketLoginPage() {
         </>
       ) : (
         <>
-          <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
+          <PictorChanWalking size={160} />
           <p className="text-muted-foreground text-sm">
             {t`マーケットへ移動しています…`}
           </p>
