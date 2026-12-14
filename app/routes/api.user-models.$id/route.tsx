@@ -23,6 +23,8 @@ const editableKeys = [
   "isOriginal",
   "sourceUrl",
   "sourceCreator",
+  "isDownloadAllowed",
+  "downloadConsent",
 ] as const
 
 function isValidId(id: string | undefined): id is string {

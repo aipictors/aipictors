@@ -9,6 +9,7 @@ import {
   ChevronRightIcon,
   CopyIcon,
   CrownIcon,
+  DownloadIcon,
   ExternalLinkIcon,
   FlagIcon,
   HardDriveIcon,
@@ -69,6 +70,7 @@ import {
 } from "~/lib/user-models/license-notes"
 import type { UserModel } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
+import { UserModelDownloadSection } from "~/routes/($lang)._main.models.u.$id/components/user-model-download-section"
 import { UserModelWorksSection } from "~/routes/($lang)._main.models.u.$id/components/user-model-works-section"
 import { dedupeModelImages } from "~/utils/dedupe-model-images"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
@@ -589,6 +591,12 @@ export function UserModelDetail(props: Props) {
               />
               <UserModelRatingBadge rating={model.rating} />
               {model.isPrivate && <UserModelPrivateBadge />}
+              {model.isDownloadAllowed === true && (
+                <span className="inline-flex items-center gap-1 rounded-md bg-emerald-600 px-1.5 py-0.5 font-bold text-[10px] text-white leading-none">
+                  <DownloadIcon className="size-3" />
+                  {t`ダウンロード可`}
+                </span>
+              )}
               {pickup?.modelId === model.id && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2 py-0.5 font-semibold text-[11px] text-white">
                   <CrownIcon className="size-3" />
@@ -660,6 +668,8 @@ export function UserModelDetail(props: Props) {
               </Button>
             )}
           </div>
+
+          <UserModelDownloadSection model={model} isOwner={isOwner} />
 
           <dl className="divide-y rounded-2xl border text-sm">
             {triggerWords.length > 0 && (

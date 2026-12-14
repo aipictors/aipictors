@@ -17,6 +17,10 @@ import {
   UserModelAuthorshipFields,
   isAuthorshipComplete,
 } from "~/components/user-models/user-model-authorship-fields"
+import {
+  UserModelDownloadFields,
+  isDownloadConsentComplete,
+} from "~/components/user-models/user-model-download-fields"
 import { UserModelMetadataFields } from "~/components/user-models/user-model-metadata-fields"
 import { updateUserModel } from "~/lib/user-models/client"
 import type {
@@ -48,7 +52,21 @@ const toEditable = (model: UserModel): UserModelEditableFields => ({
     : null,
   sourceUrl: model.sourceEditable ? (model.sourceUrl ?? "") : null,
   sourceCreator: model.sourceEditable ? (model.sourceCreator ?? "") : null,
+  isDownloadAllowed: model.isDownloadAllowed === true,
+  downloadConsent: false,
 })
+
+/**
+ * ダウンロードを許可できるか。出典を編集できるモデルは、ここで選んでいる作者の申告で決まる
+ */
+const isDownloadEligible = (
+  model: UserModel,
+  value: UserModelEditableFields,
+) =>
+  model.sourceEditable
+    ? value.isOriginal === true ||
+      (model.downloadEligible === true && value.isOriginal !== false)
+    : model.downloadEligible === true
 
 /**
  * モデル情報の編集（作者のみ）
@@ -71,10 +89,18 @@ export function UserModelEditDialog(props: Props) {
       toast(t`元のモデルの URL と作者名を入力してください`)
       return
     }
+    const downloadEligible = isDownloadEligible(props.model, value)
+    const alreadyAllowed = props.model.isDownloadAllowed === true
+    if (!isDownloadConsentComplete(value, downloadEligible, alreadyAllowed)) {
+      toast(t`ダウンロードを許可するには、モデルの権利についての確認にチェックしてください`)
+      return
+    }
     setIsSaving(true)
     try {
       const updated = await updateUserModel(props.model.id, {
         ...value,
+        isDownloadAllowed:
+          downloadEligible && value.isDownloadAllowed === true,
         name: value.name.trim(),
         sourceUrl: value.isOriginal ? null : value.sourceUrl?.trim() || null,
         sourceCreator: value.isOriginal
@@ -120,6 +146,14 @@ export function UserModelEditDialog(props: Props) {
               />
             </div>
           )}
+          <div className="mb-6">
+            <UserModelDownloadFields
+              value={value}
+              onChange={(download) => setValue({ ...value, ...download })}
+              eligible={isDownloadEligible(props.model, value)}
+              alreadyAllowed={props.model.isDownloadAllowed === true}
+            />
+          </div>
           <UserModelMetadataFields
             kind={props.model.kind}
             value={value}

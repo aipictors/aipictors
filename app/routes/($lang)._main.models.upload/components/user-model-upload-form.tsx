@@ -23,6 +23,10 @@ import {
   isAuthorshipComplete,
   UserModelAuthorshipFields,
 } from "~/components/user-models/user-model-authorship-fields"
+import {
+  isDownloadConsentComplete,
+  UserModelDownloadFields,
+} from "~/components/user-models/user-model-download-fields"
 import { UserModelLimitCard } from "~/components/user-models/user-model-limit-card"
 import { UserModelLimitUpgradeDialog } from "~/components/user-models/user-model-limit-upgrade-dialog"
 import { UserModelMetadataFields } from "~/components/user-models/user-model-metadata-fields"
@@ -98,6 +102,8 @@ const emptyFields: UserModelEditableFields = {
   thumbnailUrl: null,
   sampleImageUrls: [],
   isOriginal: null,
+  isDownloadAllowed: false,
+  downloadConsent: false,
   sourceUrl: "",
   sourceCreator: "",
 }
@@ -307,6 +313,10 @@ export function UserModelUploadForm() {
       toast(t`作者を選んでください（他の人のモデルは元の URL と作者名も）`)
       return
     }
+    if (!isDownloadConsentComplete(fields, fields.isOriginal === true)) {
+      toast(t`ダウンロードを許可するには、モデルの権利についての確認にチェックしてください`)
+      return
+    }
     setLimitError(null)
 
     const sha256 = hash.sha256
@@ -316,6 +326,8 @@ export function UserModelUploadForm() {
       const started = await startUserModelUpload({
         ...fields,
         name: fields.name.trim(),
+        isDownloadAllowed:
+          fields.isOriginal === true && fields.isDownloadAllowed === true,
         sourceUrl: fields.isOriginal ? null : fields.sourceUrl?.trim() || null,
         sourceCreator: fields.isOriginal
           ? null
@@ -695,6 +707,15 @@ export function UserModelUploadForm() {
               onChange={(authorship) =>
                 setFields((current) => ({ ...current, ...authorship }))
               }
+            />
+          </div>
+          <div className="mb-6">
+            <UserModelDownloadFields
+              value={fields}
+              onChange={(download) =>
+                setFields((current) => ({ ...current, ...download }))
+              }
+              eligible={fields.isOriginal === true}
             />
           </div>
           <UserModelMetadataFields

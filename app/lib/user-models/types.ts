@@ -92,6 +92,23 @@ export type UserModel = {
    * 出典を登録者が直せるか（Civitai から自動で入れた出典は直せない）
    */
   sourceEditable?: boolean
+  /**
+   * アップロード時のファイル名（ダウンロードの表示用）
+   */
+  originalFilename?: string | null
+  /**
+   * 作者がダウンロードを許可しているか
+   */
+  isDownloadAllowed?: boolean
+  /**
+   * ダウンロードを許可できるモデルか（自分で作った・学習で作ったモデルだけ）
+   */
+  downloadEligible?: boolean
+  /**
+   * 許可できない理由（IMPORTED = 他サイトから取り込み / NOT_ORIGINAL = 自作の申告がない）
+   */
+  downloadIneligibleReason?: "IMPORTED" | "NOT_ORIGINAL" | "DUPLICATE_OF_IMPORT" | null
+  downloadCount?: number
 }
 
 export type UserModelRecommendedSettings = {
@@ -293,6 +310,14 @@ export type UserModelEditableFields = {
    */
   sourceUrl?: string | null
   sourceCreator?: string | null
+  /**
+   * ダウンロードを許可する（自分で作ったモデルだけ。downloadConsent が必要）
+   */
+  isDownloadAllowed?: boolean
+  /**
+   * 「自分が作成し、配布する権利を持つモデルです」への同意
+   */
+  downloadConsent?: boolean
 }
 
 export type StartUploadInput = UserModelEditableFields & {

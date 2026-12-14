@@ -15,6 +15,7 @@ const allowedParams = [
   "sort",
   "ratings",
   "userId",
+  "downloadable",
   "offset",
   "limit",
 ] as const

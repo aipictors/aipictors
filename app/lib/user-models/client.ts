@@ -264,6 +264,25 @@ export const updateUserModel = async (
 }
 
 /**
+ * ダウンロードを始める（ログイン必須）。API が許可・閲覧条件・1 日の回数を確かめ、短時間のリンクへ移動する
+ * ファイルは Content-Disposition: attachment で届くので、画面はそのまま
+ */
+export const startUserModelDownload = async (
+  id: string,
+  options: { r18: boolean },
+): Promise<void> => {
+  const data = await request<{ url: string }>(
+    `/api/user-models/${encodeURIComponent(id)}/download`,
+    {
+      method: "POST",
+      auth: "required",
+      body: JSON.stringify({ r18: options.r18 }),
+    },
+  )
+  window.location.assign(data.url)
+}
+
+/**
  * 非公開のモデルを公開にする（作者のみ。公開したあとは非公開に戻せない）
  */
 export const publishUserModel = async (id: string): Promise<UserModel> => {
