@@ -17828,6 +17828,10 @@ msgstr "Tiên nữ"
 msgid "Aipictors動画生成"
 msgstr "Tạo video Aipictors"
 
+#: app/routes/($lang).requests.plans.$plan/route.tsx
+msgid "ブロックしているため依頼できません"
+msgstr "Không thể yêu cầu do bị chặn"
+
 #: app/components/market/market-product-editor.tsx
 #~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
 #~ msgstr "Hình ảnh, ZIP, PDF hoặc MP4. Tối đa 95MB mỗi tệp, tổng cộng tối đa 4GB. Bạn không thể xóa tệp sau khi đã có giao dịch (nhưng có thể thêm tệp mới)."
@@ -40250,6 +40254,10 @@ msgstr "Màn hình này xuất hiện khi bạn sử dụng một phương thứ
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
 msgstr "Đăng nhập để xem đề xuất dành riêng cho bạn"
+
+#: app/routes/($lang).requests.open.$id/route.tsx
+msgid "ブロックしているため、この募集には提案できません"
+msgstr "Bạn không thể gửi đề xuất cho yêu cầu này do bị chặn"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

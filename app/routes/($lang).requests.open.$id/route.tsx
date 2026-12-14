@@ -164,6 +164,7 @@ export default function OpenRequestPage() {
   const canPropose =
     isOpen &&
     !isRequester &&
+    !request.viewerBlocked &&
     request.deadlineAt > Date.now() / 1000 &&
     myCount < PROPOSALS_PER_USER
 
@@ -306,6 +307,11 @@ export default function OpenRequestPage() {
         </div>
       </article>
 
+      {request.viewerBlocked && isOpen && !isRequester && (
+        <p className="rounded-2xl bg-muted px-4 py-3 text-muted-foreground text-sm">
+          {tl`ブロックしているため、この募集には提案できません`}
+        </p>
+      )}
       {canPropose && auth.isLoggedIn && (
         <ProposalForm
           requestId={request.id}

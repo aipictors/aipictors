@@ -31,7 +31,8 @@ export function UserRequestPlansSection(props: { userId: string }) {
   const locale = useLocale()
   const auth = useContext(AuthContext)
   const [profile, setProfile] = useState<
-    (CreatorRequestProfile & { users: RequestUsers }) | null
+    | (CreatorRequestProfile & { users: RequestUsers; viewerBlocked?: boolean })
+    | null
   >(null)
   const isOwner = auth.userId !== null && auth.userId === props.userId
   // 見ている人が分かってから 1 回だけ読む（ログイン中の人で「未ログインとして → ログイン後にもう一度」と 2 回読んでいた）
@@ -41,7 +42,9 @@ export function UserRequestPlansSection(props: { userId: string }) {
   useEffect(() => {
     if (viewerKey === null) return
     let alive = true
-    requestsGet<CreatorRequestProfile & { users: RequestUsers }>({
+    requestsGet<
+      CreatorRequestProfile & { users: RequestUsers; viewerBlocked?: boolean }
+    >({
       op: "creator",
       userId: props.userId,
     })
@@ -52,7 +55,8 @@ export function UserRequestPlansSection(props: { userId: string }) {
     }
   }, [props.userId, viewerKey])
 
-  if (!profile) return null
+  // ブロックしている/されている相手には依頼できないので、プラン欄ごと出さない
+  if (!profile || profile.viewerBlocked) return null
   const plans = profile.plans.filter((p) => p.status === "ACTIVE" || isOwner)
   const canFree = profile.canFreeRequest && !isOwner
   const showcase = profile.showcase ?? []

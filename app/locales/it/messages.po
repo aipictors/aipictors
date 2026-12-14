@@ -17828,6 +17828,10 @@ msgstr "Fata"
 msgid "Aipictors動画生成"
 msgstr "Generazione di video Aipictors"
 
+#: app/routes/($lang).requests.plans.$plan/route.tsx
+msgid "ブロックしているため依頼できません"
+msgstr "Non disponibile a causa di un blocco"
+
 #: app/components/market/market-product-editor.tsx
 #~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
 #~ msgstr "Immagini, ZIP, PDF o MP4. Fino a 95 MB per file, fino a 4 GB in totale. Non puoi eliminare i file dopo la vendita (ma puoi aggiungerne altri)."
@@ -40251,6 +40255,10 @@ msgstr "Questa schermata appare la prima volta che usi un metodo di accesso. Se 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
 msgstr "Accedi per vedere i tuoi consigliati"
+
+#: app/routes/($lang).requests.open.$id/route.tsx
+msgid "ブロックしているため、この募集には提案できません"
+msgstr "Non puoi inviare una proposta per questa richiesta a causa di un blocco"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

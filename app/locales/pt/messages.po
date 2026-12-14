@@ -17826,6 +17826,10 @@ msgstr "Fada"
 msgid "Aipictors動画生成"
 msgstr "Geração de vídeo do Aipictors"
 
+#: app/routes/($lang).requests.plans.$plan/route.tsx
+msgid "ブロックしているため依頼できません"
+msgstr "Não é possível por causa de um bloqueio"
+
 #: app/components/market/market-product-editor.tsx
 #~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
 #~ msgstr "Imagens, ZIP, PDF ou MP4. Até 95 MB por arquivo, totalizando até 4 GB. Você não pode excluir arquivos após uma venda (mas pode adicionar mais)."
@@ -40249,6 +40253,10 @@ msgstr "Esta tela aparece na primeira vez que um método de login é usado. Entr
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
 msgstr "Entre para ver recomendações personalizadas"
+
+#: app/routes/($lang).requests.open.$id/route.tsx
+msgid "ブロックしているため、この募集には提案できません"
+msgstr "Você não pode enviar uma proposta para este pedido por causa de um bloqueio"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

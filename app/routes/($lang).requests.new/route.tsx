@@ -127,16 +127,33 @@ export default function NewRequestPage() {
           const data = await requestsGet<{
             plan: RequestPlan
             users: RequestUsers
+            viewerBlocked?: boolean
           }>({ op: "plan", id: planId })
           if (canceled) return
+          // ブロックしている/されている相手には申し込めないので、書き始める前に知らせる
+          if (data.viewerBlocked) {
+            setLoadError(
+              requestErrorMessage(new RequestsApiError("BLOCKED", 403), i18n),
+            )
+            return
+          }
           setPlan(data.plan)
           setUsers(data.users)
           setDraft((d) => ({ ...d, priceCoins: data.plan.priceCoins }))
         } else if (creatorParam) {
           const data = await requestsGet<
-            CreatorRequestProfile & { users: RequestUsers }
+            CreatorRequestProfile & {
+              users: RequestUsers
+              viewerBlocked?: boolean
+            }
           >({ op: "creator", userId: creatorParam })
           if (canceled) return
+          if (data.viewerBlocked) {
+            setLoadError(
+              requestErrorMessage(new RequestsApiError("BLOCKED", 403), i18n),
+            )
+            return
+          }
           setProfile(data)
           setUsers(data.users)
           setDraft((d) => ({
@@ -154,7 +171,7 @@ export default function NewRequestPage() {
     return () => {
       canceled = true
     }
-  }, [planId, creatorParam, t.isEnglish])
+  }, [planId, creatorParam, t.isEnglish, auth.isLoggedIn])
 
   // 下書きを戻す（1 回だけ）
   useEffect(() => {

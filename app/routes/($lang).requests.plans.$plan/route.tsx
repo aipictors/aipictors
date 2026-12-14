@@ -20,7 +20,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react"
-import { useContext, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import {
   AutoTranslatedInline,
@@ -46,6 +46,7 @@ import {
   type RequestPlan,
   type RequestShowcaseItem,
   requestErrorMessage,
+  requestsGet,
   requestsPost,
 } from "~/lib/requests-api"
 import { fetchRequestsInternal } from "~/lib/server/requests-api.server"
@@ -99,7 +100,21 @@ export default function RequestPlanPage() {
   const isOwner = auth.userId === plan.userId
   const full =
     plan.activeCount !== undefined && plan.activeCount >= plan.maxActive
-  const canRequest = plan.isAccepting && !full && !isOwner
+  // ページはみんなに同じものをキャッシュしているので、ブロックの関係はログインしてから確かめる
+  const [viewerBlocked, setViewerBlocked] = useState(false)
+  useEffect(() => {
+    if (!auth.isLoggedIn || isOwner) return
+    let cancelled = false
+    requestsGet<{ viewerBlocked?: boolean }>({ op: "plan", id: plan.id })
+      .then((result) => {
+        if (!cancelled) setViewerBlocked(result.viewerBlocked === true)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [auth.isLoggedIn, isOwner, plan.id])
+  const canRequest = plan.isAccepting && !full && !isOwner && !viewerBlocked
   const { deliveryDays, imageCount } = plan
 
   const report = async () => {
@@ -224,6 +239,7 @@ export default function RequestPlanPage() {
               isOwner={isOwner}
               full={full}
               isAccepting={plan.isAccepting}
+              blocked={viewerBlocked}
             />
           </div>
 
@@ -307,6 +323,7 @@ export default function RequestPlanPage() {
               isOwner={isOwner}
               full={full}
               isAccepting={plan.isAccepting}
+              blocked={viewerBlocked}
             />
           </div>
         </div>
@@ -414,6 +431,7 @@ function RequestActions(props: {
   isOwner: boolean
   full: boolean
   isAccepting: boolean
+  blocked?: boolean
 }) {
   const { t } = useLingui()
   if (props.isOwner) {
@@ -433,12 +451,14 @@ function RequestActions(props: {
   if (!props.canRequest) {
     return (
       <Button disabled className="h-12 w-full rounded-full font-bold">
-        {props.full
-          ? t({
-              message: `受付上限に達しています`,
-              context: "No slots available",
-            })
-          : t({ message: `受付停止中`, context: "Not accepting requests" })}
+        {props.blocked
+          ? t`ブロックしているため依頼できません`
+          : props.full
+            ? t({
+                message: `受付上限に達しています`,
+                context: "No slots available",
+              })
+            : t({ message: `受付停止中`, context: "Not accepting requests" })}
       </Button>
     )
   }

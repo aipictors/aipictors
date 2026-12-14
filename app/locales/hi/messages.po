@@ -17826,6 +17826,10 @@ msgstr "परी"
 msgid "Aipictors動画生成"
 msgstr "Aipictors वीडियो जनरेशन"
 
+#: app/routes/($lang).requests.plans.$plan/route.tsx
+msgid "ブロックしているため依頼できません"
+msgstr "ब्लॉक के कारण अनुरोध नहीं कर सकते"
+
 #: app/components/market/market-product-editor.tsx
 #~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
 #~ msgstr "इमेज, ZIP, PDF या MP4। प्रति फ़ाइल 95MB तक, कुल 4GB तक। सेल के बाद आप फ़ाइलें डिलीट नहीं कर सकते (लेकिन और जोड़ सकते हैं)।"
@@ -40248,6 +40252,10 @@ msgstr "यह स्क्रीन तब दिखती है जब कि
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
 msgstr "व्यक्तिगत सुझावों के लिए लॉग इन करें"
+
+#: app/routes/($lang).requests.open.$id/route.tsx
+msgid "ブロックしているため、この募集には提案できません"
+msgstr "ब्लॉक के कारण आप इस अनुरोध पर प्रस्ताव नहीं भेज सकते"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

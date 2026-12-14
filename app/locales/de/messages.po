@@ -17826,6 +17826,10 @@ msgstr "Fee"
 msgid "Aipictors動画生成"
 msgstr "Aipictors Videoerstellung"
 
+#: app/routes/($lang).requests.plans.$plan/route.tsx
+msgid "ブロックしているため依頼できません"
+msgstr "Wegen einer Blockierung nicht möglich"
+
 #: app/components/market/market-product-editor.tsx
 #~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
 #~ msgstr "Bilder, ZIP, PDF oder MP4. Bis zu 95 MB pro Datei, insgesamt bis zu 4 GB. Nach einem Verkauf können keine Dateien gelöscht werden (hinzufügen ist jedoch möglich)."
@@ -40249,6 +40253,10 @@ msgstr "Dieser Bildschirm erscheint, wenn eine Anmeldemethode zum ersten Mal ver
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
 msgstr "Melde dich an für persönliche Empfehlungen"
+
+#: app/routes/($lang).requests.open.$id/route.tsx
+msgid "ブロックしているため、この募集には提案できません"
+msgstr "Wegen einer Blockierung kannst du für diese Ausschreibung keinen Vorschlag einreichen"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

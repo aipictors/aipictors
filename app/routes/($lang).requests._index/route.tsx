@@ -15,6 +15,7 @@ import {
   Plus,
   ShieldCheck,
 } from "lucide-react"
+import { useContext, useEffect, useState } from "react"
 import {
   appFilterChipClassName,
   appPillRowClassName,
@@ -27,6 +28,7 @@ import {
 import { useRequestsOutletBadge } from "~/components/requests/requests-hub-nav"
 import { Button } from "~/components/ui/button"
 import { config, META } from "~/config"
+import { AuthContext } from "~/contexts/auth-context"
 import { useContentMode } from "~/hooks/use-content-mode"
 import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
@@ -34,6 +36,7 @@ import {
   PLAN_CATEGORY_LABELS,
   planCategoryLabel,
   type RequestPlan,
+  requestsGet,
 } from "~/lib/requests-api"
 import { fetchRequestsInternal } from "~/lib/server/requests-api.server"
 import { cn } from "~/lib/utils"
@@ -52,10 +55,12 @@ const SORTS = [
 const PRICES = [500, 1000, 3000, 10000]
 const DAYS = [3, 7, 14]
 
+const PLAN_FILTER_KEYS = ["category", "sort", "maxPrice", "maxDays", "r18"]
+
 export async function loader({ request, context }: LoaderFunctionArgs) {
   const url = new URL(request.url)
   const params = new URLSearchParams({ limit: "48" })
-  for (const key of ["category", "sort", "maxPrice", "maxDays", "r18"]) {
+  for (const key of PLAN_FILTER_KEYS) {
     const value = url.searchParams.get(key)
     if (value) params.set(key, value)
   }
@@ -72,8 +77,38 @@ export const headers: HeadersFunction = () => ({
 
 /** リクエストのトップ: プランを探す */
 export default function RequestPlansPage() {
-  const data = useLoaderData<typeof loader>()
+  const loaderData = useLoaderData<typeof loader>()
   const [searchParams, setSearchParams] = useSearchParams()
+  const auth = useContext(AuthContext)
+  // ページはみんなに同じものをキャッシュしているので、ログインしていれば読み直して
+  // ミュート・ブロックの相手のプランを外した一覧にする
+  const filterKey = PLAN_FILTER_KEYS.map(
+    (key) => `${key}=${searchParams.get(key) ?? ""}`,
+  ).join("&")
+  const [viewerData, setViewerData] = useState<{
+    key: string
+    plans: RequestPlan[]
+    users: RequestUsers
+  } | null>(null)
+  useEffect(() => {
+    if (!auth.isLoggedIn) return
+    let cancelled = false
+    const params: Record<string, string> = { op: "plans", limit: "48" }
+    for (const key of PLAN_FILTER_KEYS) {
+      const value = searchParams.get(key)
+      if (value) params[key] = value
+    }
+    requestsGet<{ plans: RequestPlan[]; users: RequestUsers }>(params)
+      .then((result) => {
+        if (!cancelled) setViewerData({ key: filterKey, ...result })
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [auth.isLoggedIn, filterKey])
+  const data =
+    auth.isLoggedIn && viewerData?.key === filterKey ? viewerData : loaderData
   const navigation = useNavigation()
   const contentMode = useContentMode()
   const locale = useLocale()

@@ -17826,6 +17826,10 @@ msgstr "妖精"
 msgid "Aipictors動画生成"
 msgstr "Aipictors 影片生成"
 
+#: app/routes/($lang).requests.plans.$plan/route.tsx
+msgid "ブロックしているため依頼できません"
+msgstr "因封鎖關係無法委託"
+
 #: app/components/market/market-product-editor.tsx
 #~ msgid "画像・ZIP・PDF・MP4。1ファイル 95MB まで、合計 4GB まで。売れたあとは削除できません（追加はできます）。"
 #~ msgstr "圖片、ZIP、PDF、MP4。單一檔案上限 95MB，總計上限 4GB。商品售出後無法刪除檔案（但可以新增）。"
@@ -40249,6 +40253,10 @@ msgstr "首次使用某種登入方式時會出現此畫面。使用不同的方
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
 msgstr "登入即可獲得個人化推薦"
+
+#: app/routes/($lang).requests.open.$id/route.tsx
+msgid "ブロックしているため、この募集には提案できません"
+msgstr "因封鎖關係，無法對此徵集提交提案"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"

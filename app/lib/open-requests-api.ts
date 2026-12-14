@@ -67,6 +67,8 @@ export type OpenRequest = {
   /** 詳細だけ */
   proposals?: OpenRequestProposal[]
   myProposalCount?: number
+  /** 依頼した人とブロックの関係がある（提案できない） */
+  viewerBlocked?: boolean
   settlement?: {
     feeCoins: number
     earnedCoins: number

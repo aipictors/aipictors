@@ -120,9 +120,10 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     for (const key of PLAN_QUERY_KEYS) {
       if (q(key)) params.set(key, q(key))
     }
+    // ログインしていれば、ミュート・ブロックの相手のプランを外してもらう
+    if (viewerUserId) params.set("viewerUserId", viewerUserId)
     if (q("includeHidden") === "1" && viewerUserId) {
       params.set("includeHidden", "1")
-      params.set("viewerUserId", viewerUserId)
     }
     return call(context, `/plans?${params.toString()}`)
   }
