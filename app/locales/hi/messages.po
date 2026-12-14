@@ -1397,6 +1397,7 @@ msgid "画像をコピー"
 msgstr "इमेज कॉपी करें"
 
 #: app/components/achievements/achievement-watcher.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 #: app/routes/($lang).products.$id/route.tsx
 msgid "シェア"
 msgstr "शेयर करें"
@@ -3152,6 +3153,12 @@ msgstr "कृति शेयर करें"
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ・イラスト系からリアル系、背景、動物まで、公式モデルとみんながアップロードしたモデル（LoRA・チェックポイント）から選べます。SDXL・Illustrious・Pony 系のモデルにも対応しています。"
 msgstr "एनीमे इलस्ट्रेशन, रियलिस्टिक इमेज, बैकग्राउंड और भी बहुत कुछ। आधिकारिक मॉडल और कम्युनिटी LoRA/चेकपॉइंट से चुनें, जिनमें SDXL, Illustrious और Pony मॉडल भी शामिल हैं।"
+
+#. placeholder {0}: review.likesTopPercent
+#. placeholder {0}: review.worksTopPercent
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "上位 {0}%"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "インストール不要"
@@ -6623,6 +6630,11 @@ msgstr "प्राप्त"
 msgid "推奨ウェイトは{weight}です。"
 msgstr "अनुशंसित वेट {weight} है।"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsでの2026年の投稿数・もらったいいね・閲覧数・よく使ったタグ・人気の作品をまとめた振り返り"
+msgstr ""
+
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -6655,6 +6667,10 @@ msgstr "शेड्यूल्ड पब्लिश का समय इव�
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "ぜんぶ入り（ZIP）"
 msgstr "सब कुछ (ZIP)"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "月ごとの投稿数"
+msgstr ""
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しの受け取り（受け取り拒否）"
@@ -7787,6 +7803,7 @@ msgstr "कॉइन"
 msgid "かんたんに言うと"
 msgstr "संक्षेप में"
 
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "投稿数"
 msgstr "पोस्ट"
@@ -8048,6 +8065,10 @@ msgstr "Pictor-chan - Aipictors मैस्कॉट कैरेक्टर"
 #: app/components/app/app-error-page.tsx
 msgid "うまく表示できませんでした"
 msgstr "कुछ गड़बड़ हो गई"
+
+#: app/routes/($lang)._main.review-2026.$user/route.tsx
+msgid "Aipictorsであなたの2026年も振り返ろう"
+msgstr ""
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "締切間近"
@@ -11143,6 +11164,7 @@ msgid " 作品を選択中"
 msgstr " कृतियाँ चयनित"
 
 #: app/components/pictor-run/pictor-run-ranking.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).my._index/components/my-stats-timeline.tsx
 msgid "もらったいいね"
@@ -11885,6 +11907,10 @@ msgstr "हेज़"
 msgctxt "meta"
 msgid "R18 AIイラストのシリーズ"
 msgstr "R18 AI इलस्ट्रेशन सीरीज़"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "自分の2026年も振り返る"
+msgstr ""
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsのサービス概要、機能、料金、運営情報、よくある質問をご案内します。"
@@ -13245,6 +13271,7 @@ msgstr "लोगो या टेक्स्ट हटाएँ"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
@@ -13288,6 +13315,10 @@ msgstr "हमारी टीम इसकी जाँच कर रही ह
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
 msgstr "अपनी अकाउंट ID के पहले 6 अक्षर लिखें, पुष्टियाँ पूरी करें, और अकाउंट छोड़ें।"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "2026年の振り返りカード"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "横向きに寝る"
@@ -17393,6 +17424,7 @@ msgstr "जनरेशन के लिए इस्तेमाल करे�
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-url.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "コピーしました"
 msgstr "कॉपी हो गया"
 
@@ -17552,6 +17584,10 @@ msgstr "प्रॉम्प्ट"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "残り {0}"
 msgstr "{0} शेष"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "よく使ったタグ"
+msgstr ""
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "リベンジポルノや無断撮影画像"
@@ -20780,6 +20816,11 @@ msgstr "यंग लीफ़ ट्विग्स"
 msgid "期間"
 msgstr "अवधि"
 
+#: app/lib/year-review-share.ts
+msgid "Aipictorsの2026年の振り返りを見てみよう📅\n"
+"#Aipictors #Aipictors2026"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "どれくらい起きましたか？"
 msgstr "यह कितनी बार हुआ?"
@@ -21450,6 +21491,10 @@ msgstr "वीडियो"
 msgid "ニックネーム"
 msgstr "निकनेम"
 
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "公開している作品だけで数えています"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "女の子（VRoid / pixiv）"
 msgstr "लड़की (VRoid / pixiv)"
@@ -21893,6 +21938,7 @@ msgid "リクエストの内容"
 msgstr "कमीशन का विवरण"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).my._index/components/folders-list.tsx
@@ -23462,6 +23508,10 @@ msgstr "एक इमेज चुनें और तय करें कि �
 msgid "1日{0}枚まで"
 msgstr "एक दिन में {0} इमेज तक"
 
+#: app/routes/($lang)._main.review-2026.$user/route.tsx
+msgid "2026年に {worksCount} 作品を投稿して、{likesCount} 個のいいねをもらいました。Aipictorsであなたの2026年も振り返ろう"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "人物を取り除く"
@@ -25012,6 +25062,11 @@ msgstr "क्या मैं मुफ़्त में जनरेट क�
 msgid "やり直す"
 msgstr "फिर से करें"
 
+#. placeholder {0}: review.worksCount
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "2026年に {0} 作品を投稿しました"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
 #~ msgstr "AI द्वारा निर्मित R18 आर्ट के उदाहरण (मोज़ेक के साथ)"
@@ -25589,6 +25644,11 @@ msgstr "सामग्री डिस्प्ले सेटिंग्स"
 #: app/components/market/market-product-editor.tsx
 msgid "販売中です"
 msgstr "वर्तमान में बिक्री के लिए"
+
+#: app/lib/year-review-share.ts
+msgid "Aipictorsの2026年の振り返り：投稿 {worksCount} 作品、もらったいいね {likesCount}💗\n"
+"#Aipictors #Aipictors2026"
+msgstr ""
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -26781,6 +26841,11 @@ msgstr "वाकिआइ-AI 3 इवेंट तय"
 msgid "ツールで作る"
 msgstr "टूल से बनाएँ"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "2026年の振り返り"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgid "{shownMonthText}月まで"
 msgstr "{shownMonthText} तक"
@@ -26801,6 +26866,10 @@ msgstr "Aipictors की कृतियाँ 4 आयु वर्गों �
 #: app/components/market/user-market-strip.tsx
 msgid "{0} 件の商品"
 msgstr "{0} आइटम"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "増えたフォロワー"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -29886,6 +29955,10 @@ msgstr "उसी इमेज और प्रॉम्प्ट के सा�
 msgid "マイページ"
 msgstr "मेरा पेज"
 
+#: app/routes/($lang)._main.review-2026.$user/route.tsx
+msgid "{name}さんの2026年の振り返り"
+msgstr ""
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "じゃがいも"
 msgstr "आलू"
@@ -31541,6 +31614,7 @@ msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品�
 msgstr "हर व्यक्ति सभी उम्र और R18 में एक-एक कृति प्रमोट कर सकता है।"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
+#: app/routes/($lang)._main.review-2026._index/route.tsx
 msgid "ログインしてはじめる"
 msgstr "शुरू करने के लिए लॉग इन करें"
 
@@ -35579,6 +35653,11 @@ msgstr "बड़ा भाई"
 msgid "冷蔵庫"
 msgstr "रेफ्रिजरेटर"
 
+#. placeholder {0}: user.name
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "{0}さんの2026年の振り返り"
+msgstr ""
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "下書きで保存"
 msgstr "ड्राफ़्ट सेव करें"
@@ -37015,6 +37094,7 @@ msgid "人物を置くと、関節を曲げられます"
 msgstr "एक बार जब किसी व्यक्ति को रख दिया जाता है, तो आप उनके जोड़ों को मोड़ सकते हैं"
 
 #: app/components/gallery-search-filters.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang).events.$event._index/components/event-work-list.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
@@ -38427,6 +38507,7 @@ msgid "コメントのスタンプの一覧の最初に出る、ぴくたーち�
 msgstr "कमेंट स्टिकर लिस्ट में सबसे पहले दिखने वाले Pictor-chan स्टिकर हैं।"
 
 #: app/components/achievements/achievement-share-dialog.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "リンクをコピー"
 msgstr "लिंक कॉपी करें"
 
@@ -40268,6 +40349,10 @@ msgstr "सुझाव: {0} इमेज पर मोज़ेक"
 msgid " を見てください。"
 msgstr "देखें।"
 
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "あなたの2026年の振り返り"
+msgstr ""
+
 #: app/components/user-models/user-model-credit-notice.tsx
 msgid "このモデルは作者名の記載を求めています"
 msgstr "यह मॉडल लेखक को श्रेय देने का अनुरोध करता है"
@@ -40717,6 +40802,10 @@ msgstr "AI सपोर्ट"
 msgid "カップ"
 msgstr "कप"
 
+#: app/routes/($lang)._main.review-2026._index/route.tsx
+msgid "ログインすると、あなたの2026年の振り返りが見られます"
+msgstr ""
+
 #: app/components/coin-help-content.tsx
 msgid "プレミアムコインは購入して増やせるコインです。画像生成や応援に使えます（推しはフリーコインと同じく、ユーザーへの推しに使えます）。生成時はフリーコインを先に消費し、足りない分だけプレミアムコインが使われます。"
 msgstr "प्रीमियम कॉइन वे कॉइन हैं जिन्हें आप खरीदकर बढ़ा सकते हैं। इन्हें इमेज जनरेशन और सपोर्ट के लिए इस्तेमाल किया जा सकता है (फ़्री कॉइन की तरह सपोर्ट यूज़र्स को जाता है)। जनरेशन के दौरान पहले फ़्री कॉइन खर्च होते हैं और बाकी बची मात्रा के लिए ही प्रीमियम कॉइन इस्तेमाल होते हैं।"
@@ -40975,6 +41064,7 @@ msgstr "स्पैम / विज्ञापन"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"
 msgstr "कृति पोस्ट करें"
 
@@ -41665,6 +41755,11 @@ msgstr "कम लाइक या कमेंट"
 #: app/hooks/use-member-plan-change.ts
 msgid "カードの追加認証が必要ですが、決済画面を開けませんでした。プランのページからもう一度お試しください。"
 msgstr "आपके कार्ड को अतिरिक्त वेरिफ़िकेशन चाहिए, लेकिन हम पेमेंट पेज नहीं खोल सके। कृपया प्लान पेज से फिर कोशिश करें।"
+
+#: app/routes/($lang)._main.review-2026._index/route.tsx
+#: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+msgid "2026年の振り返り"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{planName}に登録する"
@@ -45602,6 +45697,10 @@ msgstr "लिस्ट पर वापस जाएँ"
 msgid "非公開化に失敗しました"
 msgstr "कृति को छिपाने में विफल"
 
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "自分の振り返りを見る"
+msgstr ""
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "人気のタグ・押すだけで追加できます"
 msgstr "लोकप्रिय टैग - जोड़ने के लिए टैप करें"
@@ -45776,6 +45875,10 @@ msgstr "R18 2D AI इलस्ट्रेशन"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Illustrious・NoobAI 系の、R18 の表現に強いモデル。アニメ塗り・厚塗り・ギャルゲー風まで幅広く作れます。"
 msgstr "Illustrious और NoobAI जैसे R18 अभिव्यक्तियों के लिए मजबूत मॉडल। आप एनीमे शेडिंग से लेकर पेंटरली और विज़ुअल-नॉवेल स्टाइल तक सब कुछ बना सकते हैं।"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "作品を投稿すると、ここに1年のまとめが出ます"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日かわる「今日のお題」"
@@ -47855,6 +47958,10 @@ msgstr "Lite प्लान के साथ, आप {upgradeLimit} कृत�
 msgid "認証情報は本人確認のみに使用し、他の用途では一切使用されません。"
 msgstr "वेरिफ़िकेशन की जानकारी सिर्फ़ पहचान की पुष्टि के लिए इस्तेमाल होती है और किसी दूसरे काम में नहीं ली जाएगी।"
 
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "2026年の投稿はまだありません"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "受け取りから 30 日（1 日 300 枚まで）"
 msgstr "मिलने से 30 दिन (रोज़ 300 तक)"
@@ -48341,6 +48448,10 @@ msgstr "चौकोर"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "ランダム生成{seedLabel}"
 msgstr "रैंडम जनरेशन {seedLabel}"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "この人の振り返りは見られません"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -49718,6 +49829,10 @@ msgstr "जारी है"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "エロ画像は無料で生成できますか？"
 msgstr "क्या मैं मुफ़्त में R18 इमेज जनरेट कर सकता हूँ?"
+
+#: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
+msgid "いいねが多かった作品"
+msgstr ""
 
 #. placeholder {0}: props.album.viewsCount.toLocaleString()
 #. placeholder {0}: props.worksViewsCount.toLocaleString()

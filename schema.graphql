@@ -5712,7 +5712,10 @@ type Query {
   ※キャッシュ不可
   """
   worksFromOwner(limit: Int!, offset: Int!, where: WorksFromOwnerWhereInput): [WorkNode!]!
-}
+
+
+  """ユーザーの年の振り返り（その年に投稿した公開作品だけで数える）。退会・停止中のユーザー、対応していない年は null"""
+  yearReview(userId: ID!, year: Int): YearReviewNode}
 
 """ランダムな広告取得条件"""
 input RandomCustomerAdvertisementWhereInput {
@@ -9095,4 +9098,58 @@ input WorksWhereInput {
 
   """作品形式"""
   workTypes: [WorkType!]
+}
+
+"""ユーザーの年の振り返り（その年に投稿した公開作品だけで数える。JST の 1/1〜12/31）"""
+type YearReviewNode {
+  bookmarksCount: Int!
+  commentsCount: Int!
+
+  """今のフォロワー数"""
+  followersCount: Int!
+
+  """その年に増えたフォロワー数"""
+  followersGained: Int!
+
+  """その年に投稿した作品がもらったいいねの数"""
+  likesCount: Int!
+
+  """もらったいいね数が、その年に投稿した全ユーザーの上位何%か。上位 50% より下は null"""
+  likesTopPercent: Float
+
+  """月ごとの、その月に投稿した作品のいいね数（12 個）"""
+  monthlyLikes: [Int!]!
+
+  """月ごとの投稿数（1 月〜12 月の 12 個）"""
+  monthlyWorks: [Int!]!
+
+  """その年に 1 作品以上投稿した人の数（0 は集計前）"""
+  participants: Int!
+
+  """登録日（UNIX 秒）"""
+  registeredAt: Int!
+
+  """全年齢（G）の作品だけの、いいねが多かった作品（最大 3 つ。シェアカード用）"""
+  topSafeWorks: [WorkNode!]!
+
+  """よく使ったタグ（多い順、最大 5 つ）"""
+  topTags: [YearReviewTagNode!]!
+
+  """いいねが多かった作品（最大 3 つ。年齢制限は作品の rating を見て扱う）"""
+  topWorks: [WorkNode!]!
+  userId: ID!
+  viewsCount: Int!
+
+  """投稿した公開作品の数"""
+  worksCount: Int!
+
+  """投稿数が、その年に投稿した全ユーザーの上位何%か。上位 50% より下は null"""
+  worksTopPercent: Float
+  year: Int!
+}
+
+"""年の振り返りで、よく使ったタグ"""
+type YearReviewTagNode {
+  count: Int!
+  name: String!
 }

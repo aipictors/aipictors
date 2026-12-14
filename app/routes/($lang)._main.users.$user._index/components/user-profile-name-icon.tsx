@@ -318,6 +318,14 @@ export function UserProfileNameIcon(props: Props) {
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 md:justify-end">
             <UserAchievementShowcase userId={user.id} isOwn={isMyPage} />
+            {isMyPage && (
+              <Link
+                to="/review-2026"
+                className="inline-flex h-9 items-center rounded-full bg-gradient-to-r from-pink-500 to-sky-500 px-3 font-bold text-white text-xs shadow transition hover:brightness-110"
+              >
+                {tl`2026年の振り返り`}
+              </Link>
+            )}
             <div className="flex items-center gap-1 text-muted-foreground">
               {externalLinks.map((link) => (
                 <SnsIconLink

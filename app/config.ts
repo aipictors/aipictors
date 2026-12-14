@@ -1702,6 +1702,15 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: false,
   },
+  YEAR_REVIEW_2026: {
+    title: msg({ message: "2026年の振り返り", context: "meta" }),
+    description: msg({
+      message:
+        "Aipictorsでの2026年の投稿数・もらったいいね・閲覧数・よく使ったタグ・人気の作品をまとめた振り返り",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   FOLLOWINGS: {
     title: msg({ message: "フォロー中", context: "meta" }),
     description: msg({
