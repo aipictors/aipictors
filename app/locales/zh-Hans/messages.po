@@ -11291,7 +11291,7 @@ msgstr "兑换 pt 和碎片没有有效期。在结束扭蛋或更换奖池阵�
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからR18 AIイラストを探す"
-msgstr ""
+msgstr "通过标签查找 R18 AI 作品"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -12175,7 +12175,7 @@ msgstr "每天日本时间 0 点会发放免费金币，生成时按量消耗。
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
-msgstr ""
+msgstr "登录后，仅查看已关注用户的作品"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -20992,7 +20992,7 @@ msgstr "是否撤回此消息？它也会从对方的屏幕上消失"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべてのユーザーの作品を見る"
-msgstr ""
+msgstr "查看所有用户的作品"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
@@ -31954,7 +31954,7 @@ msgstr "是的。登录后每天可获得 100 免费金币，足够每天生成 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザー"
-msgstr ""
+msgstr "已关注的用户"
 
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
@@ -34411,7 +34411,7 @@ msgstr "删除失败。"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
-msgstr ""
+msgstr "用户与提示词"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
@@ -36709,7 +36709,7 @@ msgstr "立即生成"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
-msgstr ""
+msgstr "画风"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
@@ -37671,7 +37671,7 @@ msgstr "R18 作品仅限年满 18 岁的人观看。你是否已年满 18 岁？
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
-msgstr ""
+msgstr "点击标签，即可显示按所选画风和已关注用户筛选后的作品"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -43775,7 +43775,7 @@ msgstr "第 {pageNumber} 页"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
-msgstr ""
+msgstr "已关注的用户尚未发布带有此标签的作品"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

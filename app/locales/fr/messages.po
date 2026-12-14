@@ -11292,7 +11292,7 @@ msgstr "Les pt d’échange et fragments n’ont pas de date d’expiration. Nou
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからR18 AIイラストを探す"
-msgstr ""
+msgstr "Rechercher des illustrations IA R18 par tag"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -12176,7 +12176,7 @@ msgstr "Vous recevez des pièces gratuites tous les jours à minuit (heure du Ja
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
-msgstr ""
+msgstr "Connectez-vous pour voir uniquement les œuvres des utilisateurs que vous suivez"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -20994,7 +20994,7 @@ msgstr "Annuler l'envoi de ce message ? Il disparaîtra également pour l'autre 
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべてのユーザーの作品を見る"
-msgstr ""
+msgstr "Voir les œuvres de tous les utilisateurs"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
@@ -31955,7 +31955,7 @@ msgstr "Oui. Une fois connecté, vous recevez 100 pièces gratuites chaque jour,
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザー"
-msgstr ""
+msgstr "Utilisateurs suivis"
 
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
@@ -34412,7 +34412,7 @@ msgstr "Impossible de supprimer."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
-msgstr ""
+msgstr "Utilisateurs et prompts"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
@@ -36710,7 +36710,7 @@ msgstr "Commencer à générer"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
-msgstr ""
+msgstr "Style artistique"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
@@ -37672,7 +37672,7 @@ msgstr "Les œuvres R18 sont réservées aux personnes de 18 ans et plus. Avez-v
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
-msgstr ""
+msgstr "Ouvrir un tag affiche les œuvres filtrées par le style artistique choisi et les utilisateurs que vous suivez"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -43776,7 +43776,7 @@ msgstr "Page {pageNumber}"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
-msgstr ""
+msgstr "Les utilisateurs que vous suivez n'ont pas encore publié d'œuvres avec ce tag"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

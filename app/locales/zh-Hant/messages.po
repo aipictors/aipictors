@@ -11291,7 +11291,7 @@ msgstr "兌換 pt 與碎片沒有有效期限。若要結束轉蛋或更換獎�
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからR18 AIイラストを探す"
-msgstr ""
+msgstr "透過標籤搜尋 R18 AI 作品"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -12175,7 +12175,7 @@ msgstr "每天日本時間（JST）午夜 0 點會發放免費金幣，生成時
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
-msgstr ""
+msgstr "登入後即可僅查看你追蹤的使用者所發布的作品"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -20992,7 +20992,7 @@ msgstr "要收回這則訊息嗎？對方的畫面上也會消失"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべてのユーザーの作品を見る"
-msgstr ""
+msgstr "查看所有使用者的作品"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
@@ -31954,7 +31954,7 @@ msgstr "是的。登入後每天可獲得 100 免費金幣，足以每天生成 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザー"
-msgstr ""
+msgstr "追蹤中的使用者"
 
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
@@ -34411,7 +34411,7 @@ msgstr "刪除失敗。"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
-msgstr ""
+msgstr "使用者與提示詞"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
@@ -36709,7 +36709,7 @@ msgstr "立即開始生成"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
-msgstr ""
+msgstr "畫風"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
@@ -37671,7 +37671,7 @@ msgstr "R18 作品僅限年滿 18 歲者瀏覽。你已年滿 18 歲嗎？"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
-msgstr ""
+msgstr "開啟標籤後，將顯示依選定畫風及追蹤中使用者篩選後的作品"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -43775,7 +43775,7 @@ msgstr "第 {pageNumber} 頁"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
-msgstr ""
+msgstr "你追蹤的使用者尚未發布此標籤的作品"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

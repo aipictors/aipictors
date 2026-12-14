@@ -11292,7 +11292,7 @@ msgstr "แต้มแลกเปลี่ยนและชิ้นส่ว
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからR18 AIイラストを探す"
-msgstr ""
+msgstr "ค้นหาภาพประกอบ AI แนว R18 จากแท็ก"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -12176,7 +12176,7 @@ msgstr "คุณจะได้รับเหรียญฟรีทุกว
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
-msgstr ""
+msgstr "เข้าสู่ระบบเพื่อดูเฉพาะผลงานของผู้ใช้ที่คุณติดตาม"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -20994,7 +20994,7 @@ msgstr "ยกเลิกการส่งข้อความนี้หร
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべてのユーザーの作品を見る"
-msgstr ""
+msgstr "ดูผลงานของผู้ใช้ทั้งหมด"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
@@ -31956,7 +31956,7 @@ msgstr "ใช่ เมื่อเข้าสู่ระบบจะได�
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザー"
-msgstr ""
+msgstr "ผู้ใช้ที่ติดตาม"
 
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
@@ -34413,7 +34413,7 @@ msgstr "ลบไม่สำเร็จ"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
-msgstr ""
+msgstr "ผู้ใช้และพรอมต์"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
@@ -36711,7 +36711,7 @@ msgstr "เริ่มสร้างเลย"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
-msgstr ""
+msgstr "สไตล์ภาพ"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
@@ -37673,7 +37673,7 @@ msgstr "ผลงาน R18 สำหรับผู้ที่มีอาย�
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
-msgstr ""
+msgstr "เมื่อเปิดแท็ก ระบบจะแสดงผลงานที่กรองโดยสไตล์ภาพที่เลือกและผู้ใช้ที่คุณติดตาม"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -43777,7 +43777,7 @@ msgstr "หน้า {pageNumber}"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
-msgstr ""
+msgstr "ผู้ใช้ที่คุณติดตามยังไม่ได้โพสต์ผลงานที่มีแท็กนี้"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

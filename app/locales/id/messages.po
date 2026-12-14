@@ -11292,7 +11292,7 @@ msgstr "Pt pertukaran dan pecahan tidak memiliki masa kedaluwarsa. Kami akan mem
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからR18 AIイラストを探す"
-msgstr ""
+msgstr "Cari ilustrasi AI R18 berdasarkan tag"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -12176,7 +12176,7 @@ msgstr "Anda mendapat koin gratis setiap hari pada pukul 00:00 (Waktu Jepang) ya
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
-msgstr ""
+msgstr "Masuk untuk melihat karya dari pengguna yang Anda ikuti saja"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -20994,7 +20994,7 @@ msgstr "Batalkan pengiriman pesan ini? Pesan juga akan hilang dari layar penerim
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべてのユーザーの作品を見る"
-msgstr ""
+msgstr "Lihat karya dari semua pengguna"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
@@ -31955,7 +31955,7 @@ msgstr "Ya. Setelah masuk, Anda mendapat 100 koin gratis setiap hari, cukup untu
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザー"
-msgstr ""
+msgstr "Pengguna yang diikuti"
 
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
@@ -34412,7 +34412,7 @@ msgstr "Gagal menghapus."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
-msgstr ""
+msgstr "Pengguna & prompt"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
@@ -36710,7 +36710,7 @@ msgstr "Mulai buat"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
-msgstr ""
+msgstr "Gaya seni"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
@@ -37672,7 +37672,7 @@ msgstr "Karya R18 hanya untuk mereka yang berusia 18 tahun ke atas. Apakah Anda 
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
-msgstr ""
+msgstr "Membuka tag akan menampilkan karya yang difilter berdasarkan gaya seni pilihan dan pengguna yang Anda ikuti"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -43776,7 +43776,7 @@ msgstr "Halaman {pageNumber}"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
-msgstr ""
+msgstr "Pengguna yang Anda ikuti belum memposting karya dengan tag ini"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx

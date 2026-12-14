@@ -11291,7 +11291,7 @@ msgstr "एक्सचेंज pt और शार्ड्स की को�
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからR18 AIイラストを探す"
-msgstr ""
+msgstr "टैग से R18 AI इमेज खोजें"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgctxt "No slots available"
@@ -12175,7 +12175,7 @@ msgstr "आपको हर दिन जापान समय (JST) आधी 
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ログインすると、フォロー中のユーザーの作品だけを見られます"
-msgstr ""
+msgstr "लॉग इन करने पर, आप केवल उन यूज़र्स की कृतियाँ देख पाएंगे जिन्हें आप फ़ॉलो करते हैं"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -20992,7 +20992,7 @@ msgstr "क्या यह मैसेज अनसेंड करें? य
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべてのユーザーの作品を見る"
-msgstr ""
+msgstr "सभी यूज़र्स की कृतियाँ देखें"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "作者名の表記なしで使う"
@@ -31953,7 +31953,7 @@ msgstr "हाँ। लॉग इन करने के बाद आपको
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザー"
-msgstr ""
+msgstr "फ़ॉलो किए गए यूज़र्स"
 
 #: app/lib/premium-coins.ts
 msgid "4周年前夜祭"
@@ -34410,7 +34410,7 @@ msgstr "डिलीट नहीं किया जा सका।"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
-msgstr ""
+msgstr "यूज़र・प्रॉम्प्ट"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "AIイラストの作り方のコツや、制作の裏話、使ってみた感想を読めます。"
@@ -36708,7 +36708,7 @@ msgstr "जनरेट करना शुरू करें"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
-msgstr ""
+msgstr "आर्ट स्टाइल"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-search-form.tsx
 msgid "ありがとう"
@@ -37670,7 +37670,7 @@ msgstr "R18 कृतियाँ सिर्फ़ 18 साल या उस�
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグを開くと、選んだ絵柄・フォロー中のユーザーで絞り込んだ作品を表示します"
-msgstr ""
+msgstr "टैग खोलने पर, चुनी गई आर्ट स्टाइल और आपके द्वारा फ़ॉलो किए गए यूज़र्स के आधार पर फ़िल्टर की गई कृतियाँ दिखाई देंगी"
 
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "サイトを開いていないときも、ブラウザの通知でお知らせします。"
@@ -43774,7 +43774,7 @@ msgstr "{pageNumber}"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "フォロー中のユーザーは、このタグの作品をまだ投稿していません"
-msgstr ""
+msgstr "आपके द्वारा फ़ॉलो किए गए यूज़र्स ने अभी तक इस टैग के साथ कोई कृति पोस्ट नहीं की है"
 
 #. placeholder {0}: REFERRAL_REWARDS.signup
 #: app/components/referral/referral-watcher.tsx
