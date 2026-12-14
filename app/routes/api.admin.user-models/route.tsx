@@ -117,7 +117,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
       proxy: moderator.proxy,
       path: `/internal/user-models/${modelId}/enable`,
       method: "POST",
-      json: {},
+      // actorUserId は API の操作の記録（audit_log）用
+      json: { actorUserId: moderator.proxy.viewer?.userId ?? null },
       fallbackError: "モデルの公開に失敗しました",
     })
   }
@@ -131,7 +132,10 @@ export async function action({ request, context }: ActionFunctionArgs) {
       proxy: moderator.proxy,
       path: `/internal/user-models/${modelId}/disable`,
       method: "POST",
-      json: { reason: `admin: ${reason}` },
+      json: {
+        reason: `admin: ${reason}`,
+        actorUserId: moderator.proxy.viewer?.userId ?? null,
+      },
       fallbackError: "モデルの非公開に失敗しました",
     })
   }

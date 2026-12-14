@@ -204,7 +204,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
           `/admin/products/${enc(String(id ?? ""))}/status`,
           {
             method: "POST",
-            body: { status: rest.status },
+            // 誰が止めたかを API の操作の記録（audit_log）に残す
+            body: { status: rest.status, reason: rest.reason, actorUserId: me },
           },
         )
       }
