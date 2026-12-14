@@ -155,7 +155,9 @@ function MarketHeader() {
                   {t`出品する`}
                 </Link>
               </Button>
-              <DropdownMenu>
+              {/* modal だと背景のスクロールを止める処理で sticky ヘッダーが外れ、
+                  スクロール後に開くとメニューごとページ上端（画面外）へ飛ぶ */}
+              <DropdownMenu modal={false}>
                 <DropdownMenuTrigger
                   className="rounded-full"
                   aria-label={t`メニュー`}
