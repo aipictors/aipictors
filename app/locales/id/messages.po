@@ -18158,6 +18158,10 @@ msgstr "Pembuatan gambar (FLUX)"
 msgid "横長 16:9"
 msgstr "Lanskap 16:9"
 
+#: app/components/market/market-age-gate.tsx
+msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
+msgstr ""
+
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
 #~ msgstr "Rating: semua umur"
@@ -47829,6 +47833,10 @@ msgstr "Cocok untuk sebagian besar model"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "プロンプトが公開されている作品では、使われたモデルや生成の設定も確認できます。"
 msgstr "Karya dengan prompt publik juga menampilkan model dan pengaturan pembuatan yang digunakan."
+
+#: app/components/market/market-age-gate.tsx
+msgid "全年齢の商品のみ表示する"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"

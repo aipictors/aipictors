@@ -36,7 +36,7 @@ const subscribe = (onChange: () => void) => {
 /**
  * 確認済みの人に一瞬も画面を見せないよう、描画の前に隠す。JavaScript の読み込みが終わる前に押しても通れるようにする
  */
-const gateScript = `(function(){var g=document.getElementById("${GATE_ID}");if(!g)return;var h=function(){g.style.display="none";document.documentElement.style.overflow=""};try{if(localStorage.getItem("${AGE_CONFIRMED_KEY}")==="true"||sessionStorage.getItem("${AGE_CONFIRMED_SESSION_KEY}")==="true"||localStorage.getItem("${DECLINED_KEY}")==="true"){h();return}}catch(_){}document.documentElement.style.overflow="hidden";var y=g.querySelector("[data-age-yes]");if(y)y.addEventListener("click",function(){try{var r=g.querySelector("[data-age-remember]");if(!r||r.checked)localStorage.setItem("${AGE_CONFIRMED_KEY}","true");else sessionStorage.setItem("${AGE_CONFIRMED_SESSION_KEY}","true");localStorage.setItem("aipictors.marketRating","all")}catch(_){}h()});var n=g.querySelector("[data-age-no]");if(n)n.addEventListener("click",function(){try{localStorage.setItem("${DECLINED_KEY}","true");localStorage.setItem("aipictors.marketRating","safe")}catch(_){}h()})})()`
+const gateScript = `(function(){var g=document.getElementById("${GATE_ID}");if(!g)return;var h=function(){g.style.display="none";document.documentElement.style.overflow=""};try{if(localStorage.getItem("${AGE_CONFIRMED_KEY}")==="true"||sessionStorage.getItem("${AGE_CONFIRMED_SESSION_KEY}")==="true"||localStorage.getItem("${DECLINED_KEY}")==="true"){h();return}}catch(_){}document.documentElement.style.overflow="hidden";var y=g.querySelector("[data-age-yes]");if(y)y.addEventListener("click",function(){try{var r=g.querySelector("[data-age-remember]");if(!r||r.checked)localStorage.setItem("${AGE_CONFIRMED_KEY}","true");else sessionStorage.setItem("${AGE_CONFIRMED_SESSION_KEY}","true");localStorage.setItem("aipictors.marketRating","all")}catch(_){}h()});g.querySelectorAll("[data-age-no],[data-age-safe]").forEach(function(n){n.addEventListener("click",function(){try{localStorage.setItem("${DECLINED_KEY}","true");localStorage.setItem("aipictors.marketRating","safe")}catch(_){}h()})})})()`
 
 /**
  * マーケットの年齢確認。最初に開いたときに出し、「はい」なら R-18 の商品も最初から出す。「いいえ」なら全年齢だけにする
@@ -128,6 +128,20 @@ export function MarketAgeGate() {
             >
               {t`いいえ（全年齢の商品だけ見る）`}
             </button>
+          </div>
+          {/* 18 歳以上でも、R-18 を出さずに見たい人向け（控えめに） */}
+          <div className="border-t pt-3 text-center">
+            <button
+              type="button"
+              data-age-safe=""
+              onClick={onNo}
+              className="inline-flex min-h-6 items-center text-muted-foreground text-xs underline underline-offset-2 hover:text-foreground"
+            >
+              {t`全年齢の商品のみ表示する`}
+            </button>
+            <p className="mt-1 text-[11px] text-muted-foreground">
+              {t`あとから右上の「すべて / 全年齢」で切り替えられます`}
+            </p>
           </div>
         </div>
       </div>
