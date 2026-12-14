@@ -1410,6 +1410,7 @@ export function TagPageView(props: Props) {
           <WorkViewerDialog
             works={dialogWorks}
             startWorkId={workDialog.workId}
+            onWorkChange={workDialog.replaceWork}
             onClose={workDialog.closeDialog}
             hasNextPage={false}
             isLoadingMore={false}

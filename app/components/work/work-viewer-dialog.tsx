@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react"
 import {
@@ -22,9 +22,9 @@ import {
 } from "~/components/ui/dialog"
 import { ViewerNextWorkCard } from "~/components/work/viewer-next-work-card"
 import { WorkCommentSectionEnhanced } from "~/components/work/work-comment-section-final"
+import { useContentText } from "~/hooks/use-content-text"
 import { logWorkView } from "~/hooks/use-count-work-view"
 import { useLocalizedWork } from "~/hooks/use-localized-work"
-import { useContentText } from "~/hooks/use-content-text"
 import { WorkActionContainer } from "~/routes/($lang)._main.posts.$post._index/components/work-action-container"
 import { WorkArticle } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -61,6 +61,8 @@ interface Props {
   loadMore?: () => void
   hasNextPage?: boolean
   isLoadingMore?: boolean
+  /** 表示中の作品が変わったとき（前後へ送ったとき）。URL の ?work= を合わせるのに使う */
+  onWorkChange?: (workId: string) => void
 }
 
 /** 要素を親要素の縦方向中央にスクロールして合わせる */
@@ -87,6 +89,7 @@ export function WorkViewerDialog({
   hasNextPage = false,
   isLoadingMore = false,
   startWorkId,
+  onWorkChange,
 }: Props): React.ReactNode {
   const { t: tl } = useLingui()
   const t = useContentText()
@@ -145,6 +148,14 @@ export function WorkViewerDialog({
 
   // ────────── 現在の作品 ──────────
   const work = works[index]
+
+  // 送った先の作品を親に知らせる（URL の ?work= を今の作品にして、戻る・再読み込み・共有で同じ作品を開く）
+  const workIdForUrl = work?.id
+  useEffect(() => {
+    if (workIdForUrl !== undefined && workIdForUrl !== startWorkId) {
+      onWorkChange?.(workIdForUrl)
+    }
+  }, [workIdForUrl])
   const isWorkCached = work ? workDataCache.has(work.id) : false
   const shouldFetchWork = work && activeWorkId === work.id && !isWorkCached
 
@@ -215,7 +226,7 @@ export function WorkViewerDialog({
   }, [activeWorkId, currentWorkId])
 
   // ────────── GraphQL Query with conditional execution ──────────
-  const { data, loading, refetch } = useQuery(workDialogQuery, {
+  const { data, refetch } = useQuery(workDialogQuery, {
     variables: { workId: work?.id || "" },
     skip: !shouldFetchWork || !work, // workが存在しない場合もスキップ
     fetchPolicy: "cache-and-network",
@@ -363,9 +374,6 @@ export function WorkViewerDialog({
       }
     }
   }, [])
-
-  // ────────── ローディング状態 ──────────
-  const isCurrentWorkLoading = (!isWorkCached && loading) || isDebouncing
 
   // ────────── 安全性チェック ──────────
   const detailFields = (currentWork ?? {}) as WorkDetailFields
@@ -540,7 +548,9 @@ export function WorkViewerDialog({
             ref={contentRef}
             className="min-w-0 flex-1 overflow-y-auto overscroll-y-contain"
           >
-            {isCurrentWorkLoading ? (
+            {/* 詳細を読む間も一覧のデータ（大きい画像）で本文を出す。以前は小さいサムネイルをぼかして出し、
+                読み終わると大きい画像に切り替わって、開くたびに画像が急に大きくなっていた */}
+            {!work.imageURL ? (
               <div className="flex h-full items-center justify-center p-4">
                 <div className="relative">
                   <img

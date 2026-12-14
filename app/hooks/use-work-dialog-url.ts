@@ -5,6 +5,8 @@ type WorkDialogUrlState = {
   isOpen: boolean
   workId: string | null
   openDialog: (workId: string) => void
+  /** 開いたまま表示中の作品を変える（前後へ送ったとき。履歴は増やさない） */
+  replaceWork: (workId: string) => void
   closeDialog: () => void
 }
 
@@ -32,6 +34,20 @@ export function useWorkDialogUrl(): WorkDialogUrlState {
     [setSearchParams],
   )
 
+  const replaceWork = useCallback(
+    (targetWorkId: string) => {
+      setSearchParams(
+        (prev) => {
+          const newParams = new URLSearchParams(prev)
+          newParams.set("work", targetWorkId)
+          return newParams
+        },
+        { replace: true, preventScrollReset: true },
+      )
+    },
+    [setSearchParams],
+  )
+
   const closeDialog = useCallback(() => {
     setSearchParams(
       (prev) => {
@@ -47,6 +63,7 @@ export function useWorkDialogUrl(): WorkDialogUrlState {
     isOpen,
     workId,
     openDialog,
+    replaceWork,
     closeDialog,
   }
 }
