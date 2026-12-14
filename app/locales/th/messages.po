@@ -17137,7 +17137,7 @@ msgstr "แสดง R18G ด้วย"
 
 #: app/components/market/market-home-page.tsx
 msgid "ログインすると、フォローしているクリエイターの新しい商品がここに並びます"
-msgstr ""
+msgstr "เมื่อเข้าสู่ระบบ สินค้าใหม่จากครีเอเตอร์ที่คุณติดตามจะแสดงที่นี่"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #~ msgid " ・ "
@@ -30376,7 +30376,7 @@ msgstr "ข้อความขอบคุณเมื่อได้รับ
 
 #: app/components/market/market-home-page.tsx
 msgid "おすすめのユーザーを見る"
-msgstr ""
+msgstr "ดูผู้ใช้แนะนำ"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -39958,7 +39958,7 @@ msgstr "เพิ่มโมเดลจาก URL"
 
 #: app/components/market/market-home-page.tsx
 msgid "フォロー中のクリエイターの商品はまだありません。Aipictors でフォローしたクリエイターが出品すると、ここに並びます。"
-msgstr ""
+msgstr "ยังไม่มีสินค้าจากครีเอเตอร์ที่คุณติดตาม เมื่อครีเอเตอร์ที่คุณติดตามใน Aipictors วางจำหน่ายสินค้า สินค้าจะมาปรากฏที่นี่"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品をホームに 7 日間大きく出す方法（プラン特典 / コイン）"

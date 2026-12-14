@@ -17136,7 +17136,7 @@ msgstr "Incluir R18G"
 
 #: app/components/market/market-home-page.tsx
 msgid "ログインすると、フォローしているクリエイターの新しい商品がここに並びます"
-msgstr ""
+msgstr "Ao entrar, os novos produtos dos criadores que você segue aparecerão aqui."
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #~ msgid " ・ "
@@ -30374,7 +30374,7 @@ msgstr "Mensagem de agradecimento de apoio"
 
 #: app/components/market/market-home-page.tsx
 msgid "おすすめのユーザーを見る"
-msgstr ""
+msgstr "Ver usuários recomendados"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -39956,7 +39956,7 @@ msgstr "Adicionar modelo por URL"
 
 #: app/components/market/market-home-page.tsx
 msgid "フォロー中のクリエイターの商品はまだありません。Aipictors でフォローしたクリエイターが出品すると、ここに並びます。"
-msgstr ""
+msgstr "Ainda não há produtos dos criadores que você segue. Quando os criadores que você segue no Aipictors publicarem produtos, eles aparecerão aqui."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品をホームに 7 日間大きく出す方法（プラン特典 / コイン）"
