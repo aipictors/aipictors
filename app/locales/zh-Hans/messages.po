@@ -14675,6 +14675,10 @@ msgstr "标记表示由创作者推广的作品"
 msgid "連続ログイン"
 msgstr "连续登录"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートした相手のプランや募集は一覧に出ず、募集についた提案やコメントも隠れます。プランのページを自分で開けば、ふつうに依頼できます。ブロックはどちらがした場合でも、お互いのプランや募集が一覧に出なくなり、依頼も提案もできなくなります。"
+msgstr "已屏蔽用户的方案和公开征稿不会出现在列表中，他们在征稿下的提案和评论也会被隐藏。如果你自己打开对方的方案页面，仍可照常委托。拉黑则无论是哪一方操作，双方的方案和公开征稿都不会出现在列表中，也无法互相委托或提案。"
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指を閉じる"
 msgstr "合拢手指"
@@ -39726,6 +39730,10 @@ msgstr "未找到作品"
 msgid "画像生成に戻る"
 msgstr "返回图片生成"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
+msgstr "你已屏蔽或拉黑的用户，其方案和公开征稿不会出现在列表中。与你存在拉黑关系的用户，无法互相委托或提案。"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "扭蛋大师"
@@ -44377,6 +44385,10 @@ msgstr "必须包含的词"
 #: app/components/market/market-product-editor.tsx
 #~ msgid "表紙の画像（必須）"
 #~ msgstr "封面图片（必填）"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートやブロックをした相手はどう見えますか？"
+msgstr "已屏蔽或拉黑的用户会如何显示？"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"

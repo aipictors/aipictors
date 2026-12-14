@@ -14675,6 +14675,10 @@ msgstr "marca as obras divulgadas pelos seus criadores"
 msgid "連続ログイン"
 msgstr "Sequência"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートした相手のプランや募集は一覧に出ず、募集についた提案やコメントも隠れます。プランのページを自分で開けば、ふつうに依頼できます。ブロックはどちらがした場合でも、お互いのプランや募集が一覧に出なくなり、依頼も提案もできなくなります。"
+msgstr "Planos e chamadas abertas de usuários silenciados não aparecem nas listas, e as propostas e comentários deles nas chamadas ficam ocultos. Se você abrir a página do plano por conta própria, pode fazer um pedido normalmente. Com um bloqueio, não importa quem bloqueou quem, nenhum dos dois vê os planos e chamadas do outro nas listas, e vocês não podem enviar pedidos nem propostas um ao outro."
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指を閉じる"
 msgstr "Fechar dedos"
@@ -39726,6 +39730,10 @@ msgstr "Obra não encontrada."
 msgid "画像生成に戻る"
 msgstr "Voltar para a geração"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
+msgstr "Planos e chamadas abertas de usuários que você silenciou ou bloqueou não aparecem nas listas. Você não pode enviar pedidos nem propostas a usuários com quem tem um bloqueio."
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "Mestre do Gacha"
@@ -44377,6 +44385,10 @@ msgstr "Palavras que devem corresponder"
 #: app/components/market/market-product-editor.tsx
 #~ msgid "表紙の画像（必須）"
 #~ msgstr "Imagem de capa (obrigatório)"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートやブロックをした相手はどう見えますか？"
+msgstr "Como aparecem os usuários silenciados ou bloqueados?"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"

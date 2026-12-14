@@ -14676,6 +14676,10 @@ msgstr "indique les œuvres promues par leurs créateurs"
 msgid "連続ログイン"
 msgstr "Connexions consécutives"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートした相手のプランや募集は一覧に出ず、募集についた提案やコメントも隠れます。プランのページを自分で開けば、ふつうに依頼できます。ブロックはどちらがした場合でも、お互いのプランや募集が一覧に出なくなり、依頼も提案もできなくなります。"
+msgstr "Les offres et appels ouverts des utilisateurs masqués n'apparaissent pas dans les listes, et leurs propositions et commentaires sur les appels sont cachés. Si vous ouvrez vous-même la page de leur offre, vous pouvez faire une demande normalement. En cas de blocage, quel que soit celui qui a bloqué l'autre, aucun de vous ne voit les offres ni les appels de l'autre dans les listes, et vous ne pouvez pas vous envoyer de demandes ni de propositions."
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指を閉じる"
 msgstr "Fermer les doigts"
@@ -39727,6 +39731,10 @@ msgstr "Œuvre introuvable."
 msgid "画像生成に戻る"
 msgstr "Retour à la génération"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
+msgstr "Les offres et appels ouverts des utilisateurs que vous avez masqués ou bloqués n'apparaissent pas dans les listes. Vous ne pouvez pas envoyer de demandes ni de propositions aux utilisateurs avec qui un blocage existe."
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "Maître du gacha"
@@ -44378,6 +44386,10 @@ msgstr "Mots qui doivent tous correspondre"
 #: app/components/market/market-product-editor.tsx
 #~ msgid "表紙の画像（必須）"
 #~ msgstr "Image de couverture (obligatoire)"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートやブロックをした相手はどう見えますか？"
+msgstr "Comment s'affichent les utilisateurs masqués ou bloqués ?"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"

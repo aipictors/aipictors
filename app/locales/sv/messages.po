@@ -14676,6 +14676,10 @@ msgstr "markerar verk som marknadsförs av sina kreatörer"
 msgid "連続ログイン"
 msgstr "Sekvens"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートした相手のプランや募集は一覧に出ず、募集についた提案やコメントも隠れます。プランのページを自分で開けば、ふつうに依頼できます。ブロックはどちらがした場合でも、お互いのプランや募集が一覧に出なくなり、依頼も提案もできなくなります。"
+msgstr "Planer och öppna förfrågningar från tystade användare visas inte i listorna, och deras förslag och kommentarer på öppna förfrågningar döljs. Om du själv öppnar deras plansida kan du beställa som vanligt. Vid en blockering, oavsett vem som blockerade vem, ser ingen av er den andras planer eller öppna förfrågningar i listorna, och ni kan inte skicka beställningar eller förslag till varandra."
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指を閉じる"
 msgstr "Stäng fingrar"
@@ -39727,6 +39731,10 @@ msgstr "Verket hittades inte."
 msgid "画像生成に戻る"
 msgstr "Tillbaka till generering"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
+msgstr "Planer och öppna förfrågningar från användare du har tystat eller blockerat visas inte i listorna. Du kan inte skicka beställningar eller förslag till användare som du har en blockering med."
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "Gacha-mästare"
@@ -44378,6 +44386,10 @@ msgstr "Ord som alla måste matcha"
 #: app/components/market/market-product-editor.tsx
 #~ msgid "表紙の画像（必須）"
 #~ msgstr "Omslagsbild (obligatorisk)"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートやブロックをした相手はどう見えますか？"
+msgstr "Hur visas tystade eller blockerade användare?"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"

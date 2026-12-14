@@ -14682,6 +14682,10 @@ msgstr "marks works promoted by their creators"
 msgid "連続ログイン"
 msgstr "Streak"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートした相手のプランや募集は一覧に出ず、募集についた提案やコメントも隠れます。プランのページを自分で開けば、ふつうに依頼できます。ブロックはどちらがした場合でも、お互いのプランや募集が一覧に出なくなり、依頼も提案もできなくなります。"
+msgstr "Plans and open calls from users you've muted don't appear in the lists, and their proposals and comments on open calls are hidden. If you open their plan page yourself, you can still send a request as usual. With a block, no matter who blocked whom, neither of you sees the other's plans or open calls in the lists, and you can't send each other requests or proposals."
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指を閉じる"
 msgstr "Close fingers"
@@ -39733,6 +39737,10 @@ msgstr "Work not found."
 msgid "画像生成に戻る"
 msgstr "Back to generation"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
+msgstr "Plans and open calls from users you've muted or blocked don't appear in the lists. You can't send requests or proposals to users you have a block with."
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "Gacha Master"
@@ -44384,6 +44392,10 @@ msgstr "Words that must all match"
 #: app/components/market/market-product-editor.tsx
 #~ msgid "表紙の画像（必須）"
 #~ msgstr "Cover image (required)"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートやブロックをした相手はどう見えますか？"
+msgstr "How do muted or blocked users appear?"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"

@@ -14675,6 +14675,10 @@ msgstr "का निशान क्रिएटर्स द्वारा �
 msgid "連続ログイン"
 msgstr "स्ट्रीक"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートした相手のプランや募集は一覧に出ず、募集についた提案やコメントも隠れます。プランのページを自分で開けば、ふつうに依頼できます。ブロックはどちらがした場合でも、お互いのプランや募集が一覧に出なくなり、依頼も提案もできなくなります。"
+msgstr "म्यूट किए गए उपयोगकर्ताओं के प्लान और ओपन कॉल सूचियों में नहीं दिखते, और ओपन कॉल पर उनके प्रस्ताव और टिप्पणियाँ भी छिप जाती हैं। अगर आप खुद उनके प्लान का पेज खोलते हैं, तो सामान्य रूप से अनुरोध कर सकते हैं। ब्लॉक होने पर, चाहे किसी ने भी ब्लॉक किया हो, आप दोनों एक-दूसरे के प्लान और ओपन कॉल सूचियों में नहीं देखेंगे, और एक-दूसरे को अनुरोध या प्रस्ताव नहीं भेज सकेंगे।"
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "指を閉じる"
 msgstr "उंगलियां बंद करें"
@@ -39725,6 +39729,10 @@ msgstr "कृति नहीं मिली।"
 msgid "画像生成に戻る"
 msgstr "जनरेशन पर वापस जाएँ"
 
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
+msgstr "जिन उपयोगकर्ताओं को आपने म्यूट या ब्लॉक किया है, उनके प्लान और ओपन कॉल सूचियों में नहीं दिखते। जिन उपयोगकर्ताओं के साथ ब्लॉक का संबंध है, उन्हें आप अनुरोध या प्रस्ताव नहीं भेज सकते।"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
 msgstr "गाचा मास्टर"
@@ -44376,6 +44384,10 @@ msgstr "ऐसे शब्द जो सभी मैच होने चाह
 #: app/components/market/market-product-editor.tsx
 #~ msgid "表紙の画像（必須）"
 #~ msgstr "कवर इमेज (अनिवार्य)"
+
+#: app/routes/($lang)._main.help._index/components/help-sections.ts
+msgid "ミュートやブロックをした相手はどう見えますか？"
+msgstr "म्यूट या ब्लॉक किए गए उपयोगकर्ता कैसे दिखते हैं?"
 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "{requiredPlanLabel} プランで使えます。プランを見る"
