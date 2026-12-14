@@ -30,7 +30,7 @@ import {
 } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"
 
-const TEMPORARILY_PRIVATE_TAGS = new Set(["ロリ"])
+const TEMPORARILY_PRIVATE_TAGS = new Set([""])
 
 /**
  * R18 のタグページ。画面は全年齢のタグページ（TagPageView）と同じ
