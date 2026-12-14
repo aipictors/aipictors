@@ -7267,6 +7267,8 @@ msgid "プランの機能を試してみませんか"
 msgstr "Попробуйте возможности вашего тарифа"
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
 msgstr "Проверка статуса платежа. Пожалуйста, проверьте баланс через некоторое время."
 
@@ -33057,6 +33059,11 @@ msgctxt "international"
 msgid "はい。このページからいつでも解約できます。支払った期間の終わりまで特典を使え、その後に料金が請求されることはありません。"
 msgstr "Да. Вы можете отменить подписку на этой странице в любое время. Привилегии сохранятся до конца оплаченного периода, после чего списания прекратятся."
 
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
 msgstr "Найдите свои любимые работы"
@@ -35463,6 +35470,8 @@ msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテ
 msgstr "Отображение R15, R18 и R18G можно настроить в меню «Настройки» → «Отображаемый контент». Нежелательные теги можно скрыть."
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
 msgstr "Не удалось подтвердить покупку монет. Если ваш баланс не увеличился, пожалуйста, обратитесь в службу поддержки."
 

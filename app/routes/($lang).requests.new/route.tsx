@@ -47,6 +47,7 @@ import {
   requestsPost,
 } from "~/lib/requests-api"
 import { cn } from "~/lib/utils"
+import { confirmPremiumCoinCheckout } from "~/lib/confirm-premium-coin-checkout"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { createMeta } from "~/utils/create-meta"
@@ -215,18 +216,23 @@ export default function NewRequestPage() {
     }
     if (checkout === "premium-success" && sessionId) {
       void (async () => {
-        try {
-          const headers = await getViewerRequestHeaders({
-            includeJsonContentType: true,
-          })
-          await fetch("/api/stripe/premium-coins-confirm", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ sessionId }),
-          })
-        } catch {}
+        const result = await confirmPremiumCoinCheckout(sessionId)
         await reloadBalance()
-        toast.success(tl`コインを購入しました。続けて依頼できます`)
+        if (result === "paid") {
+          toast.success(tl`コインを購入しました。続けて依頼できます`)
+        } else if (result === "unpaid") {
+          toast.message(
+            tl`コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています`,
+          )
+        } else if (result === "pending") {
+          toast.message(
+            tl`決済を確認しています。しばらくしてから残高をご確認ください。`,
+          )
+        } else {
+          toast.error(
+            tl`コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください`,
+          )
+        }
         clear()
       })()
     }

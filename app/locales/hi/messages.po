@@ -7267,6 +7267,8 @@ msgid "プランの機能を試してみませんか"
 msgstr "अपने प्लान की सुविधाएँ आज़माएँ?"
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
 msgstr "भुगतान की पुष्टि की जा रही है। कृपया कुछ देर बाद अपना बैलेंस जांचें।"
 
@@ -33057,6 +33059,11 @@ msgctxt "international"
 msgid "はい。このページからいつでも解約できます。支払った期間の終わりまで特典を使え、その後に料金が請求されることはありません。"
 msgstr "हाँ। आप इस पेज से जब चाहें कैंसिल कर सकते हैं। आप भुगतान की गई अवधि के अंत तक अपने लाभों का उपयोग कर सकते हैं, और आपसे दोबारा शुल्क नहीं लिया जाएगा।"
 
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
 msgstr "अपने पसंदीदा खोजें"
@@ -35463,6 +35470,8 @@ msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテ
 msgstr "सेटिंग्स → सामग्री में चुनें कि R15, R18 और R18G दिखाने हैं या नहीं। जो टैग आप नहीं देखना चाहते, उन्हें म्यूट करें।"
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
 msgstr "कॉइन की खरीद की पुष्टि नहीं हो सकी। यदि आपका बैलेंस नहीं बढ़ा है, तो कृपया हमसे संपर्क करें।"
 

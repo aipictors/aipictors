@@ -7267,6 +7267,8 @@ msgid "プランの機能を試してみませんか"
 msgstr "플랜 기능을 사용해 보시겠어요?"
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
 msgstr "결제를 확인하고 있습니다. 잠시 후 잔액을 확인해 주세요."
 
@@ -33057,6 +33059,11 @@ msgctxt "international"
 msgid "はい。このページからいつでも解約できます。支払った期間の終わりまで特典を使え、その後に料金が請求されることはありません。"
 msgstr "네. 이 페이지에서 언제든지 해지할 수 있어요. 결제한 기간이 끝날 때까지 혜택을 이용할 수 있고, 이후에 요금이 청구되지 않아요."
 
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
 msgstr "마음에 드는 작품을 찾아보세요"
@@ -35463,6 +35470,8 @@ msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテ
 msgstr "R15, R18, R18G 표시 여부는 설정 → 표시할 콘텐츠에서 선택할 수 있어요. 보고 싶지 않은 태그는 태그 뮤트로 숨길 수 있어요."
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
 msgstr "코인 구매 내역을 확인할 수 없습니다. 잔액이 늘어나지 않았다면 고객센터로 문의해 주세요."
 

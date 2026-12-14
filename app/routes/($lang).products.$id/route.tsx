@@ -78,7 +78,7 @@ import {
 import { toWwwUrl } from "~/lib/market/market-host"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
 import { cn } from "~/lib/utils"
-import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+import { confirmPremiumCoinCheckout } from "~/lib/confirm-premium-coin-checkout"
 import { MIN_CUSTOM_COINS } from "~/lib/premium-coins"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { getPathLocale } from "~/utils/locale-path"
@@ -376,37 +376,16 @@ export default function MarketProductPage() {
     if (checkout === "premium-success" && sessionId) {
       void (async () => {
         // 支払いが済んだか確かめてから知らせる（コンビニ払いは戻った時点ではまだ払われていない）
-        let reflected = false
-        let paymentStatus: string | null = null
-        try {
-          const headers = await getViewerRequestHeaders({
-            includeJsonContentType: true,
-          })
-          const response = await fetch("/api/stripe/premium-coins-confirm", {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ sessionId }),
-          })
-          const json = (await response.json()) as {
-            error: string | null
-            data?: { reflected?: boolean; paymentStatus?: string } | null
-          }
-          reflected =
-            response.ok && !json.error && json.data?.reflected === true
-          paymentStatus = json.data?.paymentStatus ?? null
-        } catch {}
+        const result = await confirmPremiumCoinCheckout(sessionId)
         reloadBalance()
-        if (reflected) {
+        if (result === "paid") {
           toast.success(t`コインを購入しました。続けて商品を購入できます`)
           setResumeBuy(true)
-        } else if (paymentStatus === "unpaid") {
+        } else if (result === "unpaid") {
           toast.message(
             t`コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。`,
           )
-        } else if (
-          paymentStatus === "pending" ||
-          paymentStatus === "rate_limited"
-        ) {
+        } else if (result === "pending") {
           toast.message(
             t`決済を確認しています。しばらくしてから残高をご確認ください。`,
           )

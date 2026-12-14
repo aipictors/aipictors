@@ -7268,6 +7268,8 @@ msgid "プランの機能を試してみませんか"
 msgstr "Vuoi provare le funzioni del tuo piano?"
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
 msgstr "Verifica del pagamento in corso. Controlla il saldo tra qualche istante."
 
@@ -33060,6 +33062,11 @@ msgctxt "international"
 msgid "はい。このページからいつでも解約できます。支払った期間の終わりまで特典を使え、その後に料金が請求されることはありません。"
 msgstr "Sì. Puoi annullare da questa pagina in qualsiasi momento. Manterrai i vantaggi fino alla fine del periodo pagato e non ti verranno addebitati ulteriori costi."
 
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
 msgstr "Trova i tuoi preferiti"
@@ -35466,6 +35473,8 @@ msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテ
 msgstr "Puoi scegliere se mostrare R15, R18 e R18G in Impostazioni → Contenuti da mostrare. Nascondi i tag indesiderati silenziandoli."
 
 #: app/routes/($lang).products.$id/route.tsx
+#: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).requests.open.new/route.tsx
 msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
 msgstr "Impossibile confermare l'acquisto delle monete. Se il saldo non è aumentato, ti preghiamo di contattare il supporto."
 
