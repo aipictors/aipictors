@@ -10295,7 +10295,7 @@ msgstr "Arrastra los puntos redondos en las líneas de los dedos hacia la izquie
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイター"
-msgstr ""
+msgstr "Creadores que sigues"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12486,7 +12486,7 @@ msgstr "Suave"
 
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイターの商品はまだありません"
-msgstr ""
+msgstr "Todavía no hay artículos de los creadores que sigues"
 
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
@@ -13336,7 +13336,7 @@ msgstr "Descríbelo y paga con monedas"
 
 #: app/routes/($lang).items/route.tsx
 msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
-msgstr ""
+msgstr "Inicia sesión para ver los artículos de los creadores que sigues"
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -18158,7 +18158,7 @@ msgstr "Horizontal 16:9"
 
 #: app/components/market/market-age-gate.tsx
 msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
-msgstr ""
+msgstr "Puedes cambiar esto más tarde mediante \"Todo / Para todas las edades\" en la esquina superior derecha"
 
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
@@ -32482,7 +32482,7 @@ msgstr "Los miembros de Lite obtienen el primer mes por ¥{upgradeFirstMonthPric
 
 #: app/routes/($lang).items/route.tsx
 msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
-msgstr ""
+msgstr "Cuando los creadores que sigues en Aipictors publiquen artículos, aparecerán aquí"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
@@ -33409,7 +33409,7 @@ msgstr "Si la descarga no comienza, presiona “Guardar”."
 #. placeholder {0}: section.count.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}点"
-msgstr ""
+msgstr "{0} artículos"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45939,7 +45939,7 @@ msgstr "Ranking habilitado"
 #. placeholder {0}: following.sellerCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}人の新しい作品"
-msgstr ""
+msgstr "Nuevas obras de {0} personas"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
@@ -47834,7 +47834,7 @@ msgstr "Las obras con prompts públicos también muestran el modelo y los ajuste
 
 #: app/components/market/market-age-gate.tsx
 msgid "全年齢の商品のみ表示する"
-msgstr ""
+msgstr "Mostrar solo artículos para todas las edades"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"

@@ -10296,7 +10296,7 @@ msgstr "Dra de runda punkterna på fingerlinjerna åt vänster eller höger för
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイター"
-msgstr ""
+msgstr "Kreatörer du följer"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12487,7 +12487,7 @@ msgstr "Mjukt"
 
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイターの商品はまだありません"
-msgstr ""
+msgstr "Det finns inga artiklar från kreatörer du följer ännu"
 
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
@@ -13337,7 +13337,7 @@ msgstr "Beskriv det och betala med mynt"
 
 #: app/routes/($lang).items/route.tsx
 msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
-msgstr ""
+msgstr "Logga in för att se artiklar från kreatörer du följer"
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -18160,7 +18160,7 @@ msgstr "Liggande 16:9"
 
 #: app/components/market/market-age-gate.tsx
 msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
-msgstr ""
+msgstr "Du kan ändra detta senare via \"Alla / Alla åldrar\" längst upp till höger"
 
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
@@ -32484,7 +32484,7 @@ msgstr "Lite-medlemmar får första månaden för ¥{upgradeFirstMonthPrice}."
 
 #: app/routes/($lang).items/route.tsx
 msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
-msgstr ""
+msgstr "När kreatörer du följer på Aipictors lägger upp artiklar visas de här"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
@@ -33411,7 +33411,7 @@ msgstr "Om nedladdningen inte startar, tryck på \"Spara\"."
 #. placeholder {0}: section.count.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}点"
-msgstr ""
+msgstr "{0} st"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45941,7 +45941,7 @@ msgstr "Topplista aktiverad"
 #. placeholder {0}: following.sellerCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}人の新しい作品"
-msgstr ""
+msgstr "Nya verk från {0} personer"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
@@ -47836,7 +47836,7 @@ msgstr "För verk med offentliga prompter kan du också se modellen och inställ
 
 #: app/components/market/market-age-gate.tsx
 msgid "全年齢の商品のみ表示する"
-msgstr ""
+msgstr "Visa endast artiklar för alla åldrar"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"

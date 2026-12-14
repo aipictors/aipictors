@@ -10296,7 +10296,7 @@ msgstr "Faites glisser les points ronds sur les lignes des doigts vers la gauche
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイター"
-msgstr ""
+msgstr "Créateurs suivis"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12487,7 +12487,7 @@ msgstr "Doux"
 
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイターの商品はまだありません"
-msgstr ""
+msgstr "Il n'y a pas encore d'articles de créateurs que vous suivez"
 
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
@@ -13337,7 +13337,7 @@ msgstr "Décrivez-la et payez avec des pièces"
 
 #: app/routes/($lang).items/route.tsx
 msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
-msgstr ""
+msgstr "Connectez-vous pour voir les articles des créateurs que vous suivez"
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -18160,7 +18160,7 @@ msgstr "Paysage 16:9"
 
 #: app/components/market/market-age-gate.tsx
 msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
-msgstr ""
+msgstr "Vous pouvez changer cela plus tard via « Tout / Tout public » en haut à droite"
 
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
@@ -32484,7 +32484,7 @@ msgstr "Le premier mois à {upgradeFirstMonthPrice} ¥, réservé aux membres Li
 
 #: app/routes/($lang).items/route.tsx
 msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
-msgstr ""
+msgstr "Lorsque les créateurs que vous suivez sur Aipictors publieront des articles, ils apparaîtront ici"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
@@ -33411,7 +33411,7 @@ msgstr "Si le téléchargement ne démarre pas, veuillez appuyer sur « Enregist
 #. placeholder {0}: section.count.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}点"
-msgstr ""
+msgstr "{0} articles"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45941,7 +45941,7 @@ msgstr "Classement activé"
 #. placeholder {0}: following.sellerCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}人の新しい作品"
-msgstr ""
+msgstr "Nouvelles œuvres de {0} personnes"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
@@ -47836,7 +47836,7 @@ msgstr "Les œuvres dont le prompt est public affichent également le modèle et
 
 #: app/components/market/market-age-gate.tsx
 msgid "全年齢の商品のみ表示する"
-msgstr ""
+msgstr "Afficher uniquement les articles tout public"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"

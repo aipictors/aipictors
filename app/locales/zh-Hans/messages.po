@@ -10295,7 +10295,7 @@ msgstr "左右拖动手指线条上的圆点，即可弯曲对应的关节"
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイター"
-msgstr ""
+msgstr "我关注的创作者"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12486,7 +12486,7 @@ msgstr "柔和"
 
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイターの商品はまだありません"
-msgstr ""
+msgstr "还没有关注的创作者发布商品"
 
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
@@ -13336,7 +13336,7 @@ msgstr "填写内容并使用金币约稿"
 
 #: app/routes/($lang).items/route.tsx
 msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
-msgstr ""
+msgstr "登录后即可查看已关注创作者的商品"
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -18158,7 +18158,7 @@ msgstr "横版 16:9"
 
 #: app/components/market/market-age-gate.tsx
 msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
-msgstr ""
+msgstr "之后可以随时通过右上角的“全部 / 全年龄”进行切换"
 
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
@@ -32483,7 +32483,7 @@ msgstr "将适用 Lite 用户专享的首月 ¥{upgradeFirstMonthPrice}。"
 
 #: app/routes/($lang).items/route.tsx
 msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
-msgstr ""
+msgstr "当你关注的 Aipictors 创作者发布商品时，会显示在这里"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
@@ -33410,7 +33410,7 @@ msgstr "如果下载未自动开始，请点击“保存”。"
 #. placeholder {0}: section.count.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}点"
-msgstr ""
+msgstr "{0}件"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45940,7 +45940,7 @@ msgstr "开启排行榜"
 #. placeholder {0}: following.sellerCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}人の新しい作品"
-msgstr ""
+msgstr "{0}位创作者的新作品"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
@@ -47835,7 +47835,7 @@ msgstr "在公开提示词的作品中，可以查看使用的模型和生成设
 
 #: app/components/market/market-age-gate.tsx
 msgid "全年齢の商品のみ表示する"
-msgstr ""
+msgstr "仅显示全年龄商品"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"

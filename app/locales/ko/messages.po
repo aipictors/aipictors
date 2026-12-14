@@ -10295,7 +10295,7 @@ msgstr "손가락 선의 둥근 점을 좌우로 드래그하면 관절이 굽�
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイター"
-msgstr ""
+msgstr "팔로우 중인 크리에이터"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12486,7 +12486,7 @@ msgstr "부드럽게"
 
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイターの商品はまだありません"
-msgstr ""
+msgstr "팔로우 중인 크리에이터의 상품이 아직 없습니다"
 
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
@@ -13336,7 +13336,7 @@ msgstr "내용을 적고 코인으로 의뢰"
 
 #: app/routes/($lang).items/route.tsx
 msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
-msgstr ""
+msgstr "로그인하면 팔로우 중인 크리에이터의 상품을 볼 수 있습니다"
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -18158,7 +18158,7 @@ msgstr "가로 16:9"
 
 #: app/components/market/market-age-gate.tsx
 msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
-msgstr ""
+msgstr "나중에 우측 상단의 ‘전체 / 전체 이용가’에서 전환할 수 있습니다"
 
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
@@ -32482,7 +32482,7 @@ msgstr "Lite 회원은 첫 달 ¥{upgradeFirstMonthPrice}이 적용돼요."
 
 #: app/routes/($lang).items/route.tsx
 msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
-msgstr ""
+msgstr "Aipictors에서 팔로우한 크리에이터가 상품을 등록하면 여기에 표시됩니다"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
@@ -33409,7 +33409,7 @@ msgstr "저장이 시작되지 않으면 ‘저장하기’를 눌러 주세요.
 #. placeholder {0}: section.count.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}点"
-msgstr ""
+msgstr "{0}개"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45939,7 +45939,7 @@ msgstr "랭킹 있음"
 #. placeholder {0}: following.sellerCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}人の新しい作品"
-msgstr ""
+msgstr "{0}명의 새로운 작품"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
@@ -47834,7 +47834,7 @@ msgstr "프롬프트가 공개된 작품에서는 사용된 모델과 생성 설
 
 #: app/components/market/market-age-gate.tsx
 msgid "全年齢の商品のみ表示する"
-msgstr ""
+msgstr "전체 이용가 상품만 표시"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"

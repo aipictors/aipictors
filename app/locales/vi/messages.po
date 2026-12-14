@@ -10296,7 +10296,7 @@ msgstr "Kéo các điểm tròn trên đường ngón tay sang trái hoặc ph�
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイター"
-msgstr ""
+msgstr "Nhà sáng tạo bạn đang theo dõi"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12487,7 +12487,7 @@ msgstr "Mềm"
 
 #: app/routes/($lang).items/route.tsx
 msgid "フォロー中のクリエイターの商品はまだありません"
-msgstr ""
+msgstr "Chưa có sản phẩm nào từ nhà sáng tạo bạn theo dõi"
 
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
@@ -13337,7 +13337,7 @@ msgstr "Viết mô tả và đặt hàng bằng xu"
 
 #: app/routes/($lang).items/route.tsx
 msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
-msgstr ""
+msgstr "Đăng nhập để xem sản phẩm từ các nhà sáng tạo bạn theo dõi"
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -18160,7 +18160,7 @@ msgstr "Ngang 16:9"
 
 #: app/components/market/market-age-gate.tsx
 msgid "あとから右上の「すべて / 全年齢」で切り替えられます"
-msgstr ""
+msgstr "Bạn có thể chuyển đổi sau bằng cách chọn \"Tất cả / Mọi lứa tuổi\" ở góc trên bên phải"
 
 #: app/routes/($lang).albums._index/route.tsx
 #~ msgid "年齢制限：すべて"
@@ -32484,7 +32484,7 @@ msgstr "Tháng đầu tiên được áp dụng mức giá ¥{upgradeFirstMonthP
 
 #: app/routes/($lang).items/route.tsx
 msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
-msgstr ""
+msgstr "Khi nhà sáng tạo bạn theo dõi trên Aipictors đăng sản phẩm, chúng sẽ xuất hiện tại đây"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
@@ -33411,7 +33411,7 @@ msgstr "Nếu quá trình tải xuống không bắt đầu, vui lòng nhấn \"
 #. placeholder {0}: section.count.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}点"
-msgstr ""
+msgstr "{0} sản phẩm"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45941,7 +45941,7 @@ msgstr "Có bảng xếp hạng"
 #. placeholder {0}: following.sellerCount.toLocaleString()
 #: app/components/market/market-home-page.tsx
 msgid "{0}人の新しい作品"
-msgstr ""
+msgstr "Tác phẩm mới từ {0} người"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
@@ -47836,7 +47836,7 @@ msgstr "Các tác phẩm công khai prompt cũng hiển thị mô hình và cài
 
 #: app/components/market/market-age-gate.tsx
 msgid "全年齢の商品のみ表示する"
-msgstr ""
+msgstr "Chỉ hiển thị sản phẩm mọi lứa tuổi"
 
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 msgid "OpenPose"
