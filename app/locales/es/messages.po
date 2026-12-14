@@ -43201,7 +43201,7 @@ msgstr "Es de uso básico gratuito. La generación de imágenes es gratuita hast
 #. placeholder {0}: rest.length
 #: app/components/market/market-product-card.tsx
 msgid "ほか{0}点"
-msgstr ""
+msgstr "y {0} más"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

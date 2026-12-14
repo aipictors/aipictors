@@ -43202,7 +43202,7 @@ msgstr "基本功能免費使用。圖片生成每日免費 10 張。"
 #. placeholder {0}: rest.length
 #: app/components/market/market-product-card.tsx
 msgid "ほか{0}点"
-msgstr ""
+msgstr "以及其他 {0} 項"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

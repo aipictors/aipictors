@@ -43202,7 +43202,7 @@ msgstr "O uso básico é gratuito. A geração de imagens é gratuita até 10 po
 #. placeholder {0}: rest.length
 #: app/components/market/market-product-card.tsx
 msgid "ほか{0}点"
-msgstr ""
+msgstr "e mais {0}"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

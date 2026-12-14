@@ -43201,7 +43201,7 @@ msgstr "기본적으로 무료로 이용하실 수 있습니다. 이미지 생�
 #. placeholder {0}: rest.length
 #: app/components/market/market-product-card.tsx
 msgid "ほか{0}点"
-msgstr ""
+msgstr "외 {0}개"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

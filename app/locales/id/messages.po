@@ -43203,7 +43203,7 @@ msgstr "Dasarnya dapat digunakan secara gratis. Pembuatan gambar gratis hingga 1
 #. placeholder {0}: rest.length
 #: app/components/market/market-product-card.tsx
 msgid "ほか{0}点"
-msgstr ""
+msgstr "dan {0} lainnya"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
