@@ -14871,6 +14871,7 @@ msgstr "구성에서 사용된 모델은 현재 생성에 사용할 수 없습�
 
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/market/market-linked-works.tsx
+#: app/components/market/market-product-card.tsx
 #: app/components/market/market-work-picker.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-related-list.tsx
@@ -43196,6 +43197,11 @@ msgstr "만들고 싶은 장면을 적어주세요."
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。"
 msgstr "기본적으로 무료로 이용하실 수 있습니다. 이미지 생성은 매일 10장까지 무료입니다."
+
+#. placeholder {0}: rest.length
+#: app/components/market/market-product-card.tsx
+msgid "ほか{0}点"
+msgstr ""
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"

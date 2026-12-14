@@ -38,7 +38,7 @@ import {
   writeMarketRatingMode,
 } from "~/components/market/market-mode"
 import {
-  MarketProductGrid,
+  MarketGroupedProductGrid,
   MarketProductGridSkeleton,
 } from "~/components/market/market-product-card"
 import { Button } from "~/components/ui/button"
@@ -576,9 +576,11 @@ export default function MarketItemsPage() {
               </div>
             </div>
           ) : (
-            <MarketProductGrid
+            <MarketGroupedProductGrid
+              key={key}
               products={visible}
               users={data.users}
+              perSeller={2}
               priorityCount={4}
               className={cn(loading && "opacity-60 transition-opacity")}
             />

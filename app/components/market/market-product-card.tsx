@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { Link } from "~/lib/app/locale-router"
-import { ChevronRightIcon, HeartIcon } from "lucide-react"
+import { ChevronDownIcon, ChevronRightIcon, HeartIcon } from "lucide-react"
+import { Fragment, useState } from "react"
 import {
   type MarketProduct,
   type MarketUsers,
@@ -219,6 +220,88 @@ export function MarketProductGrid(props: {
           priority={index < (props.priorityCount ?? 0)}
         />
       ))}
+    </div>
+  )
+}
+
+/**
+ * 一覧で、同じ出品者の商品を perSeller 点までにまとめるグリッド。
+ * 残りは 2 点目の後ろの「もっと見る」のタイルにまとめ、押すとその場に広げる（ページの中で）
+ */
+export function MarketGroupedProductGrid(props: {
+  products: MarketProduct[]
+  users: MarketUsers
+  perSeller?: number
+  className?: string
+  priorityCount?: number
+}) {
+  const { t } = useLingui()
+  const perSeller = props.perSeller ?? 2
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set())
+  // 出品者ごとの商品（並びの順）
+  const bySeller = new Map<string, MarketProduct[]>()
+  for (const product of props.products) {
+    const list = bySeller.get(product.userId) ?? []
+    list.push(product)
+    bySeller.set(product.userId, list)
+  }
+  const shownCount = new Map<string, number>()
+  let index = 0
+  return (
+    <div
+      className={cn(
+        "grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4",
+        props.className,
+      )}
+    >
+      {props.products.map((product) => {
+        const sellerId = product.userId
+        const all = bySeller.get(sellerId) ?? []
+        const n = shownCount.get(sellerId) ?? 0
+        // まとめた残りは、広げたときに perSeller 点目の後ろへまとめて出すので、ここでは出さない
+        if (n >= perSeller) return null
+        shownCount.set(sellerId, n + 1)
+        const isLast = n + 1 === perSeller
+        const rest = isLast ? all.slice(perSeller) : []
+        const open = expanded.has(sellerId)
+        const card = (item: MarketProduct) => (
+          <MarketProductCard
+            key={item.id}
+            product={item}
+            users={props.users}
+            priority={index++ < (props.priorityCount ?? 0)}
+          />
+        )
+        return (
+          <Fragment key={product.id}>
+            {card(product)}
+            {rest.length > 0 &&
+              (open ? (
+                rest.map(card)
+              ) : (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpanded((prev) => new Set(prev).add(sellerId))
+                  }
+                  className="group flex min-h-40 min-w-0 flex-col items-center justify-center gap-2 rounded-lg border border-dashed bg-muted/30 p-3 text-center transition-colors hover:bg-muted"
+                >
+                  <MarketUserAvatar user={props.users[sellerId]} size={40} />
+                  <span className="line-clamp-1 max-w-full text-muted-foreground text-xs">
+                    {props.users[sellerId]?.name ?? ""}
+                  </span>
+                  <span className="font-bold text-sm">
+                    {t`ほか${rest.length}点`}
+                  </span>
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-foreground px-3 py-1 font-bold text-background text-xs">
+                    {t`もっと見る`}
+                    <ChevronDownIcon className="size-3.5" />
+                  </span>
+                </button>
+              ))}
+          </Fragment>
+        )
+      })}
     </div>
   )
 }
