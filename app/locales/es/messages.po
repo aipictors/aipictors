@@ -36725,7 +36725,6 @@ msgid "さっそく生成する"
 msgstr "Empezar a generar"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
 msgstr "Estilo artístico"
 
@@ -38142,6 +38141,10 @@ msgstr "/mes (impuestos inc.) {usd}"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "脚の長さ"
 msgstr "Longitud de las piernas"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ほかの並び順"
+msgstr ""
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -49245,6 +49248,10 @@ msgstr "Composición por IA"
 #: app/components/style-creators/style-names.ts
 msgid "ケモノ・獣人"
 msgstr "Kemono / Furry"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "絵柄で絞り込む"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"

@@ -79,6 +79,14 @@ type Props = LoaderData & {
   isSensitive?: boolean
 }
 
+/** 並び順の行に出す並び順。ブックマーク・コメント順は「絞り込み」の中に置き、行には絵柄を並べる */
+const MAIN_ORDERS: TagPageOrderBy[] = [
+  "LIKES_COUNT",
+  "DATE_CREATED",
+  "VIEWS_COUNT",
+]
+const SUB_ORDERS: TagPageOrderBy[] = ["BOOKMARKS_COUNT", "COMMENTS_COUNT"]
+
 const viewerFollowedTagsQuery = graphql(
   `query TagPageViewerFollowedTags($offset: Int!, $limit: Int!) {
     viewer {
@@ -537,17 +545,6 @@ export function TagPageView(props: Props) {
           },
         ]
       : []),
-    ...(query.style
-      ? [
-          {
-            key: "style",
-            label:
-              styleItems.find((item) => item.value === query.style)?.label ??
-              "",
-            clearTo: hrefWith({ style: null }),
-          },
-        ]
-      : []),
     ...(query.period
       ? [
           {
@@ -903,15 +900,14 @@ export function TagPageView(props: Props) {
                 />
               </FilterGroup>
             )}
-            <FilterGroup label={tl`絵柄`}>
+            <FilterGroup label={tl`ほかの並び順`}>
               <Segmented
-                legend={tl`絵柄`}
-                active={query.style ?? "all"}
-                items={styleItems.map((item) => ({
-                  ...item,
-                  to: hrefWith({
-                    style: item.value === "all" ? null : item.value,
-                  }),
+                legend={tl`ほかの並び順`}
+                active={query.orderBy}
+                items={SUB_ORDERS.map((orderBy) => ({
+                  value: orderBy,
+                  label: orderLabels[orderBy],
+                  to: hrefWith({ orderBy, sort: "DESC" }),
                 }))}
               />
             </FilterGroup>
@@ -983,7 +979,7 @@ export function TagPageView(props: Props) {
             aria-label={tl`並び順`}
             className={cn(appPillRowClassName, "min-w-0 flex-1")}
           >
-            {(Object.keys(orderLabels) as TagPageOrderBy[]).map((orderBy) => {
+            {MAIN_ORDERS.map((orderBy) => {
               const isActive = query.orderBy === orderBy
               return (
                 <NavButton
@@ -995,6 +991,40 @@ export function TagPageView(props: Props) {
                   className={appPillTabClassName(isActive)}
                 >
                   {orderLabels[orderBy]}
+                </NavButton>
+              )
+            })}
+            {/* ブックマーク・コメント順は「絞り込み」の中（選んでいる間はここにも出す） */}
+            {SUB_ORDERS.includes(query.orderBy) && (
+              <NavButton
+                role="tab"
+                aria-selected
+                to={hrefWith({ orderBy: query.orderBy, sort: "DESC" })}
+                replace
+                className={appPillTabClassName(true)}
+              >
+                {orderLabels[query.orderBy]}
+              </NavButton>
+            )}
+            {/* 絵柄（並び順の横で 1 回で切り替える） */}
+            <span
+              aria-hidden
+              className="mx-1 h-5 w-px shrink-0 self-center bg-border"
+            />
+            {styleItems.map((item) => {
+              const isActive = (query.style ?? "all") === item.value
+              return (
+                <NavButton
+                  key={item.value}
+                  aria-pressed={isActive}
+                  title={tl`絵柄で絞り込む`}
+                  to={hrefWith({
+                    style: item.value === "all" ? null : item.value,
+                  })}
+                  replace
+                  className={appPillTabClassName(isActive)}
+                >
+                  {item.label}
                 </NavButton>
               )
             })}

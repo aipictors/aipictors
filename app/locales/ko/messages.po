@@ -36725,7 +36725,6 @@ msgid "さっそく生成する"
 msgstr "바로 생성하기"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
-#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄"
 msgstr "화풍"
 
@@ -38142,6 +38141,10 @@ msgstr "/월(세금 포함) {usd}"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "脚の長さ"
 msgstr "다리 길이"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "ほかの並び順"
+msgstr ""
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -49245,6 +49248,10 @@ msgstr "AI로 구도"
 #: app/components/style-creators/style-names.ts
 msgid "ケモノ・獣人"
 msgstr "케모노·수인"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "絵柄で絞り込む"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
