@@ -23239,7 +23239,7 @@ msgstr "Pameran Lencana"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open as page"
 msgid "ページ"
-msgstr ""
+msgstr "Halaman"
 
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
@@ -30048,7 +30048,7 @@ msgstr "Dibatalkan"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
-msgstr ""
+msgstr "Buka karya di atas daftar (bisa beralih ke karya sebelumnya/berikutnya)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
@@ -31542,7 +31542,7 @@ msgstr "Masalah Anda mungkin dapat diselesaikan tanpa perlu pergi."
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open in dialog"
 msgid "ポップアップ"
-msgstr ""
+msgstr "Pop-up"
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36962,7 +36962,7 @@ msgstr "🏆 Terpilih"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品のページへ移動して開く"
-msgstr ""
+msgstr "Buka dengan berpindah ke halaman karya"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"

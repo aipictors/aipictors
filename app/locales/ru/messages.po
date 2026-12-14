@@ -23237,7 +23237,7 @@ msgstr "Витрина значков"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open as page"
 msgid "ページ"
-msgstr ""
+msgstr "Страница"
 
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
@@ -30046,7 +30046,7 @@ msgstr "Отменено"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
-msgstr ""
+msgstr "Открыть работы поверх списка (с переходом к предыдущей/следующей)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
@@ -31540,7 +31540,7 @@ msgstr "Возможно, проблему можно решить, не уда�
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open in dialog"
 msgid "ポップアップ"
-msgstr ""
+msgstr "Всплывающее окно"
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36960,7 +36960,7 @@ msgstr "🏆 Выбрано"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品のページへ移動して開く"
-msgstr ""
+msgstr "Перейти на страницу работы"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"

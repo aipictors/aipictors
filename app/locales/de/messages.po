@@ -23238,7 +23238,7 @@ msgstr "Vorzeige-Badges"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open as page"
 msgid "ページ"
-msgstr ""
+msgstr "Seite"
 
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
@@ -30047,7 +30047,7 @@ msgstr "Abgebrochen"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
-msgstr ""
+msgstr "Werke über der Liste öffnen (Navigation zum vorherigen/nächsten Werk möglich)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
@@ -31541,7 +31541,7 @@ msgstr "Vielleicht lässt sich dein Anliegen auch ohne ein Verlassen der Seite l
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open in dialog"
 msgid "ポップアップ"
-msgstr ""
+msgstr "Pop-up"
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36961,7 +36961,7 @@ msgstr "🏆 Ausgewählt"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品のページへ移動して開く"
-msgstr ""
+msgstr "Zur Werk-Seite weiterleiten und öffnen"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"

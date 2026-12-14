@@ -23238,7 +23238,7 @@ msgstr "展示"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open as page"
 msgid "ページ"
-msgstr ""
+msgstr "页面"
 
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
@@ -30047,7 +30047,7 @@ msgstr "已取消"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
-msgstr ""
+msgstr "在列表上方叠加打开作品（可切换至前后的作品）"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
@@ -31541,7 +31541,7 @@ msgstr "也许无需离开也能解决问题"
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Open in dialog"
 msgid "ポップアップ"
-msgstr ""
+msgstr "弹窗"
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36961,7 +36961,7 @@ msgstr "🏆 已采用"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品のページへ移動して開く"
-msgstr ""
+msgstr "跳转至作品页面打开"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"
