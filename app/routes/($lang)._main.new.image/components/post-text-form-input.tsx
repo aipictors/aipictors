@@ -12,6 +12,7 @@ import { PostFormItemAlbum } from "~/routes/($lang)._main.new.image/components/p
 import { PostFormItemCaption } from "~/routes/($lang)._main.new.image/components/post-form-item-caption"
 import { PostFormItemCaptionPosition } from "~/routes/($lang)._main.new.image/components/post-form-item-caption-position"
 import { PostFormItemDate } from "~/routes/($lang)._main.new.image/components/post-form-item-date"
+import { PostFormGuestNameNotice } from "~/routes/($lang)._main.new.image/components/post-form-guest-name-notice"
 import { PostFormAutoTranslateNote } from "~/routes/($lang)._main.new.image/components/post-form-auto-translate-note"
 import { PostFormItemEvent } from "~/routes/($lang)._main.new.image/components/post-form-item-event"
 import { PostFormItemFanzaLink } from "~/routes/($lang)._main.new.image/components/post-form-item-fanza-link"
@@ -337,6 +338,7 @@ export function PostTextFormInput(props: Props) {
         }}
         caption={props.state.caption}
       />
+      <PostFormGuestNameNotice />
       <PostFormAutoTranslateNote />
       <PostFormItemCaptionPosition
         isCaptionBeforeBody={props.state.isCaptionBeforeBody}

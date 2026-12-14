@@ -11,6 +11,7 @@ import { PostFormItemAdvertising } from "~/routes/($lang)._main.new.image/compon
 import { PostFormItemAlbum } from "~/routes/($lang)._main.new.image/components/post-form-item-album"
 import { PostFormItemBotGrading } from "~/routes/($lang)._main.new.image/components/post-form-item-bot-grading"
 import { PostFormItemDate } from "~/routes/($lang)._main.new.image/components/post-form-item-date"
+import { PostFormGuestNameNotice } from "~/routes/($lang)._main.new.image/components/post-form-guest-name-notice"
 import { PostFormAutoTranslateNote } from "~/routes/($lang)._main.new.image/components/post-form-auto-translate-note"
 import { PostFormItemEvent } from "~/routes/($lang)._main.new.image/components/post-form-item-event"
 import { PostFormItemFanzaLink } from "~/routes/($lang)._main.new.image/components/post-form-item-fanza-link"
@@ -338,6 +339,7 @@ export function PostImageFormInput(props: Props) {
         token={props.token ?? null}
         onContentGenerated={props.onContentGenerated || (() => {})}
       />
+      <PostFormGuestNameNotice />
       <PostFormAutoTranslateNote />
       <PostFormItemTags
         whiteListTags={tagOptions()}

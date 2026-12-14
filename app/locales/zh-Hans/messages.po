@@ -11995,6 +11995,10 @@ msgstr "参与方法与规则"
 msgid "一括解除"
 msgstr "全部取消"
 
+#: app/components/random-user-name-button.tsx
+msgid "ランダムな名前"
+msgstr ""
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "虹のしずく"
@@ -31224,6 +31228,10 @@ msgstr "再抽 1 次即可兑换任意奖品（UUR 除外）！"
 msgid "人形を追加"
 msgstr "添加人偶"
 
+#: app/routes/($lang)._main.new.image/components/post-form-guest-name-notice.tsx
+msgid "名前を設定する"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "既に応答済みです"
@@ -32049,6 +32057,10 @@ msgstr "桌子"
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "この日はもうお題が決まっています。別の日を選んでください。"
 msgstr "这一天已经确定了主题。请选择其他日期。"
+
+#: app/routes/($lang)._main.new.image/components/post-form-guest-name-notice.tsx
+msgid "名前が guest のままです。名前を設定すると、ほかの方と見分けてもらいやすくなります。"
+msgstr ""
 
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」はこの形式に対応していないため追加できません"
@@ -43031,6 +43043,11 @@ msgstr "清除搜索"
 msgid "スペースか Enter で区切ります。探されやすい言葉を入れましょう"
 msgstr "用空格或回车分隔。请使用易于被搜索到的关键词"
 
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+#: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
+msgid "登録時にランダムな英単語の名前を付けています。お好きな名前にいつでも変更できます。"
+msgstr ""
+
 #: app/components/user-models/user-model-edit-dialog.tsx
 msgid "ファイル以外の情報はいつでも変更できます"
 msgstr "除文件外的信息可随时修改"
@@ -47387,6 +47404,10 @@ msgstr "AI 插画投稿网站 Aipictors 的应用。随时随地接收通知，�
 msgctxt "meta recommended"
 msgid "推薦作品一覧"
 msgstr "推荐作品"
+
+#: app/components/random-user-name-button.tsx
+msgid "ランダムな名前を入れる"
+msgstr ""
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "Enter で追加（例: 水彩, 背景）"
