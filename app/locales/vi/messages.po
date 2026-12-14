@@ -1503,7 +1503,7 @@ msgstr "Văn bản"
 
 #: app/components/market/pictor-chan-walking.tsx
 msgid "歩いているぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan đang đi bộ"
 
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
@@ -22875,7 +22875,7 @@ msgstr "Chỉ sử dụng những hình ảnh bạn có quyền huấn luyện, 
 
 #: app/components/market/market-product-card.tsx
 msgid "作品を探しています…"
-msgstr ""
+msgstr "Đang tìm kiếm tác phẩm..."
 
 #: app/config.ts
 msgctxt "meta"

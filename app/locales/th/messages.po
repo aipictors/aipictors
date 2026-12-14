@@ -1503,7 +1503,7 @@ msgstr "ข้อความ"
 
 #: app/components/market/pictor-chan-walking.tsx
 msgid "歩いているぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan กำลังเดิน"
 
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
@@ -22876,7 +22876,7 @@ msgstr "โปรดใช้เฉพาะภาพที่คุณมีส
 
 #: app/components/market/market-product-card.tsx
 msgid "作品を探しています…"
-msgstr ""
+msgstr "กำลังค้นหาผลงาน..."
 
 #: app/config.ts
 msgctxt "meta"

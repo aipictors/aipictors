@@ -1503,7 +1503,7 @@ msgstr "Teks"
 
 #: app/components/market/pictor-chan-walking.tsx
 msgid "歩いているぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan sedang berjalan"
 
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
@@ -22875,7 +22875,7 @@ msgstr "Gunakan hanya gambar yang memiliki hak untuk dilatih, seperti gambar yan
 
 #: app/components/market/market-product-card.tsx
 msgid "作品を探しています…"
-msgstr ""
+msgstr "Mencari karya..."
 
 #: app/config.ts
 msgctxt "meta"

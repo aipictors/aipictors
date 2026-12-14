@@ -1503,7 +1503,7 @@ msgstr "文本"
 
 #: app/components/market/pictor-chan-walking.tsx
 msgid "歩いているぴくたーちゃん"
-msgstr ""
+msgstr "行走中的 Pictor-chan"
 
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
@@ -22874,7 +22874,7 @@ msgstr "请仅使用你有权进行训练的图片，例如你自己绘制或制
 
 #: app/components/market/market-product-card.tsx
 msgid "作品を探しています…"
-msgstr ""
+msgstr "正在搜索作品..."
 
 #: app/config.ts
 msgctxt "meta"

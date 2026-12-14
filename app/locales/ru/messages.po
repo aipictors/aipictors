@@ -1503,7 +1503,7 @@ msgstr "Текст"
 
 #: app/components/market/pictor-chan-walking.tsx
 msgid "歩いているぴくたーちゃん"
-msgstr ""
+msgstr "Идущая Pictor-chan"
 
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
@@ -22873,7 +22873,7 @@ msgstr "Используйте только те изображения, на к
 
 #: app/components/market/market-product-card.tsx
 msgid "作品を探しています…"
-msgstr ""
+msgstr "Поиск работ..."
 
 #: app/config.ts
 msgctxt "meta"

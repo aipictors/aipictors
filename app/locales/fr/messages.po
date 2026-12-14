@@ -1503,7 +1503,7 @@ msgstr "Texte"
 
 #: app/components/market/pictor-chan-walking.tsx
 msgid "歩いているぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan qui marche"
 
 #: app/utils/leave-survey.ts
 msgid "夜など混む時間"
@@ -22875,7 +22875,7 @@ msgstr "Utilisez uniquement des images pour lesquelles vous avez les droits, com
 
 #: app/components/market/market-product-card.tsx
 msgid "作品を探しています…"
-msgstr ""
+msgstr "Recherche d'œuvres en cours..."
 
 #: app/config.ts
 msgctxt "meta"
