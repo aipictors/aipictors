@@ -3165,7 +3165,7 @@ msgstr "Anime illustrations, realistic images, backgrounds and more. Choose from
 #. placeholder {0}: review.worksTopPercent
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "上位 {0}%"
-msgstr ""
+msgstr "Top {0}%"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "インストール不要"
@@ -6640,7 +6640,7 @@ msgstr "The recommended weight is {weight}. "
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictorsでの2026年の投稿数・もらったいいね・閲覧数・よく使ったタグ・人気の作品をまとめた振り返り"
-msgstr ""
+msgstr "A look back at 2026 on Aipictors, summarizing your total posts, likes received, views, most-used tags, and popular works."
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
@@ -6677,7 +6677,7 @@ msgstr "Everything (ZIP)"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "月ごとの投稿数"
-msgstr ""
+msgstr "Monthly post count"
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しの受け取り（受け取り拒否）"
@@ -8075,7 +8075,7 @@ msgstr "Something went wrong"
 
 #: app/routes/($lang)._main.review-2026.$user/route.tsx
 msgid "Aipictorsであなたの2026年も振り返ろう"
-msgstr ""
+msgstr "Look back at your 2026 on Aipictors"
 
 #: app/routes/($lang).requests.open._index/route.tsx
 msgid "締切間近"
@@ -11917,7 +11917,7 @@ msgstr "R18 AI Illustration Series"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "自分の2026年も振り返る"
-msgstr ""
+msgstr "Look back at your own 2026"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictorsのサービス概要、機能、料金、運営情報、よくある質問をご案内します。"
@@ -13325,7 +13325,7 @@ msgstr "Enter the first 6 characters of your account ID, complete the confirmati
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "2026年の振り返りカード"
-msgstr ""
+msgstr "2026 Year-in-Review Card"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "横向きに寝る"
@@ -17594,7 +17594,7 @@ msgstr "{0} remaining"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "よく使ったタグ"
-msgstr ""
+msgstr "Most used tags"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "リベンジポルノや無断撮影画像"
@@ -20826,7 +20826,8 @@ msgstr "Period"
 #: app/lib/year-review-share.ts
 msgid "Aipictorsの2026年の振り返りを見てみよう📅\n"
 "#Aipictors #Aipictors2026"
-msgstr ""
+msgstr "Check out the 2026 Aipictors year-in-review📅\n"
+"#Aipictors #Aipictors2026"
 
 #: app/utils/leave-survey.ts
 msgid "どれくらい起きましたか？"
@@ -21500,7 +21501,7 @@ msgstr "Nickname"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "公開している作品だけで数えています"
-msgstr ""
+msgstr "Counts are based on public works only."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "女の子（VRoid / pixiv）"
@@ -23518,7 +23519,7 @@ msgstr "{0} images a day"
 
 #: app/routes/($lang)._main.review-2026.$user/route.tsx
 msgid "2026年に {worksCount} 作品を投稿して、{likesCount} 個のいいねをもらいました。Aipictorsであなたの2026年も振り返ろう"
-msgstr ""
+msgstr "I posted {worksCount} works in 2026 and received {likesCount} likes. Look back at your 2026 on Aipictors"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -25073,7 +25074,7 @@ msgstr "Redo"
 #. placeholder {0}: review.worksCount
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "2026年に {0} 作品を投稿しました"
-msgstr ""
+msgstr "Posted {0} works in 2026"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "AIで作ったR18イラストの作例（モザイク処理済み）"
@@ -25656,7 +25657,8 @@ msgstr "Currently for sale"
 #: app/lib/year-review-share.ts
 msgid "Aipictorsの2026年の振り返り：投稿 {worksCount} 作品、もらったいいね {likesCount}💗\n"
 "#Aipictors #Aipictors2026"
-msgstr ""
+msgstr "Aipictors 2026 Year-in-Review: {worksCount} posts, {likesCount} likes received💗\n"
+"#Aipictors #Aipictors2026"
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
@@ -26852,7 +26854,7 @@ msgstr "Make with tool"
 #: app/config.ts
 msgctxt "meta"
 msgid "2026年の振り返り"
-msgstr ""
+msgstr "2026 Year-in-Review"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgid "{shownMonthText}月まで"
@@ -26877,7 +26879,7 @@ msgstr "{0} items"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"
-msgstr ""
+msgstr "New followers"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -29965,7 +29967,7 @@ msgstr "My page"
 
 #: app/routes/($lang)._main.review-2026.$user/route.tsx
 msgid "{name}さんの2026年の振り返り"
-msgstr ""
+msgstr "{name}'s 2026 Year-in-Review"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "じゃがいも"
@@ -35664,7 +35666,7 @@ msgstr "Refrigerator"
 #. placeholder {0}: user.name
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "{0}さんの2026年の振り返り"
-msgstr ""
+msgstr "{0}'s 2026 Year-in-Review"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "下書きで保存"
@@ -40359,7 +40361,7 @@ msgstr "."
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "あなたの2026年の振り返り"
-msgstr ""
+msgstr "Your 2026 Year-in-Review"
 
 #: app/components/user-models/user-model-credit-notice.tsx
 msgid "このモデルは作者名の記載を求めています"
@@ -40812,7 +40814,7 @@ msgstr "Cup"
 
 #: app/routes/($lang)._main.review-2026._index/route.tsx
 msgid "ログインすると、あなたの2026年の振り返りが見られます"
-msgstr ""
+msgstr "Log in to view your 2026 year-in-review"
 
 #: app/components/coin-help-content.tsx
 msgid "プレミアムコインは購入して増やせるコインです。画像生成や応援に使えます（推しはフリーコインと同じく、ユーザーへの推しに使えます）。生成時はフリーコインを先に消費し、足りない分だけプレミアムコインが使われます。"
@@ -41767,7 +41769,7 @@ msgstr "Your card needs extra verification, but we couldn't open the payment pag
 #: app/routes/($lang)._main.review-2026._index/route.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "2026年の振り返り"
-msgstr ""
+msgstr "2026 Year-in-Review"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "{planName}に登録する"
@@ -45707,7 +45709,7 @@ msgstr "Failed to hide the work"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "自分の振り返りを見る"
-msgstr ""
+msgstr "View your own review"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "人気のタグ・押すだけで追加できます"
@@ -45886,7 +45888,7 @@ msgstr "Illustrious and NoobAI models that are strong at NSFW art, from anime ce
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿すると、ここに1年のまとめが出ます"
-msgstr ""
+msgstr "Post works to see your year-in-review here."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "毎日かわる「今日のお題」"
@@ -47968,7 +47970,7 @@ msgstr "Verification information is used only for identity confirmation and will
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "2026年の投稿はまだありません"
-msgstr ""
+msgstr "No posts for 2026 yet."
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "受け取りから 30 日（1 日 300 枚まで）"
@@ -48459,7 +48461,7 @@ msgstr "Random generation {seedLabel}"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "この人の振り返りは見られません"
-msgstr ""
+msgstr "This user's review is not available."
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
@@ -49840,7 +49842,7 @@ msgstr "Can I generate NSFW images for free?"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "いいねが多かった作品"
-msgstr ""
+msgstr "Most liked works"
 
 #. placeholder {0}: props.album.viewsCount.toLocaleString()
 #. placeholder {0}: props.worksViewsCount.toLocaleString()
