@@ -17134,6 +17134,10 @@ msgstr "."
 msgid "R18Gも表示"
 msgstr "Incluir R18G"
 
+#: app/components/market/market-home-page.tsx
+msgid "ログインすると、フォローしているクリエイターの新しい商品がここに並びます"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #~ msgid " ・ "
 #~ msgstr " · "
@@ -22211,6 +22215,7 @@ msgstr "“3D” aqui significa obras publicadas com o estilo “Realista”: pr
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).favorites/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).purchases/route.tsx
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
@@ -30366,6 +30371,10 @@ msgstr "Classificação etária incorreta (ex.: conteúdo sexual excessivo)"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "推されたときの感謝コメント"
 msgstr "Mensagem de agradecimento de apoio"
+
+#: app/components/market/market-home-page.tsx
+msgid "おすすめのユーザーを見る"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -39944,6 +39953,10 @@ msgstr "Falha ao excluir a imagem do material."
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "URL からモデルを追加"
 msgstr "Adicionar modelo por URL"
+
+#: app/components/market/market-home-page.tsx
+msgid "フォロー中のクリエイターの商品はまだありません。Aipictors でフォローしたクリエイターが出品すると、ここに並びます。"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品をホームに 7 日間大きく出す方法（プラン特典 / コイン）"

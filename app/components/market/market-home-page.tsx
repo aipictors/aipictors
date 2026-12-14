@@ -18,6 +18,7 @@ import {
   SparklesIcon,
   StoreIcon,
   TagIcon,
+  UserCheckIcon,
 } from "lucide-react"
 import { type ReactNode, useContext, useEffect, useState } from "react"
 import { AuthContext } from "~/contexts/auth-context"
@@ -28,7 +29,10 @@ import {
   MarketSellCta,
   MarketSidebarCategories,
 } from "~/components/market/market-sidebar"
-import { MarketLayout } from "~/components/market/market-layout"
+import {
+  MarketLayout,
+  toMarketLoginUrl,
+} from "~/components/market/market-layout"
 import {
   isVisibleInMode,
   useMarketRatingMode,
@@ -467,7 +471,8 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
           {loading && <MarketProductGridSkeleton />}
           {isEmpty && <MarketEmptyShowcase />}
 
-          {followingProducts.length > 0 && (
+          {/* フォロー中のクリエイター。ログイン中は商品が無くても段を出し、ログインしていなければ入口だけ */}
+          {auth.isLoggedIn ? (
             <section>
               <MarketSectionHeading
                 title={t`フォロー中のクリエイター`}
@@ -476,14 +481,54 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
                     ? t`${following.sellerCount.toLocaleString()}人の新しい作品`
                     : undefined
                 }
-                moreTo="/items?following=1"
+                moreTo={
+                  followingProducts.length > 0
+                    ? "/items?following=1"
+                    : undefined
+                }
               />
-              <MarketProductGrid
-                products={followingProducts}
-                users={{ ...data.users, ...following?.users }}
-                mobileLimit={4}
-              />
+              {following === null ? (
+                <MarketProductGridSkeleton count={4} />
+              ) : followingProducts.length > 0 ? (
+                <MarketProductGrid
+                  products={followingProducts}
+                  users={{ ...data.users, ...following.users }}
+                  mobileLimit={4}
+                />
+              ) : (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-dashed px-4 py-5 text-sm">
+                  <UserCheckIcon className="size-5 shrink-0 text-muted-foreground" />
+                  <p className="min-w-0 flex-1 text-muted-foreground">
+                    {t`フォロー中のクリエイターの商品はまだありません。Aipictors でフォローしたクリエイターが出品すると、ここに並びます。`}
+                  </p>
+                  {sellers.length > 0 && (
+                    <a
+                      href="#market-recommended-sellers"
+                      className="inline-flex min-h-6 items-center gap-1 font-bold text-primary text-sm hover:underline"
+                    >
+                      {t`おすすめのユーザーを見る`}
+                      <ChevronRightIcon className="size-4" />
+                    </a>
+                  )}
+                </div>
+              )}
             </section>
+          ) : (
+            !isEmpty && (
+              <a
+                href={toMarketLoginUrl(location.pathname)}
+                className="flex items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-colors hover:bg-muted"
+              >
+                <UserCheckIcon className="size-5 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1">
+                  <span className="font-bold">{t`フォロー中のクリエイター`}</span>
+                  <span className="ml-2 text-muted-foreground text-xs">
+                    {t`ログインすると、フォローしているクリエイターの新しい商品がここに並びます`}
+                  </span>
+                </span>
+                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+              </a>
+            )
           )}
 
           {!fewProducts && recommended.length > 0 && (
@@ -538,6 +583,10 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
 
           {sellers.length > 0 && (
             <section>
+              <span
+                id="market-recommended-sellers"
+                className="block scroll-mt-20"
+              />
               <MarketSectionHeading title={t`おすすめのユーザー`} />
               <MarketRecommendedSellers sellers={sellers} users={data.users} />
             </section>

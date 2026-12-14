@@ -30,7 +30,10 @@ import {
   MarketSellCta,
   MarketSidebarHeading,
 } from "~/components/market/market-sidebar"
-import { MarketLayout } from "~/components/market/market-layout"
+import {
+  MarketLayout,
+  toMarketLoginUrl,
+} from "~/components/market/market-layout"
 import { marketMeta } from "~/components/market/market-meta"
 import {
   isVisibleInMode,
@@ -472,7 +475,7 @@ export default function MarketItemsPage() {
           />
 
           <div className="flex flex-wrap items-center gap-2">
-            {(auth.isLoggedIn || following) && (
+            {
               <button
                 type="button"
                 aria-pressed={following}
@@ -491,7 +494,7 @@ export default function MarketItemsPage() {
                 <UserCheckIcon className="size-4" />
                 {t`フォロー中`}
               </button>
-            )}
+            }
             {active
               .filter((item) => !item.isCategory)
               .map((item) => (
@@ -570,9 +573,17 @@ export default function MarketItemsPage() {
                     <Link to="/items">{t`条件をすべてはずす`}</Link>
                   </Button>
                 )}
-                <Button asChild className="rounded-full">
-                  <Link to="/sell">{t`出品する`}</Link>
-                </Button>
+                {following && !auth.isLoggedIn ? (
+                  <Button asChild className="rounded-full">
+                    <a href={toMarketLoginUrl(`/items?following=1`)}>
+                      {t`ログイン`}
+                    </a>
+                  </Button>
+                ) : (
+                  <Button asChild className="rounded-full">
+                    <Link to="/sell">{t`出品する`}</Link>
+                  </Button>
+                )}
               </div>
             </div>
           ) : (
