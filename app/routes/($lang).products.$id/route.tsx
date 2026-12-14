@@ -63,6 +63,7 @@ import {
   formatBytes,
   formatMarketDate,
   isAdultRating,
+  MarketApiError,
   type MarketFile,
   type MarketHomeData,
   type MarketLinkedWork,
@@ -78,6 +79,7 @@ import { toWwwUrl } from "~/lib/market/market-host"
 import { fetchMarketInternal } from "~/lib/server/market-api.server"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+import { MIN_CUSTOM_COINS } from "~/lib/premium-coins"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { getPathLocale } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -315,7 +317,11 @@ export default function MarketProductPage() {
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const mode = useMarketRatingMode()
-  const { balance, refresh: reloadBalance } = useCoinBalance()
+  const {
+    balance,
+    isLoading: balanceLoading,
+    refresh: reloadBalance,
+  } = useCoinBalance()
   const [detail, setDetail] = useState<MarketProductDetail | null>(
     loaderData.detail,
   )
@@ -328,6 +334,8 @@ export default function MarketProductPage() {
     products: MarketProduct[]
     users: MarketUsers
   } | null>(null)
+  // コインを買って戻ってきたら、残高が届いたところで購入の確認を開く
+  const [resumeBuy, setResumeBuy] = useState(false)
 
   // ログインしていれば、買ったか・ファイル・本人かを読み直す
   useEffect(() => {
@@ -367,24 +375,65 @@ export default function MarketProductPage() {
     }
     if (checkout === "premium-success" && sessionId) {
       void (async () => {
+        // 支払いが済んだか確かめてから知らせる（コンビニ払いは戻った時点ではまだ払われていない）
+        let reflected = false
+        let paymentStatus: string | null = null
         try {
           const headers = await getViewerRequestHeaders({
             includeJsonContentType: true,
           })
-          await fetch("/api/stripe/premium-coins-confirm", {
+          const response = await fetch("/api/stripe/premium-coins-confirm", {
             method: "POST",
             headers,
             body: JSON.stringify({ sessionId }),
           })
+          const json = (await response.json()) as {
+            error: string | null
+            data?: { reflected?: boolean; paymentStatus?: string } | null
+          }
+          reflected =
+            response.ok && !json.error && json.data?.reflected === true
+          paymentStatus = json.data?.paymentStatus ?? null
         } catch {}
         reloadBalance()
-        toast.success(t`コインを購入しました。続けて商品を購入できます`)
+        if (reflected) {
+          toast.success(t`コインを購入しました。続けて商品を購入できます`)
+          setResumeBuy(true)
+        } else if (paymentStatus === "unpaid") {
+          toast.message(
+            t`コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。`,
+          )
+        } else if (
+          paymentStatus === "pending" ||
+          paymentStatus === "rate_limited"
+        ) {
+          toast.message(
+            t`決済を確認しています。しばらくしてから残高をご確認ください。`,
+          )
+        } else {
+          toast.error(
+            t`コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください`,
+          )
+        }
         clear()
       })()
     } else {
       clear()
     }
   }, [checkout, sessionId, auth.isLoggedIn])
+
+  // 買ったコインが残高に入ったら、そのまま購入の確認を開く（足りるまでは待つ）
+  useEffect(() => {
+    if (!resumeBuy || !detail || !balance) return
+    if (detail.purchased || detail.isOwner) {
+      setResumeBuy(false)
+      return
+    }
+    if (balance.premiumCoinsBalance >= detail.product.priceCoins) {
+      setResumeBuy(false)
+      setConfirmOpen(true)
+    }
+  }, [resumeBuy, detail, balance])
 
   const images = useMemo(() => {
     if (!detail) return []
@@ -408,6 +457,11 @@ export default function MarketProductPage() {
   const { product, users } = detail
   const seller = users[product.userId]
   const premium = balance?.premiumCoinsBalance ?? 0
+  // 足りない分（100 枚単位・最低 100 枚）を、コインの購入画面で最初に選んでおく
+  const shortageCoins = Math.max(
+    MIN_CUSTOM_COINS,
+    Math.ceil((product.priceCoins - premium) / 100) * 100,
+  )
   const isAdult = isAdultRating(product.rating)
   const hiddenByMode = !isVisibleInMode(product.rating, mode)
   const purchasePath = `${location.pathname}`
@@ -442,6 +496,15 @@ export default function MarketProductPage() {
       )
     } catch (error) {
       toast.error(marketErrorMessage(error, i18n))
+      // 画面の残高が古くて足りなかったときは、そのままコインの購入へ
+      if (
+        error instanceof MarketApiError &&
+        error.code === "INSUFFICIENT_COINS"
+      ) {
+        setConfirmOpen(false)
+        reloadBalance()
+        setPurchaseCoinsOpen(true)
+      }
     } finally {
       setBuying(false)
     }
@@ -531,15 +594,20 @@ export default function MarketProductPage() {
         </Button>
       )
     }
+    // 残高を読み込む前に押すと 0 枚として扱い、足りていてもコインの購入画面が出てしまうので待つ
+    const waitingBalance = balance === null && balanceLoading
     return (
       <Button
         className="h-12 w-full font-bold text-base"
+        disabled={waitingBalance}
         onClick={() =>
-          premium >= product.priceCoins
+          // 残高が読めなかったときは確認へ進む（足りなければ購入時にコインの購入へ移る）
+          balance === null || premium >= product.priceCoins
             ? setConfirmOpen(true)
             : setPurchaseCoinsOpen(true)
         }
       >
+        {waitingBalance && <Loader2Icon className="mr-1 size-4 animate-spin" />}
         {t`購入する`}
       </Button>
     )
@@ -768,12 +836,16 @@ export default function MarketProductPage() {
             <dd className="text-right font-bold">
               {product.priceCoins.toLocaleString()} {t`コイン`}
             </dd>
-            <dt>{t`いまのプレミアムコイン`}</dt>
-            <dd className="text-right">{premium.toLocaleString()}</dd>
-            <dt>{t`購入後`}</dt>
-            <dd className="text-right">
-              {(premium - product.priceCoins).toLocaleString()}
-            </dd>
+            {balance !== null && (
+              <>
+                <dt>{t`いまのプレミアムコイン`}</dt>
+                <dd className="text-right">{premium.toLocaleString()}</dd>
+                <dt>{t`購入後`}</dt>
+                <dd className="text-right">
+                  {(premium - product.priceCoins).toLocaleString()}
+                </dd>
+              </>
+            )}
           </dl>
           <p className="text-muted-foreground text-xs">
             {t`デジタル商品のため、購入後のキャンセル・返金はできません。`}
@@ -822,6 +894,7 @@ export default function MarketProductPage() {
             if (!open) reloadBalance()
           }}
           hideTrigger
+          initialCoinAmount={shortageCoins}
           successPath={purchasePath}
           cancelPath={purchasePath}
         />

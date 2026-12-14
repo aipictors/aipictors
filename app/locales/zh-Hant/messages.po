@@ -7266,6 +7266,10 @@ msgstr "獲得瀏覽"
 msgid "プランの機能を試してみませんか"
 msgstr "要試試方案的功能嗎？"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "正在確認付款狀態。請稍候再確認您的餘額。"
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "最多可綁定 50 件作品"
@@ -17644,6 +17648,10 @@ msgstr "請設定舉辦日期與時間"
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "如有任何意見，歡迎自由填寫"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "正在等待便利商店付款。確認付款後即會獲得金幣，您就能購買此商品。"
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35454,6 +35462,10 @@ msgstr "前／後"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "可在 設定 → 顯示內容 選擇是否顯示 R15、R18 與 R18G。不想看到的標籤可以用標籤靜音隱藏。"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "無法確認金幣購買狀態。若餘額未增加，請與我們聯繫。"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

@@ -7267,6 +7267,10 @@ msgstr "Nhận lượt xem"
 msgid "プランの機能を試してみませんか"
 msgstr "Thử các tính năng của gói nhé?"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "Đang xác nhận thanh toán. Vui lòng kiểm tra số dư sau ít phút."
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "Bạn có thể liên kết tối đa 50 tác phẩm"
@@ -17646,6 +17650,10 @@ msgstr "Vui lòng cài đặt thời gian tổ chức"
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "Vui lòng viết thêm nếu có"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "Đang chờ thanh toán tại cửa hàng tiện lợi. Khi thanh toán được xác nhận, xu sẽ được cộng và bạn có thể mua sản phẩm này."
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35455,6 +35463,10 @@ msgstr "Trước / Sau"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "Bạn có thể chọn hiển thị R15, R18 và R18G trong Cài đặt → Nội dung hiển thị. Có thể ẩn các thẻ không mong muốn bằng cách tắt tiếng thẻ."
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "Không thể xác nhận việc mua xu. Nếu số dư của bạn chưa tăng, vui lòng liên hệ với chúng tôi."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

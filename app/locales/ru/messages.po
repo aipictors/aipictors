@@ -7266,6 +7266,10 @@ msgstr "Получить просмотры"
 msgid "プランの機能を試してみませんか"
 msgstr "Попробуйте возможности вашего тарифа"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "Проверка статуса платежа. Пожалуйста, проверьте баланс через некоторое время."
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "Можно привязать до 50 работ"
@@ -17644,6 +17648,10 @@ msgstr "Укажите дату и время проведения"
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "Всё, что хотите нам сказать"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "Ожидание оплаты в магазине. После подтверждения оплаты монеты будут зачислены, и вы сможете приобрести этот товар."
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35454,6 +35462,10 @@ msgstr "Вперед / назад"
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "Отображение R15, R18 и R18G можно настроить в меню «Настройки» → «Отображаемый контент». Нежелательные теги можно скрыть."
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "Не удалось подтвердить покупку монет. Если ваш баланс не увеличился, пожалуйста, обратитесь в службу поддержки."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "兄"
@@ -50186,7 +50198,7 @@ msgstr "Пауза отменена. Тариф продолжает дейст�
 #. placeholder {0}: product.workCount ?? 0
 #: app/routes/($lang).products.$id/route.tsx
 msgid "Aipictors の作品 {0} 点"
-msgstr ""
+msgstr "Работы на Aipictors: {0}"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"

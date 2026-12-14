@@ -7267,6 +7267,10 @@ msgstr "ให้มีคนดูผลงาน"
 msgid "プランの機能を試してみませんか"
 msgstr "ลองใช้ฟีเจอร์ของแพ็กเกจดูไหม"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "กำลังตรวจสอบการชำระเงิน โปรดตรวจสอบยอดคงเหลือของคุณอีกครั้งในภายหลัง"
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "เชื่อมโยงผลงานได้สูงสุด 50 รายการ"
@@ -17646,6 +17650,10 @@ msgstr "ตั้งค่าวันและเวลาจัดอีเว
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "เขียนเพิ่มเติมได้ตามต้องการ (หากมี)"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "กำลังรอการชำระเงินที่ร้านสะดวกซื้อ เมื่อยืนยันการชำระเงินแล้ว จะได้รับเหรียญและสามารถซื้อสินค้านี้ได้"
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35456,6 +35464,10 @@ msgstr "หน้า / หลัง"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "เลือกให้แสดง R15, R18 และ R18G ได้ใน การตั้งค่า → เนื้อหาที่แสดง คุณสามารถซ่อนแท็กที่ไม่ต้องการเห็นด้วยการปิดเสียงแท็ก"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "ไม่สามารถยืนยันการซื้อเหรียญได้ หากยอดคงเหลือไม่เพิ่มขึ้น โปรดติดต่อเรา"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

@@ -7273,6 +7273,10 @@ msgstr "Get views"
 msgid "プランの機能を試してみませんか"
 msgstr "Want to try your plan's features?"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "Checking payment status. Please check your balance after a while."
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "You can link up to 50 posts"
@@ -17651,6 +17655,10 @@ msgstr "Set start and end time"
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "Anything you'd like to tell us"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "Waiting for convenience store payment. Once payment is confirmed, coins will be added and you will be able to purchase this item."
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35461,6 +35469,10 @@ msgstr "Forward / back"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "Choose whether to show R15, R18 and R18G in Settings → Content. Mute tags you'd rather not see."
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "Could not confirm coin purchase. If your balance has not increased, please contact support."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

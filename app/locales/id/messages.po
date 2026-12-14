@@ -7267,6 +7267,10 @@ msgstr "Dapatkan tayangan"
 msgid "プランの機能を試してみませんか"
 msgstr "Mau coba fitur paket kamu?"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "Sedang memeriksa status pembayaran. Harap periksa saldo Anda setelah beberapa saat."
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "Anda dapat menautkan hingga 50 karya"
@@ -17646,6 +17650,10 @@ msgstr "Atur waktu mulai dan selesai"
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "Hal lain yang ingin Anda sampaikan"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "Menunggu pembayaran di minimarket. Setelah pembayaran dikonfirmasi, koin akan ditambahkan dan Anda dapat membeli produk ini."
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35455,6 +35463,10 @@ msgstr "Depan / Belakang"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "Pilih apakah akan menampilkan R15, R18, dan R18G di Pengaturan → Konten. Sembunyikan tag yang tidak ingin Anda lihat dengan membisukan tag."
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "Pembelian koin tidak dapat dikonfirmasi. Jika saldo Anda belum bertambah, silakan hubungi dukungan kami."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

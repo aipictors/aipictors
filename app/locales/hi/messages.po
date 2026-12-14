@@ -7266,6 +7266,10 @@ msgstr "व्यूज़ पाएँ"
 msgid "プランの機能を試してみませんか"
 msgstr "अपने प्लान की सुविधाएँ आज़माएँ?"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "भुगतान की पुष्टि की जा रही है। कृपया कुछ देर बाद अपना बैलेंस जांचें।"
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "आप 50 पोस्ट तक लिंक कर सकते हैं"
@@ -17644,6 +17648,10 @@ msgstr "शुरू और समाप्त होने का समय स
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "कुछ भी जो आप हमें बताना चाहें"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "कन्वीनियंस स्टोर पर भुगतान की प्रतीक्षा की जा रही है। भुगतान की पुष्टि होने पर कॉइन जोड़ दिए जाएंगे और आप यह आइटम खरीद सकेंगे।"
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35453,6 +35461,10 @@ msgstr "आगे / पीछे"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "सेटिंग्स → सामग्री में चुनें कि R15, R18 और R18G दिखाने हैं या नहीं। जो टैग आप नहीं देखना चाहते, उन्हें म्यूट करें।"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "कॉइन की खरीद की पुष्टि नहीं हो सकी। यदि आपका बैलेंस नहीं बढ़ा है, तो कृपया हमसे संपर्क करें।"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"

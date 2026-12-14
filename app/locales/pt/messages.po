@@ -7266,6 +7266,10 @@ msgstr "Obter visualizações"
 msgid "プランの機能を試してみませんか"
 msgstr "Que tal testar os recursos do seu plano?"
 
+#: app/routes/($lang).products.$id/route.tsx
+msgid "決済を確認しています。しばらくしてから残高をご確認ください。"
+msgstr "Verificando o pagamento. Confira seu saldo daqui a pouco."
+
 #: app/lib/market/market-api.ts
 msgid "紐づけられる作品は 50 点までです"
 msgstr "Você pode vincular até 50 obras"
@@ -17644,6 +17648,10 @@ msgstr "Defina a data e a hora do evento"
 #: app/components/leave-survey-fields.tsx
 msgid "あれば自由に書いてください"
 msgstr "Algo que você queira nos contar"
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付き、この商品を購入できます。"
+msgstr "Aguardando o pagamento na loja de conveniência. Assim que o pagamento for confirmado, as moedas serão adicionadas e você poderá comprar este item."
 
 #: app/components/user/follow-relation-view.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -35454,6 +35462,10 @@ msgstr "Frente / Trás"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "R15・R18・R18G を表示するかは、設定 → 表示するコンテンツ で選べます。苦手なタグはタグのミュートで隠せます。"
 msgstr "Você pode escolher se deseja exibir R15, R18 e R18G em Configurações → Conteúdo exibido. Oculte tags indesejadas silenciando-as."
+
+#: app/routes/($lang).products.$id/route.tsx
+msgid "コインの購入を確認できませんでした。残高が増えていない場合はお問い合わせください"
+msgstr "Não foi possível confirmar a compra de moedas. Se o seu saldo não aumentou, entre em contato conosco."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
