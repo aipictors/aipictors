@@ -81,10 +81,10 @@ export function ThemeWeekStrip(props: Props) {
           isSelected && props.selectedWorksCount !== undefined
             ? props.selectedWorksCount
             : theme.worksCount
-        const thumbnail =
-          !isFuture && !props.isSensitive
-            ? (theme.firstWork?.smallThumbnailImageURL ?? null)
-            : null
+        // センシティブでは R18 の代表作品が入っている（SensitiveThemeListItemFragment）
+        const thumbnail = !isFuture
+          ? (theme.firstWork?.smallThumbnailImageURL ?? null)
+          : null
 
         return (
           <Link

@@ -110,10 +110,10 @@ export function ThemeList(props: Props) {
           const isFuture = date > todayStart
           const isHidden = date > lastVisibleDay
           const dayOfWeek = (day + firstDayOfWeek - 1) % 7
-          const thumbnail =
-            !isFuture && !props.isSensitive
-              ? (theme?.firstWork?.smallThumbnailImageURL ?? null)
-              : null
+          // センシティブ（/r/themes）では SensitiveThemeListItemFragment で R18 の作品が入っている
+          const thumbnail = !isFuture
+            ? (theme?.firstWork?.smallThumbnailImageURL ?? null)
+            : null
           const title =
             isHidden || !theme
               ? null
@@ -243,6 +243,33 @@ export const ThemeListItemFragment = graphql(
     day
     worksCount
     firstWork {
+      id
+      smallThumbnailImageURL
+    }
+    proposer {
+      id
+      name
+      iconUrl
+    }
+  }`,
+)
+
+/**
+ * センシティブ（/r/themes）用。代表作品を R18 の作品から選ぶ（ThemeListItemFragment と同じ形）
+ */
+export const SensitiveThemeListItemFragment = graphql(
+  `fragment SensitiveThemeListItem on DailyThemeNode @_unmask {
+    id
+    title
+    enTitle
+    titleTranslations { locale text }
+    note
+    dateText
+    year
+    month
+    day
+    worksCount
+    firstWork(isSensitive: true) {
       id
       smallThumbnailImageURL
     }

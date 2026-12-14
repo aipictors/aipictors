@@ -1,7 +1,7 @@
 import { loaderClient } from "~/lib/loader-client"
 import { type MetaFunction, useLoaderData } from "@remix-run/react"
 import { graphql } from "gql.tada"
-import { ThemeListItemFragment } from "~/routes/($lang)._main.themes._index/components/theme-list"
+import { SensitiveThemeListItemFragment } from "~/routes/($lang)._main.themes._index/components/theme-list"
 import { config, META } from "~/config"
 import { createSensitiveMeta } from "~/utils/create-sensitive-meta"
 import { ThemeWorkFragment } from "~/routes/($lang)._main.themes.$year.$month.$day._index/components/theme-article"
@@ -184,10 +184,10 @@ const dailyThemesQuery = graphql(
     $where: DailyThemesWhereInput!
   ) {
     dailyThemes(offset: $offset, limit: $limit, where: $where) {
-      ...ThemeListItem
+      ...SensitiveThemeListItem
     }
   }`,
-  [ThemeListItemFragment],
+  [SensitiveThemeListItemFragment],
 )
 
 const themeWorksQuery = graphql(

@@ -1,6 +1,6 @@
 import { ParamsError } from "~/errors/params-error"
 import { loaderClient } from "~/lib/loader-client"
-import { ThemeListItemFragment } from "~/routes/($lang)._main.themes._index/components/theme-list"
+import { SensitiveThemeListItemFragment } from "~/routes/($lang)._main.themes._index/components/theme-list"
 import type {
   HeadersFunction,
   LoaderFunctionArgs,
@@ -221,10 +221,10 @@ const dailyThemesQuery = graphql(
     $where: DailyThemesWhereInput!
   ) {
     dailyThemes(offset: $offset, limit: $limit, where: $where) {
-      ...ThemeListItem
+      ...SensitiveThemeListItem
     }
   }`,
-  [ThemeListItemFragment],
+  [SensitiveThemeListItemFragment],
 )
 
 const themeWorksQuery = graphql(
