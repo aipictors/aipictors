@@ -23235,6 +23235,11 @@ msgstr "用每天獲得的免費金幣免費生成"
 msgid "自慢のバッジ"
 msgstr "自豪徽章"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open as page"
+msgid "ページ"
+msgstr ""
+
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
 msgstr "使用者 ID 變更失敗"
@@ -30040,6 +30045,10 @@ msgstr "以相同設定僅變更 Seed 重新生成"
 msgid "中止しました"
 msgstr "已取消"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
+msgstr ""
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
 msgstr "使用者排行榜"
@@ -31528,6 +31537,11 @@ msgstr "請選擇 {maxImageSizeLabel} 以內的圖片"
 #: app/components/leave-survey-fields.tsx
 msgid "やめなくても解決できるかもしれません"
 msgstr "或許您不必離開也能解決問題"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open in dialog"
+msgid "ポップアップ"
+msgstr ""
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36944,6 +36958,10 @@ msgstr "天使光環"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
 msgstr "🏆 已選用"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "作品のページへ移動して開く"
+msgstr ""
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"
@@ -48223,6 +48241,7 @@ msgid "小説を投稿する"
 msgstr "發布小說"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品の開き方"
 msgstr "作品開啟方式"
 

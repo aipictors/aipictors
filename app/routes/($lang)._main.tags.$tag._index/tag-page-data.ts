@@ -9,6 +9,7 @@ import {
   type TagPageWorkType,
   toPeriodStartDate,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import { toListWorks } from "~/utils/to-list-works"
 
 /**
  * タグページの作品の取得（全年齢 /tags/:tag と R18 /r/tags/:tag で共通）
@@ -199,9 +200,9 @@ export const toTagHighlights = (
 ) => ({
   // TAG_WEEKLY_LIMIT 件まで数える（それ以上は「24件以上」）
   weeklyCount: weeklyWorks.length,
-  weeklyWorks: weeklyWorks
-    .slice(0, 8)
-    .map(({ model: _model, ...work }) => work),
+  weeklyWorks: toListWorks(
+    weeklyWorks.slice(0, 8).map(({ model: _model, ...work }) => work),
+  ),
   models: collectModels([...works, ...weeklyWorks]),
 })
 
@@ -218,30 +219,16 @@ export const tagPageWorksQuery = graphql(
   [PhotoAlbumWorkFragment],
 )
 
+// 「今週の人気」から作品のダイアログを開くので、一覧と同じ項目を読む（一覧にない作品を開くと別の作品が出ていた）
 const tagPageWeeklyWorksQuery = graphql(
   `query TagPageWeeklyWorks($offset: Int!, $limit: Int!, $where: WorksWhereInput) {
     tagWorks(offset: $offset, limit: $limit, where: $where) {
-      id
-      title
-      enTitle
-      titleTranslations { locale text }
-      sourceLocale
-      type
-      rating
-      smallThumbnailImageURL
-      smallThumbnailImageWidth
-      smallThumbnailImageHeight
-      thumbnailImagePosition
-      likesCount
+      ...PhotoAlbumWork
       createdAt
       model
-      user {
-        id
-        name
-        iconUrl
-      }
     }
   }`,
+  [PhotoAlbumWorkFragment],
 )
 
 const tagPageWorksCountQuery = graphql(

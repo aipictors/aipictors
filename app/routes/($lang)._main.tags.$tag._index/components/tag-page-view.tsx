@@ -4,9 +4,11 @@ import { useFetcher, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
   ChevronRightIcon,
+  ExternalLinkIcon,
   HashIcon,
   HeartIcon,
   Loader2Icon,
+  PanelsTopLeftIcon,
   PlusIcon,
   SlidersHorizontalIcon,
   SparklesIcon,
@@ -61,6 +63,10 @@ import {
   toRatings,
   toTagPageSearch,
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
+import {
+  type TagWorkOpenMode,
+  useTagWorkOpenMode,
+} from "~/routes/($lang)._main.tags.$tag._index/use-tag-work-open-mode"
 import { ALL_AGES_SWITCH_LINK_ATTRIBUTE } from "~/utils/content-mode"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
@@ -143,6 +149,56 @@ function Segmented<T extends string>(props: {
           </NavButton>
         )
       })}
+    </fieldset>
+  )
+}
+
+/**
+ * 作品を押したときの開き方の切り替え（ダイアログ／作品ページ）。サムネイルの並べ方の切り替えと同じ見た目
+ */
+function WorkOpenModeToggle(props: {
+  value: TagWorkOpenMode
+  onChange: (value: TagWorkOpenMode) => void
+  className?: string
+}) {
+  const { t: tl } = useLingui()
+  const itemClass = (isActive: boolean) =>
+    cn(
+      "flex h-8 items-center gap-1 rounded-full px-2 font-medium text-xs transition-colors sm:gap-1.5 sm:px-2.5",
+      isActive
+        ? "bg-background text-foreground shadow-sm"
+        : "text-muted-foreground hover:text-foreground",
+    )
+  return (
+    <fieldset
+      className={cn(
+        "relative inline-flex rounded-full border bg-muted/40 p-0.5",
+        props.className,
+      )}
+    >
+      <legend className="sr-only">{tl`作品の開き方`}</legend>
+      <button
+        type="button"
+        aria-pressed={props.value === "dialog"}
+        title={tl`一覧の上に重ねて作品を開く（前後の作品へ送れる）`}
+        onClick={() => props.onChange("dialog")}
+        className={itemClass(props.value === "dialog")}
+      >
+        <PanelsTopLeftIcon className="size-3.5" />
+        <span>
+          {tl({ message: "ポップアップ", context: "Open in dialog" })}
+        </span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={props.value === "page"}
+        title={tl`作品のページへ移動して開く`}
+        onClick={() => props.onChange("page")}
+        className={itemClass(props.value === "page")}
+      >
+        <ExternalLinkIcon className="size-3.5" />
+        <span>{tl({ message: "ページ", context: "Open as page" })}</span>
+      </button>
     </fieldset>
   )
 }
@@ -282,6 +338,7 @@ export function TagPageView(props: Props) {
   const t = useContentText()
   const { t: tl } = useLingui()
   const location = useLocation()
+  const navigate = useNavigate()
   const authContext = useContext(AuthContext)
   const locale = getPathLocale(location.pathname)
   const basePath = location.pathname
@@ -344,11 +401,41 @@ export function TagPageView(props: Props) {
   )
   const works = query.isFollowing ? following.works : serverWorks
 
-  // R18 のタグページ（/r/tags/:tag）だけ、作品を R18 検索と同じダイアログで開く（URL に ?work= が付き、戻るで閉じる）。
-  // 一覧→作品ページ→一覧の行き来が多く、戻るたびに一覧を読み直していた（/r/tags の quick back 約 50%）。
-  // 全年齢のタグページは R18 の結果を見てから広げる。リンクは残すので、新しいタブ・直リンク・検索エンジンは作品ページへ行く
-  const isWorkDialogEnabled = props.isSensitive === true
+  // 作品をダイアログで開く（URL に ?work= が付き、戻るで閉じる）か、作品ページへ移動するかは切り替えられる。
+  // 選んでいない人の既定は R18 がダイアログ（一覧→作品ページ→一覧の行き来が多く、戻るたびに一覧を読み直していた。
+  // /r/tags の quick back 約 50%）、全年齢は作品ページ。リンクは残すので、新しいタブ・直リンク・検索エンジンは作品ページへ行く
+  const { openMode, setOpenMode } = useTagWorkOpenMode(
+    props.isSensitive === true ? "dialog" : "page",
+  )
+  const isWorkDialogEnabled = openMode === "dialog"
   const workDialog = useWorkDialogUrl()
+  // ダイアログで送る作品の並び。「今週の人気」の作品は一覧にないことがあるので、そのときは今週の人気の並びで開く
+  // （一覧から探して見つからないと、一覧の 1 件目の別の作品が開いていた）
+  const dialogWorks = useMemo(() => {
+    const workId = workDialog.workId
+    if (workId === null || works.some((work) => work.id === workId)) {
+      return works
+    }
+    if (props.weeklyWorks.some((work) => work.id === workId)) {
+      return props.weeklyWorks
+    }
+    return null
+  }, [workDialog.workId, works, props.weeklyWorks])
+  // どちらにもない作品（共有された ?work= の URL など）は作品ページを開く
+  const isDialogListReady = !isFollowingLoading
+  useEffect(() => {
+    if (
+      !isWorkDialogEnabled ||
+      workDialog.workId === null ||
+      dialogWorks !== null ||
+      !isDialogListReady
+    ) {
+      return
+    }
+    navigate(`${props.isSensitive ? "/r" : ""}/posts/${workDialog.workId}`, {
+      replace: true,
+    })
+  }, [isWorkDialogEnabled, workDialog.workId, dialogWorks, isDialogListReady])
   const onLinkClickWork = isWorkDialogEnabled
     ? workDialog.openDialog
     : undefined
@@ -887,6 +974,9 @@ export function TagPageView(props: Props) {
             <FilterGroup label={tl`サムネイルの並べ方`} className="sm:hidden">
               <GridLayoutToggle className="[&_button]:h-8" />
             </FilterGroup>
+            <FilterGroup label={tl`作品の開き方`} className="sm:hidden">
+              <WorkOpenModeToggle value={openMode} onChange={setOpenMode} />
+            </FilterGroup>
           </TagPageFilterButton>
           <div
             role="tablist"
@@ -909,6 +999,11 @@ export function TagPageView(props: Props) {
               )
             })}
           </div>
+          <WorkOpenModeToggle
+            value={openMode}
+            onChange={setOpenMode}
+            className="hidden shrink-0 sm:inline-flex"
+          />
           <GridLayoutToggle className="hidden shrink-0 sm:inline-flex [&_button]:h-8" />
         </div>
         {activeFilters.length > 0 && (
@@ -1278,15 +1373,18 @@ export function TagPageView(props: Props) {
           )}
         </section>
       )}
-      {isWorkDialogEnabled && workDialog.isOpen && workDialog.workId && (
-        <WorkViewerDialog
-          works={works}
-          startWorkId={workDialog.workId}
-          onClose={workDialog.closeDialog}
-          hasNextPage={false}
-          isLoadingMore={false}
-        />
-      )}
+      {isWorkDialogEnabled &&
+        workDialog.isOpen &&
+        workDialog.workId &&
+        dialogWorks !== null && (
+          <WorkViewerDialog
+            works={dialogWorks}
+            startWorkId={workDialog.workId}
+            onClose={workDialog.closeDialog}
+            hasNextPage={false}
+            isLoadingMore={false}
+          />
+        )}
     </div>
   )
 }

@@ -23234,6 +23234,11 @@ msgstr "Genera gratis con las monedas gratis diarias"
 msgid "自慢のバッジ"
 msgstr "Vitrina"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open as page"
+msgid "ページ"
+msgstr ""
+
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
 msgstr "Error al actualizar el ID de usuario"
@@ -30039,6 +30044,10 @@ msgstr "Generar de nuevo con los mismos ajustes y una Seed nueva"
 msgid "中止しました"
 msgstr "Cancelado"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
+msgstr ""
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
 msgstr "Ranking de usuarios"
@@ -31527,6 +31536,11 @@ msgstr "Elige una imagen de menos de {maxImageSizeLabel}"
 #: app/components/leave-survey-fields.tsx
 msgid "やめなくても解決できるかもしれません"
 msgstr "Quizás puedas solucionar el problema sin irte."
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open in dialog"
+msgid "ポップアップ"
+msgstr ""
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36943,6 +36957,10 @@ msgstr "Aureola"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
 msgstr "🏆 Seleccionado"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "作品のページへ移動して開く"
+msgstr ""
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"
@@ -48222,6 +48240,7 @@ msgid "小説を投稿する"
 msgstr "Publicar relatos"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品の開き方"
 msgstr "Cómo abrir las obras"
 

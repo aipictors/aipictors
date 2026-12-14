@@ -23234,6 +23234,11 @@ msgstr "रोज़ के फ़्री कॉइन से फ़्री 
 msgid "自慢のバッジ"
 msgstr "शोकेस"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open as page"
+msgid "ページ"
+msgstr ""
+
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
 msgstr "यूज़र ID अपडेट करने में विफल"
@@ -30039,6 +30044,10 @@ msgstr "समान सेटिंग्स और नए सीड के स
 msgid "中止しました"
 msgstr "रद्द कर दिया"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
+msgstr ""
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
 msgstr "यूज़र रैंकिंग"
@@ -31527,6 +31536,11 @@ msgstr "कृपया {maxImageSizeLabel} से छोटी इमेज च
 #: app/components/leave-survey-fields.tsx
 msgid "やめなくても解決できるかもしれません"
 msgstr "हो सकता है कि आप छोड़े बिना भी अपनी समस्या का समाधान कर सकें।"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open in dialog"
+msgid "ポップアップ"
+msgstr ""
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36943,6 +36957,10 @@ msgstr "प्रभामंडल"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
 msgstr "🏆 चुना गया"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "作品のページへ移動して開く"
+msgstr ""
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"
@@ -48222,6 +48240,7 @@ msgid "小説を投稿する"
 msgstr "कहानी पोस्ट करें"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品の開き方"
 msgstr "कृति कैसे खोलें"
 

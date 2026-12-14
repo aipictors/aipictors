@@ -23235,6 +23235,11 @@ msgstr "毎日もらえるフリーコインで無料生成"
 msgid "自慢のバッジ"
 msgstr "自慢のバッジ"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open as page"
+msgid "ページ"
+msgstr "ページ"
+
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザIDの変更に失敗しました"
 msgstr "ユーザIDの変更に失敗しました"
@@ -30040,6 +30045,10 @@ msgstr "同じ設定で Seed だけ変えて再生成します"
 msgid "中止しました"
 msgstr "中止しました"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
+msgstr "一覧の上に重ねて作品を開く（前後の作品へ送れる）"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "ユーザーランキング"
 msgstr "ユーザーランキング"
@@ -31528,6 +31537,11 @@ msgstr "{maxImageSizeLabel}以内の画像を選択してください"
 #: app/components/leave-survey-fields.tsx
 msgid "やめなくても解決できるかもしれません"
 msgstr "やめなくても解決できるかもしれません"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Open in dialog"
+msgid "ポップアップ"
+msgstr "ポップアップ"
 
 #: app/routes/($lang)._main.style-gallery.$slug/route.tsx
 msgid "同じ系統のスタイル"
@@ -36944,6 +36958,10 @@ msgstr "てんしのわ"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
 msgstr "🏆 採用しました"
+
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgid "作品のページへ移動して開く"
+msgstr "作品のページへ移動して開く"
 
 #: app/components/requests/user-request-plans-section.tsx
 msgid "プランを出品してリクエストを受けよう"
@@ -48223,6 +48241,7 @@ msgid "小説を投稿する"
 msgstr "小説を投稿する"
 
 #: app/routes/($lang)._main._index/components/home-view-mode-toggles.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "作品の開き方"
 msgstr "作品の開き方"
 
