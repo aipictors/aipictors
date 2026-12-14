@@ -3,6 +3,7 @@ import { createCatalogI18n } from "~/lib/i18n/__tests__/catalog-i18n"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import {
   loraTrainingNotificationPath,
+  planModerationNotificationPath,
   toRequestNotificationText,
 } from "~/utils/request-notification-text"
 
@@ -87,7 +88,9 @@ describe("LoRA の学習の通知", () => {
       "LoRA「そらね」の学習が終わりました🎉 みんなのモデルに登録したので、すぐ生成に使えます。トリガーワード: sorane_aip",
     )
     expect(
-      loraTrainingNotificationPath("LoRA「そらね」の学習に失敗しました。コインは返却しました。/models/train"),
+      loraTrainingNotificationPath(
+        "LoRA「そらね」の学習に失敗しました。コインは返却しました。/models/train",
+      ),
     ).toBe("/models/train")
   })
   test("失敗・却下の通知は /models/train を開く", () => {
@@ -98,6 +101,34 @@ describe("LoRA の学習の通知", () => {
     ).toBe("/models/train")
   })
   test("有料リクエストの通知には反応しない", () => {
-    expect(loraTrainingNotificationPath("あいさんがリクエスト「猫の絵」を承諾しました")).toBeNull()
+    expect(
+      loraTrainingNotificationPath(
+        "あいさんがリクエスト「猫の絵」を承諾しました",
+      ),
+    ).toBeNull()
+  })
+})
+
+describe("運営によるプランの削除の通知", () => {
+  const deleted =
+    "プラン「猫の絵」は運営により削除されました。理由: 他の方の作品を見本に使っているため"
+  const restored =
+    "プラン「猫の絵」の削除は取り消されました。受付を再開するにはプランの編集から「受け付ける」をオンにしてください"
+  test("自分のプランの一覧を開く", () => {
+    expect(planModerationNotificationPath(deleted)).toBe("/requests/my-plans")
+    expect(planModerationNotificationPath(restored)).toBe("/requests/my-plans")
+    expect(
+      planModerationNotificationPath(
+        "リクエスト「猫の絵」は運営によりキャンセルされました",
+      ),
+    ).toBeNull()
+  })
+  test("英語の画面では理由を付けて訳す", () => {
+    expect(toRequestNotificationText(deleted, en)).toBe(
+      'Your plan "猫の絵" was removed by Aipictors. Reason: 他の方の作品を見本に使っているため',
+    )
+    expect(toRequestNotificationText(restored, en)).toBe(
+      'The removal of your plan "猫の絵" was reversed',
+    )
   })
 })

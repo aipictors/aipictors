@@ -6517,6 +6517,10 @@ msgstr "URL รูปภาพ"
 msgid "あなたの使い方に合うプランは？"
 msgstr "แพ็กเกจไหนที่เหมาะกับการใช้งานของคุณ?"
 
+#: app/utils/request-notification-text.ts
+msgid "プラン{title}は運営により削除されました。理由: {reason}"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
 msgstr "เมื่อสมัครแพ็กเกจ คุณสามารถสร้างด้วยโมเดลนี้ได้ทันที โมเดลอื่นๆ ยังใช้งานได้ฟรี"
@@ -49178,6 +49182,10 @@ msgstr "{seasonName} ปี {year}"
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 msgid "この週はまだデータがありません。"
 msgstr "สัปดาห์นี้ยังไม่มีข้อมูล"
+
+#: app/utils/request-notification-text.ts
+msgid "プラン{title}の削除は取り消されました"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"

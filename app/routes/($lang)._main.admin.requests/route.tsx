@@ -26,6 +26,7 @@ import {
   requestsPost,
 } from "~/lib/requests-api"
 import { createMeta } from "~/utils/create-meta"
+import { AdminPlans } from "./components/admin-plans"
 
 const viewerQuery = gql`
   query AdminRequestsViewer {
@@ -80,6 +81,7 @@ export default function AdminRequestsPage() {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
   })
   const hasPermission = Boolean(viewerData?.viewer?.isModerator)
+  const [tab, setTab] = useState<"requests" | "plans">("requests")
   const [filter, setFilter] = useState("reported")
   const [list, setList] = useState<AdminList | null>(null)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -99,13 +101,13 @@ export default function AdminRequestsPage() {
   }, [filter])
 
   useEffect(() => {
-    if (hasPermission) void load()
-  }, [hasPermission, load])
+    if (hasPermission && tab === "requests") void load()
+  }, [hasPermission, load, tab])
 
   const shell = (children: React.ReactNode) => (
     <AdminPageShell
       title="有料リクエスト"
-      description="通報・進行中の依頼の確認。強制キャンセルは預かったコインを全額返却、強制完了はクリエイターへ受け取り分を渡します。"
+      description="通報・進行中の依頼とプランの確認。強制キャンセルは預かったコインを全額返却、強制完了はクリエイターへ受け取り分を渡します。プランの削除は理由が作者に通知されます。"
       icon={HandCoinsIcon}
     >
       {children}
@@ -121,8 +123,37 @@ export default function AdminRequestsPage() {
       </Alert>,
     )
 
+  const tabs = (
+    <div className="flex gap-1 border-b pb-2">
+      {(
+        [
+          ["requests", "依頼"],
+          ["plans", "プラン"],
+        ] as const
+      ).map(([value, label]) => (
+        <Button
+          key={value}
+          size="sm"
+          variant={tab === value ? "default" : "ghost"}
+          onClick={() => setTab(value)}
+        >
+          {label}
+        </Button>
+      ))}
+    </div>
+  )
+
+  if (tab === "plans")
+    return shell(
+      <div className="space-y-4">
+        {tabs}
+        <AdminPlans />
+      </div>,
+    )
+
   return shell(
     <div className="space-y-4">
+      {tabs}
       {list && (
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
           {[

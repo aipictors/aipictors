@@ -6517,6 +6517,10 @@ msgstr "URL hình ảnh"
 msgid "あなたの使い方に合うプランは？"
 msgstr "Gói nào phù hợp với cách bạn sử dụng Aipictors?"
 
+#: app/utils/request-notification-text.ts
+msgid "プラン{title}は運営により削除されました。理由: {reason}"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、このモデルですぐ生成できます。ほかのモデルは無料のまま使えます。"
 msgstr "Khi đăng ký gói, bạn có thể tạo ngay bằng mô hình này. Các mô hình khác vẫn tiếp tục miễn phí."
@@ -49177,6 +49181,10 @@ msgstr "{seasonName} năm {year}"
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 msgid "この週はまだデータがありません。"
 msgstr "Chưa có dữ liệu cho tuần này."
+
+#: app/utils/request-notification-text.ts
+msgid "プラン{title}の削除は取り消されました"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"

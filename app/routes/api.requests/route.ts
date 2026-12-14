@@ -16,8 +16,10 @@ import { toJsonResponse as toJson } from "~/lib/server/json-response.server"
 /**
  * 有料リクエストとプラン（aipictors-api の /internal/requests へ、ログインを確かめてから転送する）。Web とアプリが使う
  *
- * GET  /api/requests?op=config | showcase&planId=|userId= | plans | plan&id= | creator&userId= | settings | list&role=&status= | detail&id= | badge | admin-list | admin-detail&id=
- * POST /api/requests { op: "save-plan" | "delete-plan" | "report-plan" | "save-settings" | "apply" | "action" | "admin-action", ... }
+ * GET  /api/requests?op=config | showcase&planId=|userId= | plans | plan&id= | creator&userId= | settings | list&role=&status= | detail&id= | badge | admin-list | admin-detail&id= | admin-plans&filter=&q=
+ * POST /api/requests { op: "save-plan" | "delete-plan" | "report-plan" | "save-settings" | "apply" | "action" | "admin-action" | "admin-plan-action", ... }
+ *
+ * delete-plan は運営なら他の人のプランも消せる（reason が必須で、作者に通知される）
  *
  * plans・plan・creator はログインしなくても見られる
  */
@@ -142,6 +144,14 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   if (op === "detail") {
     return call(context, `/${encodeURIComponent(q("id"))}?userId=${me}`)
   }
+  if (op === "admin-plans") {
+    if (!viewer.isModerator)
+      return toJson({ error: "Forbidden", data: null }, 403)
+    const params = new URLSearchParams()
+    if (q("filter")) params.set("filter", q("filter"))
+    if (q("q")) params.set("q", q("q"))
+    return call(context, `/admin/plans?${params.toString()}`)
+  }
   if (op === "admin-list" || op === "admin-detail") {
     if (!viewer.isModerator)
       return toJson({ error: "Forbidden", data: null }, 403)
@@ -178,7 +188,11 @@ export async function action({ request, context }: ActionFunctionArgs) {
     case "delete-plan":
       return call(context, `/plans/${encodeURIComponent(String(id))}/delete`, {
         method: "POST",
-        body: { userId: me, isModerator: viewer.isModerator },
+        body: {
+          userId: me,
+          isModerator: viewer.isModerator,
+          reason: rest.reason,
+        },
       })
     case "report-plan":
       return call(context, `/plans/${encodeURIComponent(String(id))}/report`, {
@@ -205,6 +219,14 @@ export async function action({ request, context }: ActionFunctionArgs) {
         return toJson({ error: "Forbidden", data: null }, 403)
       }
       return call(context, `/admin/${encodeURIComponent(String(id))}`, {
+        method: "POST",
+        body: { ...rest, moderatorUserId: me },
+      })
+    case "admin-plan-action":
+      if (!viewer.isModerator) {
+        return toJson({ error: "Forbidden", data: null }, 403)
+      }
+      return call(context, `/admin/plans/${encodeURIComponent(String(id))}`, {
         method: "POST",
         body: { ...rest, moderatorUserId: me },
       })

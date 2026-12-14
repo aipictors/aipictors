@@ -1,5 +1,8 @@
 import { requestNotificationPath } from "~/lib/open-requests-api"
-import { loraTrainingNotificationPath } from "~/utils/request-notification-text"
+import {
+  loraTrainingNotificationPath,
+  planModerationNotificationPath,
+} from "~/utils/request-notification-text"
 import type { NotificationPanelKind } from "~/routes/($lang)._main._index/components/home-notifications-panel-utils"
 import { isEmptyComment } from "~/utils/empty-comment"
 import { toPopularWorksPathFromNotification } from "~/utils/popular-works-date"
@@ -171,7 +174,9 @@ export const toRowHref = (item: PanelItem) => {
   if (item.kind === "request") {
     return (
       loraTrainingNotificationPath(item.message) ??
-      requestNotificationPath(item.requestId)
+      planModerationNotificationPath(item.message) ??
+      // commentId 0 は依頼ではないお知らせ（著作権の申請など）
+      requestNotificationPath(item.requestId === "0" ? null : item.requestId)
     )
   }
   if (item.kind === "coin") {

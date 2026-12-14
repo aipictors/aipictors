@@ -5,7 +5,9 @@ import type {
   LoaderFunctionArgs,
   MetaFunction,
 } from "@remix-run/cloudflare"
+import { useQuery } from "@apollo/client/index"
 import { useLoaderData } from "@remix-run/react"
+import { graphql } from "gql.tada"
 import {
   CalendarClock,
   ChevronLeft,
@@ -15,6 +17,7 @@ import {
   Pencil,
   RefreshCcw,
   ShieldCheck,
+  Trash2,
   Users,
 } from "lucide-react"
 import { useContext, useState } from "react"
@@ -33,9 +36,10 @@ import {
   type RequestUsers,
 } from "~/components/requests/request-ui"
 import { Button } from "~/components/ui/button"
+import { Textarea } from "~/components/ui/textarea"
 import { config, META } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
-import { Link } from "~/lib/app/locale-router"
+import { Link, useNavigate } from "~/lib/app/locale-router"
 import {
   planCategoryLabel,
   planImageUrls,
@@ -277,6 +281,10 @@ export default function RequestPlanPage() {
           </section>
 
           {!isOwner && auth.isLoggedIn && (
+            <PlanModeratorDelete planId={plan.id} />
+          )}
+
+          {!isOwner && auth.isLoggedIn && (
             <button
               type="button"
               onClick={report}
@@ -304,6 +312,87 @@ export default function RequestPlanPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+const planViewerQuery = graphql(`
+  query RequestPlanViewer {
+    viewer {
+      id
+      isModerator
+    }
+  }
+`)
+
+/**
+ * 運営（モデレーター）だけに出す: 理由を付けてプランを削除する。理由は作者への通知にそのまま載る。
+ * 進行中の依頼はそのまま続く。戻すときは /admin/requests の「プラン」から
+ */
+function PlanModeratorDelete(props: { planId: string }) {
+  const { i18n } = useLingui()
+  const navigate = useNavigate()
+  const { data } = useQuery(planViewerQuery)
+  const [open, setOpen] = useState(false)
+  const [reason, setReason] = useState("")
+  const [busy, setBusy] = useState(false)
+  if (!data?.viewer?.isModerator) return null
+
+  const submit = async () => {
+    const text = reason.trim()
+    if (!text) return toast.error("理由を書いてください")
+    if (!window.confirm("このプランを削除して、作者に理由を通知しますか？"))
+      return
+    setBusy(true)
+    try {
+      await requestsPost({ op: "delete-plan", id: props.planId, reason: text })
+      toast.success("プランを削除して作者に通知しました")
+      navigate("/requests")
+    } catch (error) {
+      toast.error(requestErrorMessage(error, i18n))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex w-fit items-center gap-1 text-rose-600 text-xs hover:underline"
+      >
+        <Trash2 className="size-3.5" />
+        運営としてこのプランを削除
+      </button>
+    )
+  }
+  return (
+    <section className="flex flex-col gap-2 rounded-2xl border border-rose-300 p-3 text-sm dark:border-rose-900">
+      <p className="font-bold text-rose-600">運営としてプランを削除</p>
+      <p className="text-muted-foreground text-xs">
+        理由は作者への通知にそのまま載ります。進行中の依頼は続きます。管理画面（有料リクエスト
+        → プラン）から戻せます。
+      </p>
+      <Textarea
+        value={reason}
+        onChange={(e) => setReason(e.target.value)}
+        maxLength={500}
+        placeholder="例: 他の方の作品を見本の画像に使っているため"
+      />
+      <div className="flex gap-2">
+        <Button
+          size="sm"
+          variant="destructive"
+          disabled={busy || !reason.trim()}
+          onClick={submit}
+        >
+          削除して作者に通知
+        </Button>
+        <Button size="sm" variant="ghost" onClick={() => setOpen(false)}>
+          やめる
+        </Button>
+      </div>
+    </section>
   )
 }
 
