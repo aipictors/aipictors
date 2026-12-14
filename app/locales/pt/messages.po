@@ -1527,6 +1527,10 @@ msgstr "Escolher um plano novamente"
 msgid "取り消せませんでした"
 msgstr "Não foi possível retirar"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "Siga seus criadores favoritos"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "Navegadores no iPhone e iPad não são suportados."
@@ -8019,6 +8023,10 @@ msgstr "Quando você comentar em obras que lhe interessam, esses comentários fi
 msgid "移動するページ番号"
 msgstr "Número da página"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "Tente gerar imagens de graça"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8548,6 +8556,10 @@ msgstr "Opções avançadas"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Pontos de troca {0} / Fragmentos {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "Novas obras de quem você segue aparecerão no seu feed"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19008,6 +19020,10 @@ msgstr "Não há curtidas não anônimas para exibir"
 msgid "あと40枚作れる"
 msgstr "Pode gerar mais 40 imagens"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "Ao curtir uma obra, você demonstra seu apoio ao criador"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "Nenhum modelo usado recentemente"
@@ -19854,6 +19870,10 @@ msgstr "O restante são amostras."
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "Cortina de aurora oscilante, um anel prismático cercado por estrelas e cristais de luz"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "Fechar guia de primeiros passos"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27676,6 +27696,10 @@ msgstr "As obras mais curtidas de todos os tempos"
 msgid "正方形で並べる"
 msgstr "Grade quadrada"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "Curta as obras que você gostar"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "A lista completa de exibição padrão (Livre para todos os públicos)"
@@ -32781,6 +32805,10 @@ msgstr "Ele termina automaticamente em {nextDateText}, então não há nada para
 msgid "診断ログ"
 msgstr "Logs de diagnóstico"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "Crie ilustrações por IA apenas digitando palavras"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "Princípios básicos"
@@ -34859,6 +34887,10 @@ msgstr "Sua conta está pausada"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "Você pode até agendar publicações~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "Publique obras para receber curtidas e comentários"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37866,6 +37898,10 @@ msgstr "Informações do dispositivo"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "Ocultar"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "Primeiros passos"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41191,6 +41227,7 @@ msgid "スパム・宣伝"
 msgstr "Spam / publicidade"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

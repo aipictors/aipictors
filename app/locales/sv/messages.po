@@ -1527,6 +1527,10 @@ msgstr "Välj abonnemang igen"
 msgid "取り消せませんでした"
 msgstr "Kunde inte dra tillbaka"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "Följ dina favoritkreatörer"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "Webbläsare på iPhone och iPad stöds inte."
@@ -8020,6 +8024,10 @@ msgstr "När du kommenterar verk som intresserar dig sparas de här"
 msgid "移動するページ番号"
 msgstr "Sidnummer"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "Prova att generera bilder gratis"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8549,6 +8557,10 @@ msgstr "Avancerade alternativ"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Bytespoäng {0} / skärvor {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "Nya verk från kreatörer du följer visas i ditt hemflöde"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19010,6 +19022,10 @@ msgstr "Inga icke-anonyma gilla-markeringar att visa"
 msgid "あと40枚作れる"
 msgstr "Kan generera 40 bilder till idag"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "Genom att gilla ett verk skickar du din uppskattning till kreatören"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "Inga nyligen använda modeller"
@@ -19856,6 +19872,10 @@ msgstr "Övriga är prover"
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "Svängande norrskensridå, en regnbågsring omgiven av stjärnor och ljuskristaller"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "Stäng guide"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27677,6 +27697,10 @@ msgstr "De mest gillade verken genom tiderna"
 msgid "正方形で並べる"
 msgstr "Kvadratiskt rutnät"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "Gilla verk du tycker om"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "Hela listan för normal visning (alla åldrar)"
@@ -32782,6 +32806,10 @@ msgstr "Det avslutas automatiskt {nextDateText}. Ingen uppsägning behövs. Om d
 msgid "診断ログ"
 msgstr "Diagnostikloggar"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "Skapa AI-illustrationer genom att bara skriva in ord"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "Grundläggande principer"
@@ -34860,6 +34888,10 @@ msgstr "Ditt konto är pausat"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "Du kan till och med schemalägga inlägg~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "Publicera verk för att få gilla-markeringar och kommentarer"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37867,6 +37899,10 @@ msgstr "Enhetsinformation"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "Dölj"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "Första stegen"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41192,6 +41228,7 @@ msgid "スパム・宣伝"
 msgstr "Spam / reklam"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

@@ -1527,6 +1527,10 @@ msgstr "Chọn lại gói"
 msgid "取り消せませんでした"
 msgstr "Không thể hủy"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "Theo dõi các nhà sáng tạo bạn yêu thích"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "Không hỗ trợ trình duyệt trên iPhone, iPad."
@@ -8020,6 +8024,10 @@ msgstr "Khi bạn bình luận vào các tác phẩm mình quan tâm, chúng s�
 msgid "移動するページ番号"
 msgstr "Số trang"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "Thử tạo ảnh miễn phí"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8549,6 +8557,10 @@ msgstr "Tùy chọn nâng cao"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Điểm đổi {0} / Mảnh vỡ {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "Tác phẩm mới của người bạn theo dõi sẽ xuất hiện trên trang chủ"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19010,6 +19022,10 @@ msgstr "Không có người dùng nào để hiển thị vì chỉ có lượt 
 msgid "あと40枚作れる"
 msgstr "Còn có thể tạo 40 ảnh"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "Nhấn ♡ vào tác phẩm để gửi lời động viên tới tác giả"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "Không có mô hình nào dùng gần đây"
@@ -19856,6 +19872,10 @@ msgstr "Phần còn lại là mẫu"
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "Rèm cực quang đung đưa, vòng bảy màu bao quanh bởi các vì sao, và tinh thể ánh sáng"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "Đóng hướng dẫn"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27677,6 +27697,10 @@ msgstr "Các tác phẩm có nhiều lượt thích nhất mọi thời đại"
 msgid "正方形で並べる"
 msgstr "Lưới vuông"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "Thích các tác phẩm bạn yêu thích"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "Danh sách đầy đủ hiển thị thông thường (Mọi lứa tuổi)"
@@ -32782,6 +32806,10 @@ msgstr "Sẽ tự động kết thúc vào {nextDateText}. Không cần làm th�
 msgid "診断ログ"
 msgstr "Nhật ký chẩn đoán"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "Tạo ảnh AI chỉ bằng cách nhập từ khóa"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "Nguyên tắc cơ bản"
@@ -34860,6 +34888,10 @@ msgstr "Tài khoản của bạn đã bị tạm ngưng"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "Bạn cũng có thể lên lịch bài đăng đó~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "Đăng bài để nhận lượt thích và bình luận"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37867,6 +37899,10 @@ msgstr "Thông tin thiết bị"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "Ẩn"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "Các bước bắt đầu"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41192,6 +41228,7 @@ msgid "スパム・宣伝"
 msgstr "Spam / Quảng cáo"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

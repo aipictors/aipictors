@@ -1527,6 +1527,10 @@ msgstr "플랜 다시 선택"
 msgid "取り消せませんでした"
 msgstr "취소하지 못했어요"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "좋아하는 크리에이터를 팔로우하세요"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "iPhone·iPad 브라우저는 지원하지 않아요."
@@ -8019,6 +8023,10 @@ msgstr "관심 있는 작품에 댓글을 달면 여기에 남습니다"
 msgid "移動するページ番号"
 msgstr "페이지 번호"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "무료로 이미지를 생성해보세요"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8548,6 +8556,10 @@ msgstr "고급 옵션"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "교환 pt {0} · 조각 {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "팔로우한 사용자의 새로운 작품이 홈 화면에 표시됩니다"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19008,6 +19020,10 @@ msgstr "익명 좋아요만 있어서 표시할 사용자가 없어요"
 msgid "あと40枚作れる"
 msgstr "40장 더 생성 가능"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "작품의 ‘좋아요’를 누르면 작가에게 마음이 전달됩니다"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "최근 사용한 모델이 없어요"
@@ -19854,6 +19870,10 @@ msgstr "주변은 샘플입니다."
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "일렁이는 오로라 커튼과 별을 두른 일곱 빛깔 고리, 빛의 결정"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "첫걸음 안내 닫기"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27675,6 +27695,10 @@ msgstr "역대 좋아요를 가장 많이 받은 작품"
 msgid "正方形で並べる"
 msgstr "정사각형 그리드"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "마음에 드는 작품에 ‘좋아요’ 하세요"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "평상시 표시(전체 이용가) 전체 목록"
@@ -32780,6 +32804,10 @@ msgstr "{nextDateText}에 자동으로 종료되므로 해지할 필요가 없�
 msgid "診断ログ"
 msgstr "진단 로그"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "단어만 입력해도 AI 일러스트를 만들 수 있습니다"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "기본 원칙"
@@ -34858,6 +34886,10 @@ msgstr "계정을 일시 정지했어요"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "예약 게시도 할 수 있어~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "게시물을 올리면 ‘좋아요’와 댓글을 받을 수 있습니다"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37865,6 +37897,10 @@ msgstr "기기 정보"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "넣기"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "첫걸음"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41190,6 +41226,7 @@ msgid "スパム・宣伝"
 msgstr "스팸·홍보"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

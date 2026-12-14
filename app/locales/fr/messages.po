@@ -1527,6 +1527,10 @@ msgstr "Choisir à nouveau une offre"
 msgid "取り消せませんでした"
 msgstr "Impossible d'annuler"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "Suivre vos créateurs favoris"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "Les navigateurs sur iPhone et iPad ne sont pas pris en charge."
@@ -8020,6 +8024,10 @@ msgstr "Quand vous commentez des œuvres qui vous intéressent, ils apparaissent
 msgid "移動するページ番号"
 msgstr "Numéro de page"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "Essayer de générer des images gratuitement"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8549,6 +8557,10 @@ msgstr "Options avancées"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Pt d’échange {0} / Fragments {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "Les nouvelles œuvres des créateurs que vous suivez apparaîtront sur votre fil d'accueil"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19010,6 +19022,10 @@ msgstr "Aucun j'aime non anonyme à afficher"
 msgid "あと40枚作れる"
 msgstr "Encore 40 images aujourd'hui"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "Appuyez sur ♡ pour montrer votre appréciation à l'auteur"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "Aucun modèle utilisé récemment"
@@ -19856,6 +19872,10 @@ msgstr "Les autres sont des exemples."
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "Rideau d'aurore ondoyant, anneau prismatique encerclé d'étoiles, et cristaux de lumière"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "Fermer le guide de démarrage"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27677,6 +27697,10 @@ msgstr "Les œuvres les plus aimées de tous les temps"
 msgid "正方形で並べる"
 msgstr "Grille carrée"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "Aimer les œuvres que vous appréciez"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "La liste complète de l'affichage normal (Tout public)"
@@ -32368,7 +32392,7 @@ msgstr "Genoux contre la poitrine"
 
 #: app/components/user-models/user-model-badges.tsx
 msgid "{count}バージョン"
-msgstr ""
+msgstr "{count} versions"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "レベルが上がると、バッジと名前の色が自動で変わります"
@@ -32781,6 +32805,10 @@ msgstr "Il se termine automatiquement le {nextDateText}, aucune résiliation n'e
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-logs-tab.tsx
 msgid "診断ログ"
 msgstr "Journaux de diagnostic"
+
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "Créez des illustrations IA simplement en saisissant des mots"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
@@ -34860,6 +34888,10 @@ msgstr "Votre compte est en pause"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "Vous pouvez même programmer vos publications~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "Publiez vos œuvres pour recevoir des « j'aime » et des commentaires"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37867,6 +37899,10 @@ msgstr "Informations sur l'appareil"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "Masquer"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "Premiers pas"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41192,6 +41228,7 @@ msgid "スパム・宣伝"
 msgstr "Spam / publicité"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

@@ -1527,6 +1527,10 @@ msgstr "Выбрать тариф заново"
 msgid "取り消せませんでした"
 msgstr "Не удалось отменить"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "Подписаться на любимых авторов"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "Браузеры на iPhone и iPad не поддерживаются."
@@ -8019,6 +8023,10 @@ msgstr "Здесь будут отображаться оставленные в
 msgid "移動するページ番号"
 msgstr "Номер страницы"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "Попробовать сгенерировать изображения бесплатно"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8548,6 +8556,10 @@ msgstr "Дополнительные параметры"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Очки обмена {0} / Осколки {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "Новые работы авторов, на которых вы подписаны, появятся в ленте"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19008,6 +19020,10 @@ msgstr "Нет пользователей для отображения, так 
 msgid "あと40枚作れる"
 msgstr "Можно сгенерировать еще 40"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "Лайк под работой покажет автору вашу поддержку"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "Нет недавно использованных моделей"
@@ -19854,6 +19870,10 @@ msgstr "Остальное — образцы"
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "Колышущийся занавес полярного сияния, радужное кольцо, окруженное звездами, и кристаллы света"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "Закрыть руководство для новичков"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27675,6 +27695,10 @@ msgstr "Работы с наибольшим числом лайков за вс
 msgid "正方形で並べる"
 msgstr "Квадратная сетка"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "Ставить лайки на понравившиеся работы"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "Полный список в обычном режиме (для всех возрастов)"
@@ -32780,6 +32804,10 @@ msgstr "Он закончится автоматически {nextDateText}, о�
 msgid "診断ログ"
 msgstr "Журналы диагностики"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "Создавайте ИИ-иллюстрации, просто вводя описание"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "Основные принципы"
@@ -34858,6 +34886,10 @@ msgstr "Ваш аккаунт приостановлен"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "Можно даже планировать публикации~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "Публикуйте работы, чтобы получать лайки и комментарии"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37865,6 +37897,10 @@ msgstr "Информация об устройстве"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "Скрыть"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "Первые шаги"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41190,6 +41226,7 @@ msgid "スパム・宣伝"
 msgstr "Спам / реклама"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

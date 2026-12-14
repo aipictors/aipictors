@@ -1527,6 +1527,10 @@ msgstr "重新选择方案"
 msgid "取り消せませんでした"
 msgstr "未能取消"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "关注你喜欢的创作者"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "不支持iPhone和iPad的浏览器。"
@@ -8019,6 +8023,10 @@ msgstr "当你对感兴趣的作品发表评论时，会显示在这里"
 msgid "移動するページ番号"
 msgstr "页码"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "尝试免费生成图片"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8548,6 +8556,10 @@ msgstr "高级选项"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "兑换 pt {0}、碎片 {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "你关注的创作者的新作品将会出现在主页中"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19008,6 +19020,10 @@ msgstr "只有匿名点赞，因此没有可显示的用户"
 msgid "あと40枚作れる"
 msgstr "还能生成40张"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "点赞作品，即可向作者传达你的心意"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "没有最近使用的模型"
@@ -19854,6 +19870,10 @@ msgstr "外侧为预览示例"
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "摇曳的极光帷幕与群星环绕的七彩之环，光之结晶"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "关闭新手引导"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27676,6 +27696,10 @@ msgstr "历来点赞最多的作品"
 msgid "正方形で並べる"
 msgstr "正方形网格"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "为你喜欢的作品点赞"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "通常显示（全年龄）的完整列表"
@@ -32781,6 +32805,10 @@ msgstr "将于 {nextDateText} 自动结束，无需办理取消手续。如需�
 msgid "診断ログ"
 msgstr "诊断日志"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "只需输入文字，即可制作 AI 插画"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "基本原则"
@@ -34859,6 +34887,10 @@ msgstr "账号已暂停使用"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "还可以预约发布哦～"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "发布作品后，你将会收到点赞和评论"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37866,6 +37898,10 @@ msgstr "设备信息"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "收起"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "新手指南"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41191,6 +41227,7 @@ msgid "スパム・宣伝"
 msgstr "垃圾信息、广告"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

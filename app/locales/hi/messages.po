@@ -1527,6 +1527,10 @@ msgstr "फिर से प्लान चुनें"
 msgid "取り消せませんでした"
 msgstr "वापस नहीं लिया जा सका"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "अपने पसंदीदा क्रिएटर्स को फ़ॉलो करें"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "iPhone और iPad के ब्राउज़र समर्थित नहीं हैं।"
@@ -8019,6 +8023,10 @@ msgstr "जब आप अपनी पसंद की कृतियों प
 msgid "移動するページ番号"
 msgstr "पेज नंबर"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "मुफ़्त में इमेज जनरेट करके देखें"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8548,6 +8556,10 @@ msgstr "एडवांस्ड विकल्प"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "एक्सचेंज pt {0} / शार्ड्स {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "जिन लोगों को आपने फ़ॉलो किया है, उनकी नई कृतियाँ आपके होम फ़ीड पर दिखाई देंगी"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19008,6 +19020,10 @@ msgstr "दिखाने के लिए कोई यूज़र नही�
 msgid "あと40枚作れる"
 msgstr "आज 40 और इमेज बना सकते हैं"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "किसी कृति पर ♡ दबाने से आपकी सराहना क्रिएटर तक पहुँचती है"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "हाल ही में उपयोग किए गए कोई मॉडल नहीं हैं"
@@ -19854,6 +19870,10 @@ msgstr "बाकी नमूने हैं"
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "लहराता अरोरा कर्टन, तारों से घिरी प्रिज्मीय रिंग, और रोशनी के क्रिस्टल"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "शुरुआती गाइड बंद करें"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27675,6 +27695,10 @@ msgstr "अब तक सबसे ज़्यादा लाइक पान�
 msgid "正方形で並べる"
 msgstr "चौकोर ग्रिड"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "पसंद आने वाली कृतियों को लाइक करें"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "सामान्य डिस्प्ले (सभी उम्र) की पूरी सूची"
@@ -32780,6 +32804,10 @@ msgstr "यह {nextDateText} को अपने आप खत्म हो ज
 msgid "診断ログ"
 msgstr "डायग्नोस्टिक्स लॉग"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "बस शब्द लिखकर AI इलस्ट्रेशन बनाएँ"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "बुनियादी सिद्धांत"
@@ -34858,6 +34886,10 @@ msgstr "आपका अकाउंट पॉज़ कर दिया गय�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "आप पोस्ट शेड्यूल भी कर सकते हैं~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "पोस्ट करने पर आपको लाइक और कमेंट मिलेंगे"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37865,6 +37897,10 @@ msgstr "डिवाइस की जानकारी"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "छिपाएँ"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "शुरुआती कदम"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41190,6 +41226,7 @@ msgid "スパム・宣伝"
 msgstr "स्पैम / विज्ञापन"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"

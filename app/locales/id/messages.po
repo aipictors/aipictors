@@ -1527,6 +1527,10 @@ msgstr "Pilih ulang paket"
 msgid "取り消せませんでした"
 msgstr "Gagal membatalkan"
 
+#: app/components/first-steps-card.tsx
+msgid "好きなクリエイターをフォローする"
+msgstr "Ikuti kreator favorit Anda"
+
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "iPhone・iPadのブラウザには対応していません。"
 msgstr "Peramban pada iPhone dan iPad tidak didukung."
@@ -8020,6 +8024,10 @@ msgstr "Saat Anda mengomentari karya yang menarik, akan muncul di sini"
 msgid "移動するページ番号"
 msgstr "Nomor halaman"
 
+#: app/components/first-steps-card.tsx
+msgid "無料で画像を生成してみる"
+msgstr "Coba buat gambar secara gratis"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "デルタもん(SDXL以外)"
@@ -8549,6 +8557,10 @@ msgstr "Opsi Lanjutan"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Pt pertukaran {0} / Pecahan {1}"
+
+#: app/components/first-steps-card.tsx
+msgid "フォローした人の新しい作品がホームに届きます"
+msgstr "Karya baru dari kreator yang Anda ikuti akan muncul di beranda"
 
 #: app/components/support-button.tsx
 msgid "全部"
@@ -19010,6 +19022,10 @@ msgstr "Tidak ada pengguna yang dapat ditampilkan karena hanya ada suka anonim"
 msgid "あと40枚作れる"
 msgstr "Bisa buat 40 gambar lagi"
 
+#: app/components/first-steps-card.tsx
+msgid "作品の♡を押すと、作者に気持ちが届きます"
+msgstr "Menekan ♡ pada karya akan mengirimkan apresiasi Anda kepada kreatornya"
+
 #: app/components/model-library/model-library.tsx
 msgid "最近使ったモデルはありません"
 msgstr "Tidak ada model yang baru-baru ini digunakan"
@@ -19856,6 +19872,10 @@ msgstr "Lainnya adalah contoh"
 msgctxt "gacha-prize"
 msgid "ゆらめく極光のカーテンと星をめぐらせた七彩の輪、光の結晶"
 msgstr "Tirai aurora yang bergoyang, cincin tujuh warna dikelilingi bintang, dan kristal cahaya"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩の案内を閉じる"
+msgstr "Tutup panduan langkah awal"
 
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "描画中..."
@@ -27677,6 +27697,10 @@ msgstr "Karya dengan suka terbanyak sepanjang masa"
 msgid "正方形で並べる"
 msgstr "Grid persegi"
 
+#: app/components/first-steps-card.tsx
+msgid "気に入った作品にいいねする"
+msgstr "Berikan suka pada karya yang Anda sukai"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "ふだんの表示（全年齢）のすべての一覧"
 msgstr "Daftar lengkap tampilan normal (Semua umur)"
@@ -32782,6 +32806,10 @@ msgstr "Akan otomatis berakhir pada {nextDateText}. Tidak perlu prosedur pembata
 msgid "診断ログ"
 msgstr "Log Diagnostik"
 
+#: app/components/first-steps-card.tsx
+msgid "言葉を入れるだけでAIイラストが作れます"
+msgstr "Buat ilustrasi AI hanya dengan memasukkan kata-kata"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "基本的な心構え"
 msgstr "Prinsip Dasar"
@@ -34860,6 +34888,10 @@ msgstr "Akun Anda dihentikan sementara"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "予約投稿もできるんだ〜"
 msgstr "Bisa juga jadwalkan postingan~"
+
+#: app/components/first-steps-card.tsx
+msgid "投稿するといいねやコメントが届きます"
+msgstr "Posting karya untuk mendapatkan suka dan komentar"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "AIで生成する"
@@ -37867,6 +37899,10 @@ msgstr "Informasi Perangkat"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "しまう"
 msgstr "Sembunyikan"
+
+#: app/components/first-steps-card.tsx
+msgid "はじめの一歩"
+msgstr "Langkah awal"
 
 #: app/components/support-button.tsx
 msgid "この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます"
@@ -41192,6 +41228,7 @@ msgid "スパム・宣伝"
 msgstr "Spam / promosi"
 
 #: app/components/daily-post-bonus/daily-post-bonus-card.tsx
+#: app/components/first-steps-card.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "作品を投稿する"
