@@ -7,10 +7,14 @@ import type {
 import { useLoaderData } from "@remix-run/react"
 import { useId, useState } from "react"
 import { AppAnimatedTabs } from "~/components/app/app-animated-tabs"
+import { FirstStepsCard } from "~/components/first-steps-card"
 import { HomeInternationalHero } from "~/components/home-international-hero"
+import { MarketHomePage } from "~/components/market/market-home-page"
+import { marketHomeMeta } from "~/components/market/market-meta"
 import { Tabs } from "~/components/ui/tabs"
 import { WorkViewerDialog } from "~/components/work/lazy-work-viewer-dialog"
 import { META } from "~/config"
+import { loadMarketHome } from "~/lib/market/market-home.server"
 import { HomeFeedTabContent } from "~/routes/($lang)._main._index/components/home-feed-tab-content"
 import {
   HomeFollowTagTabContent,
@@ -29,9 +33,6 @@ import {
   type HomeTab,
 } from "~/routes/($lang)._main._index/utils/home-tabs"
 import { createMeta } from "~/utils/create-meta"
-import { MarketHomePage } from "~/components/market/market-home-page"
-import { marketHomeMeta } from "~/components/market/market-meta"
-import { loadMarketHome } from "~/lib/market/market-home.server"
 
 export const meta: MetaFunction<typeof loader> = (props) => {
   if (props.data && "marketHome" in props.data) {
@@ -105,6 +106,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
         <HomeImportantReleaseBanner release={data.importantRelease} />
       )}
       {isLoggedIn && <HomeNewcomerReactionsCard />}
+      {isLoggedIn && <FirstStepsCard variant="inline" />}
 
       <Tabs
         value={currentTab}
@@ -152,7 +154,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                       ]
                     : []),
                   {
-                    label: t({ message: `おすすめ`, context: "For you" }),
+                    label: t({ message: "おすすめ", context: "For you" }),
                     value: "recommended",
                     href: HOME_TAB_PATHS.recommended,
                     onClick: closeRankingOnSameTab("recommended"),
@@ -168,7 +170,7 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
                       ]
                     : []),
                   {
-                    label: t({ message: `ランキング`, context: "Ranking" }),
+                    label: t({ message: "ランキング", context: "Ranking" }),
                     value: "ranking",
                   },
                   {
