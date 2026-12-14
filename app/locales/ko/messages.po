@@ -38144,7 +38144,7 @@ msgstr "다리 길이"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
-msgstr ""
+msgstr "다른 정렬 순서"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -49251,7 +49251,7 @@ msgstr "케모노·수인"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄で絞り込む"
-msgstr ""
+msgstr "화풍으로 필터링"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"

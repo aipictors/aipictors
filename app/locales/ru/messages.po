@@ -38144,7 +38144,7 @@ msgstr "Длина ног"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
-msgstr ""
+msgstr "Другие варианты сортировки"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -49251,7 +49251,7 @@ msgstr "Кемоно / Фурри"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄で絞り込む"
-msgstr ""
+msgstr "Фильтр по стилю"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"

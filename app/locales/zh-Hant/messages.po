@@ -38145,7 +38145,7 @@ msgstr "腿部長度"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
-msgstr ""
+msgstr "其他排序方式"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -49252,7 +49252,7 @@ msgstr "獸人"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄で絞り込む"
-msgstr ""
+msgstr "依照風格篩選"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"

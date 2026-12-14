@@ -38147,7 +38147,7 @@ msgstr "ความยาวของขา"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
-msgstr ""
+msgstr "การจัดเรียงอื่น ๆ"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "最初のプランを作る"
@@ -49254,7 +49254,7 @@ msgstr "เคโมโนะ / เฟอร์รี่"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "絵柄で絞り込む"
-msgstr ""
+msgstr "กรองตามสไตล์ภาพ"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "覚えた好みを消す"
