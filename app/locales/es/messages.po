@@ -25273,6 +25273,11 @@ msgctxt "gacha-prize"
 msgid "蒼氷の結晶陣"
 msgstr "Matriz de cristales de hielo azul"
 
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+msgctxt "Following tag works"
+msgid "作品を読み込めませんでした"
+msgstr ""
+
 #: app/components/market/market-linked-works.tsx
 msgid "公開（新着なし）"
 msgstr "Público (no aparece en novedades)"
@@ -51837,6 +51842,7 @@ msgstr "Comprar monedas premium"
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
+#: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).my._index/components/works-list-container.tsx
 #: app/routes/($lang).posts.$post.reader/route.tsx
 msgid "もう一度読み込む"

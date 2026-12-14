@@ -155,7 +155,7 @@ function useFollowingTagWorks(props: {
   enabled: boolean
 }) {
   const apolloClient = useApolloClient()
-  const { data, loading } = useQuery(tagPageWorksQuery, {
+  const { data, loading, error, refetch } = useQuery(tagPageWorksQuery, {
     skip: !props.enabled,
     variables: { offset: 0, limit: TAG_PAGE_SIZE, where: props.where },
     fetchPolicy: "cache-and-network",
@@ -207,6 +207,9 @@ function useFollowingTagWorks(props: {
   return {
     works: [...firstWorks, ...extraWorks],
     isLoading: loading && firstWorks.length === 0,
+    // 読めなかったとき（「見つかりません」と区別して、もう一度読むボタンを出す）
+    isError: error !== undefined && firstWorks.length === 0,
+    retry: () => refetch(),
     isLoadingMore,
     hasMore: lastBatchSize >= TAG_PAGE_SIZE && page < TAG_PAGE_MAX_PAGE,
     loadMore,
@@ -978,6 +981,23 @@ export function TagPageView(props: Props) {
       ) : isFollowingLoading ? (
         <div className="flex justify-center py-16">
           <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
+        </div>
+      ) : query.isFollowing && following.isError ? (
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-6 py-16 text-center">
+          <p className="font-semibold">
+            {tl({
+              message: "作品を読み込めませんでした",
+              context: "Following tag works",
+            })}
+          </p>
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-full"
+            onClick={() => following.retry()}
+          >
+            {tl`もう一度読み込む`}
+          </Button>
         </div>
       ) : works.length > 0 ? (
         <ResponsivePhotoWorksAlbum
