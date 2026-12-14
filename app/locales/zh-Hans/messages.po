@@ -10292,6 +10292,11 @@ msgstr "左右拖动手指线条上的圆点，即可弯曲对应的关节"
 #~ msgid "保護できる生成画像 +100枚"
 #~ msgstr "可保护的生成图片 +100 张"
 
+#: app/components/market/market-home-page.tsx
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイター"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -12479,6 +12484,10 @@ msgstr "你的第一次发布"
 msgid "やわらかい"
 msgstr "柔和"
 
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイターの商品はまだありません"
+msgstr ""
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -13324,6 +13333,10 @@ msgstr "最新 2.5D 作品"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "内容を書いてコインで依頼"
 msgstr "填写内容并使用金币约稿"
+
+#: app/routes/($lang).items/route.tsx
+msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
+msgstr ""
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -32464,6 +32477,10 @@ msgstr "2天方案"
 msgid "ライトの方だけの初月 ¥{upgradeFirstMonthPrice} が適用されます。"
 msgstr "将适用 Lite 用户专享的首月 ¥{upgradeFirstMonthPrice}。"
 
+#: app/routes/($lang).items/route.tsx
+msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
 msgstr "金币将在交易完成前被暂时冻结。如果约稿被拒绝、3天内未回复、超过截止日期，金币将全额退还。"
@@ -33385,6 +33402,11 @@ msgstr "中指"
 #: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "保存が始まらないときは「保存する」を押してください"
 msgstr "如果下载未自动开始，请点击“保存”。"
+
+#. placeholder {0}: section.count.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45911,6 +45933,11 @@ msgstr "如果存在其他角色，你可以将此姿势复制给他们"
 msgid "ランキングあり"
 msgstr "开启排行榜"
 
+#. placeholder {0}: following.sellerCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}人の新しい作品"
+msgstr ""
+
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
 msgstr "感谢你阅读这些重要内容！休息一下，来看看作品吧。"
@@ -48189,6 +48216,7 @@ msgstr "收到的应援与兑换"
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "关注中"

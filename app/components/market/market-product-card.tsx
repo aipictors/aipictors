@@ -199,7 +199,7 @@ export function MarketProductGrid(props: {
   className?: string
   priorityCount?: number
   /** スマホ（2 列）で出す数。トップの段がスマホで長くなりすぎないように */
-  mobileLimit?: number
+  mobileLimit?: 4 | 6 | 8
 }) {
   return (
     <div
@@ -207,6 +207,7 @@ export function MarketProductGrid(props: {
         "grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:gap-3 lg:grid-cols-4",
         props.mobileLimit === 4 && "max-sm:[&>*:nth-child(n+5)]:hidden",
         props.mobileLimit === 6 && "max-sm:[&>*:nth-child(n+7)]:hidden",
+        props.mobileLimit === 8 && "max-sm:[&>*:nth-child(n+9)]:hidden",
         props.className,
       )}
     >

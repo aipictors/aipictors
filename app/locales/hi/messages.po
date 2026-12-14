@@ -10292,6 +10292,11 @@ msgstr "उंगलियों की रेखाओं पर मौजू�
 #~ msgid "保護できる生成画像 +100枚"
 #~ msgstr "सुरक्षित की जा सकने वाली जनरेट की गई इमेज +100"
 
+#: app/components/market/market-home-page.tsx
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイター"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -12479,6 +12484,10 @@ msgstr "आपकी पहली पोस्ट"
 msgid "やわらかい"
 msgstr "सॉफ्ट"
 
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイターの商品はまだありません"
+msgstr ""
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -13324,6 +13333,10 @@ msgstr "नई 2.5D कृतियाँ"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "内容を書いてコインで依頼"
 msgstr "विवरण लिखें और कॉइन से भुगतान करें"
+
+#: app/routes/($lang).items/route.tsx
+msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
+msgstr ""
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -32463,6 +32476,10 @@ msgstr "2-दिन का प्लान"
 msgid "ライトの方だけの初月 ¥{upgradeFirstMonthPrice} が適用されます。"
 msgstr "Lite सदस्यों को पहला महीना ¥{upgradeFirstMonthPrice} में मिलता है।"
 
+#: app/routes/($lang).items/route.tsx
+msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
 msgstr "कमीशन पूरा होने तक आपके कॉइन होल्ड पर रखे जाते हैं। यदि इसे अस्वीकार कर दिया जाता है, 3 दिनों के भीतर कोई उत्तर नहीं मिलता है, या देय तिथि समाप्त हो जाती है, तो आपके सभी कॉइन वापस कर दिए जाते हैं।"
@@ -33384,6 +33401,11 @@ msgstr "मध्यमा"
 #: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "保存が始まらないときは「保存する」を押してください"
 msgstr "यदि डाउनलोड शुरू न हो, तो \"सेव करें\" दबाएं"
+
+#. placeholder {0}: section.count.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45910,6 +45932,11 @@ msgstr "यदि अन्य कैरेक्टर मौजूद है�
 msgid "ランキングあり"
 msgstr "रैंकिंग सक्षम"
 
+#. placeholder {0}: following.sellerCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}人の新しい作品"
+msgstr ""
+
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
 msgstr "इस महत्वपूर्ण पेज को पढ़ने के लिए धन्यवाद! एक छोटे से ब्रेक के रूप में कुछ कृतियों का आनंद लें।"
@@ -48188,6 +48215,7 @@ msgstr "मिला सपोर्ट और एक्सचेंज"
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "फ़ॉलो कर रहे हैं"

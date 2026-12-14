@@ -146,9 +146,18 @@ export type MarketHomeData = {
     bioLang?: string
   }>
   tags: Array<{ tag: string; count: number }>
-  tagSections: Array<{ tag: string; products: MarketProduct[] }>
+  tagSections: Array<{ tag: string; count?: number; products: MarketProduct[] }>
   stats?: { productCount: number; sellerCount: number }
   users: MarketUsers
+}
+
+/** フォローしているクリエイターの商品（ログインしている人だけ） */
+export type MarketFollowingData = {
+  products: MarketProduct[]
+  users: MarketUsers
+  /** 販売中の商品があるフォロー中のクリエイター（先頭 30 人） */
+  sellerIds: string[]
+  sellerCount: number
 }
 
 export type MarketProductDetail = {

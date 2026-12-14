@@ -13,7 +13,7 @@ import {
  * マーケット（aipictors-api の /internal/market へ、ログインを確かめてから転送する）
  *
  * GET  /api/market?op=config | home&rating= | products&sort=&rating=&category=&tag=&q=&userId=&limit=&offset= | product&id= | tags | seller&userId=
- *      （ここまでログインしなくてよい）| me | mine | purchases | favorites | manual-payouts | files&id= | seller-works&offset= | product-works&id= | admin-products&status= | admin-manual-payouts&status=
+ *      （ここまでログインしなくてよい）| me | mine | purchases | favorites | following&sort=&rating=&limit=&offset= | manual-payouts | files&id= | seller-works&offset= | product-works&id= | admin-products&status= | admin-manual-payouts&status=
  * POST /api/market { op: "seller" | "ai-bio" | "save" | "status" | "remove-file" | "purchase" | "favorite" | "report" | "manual-payout-request" | "admin-product-status" | "admin-manual-payout", ... }
  */
 
@@ -94,6 +94,13 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   }
   if (op === "purchases") return call(context, `/purchases/${me}`)
   if (op === "favorites") return call(context, `/favorites/${me}`)
+  if (op === "following") {
+    const params = new URLSearchParams()
+    for (const key of ["sort", "rating", "limit", "offset"]) {
+      if (q(key)) params.set(key, q(key))
+    }
+    return call(context, `/following/${me}?${params.toString()}`)
+  }
   if (op === "manual-payouts") return call(context, `/manual-payouts/${me}`)
   if (op === "files") {
     const staff = viewer.isModerator ? "&staff=1" : ""

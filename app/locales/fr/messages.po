@@ -10293,6 +10293,11 @@ msgstr "Faites glisser les points ronds sur les lignes des doigts vers la gauche
 #~ msgid "保護できる生成画像 +100枚"
 #~ msgstr "+100 images générées pouvant être protégées"
 
+#: app/components/market/market-home-page.tsx
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイター"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -12480,6 +12485,10 @@ msgstr "Votre première publication"
 msgid "やわらかい"
 msgstr "Doux"
 
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイターの商品はまだありません"
+msgstr ""
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -13325,6 +13334,10 @@ msgstr "Nouvelles œuvres 2.5D"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "内容を書いてコインで依頼"
 msgstr "Décrivez-la et payez avec des pièces"
+
+#: app/routes/($lang).items/route.tsx
+msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
+msgstr ""
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -32465,6 +32478,10 @@ msgstr "Pass 2 jours"
 msgid "ライトの方だけの初月 ¥{upgradeFirstMonthPrice} が適用されます。"
 msgstr "Le premier mois à {upgradeFirstMonthPrice} ¥, réservé aux membres Lite, s'applique."
 
+#: app/routes/($lang).items/route.tsx
+msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
 msgstr "Vos pièces sont conservées jusqu'à ce que la commande soit terminée. Si elle est refusée, sans réponse sous 3 jours, ou si le délai est dépassé, toutes vos pièces vous sont restituées."
@@ -33386,6 +33403,11 @@ msgstr "Majeur"
 #: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "保存が始まらないときは「保存する」を押してください"
 msgstr "Si le téléchargement ne démarre pas, veuillez appuyer sur « Enregistrer »."
+
+#. placeholder {0}: section.count.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45912,6 +45934,11 @@ msgstr "Si d'autres personnages sont présents, vous pouvez leur copier cette po
 msgid "ランキングあり"
 msgstr "Classement activé"
 
+#. placeholder {0}: following.sellerCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}人の新しい作品"
+msgstr ""
+
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
 msgstr "Merci d'avoir lu cette page importante ! Profitez de quelques œuvres pour faire une petite pause."
@@ -48190,6 +48217,7 @@ msgstr "Soutien reçu et échange"
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "Abonné"

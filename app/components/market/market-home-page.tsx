@@ -19,7 +19,8 @@ import {
   StoreIcon,
   TagIcon,
 } from "lucide-react"
-import { type ReactNode, useEffect, useState } from "react"
+import { type ReactNode, useContext, useEffect, useState } from "react"
+import { AuthContext } from "~/contexts/auth-context"
 import { MarketCategoryNav } from "~/components/market/market-category-nav"
 import {
   MarketPopularTags,
@@ -38,6 +39,7 @@ import {
   MarketSectionHeading,
 } from "~/components/market/market-product-card"
 import {
+  type MarketFollowingData,
   type MarketHomeData,
   type MarketProduct,
   marketGet,
@@ -381,6 +383,28 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
   const mode = useMarketRatingMode()
   const [data, setData] = useState<MarketHomeData>(props.initial ?? EMPTY)
   const [loading, setLoading] = useState(props.initial === null)
+  const auth = useContext(AuthContext)
+  // フォロー中のクリエイターの商品（トップはみんなに同じものを返すので、ログインしている人だけあとから読む）
+  const [following, setFollowing] = useState<MarketFollowingData | null>(null)
+  useEffect(() => {
+    if (!auth.isLoggedIn) {
+      setFollowing(null)
+      return
+    }
+    let canceled = false
+    marketGet<MarketFollowingData>({
+      op: "following",
+      rating: mode,
+      limit: "12",
+    })
+      .then((next) => {
+        if (!canceled) setFollowing(next)
+      })
+      .catch(() => {})
+    return () => {
+      canceled = true
+    }
+  }, [auth.isLoggedIn, mode])
 
   // サーバーは R-18 を含めて描画する。全年齢だけにしている人と、サーバーで読めなかったときは読み直す
   useEffect(() => {
@@ -408,17 +432,15 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
   const recommended = visible(data.recommended)
   const popular = visible(data.popular)
   const latest = visible(data.latest)
+  const followingProducts = visible(following?.products)
   const isEmpty = !loading && recommended.length === 0 && latest.length === 0
   // 商品が少ないうちは、おすすめ・新着が同じ顔ぶれになるので新着だけにする
   // （数で決めると 9〜15 点のときに同じ 8 点が 2 段並ぶので、新着に無い商品が 4 点以上あるときだけおすすめを出す）
   const latestIds = new Set(latest.map((p) => p.id))
   const fewProducts = recommended.filter((p) => !latestIds.has(p.id)).length < 4
-  // タグの段は、上の段（前のタグの段も）に出た商品を除いて 2 点以上残るときだけ（同じ商品が何度も並ばないように）
-  const shownAbove = new Set([
-    ...(fewProducts ? [] : recommended.map((p) => p.id)),
-    ...latest.map((p) => p.id),
-    ...popular.map((p) => p.id),
-  ])
+  // タグの段どうしでは同じ商品を出さない（前のタグの段に出た商品を除いて 2 点以上残るときだけ段にする）。
+  // 新着・おすすめとは重なってよい（タグから作品を探す入口なので）
+  const shownInTags = new Set<string>()
   const sellers = data.sellers.filter((seller) => data.users[seller.userId])
 
   return (
@@ -445,6 +467,25 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
           {loading && <MarketProductGridSkeleton />}
           {isEmpty && <MarketEmptyShowcase />}
 
+          {followingProducts.length > 0 && (
+            <section>
+              <MarketSectionHeading
+                title={t`フォロー中のクリエイター`}
+                note={
+                  following && following.sellerCount > 0
+                    ? t`${following.sellerCount.toLocaleString()}人の新しい作品`
+                    : undefined
+                }
+                moreTo="/items?following=1"
+              />
+              <MarketProductGrid
+                products={followingProducts}
+                users={{ ...data.users, ...following?.users }}
+                mobileLimit={4}
+              />
+            </section>
+          )}
+
           {!fewProducts && recommended.length > 0 && (
             <section>
               <MarketSectionHeading
@@ -455,7 +496,7 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
                 products={recommended}
                 users={data.users}
                 priorityCount={4}
-                mobileLimit={6}
+                mobileLimit={8}
               />
             </section>
           )}
@@ -475,7 +516,7 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
                 products={latest}
                 users={data.users}
                 priorityCount={fewProducts ? 4 : 0}
-                mobileLimit={fewProducts ? undefined : 6}
+                mobileLimit={fewProducts ? undefined : 8}
               />
             </section>
           )}
@@ -504,16 +545,21 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
 
           {data.tagSections.map((section) => {
             const products = visible(section.products).filter(
-              (p) => !shownAbove.has(p.id),
+              (p) => !shownInTags.has(p.id),
             )
             // 同じタグの商品が 2 点以上あるときだけ（1 点だけの段は寂しいので出さない）
             if (products.length < 2) return null
             // 次のタグの段にも同じ商品を出さない
-            for (const p of products) shownAbove.add(p.id)
+            for (const p of products) shownInTags.add(p.id)
             return (
               <section key={section.tag}>
                 <MarketSectionHeading
                   title={`# ${section.tag}`}
+                  note={
+                    section.count && section.count > products.length
+                      ? t`${section.count.toLocaleString()}点`
+                      : undefined
+                  }
                   moreTo={`/items?tag=${encodeURIComponent(section.tag)}`}
                 />
                 <MarketProductGrid

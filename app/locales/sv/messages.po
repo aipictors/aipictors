@@ -10293,6 +10293,11 @@ msgstr "Dra de runda punkterna på fingerlinjerna åt vänster eller höger för
 #~ msgid "保護できる生成画像 +100枚"
 #~ msgstr "+100 skyddade genererade bilder"
 
+#: app/components/market/market-home-page.tsx
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイター"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -12480,6 +12485,10 @@ msgstr "Ditt första inlägg"
 msgid "やわらかい"
 msgstr "Mjukt"
 
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイターの商品はまだありません"
+msgstr ""
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -13325,6 +13334,10 @@ msgstr "Nya 2.5D-verk"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "内容を書いてコインで依頼"
 msgstr "Beskriv det och betala med mynt"
+
+#: app/routes/($lang).items/route.tsx
+msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
+msgstr ""
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -32465,6 +32478,10 @@ msgstr "2-dagarspass"
 msgid "ライトの方だけの初月 ¥{upgradeFirstMonthPrice} が適用されます。"
 msgstr "Lite-medlemmar får första månaden för ¥{upgradeFirstMonthPrice}."
 
+#: app/routes/($lang).items/route.tsx
+msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
 msgstr "Dina mynt reserveras tills transaktionen är slutförd. Om beställningen nekas, inget svar ges inom 3 dagar eller förfallodatumet passeras, återbetalas hela beloppet."
@@ -33386,6 +33403,11 @@ msgstr "Långfinger"
 #: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "保存が始まらないときは「保存する」を押してください"
 msgstr "Om nedladdningen inte startar, tryck på \"Spara\"."
+
+#. placeholder {0}: section.count.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45912,6 +45934,11 @@ msgstr "Om det finns andra karaktärer kan du kopiera denna pose till dem."
 msgid "ランキングあり"
 msgstr "Topplista aktiverad"
 
+#. placeholder {0}: following.sellerCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}人の新しい作品"
+msgstr ""
+
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
 msgstr "Tack för att du läste denna viktiga sida! Njut av några verk som en liten paus."
@@ -48190,6 +48217,7 @@ msgstr "Mottaget stöd och växling"
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "Följer"

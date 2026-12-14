@@ -10293,6 +10293,11 @@ msgstr "ลากจุดกลมบนเส้นนิ้วไปทาง
 #~ msgid "保護できる生成画像 +100枚"
 #~ msgstr "พื้นที่เก็บรูปที่สร้างเพิ่ม +100 รูป"
 
+#: app/components/market/market-home-page.tsx
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイター"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can manage your recommended works"
@@ -12480,6 +12485,10 @@ msgstr "โพสต์แรกของคุณ"
 msgid "やわらかい"
 msgstr "นุ่มนวล"
 
+#: app/routes/($lang).items/route.tsx
+msgid "フォロー中のクリエイターの商品はまだありません"
+msgstr ""
+
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
@@ -13325,6 +13334,10 @@ msgstr "ผลงาน 2.5D ใหม่ล่าสุด"
 #: app/routes/($lang).requests._index/route.tsx
 msgid "内容を書いてコインで依頼"
 msgstr "เขียนรายละเอียดและจ้างด้วยเหรียญ"
+
+#: app/routes/($lang).items/route.tsx
+msgid "ログインすると、フォロー中のクリエイターの商品が見られます"
+msgstr ""
 
 #: app/components/drag/sortable-item.tsx
 msgctxt "Move earlier"
@@ -32466,6 +32479,10 @@ msgstr "แพ็กเกจ 2 วัน"
 msgid "ライトの方だけの初月 ¥{upgradeFirstMonthPrice} が適用されます。"
 msgstr "สำหรับสมาชิก Lite รับสิทธิ์เดือนแรกในราคา ¥{upgradeFirstMonthPrice}"
 
+#: app/routes/($lang).items/route.tsx
+msgid "Aipictors でフォローしたクリエイターが出品すると、ここに並びます"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "コインは取引が完了するまで預かりになります。お断り・3 日以内に返事がない・納期を過ぎたときは全額戻ります。"
 msgstr "เหรียญจะถูกพักไว้จนกว่าคอมมิชชันจะเสร็จสมบูรณ์ หากถูกปฏิเสธ ไม่มีผู้ตอบกลับภายใน 3 วัน หรือเลยกำหนดส่งงาน จะได้รับเหรียญคืนเต็มจำนวน"
@@ -33387,6 +33404,11 @@ msgstr "นิ้วกลาง"
 #: app/routes/($lang).generation._index/utils/download-image-file.ts
 msgid "保存が始まらないときは「保存する」を押してください"
 msgstr "หากการดาวน์โหลดไม่เริ่มขึ้น โปรดกด \"บันทึก\""
+
+#. placeholder {0}: section.count.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}点"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid " ともつながっています。"
@@ -45913,6 +45935,11 @@ msgstr "หากมีตัวละครอื่นอยู่ คุณ�
 msgid "ランキングあり"
 msgstr "มีอันดับ"
 
+#. placeholder {0}: following.sellerCount.toLocaleString()
+#: app/components/market/market-home-page.tsx
+msgid "{0}人の新しい作品"
+msgstr ""
+
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "大事なお話を読んでくださって、ありがとうございます！ひと休みに作品もどうぞ。"
 msgstr "ขอบคุณที่อ่านเรื่องสำคัญนี้! พักสายตาชมผลงานกันหน่อยดีกว่า"
@@ -48191,6 +48218,7 @@ msgstr "ยอดสนับสนุนที่ได้รับสะสม
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+#: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "フォロー中"
 msgstr "กำลังติดตาม"

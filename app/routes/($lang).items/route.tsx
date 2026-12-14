@@ -18,10 +18,12 @@ import { Link } from "~/lib/app/locale-router"
 import {
   SearchIcon,
   SearchXIcon,
+  UserCheckIcon,
   SlidersHorizontalIcon,
   XIcon,
 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
+import { AuthContext } from "~/contexts/auth-context"
 import { MarketCategoryNav } from "~/components/market/market-category-nav"
 import {
   MarketPopularTags,
@@ -66,6 +68,10 @@ const PRICE_RANGES: Array<[number | null, number | null]> = [
 
 const FILTER_KEYS = ["sort", "category", "tag", "q", "minPrice", "maxPrice"]
 
+/** ?following=1 はフォロー中のクリエイターの商品だけ（ログインが要るので、ブラウザで読む） */
+const isFollowingList = (params: URLSearchParams) =>
+  params.get("following") === "1"
+
 /** ページ（?p=2 など。1 から） */
 const pageOf = (params: URLSearchParams) =>
   Math.min(200, Math.max(1, Math.floor(Number(params.get("p") ?? 1)) || 1))
@@ -89,10 +95,12 @@ const toQuery = (
 export async function loader(props: LoaderFunctionArgs) {
   const url = new URL(props.request.url)
   const [data, tags] = await Promise.all([
-    fetchMarketInternal<ListData>(
-      props.context,
-      `/products?${toQuery(url.searchParams, "all").toString()}`,
-    ),
+    isFollowingList(url.searchParams)
+      ? Promise.resolve(null)
+      : fetchMarketInternal<ListData>(
+          props.context,
+          `/products?${toQuery(url.searchParams, "all").toString()}`,
+        ),
     fetchMarketInternal<{ tags: Array<{ tag: string; count: number }> }>(
       props.context,
       "/tags?rating=all&limit=20",
@@ -146,6 +154,7 @@ export const meta: MetaFunction<typeof loader> = (props) => {
       : undefined
   // キーワード検索・並び替え・価格だけが違う一覧は検索に載せない（canonical もカテゴリ・タグだけ残す）
   const noindex =
+    params.get("following") === "1" ||
     Boolean(q) ||
     params.has("sort") ||
     params.has("minPrice") ||
@@ -162,6 +171,8 @@ export default function MarketItemsPage() {
   const initial = loaderData.data
   const [searchParams, setSearchParams] = useSearchParams()
   const mode = useMarketRatingMode()
+  const auth = useContext(AuthContext)
+  const following = isFollowingList(searchParams)
   const [data, setData] = useState<ListData>(
     initial ?? { products: [], users: {} },
   )
@@ -197,17 +208,30 @@ export default function MarketItemsPage() {
   }, [minPrice, maxPrice])
 
   useEffect(() => {
-    if (mode === "all" && initial) {
+    if (mode === "all" && initial && !following) {
       setData(initial)
       setHasMore(initial.products.length >= PAGE_SIZE)
       return
     }
+    if (following && !auth.isLoggedIn) {
+      setData({ products: [], users: {} })
+      setHasMore(false)
+      return
+    }
     let canceled = false
     setLoading(true)
-    marketGet<ListData>({
-      op: "products",
-      ...Object.fromEntries(toQuery(searchParams, mode)),
-    })
+    const query = Object.fromEntries(toQuery(searchParams, mode))
+    marketGet<ListData>(
+      following
+        ? {
+            op: "following",
+            sort: query.sort ?? "",
+            rating: query.rating,
+            limit: query.limit,
+            offset: query.offset,
+          }
+        : { op: "products", ...query },
+    )
       .then((next) => {
         if (canceled) return
         setData(next)
@@ -218,7 +242,7 @@ export default function MarketItemsPage() {
     return () => {
       canceled = true
     }
-  }, [key, mode, initial])
+  }, [key, mode, initial, following, auth.isLoggedIn])
 
   const update = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(searchParams)
@@ -247,13 +271,15 @@ export default function MarketItemsPage() {
         : t`${min.toLocaleString()}〜${max.toLocaleString()}`
 
   const visible = data.products.filter((p) => isVisibleInMode(p.rating, mode))
-  const heading = tag
-    ? `#${tag}`
-    : q
-      ? t`「${q}」の検索結果`
-      : category
-        ? i18n._(MARKET_CATEGORY_LABELS[category as MarketCategory])
-        : t`すべての商品`
+  const heading = following
+    ? t`フォロー中のクリエイター`
+    : tag
+      ? `#${tag}`
+      : q
+        ? t`「${q}」の検索結果`
+        : category
+          ? i18n._(MARKET_CATEGORY_LABELS[category as MarketCategory])
+          : t`すべての商品`
 
   // いま効いている条件（はずすボタン付きで並べる）
   const active: Array<{
@@ -446,6 +472,26 @@ export default function MarketItemsPage() {
           />
 
           <div className="flex flex-wrap items-center gap-2">
+            {(auth.isLoggedIn || following) && (
+              <button
+                type="button"
+                aria-pressed={following}
+                onClick={() =>
+                  update({
+                    following: following ? null : "1",
+                    category: null,
+                    tag: null,
+                    q: null,
+                    minPrice: null,
+                    maxPrice: null,
+                  })
+                }
+                className={cn(chip(following), "font-bold")}
+              >
+                <UserCheckIcon className="size-4" />
+                {t`フォロー中`}
+              </button>
+            )}
             {active
               .filter((item) => !item.isCategory)
               .map((item) => (
@@ -503,17 +549,23 @@ export default function MarketItemsPage() {
             <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed px-4 py-14 text-center">
               <SearchXIcon className="size-8 text-muted-foreground" />
               <p className="font-bold">
-                {active.length > 0
-                  ? t`条件に合う商品が見つかりませんでした`
-                  : t`まだ商品がありません`}
+                {following
+                  ? auth.isLoggedIn
+                    ? t`フォロー中のクリエイターの商品はまだありません`
+                    : t`ログインすると、フォロー中のクリエイターの商品が見られます`
+                  : active.length > 0
+                    ? t`条件に合う商品が見つかりませんでした`
+                    : t`まだ商品がありません`}
               </p>
               <p className="text-muted-foreground text-sm">
-                {active.length > 0
-                  ? t`条件をゆるめるか、別のキーワードで探してみてください`
-                  : t`最初の出品者になりませんか？`}
+                {following
+                  ? t`Aipictors でフォローしたクリエイターが出品すると、ここに並びます`
+                  : active.length > 0
+                    ? t`条件をゆるめるか、別のキーワードで探してみてください`
+                    : t`最初の出品者になりませんか？`}
               </p>
               <div className="flex flex-wrap justify-center gap-2">
-                {active.length > 0 && (
+                {(active.length > 0 || following) && (
                   <Button asChild variant="outline" className="rounded-full">
                     <Link to="/items">{t`条件をすべてはずす`}</Link>
                   </Button>
