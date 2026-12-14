@@ -17,6 +17,7 @@ import {
 } from "react"
 import { Button } from "~/components/ui/button"
 import { cn } from "~/lib/utils"
+import { canUseNativeHls } from "~/utils/native-hls"
 import {
   getCloudflareStreamUid,
   isCloudflareStreamUrl,
@@ -309,7 +310,12 @@ export function WorkVideoView({
     const video = streamVideoRef.current
     video.muted = isAutoPlayback
 
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    if (
+      canUseNativeHls(
+        navigator.userAgent,
+        video.canPlayType("application/vnd.apple.mpegurl") !== "",
+      )
+    ) {
       video.src = hlsUrl
       void video.play().catch(() => {})
       return
