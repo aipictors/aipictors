@@ -16635,7 +16635,7 @@ msgstr "Công dụng của xu"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロード {count} 回"
-msgstr ""
+msgstr "Đã tải xuống {count} lần"
 
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "無料ではじめる"

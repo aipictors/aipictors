@@ -16635,7 +16635,7 @@ msgstr "À quoi servent les pièces ?"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロード {count} 回"
-msgstr ""
+msgstr "Téléchargé {count} fois"
 
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "無料ではじめる"

@@ -16641,7 +16641,7 @@ msgstr "What can coins do?"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロード {count} 回"
-msgstr ""
+msgstr "Downloaded {count} times"
 
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "無料ではじめる"
