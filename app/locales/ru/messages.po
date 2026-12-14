@@ -33062,7 +33062,7 @@ msgstr "Да. Вы можете отменить подписку на этой 
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "Ожидание оплаты в магазине. Монеты будут начислены после подтверждения платежа. Введенные вами данные сохранены."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

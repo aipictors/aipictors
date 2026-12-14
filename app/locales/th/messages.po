@@ -33065,7 +33065,7 @@ msgstr "ใช่ คุณสามารถยกเลิกจากหน�
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "กำลังรอการชำระเงินที่ร้านสะดวกซื้อ เหรียญจะถูกเพิ่มให้เมื่อยืนยันการชำระเงินเรียบร้อย ข้อมูลที่คุณกรอกไว้ยังคงอยู่"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

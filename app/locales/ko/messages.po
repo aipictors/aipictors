@@ -33062,7 +33062,7 @@ msgstr "네. 이 페이지에서 언제든지 해지할 수 있어요. 결제한
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "편의점 결제를 대기 중입니다. 결제가 확인되면 코인이 지급됩니다. 입력하신 내용은 그대로 유지됩니다."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

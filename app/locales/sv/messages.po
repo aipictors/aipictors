@@ -33064,7 +33064,7 @@ msgstr "Ja. Du kan avbryta från denna sida när du vill. Du behåller dina för
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "Väntar på betalning via närbutik. Mynt läggs till när betalningen har bekräftats. Din inmatning har sparats."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

@@ -33064,7 +33064,7 @@ msgstr "Có. Bạn có thể hủy gói bất kỳ lúc nào từ trang này. B�
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "Đang chờ thanh toán tại cửa hàng tiện lợi. Xu sẽ được cộng sau khi thanh toán được xác nhận. Dữ liệu bạn đã nhập vẫn được giữ nguyên."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

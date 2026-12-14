@@ -33063,7 +33063,7 @@ msgstr "Ja. Du kannst auf dieser Seite jederzeit kündigen. Du behältst deine V
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "Warte auf die Zahlung im Convenience Store. Sobald die Zahlung bestätigt wurde, werden die Münzen gutgeschrieben. Deine Eingaben bleiben gespeichert."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

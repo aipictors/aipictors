@@ -33063,7 +33063,7 @@ msgstr "可以。你隨時都能從本頁取消。已付款期間結束前仍可
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "等待便利商店繳費中。確認款項後將會發放金幣。您的輸入內容已保留。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

@@ -33064,7 +33064,7 @@ msgstr "Ya. Anda dapat membatalkannya kapan saja melalui halaman ini. Anda tetap
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "Menunggu pembayaran di minimarket. Koin akan dikreditkan setelah pembayaran dikonfirmasi. Data input Anda tetap tersimpan."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"

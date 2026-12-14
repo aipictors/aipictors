@@ -33065,7 +33065,7 @@ msgstr "Sì. Puoi annullare da questa pagina in qualsiasi momento. Manterrai i v
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "コンビニでのお支払いを待っています。お支払いが確認されるとコインが付きます。入力はそのまま残っています"
-msgstr ""
+msgstr "In attesa del pagamento presso il minimarket. Le monete verranno accreditate una volta confermato il pagamento. I dati inseriti sono stati salvati."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
