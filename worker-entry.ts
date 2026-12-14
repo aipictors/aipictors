@@ -211,7 +211,9 @@ export default {
           status: 301,
           headers: {
             Location: route.location,
-            "Cache-Control": "public, max-age=3600",
+            // www とマーケットは同じパスで、Worker の前のキャッシュはドメインを見ない。拠点に置くと
+            // マーケットの /terms → www の /terms の転送が www の /terms にも返り、無限に転送されていた
+            "Cache-Control": "private, max-age=3600",
           },
         })
       }

@@ -14154,6 +14154,7 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "Các tác phẩm có biểu tượng “P” đã được công khai prompt. Bạn có thể xem từ khóa và mô hình được sử dụng trên trang tác phẩm để tham khảo cho ảnh tạo của mình."
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "おすすめ商品"
 msgstr "Sản phẩm gợi ý"
 

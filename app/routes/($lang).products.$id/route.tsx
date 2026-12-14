@@ -64,8 +64,11 @@ import {
   formatMarketDate,
   isAdultRating,
   type MarketFile,
+  type MarketHomeData,
   type MarketLinkedWork,
+  type MarketProduct,
   type MarketProductDetail,
+  type MarketUsers,
   marketCategoryLabel,
   marketErrorMessage,
   marketGet,
@@ -321,6 +324,10 @@ export default function MarketProductPage() {
   const [buying, setBuying] = useState(false)
   const [clientKey, setClientKey] = useState(newClientKey)
   const [favoriteBusy, setFavoriteBusy] = useState(false)
+  const [recommended, setRecommended] = useState<{
+    products: MarketProduct[]
+    users: MarketUsers
+  } | null>(null)
 
   // ログインしていれば、買ったか・ファイル・本人かを読み直す
   useEffect(() => {
@@ -329,6 +336,23 @@ export default function MarketProductPage() {
       .then(setDetail)
       .catch(() => {})
   }, [auth.isLoggedIn, loaderData.id])
+
+  // ちちぷいマーケットのように、ページの下に「おすすめ商品」（トップのおすすめから。表示の切り替えに合わせて読み直す）
+  useEffect(() => {
+    let canceled = false
+    marketGet<MarketHomeData>({ op: "home", rating: mode })
+      .then((home) => {
+        if (canceled) return
+        setRecommended({
+          products: [...home.recommended, ...home.latest],
+          users: home.users,
+        })
+      })
+      .catch(() => {})
+    return () => {
+      canceled = true
+    }
+  }, [mode])
 
   // コインを買って戻ってきたとき: 購入を確かめて残高を取り直す
   const checkout = searchParams.get("checkout")
@@ -524,6 +548,15 @@ export default function MarketProductPage() {
   const moreFromSeller = detail.moreFromSeller.filter((p) =>
     isVisibleInMode(p.rating, mode),
   )
+  // 他の商品の段と重ならないもの（同じ商品は 1 度だけ）
+  const shownIds = new Set([product.id, ...moreFromSeller.map((p) => p.id)])
+  const recommendedProducts = (recommended?.products ?? [])
+    .filter((p) => {
+      if (shownIds.has(p.id) || !isVisibleInMode(p.rating, mode)) return false
+      shownIds.add(p.id)
+      return true
+    })
+    .slice(0, 8)
 
   const locale = getPathLocale(location.pathname)
   return (
@@ -567,7 +600,7 @@ export default function MarketProductPage() {
                   <Link
                     key={tag}
                     to={`/items?tag=${encodeURIComponent(tag)}`}
-                    className="font-bold text-sm hover:underline"
+                    className="inline-flex min-h-6 items-center font-bold text-sm hover:underline"
                   >
                     #{tag}
                   </Link>
@@ -708,6 +741,19 @@ export default function MarketProductPage() {
             moreTo={`/sellers/${product.userId}`}
           />
           <MarketProductGrid products={moreFromSeller} users={users} />
+        </section>
+      )}
+      {recommendedProducts.length > 0 && (
+        <section className="mt-12">
+          <MarketSectionHeading
+            title={t`おすすめ商品`}
+            moreTo="/items?sort=recommended"
+          />
+          <MarketProductGrid
+            products={recommendedProducts}
+            users={{ ...recommended?.users, ...users }}
+            mobileLimit={6}
+          />
         </section>
       )}
 

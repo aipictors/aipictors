@@ -14154,6 +14154,7 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "Verk märkta ”P” delar sina prompter. Öppna verket för att se orden och modellen som användes, och utgå från dem."
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "おすすめ商品"
 msgstr "Rekommenderade produkter"
 

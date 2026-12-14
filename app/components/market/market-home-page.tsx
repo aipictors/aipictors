@@ -410,7 +410,15 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
   const latest = visible(data.latest)
   const isEmpty = !loading && recommended.length === 0 && latest.length === 0
   // 商品が少ないうちは、おすすめ・新着が同じ顔ぶれになるので新着だけにする
-  const fewProducts = (data.stats?.productCount ?? latest.length) <= 8
+  // （数で決めると 9〜15 点のときに同じ 8 点が 2 段並ぶので、新着に無い商品が 4 点以上あるときだけおすすめを出す）
+  const latestIds = new Set(latest.map((p) => p.id))
+  const fewProducts = recommended.filter((p) => !latestIds.has(p.id)).length < 4
+  // タグの段は、上の段に出た商品を除いて 2 点以上残るときだけ（同じ商品が何度も並ばないように）
+  const shownAbove = new Set([
+    ...(fewProducts ? [] : recommended.map((p) => p.id)),
+    ...latest.map((p) => p.id),
+    ...popular.map((p) => p.id),
+  ])
   const sellers = data.sellers.filter((seller) => data.users[seller.userId])
 
   return (
@@ -495,9 +503,11 @@ export function MarketHomePage(props: { initial: MarketHomeData | null }) {
           )}
 
           {data.tagSections.map((section) => {
-            const products = visible(section.products)
+            const products = visible(section.products).filter(
+              (p) => !shownAbove.has(p.id),
+            )
             // 同じタグの商品が 2 点以上あるときだけ（1 点だけの段は寂しいので出さない）
-            if (products.length < 2 || fewProducts) return null
+            if (products.length < 2) return null
             return (
               <section key={section.tag}>
                 <MarketSectionHeading

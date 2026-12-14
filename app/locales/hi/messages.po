@@ -14153,6 +14153,7 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "“P” वाली कृतियाँ अपने प्रॉम्प्ट शेयर करती हैं। कृति पेज पर इस्तेमाल किए गए शब्द और मॉडल देखें, और उन्हें अपने जनरेशन के लिए इस्तेमाल करें।"
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "おすすめ商品"
 msgstr "अनुशंसित प्रोडक्ट"
 

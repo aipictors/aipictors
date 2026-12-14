@@ -14153,6 +14153,7 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "「P」のマークが付いた作品はプロンプトが公開されています。作品ページで使われた言葉やモデルを確認して、自分の生成の参考にできます。"
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "おすすめ商品"
 msgstr "おすすめ商品"
 

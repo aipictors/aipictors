@@ -14153,6 +14153,7 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "带有“P”标记的作品公开了提示词。打开作品即可查看所用的词语和模型，并以此作为起点。"
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "おすすめ商品"
 msgstr "推荐商品"
 

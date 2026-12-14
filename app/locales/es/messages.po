@@ -14153,6 +14153,7 @@ msgid "「P」のマークが付いた作品はプロンプトが公開されて
 msgstr "Las obras marcadas con “P” comparten sus prompts. Abre la obra para ver las palabras y el modelo usados, y úsalos como punto de partida."
 
 #: app/components/market/market-home-page.tsx
+#: app/routes/($lang).products.$id/route.tsx
 msgid "おすすめ商品"
 msgstr "Productos recomendados"
 
