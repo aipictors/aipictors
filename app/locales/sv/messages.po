@@ -37549,6 +37549,10 @@ msgstr "Nästa vara"
 msgid "再開しています…"
 msgstr "Återaktiverar …"
 
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
+msgid "保存してある本文を読み込めませんでした。通信が途中で切れた可能性があります。本文が消えないよう、読み込めるまで更新はできません。"
+msgstr "Det gick inte att läsa in den sparade texten. Anslutningen kan ha brutits. För att förhindra att texten går förlorad kan du inte uppdatera förrän den har lästs in korrekt."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "組織的な荒らし行為"
 msgstr "Organiserad trollning"
@@ -52169,6 +52173,7 @@ msgid "プレミアムコインを購入"
 msgstr "Köp premiummynt"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx

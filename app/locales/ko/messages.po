@@ -37547,6 +37547,10 @@ msgstr "다음 상품"
 msgid "再開しています…"
 msgstr "다시 활성화하는 중…"
 
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
+msgid "保存してある本文を読み込めませんでした。通信が途中で切れた可能性があります。本文が消えないよう、読み込めるまで更新はできません。"
+msgstr "저장된 본문을 불러올 수 없습니다. 통신이 도중에 끊겼을 가능성이 있습니다. 본문이 사라지지 않도록 불러올 때까지는 업데이트할 수 없습니다."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "組織的な荒らし行為"
 msgstr "조직적인 악성 행위"
@@ -52167,6 +52171,7 @@ msgid "プレミアムコインを購入"
 msgstr "프리미엄 코인 구매"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx

@@ -37548,6 +37548,10 @@ msgstr "下一個商品"
 msgid "再開しています…"
 msgstr "重新啟用中…"
 
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
+msgid "保存してある本文を読み込めませんでした。通信が途中で切れた可能性があります。本文が消えないよう、読み込めるまで更新はできません。"
+msgstr "無法讀取已儲存的內文。連線可能已中斷。為避免內文消失，在讀取成功前無法進行更新。"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "組織的な荒らし行為"
 msgstr "有組織的惡意搗亂行為"
@@ -52168,6 +52172,7 @@ msgid "プレミアムコインを購入"
 msgstr "購買進階金幣"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx

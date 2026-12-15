@@ -37548,6 +37548,10 @@ msgstr "Próximo item"
 msgid "再開しています…"
 msgstr "Reativando…"
 
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
+msgid "保存してある本文を読み込めませんでした。通信が途中で切れた可能性があります。本文が消えないよう、読み込めるまで更新はできません。"
+msgstr "Não foi possível carregar o texto salvo. A conexão pode ter sido interrompida. Para evitar que o texto seja perdido, não será possível atualizar até que ele seja carregado com sucesso."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "組織的な荒らし行為"
 msgstr "Ações organizadas de vandalismo"
@@ -52168,6 +52172,7 @@ msgid "プレミアムコインを購入"
 msgstr "Comprar moedas premium"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
