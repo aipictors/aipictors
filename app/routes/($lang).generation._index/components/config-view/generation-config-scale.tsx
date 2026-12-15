@@ -21,11 +21,6 @@ type Props = {
 const SCALE_STEP = 0.1
 
 /**
- * ＋−ボタンで動かす幅
- */
-const SCALE_BUTTON_STEP = 0.5
-
-/**
  * 0.1 刻みにそろえる（7.30000000000001 のような誤差を残さない）
  */
 const toStep = (value: number) => Math.round(value / SCALE_STEP) / 10
@@ -67,7 +62,7 @@ export function GenerationConfigScale(props: Props) {
           variant="outline"
           size="icon"
           className="h-10 w-10 shrink-0"
-          onClick={() => commit(props.value - SCALE_BUTTON_STEP)}
+          onClick={() => commit(props.value - SCALE_STEP)}
           disabled={props.value <= MIN_GENERATION_SCALE}
           aria-label={t`CFG を下げる`}
         >
@@ -103,7 +98,7 @@ export function GenerationConfigScale(props: Props) {
           variant="outline"
           size="icon"
           className="h-10 w-10 shrink-0"
-          onClick={() => commit(props.value + SCALE_BUTTON_STEP)}
+          onClick={() => commit(props.value + SCALE_STEP)}
           disabled={props.value >= MAX_GENERATION_SCALE}
           aria-label={t`CFG を上げる`}
         >

@@ -85,6 +85,7 @@ export const useStudioGenerationCost = () => {
         sizeType: context.config.sizeType,
         userCheckpointBaseModel:
           userModelSelection.checkpoint?.baseModel ?? null,
+        steps: context.config.steps,
       }),
       imagesPerRequest: imagesPerRequest.count,
       isDiscount: isBatchCoinDiscountModel({

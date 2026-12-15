@@ -61,7 +61,7 @@ export function GenerationConfigStep(props: Props) {
       <GenerationConfigFieldLabel
         label={t`Steps（描き込む回数）`}
         range={`${minSteps}-${maxSteps}`}
-        hint={t`多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。`}
+        hint={t`多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。`}
       />
 
       {/* モバイル向けプラスマイナスボタン付きUI */}

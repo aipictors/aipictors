@@ -110,6 +110,7 @@ export function GenerationPromptComposer({
     upscaleSize: context.config.upscaleSize,
     sizeType: context.config.sizeType,
     userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
+    steps: context.config.steps,
   })
   // 割引なしの額（2 枚以上のときは取り消し線で並べて、割引が分かるようにする）
   const regularCoinCost =

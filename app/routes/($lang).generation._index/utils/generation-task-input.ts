@@ -1,3 +1,4 @@
+import { fluxMaxGenerationSteps } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import { withTransparentBackgroundPrompt } from "~/routes/($lang).generation._index/utils/transparent-background-prompt"
 import { config as appConfig } from "~/config"
 import type { PhotoInpaintOptions } from "~/routes/($lang).generation._index/utils/photo-composite"
@@ -139,7 +140,7 @@ export const toFluxTaskInput = (props: {
     isPromptGenerationEnabled: config.languageUsedForPrompt === "jp",
     negativePrompt: config.negativePromptText,
     seed: props.seed,
-    steps: toGenerationSteps(config.steps),
+    steps: Math.min(fluxMaxGenerationSteps, toGenerationSteps(config.steps)),
     scale: Math.round(config.scale),
     sizeType: config.sizeType as IntrospectionEnum<"ImageGenerationSizeType">,
     modelName: props.modelName,

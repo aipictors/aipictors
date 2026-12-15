@@ -52,6 +52,48 @@ export const getGenerationModelCoinMultiplier = (props: {
   return 1
 }
 
+/** 今までの値段のままで使えるステップ数（サーバーの standardImageGenerationSteps と同じ） */
+export const standardGenerationSteps = 30
+/** Flux のステップ数の上限（サーバーの Flux の依頼は 30 まで） */
+export const fluxMaxGenerationSteps = 30
+
+const toCoinModelBaseName = (modelName: string) =>
+  (modelName.trim().split("/").pop() ?? "")
+    .replace(/\s*\[[0-9a-f]{8,64}\]$/i, "")
+    .replace(/\.(safetensors|ckpt)$/i, "")
+
+/**
+ * ステップ数の倍率（サーバーの getGenerationStepsCoinMultiplier と同じ）。
+ * 30 までは 1 倍、超えた分は生成時間に合わせて増やす（40 段 = 4/3 倍、50 段 = 5/3 倍）。
+ * 生成サーバーが決まった段数で回すモデル（Z-Image Turbo・Jib Mix Moss など）は 1 倍、公式の MOSS Image は 40 段まで
+ */
+export const getGenerationStepsCoinMultiplier = (props: {
+  modelName: string | null | undefined
+  userCheckpointBaseModel?: string | null
+  steps: number | null | undefined
+}) => {
+  if (typeof props.steps !== "number" || !Number.isFinite(props.steps)) return 1
+  let steps = Math.min(50, Math.max(1, Math.floor(props.steps)))
+  if (!props.userCheckpointBaseModel) {
+    const name = toCoinModelBaseName(props.modelName ?? "")
+    if (
+      /^(z[_-]?image[_-]?turbo|cyberrealistic[_-]zit.*|krea2.*|moss[_-]jibmix.*|anima[_-]turbo)$/i.test(
+        name,
+      )
+    ) {
+      return 1
+    }
+    if (/^moss[_-]image$/i.test(name)) steps = Math.min(40, steps)
+  }
+  return Math.max(1, steps / standardGenerationSteps)
+}
+
+/**
+ * 1 枚のコインにステップ数の倍率を掛ける（サーバーと同じく小さい桁で丸めてから切り上げ）
+ */
+const applyStepsCoinMultiplier = (coin: number, multiplier: number) =>
+  Math.ceil(Math.round(coin * multiplier * 1000) / 1000)
+
 export type CoinSummaryResponse = {
   error: string | null
   data: {
@@ -151,8 +193,15 @@ export const calcGenerationModelCoinCost = (props: {
   upscaleSize: number | null
   sizeType?: string
   userCheckpointBaseModel?: string | null
+  /** ステップ数（31 以上はコインが増える）。省略は 30 以下と同じ */
+  steps?: number | null
 }) => {
   const sizeMultiplier = getGenerationSizeMultiplier(props.sizeType)
+  const stepsMultiplier = getGenerationStepsCoinMultiplier({
+    modelName: props.modelKey,
+    userCheckpointBaseModel: props.userCheckpointBaseModel,
+    steps: props.steps,
+  })
   const normalizedModelKey = props.modelKey.toLowerCase()
 
   if (normalizedModelKey === "flux.1 pro") {
@@ -179,7 +228,10 @@ export const calcGenerationModelCoinCost = (props: {
     props.generationType === "IMAGE_TO_IMAGE" ||
     props.generationType === "INPAINTING"
   ) {
-    return imageEditGenerationCoinCost * sizeMultiplier
+    return applyStepsCoinMultiplier(
+      imageEditGenerationCoinCost * sizeMultiplier,
+      stepsMultiplier,
+    )
   }
 
   // 高解像度は 1 枚 2 倍（サーバーの lib/image-generation-coins.ts と同じ）
@@ -190,10 +242,11 @@ export const calcGenerationModelCoinCost = (props: {
     userCheckpointBaseModel: props.userCheckpointBaseModel,
   })
 
-  return (
+  return applyStepsCoinMultiplier(
     standardImageGenerationCoinCost *
-    multiplier *
-    sizeMultiplier *
-    modelMultiplier
+      multiplier *
+      sizeMultiplier *
+      modelMultiplier,
+    stepsMultiplier,
   )
 }

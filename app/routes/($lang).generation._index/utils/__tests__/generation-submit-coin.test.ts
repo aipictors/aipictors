@@ -100,3 +100,27 @@ describe("生成時間のかかるモデルは倍率がかかる", () => {
     expect(cost("moss_image", { generationType: "IMAGE_TO_IMAGE" })).toBe(50)
   })
 })
+
+describe("ステップ数のコイン（サーバーと同じ。30 まではそのまま）", () => {
+  const base = {
+    modelType: "SDXL",
+    generationType: "TEXT_TO_IMAGE" as const,
+    upscaleSize: null,
+  }
+  test("31〜50 段は 1 枚のコイン × 段数 / 30 を切り上げ", () => {
+    const cost = (modelKey: string, steps: number, user?: string) =>
+      calcGenerationModelCoinCost({
+        ...base,
+        modelKey,
+        steps,
+        userCheckpointBaseModel: user ?? null,
+      })
+    expect(cost("animagine_xl", 30)).toBe(10)
+    expect(cost("animagine_xl", 40)).toBe(14)
+    expect(cost("animagine_xl", 50)).toBe(17)
+    expect(cost("user/abc", 50, "MOSS")).toBe(100)
+    expect(cost("moss_image", 50)).toBe(80)
+    expect(cost("z_image_turbo", 50)).toBe(30)
+    expect(cost("moss_jibmix_v3", 50)).toBe(20)
+  })
+})

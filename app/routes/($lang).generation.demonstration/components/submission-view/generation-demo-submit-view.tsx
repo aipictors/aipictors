@@ -589,10 +589,8 @@ export function GenerationDemoSubmissionView(props: Props) {
                 negativePrompt: context.config.negativePromptText,
                 seed: seeds[i],
                 steps:
-                  context.config.steps >
-                    config.generationFeature.imageGenerationMaxSteps ||
-                  context.config.steps < 9
-                    ? config.generationFeature.imageGenerationMaxSteps
+                  context.config.steps > 30 || context.config.steps < 9
+                    ? 30
                     : context.config.steps,
                 scale: Math.round(context.config.scale),
                 sizeType: context.config

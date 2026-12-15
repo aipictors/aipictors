@@ -227,7 +227,7 @@ export function GenerationTaskEditableCard(props: Props) {
               prompt: props.task.prompt,
               negativePrompt: props.task.negativePrompt,
               seed: props.task.seed,
-              steps: props.task.steps,
+              steps: Math.min(30, props.task.steps),
               scale: Math.round(props.task.scale),
               sizeType: props.task
                 .sizeType as IntrospectionEnum<"ImageGenerationSizeType">,

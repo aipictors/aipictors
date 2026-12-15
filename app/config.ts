@@ -255,7 +255,7 @@ export const config: AppConfig = {
      * 「最近」の初期値（保存した設定がない新規ユーザーだけ。Pie Blueberry v2 / Visionary Illustrious Mix / CyberRealistic XL）
      */
     defaultImageModelIds: ["788", "717", "789"],
-    imageGenerationMaxSteps: 30,
+    imageGenerationMaxSteps: 50,
     imageGenerationMinSteps: 4,
     /**
      * デフォルトのモデルのID

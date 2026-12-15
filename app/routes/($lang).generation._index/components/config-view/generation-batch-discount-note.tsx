@@ -29,6 +29,7 @@ export const useBatchCoinDiscount = () => {
     upscaleSize: context.config.upscaleSize,
     sizeType: context.config.sizeType,
     userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
+    steps: context.config.steps,
   })
   const isDiscount = isBatchCoinDiscountModel({
     modelKey,
