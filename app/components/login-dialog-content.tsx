@@ -13,7 +13,9 @@ import {
   AlertCircleIcon,
   CheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   CopyIcon,
+  LifeBuoyIcon,
   Loader2Icon,
   MailCheckIcon,
 } from "lucide-react"
@@ -55,6 +57,8 @@ export function LoginDialogContent(): React.ReactNode {
   const [sentEmail, setSentEmail] = useState<string | null>(null)
   const [resendSeconds, setResendSeconds] = useState(0)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  /** パスワードで入れなかった（ID の勘違い・SNS で作ったアカウントのことが多いので、復旧ページを案内する） */
+  const [isPasswordFailed, setIsPasswordFailed] = useState(false)
   const [isInApp, setIsInApp] = useState(false)
   const [lastMethod, setLastMethod] = useState<LoginMethod | null>(null)
   const [isPasswordOpen, setIsPasswordOpen] = useState(false)
@@ -82,6 +86,7 @@ export function LoginDialogContent(): React.ReactNode {
 
   const onLogin = async (form: FormLogin) => {
     setErrorMessage(null)
+    setIsPasswordFailed(false)
     try {
       const result = await mutation({
         variables: {
@@ -103,6 +108,7 @@ export function LoginDialogContent(): React.ReactNode {
       setErrorMessage(
         error instanceof Error ? error.message : t`ログインに失敗しました。`,
       )
+      setIsPasswordFailed(true)
     }
   }
 
@@ -147,9 +153,17 @@ export function LoginDialogContent(): React.ReactNode {
 
   return (
     <div className="space-y-4">
-      <p className="text-muted-foreground text-xs leading-relaxed">
-        {t`はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。`}
-      </p>
+      {/* ログインと新規登録が同じボタンなので、前と違う方法を選ぶと黙って別のアカウントができる。先にそれを伝える */}
+      <div className="space-y-1 rounded-xl bg-muted/60 p-3 text-xs leading-relaxed">
+        <p className="font-semibold text-foreground">
+          {lastMethod
+            ? t`前回と同じ方法（「前回」の印）でログインしてください`
+            : t`前に使ったことがある方は、前と同じ方法でログインしてください`}
+        </p>
+        <p className="text-muted-foreground">
+          {t`違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。`}
+        </p>
+      </div>
 
       {isInApp && (
         <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs leading-relaxed">
@@ -179,7 +193,20 @@ export function LoginDialogContent(): React.ReactNode {
           className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm leading-relaxed"
         >
           <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
-          <p className="min-w-0 break-words">{errorMessage}</p>
+          <div className="min-w-0 space-y-1">
+            <p className="break-words">{errorMessage}</p>
+            {isPasswordFailed && (
+              <p className="text-muted-foreground text-xs">
+                {t`GoogleやXなどで作ったアカウントにはパスワードがありません。`}
+                <Link
+                  to="/account/recovery"
+                  className="ml-1 font-medium text-foreground underline"
+                >
+                  {t`元のアカウントを探す`}
+                </Link>
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -280,6 +307,7 @@ export function LoginDialogContent(): React.ReactNode {
           />
           <Button
             type="submit"
+            variant={lastMethod === "email" ? "default" : "secondary"}
             className="h-12 w-full rounded-xl font-semibold"
             disabled={isLoading || isSendingEmailLink}
           >
@@ -315,13 +343,23 @@ export function LoginDialogContent(): React.ReactNode {
             <PasswordLoginForm onSubmit={onLogin} isLoading={isLoading} />
           </div>
         )}
-        <Link
-          to="/account/recovery"
-          className="flex min-h-10 items-center text-muted-foreground text-xs underline-offset-2 hover:text-foreground hover:underline"
-        >
-          {t`以前のアカウントに入れない・作品が消えたように見える方へ`}
-        </Link>
       </div>
+
+      <Link
+        to="/account/recovery"
+        className="flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-sm transition-colors hover:bg-muted"
+      >
+        <LifeBuoyIcon className="size-5 shrink-0 text-sky-600" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">
+            {t`前のアカウントに入れない・作品が見当たらない`}
+          </span>
+          <span className="block text-muted-foreground text-xs">
+            {t`作品のURLから元のアカウントを探して、本人確認をして戻れます`}
+          </span>
+        </span>
+        <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+      </Link>
 
       <p className="text-center text-[11px] text-muted-foreground leading-relaxed">
         {t`続けると`}

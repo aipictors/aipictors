@@ -369,6 +369,10 @@ msgctxt "meta"
 msgid "ポーズ資料集（{count}種類）"
 msgstr "Thư viện tư liệu dáng ({count} loại)"
 
+#: app/components/login-dialog-content.tsx
+msgid "前回と同じ方法（「前回」の印）でログインしてください"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
 msgstr "Nhà sáng tạo mới"
@@ -704,6 +708,10 @@ msgstr "Vui lòng cho biết lý do cụ thể bạn không sử dụng nữa"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "失効前のお知らせ（希望者）"
 msgstr "Thông báo trước khi hết hạn (tùy chọn)"
+
+#: app/components/login-dialog-content.tsx
+msgid "GoogleやXなどで作ったアカウントにはパスワードがありません。"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -4539,8 +4547,8 @@ msgid "18歳以上向け"
 msgstr "Dành cho người trên 18 tuổi"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
-msgid "前にAipictorsを使っていた方へ"
-msgstr "Dành cho những bạn đã dùng Aipictors trước đây"
+#~ msgid "前にAipictorsを使っていた方へ"
+#~ msgstr "Dành cho những bạn đã dùng Aipictors trước đây"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6969,6 +6977,10 @@ msgstr "Các mô hình bạn đã gắn sao."
 msgid "基本"
 msgstr "Cơ bản"
 
+#: app/components/password-login-form.tsx
+msgid "ユーザーID または 登録メールアドレス"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Khám phá Quảng trường Sticker"
@@ -7168,6 +7180,10 @@ msgstr "Chi phí tính theo tháng (đã bao gồm thuế). Thanh toán hàng n�
 msgid "今日のお題に参加する"
 msgstr "Tham gia chủ đề hôm nay"
 
+#: app/components/login-dialog-content.tsx
+msgid "前のアカウントに入れない・作品が見当たらない"
+msgstr ""
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
 msgstr "Kỷ lục tuần này được đặt thành bảng hiệu tại điểm đã chạy tới"
@@ -7360,6 +7376,10 @@ msgstr "Bạn có thể liên kết tối đa 50 tác phẩm"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "10 ảnh mỗi ngày"
+
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+msgid "前にAipictorsを使っていましたか？"
+msgstr ""
 
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
@@ -9076,8 +9096,8 @@ msgid "毎日コインが届いて、広告も消える。月額480円（1日あ
 msgstr "Nhận xu mỗi ngày và không có quảng cáo. Từ 480 yên/tháng (khoảng 16 yên/ngày), có thể hủy bất cứ lúc nào. {usd}"
 
 #: app/components/login-dialog-content.tsx
-msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
-msgstr "Dành cho người không thể truy cập tài khoản cũ hoặc thấy tác phẩm của mình biến mất"
+#~ msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+#~ msgstr "Dành cho người không thể truy cập tài khoản cũ hoặc thấy tác phẩm của mình biến mất"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -10063,6 +10083,10 @@ msgstr "Thêm “{0}” vào ô nhập"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
 msgstr "Trước khi rời đi, bạn có thể cho chúng tôi biết lý do không?"
+
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "生成に使用"
@@ -13651,6 +13675,10 @@ msgstr "Ghim sticker thường dùng vào phần bình luận (tối đa 12 cái
 msgid "告知文をコピー"
 msgstr "Sao chép nội dung thông báo"
 
+#: app/components/password-login-form.tsx
+msgid "ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
 msgstr "Hành vi liên quan đến vấn đề pháp lý"
@@ -16699,8 +16727,8 @@ msgid "性的な行為を強く連想させる描写"
 msgstr "Các mô tả gợi ý mạnh về hành vi tình dục"
 
 #: app/components/password-login-form.tsx
-msgid "ユーザーID"
-msgstr "ID người dùng"
+#~ msgid "ユーザーID"
+#~ msgstr "ID người dùng"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "{minCoinsText}〜{maxCoinsText} コイン。採用された人には手数料 {feePercent}% を引いた {receivedCoinsText} コイン分が届きます。"
@@ -19224,6 +19252,10 @@ msgstr "Tiếp tục với Lite (480 Yên)"
 msgctxt "prompt-keyword"
 msgid "文字・ロゴ"
 msgstr "Chữ & logo"
+
+#: app/components/login-dialog-content.tsx
+msgid "前に使ったことがある方は、前と同じ方法でログインしてください"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -24658,7 +24690,9 @@ msgstr "Ưu tiên hàng đầu"
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "Để sắp xếp lại, nhấn “Sắp xếp lại” hoặc nhấn giữ hình ảnh (kéo thả trên PC)"
 
+#: app/components/login-dialog-content.tsx
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "元のアカウントを探す"
 msgstr "Tìm tài khoản gốc"
 
@@ -33277,6 +33311,10 @@ msgstr "Do là sản phẩm kỹ thuật số nên không thể hủy hoặc ho�
 msgid "R18向けモデル多数"
 msgstr "Nhiều mô hình dành cho R18"
 
+#: app/components/login-dialog-content.tsx
+msgid "作品のURLから元のアカウントを探して、本人確認をして戻れます"
+msgstr ""
+
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
@@ -34222,8 +34260,8 @@ msgid "購入したプレミアムコインが足りません"
 msgstr "Không đủ lượng xu premium đã mua"
 
 #: app/components/login-dialog-content.tsx
-msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
-msgstr "Người mới cũng có thể bắt đầu từ nút tương tự. Tài khoản của bạn sẽ tự động được tạo."
+#~ msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
+#~ msgstr "Người mới cũng có thể bắt đầu từ nút tương tự. Tài khoản của bạn sẽ tự động được tạo."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品の投稿と閲覧"
@@ -40855,8 +40893,8 @@ msgid "推薦済み"
 msgstr "Đã đề xuất"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
-msgid "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。"
-msgstr "Màn hình này xuất hiện khi bạn sử dụng một phương thức đăng nhập lần đầu tiên. Nếu bạn đăng nhập bằng một phương thức khác với trước đây (Google, X, LINE, email), một tài khoản mới sẽ được tạo. Để quay lại tài khoản trước, vui lòng đăng xuất và chọn lại phương thức bạn đã dùng trước đó."
+#~ msgid "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。"
+#~ msgstr "Màn hình này xuất hiện khi bạn sử dụng một phương thức đăng nhập lần đầu tiên. Nếu bạn đăng nhập bằng một phương thức khác với trước đây (Google, X, LINE, email), một tài khoản mới sẽ được tạo. Để quay lại tài khoản trước, vui lòng đăng xuất và chọn lại phương thức bạn đã dùng trước đó."
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
@@ -48647,6 +48685,10 @@ msgstr "Tạo lại với nội dung này"
 msgctxt "meta"
 msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
 msgstr "Khi bạn vô tình tạo tài khoản mới bằng phương thức đăng nhập khác, bạn có thể xác minh danh tính để quay lại tài khoản gốc."
+
+#: app/components/login-dialog-content.tsx
+msgid "違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。"
+msgstr ""
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"

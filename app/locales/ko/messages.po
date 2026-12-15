@@ -369,6 +369,10 @@ msgctxt "meta"
 msgid "ポーズ資料集（{count}種類）"
 msgstr "포즈 자료집 ({count}종류)"
 
+#: app/components/login-dialog-content.tsx
+msgid "前回と同じ方法（「前回」の印）でログインしてください"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
 msgstr "신규 크리에이터"
@@ -704,6 +708,10 @@ msgstr "사용하지 않게 된 이유를 구체적으로 알려 주세요"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "失効前のお知らせ（希望者）"
 msgstr "만료 전 알림 (희망자)"
+
+#: app/components/login-dialog-content.tsx
+msgid "GoogleやXなどで作ったアカウントにはパスワードがありません。"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -4539,8 +4547,8 @@ msgid "18歳以上向け"
 msgstr "18세 이상 이용가"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
-msgid "前にAipictorsを使っていた方へ"
-msgstr "이미 Aipictors 계정이 있나요?"
+#~ msgid "前にAipictorsを使っていた方へ"
+#~ msgstr "이미 Aipictors 계정이 있나요?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6968,6 +6976,10 @@ msgstr "즐겨찾기한 모델입니다"
 msgid "基本"
 msgstr "기본"
 
+#: app/components/password-login-form.tsx
+msgid "ユーザーID または 登録メールアドレス"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "스티커 광장 보기"
@@ -7167,6 +7179,10 @@ msgstr "요금은 월 단위(세금 포함)입니다. 연간 결제 시 2개월�
 msgid "今日のお題に参加する"
 msgstr "오늘의 주제에 참여하기"
 
+#: app/components/login-dialog-content.tsx
+msgid "前のアカウントに入れない・作品が見当たらない"
+msgstr ""
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
 msgstr "이번 주 기록이 각 플레이어가 도달한 지점에 표지판으로 세워져요"
@@ -7359,6 +7375,10 @@ msgstr "연동할 수 있는 작품은 50점까지입니다"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "하루 10장"
+
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+msgid "前にAipictorsを使っていましたか？"
+msgstr ""
 
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
@@ -9075,8 +9095,8 @@ msgid "毎日コインが届いて、広告も消える。月額480円（1日あ
 msgstr "매일 코인이 지급되고 광고도 사라져요. 월 480엔(하루 약 16엔)부터, 언제든지 해지할 수 있어요.{usd}"
 
 #: app/components/login-dialog-content.tsx
-msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
-msgstr "이전 계정에 로그인할 수 없거나 작품이 사라진 것 같은 경우"
+#~ msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+#~ msgstr "이전 계정에 로그인할 수 없거나 작품이 사라진 것 같은 경우"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -10062,6 +10082,10 @@ msgstr "‘{0}’ 입력란에 넣기"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
 msgstr "탈퇴하기 전에 이유를 알려 주세요"
+
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "生成に使用"
@@ -13650,6 +13674,10 @@ msgstr "자주 쓰는 스티커는 댓글 입력란에 고정 (최대 12개)"
 msgid "告知文をコピー"
 msgstr "홍보 문구 복사"
 
+#: app/components/password-login-form.tsx
+msgid "ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
 msgstr "법적 문제가 되는 행위"
@@ -16698,8 +16726,8 @@ msgid "性的な行為を強く連想させる描写"
 msgstr "성적인 행위를 강하게 연상시키는 묘사"
 
 #: app/components/password-login-form.tsx
-msgid "ユーザーID"
-msgstr "아이디"
+#~ msgid "ユーザーID"
+#~ msgstr "아이디"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "{minCoinsText}〜{maxCoinsText} コイン。採用された人には手数料 {feePercent}% を引いた {receivedCoinsText} コイン分が届きます。"
@@ -19222,6 +19250,10 @@ msgstr "Lite(480엔)로 계속하기"
 msgctxt "prompt-keyword"
 msgid "文字・ロゴ"
 msgstr "문자·로고"
+
+#: app/components/login-dialog-content.tsx
+msgid "前に使ったことがある方は、前と同じ方法でログインしてください"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -24656,7 +24688,9 @@ msgstr "최우선"
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "순서를 바꾸려면 ‘순서 변경’을 누르거나 이미지를 길게 눌러 주세요 (PC는 드래그)"
 
+#: app/components/login-dialog-content.tsx
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "元のアカウントを探す"
 msgstr "원래 계정 찾기"
 
@@ -33275,6 +33309,10 @@ msgstr "디지털 상품 특성상 구매 후 취소나 환불은 불가능합�
 msgid "R18向けモデル多数"
 msgstr "다양한 R18용 모델"
 
+#: app/components/login-dialog-content.tsx
+msgid "作品のURLから元のアカウントを探して、本人確認をして戻れます"
+msgstr ""
+
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
@@ -34220,8 +34258,8 @@ msgid "購入したプレミアムコインが足りません"
 msgstr "구매한 프리미엄 코인이 부족해요"
 
 #: app/components/login-dialog-content.tsx
-msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
-msgstr "처음이신가요? 같은 버튼을 사용하세요. 계정이 자동으로 만들어져요."
+#~ msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
+#~ msgstr "처음이신가요? 같은 버튼을 사용하세요. 계정이 자동으로 만들어져요."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品の投稿と閲覧"
@@ -40853,8 +40891,8 @@ msgid "推薦済み"
 msgstr "추천함"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
-msgid "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。"
-msgstr "이 화면은 처음 사용하는 로그인 방법일 때 표시돼요. 이전과 다른 방법(Google, X, LINE, 이메일)으로 로그인하면 새 계정이 만들어져요. 기존 계정으로 돌아가려면 로그아웃한 뒤 이전에 사용한 방법을 다시 선택해 주세요."
+#~ msgid "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。"
+#~ msgstr "이 화면은 처음 사용하는 로그인 방법일 때 표시돼요. 이전과 다른 방법(Google, X, LINE, 이메일)으로 로그인하면 새 계정이 만들어져요. 기존 계정으로 돌아가려면 로그아웃한 뒤 이전에 사용한 방법을 다시 선택해 주세요."
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
@@ -48645,6 +48683,10 @@ msgstr "이 내용으로 다시 생성"
 msgctxt "meta"
 msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
 msgstr "다른 로그인 방법으로 새로운 계정이 생성되었을 때, 본인 확인을 거쳐 원래 계정으로 돌아갈 수 있습니다."
+
+#: app/components/login-dialog-content.tsx
+msgid "違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。"
+msgstr ""
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"

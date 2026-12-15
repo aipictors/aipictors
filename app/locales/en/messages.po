@@ -376,6 +376,10 @@ msgctxt "meta"
 msgid "ポーズ資料集（{count}種類）"
 msgstr "Pose Reference Library ({count} poses)"
 
+#: app/components/login-dialog-content.tsx
+msgid "前回と同じ方法（「前回」の印）でログインしてください"
+msgstr "Log in with the same method as last time (marked \"Last used\")"
+
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
 msgstr "New creators"
@@ -711,6 +715,10 @@ msgstr "Tell us more about why you didn't use it"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "失効前のお知らせ（希望者）"
 msgstr "Expiry reminders (optional)"
+
+#: app/components/login-dialog-content.tsx
+msgid "GoogleやXなどで作ったアカウントにはパスワードがありません。"
+msgstr "Accounts created with Google, X, etc. have no password."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -4546,8 +4554,8 @@ msgid "18歳以上向け"
 msgstr "For 18 and older"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
-msgid "前にAipictorsを使っていた方へ"
-msgstr "Already have an Aipictors account?"
+#~ msgid "前にAipictorsを使っていた方へ"
+#~ msgstr "Already have an Aipictors account?"
 
 #: app/config.ts
 msgctxt "meta"
@@ -6975,6 +6983,10 @@ msgstr "Models you have starred."
 msgid "基本"
 msgstr "Basics"
 
+#: app/components/password-login-form.tsx
+msgid "ユーザーID または 登録メールアドレス"
+msgstr "User ID or registered email address"
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Browse the Sticker Square"
@@ -7174,6 +7186,10 @@ msgstr "Prices are per month, tax included. Paying yearly saves 2 months. Cancel
 msgid "今日のお題に参加する"
 msgstr "Join today's theme"
 
+#: app/components/login-dialog-content.tsx
+msgid "前のアカウントに入れない・作品が見当たらない"
+msgstr "Can't get into your old account or can't find your works?"
+
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
 msgstr "This week's records stand as signs where each player got to"
@@ -7366,6 +7382,10 @@ msgstr "You can link up to 50 posts"
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
 msgid "毎日10枚"
 msgstr "10 a day"
+
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+msgid "前にAipictorsを使っていましたか？"
+msgstr "Have you used Aipictors before?"
 
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
@@ -9082,8 +9102,8 @@ msgid "毎日コインが届いて、広告も消える。月額480円（1日あ
 msgstr "Daily coins, no ads. From ¥480 a month ({usd}). Cancel anytime."
 
 #: app/components/login-dialog-content.tsx
-msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
-msgstr "For those unable to access their previous account or whose works seem to have disappeared"
+#~ msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+#~ msgstr "For those unable to access their previous account or whose works seem to have disappeared"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -10069,6 +10089,10 @@ msgstr "Use {0}"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
 msgstr "Before you go, could you tell us why?"
+
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
+msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
+msgstr "This screen appears when a new account has been created. Logging in with a different method than before (Google, X, LINE, email) creates a separate account without your works. If you already have an account, please go back to it."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "生成に使用"
@@ -13657,6 +13681,10 @@ msgstr "Pin favorites to the comment box (up to 12)"
 msgid "告知文をコピー"
 msgstr "Copy announcement text"
 
+#: app/components/password-login-form.tsx
+msgid "ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。"
+msgstr "Your user ID is the part after aipictors.com/users/ in your page URL. It is not your display name."
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
 msgstr "Legally Problematic Actions"
@@ -16705,8 +16733,8 @@ msgid "性的な行為を強く連想させる描写"
 msgstr "Depictions strongly suggestive of sexual acts"
 
 #: app/components/password-login-form.tsx
-msgid "ユーザーID"
-msgstr "User ID"
+#~ msgid "ユーザーID"
+#~ msgstr "User ID"
 
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "{minCoinsText}〜{maxCoinsText} コイン。採用された人には手数料 {feePercent}% を引いた {receivedCoinsText} コイン分が届きます。"
@@ -19229,6 +19257,10 @@ msgstr "Continue with Lite (480 JPY)"
 msgctxt "prompt-keyword"
 msgid "文字・ロゴ"
 msgstr "Text & logos"
+
+#: app/components/login-dialog-content.tsx
+msgid "前に使ったことがある方は、前と同じ方法でログインしてください"
+msgstr "If you've used Aipictors before, log in with the same method as before"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -24664,7 +24696,9 @@ msgstr "High priority"
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "To reorder, tap Reorder or long-press an image (drag on PC)"
 
+#: app/components/login-dialog-content.tsx
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+#: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "元のアカウントを探す"
 msgstr "Find original account"
 
@@ -33283,6 +33317,10 @@ msgstr "Digital items are non-refundable after purchase."
 msgid "R18向けモデル多数"
 msgstr "Many NSFW models"
 
+#: app/components/login-dialog-content.tsx
+msgid "作品のURLから元のアカウントを探して、本人確認をして戻れます"
+msgstr "Find your original account from a work URL and return to it after verifying it is you"
+
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
 msgid "#{tag} の作品・画像集"
@@ -34228,8 +34266,8 @@ msgid "購入したプレミアムコインが足りません"
 msgstr "Not enough purchased premium coins"
 
 #: app/components/login-dialog-content.tsx
-msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
-msgstr "New here? Use the same buttons. Your account is created automatically."
+#~ msgid "はじめての方も同じボタンから始められます。アカウントはそのまま作成されます。"
+#~ msgstr "New here? Use the same buttons. Your account is created automatically."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品の投稿と閲覧"
@@ -40861,8 +40899,8 @@ msgid "推薦済み"
 msgstr "Recommended"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
-msgid "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。"
-msgstr "This screen appears the first time a login method is used. Logging in a different way (Google, X, LINE, email) creates a new account. To get back to your existing account, log out and choose the method you used before."
+#~ msgid "この画面は、はじめてのログイン方法のときに出ます。前とは違う方法（Google・X・LINE・メール）でログインすると、新しいアカウントになります。前のアカウントに戻るには、ログアウトして前に使った方法を選び直してください。"
+#~ msgstr "This screen appears the first time a login method is used. Logging in a different way (Google, X, LINE, email) creates a new account. To get back to your existing account, log out and choose the method you used before."
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "ログインすると、あなた向けのおすすめになります"
@@ -48653,6 +48691,10 @@ msgstr "Generate again with this content"
 msgctxt "meta"
 msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
 msgstr "If you accidentally created a new account with a different login method, you can verify your identity to return to your original account."
+
+#: app/components/login-dialog-content.tsx
+msgid "違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。"
+msgstr "Choosing a different method creates a separate new account. If you are new, you can sign up with any method."
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"

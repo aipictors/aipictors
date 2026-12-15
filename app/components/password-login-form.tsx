@@ -36,7 +36,7 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
     >
       <div className="space-y-1.5">
         <label htmlFor={userId} className="font-medium text-xs">
-          {t`ユーザーID`}
+          {t`ユーザーID または 登録メールアドレス`}
         </label>
         <Input
           id={userId}
@@ -46,10 +46,14 @@ export function PasswordLoginForm(props: Props): React.ReactNode {
           autoCapitalize="none"
           spellCheck={false}
           value={username}
+          aria-describedby={`${userId}-hint`}
           onChange={(event) => {
             setUsername(event.target.value)
           }}
         />
+        <p id={`${userId}-hint`} className="text-muted-foreground text-xs">
+          {t`ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。`}
+        </p>
       </div>
       <div className="space-y-1.5">
         <label htmlFor={passwordId} className="font-medium text-xs">
