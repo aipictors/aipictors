@@ -34,11 +34,20 @@ const EMPTY: UserModelRecommendedSettings = {
 // Select は空文字を値にできないので「指定しない」はこの値で表す
 const NONE = "none"
 
-const toIntOrNull = (text: string, min: number, max: number) => {
+/**
+ * 数にして範囲に収める。decimal のときは 0.1 刻み（生成画面の CFG と同じ）、そうでなければ整数
+ */
+export const toNumberOrNull = (
+  text: string,
+  min: number,
+  max: number,
+  decimal = false,
+) => {
   if (text.trim() === "") return null
   const value = Number(text)
   if (Number.isNaN(value)) return null
-  return Math.min(max, Math.max(min, Math.round(value)))
+  const rounded = decimal ? Math.round(value * 10) / 10 : Math.round(value)
+  return Math.min(max, Math.max(min, rounded))
 }
 
 /**
@@ -50,6 +59,7 @@ function NumberField(props: {
   min: number
   max: number
   placeholder: string
+  decimal?: boolean
   value: number | null
   onChange(value: number | null): void
 }) {
@@ -69,14 +79,15 @@ function NumberField(props: {
       <Input
         id={props.id}
         type="number"
-        inputMode="numeric"
+        inputMode={props.decimal ? "decimal" : "numeric"}
+        step={props.decimal ? 0.1 : 1}
         min={props.min}
         max={props.max}
         placeholder={props.placeholder}
         value={text}
         onChange={(event) => setText(event.target.value)}
         onBlur={() => {
-          const next = toIntOrNull(text, props.min, props.max)
+          const next = toNumberOrNull(text, props.min, props.max, props.decimal)
           setText(next === null ? "" : String(next))
           if (next !== props.value) props.onChange(next)
         }}
@@ -166,6 +177,7 @@ export function UserModelRecommendedSettingsFields(props: Props) {
           label="CFG Scale（1〜15）"
           min={1}
           max={15}
+          decimal
           placeholder={t`例: 7`}
           value={value.cfgScale}
           onChange={(next) => update({ cfgScale: next })}
