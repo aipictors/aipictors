@@ -106,6 +106,13 @@ export function PlusForm() {
     i18n._(PASS_NAMES[type])
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isCancelScheduled, setIsCancelScheduled] = useState(false)
+  // 下のプランへの変更の予約（次回の更新日から切り替わる。API の scheduled-change）
+  const [scheduledChange, setScheduledChange] = useState<{
+    passType: "LITE" | "STANDARD" | "PREMIUM"
+    effectiveAt: number
+    renewalAmountJpy: number
+    interval: "month" | "year"
+  } | null>(null)
   // 更新の支払いに失敗して未払いのままの契約（プリペイドカードの残高不足など）
   const [unpaidInvoice, setUnpaidInvoice] = useState<{
     passType: string
@@ -150,6 +157,9 @@ export function PlusForm() {
     interval?: "month" | "year"
     chargedNowAmountJpy: number
     prorationDate: number | null
+    // 下のプランへの変更は次回の更新日（effectiveAt）からの予約になる
+    scheduled?: boolean
+    effectiveAt?: number | null
     // ライト → スタンダードの初月割引（請求日がその日に変わる）
     upgradeOffer?: { firstMonthYen: number; regularYen: number } | null
     // 実際に請求される通貨（API が取れなければ null）
@@ -485,6 +495,9 @@ export function PlusForm() {
           requiresAction?: boolean
           paymentPageUrl?: string | null
           paymentIntentStatus?: string | null
+          scheduled?: boolean
+          effectiveAt?: number | null
+          canceledScheduledPassType?: string | null
         } | null
       }>(response)
 
@@ -525,6 +538,24 @@ export function PlusForm() {
         (json.data.passType as "LITE" | "STANDARD" | "PREMIUM" | "TWO_DAYS") ??
           passType,
       )
+      // 下のプランへの変更は予約（今の期間は今のプランのまま）。予約の取り消しも同じ API
+      if (json.data.scheduled && json.data.effectiveAt) {
+        const effectiveDate = toDate(json.data.effectiveAt)
+        toast(
+          tl`${nextPassName}への変更を予約しました。${effectiveDate} までは今のプランをそのままご利用いただけます。`,
+        )
+        setTimeout(() => {
+          window.location.reload()
+        }, 1200)
+        return
+      }
+      if (json.data.canceledScheduledPassType) {
+        toast(tl`プラン変更の予約を取り消しました。`)
+        setTimeout(() => {
+          window.location.reload()
+        }, 1200)
+        return
+      }
       const chargedNowAmountJpy = json.data.chargedNowAmountJpy ?? 0
       const renewalAmountJpy = json.data.renewalAmountJpy ?? null
 
@@ -589,6 +620,8 @@ export function PlusForm() {
           interval?: "month" | "year"
           chargedNowAmountJpy: number
           prorationDate: number | null
+          scheduled?: boolean
+          effectiveAt?: number | null
         } | null
       }>(response)
 
@@ -619,6 +652,15 @@ export function PlusForm() {
   const currentPass = data.viewer.currentPass
 
   const nextDateText = currentPass ? toDate(currentPass.periodEnd) : ""
+  const scheduledDateText = planChangePreview?.effectiveAt
+    ? toDate(planChangePreview.effectiveAt)
+    : nextDateText
+  const scheduledPassName = scheduledChange
+    ? toName(scheduledChange.passType)
+    : ""
+  const scheduledChangeDateText = scheduledChange
+    ? toDate(scheduledChange.effectiveAt)
+    : ""
 
   const currentPassName = currentPass ? toName(currentPass.type) : ""
   // 日本語の画面は桁区切りなし（英語は桁区切りあり）
@@ -746,6 +788,32 @@ export function PlusForm() {
       }
     }
     loadBilling()
+  }, [hasStripeSubscription])
+
+  useEffect(() => {
+    if (!hasStripeSubscription) return
+    const loadScheduledChange = async () => {
+      try {
+        const headers = await withAuthHeader()
+        const response = await fetch(
+          "/api/stripe/subscription-scheduled-change",
+          { method: "POST", headers },
+        )
+        const { ok, json } = await parseActionResponse<{
+          error: string | null
+          data: {
+            passType: "LITE" | "STANDARD" | "PREMIUM"
+            effectiveAt: number
+            renewalAmountJpy: number
+            interval: "month" | "year"
+          } | null
+        }>(response)
+        if (ok && !json?.error && json?.data) setScheduledChange(json.data)
+      } catch {
+        // 取れなければ予約の表示を出さない
+      }
+    }
+    loadScheduledChange()
   }, [hasStripeSubscription])
 
   useEffect(() => {
@@ -889,10 +957,31 @@ export function PlusForm() {
                 <p>{tl`Stripe の請求内容を確認しています...`}</p>
               ) : (
                 <>
-                  <p>
-                    {tl`現在の${currentPassName}から${nextPassName}へ、すぐに切り替えます。`}
-                  </p>
-                  {planChangePreview?.upgradeOffer ? (
+                  {planChangePreview?.scheduled ? null : (
+                    <p>
+                      {tl`現在の${currentPassName}から${nextPassName}へ、すぐに切り替えます。`}
+                    </p>
+                  )}
+                  {planChangePreview?.scheduled ? (
+                    // 下のプランへの変更は次回の更新日から（今の期間は今のプランのまま。差額の精算はしない）
+                    <>
+                      <p>
+                        {tl`${currentPassName}は ${scheduledDateText} まで今のままご利用いただけます。${scheduledDateText} から${nextPassName}に切り替わります。`}
+                      </p>
+                      <p>
+                        {isDialogBillText
+                          ? planChangePreview.interval === "year"
+                            ? tl`今回のお支払いはありません。${scheduledDateText} から年額 ${renewalLocalPrice} で継続されます。`
+                            : tl`今回のお支払いはありません。${scheduledDateText} から月額 ${renewalLocalPrice} で継続されます。`
+                          : planChangePreview.interval === "year"
+                            ? tl`今回のお支払いはありません。${scheduledDateText} から年額 ${renewalAmount}円 で継続されます。`
+                            : tl`今回のお支払いはありません。${scheduledDateText} から月額 ${renewalAmount}円 で継続されます。`}
+                      </p>
+                      <p className="text-muted-foreground text-xs">
+                        {tl`切り替わる日までは、このページから予約を取り消せます。`}
+                      </p>
+                    </>
+                  ) : planChangePreview?.upgradeOffer ? (
                     <>
                       <p className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
                         {isDialogBillText
@@ -971,7 +1060,9 @@ export function PlusForm() {
                 ? isDialogBillText
                   ? tl`${chargedNowLocalPrice} を決済して変更する`
                   : tl`${planChangePreview.chargedNowAmountJpy}円 を決済して変更する`
-                : tl`この内容で変更する`}
+                : planChangePreview?.scheduled
+                  ? tl`この内容で変更を予約する`
+                  : tl`この内容で変更する`}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -984,6 +1075,42 @@ export function PlusForm() {
               isSubmitting={isSubmitting}
               onUnpause={onUnpauseSubscription}
             />
+          )}
+          {/* 下のプランへの変更の予約 */}
+          {scheduledChange && !isCancelScheduled && (
+            <div
+              className="mb-4 rounded-lg border border-sky-300 bg-sky-50 px-4 py-3 dark:border-sky-700 dark:bg-sky-950/40"
+              data-testid="plan-scheduled-change"
+            >
+              <p className="font-bold text-sky-800 text-sm dark:text-sky-300">
+                {tl`${scheduledChangeDateText} から${scheduledPassName}に切り替わります`}
+              </p>
+              <p className="mt-0.5 text-sky-700 text-sm dark:text-sky-400">
+                {tl`それまでは今の${currentPassName}をそのままご利用いただけます。`}
+              </p>
+              {currentPass.type !== "TWO_DAYS" && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="mt-2"
+                  disabled={isSubmitting}
+                  onClick={() => {
+                    const type = currentPass.type
+                    if (type === "TWO_DAYS") return
+                    if (
+                      !window.confirm(
+                        tl`プラン変更の予約を取り消して、${currentPassName}を続けますか？`,
+                      )
+                    ) {
+                      return
+                    }
+                    void onChangeCurrentPlan(type, type)
+                  }}
+                >
+                  {tl`予約を取り消す`}
+                </Button>
+              )}
+            </div>
           )}
           {/* 解約予約中バナー */}
           {isCancelScheduled && (
@@ -1064,9 +1191,13 @@ export function PlusForm() {
                       {tl`次回の請求額`}
                     </span>
                     <p>
-                      {isBillText
-                        ? currentLocalPrice
-                        : tl`${currentPassPrice}円（税込）`}
+                      {scheduledChange
+                        ? isBillText
+                          ? `${toBillText(scheduledChange.renewalAmountJpy, billing) ?? ""}（${scheduledPassName}）`
+                          : tl`${scheduledChange.renewalAmountJpy}円（税込・${scheduledPassName}）`
+                        : isBillText
+                          ? currentLocalPrice
+                          : tl`${currentPassPrice}円（税込）`}
                     </p>
                   </div>
                 )}

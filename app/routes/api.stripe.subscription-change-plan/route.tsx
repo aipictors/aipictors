@@ -58,9 +58,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Invalid request body", data: null }, 400)
   }
 
-  if (parsedBody.output.passType === parsedBody.output.currentPassType) {
-    return toJsonResponse({ error: "現在のプランと同じです", data: null }, 400)
-  }
+  // 今のプランを選ぶのは、下のプランへの変更の予約を取り消すとき（予約がなければ API は何も変えない）
 
   const apiBaseUrl =
     getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
@@ -127,6 +125,9 @@ export async function action({ request, context }: ActionFunctionArgs) {
             requiresAction?: boolean
             paymentPageUrl?: string | null
             paymentIntentStatus?: string | null
+            scheduled?: boolean
+            effectiveAt?: number | null
+            canceledScheduledPassType?: string | null
           } | null
         }
       } catch {
@@ -163,6 +164,11 @@ export async function action({ request, context }: ActionFunctionArgs) {
           requiresAction: apiJson?.data?.requiresAction ?? false,
           paymentPageUrl: apiJson?.data?.paymentPageUrl ?? null,
           paymentIntentStatus: apiJson?.data?.paymentIntentStatus ?? null,
+          // 下のプランへの変更は次回の更新日からの予約。今のプランを選んだときは予約の取り消し
+          scheduled: apiJson?.data?.scheduled ?? false,
+          effectiveAt: apiJson?.data?.effectiveAt ?? null,
+          canceledScheduledPassType:
+            apiJson?.data?.canceledScheduledPassType ?? null,
         },
       },
       200,

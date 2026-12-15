@@ -57,10 +57,6 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Invalid request body", data: null }, 400)
   }
 
-  if (parsedBody.output.passType === parsedBody.output.currentPassType) {
-    return toJsonResponse({ error: "現在のプランと同じです", data: null }, 400)
-  }
-
   const apiBaseUrl =
     getServerEnvValue(context, "AIPICTORS_API_BASE_URL") ??
     "https://backend.aipictors.com"
@@ -126,6 +122,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
               regularYen: number
             } | null
             billing?: { currency: string; ratePerJpy: number | null } | null
+            scheduled?: boolean
+            effectiveAt?: number | null
           } | null
         }
       } catch {
@@ -160,6 +158,9 @@ export async function action({ request, context }: ActionFunctionArgs) {
           upgradeOffer: apiJson?.data?.upgradeOffer ?? null,
           // 実際に請求される通貨（円か Adaptive Pricing の現地通貨）。確認の画面でその通貨の金額を出す
           billing: apiJson?.data?.billing ?? null,
+          // 下のプランへの変更は次回の更新日（effectiveAt）からの予約
+          scheduled: apiJson?.data?.scheduled ?? false,
+          effectiveAt: apiJson?.data?.effectiveAt ?? null,
         },
       },
       200,
