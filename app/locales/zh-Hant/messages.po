@@ -610,6 +610,10 @@ msgctxt "Feature"
 msgid "項目"
 msgstr "功能"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "LoRAで使用中: {pickupModelName}"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
 msgstr "取消方案"
@@ -16322,6 +16326,10 @@ msgstr "特定商業交易法相關標示"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "{0}プランの毎日付与"
 msgstr "{0} 方案每日發放"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+msgid "LoRAで使用中"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "対象年齢: {ratingsText}"

@@ -37,6 +37,7 @@ import {
   baseModelLabel,
   isSensitiveUserModelRating,
 } from "~/lib/user-models/constants"
+import { toUserLoraName } from "~/lib/user-models/generation"
 import { addQualityPrompt } from "~/lib/user-models/recommended-prompts"
 import { cn } from "~/lib/utils"
 import {
@@ -328,6 +329,12 @@ export function GenerationModelSection(props: Props) {
   const pickup = pickupData ?? null
   const isPickupSelected =
     pickup !== null && userCheckpoint?.id === pickup.model.id
+  // ピックアップが LoRA なら、LoRA として使用中かも印を付ける
+  const isPickupLoraSelected =
+    pickup !== null &&
+    context.promptLoraModels.some(
+      (text) => text.split(":")[0] === toUserLoraName(pickup.model.id),
+    )
   const pickupWeek = pickup ? formatPickupWeek(pickup) : ""
   const pickupModelName = pickup?.model.name ?? ""
   const pickupTitle = pickup
@@ -499,7 +506,13 @@ export function GenerationModelSection(props: Props) {
               imageUrl={pickup.model.thumbnailUrl}
               label={pickup.model.name}
               badge="PICKUP"
-              title={pickupTitle}
+              isLoraSelected={isPickupLoraSelected}
+              caption={isPickupLoraSelected ? t`LoRAで使用中` : undefined}
+              title={
+                isPickupLoraSelected
+                  ? t`LoRAで使用中: ${pickupModelName}`
+                  : pickupTitle
+              }
               render={(className, content) => (
                 <Link
                   to={`/generation?userModel=${pickup.model.id}`}

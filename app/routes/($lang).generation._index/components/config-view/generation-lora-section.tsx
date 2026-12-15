@@ -3,6 +3,7 @@ import {
   CheckIcon,
   ChevronDownIcon,
   ImageOffIcon,
+  LayersIcon,
   PlusIcon,
   TriangleAlertIcon,
   XIcon,
@@ -54,7 +55,7 @@ function LoraItem(props: ItemProps) {
   return (
     <li
       className={cn(
-        "rounded-lg border bg-background p-2 pr-1.5",
+        "rounded-lg border border-sky-500/50 bg-sky-500/5 p-2 pr-1.5 dark:border-sky-400/40",
         isUnusable && "border-amber-500/60 bg-amber-500/5",
       )}
     >
@@ -394,7 +395,7 @@ function LoraChip(props: ChipProps) {
   return (
     <li
       className={cn(
-        "flex h-8 min-w-0 max-w-full items-center rounded-full border bg-background pr-0.5 pl-1",
+        "flex h-8 min-w-0 max-w-full items-center rounded-full border border-sky-500/50 bg-sky-500/5 pr-0.5 pl-1 dark:border-sky-400/40",
         props.isUnusable && "border-amber-500/60 bg-amber-500/5",
       )}
     >
@@ -408,7 +409,7 @@ function LoraChip(props: ChipProps) {
             : props.name
         }
       >
-        <span className="size-6 shrink-0 overflow-hidden rounded-full bg-muted">
+        <span className="size-6 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-sky-500 dark:ring-sky-400">
           {props.thumbnailUrl ? (
             <img
               src={toResizedImageUrl(props.thumbnailUrl, 48)}
@@ -484,7 +485,8 @@ export function GenerationSelectedLoraChips() {
 
   return (
     <div className="flex items-start gap-2">
-      <span className="mt-2 shrink-0 font-semibold text-[11px] text-muted-foreground leading-4">
+      <span className="mt-2 flex shrink-0 items-center gap-0.5 font-semibold text-[11px] text-sky-600 leading-4 dark:text-sky-400">
+        <LayersIcon className="size-3" />
         LoRA
       </span>
       <ul className="flex min-w-0 flex-1 flex-wrap gap-1.5">

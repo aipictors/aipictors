@@ -1,4 +1,4 @@
-import { CheckIcon, ImageOffIcon } from "lucide-react"
+import { CheckIcon, ImageOffIcon, LayersIcon } from "lucide-react"
 import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Button } from "~/components/ui/button"
 import { cn } from "~/lib/utils"
@@ -91,6 +91,10 @@ type ThumbTileProps = {
   label: string
   isSelected?: boolean
   /**
+   * LoRA として使用中（モデルの選択中＝紫のチェックと見分けるため、水色の枠とレイヤーの印）
+   */
+  isLoraSelected?: boolean
+  /**
    * 左上の小さいバッジ（ピックアップ など）
    */
   badge?: React.ReactNode
@@ -132,7 +136,9 @@ export function ConfigThumbTile(
           "relative block aspect-square w-full overflow-hidden rounded-lg border-2 bg-muted transition-colors",
           props.isSelected
             ? "border-fuchsia-500 dark:border-fuchsia-400"
-            : "border-transparent group-hover:border-border",
+            : props.isLoraSelected
+              ? "border-sky-500 dark:border-sky-400"
+              : "border-transparent group-hover:border-border",
         )}
       >
         {props.imageUrl ? (
@@ -158,11 +164,17 @@ export function ConfigThumbTile(
             <CheckIcon className="size-3" strokeWidth={3} />
           </span>
         )}
+        {!props.isSelected && props.isLoraSelected && (
+          <span className="absolute right-1 bottom-1 flex h-4 items-center gap-0.5 rounded-full bg-sky-500 px-1 font-bold text-[9px] text-white leading-none">
+            <LayersIcon className="size-2.5" strokeWidth={3} />
+            LoRA
+          </span>
+        )}
       </span>
       <span
         className={cn(
           "block truncate text-[11px] leading-4",
-          props.isSelected
+          props.isSelected || props.isLoraSelected
             ? "font-semibold text-foreground"
             : "text-muted-foreground group-hover:text-foreground",
         )}
@@ -186,7 +198,7 @@ export function ConfigThumbTile(
           type="button"
           onClick={props.onClick}
           onMouseEnter={props.onMouseEnter}
-          aria-pressed={props.isSelected}
+          aria-pressed={props.isSelected || props.isLoraSelected}
           className={className}
         >
           {content}
