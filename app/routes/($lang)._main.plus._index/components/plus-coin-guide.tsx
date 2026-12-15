@@ -6,7 +6,10 @@ import {
   getPlanSpec,
   PLAN_KEYS,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
-import { calcBatchGenerationCoinCost } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import {
+  calcBatchGenerationCoinCost,
+  calcGenerationModelCoinCost,
+} from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import { toMoneyNumberText } from "~/utils/to-money-number-text"
 
 /**
@@ -21,6 +24,21 @@ export function PlusCoinGuide() {
   const fourImagesCoinCost = calcBatchGenerationCoinCost({
     perImageCoinCost: GENERATION_COIN_COST.standard,
     imagesPerRequest: 4,
+  })
+  // ステップ数が 30 を超えた分は時間に合わせて増える（通常生成の 40・50 段の例）
+  const stepsCoinCost40 = calcGenerationModelCoinCost({
+    modelKey: "",
+    modelType: null,
+    generationType: "TEXT_TO_IMAGE",
+    upscaleSize: null,
+    steps: 40,
+  })
+  const stepsCoinCost50 = calcGenerationModelCoinCost({
+    modelKey: "",
+    modelType: null,
+    generationType: "TEXT_TO_IMAGE",
+    upscaleSize: null,
+    steps: 50,
   })
   const standardRounds = Math.floor(
     standard.dailyFreeCoins / fourImagesCoinCost,
@@ -105,6 +123,9 @@ export function PlusCoinGuide() {
           ))}
         </ul>
       </div>
+      <p className="text-muted-foreground text-xs leading-relaxed">
+        {tl`ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で${stepsCoinCost40}コイン、50で${stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。`}
+      </p>
       <p className="text-muted-foreground text-xs leading-relaxed">
         {tl`Gemini は1枚の費用が高いため、毎日のフリーコインで作れるのは週にライト5枚・スタンダード20枚・プレミアム40枚まで（Nano Banana 2 はその半分。毎週月曜0時に戻ります）。超えた分はプレミアムコインで作れます。ほかのモデルに枠はありません。`}
       </p>

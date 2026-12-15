@@ -172,9 +172,9 @@ export function UserModelRecommendedSettingsFields(props: Props) {
         />
         <NumberField
           id="recommended-steps"
-          label="Steps（4〜30）"
+          label="Steps（4〜50）"
           min={4}
-          max={30}
+          max={50}
           placeholder={t`例: 20`}
           value={value.steps}
           onChange={(next) => update({ steps: next })}
