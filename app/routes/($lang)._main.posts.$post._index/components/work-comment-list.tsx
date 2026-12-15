@@ -106,7 +106,8 @@ export function WorkCommentList(props: WorkCommentListProps) {
         />
       )}
 
-      <div className="mt-6 space-y-5 overflow-y-auto">
+      {/* overflow-y-auto は横も切るので、アイコンの外にはみ出す装飾が最初のコメントの上で切れないように上に余白を持たせる（mt-3 + pt-3 で見た目の間隔は変えない） */}
+      <div className="mt-3 space-y-5 overflow-y-auto pt-3">
         {props.isLoadingComments &&
           showComments.length === 0 &&
           (showNewComments?.length ?? 0) === 0 && (

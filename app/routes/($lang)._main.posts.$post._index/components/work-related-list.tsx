@@ -30,6 +30,7 @@ import {
   type GridColumnBreakpoint,
   incompleteRowHiddenClassName,
 } from "~/utils/grid-layout"
+import { isUserAvatarDecoration } from "~/utils/user-avatar-frame"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 /** 作者の他の作品の一覧の列数: 3 / sm:4 / lg:5 */
@@ -529,6 +530,12 @@ export function WorkAuthorWorksSection(props: {
             <UserAvatarWithFrame
               alt={props.user.name}
               frame={props.user.avatarFrame}
+              // アイコンの外にはみ出す装飾は、左端で画面の外に切れないように間を空ける
+              frameClassName={
+                isUserAvatarDecoration(props.user.avatarFrame)
+                  ? "ml-2"
+                  : undefined
+              }
               isAnimated={false}
               sizeClassName="size-8 shrink-0"
               src={toIconImageUrl(props.user.iconUrl)}
