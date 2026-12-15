@@ -182,6 +182,31 @@ describe("toFluxTaskInput", () => {
       negativePrompt: "negative",
     })
   })
+
+  test("CFG が小数でも整数にして送る（Flux の入力は整数）", () => {
+    const input = toFluxTaskInput({
+      config: { ...config, scale: 7.5 },
+      modelName: "flux.1 pro",
+      prompt: "p",
+      seed: 9,
+    })
+    expect(input.scale).toBe(8)
+  })
+})
+
+describe("CFG の小数", () => {
+  test("通常の生成には 0.1 刻みの値をそのまま送る", () => {
+    const input = toImageGenerationTaskInput({
+      config: { ...config, scale: 4.3 },
+      scheduler: null,
+      modelName: "model.safetensors",
+      seed: 1,
+      controlNetImageUrl: null,
+      prompt: "1girl",
+      imagesPerRequest: 1,
+    } as never)
+    expect(input.scale).toBe(4.3)
+  })
 })
 
 describe("背景の透過", () => {

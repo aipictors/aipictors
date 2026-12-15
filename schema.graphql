@@ -1474,7 +1474,7 @@ input CreateImageGenerationTaskInput {
   sampler: String!
 
   """scale"""
-  scale: Int!
+  scale: Float!
 
   """
   Schedule type（Karras / Exponential / SGM Uniform / Simple / Normal / Beta）。未指定はサンプラーごとの既定
@@ -1594,7 +1594,7 @@ input CreateReservedImageGenerationTaskInput {
   """無料リトライ元の履歴ID"""
   retryFromNanoid: String
   sampler: String!
-  scale: Int!
+  scale: Float!
 
   """
   Schedule type（Karras / Exponential / SGM Uniform / Simple / Normal / Beta）。未指定はサンプラーごとの既定
@@ -2749,7 +2749,7 @@ type ImageGenerationReservedTaskNode implements Node {
   negativePrompt: String!
   prompt: String!
   sampler: String!
-  scale: Int!
+  scale: Float!
 
   """Schedule type。null はサンプラーごとの既定"""
   scheduler: String
@@ -2836,7 +2836,7 @@ type ImageGenerationResultNode implements Node {
   """お気に入り度"""
   rating: Int
   sampler: String!
-  scale: Int!
+  scale: Float!
 
   """Schedule type。null はサンプラーごとの既定"""
   scheduler: String
@@ -3064,7 +3064,7 @@ type ImageGenerationTaskNode implements Node {
   """お気に入り度"""
   rating: Int
   sampler: String!
-  scale: Int!
+  scale: Float!
 
   """Schedule type。null はサンプラーごとの既定"""
   scheduler: String

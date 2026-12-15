@@ -102,7 +102,7 @@ export function GenerationConfigMemoUpdateContent(props: Props) {
           modelId: modelId,
           seed: seed,
           steps: steps,
-          scale: scale,
+          scale: Math.round(scale),
           vae: vae,
           clipSkip: clipSkip,
           width: width,

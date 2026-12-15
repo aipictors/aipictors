@@ -15,14 +15,26 @@ type Props = {
   onChange(value: number): void
 }
 
-const clamp = (value: number) =>
-  Math.min(
-    MAX_GENERATION_SCALE,
-    Math.max(MIN_GENERATION_SCALE, Math.round(value)),
-  )
+/**
+ * 入力できる刻み（0.1）
+ */
+const SCALE_STEP = 0.1
 
 /**
- * CFG Scale（プロンプトにどれだけ従うか）。turbo・lightning 系のモデル向けに 1 から選べる
+ * ＋−ボタンで動かす幅
+ */
+const SCALE_BUTTON_STEP = 0.5
+
+/**
+ * 0.1 刻みにそろえる（7.30000000000001 のような誤差を残さない）
+ */
+const toStep = (value: number) => Math.round(value / SCALE_STEP) / 10
+
+const clamp = (value: number) =>
+  Math.min(MAX_GENERATION_SCALE, Math.max(MIN_GENERATION_SCALE, toStep(value)))
+
+/**
+ * CFG Scale（プロンプトにどれだけ従うか）。turbo・lightning 系のモデル向けに 1 から、0.1 刻みで選べる
  */
 export function GenerationConfigScale(props: Props) {
   const { t } = useLingui()
@@ -55,7 +67,7 @@ export function GenerationConfigScale(props: Props) {
           variant="outline"
           size="icon"
           className="h-10 w-10 shrink-0"
-          onClick={() => commit(props.value - 1)}
+          onClick={() => commit(props.value - SCALE_BUTTON_STEP)}
           disabled={props.value <= MIN_GENERATION_SCALE}
           aria-label={t`CFG を下げる`}
         >
@@ -63,11 +75,11 @@ export function GenerationConfigScale(props: Props) {
         </Button>
         <Input
           type="number"
-          inputMode="numeric"
+          inputMode="decimal"
           value={text}
           min={MIN_GENERATION_SCALE}
           max={MAX_GENERATION_SCALE}
-          step="1"
+          step={SCALE_STEP}
           className="h-10 max-w-20 text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
           onChange={(event) => {
             setText(event.target.value)
@@ -77,7 +89,7 @@ export function GenerationConfigScale(props: Props) {
               value >= MIN_GENERATION_SCALE &&
               value <= MAX_GENERATION_SCALE
             ) {
-              props.onChange(Math.round(value))
+              props.onChange(toStep(value))
             }
           }}
           onBlur={() => {
@@ -91,7 +103,7 @@ export function GenerationConfigScale(props: Props) {
           variant="outline"
           size="icon"
           className="h-10 w-10 shrink-0"
-          onClick={() => commit(props.value + 1)}
+          onClick={() => commit(props.value + SCALE_BUTTON_STEP)}
           disabled={props.value >= MAX_GENERATION_SCALE}
           aria-label={t`CFG を上げる`}
         >

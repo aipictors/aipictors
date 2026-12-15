@@ -140,7 +140,7 @@ export const toFluxTaskInput = (props: {
     negativePrompt: config.negativePromptText,
     seed: props.seed,
     steps: toGenerationSteps(config.steps),
-    scale: config.scale,
+    scale: Math.round(config.scale),
     sizeType: config.sizeType as IntrospectionEnum<"ImageGenerationSizeType">,
     modelName: props.modelName,
   }

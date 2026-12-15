@@ -594,7 +594,7 @@ export function GenerationDemoSubmissionView(props: Props) {
                   context.config.steps < 9
                     ? config.generationFeature.imageGenerationMaxSteps
                     : context.config.steps,
-                scale: context.config.scale,
+                scale: Math.round(context.config.scale),
                 sizeType: context.config
                   .sizeType as IntrospectionEnum<"ImageGenerationSizeType">,
                 modelName: "flux.1 schnell",
