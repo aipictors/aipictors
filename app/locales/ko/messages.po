@@ -7089,6 +7089,10 @@ msgstr "비어 있으면 위의 문장이 그대로 표시됩니다."
 msgid "{0}ページ目"
 msgstr "{0}페이지"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
+msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
+msgstr "높을수록 더 정교하게 그려지지만 시간이 오래 걸립니다. 일반적으로 20~28, turbo·lightning 계열 모델은 4~8이 적당합니다. 31 이상으로 설정하면 소요 시간에 따라 소모되는 코인이 증가합니다."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
@@ -15710,8 +15714,8 @@ msgid "ユーザー名で検索"
 msgstr "사용자 이름으로 검색"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
-msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
-msgstr "많을수록 꼼꼼하게 그리지만 시간이 걸려요. 보통 20~28, turbo·lightning 계열 모델은 4~8이에요."
+#~ msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
+#~ msgstr "많을수록 꼼꼼하게 그리지만 시간이 걸려요. 보통 20~28, turbo·lightning 계열 모델은 4~8이에요."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"

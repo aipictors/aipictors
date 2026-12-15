@@ -7089,6 +7089,10 @@ msgstr "यदि खाली है, तो ऊपर वाला टेक�
 msgid "{0}ページ目"
 msgstr "पेज {0}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
+msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
+msgstr "जितना अधिक होगा, इमेज उतनी ही विस्तार से बनेगी, लेकिन इसमें समय लगेगा। सामान्य रूप से 20-28 और टर्बो/लाइटनिंग मॉडल्स के लिए 4-8 का उपयोग करें। 31 से अधिक होने पर, समय के अनुसार अधिक कॉइन खर्च होंगे।"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
@@ -15710,8 +15714,8 @@ msgid "ユーザー名で検索"
 msgstr "यूज़रनेम से खोजें"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
-msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
-msgstr "ज़्यादा स्टेप्स से काम ज़्यादा बारीकी से होता है लेकिन धीमा होता है। आम तौर पर 20-28; turbo और lightning मॉडल के लिए 4-8।"
+#~ msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
+#~ msgstr "ज़्यादा स्टेप्स से काम ज़्यादा बारीकी से होता है लेकिन धीमा होता है। आम तौर पर 20-28; turbo और lightning मॉडल के लिए 4-8।"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"

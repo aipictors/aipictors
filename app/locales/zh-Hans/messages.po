@@ -7089,6 +7089,10 @@ msgstr "若为空白，将直接显示上面的文字。"
 msgid "{0}ページ目"
 msgstr "第 {0} 页"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
+msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
+msgstr "数值越高绘制越精细，但需要更多时间。通常建议设为 20~28，turbo 或 lightning 系列模型建议设为 4~8。超过 31 时，消耗的金币会随耗时增加。"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
@@ -15710,8 +15714,8 @@ msgid "ユーザー名で検索"
 msgstr "按用户名搜索"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
-msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
-msgstr "步数越多画得越细致，但耗时更长。通常为20〜28，turbo、lightning类模型为4〜8。"
+#~ msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
+#~ msgstr "步数越多画得越细致，但耗时更长。通常为20〜28，turbo、lightning类模型为4〜8。"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"

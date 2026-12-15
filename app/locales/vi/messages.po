@@ -7090,6 +7090,10 @@ msgstr "Nếu để trống, văn bản trên sẽ hiển thị như nguyên b�
 msgid "{0}ページ目"
 msgstr "Trang {0}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
+msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
+msgstr "Giá trị càng cao, ảnh càng chi tiết nhưng thời gian tạo càng lâu. Mức thông thường là 20-28, các mô hình turbo/lightning là 4-8. Nếu trên 31, số xu tiêu tốn sẽ tăng tương ứng với thời gian tạo."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
@@ -15711,8 +15715,8 @@ msgid "ユーザー名で検索"
 msgstr "Tìm kiếm theo tên người dùng"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
-msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
-msgstr "Càng nhiều bước vẽ càng chi tiết nhưng sẽ chậm hơn. Thường là 20-28; 4-8 đối với các mô hình turbo/lightning."
+#~ msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
+#~ msgstr "Càng nhiều bước vẽ càng chi tiết nhưng sẽ chậm hơn. Thường là 20-28; 4-8 đối với các mô hình turbo/lightning."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"

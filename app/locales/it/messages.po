@@ -7090,6 +7090,10 @@ msgstr "Se vuoto, viene mostrato il testo sopra così com'è."
 msgid "{0}ページ目"
 msgstr "Pagina {0}"
 
+#: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
+msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
+msgstr "Valori più alti generano immagini più dettagliate ma richiedono più tempo. L'intervallo standard è 20-28, oppure 4-8 per i modelli turbo/lightning. Valori superiori a 31 consumeranno più monete in base al tempo richiesto."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を読み込めませんでした。端末に保存してから、もう一度選んでください"
@@ -15711,8 +15715,8 @@ msgid "ユーザー名で検索"
 msgstr "Cerca per nome utente"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
-msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
-msgstr "Più step indicano maggiore precisione ma più lentezza. Di solito 20-28; 4-8 per i modelli turbo o lightning."
+#~ msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
+#~ msgstr "Più step indicano maggiore precisione ma più lentezza. Di solito 20-28; 4-8 per i modelli turbo o lightning."
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
