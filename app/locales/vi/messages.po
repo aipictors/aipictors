@@ -45749,6 +45749,10 @@ msgstr "Mô hình đã đăng ký không thể xóa. Nếu bạn muốn hủy c�
 msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
 msgstr "Trước khi hủy tài khoản, bạn phải nhập 6 ký tự đầu của ID tài khoản và đồng ý với các bước xác nhận."
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で{stepsCoinCost40}コイン、50で{stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。"
+msgstr "Bạn có thể chọn tối đa 50 bước. Tối đa 30 bước, chi phí tuân theo bảng này. Từ 31 bước trở lên, chi phí cho mỗi hình ảnh sẽ tăng theo hệ số (số bước ÷ 30) (làm tròn lên) dựa trên thời gian cần thiết để tạo (ví dụ: tạo thông thường ở 40 bước tốn {stepsCoinCost40} xu, và ở 50 bước tốn {stepsCoinCost50} xu). Điều này không áp dụng cho các mô hình có số bước cố định như Z-Image Turbo."
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "女の子座り開脚"
 msgstr "Ngồi mở chân"

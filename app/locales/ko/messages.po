@@ -45747,6 +45747,10 @@ msgstr "등록한 모델은 삭제할 수 없어요. 공개를 중단하고 싶�
 msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
 msgstr "탈퇴하기 전에 계정 ID 앞 6자리를 입력하고 확인 항목에 동의해야 해요."
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で{stepsCoinCost40}コイン、50で{stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。"
+msgstr "단계(Steps)는 50까지 선택할 수 있습니다. 30까지는 이 표를 따르며, 31 이상은 생성에 걸리는 시간에 따라 1장당 코인이 '단계÷30'배(올림)로 적용됩니다(예: 일반 생성은 40단계 시 {stepsCoinCost40} 코인, 50단계 시 {stepsCoinCost50} 코인). Z-Image Turbo 등 단계 수가 정해진 모델은 변동되지 않습니다."
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "女の子座り開脚"
 msgstr "앉아서 다리 벌리기"

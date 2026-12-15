@@ -45748,6 +45748,10 @@ msgstr "註冊好的模型無法刪除。如需取消公開，請聯絡客服團
 msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
 msgstr "刪除帳號前，需要輸入帳號 ID 的前 6 個字元並同意確認項目。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で{stepsCoinCost40}コイン、50で{stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。"
+msgstr "步驟數 (Steps) 最多可選擇 50。30 以下依照此表，31 以上則會根據生成所需時間，使單張金幣消耗變為「步驟數 ÷ 30」倍（無條件進位）（例如：一般生成 40 步驟需 {stepsCoinCost40} 金幣，50 步驟需 {stepsCoinCost50} 金幣）。Z-Image Turbo 等步驟數固定的模型則不受此影響。"
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "女の子座り開脚"
 msgstr "坐姿開腿"

@@ -45747,6 +45747,10 @@ msgstr "No se pueden eliminar los modelos registrados. Si quieres ocultar el tuy
 msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
 msgstr "Antes de darte de baja, debes introducir los primeros 6 caracteres del ID de tu cuenta y aceptar los términos de confirmación."
 
+#: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
+msgid "ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で{stepsCoinCost40}コイン、50で{stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。"
+msgstr "Puedes elegir hasta 50 pasos (steps). Hasta 30, el costo sigue esta tabla; para 31 o más, el costo por imagen se multiplica por (pasos ÷ 30) (redondeado hacia arriba) según el tiempo de generación (ej.: la generación estándar a 40 pasos cuesta {stepsCoinCost40} monedas y a 50 pasos cuesta {stepsCoinCost50} monedas). Esto no aplica a modelos con pasos fijos como Z-Image Turbo."
+
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "女の子座り開脚"
 msgstr "Sentada, piernas abiertas"
