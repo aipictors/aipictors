@@ -315,6 +315,12 @@ export function LoginDialogContent(): React.ReactNode {
             <PasswordLoginForm onSubmit={onLogin} isLoading={isLoading} />
           </div>
         )}
+        <Link
+          to="/account/recovery"
+          className="flex min-h-10 items-center text-muted-foreground text-xs underline-offset-2 hover:text-foreground hover:underline"
+        >
+          {t`以前のアカウントに入れない・作品が消えたように見える方へ`}
+        </Link>
       </div>
 
       <p className="text-center text-[11px] text-muted-foreground leading-relaxed">

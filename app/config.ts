@@ -1360,6 +1360,15 @@ export const META: { [key: string]: MetaData } = {
     image: "{{image}}",
     isIndex: true,
   },
+  ACCOUNT_RECOVERY: {
+    title: msg({ message: "元のアカウントに戻る", context: "meta" }),
+    description: msg({
+      message:
+        "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   SUPPORT_CHAT: {
     title: msg({ message: "お問い合わせ", context: "meta support chat" }),
     description: msg({
