@@ -4199,6 +4199,10 @@ msgstr "AI मॉडल चुनें"
 msgid "AIイラストの作り方ガイド"
 msgstr "AI इलस्ट्रेशन बनाने की गाइड"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン方法を確認・追加する"
+msgstr "लॉग इन करने के तरीकों की जाँच करें या जोड़ें"
+
 #: app/lib/legal-pages.ts
 msgid "R-18・R-18G の作品を閲覧・投稿・生成するときの追加ルールで、利用規約とあわせて適用されます。"
 msgstr "R-18 / R-18G कृतियाँ देखने, पोस्ट करने और जनरेट करने के अतिरिक्त नियम, जो उपयोग की शर्तों के साथ लागू होते हैं।"
@@ -6335,6 +6339,14 @@ msgstr "टेक्स्ट वाले"
 msgid "前日ランキング"
 msgstr "कल की रैंकिंग"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "探せませんでした。"
+msgstr "ढूँढ नहीं सके।"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントでは、以前にAipictorsへログインしたことがないようです。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "ऐसा लगता है कि चुने गए अकाउंट से पहले कभी Aipictors में लॉग इन नहीं किया गया है। कृपया वह अकाउंट चुनें जिसका उपयोग आप अपने मूल अकाउंट के लिए करते थे।"
+
 #. placeholder {0}: hash.sha256.slice(0, 12)
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを確認しました<0>sha256:{0}…</0>"
@@ -7426,6 +7438,11 @@ msgstr "प्लान के साथ x2"
 msgid "性器や結合部などは、イラスト・リアルを問わず判別できないように修正（モザイク等）が必要です。"
 msgstr "इलस्ट्रेशन और रियलिस्टिक इमेज दोनों में, जननांग, पेनिट्रेशन आदि को इस तरह छिपाना (मोज़ेक आदि) ज़रूरी है कि वे पहचाने न जा सकें।"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "元のアカウントに戻る"
+msgstr "मूल अकाउंट पर वापस जाएँ"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "आपकी कृति के पेज पर एक प्रमोशन बैनर दिखाई देगा और थंबनेल पर PR का निशान लग जाएगा"
@@ -8470,6 +8487,10 @@ msgstr "व्यूज़ यह है कि कृति का पेज �
 msgid "プランの更新のお支払いが完了していません"
 msgstr "आपका रिन्यूअल भुगतान नहीं हो सका"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログインに失敗しました。もう一度メールを送ってください。"
+msgstr "लॉग इन विफल रहा। कृपया ईमेल फिर से भेजें।"
+
 #. placeholder {0}: favoriteCount.toLocaleString()
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0}人がお気に入り"
@@ -9052,6 +9073,10 @@ msgstr "रद्द करना वापस लें (मेरा प्ल
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。{usd}"
 msgstr "रोज़ कॉइन पाएँ और बिना विज्ञापन के ब्राउज़ करें। महीने के ¥480 ({usd}) से शुरू। आप कभी भी रद्द कर सकते हैं।"
+
+#: app/components/login-dialog-content.tsx
+msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+msgstr "उन लोगों के लिए जो अपने पिछले अकाउंट तक नहीं पहुँच पा रहे हैं या जिनकी कृतियाँ गायब हो गई हैं"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -9842,6 +9867,10 @@ msgstr "आपकी पिछली पोस्ट का ड्राफ़�
 msgctxt "server-error"
 msgid "AI判定の再依頼は現在できません"
 msgstr "AI द्वारा पुनर्मूल्यांकन वर्तमान में उपलब्ध नहीं है।"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを設定する"
+msgstr "पासवर्ड सेट करें"
 
 #: app/components/market/market-layout.tsx
 msgid "自分のショップ"
@@ -12253,6 +12282,10 @@ msgctxt "meta"
 msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定"
 msgstr "कृति सूची में लाइक की संख्या दिखाने और लाइट/डार्क थीम के रंग सेट करने के लिए सेटिंग्स।"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントは、別のAipictorsのアカウントにつながっていました。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "चुना गया अकाउंट किसी अन्य Aipictors अकाउंट से जुड़ा है। कृपया वह अकाउंट चुनें जिसका उपयोग आप अपने मूल अकाउंट के लिए करते थे।"
+
 #: app/components/mosaic-editor.tsx
 msgid "なぞって囲んだ所にモザイク"
 msgstr "मोज़ेक लगाने के लिए किसी हिस्से के चारों ओर रेखा खींचें"
@@ -12649,6 +12682,7 @@ msgstr "गाइडलाइंस"
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -14350,6 +14384,10 @@ msgstr "ओरिजिनल कैरेक्टर"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "キャラの大きさ"
 msgstr "कैरेक्टर का साइज़"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "どの方法でも戻れないときは、"
+msgstr "यदि आप इनमें से किसी भी तरीके से वापस नहीं आ पा रहे हैं, तो"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
@@ -16106,6 +16144,10 @@ msgstr "आपने {0} उपलब्धियाँ अनलॉक की�
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgid "古い作品"
 msgstr "पुरानी"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "いま、このアカウントにログインしています。"
+msgstr "आप अभी इस अकाउंट में लॉग इन हैं।"
 
 #: app/routes/($lang)._main.new.image/components/post-text-preview-dialog.tsx
 msgid "作品ページでの見え方です。ルビや縦書きは「本のように読む」で確認できます"
@@ -19190,6 +19232,10 @@ msgstr "सुनिश्चित करें कि दस्तावेज
 msgid "細部"
 msgstr "डिटेल"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを覚えているとき"
+msgstr "यदि आपको अपना पासवर्ड याद है"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "星空"
@@ -20950,6 +20996,10 @@ msgid "Aipictorsの2026年の振り返りを見てみよう📅\n"
 msgstr "Aipictors का 2026 का रिव्यु देखें📅\n"
 "#Aipictors #Aipictors2026"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{maskedEmail} にリンクを送る"
+msgstr "{maskedEmail} पर लिंक भेजें"
+
 #: app/utils/leave-survey.ts
 msgid "どれくらい起きましたか？"
 msgstr "यह कितनी बार हुआ?"
@@ -21040,6 +21090,10 @@ msgstr "{upgradeLimit} कृतियों तक के लिए Lite मे
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。無料プランでも毎日100コイン（通常の生成で10枚分）が届き、R18向けのモデルで生成できます。たくさん作りたい方は、1回4枚まとめて作れる有料プランもあります。"
 msgstr "हाँ। फ़्री प्लान के साथ भी आपको रोज़ाना 100 कॉइन (सामान्य जनरेशन के लिए 10 इमेज के बराबर) मिलते हैं, और आप R18 मॉडल का उपयोग कर सकते हैं। यदि आप ज़्यादा बनाना चाहते हैं, तो हमारे पास पेड प्लान भी हैं जहाँ आप एक बार में 4 इमेज जनरेट कर सकते हैं।"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面へ"
+msgstr "लॉग इन पेज पर जाएँ"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -24095,6 +24149,10 @@ msgctxt "meta"
 msgid "AI小説"
 msgstr "AI कहानी"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Xでログインする"
+msgstr "X के साथ लॉग इन करें"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "प्रमोशन स्लॉट का फ़ायदा"
@@ -24597,6 +24655,10 @@ msgstr "उच्च प्राथमिकता"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "क्रम बदलने के लिए, क्रम बदलें पर टैप करें या इमेज को देर तक दबाएँ (PC पर ड्रैग करें)"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントを探す"
+msgstr "मूल अकाउंट ढूँढें"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "過去のお題と比べています"
@@ -25574,6 +25636,10 @@ msgstr "{nextName} के साथ"
 msgid "現在の{currentPassName}から{nextPassName}へ、すぐに切り替えます。"
 msgstr "आप तुरंत {currentPassName} से {nextPassName} पर स्विच हो जाएँगे।"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "はじめからやり直す"
+msgstr "शुरू से शुरू करें"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "生成りの細い輪に、ゆれる若葉の小枝"
@@ -26248,6 +26314,10 @@ msgctxt "4th anniversary stats"
 msgid "画像"
 msgstr "इमेज"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面の「ユーザーIDとパスワードでログイン」で、ユーザーID「{login}」と、以前のパスワードを入れてください。"
+msgstr "लॉग इन पेज पर \"यूज़र ID और पासवर्ड के साथ लॉग इन करें\" का उपयोग करें और यूज़र ID \"{login}\" तथा अपना पिछला पासवर्ड डालें।"
+
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
 msgstr "अपने पसंदीदा टैग पर टैप करें!"
@@ -26586,6 +26656,10 @@ msgstr "• कृपया इसे अनुचित उद्देश्�
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザID"
 msgstr "यूज़र ID"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "自分のページを見る"
+msgstr "अपना पेज देखें"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -28132,6 +28206,10 @@ msgstr "यह स्टिकर भेजें"
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "लॉग इन करने के बाद मैं आपको आगे का रास्ता दिखाऊँगी!"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Googleでログインする"
+msgstr "Google के साथ लॉग in करें"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者が説明欄に書いたルール"
 msgstr "लेखक द्वारा विवरण बॉक्स में लिखे गए नियम"
@@ -29214,6 +29292,11 @@ msgstr "1,000+ खरीदें और 10% अतिरिक्त पाए�
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- समान सेटिंग्स होने पर भी, Seed और प्रॉम्प्ट के आधार पर परिणाम बदल जाता है। कृपया कुछ बार ट्राई करें"
+
+#. placeholder {0}: props.login
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "次から迷わないように、いつものログイン方法を増やしておくのがおすすめです。パスワードを設定すると、ユーザーID「{0}」とパスワードでもログインできます。"
+msgstr "भविष्य में भ्रम से बचने के लिए, हम आपको लॉग इन करने के अपने सामान्य तरीके जोड़ने की सलाह देते हैं। पासवर्ड सेट करके, आप अपनी यूज़र ID \"{0}\" और पासवर्ड के साथ भी लॉग इन कर सकते हैं।"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
@@ -30494,6 +30577,10 @@ msgstr "ऊपर बैठने वाला पक्ष"
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
 msgstr "यह पेज R18 रेटिंग और “इलस्ट्रेशन” शैली के साथ पोस्ट की गई कृतियाँ इकट्ठा करता है।"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "以前と同じSNSのアカウントを選んでください。別のアカウントを選んだときは、ログインせずにお知らせします。"
+msgstr "कृपया पहले जैसा ही SNS अकाउंट चुनें। यदि आप कोई अलग अकाउंट चुनते हैं, तो हम आपको बिना लॉग इन किए सूचित करेंगे।"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
 msgid "作品を見る"
@@ -30696,6 +30783,10 @@ msgstr "उम्र बेमेल (जैसे अत्यधिक यौ�
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "推されたときの感謝コメント"
 msgstr "सपोर्ट धन्यवाद मैसेज"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "アカウントが見つかりませんでした。作品のページのURL（https://www.aipictors.com/posts/…）をそのまま貼ってお試しください。"
+msgstr "अकाउंट नहीं मिला। कृपया अपनी किसी कृति के पेज का URL (https://www.aipictors.com/posts/…) पेस्ट करके प्रयास करें।"
 
 #: app/components/market/market-home-page.tsx
 msgid "おすすめのユーザーを見る"
@@ -35284,6 +35375,7 @@ msgid "Illustrious 系の品質"
 msgstr "Illustrious क्वालिटी"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "メールを送れませんでした。"
 msgstr "ईमेल नहीं भेजा जा सका।"
 
@@ -37326,6 +37418,7 @@ msgid "好きなタグを登録しましょう"
 msgstr "अपनी पसंद के टैग जोड़ें"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る（{resendSeconds}秒後）"
 msgstr "फिर से भेजें ({resendSeconds}s)"
 
@@ -37452,6 +37545,10 @@ msgstr "गुमनाम रूप से सपोर्ट करें"
 msgid "PayPayで払えますか？"
 msgstr "क्या मैं PayPay से भुगतान कर सकता हूँ?"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "作品が消えたように見えるときは、別のアカウントに入っているだけかもしれません"
+msgstr "यदि आपकी कृतियाँ गायब लग रही हैं, तो हो सकता है कि आप किसी दूसरे अकाउंट में लॉग इन हों"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R15作品を表示する"
 msgstr "R15 कृतियाँ दिखाएँ"
@@ -37541,6 +37638,10 @@ msgstr "चरण 2: अपनी एंट्री सबमिट करे�
 msgid "制御画像を PNG で保存"
 msgstr "कंट्रोल इमेज को PNG के रूप में सेव करें"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "LINEでログインする"
+msgstr "LINE के साथ लॉग इन करें"
+
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{pageNumber} ページ目"
 msgstr "पेज {pageNumber}"
@@ -37563,6 +37664,10 @@ msgstr "Aipictors की मैस्कॉट Pictor-chan वाला एक 3
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "ऊंचाई"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{emailStep}. 登録メールアドレスに届くリンクで入る"
+msgstr "{emailStep}. अपने रजिस्टर्ड ईमेल पते पर भेजे गए लिंक का उपयोग करके लॉग इन करें"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -37634,6 +37739,10 @@ msgstr "सेटिंग्स रीस्टोर करें"
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "Aipictorsの公式マスコットキャラクター「ぴくたーちゃん」の紹介ページです。プロフィール、ミニゲーム、AI生成用プロンプト、LoRAモデル、3Dモデルを公開しています。"
 msgstr "Aipictors की ऑफ़िशियल मैस्कॉट कैरेक्टर Pictor-chan का परिचय पेज। इसमें उसकी प्रोफ़ाइल, एक मिनी गेम, AI जनरेशन प्रॉम्प्ट, एक LoRA मॉडल और एक 3D मॉडल है।"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Google・X・メール・ユーザーIDなど、以前と違う方法でログインすると、新しいアカウントができてしまいます。元のアカウントの作品のURLか、ユーザーIDを入れると、以前のログイン方法を確かめて戻れます。"
+msgstr "पहले से अलग तरीके (Google, X, ईमेल, यूज़र ID आदि) से लॉग इन करने पर एक नया अकाउंट बन जाएगा। अपने मूल अकाउंट की कृति का URL या यूज़र ID दर्ज करके, आप अपने पिछले लॉग इन तरीके की पुष्टि कर सकते हैं और इसे रिकवर कर सकते हैं।"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容"
@@ -38822,6 +38931,10 @@ msgstr "कॉइन कट गए लेकिन कोई इमेज नह
 msgid "サポート"
 msgstr "सपोर्ट"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "作品のURLか、ユーザーIDを入力してください。"
+msgstr "कृपया अपनी कृति का URL या यूज़र ID दर्ज करें।"
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーションを読み込み中…"
@@ -39125,6 +39238,10 @@ msgstr "3D"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "どこかな〜？"
 msgstr "कहाँ है~?"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントは「Appleでサインイン」で作られています。iPhoneのAipictorsアプリから、Appleでサインインしてください。"
+msgstr "यह अकाउंट \"Apple से साइन इन करें\" का उपयोग करके बनाया गया है। कृपया अपने iPhone पर Aipictors ऐप से Apple के साथ साइन इन करें।"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "全年齢の作品であれば、このページや「グラビア」「ポートレート」のタグから見られます。"
@@ -41699,6 +41816,10 @@ msgctxt "night"
 msgid "夜"
 msgstr "रात"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "元のアカウントに戻る"
+msgstr "मूल अकाउंट पर वापस जाएँ"
+
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "作品を投稿しました！"
 msgstr "आपकी कृति पोस्ट हो गई!"
@@ -42310,6 +42431,10 @@ msgstr "AI आर्ट ब्राउज़ करें"
 msgid "{rarity} {count} 個"
 msgstr "{rarity}: {count}"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントにログインしています…"
+msgstr "आपके मूल अकाउंट में लॉग इन किया जा रहा है…"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "कमेंट में स्टिकर भेजें, और अपने पसंदीदा स्टिकर कमेंट बॉक्स में पिन करें।"
@@ -42700,6 +42825,11 @@ msgstr "पब्लिश करने के लिए एक शीर्ष�
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 msgid "最近の生成"
 msgstr "हाल ही के जनरेशन"
+
+#. placeholder {0}: props.name
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウント「{0}」に戻りました。"
+msgstr "मूल अकाउंट \"{0}\" पर वापस आ गए।"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像をアップロード"
@@ -43453,6 +43583,10 @@ msgstr "इसे प्राइवेट कर दिया गया है 
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
 msgstr "बदलने या रद्द करने के लिए, Google Play Store ऐप खोलें और Profile → Payments & subscriptions → Subscriptions पर जाएँ। बिलिंग Google संभालता है, इसलिए इसे इस पेज से बदला या रद्द नहीं किया जा सकता।"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントで合っていれば、次のどれかで本人確認をすると戻れます。"
+msgstr "यदि यह सही अकाउंट है, तो आप निम्नलिखित तरीकों में से किसी एक का उपयोग करके अपनी पहचान सत्यापित करके इसे रिकवर कर सकते हैं।"
+
 #: app/routes/($lang).dashboard/route.tsx
 msgid "差し戻し"
 msgstr "वापस किया गया"
@@ -44033,6 +44167,10 @@ msgstr "कोई स्टार नहीं"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価"
 msgstr "AI रेटिंग"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{sentTo} に届いたメールのリンクを30分以内に開くと、このアカウントにログインできます。届かないときは迷惑メールのフォルダも見てください。"
+msgstr "इस अकाउंट में लॉग इन करने के लिए 30 मिनट के भीतर {sentTo} पर भेजे गए लिंक को खोलें। यदि आपको यह प्राप्त नहीं होता है, तो कृपया अपना स्पैम फ़ोल्डर भी देखें।"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "選択された日付にお題が見つかりませんでした。"
@@ -45147,6 +45285,7 @@ msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレ�
 msgstr "Aipictors मार्केट, जहाँ आप प्रीमियम कॉइन का उपयोग करके AI-जनरेटेड इलस्ट्रेशन, मंगा, फोटो कलेक्शन और वॉलपेपर खरीद और बेच सकते हैं। क्रिएटर्स अपनी पोस्ट तुरंत लिस्ट कर सकते हैं और कमाई को कैश में बदल सकते हैं।"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る"
 msgstr "फिर से भेजें"
 
@@ -45912,6 +46051,10 @@ msgstr "सिंगल पुल और 10-पुल के पहले से
 msgid "スタンプ広場でさがす"
 msgstr "स्टिकर स्क्वायर में खोजें"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "1. 以前のログインに使っていたSNSで入り直す"
+msgstr "1. उस SNS का उपयोग करके फिर से लॉग इन करें जिसका उपयोग आपने पहले किया था"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付中"
 msgstr "स्वीकार किए जा रहे हैं"
@@ -46230,6 +46373,10 @@ msgstr "{deliveryDays, plural, one {{deliveryDays} दिन} other {{deliveryDa
 msgctxt "Starts"
 msgid "開始"
 msgstr "शुरू"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "メールを送りました"
+msgstr "ईमेल भेज दिया गया है"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "タスクをキャンセルしました"
@@ -48494,6 +48641,11 @@ msgstr "डॉटेड हार्ट लाइन"
 msgid "この内容でもう一度作る"
 msgstr "इस कंटेंट के साथ फिर से जनरेट करें"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
+msgstr "यदि आपने गलती से किसी अलग लॉग इन तरीके से एक नया अकाउंट बना लिया है, तो आप अपनी पहचान सत्यापित करके अपने मूल अकाउंट पर वापस जा सकते हैं।"
+
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
 msgstr "फ़ैन आर्ट की पोस्ट, और सपोर्ट व क्रिएटर रिवॉर्ड से उसके संबंध पर संचालन टीम का रुख।"
@@ -49425,6 +49577,10 @@ msgstr "कम्युनिटी सीन से लोड करें"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "キャンセルできませんでした"
 msgstr "रद्द नहीं हो सका"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "から元のアカウントのURLを添えてご相談ください。運営が確認します。"
+msgstr "और मूल अकाउंट के URL के साथ हमसे संपर्क करें। हमारी सपोर्ट टीम इसकी पुष्टि करेगी।"
 
 #. placeholder {0}: loyaltyStatus.next.daysLeft
 #. placeholder {1}: loyaltyStatus.next.months
@@ -50781,6 +50937,10 @@ msgstr "कृति अपडेट हो गई है"
 #: app/routes/($lang)._main.new.image/components/post-form-permission-setting.tsx
 msgid "コメントを許可しない"
 msgstr "कमेंट की अनुमति न दें"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
+msgstr "अपनी मूल कृति का URL, प्रोफ़ाइल URL, या यूज़र ID"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Shown"

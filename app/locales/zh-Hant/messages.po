@@ -4199,6 +4199,10 @@ msgstr "選擇 AI 模型"
 msgid "AIイラストの作り方ガイド"
 msgstr "AI 插畫製作指南"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン方法を確認・追加する"
+msgstr "確認或新增登入方式"
+
 #: app/lib/legal-pages.ts
 msgid "R-18・R-18G の作品を閲覧・投稿・生成するときの追加ルールで、利用規約とあわせて適用されます。"
 msgstr "瀏覽、發布及生成 R-18 / R-18G 作品時的附加規則，與使用條款一併適用。"
@@ -6335,6 +6339,14 @@ msgstr "含文字"
 msgid "前日ランキング"
 msgstr "昨日排行榜"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "探せませんでした。"
+msgstr "找不到結果。"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントでは、以前にAipictorsへログインしたことがないようです。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "你所選取的帳號似乎尚未登入過 Aipictors。請選取你原本使用的帳號。"
+
 #. placeholder {0}: hash.sha256.slice(0, 12)
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを確認しました<0>sha256:{0}…</0>"
@@ -7426,6 +7438,11 @@ msgstr "加入方案期間加倍"
 msgid "性器や結合部などは、イラスト・リアルを問わず判別できないように修正（モザイク等）が必要です。"
 msgstr "無論是插畫或寫實圖片，性器官、交合部位等都必須加上修正（馬賽克等），使其無法辨識。"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "元のアカウントに戻る"
+msgstr "回到原本的帳號"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "作品頁面會出現宣傳橫幅，列表縮圖會加上 PR 標記"
@@ -8470,6 +8487,10 @@ msgstr "瀏覽數是作品頁面被開啟的次數。只在列表中顯示縮圖
 msgid "プランの更新のお支払いが完了していません"
 msgstr "你的續約款項未能成功扣款"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログインに失敗しました。もう一度メールを送ってください。"
+msgstr "登入失敗。請重新寄送郵件。"
+
 #. placeholder {0}: favoriteCount.toLocaleString()
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0}人がお気に入り"
@@ -9052,6 +9073,10 @@ msgstr "撤銷取消（保留我的方案）"
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。{usd}"
 msgstr "每天都有金幣入帳，還能移除廣告。每月 480 日圓（每天約 16 日圓）起，可隨時取消。{usd}"
+
+#: app/components/login-dialog-content.tsx
+msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+msgstr "給無法登入舊帳號，或覺得作品消失的用戶"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -9842,6 +9867,10 @@ msgstr "已還原你上次的發布草稿"
 msgctxt "server-error"
 msgid "AI判定の再依頼は現在できません"
 msgstr "目前無法重新申請 AI 評分"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを設定する"
+msgstr "設定密碼"
 
 #: app/components/market/market-layout.tsx
 msgid "自分のショップ"
@@ -12253,6 +12282,10 @@ msgctxt "meta"
 msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定"
 msgstr "作品列表的讚數顯示設定，以及淺色／深色主題顏色設定。"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントは、別のAipictorsのアカウントにつながっていました。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "你所選取的帳號已連結至另一個 Aipictors 帳號。請選取你原本使用的帳號。"
+
 #: app/components/mosaic-editor.tsx
 msgid "なぞって囲んだ所にモザイク"
 msgstr "圈選區域即可套用馬賽克"
@@ -12649,6 +12682,7 @@ msgstr "規範"
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -14350,6 +14384,10 @@ msgstr "原創角色"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "キャラの大きさ"
 msgstr "角色大小"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "どの方法でも戻れないときは、"
+msgstr "如果上述方法都無法復原，請"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
@@ -16106,6 +16144,10 @@ msgstr "你已達成 {0} 項成就！"
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgid "古い作品"
 msgstr "較舊的作品"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "いま、このアカウントにログインしています。"
+msgstr "你目前已登入此帳號。"
 
 #: app/routes/($lang)._main.new.image/components/post-text-preview-dialog.tsx
 msgid "作品ページでの見え方です。ルビや縦書きは「本のように読む」で確認できます"
@@ -19190,6 +19232,10 @@ msgstr "請確保文件四個角落完整露出，且不要用手指遮擋"
 msgid "細部"
 msgstr "細節"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを覚えているとき"
+msgstr "如果你記得密碼"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "星空"
@@ -20950,6 +20996,10 @@ msgid "Aipictorsの2026年の振り返りを見てみよう📅\n"
 msgstr "來看看 Aipictors 的 2026 年回顧📅\n"
 "#Aipictors #Aipictors2026"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{maskedEmail} にリンクを送る"
+msgstr "傳送連結至 {maskedEmail}"
+
 #: app/utils/leave-survey.ts
 msgid "どれくらい起きましたか？"
 msgstr "發生的頻率如何？"
@@ -21040,6 +21090,10 @@ msgstr "升級 Lite 可擴充至 {upgradeLimit} 件作品"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。無料プランでも毎日100コイン（通常の生成で10枚分）が届き、R18向けのモデルで生成できます。たくさん作りたい方は、1回4枚まとめて作れる有料プランもあります。"
 msgstr "是的。即使是免費方案，每天也會發送 100 金幣（足夠生成 10 張一般圖片），並可使用 R18 專用模型。若想製作更多，也有一次可生成 4 張的付費方案。"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面へ"
+msgstr "前往登入頁面"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -24096,6 +24150,10 @@ msgctxt "meta"
 msgid "AI小説"
 msgstr "AI 小說"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Xでログインする"
+msgstr "使用 X 登入"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "宣傳欄位權益"
@@ -24598,6 +24656,10 @@ msgstr "最高優先"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "排序請按「排序」，或長按圖片（電腦請拖曳）"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントを探す"
+msgstr "尋找原本的帳號"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "過去のお題と比べています"
@@ -25575,6 +25637,10 @@ msgstr "若改為 {nextName}"
 msgid "現在の{currentPassName}から{nextPassName}へ、すぐに切り替えます。"
 msgstr "將立即從 {currentPassName} 切換至 {nextPassName}。"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "はじめからやり直す"
+msgstr "從頭開始"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "生成りの細い輪に、ゆれる若葉の小枝"
@@ -26249,6 +26315,10 @@ msgctxt "4th anniversary stats"
 msgid "画像"
 msgstr "圖片"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面の「ユーザーIDとパスワードでログイン」で、ユーザーID「{login}」と、以前のパスワードを入れてください。"
+msgstr "請在登入頁面使用「使用使用者 ID 與密碼登入」，並輸入使用者 ID「{login}」及原本的密碼。"
+
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
 msgstr "點選你喜歡的標籤！"
@@ -26587,6 +26657,10 @@ msgstr "・請勿用於不當用途"
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザID"
 msgstr "使用者 ID"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "自分のページを見る"
+msgstr "查看個人檔案"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -28133,6 +28207,10 @@ msgstr "傳送這個貼圖"
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "登入後我會帶你繼續喔！"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Googleでログインする"
+msgstr "使用 Google 登入"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者が説明欄に書いたルール"
 msgstr "作者在說明欄中寫下的規則"
@@ -29215,6 +29293,11 @@ msgstr "購買 1,000 枚以上加贈 10%！"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- 即使設定相同，結果也會因 Seed 或提示詞而異。請多嘗試幾次"
+
+#. placeholder {0}: props.login
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "次から迷わないように、いつものログイン方法を増やしておくのがおすすめです。パスワードを設定すると、ユーザーID「{0}」とパスワードでもログインできます。"
+msgstr "為了避免下次混淆，建議你增加常用的登入方式。設定密碼後，也能使用使用者 ID「{0}」與密碼登入。"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
@@ -30495,6 +30578,10 @@ msgstr "跨坐者"
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
 msgstr "此頁面收集以 R18 分級與「插畫」風格發布的作品。"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "以前と同じSNSのアカウントを選んでください。別のアカウントを選んだときは、ログインせずにお知らせします。"
+msgstr "請選擇與之前相同的社群媒體帳號。若選擇不同的帳號，系統將不會幫你登入，而是會通知你。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
 msgid "作品を見る"
@@ -30697,6 +30784,10 @@ msgstr "年齡分級不符（過度的性表現等）"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "推されたときの感謝コメント"
 msgstr "收到應援時的感謝留言"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "アカウントが見つかりませんでした。作品のページのURL（https://www.aipictors.com/posts/…）をそのまま貼ってお試しください。"
+msgstr "找不到帳號。請直接貼上你的作品頁面網址（https://www.aipictors.com/posts/…）試試看。"
 
 #: app/components/market/market-home-page.tsx
 msgid "おすすめのユーザーを見る"
@@ -35285,6 +35376,7 @@ msgid "Illustrious 系の品質"
 msgstr "Illustrious 系列品質"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "メールを送れませんでした。"
 msgstr "無法傳送電子郵件。"
 
@@ -37327,6 +37419,7 @@ msgid "好きなタグを登録しましょう"
 msgstr "新增你喜歡的標籤"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る（{resendSeconds}秒後）"
 msgstr "重新傳送（{resendSeconds} 秒後）"
 
@@ -37453,6 +37546,10 @@ msgstr "匿名應援"
 msgid "PayPayで払えますか？"
 msgstr "可以用 PayPay 付款嗎？"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "作品が消えたように見えるときは、別のアカウントに入っているだけかもしれません"
+msgstr "如果覺得作品消失了，可能只是登入到了其他帳號"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R15作品を表示する"
 msgstr "顯示 R15 作品"
@@ -37542,6 +37639,10 @@ msgstr "Step 2：透過以下任一方式發布"
 msgid "制御画像を PNG で保存"
 msgstr "將控制圖片儲存為 PNG"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "LINEでログインする"
+msgstr "使用 LINE 登入"
+
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{pageNumber} ページ目"
 msgstr "第 {pageNumber} 頁"
@@ -37564,6 +37665,10 @@ msgstr "由 Aipictors 吉祥物 Pictor-chan 主演的 3D 跑酷遊戲。跳過�
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "高"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{emailStep}. 登録メールアドレスに届くリンクで入る"
+msgstr "{emailStep}. 使用寄送到註冊信箱的連結登入"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -37635,6 +37740,10 @@ msgstr "還原設定"
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "Aipictorsの公式マスコットキャラクター「ぴくたーちゃん」の紹介ページです。プロフィール、ミニゲーム、AI生成用プロンプト、LoRAモデル、3Dモデルを公開しています。"
 msgstr "Aipictors 官方吉祥物「Pictor-chan」的介紹頁面。提供她的個人檔案、迷你遊戲、AI 生成用提示詞、LoRA 模型及 3D 模型。"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Google・X・メール・ユーザーIDなど、以前と違う方法でログインすると、新しいアカウントができてしまいます。元のアカウントの作品のURLか、ユーザーIDを入れると、以前のログイン方法を確かめて戻れます。"
+msgstr "若使用與之前不同的方式（Google、X、電子郵件、使用者 ID 等）登入，會建立新的帳號。輸入原本帳號的作品網址或使用者 ID，即可確認原本的登入方式並進行恢復。"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容"
@@ -38823,6 +38932,10 @@ msgstr "金幣被扣了卻沒有出圖"
 msgid "サポート"
 msgstr "客服"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "作品のURLか、ユーザーIDを入力してください。"
+msgstr "請輸入作品網址或使用者 ID。"
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーションを読み込み中…"
@@ -39126,6 +39239,10 @@ msgstr "3D"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "どこかな〜？"
 msgstr "在哪裡呢～？"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントは「Appleでサインイン」で作られています。iPhoneのAipictorsアプリから、Appleでサインインしてください。"
+msgstr "此帳號是使用「使用 Apple 登入」所建立的。請透過 iPhone 的 Aipictors App 使用 Apple 登入。"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "全年齢の作品であれば、このページや「グラビア」「ポートレート」のタグから見られます。"
@@ -41700,6 +41817,10 @@ msgctxt "night"
 msgid "夜"
 msgstr "夜間"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "元のアカウントに戻る"
+msgstr "回到原本的帳號"
+
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "作品を投稿しました！"
 msgstr "作品已發布！"
@@ -42311,6 +42432,10 @@ msgstr "觀看 AI 藝術"
 msgid "{rarity} {count} 個"
 msgstr "{rarity} {count} 個"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントにログインしています…"
+msgstr "正在登入至原本的帳號..."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "留言也可以傳送貼圖。常用的貼圖可以釘選在留言欄。"
@@ -42701,6 +42826,11 @@ msgstr "請輸入標題才能公開"
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 msgid "最近の生成"
 msgstr "最近生成的作品"
+
+#. placeholder {0}: props.name
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウント「{0}」に戻りました。"
+msgstr "已回到原本的帳號「{0}」。"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像をアップロード"
@@ -43454,6 +43584,10 @@ msgstr "由於可能被誤認為兒童色情內容，我們已將其設為非公
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
 msgstr "若要變更或取消，請開啟 Google Play 商店應用程式，前往個人檔案 → 付款和訂閱 → 訂閱。帳單由 Google 處理，因此無法在此頁面變更或取消。"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントで合っていれば、次のどれかで本人確認をすると戻れます。"
+msgstr "如果確認是此帳號，請透過以下任一方式進行本人驗證即可恢復。"
+
 #: app/routes/($lang).dashboard/route.tsx
 msgid "差し戻し"
 msgstr "退回"
@@ -44034,6 +44168,10 @@ msgstr "無星"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価"
 msgstr "AI 評價"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{sentTo} に届いたメールのリンクを30分以内に開くと、このアカウントにログインできます。届かないときは迷惑メールのフォルダも見てください。"
+msgstr "請在 30 分鐘內開啟寄送到 {sentTo} 的郵件連結，即可登入此帳號。若未收到郵件，請檢查垃圾郵件匣。"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "選択された日付にお題が見つかりませんでした。"
@@ -45148,6 +45286,7 @@ msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレ�
 msgstr "Aipictors 市場，可使用進階金幣交易 AI 生成的插畫、漫畫、寫真集、桌布。創作者可直接從已發布的作品中上架，銷售額亦可兌現。"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る"
 msgstr "重新傳送"
 
@@ -45913,6 +46052,10 @@ msgstr "單抽以及 10 連抽的第 1 到 9 抽，皆適用「一般」機率�
 msgid "スタンプ広場でさがす"
 msgstr "到貼圖廣場尋找"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "1. 以前のログインに使っていたSNSで入り直す"
+msgstr "1. 使用之前登入時用的社群媒體重新登入"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付中"
 msgstr "接案中"
@@ -46231,6 +46374,10 @@ msgstr "{deliveryDays, plural, other {{deliveryDays} 天}}"
 msgctxt "Starts"
 msgid "開始"
 msgstr "開始"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "メールを送りました"
+msgstr "已寄送郵件"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "タスクをキャンセルしました"
@@ -48495,6 +48642,11 @@ msgstr "愛心虛線"
 msgid "この内容でもう一度作る"
 msgstr "使用此內容重新製作"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
+msgstr "若因使用其他登入方式而不小心建立新帳號，可透過本人驗證回到原本的帳號。"
+
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
 msgstr "整理營運團隊對發布二次創作，以及其與應援、創作者獎勵之關係的立場。"
@@ -49426,6 +49578,10 @@ msgstr "從社群場景讀取"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "キャンセルできませんでした"
 msgstr "無法取消"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "から元のアカウントのURLを添えてご相談ください。運営が確認します。"
+msgstr "附上原本帳號的網址進行諮詢。營運團隊將會為你確認。"
 
 #. placeholder {0}: loyaltyStatus.next.daysLeft
 #. placeholder {1}: loyaltyStatus.next.months
@@ -50782,6 +50938,10 @@ msgstr "作品已更新"
 #: app/routes/($lang)._main.new.image/components/post-form-permission-setting.tsx
 msgid "コメントを許可しない"
 msgstr "不允許留言"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
+msgstr "原本帳號的作品網址、個人檔案網址或使用者 ID"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Shown"

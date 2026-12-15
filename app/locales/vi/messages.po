@@ -4199,6 +4199,10 @@ msgstr "Chọn mô hình AI"
 msgid "AIイラストの作り方ガイド"
 msgstr "Hướng dẫn tạo hình ảnh AI"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン方法を確認・追加する"
+msgstr "Kiểm tra hoặc thêm phương thức đăng nhập"
+
 #: app/lib/legal-pages.ts
 msgid "R-18・R-18G の作品を閲覧・投稿・生成するときの追加ルールで、利用規約とあわせて適用されます。"
 msgstr "Các quy tắc bổ sung khi xem, đăng và tạo các tác phẩm R-18 / R-18G, được áp dụng cùng với điều khoản sử dụng."
@@ -6335,6 +6339,14 @@ msgstr "Có văn bản"
 msgid "前日ランキング"
 msgstr "Bảng xếp hạng hôm qua"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "探せませんでした。"
+msgstr "Không tìm thấy."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントでは、以前にAipictorsへログインしたことがないようです。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "Có vẻ như tài khoản bạn đã chọn chưa từng được sử dụng để đăng nhập vào Aipictors trước đây. Vui lòng chọn tài khoản mà bạn đã dùng cho tài khoản gốc của mình."
+
 #. placeholder {0}: hash.sha256.slice(0, 12)
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを確認しました<0>sha256:{0}…</0>"
@@ -7427,6 +7439,11 @@ msgstr "Nhân 2 khi có gói"
 msgid "性器や結合部などは、イラスト・リアルを問わず判別できないように修正（モザイク等）が必要です。"
 msgstr "Bộ phận sinh dục, phần thâm nhập và các bộ phận tương tự phải được làm mờ (che khảm, v.v.) để không thể nhìn rõ, bất kể là hình minh họa hay ảnh chân thực."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "元のアカウントに戻る"
+msgstr "Quay lại tài khoản gốc"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "Trang tác phẩm sẽ có dải quảng bá và hình thu nhỏ sẽ có nhãn PR"
@@ -8471,6 +8488,10 @@ msgstr "Số lần trang tác phẩm được mở. Chỉ hiển thị hình thu
 msgid "プランの更新のお支払いが完了していません"
 msgstr "Chưa hoàn tất thanh toán gia hạn gói"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログインに失敗しました。もう一度メールを送ってください。"
+msgstr "Đăng nhập thất bại. Vui lòng gửi lại email."
+
 #. placeholder {0}: favoriteCount.toLocaleString()
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0}人がお気に入り"
@@ -9053,6 +9074,10 @@ msgstr "Hoàn tác hủy (tiếp tục sử dụng)"
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。{usd}"
 msgstr "Nhận xu mỗi ngày và không có quảng cáo. Từ 480 yên/tháng (khoảng 16 yên/ngày), có thể hủy bất cứ lúc nào. {usd}"
+
+#: app/components/login-dialog-content.tsx
+msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+msgstr "Dành cho người không thể truy cập tài khoản cũ hoặc thấy tác phẩm của mình biến mất"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -9843,6 +9868,10 @@ msgstr "Đã khôi phục bản nháp bài đăng trước của bạn"
 msgctxt "server-error"
 msgid "AI判定の再依頼は現在できません"
 msgstr "Hiện không thể yêu cầu đánh giá lại bởi AI."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを設定する"
+msgstr "Thiết lập mật khẩu"
 
 #: app/components/market/market-layout.tsx
 msgid "自分のショップ"
@@ -12254,6 +12283,10 @@ msgctxt "meta"
 msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定"
 msgstr "Cài đặt hiển thị số lượt thích trên danh sách tác phẩm và cấu hình màu chủ đề sáng/tối."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントは、別のAipictorsのアカウントにつながっていました。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "Tài khoản bạn đã chọn đã được liên kết với một tài khoản Aipictors khác. Vui lòng chọn tài khoản mà bạn đã dùng cho tài khoản gốc của mình."
+
 #: app/components/mosaic-editor.tsx
 msgid "なぞって囲んだ所にモザイク"
 msgstr "Vẽ quanh một vùng để làm mờ (mosaic)"
@@ -12650,6 +12683,7 @@ msgstr "Nguyên tắc cộng đồng"
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -14351,6 +14385,10 @@ msgstr "Nhân vật gốc"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "キャラの大きさ"
 msgstr "Kích thước nhân vật"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "どの方法でも戻れないときは、"
+msgstr "Nếu bạn không thể quay lại bằng bất kỳ phương thức nào,"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
@@ -16107,6 +16145,10 @@ msgstr "Bạn đã đạt được {0} thành tích!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgid "古い作品"
 msgstr "Tác phẩm cũ hơn"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "いま、このアカウントにログインしています。"
+msgstr "Bạn hiện đang đăng nhập vào tài khoản này."
 
 #: app/routes/($lang)._main.new.image/components/post-text-preview-dialog.tsx
 msgid "作品ページでの見え方です。ルビや縦書きは「本のように読む」で確認できます"
@@ -19192,6 +19234,10 @@ msgstr "Hãy đảm bảo cả bốn góc của tài liệu đều xuất hiện
 msgid "細部"
 msgstr "Chi tiết"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを覚えているとき"
+msgstr "Nếu bạn nhớ mật khẩu"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "星空"
@@ -20952,6 +20998,10 @@ msgid "Aipictorsの2026年の振り返りを見てみよう📅\n"
 msgstr "Hãy cùng xem lại năm 2026 trên Aipictors📅\n"
 "#Aipictors #Aipictors2026"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{maskedEmail} にリンクを送る"
+msgstr "Gửi liên kết đến {maskedEmail}"
+
 #: app/utils/leave-survey.ts
 msgid "どれくらい起きましたか？"
 msgstr "Mức độ thường xuyên xảy ra?"
@@ -21042,6 +21092,10 @@ msgstr "Nâng cấp lên LITE để có tối đa {upgradeLimit} tác phẩm"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。無料プランでも毎日100コイン（通常の生成で10枚分）が届き、R18向けのモデルで生成できます。たくさん作りたい方は、1回4枚まとめて作れる有料プランもあります。"
 msgstr "Vâng. Với gói miễn phí, bạn nhận được 100 xu mỗi ngày (tương đương 10 tấm ảnh thông thường) và có thể sử dụng các mô hình R18. Nếu muốn tạo nhiều hơn, bạn có thể tham khảo các gói trả phí cho phép tạo 4 ảnh cùng lúc."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面へ"
+msgstr "Đến trang đăng nhập"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -24097,6 +24151,10 @@ msgctxt "meta"
 msgid "AI小説"
 msgstr "Truyện AI"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Xでログインする"
+msgstr "Đăng nhập bằng X"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Đặc quyền vị trí quảng bá"
@@ -24599,6 +24657,10 @@ msgstr "Ưu tiên hàng đầu"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "Để sắp xếp lại, nhấn “Sắp xếp lại” hoặc nhấn giữ hình ảnh (kéo thả trên PC)"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントを探す"
+msgstr "Tìm tài khoản gốc"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "過去のお題と比べています"
@@ -25576,6 +25638,10 @@ msgstr "Với {nextName}"
 msgid "現在の{currentPassName}から{nextPassName}へ、すぐに切り替えます。"
 msgstr "Bạn sẽ chuyển từ {currentPassName} sang {nextPassName} ngay lập tức."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "はじめからやり直す"
+msgstr "Bắt đầu lại từ đầu"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "生成りの細い輪に、ゆれる若葉の小枝"
@@ -26250,6 +26316,10 @@ msgctxt "4th anniversary stats"
 msgid "画像"
 msgstr "Hình ảnh"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面の「ユーザーIDとパスワードでログイン」で、ユーザーID「{login}」と、以前のパスワードを入れてください。"
+msgstr "Tại mục \"Đăng nhập bằng ID người dùng và mật khẩu\" trên trang đăng nhập, hãy nhập ID người dùng \"{login}\" và mật khẩu cũ của bạn."
+
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
 msgstr "Hãy chạm vào các thẻ bạn quan tâm!"
@@ -26588,6 +26658,10 @@ msgstr "• Vui lòng không sử dụng cho mục đích không phù hợp"
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザID"
 msgstr "ID người dùng"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "自分のページを見る"
+msgstr "Xem trang của bạn"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -28134,6 +28208,10 @@ msgstr "Gửi sticker này"
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "Đăng nhập xong tôi sẽ hướng dẫn bạn tiếp nhé!"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Googleでログインする"
+msgstr "Đăng nhập bằng Google"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者が説明欄に書いたルール"
 msgstr "Các quy định được tác giả viết trong phần mô tả"
@@ -29216,6 +29294,11 @@ msgstr "Tặng thêm 10% nếu mua từ 1,000 xu!"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "- Dù cùng cài đặt, kết quả sẽ thay đổi theo Seed và prompt. Hãy thử vài lần nhé"
+
+#. placeholder {0}: props.login
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "次から迷わないように、いつものログイン方法を増やしておくのがおすすめです。パスワードを設定すると、ユーザーID「{0}」とパスワードでもログインできます。"
+msgstr "Để tránh nhầm lẫn sau này, chúng tôi khuyên bạn nên thêm các phương thức đăng nhập thường dùng. Bằng cách thiết lập mật khẩu, bạn cũng có thể đăng nhập bằng ID người dùng \"{0}\" và mật khẩu."
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
@@ -30496,6 +30579,10 @@ msgstr "Người ngồi trên"
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
 msgstr "Trang này tập hợp các tác phẩm được đăng với phân loại độ tuổi R18 và phong cách “Minh họa”."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "以前と同じSNSのアカウントを選んでください。別のアカウントを選んだときは、ログインせずにお知らせします。"
+msgstr "Vui lòng chọn cùng tài khoản SNS như trước đây. Nếu bạn chọn một tài khoản khác, chúng tôi sẽ thông báo cho bạn mà không đăng nhập."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
 msgid "作品を見る"
@@ -30698,6 +30785,10 @@ msgstr "Sai độ tuổi (ví dụ: nội dung tình dục quá mức)"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "推されたときの感謝コメント"
 msgstr "Bình luận cảm ơn khi được ủng hộ"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "アカウントが見つかりませんでした。作品のページのURL（https://www.aipictors.com/posts/…）をそのまま貼ってお試しください。"
+msgstr "Không tìm thấy tài khoản. Vui lòng thử dán URL của một trong các trang tác phẩm của bạn (https://www.aipictors.com/posts/…)."
 
 #: app/components/market/market-home-page.tsx
 msgid "おすすめのユーザーを見る"
@@ -35286,6 +35377,7 @@ msgid "Illustrious 系の品質"
 msgstr "Chất lượng kiểu Illustrious"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "メールを送れませんでした。"
 msgstr "Không thể gửi email."
 
@@ -37328,6 +37420,7 @@ msgid "好きなタグを登録しましょう"
 msgstr "Thêm thẻ bạn thích"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る（{resendSeconds}秒後）"
 msgstr "Gửi lại (sau {resendSeconds} giây)"
 
@@ -37454,6 +37547,10 @@ msgstr "Ủng hộ ẩn danh"
 msgid "PayPayで払えますか？"
 msgstr "Tôi có thể thanh toán bằng PayPay không?"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "作品が消えたように見えるときは、別のアカウントに入っているだけかもしれません"
+msgstr "Nếu tác phẩm có vẻ đã biến mất, có thể là do bạn đang đăng nhập vào một tài khoản khác"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R15作品を表示する"
 msgstr "Hiển thị tác phẩm R15"
@@ -37543,6 +37640,10 @@ msgstr "Bước 2: Đăng bài bằng một trong các cách sau"
 msgid "制御画像を PNG で保存"
 msgstr "Lưu ảnh điều khiển dưới dạng PNG"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "LINEでログインする"
+msgstr "Đăng nhập bằng LINE"
+
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{pageNumber} ページ目"
 msgstr "Trang {pageNumber}"
@@ -37565,6 +37666,10 @@ msgstr "Tựa game chạy 3D với linh vật Pictor-chan của Aipictors. Hãy 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "Chiều cao"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{emailStep}. 登録メールアドレスに届くリンクで入る"
+msgstr "{emailStep}. Đăng nhập bằng liên kết gửi đến địa chỉ email đã đăng ký của bạn"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -37636,6 +37741,10 @@ msgstr "Khôi phục cài đặt"
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "Aipictorsの公式マスコットキャラクター「ぴくたーちゃん」の紹介ページです。プロフィール、ミニゲーム、AI生成用プロンプト、LoRAモデル、3Dモデルを公開しています。"
 msgstr "Trang giới thiệu Pictor-chan, linh vật chính thức của Aipictors. Tại đây có thông tin hồ sơ, mini game, prompt tạo ảnh AI, mô hình LoRA và mô hình 3D."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Google・X・メール・ユーザーIDなど、以前と違う方法でログインすると、新しいアカウントができてしまいます。元のアカウントの作品のURLか、ユーザーIDを入れると、以前のログイン方法を確かめて戻れます。"
+msgstr "Việc đăng nhập bằng phương thức khác (Google, X, email, ID người dùng, v.v.) so với trước đây sẽ tạo ra một tài khoản mới. Bằng cách nhập URL tác phẩm hoặc ID người dùng của tài khoản gốc, bạn có thể xác minh phương thức đăng nhập cũ và khôi phục nó."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容"
@@ -38824,6 +38933,10 @@ msgstr "Đã bị trừ xu nhưng không hiện ảnh"
 msgid "サポート"
 msgstr "Hỗ trợ"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "作品のURLか、ユーザーIDを入力してください。"
+msgstr "Vui lòng nhập URL tác phẩm hoặc ID người dùng của bạn."
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーションを読み込み中…"
@@ -39127,6 +39240,10 @@ msgstr "3D"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "どこかな〜？"
 msgstr "Ở đâu nhỉ~?"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントは「Appleでサインイン」で作られています。iPhoneのAipictorsアプリから、Appleでサインインしてください。"
+msgstr "Tài khoản này được tạo bằng \"Đăng nhập bằng Apple\". Vui lòng đăng nhập bằng Apple sử dụng ứng dụng Aipictors trên iPhone của bạn."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "全年齢の作品であれば、このページや「グラビア」「ポートレート」のタグから見られます。"
@@ -41701,6 +41818,10 @@ msgctxt "night"
 msgid "夜"
 msgstr "Đêm"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "元のアカウントに戻る"
+msgstr "Quay lại tài khoản gốc"
+
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "作品を投稿しました！"
 msgstr "Tác phẩm của bạn đã được đăng!"
@@ -42312,6 +42433,10 @@ msgstr "Xem nghệ thuật AI"
 msgid "{rarity} {count} 個"
 msgstr "{rarity}: {count}"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントにログインしています…"
+msgstr "Đang đăng nhập vào tài khoản gốc..."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "Bạn cũng có thể gửi sticker trong bình luận. Sticker hay dùng có thể ghim vào khung bình luận."
@@ -42702,6 +42827,11 @@ msgstr "Vui lòng nhập tiêu đề để đăng"
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 msgid "最近の生成"
 msgstr "Lần tạo gần đây"
+
+#. placeholder {0}: props.name
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウント「{0}」に戻りました。"
+msgstr "Đã quay lại tài khoản gốc \"{0}\"."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像をアップロード"
@@ -43455,6 +43585,10 @@ msgstr "Nội dung này đã bị chuyển sang chế độ riêng tư vì có n
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
 msgstr "Bạn có thể thay đổi hoặc hủy gói qua ứng dụng Google Play Store: [Hồ sơ] → [Thanh toán và gói đăng ký] → [Gói đăng ký]. Thanh toán do Google quản lý nên không thể thay đổi hoặc hủy từ màn hình này."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントで合っていれば、次のどれかで本人確認をすると戻れます。"
+msgstr "Nếu đây là tài khoản đúng, bạn có thể quay lại bằng cách xác minh danh tính qua một trong các phương thức sau."
+
 #: app/routes/($lang).dashboard/route.tsx
 msgid "差し戻し"
 msgstr "Đã trả về"
@@ -44035,6 +44169,10 @@ msgstr "Không có sao"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価"
 msgstr "Đánh giá AI"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{sentTo} に届いたメールのリンクを30分以内に開くと、このアカウントにログインできます。届かないときは迷惑メールのフォルダも見てください。"
+msgstr "Mở liên kết trong email gửi đến {sentTo} trong vòng 30 phút để đăng nhập vào tài khoản này. Nếu không nhận được, hãy kiểm tra thư mục thư rác của bạn."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "選択された日付にお題が見つかりませんでした。"
@@ -45149,6 +45287,7 @@ msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレ�
 msgstr "Thị trường Aipictors cho phép bạn mua và bán hình minh họa, manga, bộ sưu tập ảnh và hình nền tạo bởi AI bằng xu premium. Nhà sáng tạo có thể đăng bán tác phẩm ngay lập tức và quy đổi doanh thu thành tiền mặt."
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る"
 msgstr "Gửi lại"
 
@@ -45914,6 +46053,10 @@ msgstr "Quay 1 lần và vị trí từ 1 đến 9 của quay 10 lần dùng t�
 msgid "スタンプ広場でさがす"
 msgstr "Tìm trong quảng trường sticker"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "1. 以前のログインに使っていたSNSで入り直す"
+msgstr "1. Đăng nhập lại bằng SNS bạn đã dùng trước đó"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付中"
 msgstr "Đang nhận"
@@ -46232,6 +46375,10 @@ msgstr "{deliveryDays, plural, other {{deliveryDays} ngày}}"
 msgctxt "Starts"
 msgid "開始"
 msgstr "Bắt đầu"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "メールを送りました"
+msgstr "Đã gửi email"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "タスクをキャンセルしました"
@@ -48496,6 +48643,11 @@ msgstr "Đường chấm tim"
 msgid "この内容でもう一度作る"
 msgstr "Tạo lại với nội dung này"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
+msgstr "Khi bạn vô tình tạo tài khoản mới bằng phương thức đăng nhập khác, bạn có thể xác minh danh tính để quay lại tài khoản gốc."
+
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
 msgstr "Quan điểm của ban quản trị về việc đăng tác phẩm phái sinh và mối quan hệ với ủng hộ, phần thưởng nhà sáng tạo."
@@ -49427,6 +49579,10 @@ msgstr "Tải từ các cảnh của cộng đồng"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "キャンセルできませんでした"
 msgstr "Không thể hủy"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "から元のアカウントのURLを添えてご相談ください。運営が確認します。"
+msgstr "và liên hệ với chúng tôi kèm theo URL tài khoản gốc của bạn. Đội ngũ quản trị sẽ xác minh lại."
 
 #. placeholder {0}: loyaltyStatus.next.daysLeft
 #. placeholder {1}: loyaltyStatus.next.months
@@ -50783,6 +50939,10 @@ msgstr "Đã cập nhật tác phẩm"
 #: app/routes/($lang)._main.new.image/components/post-form-permission-setting.tsx
 msgid "コメントを許可しない"
 msgstr "Không cho phép bình luận"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
+msgstr "URL tác phẩm gốc, URL hồ sơ hoặc ID người dùng"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Shown"

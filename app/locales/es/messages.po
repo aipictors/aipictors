@@ -4199,6 +4199,10 @@ msgstr "Selecciona el modelo de IA"
 msgid "AIイラストの作り方ガイド"
 msgstr "Guía para crear ilustraciones por IA"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン方法を確認・追加する"
+msgstr "Comprobar o añadir métodos de inicio de sesión"
+
 #: app/lib/legal-pages.ts
 msgid "R-18・R-18G の作品を閲覧・投稿・生成するときの追加ルールで、利用規約とあわせて適用されます。"
 msgstr "Reglas adicionales para ver, publicar y generar obras R-18 / R-18G, que se aplican junto con los Términos de servicio."
@@ -6335,6 +6339,14 @@ msgstr "Con texto"
 msgid "前日ランキング"
 msgstr "Ranking de ayer"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "探せませんでした。"
+msgstr "No se pudo encontrar."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントでは、以前にAipictorsへログインしたことがないようです。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "Parece que la cuenta seleccionada nunca se ha usado para iniciar sesión en Aipictors. Por favor, selecciona la cuenta que usaste originalmente."
+
 #. placeholder {0}: hash.sha256.slice(0, 12)
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "ファイルを確認しました<0>sha256:{0}…</0>"
@@ -7426,6 +7438,11 @@ msgstr "x2 con un plan"
 msgid "性器や結合部などは、イラスト・リアルを問わず判別できないように修正（モザイク等）が必要です。"
 msgstr "Los genitales, la penetración y similares deben ocultarse (mosaico, etc.) para que no se distingan, tanto en ilustraciones como en imágenes realistas."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "元のアカウントに戻る"
+msgstr "Volver a la cuenta original"
+
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "作品ページに宣伝の帯が出て、一覧のサムネイルに PR のしるしが付きます"
 msgstr "La página de tu obra recibe un banner de promoción y las miniaturas llevan una marca PR"
@@ -8470,6 +8487,10 @@ msgstr "Las vistas son la cantidad de veces que se abre la página de la obra. A
 msgid "プランの更新のお支払いが完了していません"
 msgstr "No se pudo procesar el pago de tu renovación"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログインに失敗しました。もう一度メールを送ってください。"
+msgstr "Error al iniciar sesión. Por favor, envía el correo electrónico de nuevo."
+
 #. placeholder {0}: favoriteCount.toLocaleString()
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0}人がお気に入り"
@@ -9052,6 +9073,10 @@ msgstr "Deshacer cancelación (conservar mi plan)"
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "毎日コインが届いて、広告も消える。月額480円（1日あたり約16円）から、いつでも解約できます。{usd}"
 msgstr "Monedas diarias y cero anuncios. Desde 480 yenes al mes (unos 16 yenes al día), cancelable en cualquier momento. {usd}"
+
+#: app/components/login-dialog-content.tsx
+msgid "以前のアカウントに入れない・作品が消えたように見える方へ"
+msgstr "Si no puedes acceder a tu cuenta anterior o tus obras parecen haber desaparecido"
 
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgctxt "Robots"
@@ -9842,6 +9867,10 @@ msgstr "Se restauró tu borrador anterior"
 msgctxt "server-error"
 msgid "AI判定の再依頼は現在できません"
 msgstr "La reevaluación por IA no está disponible actualmente."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを設定する"
+msgstr "Establecer contraseña"
 
 #: app/components/market/market-layout.tsx
 msgid "自分のショップ"
@@ -12253,6 +12282,10 @@ msgctxt "meta"
 msgid "作品一覧のいいね数の表示と、ライト・ダーク・テーマの色の設定"
 msgstr "Configuración para mostrar el número de me gusta en las listas de obras y para los colores del modo claro/oscuro."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "選んだアカウントは、別のAipictorsのアカウントにつながっていました。元のアカウントで使っていたアカウントを選んでください。"
+msgstr "La cuenta seleccionada está vinculada a una cuenta de Aipictors diferente. Por favor, selecciona la cuenta que usaste originalmente."
+
 #: app/components/mosaic-editor.tsx
 msgid "なぞって囲んだ所にモザイク"
 msgstr "Dibuja alrededor de un área para aplicarle mosaico"
@@ -12649,6 +12682,7 @@ msgstr "Normas"
 #: app/routes/($lang)._main._index/components/home-route-list.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -14350,6 +14384,10 @@ msgstr "Personaje original"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
 msgid "キャラの大きさ"
 msgstr "Tamaño del personaje"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "どの方法でも戻れないときは、"
+msgstr "Si no puedes recuperar el acceso con ninguno de estos métodos,"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-editor-dialog.tsx
 msgid "カバー画像は未設定です。"
@@ -16106,6 +16144,10 @@ msgstr "¡Desbloqueaste {0} logros!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-prev-next-bar.tsx
 msgid "古い作品"
 msgstr "Más antigua"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "いま、このアカウントにログインしています。"
+msgstr "Has iniciado sesión en esta cuenta actualmente."
 
 #: app/routes/($lang)._main.new.image/components/post-text-preview-dialog.tsx
 msgid "作品ページでの見え方です。ルビや縦書きは「本のように読む」で確認できます"
@@ -19190,6 +19232,10 @@ msgstr "Asegúrate de que las cuatro esquinas del documento sean visibles y no e
 msgid "細部"
 msgstr "Detalle"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "パスワードを覚えているとき"
+msgstr "Si recuerdas tu contraseña"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "星空"
@@ -20950,6 +20996,10 @@ msgid "Aipictorsの2026年の振り返りを見てみよう📅\n"
 msgstr "Echa un vistazo al resumen de 2026 en Aipictors📅\n"
 "#Aipictors #Aipictors2026"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{maskedEmail} にリンクを送る"
+msgstr "Enviar enlace a {maskedEmail}"
+
 #: app/utils/leave-survey.ts
 msgid "どれくらい起きましたか？"
 msgstr "¿Con qué frecuencia ocurrió?"
@@ -21040,6 +21090,10 @@ msgstr "Mejora a Lite para hasta {upgradeLimit} obras"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "はい。無料プランでも毎日100コイン（通常の生成で10枚分）が届き、R18向けのモデルで生成できます。たくさん作りたい方は、1回4枚まとめて作れる有料プランもあります。"
 msgstr "Sí. Con el plan gratuito recibes 100 monedas al día (10 imágenes estándar) y puedes usar los modelos NSFW. Si quieres crear muchas más, existen planes de pago que permiten generar 4 imágenes a la vez."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面へ"
+msgstr "Ir a la página de inicio de sesión"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -24095,6 +24149,10 @@ msgctxt "meta"
 msgid "AI小説"
 msgstr "Relato con IA"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Xでログインする"
+msgstr "Iniciar sesión con X"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Beneficio de espacio de promoción"
@@ -24597,6 +24655,10 @@ msgstr "Alta prioridad"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替えは「並べ替え」を押すか、画像を長押し（PCはドラッグ）"
 msgstr "Para reordenar, toca Reordenar o mantén presionada una imagen (arrastra en PC)"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントを探す"
+msgstr "Buscar la cuenta original"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "過去のお題と比べています"
@@ -25574,6 +25636,10 @@ msgstr "Con {nextName}"
 msgid "現在の{currentPassName}から{nextPassName}へ、すぐに切り替えます。"
 msgstr "Cambiarás de {currentPassName} a {nextPassName} de inmediato."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "はじめからやり直す"
+msgstr "Empezar de nuevo"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "生成りの細い輪に、ゆれる若葉の小枝"
@@ -26248,6 +26314,10 @@ msgctxt "4th anniversary stats"
 msgid "画像"
 msgstr "Imágenes"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "ログイン画面の「ユーザーIDとパスワードでログイン」で、ユーザーID「{login}」と、以前のパスワードを入れてください。"
+msgstr "Usa la opción \"Iniciar sesión con ID de usuario y contraseña\" en la página de inicio de sesión e introduce el ID de usuario \"{login}\" y tu contraseña anterior."
+
 #: app/routes/($lang)._main.new.tags._index/components/new-follow-tags-form.tsx
 msgid "気になるタグをタップしてね！"
 msgstr "¡Toca las etiquetas que te gusten!"
@@ -26586,6 +26656,10 @@ msgstr "• No lo uses con fines inapropiados"
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 msgid "ユーザID"
 msgstr "ID de usuario"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "自分のページを見る"
+msgstr "Ver tu página"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -28132,6 +28206,10 @@ msgstr "Enviar este sticker"
 msgid "ログインしたら、続きをご案内しますね！"
 msgstr "¡Te guiaré después de que inicies sesión!"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Googleでログインする"
+msgstr "Iniciar sesión con Google"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作者が説明欄に書いたルール"
 msgstr "Reglas escritas por el autor en la descripción"
@@ -29214,6 +29292,11 @@ msgstr "¡Compra 1,000 o más y recibe 10 % extra!"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "・同じ設定でも Seed やプロンプトで仕上がりは変わります。何回か試してみてください"
 msgstr "・Incluso con los mismos ajustes, el resultado cambia según la Seed y el prompt. Inténtalo varias veces"
+
+#. placeholder {0}: props.login
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "次から迷わないように、いつものログイン方法を増やしておくのがおすすめです。パスワードを設定すると、ユーザーID「{0}」とパスワードでもログインできます。"
+msgstr "Para evitar confusiones en el futuro, recomendamos añadir tus métodos de inicio de sesión habituales. Al establecer una contraseña, también podrás iniciar sesión con tu ID de usuario \"{0}\" y contraseña."
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "写真は画面にドラッグしたり、貼り付け（Ctrl/Cmd+V）でも入れられます。入れた写真は 3D の画面の見本・サムネイルに重なりますが、生成にはまだ送られず、シーンの共有にも含まれません（このブラウザの中だけに保存されます）。他の人が撮った写真・実在の人物の写真は、権利や肖像に気をつけてください"
@@ -30494,6 +30577,10 @@ msgstr "Quien se sienta encima"
 msgid "投稿するときに年齢区分 R18、テイスト「イラスト」が選ばれた作品を集めています。"
 msgstr "Esta página reúne las obras publicadas con la clasificación R18 y el estilo “Ilustración”."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "以前と同じSNSのアカウントを選んでください。別のアカウントを選んだときは、ログインせずにお知らせします。"
+msgstr "Por favor, selecciona la misma cuenta de redes sociales que usaste antes. Si seleccionas una cuenta diferente, te avisaremos sin iniciar sesión."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
 msgid "作品を見る"
@@ -30696,6 +30783,10 @@ msgstr "Clasificación por edad incorrecta (p. ej., contenido sexual excesivo)"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "推されたときの感謝コメント"
 msgstr "Mensaje de agradecimiento por el apoyo"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "アカウントが見つかりませんでした。作品のページのURL（https://www.aipictors.com/posts/…）をそのまま貼ってお試しください。"
+msgstr "Cuenta no encontrada. Por favor, intenta pegar la URL de una de tus obras (https://www.aipictors.com/posts/…)."
 
 #: app/components/market/market-home-page.tsx
 msgid "おすすめのユーザーを見る"
@@ -35284,6 +35375,7 @@ msgid "Illustrious 系の品質"
 msgstr "Calidad Illustrious"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "メールを送れませんでした。"
 msgstr "No se pudo enviar el correo."
 
@@ -37326,6 +37418,7 @@ msgid "好きなタグを登録しましょう"
 msgstr "Añade etiquetas que te gusten"
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る（{resendSeconds}秒後）"
 msgstr "Reenviar ({resendSeconds} s)"
 
@@ -37452,6 +37545,10 @@ msgstr "Apoyar de forma anónima"
 msgid "PayPayで払えますか？"
 msgstr "¿Puedo pagar con PayPay?"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "作品が消えたように見えるときは、別のアカウントに入っているだけかもしれません"
+msgstr "Si tus obras parecen haber desaparecido, puede que simplemente hayas iniciado sesión con una cuenta diferente"
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgid "R15作品を表示する"
 msgstr "Mostrar obras R15"
@@ -37541,6 +37638,10 @@ msgstr "Paso 2: Enviar tu participación"
 msgid "制御画像を PNG で保存"
 msgstr "Guardar imagen de control como PNG"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "LINEでログインする"
+msgstr "Iniciar sesión con LINE"
+
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 msgid "{pageNumber} ページ目"
 msgstr "Página {pageNumber}"
@@ -37563,6 +37664,10 @@ msgstr "Un juego de carreras infinitas en 3D protagonizado por Pictor-chan, la m
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "高さ"
 msgstr "Altura"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{emailStep}. 登録メールアドレスに届くリンクで入る"
+msgstr "{emailStep}. Iniciar sesión mediante el enlace enviado a tu dirección de correo electrónico registrada"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -37634,6 +37739,10 @@ msgstr "Reutilizar"
 #: app/routes/($lang)._main.pictor-chan._index/route.tsx
 msgid "Aipictorsの公式マスコットキャラクター「ぴくたーちゃん」の紹介ページです。プロフィール、ミニゲーム、AI生成用プロンプト、LoRAモデル、3Dモデルを公開しています。"
 msgstr "Página de presentación de Pictor-chan, la mascota oficial de Aipictors. Incluye su perfil, un minijuego, prompts para generación con IA, un modelo LoRA y un modelo 3D."
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "Google・X・メール・ユーザーIDなど、以前と違う方法でログインすると、新しいアカウントができてしまいます。元のアカウントの作品のURLか、ユーザーIDを入れると、以前のログイン方法を確かめて戻れます。"
+msgstr "Iniciar sesión con un método diferente (Google, X, correo, ID de usuario, etc.) al que usaste antes creará una nueva cuenta. Al introducir la URL de una obra o el ID de usuario de tu cuenta original, puedes verificar tu método de inicio de sesión anterior y recuperarla."
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "募集内容"
@@ -38822,6 +38931,10 @@ msgstr "Gasté monedas pero no apareció la imagen"
 msgid "サポート"
 msgstr "Soporte"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "作品のURLか、ユーザーIDを入力してください。"
+msgstr "Por favor, introduce la URL de tu obra o tu ID de usuario."
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "モーションを読み込み中…"
@@ -39125,6 +39238,10 @@ msgstr "3D"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "どこかな〜？"
 msgstr "¿Dónde estará?"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントは「Appleでサインイン」で作られています。iPhoneのAipictorsアプリから、Appleでサインインしてください。"
+msgstr "Esta cuenta se creó usando \"Iniciar sesión con Apple\". Por favor, inicia sesión con Apple desde la aplicación de Aipictors en tu iPhone."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "全年齢の作品であれば、このページや「グラビア」「ポートレート」のタグから見られます。"
@@ -41699,6 +41816,10 @@ msgctxt "night"
 msgid "夜"
 msgstr "noche"
 
+#: app/routes/($lang)._main.account.recovery/route.tsx
+msgid "元のアカウントに戻る"
+msgstr "Volver a la cuenta original"
+
 #: app/routes/($lang)._main.new.image/components/success-created-work-dialog.tsx
 msgid "作品を投稿しました！"
 msgstr "¡Tu obra se publicó!"
@@ -42310,6 +42431,10 @@ msgstr "Ver arte IA"
 msgid "{rarity} {count} 個"
 msgstr "{rarity}: {count}"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントにログインしています…"
+msgstr "Iniciando sesión en tu cuenta original…"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "コメントにはスタンプも送れます。よく使うスタンプはコメント欄に固定できます。"
 msgstr "Envía stickers en los comentarios y fija tus favoritos en el cuadro de comentarios."
@@ -42700,6 +42825,11 @@ msgstr "Añade un título para publicar"
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 msgid "最近の生成"
 msgstr "Generaciones recientes"
+
+#. placeholder {0}: props.name
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウント「{0}」に戻りました。"
+msgstr "Has vuelto a la cuenta original \"{0}\"."
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像をアップロード"
@@ -43453,6 +43583,10 @@ msgstr "Se ha hecho privado debido a que podría malinterpretarse como pornograf
 msgid "プランの変更・解約は、Google Play ストアアプリの［プロフィール］→［お支払いと定期購入］→［定期購入］から行えます。お支払いは Google が管理しているため、この画面からは変更・解約できません。"
 msgstr "Para cambiar o cancelar, abre la app Google Play Store y ve a Perfil → Pagos y suscripciones → Suscripciones. La facturación la gestiona Google, así que no se puede cambiar ni cancelar desde esta página."
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "このアカウントで合っていれば、次のどれかで本人確認をすると戻れます。"
+msgstr "Si esta es la cuenta correcta, puedes recuperarla realizando la verificación de identidad mediante uno de los siguientes métodos."
+
 #: app/routes/($lang).dashboard/route.tsx
 msgid "差し戻し"
 msgstr "Devuelto"
@@ -44033,6 +44167,10 @@ msgstr "Sin estrellas"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価"
 msgstr "Evaluación de IA"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "{sentTo} に届いたメールのリンクを30分以内に開くと、このアカウントにログインできます。届かないときは迷惑メールのフォルダも見てください。"
+msgstr "Abre el enlace enviado a {sentTo} dentro de los siguientes 30 minutos para iniciar sesión en esta cuenta. Si no lo recibes, comprueba también tu carpeta de correo no deseado."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 msgid "選択された日付にお題が見つかりませんでした。"
@@ -45147,6 +45285,7 @@ msgid "AIで作ったイラスト・マンガ・写真集・壁紙を、プレ�
 msgstr "El mercado de Aipictors permite comprar y vender ilustraciones, manga, colecciones de fotos y fondos de pantalla creados con IA mediante monedas premium. Los creadores pueden poner a la venta sus publicaciones de inmediato y cambiar sus ganancias por dinero."
 
 #: app/components/login-dialog-content.tsx
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "もう一度送る"
 msgstr "Reenviar"
 
@@ -45912,6 +46051,10 @@ msgstr "Las tiradas simples y las casillas del 1 al 9 de una tirada de 10 tienen
 msgid "スタンプ広場でさがす"
 msgstr "Buscar en la Plaza de Stickers"
 
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "1. 以前のログインに使っていたSNSで入り直す"
+msgstr "1. Iniciar sesión de nuevo usando la red social que usaste anteriormente"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "受付中"
 msgstr "Aceptando"
@@ -46230,6 +46373,10 @@ msgstr "{deliveryDays, plural, one {{deliveryDays} día} other {{deliveryDays} d
 msgctxt "Starts"
 msgid "開始"
 msgstr "Comienza"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "メールを送りました"
+msgstr "Correo electrónico enviado"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "タスクをキャンセルしました"
@@ -48494,6 +48641,11 @@ msgstr "Línea de corazones punteada"
 msgid "この内容でもう一度作る"
 msgstr "Generar de nuevo con este contenido"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "別のログイン方法で新しいアカウントができてしまったときに、本人確認をして元のアカウントに戻れます。"
+msgstr "Si creaste accidentalmente una cuenta nueva con un método de inicio de sesión diferente, puedes verificar tu identidad para volver a tu cuenta original."
+
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
 msgstr "Cómo trata Aipictors las fan works y su relación con el apoyo y las recompensas para creadores."
@@ -49425,6 +49577,10 @@ msgstr "Cargar desde escenas de la comunidad"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "キャンセルできませんでした"
 msgstr "No se pudo cancelar"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "から元のアカウントのURLを添えてご相談ください。運営が確認します。"
+msgstr "y contáctanos adjuntando la URL de tu cuenta original. Nuestro equipo de soporte lo verificará."
 
 #. placeholder {0}: loyaltyStatus.next.daysLeft
 #. placeholder {1}: loyaltyStatus.next.months
@@ -50781,6 +50937,10 @@ msgstr "La obra se actualizó"
 #: app/routes/($lang)._main.new.image/components/post-form-permission-setting.tsx
 msgid "コメントを許可しない"
 msgstr "No permitir comentarios"
+
+#: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
+msgstr "URL de tu obra original, URL de perfil o ID de usuario"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Shown"
