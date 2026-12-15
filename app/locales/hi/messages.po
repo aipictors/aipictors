@@ -47467,7 +47467,7 @@ msgstr "अभी कोई लेयर नहीं है"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名を入れ替える"
-msgstr ""
+msgstr "वर्जन नाम बदलें"
 
 #: app/utils/leave-survey.ts
 msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"

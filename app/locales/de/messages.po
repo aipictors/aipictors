@@ -964,7 +964,7 @@ msgstr "Sticker erstellen"
 #. placeholder {1}: joinName.trim() || "?"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
-msgstr ""
+msgstr "Zusammengefasst wird es als „{1}“ in „{0}“ eingefügt."
 
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
@@ -27762,7 +27762,7 @@ msgstr "In neuem Tab öffnen"
 #. placeholder {3}: targetName.trim() || "?"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると: 「{0}」が {1}、「{2}」が {3} になります。登録日の古い方を v1 にしています。逆のときは入れ替えてください。"
-msgstr ""
+msgstr "Zusammengefasst: „{0}“ wird zu {1} und „{2}“ zu {3}. Das ältere Upload-Datum wurde als v1 festgelegt. Falls das falsch ist, tausche sie bitte aus."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "クリエイター支援"
@@ -39332,7 +39332,7 @@ msgstr "Einen Nutzer unterstützt"
 #. placeholder {1}: formatDate(target.createdAt)
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "「{0}」（{1} 登録）"
-msgstr ""
+msgstr "„{0}“ (registriert am {1})"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
@@ -47468,7 +47468,7 @@ msgstr "Noch keine Ebenen"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名を入れ替える"
-msgstr ""
+msgstr "Versionsnamen tauschen"
 
 #: app/utils/leave-survey.ts
 msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"

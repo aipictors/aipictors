@@ -964,7 +964,7 @@ msgstr "สร้างสติกเกอร์"
 #. placeholder {1}: joinName.trim() || "?"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
-msgstr ""
+msgstr "เมื่อรวมแล้วจะเข้าไปอยู่ในกลุ่ม “{0}” ในฐานะ “{1}”"
 
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
@@ -27764,7 +27764,7 @@ msgstr "เปิดในแท็บใหม่"
 #. placeholder {3}: targetName.trim() || "?"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると: 「{0}」が {1}、「{2}」が {3} になります。登録日の古い方を v1 にしています。逆のときは入れ替えてください。"
-msgstr ""
+msgstr "เมื่อรวมแล้ว: “{0}” จะกลายเป็น {1} และ “{2}” จะกลายเป็น {3} โดยเราตั้งให้วันที่ลงทะเบียนเก่ากว่าเป็น v1 หากต้องการสลับกัน โปรดสลับตำแหน่ง"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "クリエイター支援"
@@ -39334,7 +39334,7 @@ msgstr "สนับสนุนผู้ใช้"
 #. placeholder {1}: formatDate(target.createdAt)
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "「{0}」（{1} 登録）"
-msgstr ""
+msgstr "“{0}” (ลงทะเบียน {1})"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
@@ -47470,7 +47470,7 @@ msgstr "ยังไม่มีเลเยอร์"
 
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "バージョン名を入れ替える"
-msgstr ""
+msgstr "สลับชื่อเวอร์ชัน"
 
 #: app/utils/leave-survey.ts
 msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"
