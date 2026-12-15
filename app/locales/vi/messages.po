@@ -960,6 +960,12 @@ msgstr "④ Vị trí và kích thước"
 msgid "スタンプを作る"
 msgstr "Tạo sticker"
 
+#. placeholder {0}: target.name
+#. placeholder {1}: joinName.trim() || "?"
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
+msgstr ""
+
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
 msgstr "{imageCount, plural, other {{imageCount} ảnh}}"
@@ -27751,6 +27757,14 @@ msgstr "Xu"
 msgid "新しいタブで開く"
 msgstr "Mở trong tab mới"
 
+#. placeholder {0}: model.name
+#. placeholder {1}: joinName.trim() || "?"
+#. placeholder {2}: target.name
+#. placeholder {3}: targetName.trim() || "?"
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめると: 「{0}」が {1}、「{2}」が {3} になります。登録日の古い方を v1 にしています。逆のときは入れ替えてください。"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "クリエイター支援"
 msgstr "Hỗ trợ nhà sáng tạo"
@@ -39313,6 +39327,14 @@ msgstr "Lũy kế đến cuối mỗi năm. Số lượt tạo ảnh chỉ tính
 msgid "ユーザーを推した"
 msgstr "Đã ủng hộ người dùng"
 
+#. placeholder {0}: model.name
+#. placeholder {0}: target.name
+#. placeholder {1}: formatDate(model.createdAt)
+#. placeholder {1}: formatDate(target.createdAt)
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "「{0}」（{1} 登録）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
 msgstr "Chia sẻ ý tưởng hoặc gợi ý khi vẽ. Nội dung này cũng sẽ hiện trên trang chủ đề."
@@ -47444,6 +47466,10 @@ msgstr "Không thể dùng hình ảnh R18 làm ảnh hồ sơ hoặc ảnh bìa
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "Chưa có lớp nào"
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "バージョン名を入れ替える"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"

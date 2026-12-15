@@ -81,7 +81,10 @@ describe("detectLicenseConflict", () => {
       detectLicenseConflict({ description: "営利禁止", sourceLicense: null }),
     ).toBeNull()
     expect(
-      detectLicenseConflict({ description: "普通の説明", sourceLicense: license() }),
+      detectLicenseConflict({
+        description: "普通の説明",
+        sourceLicense: license(),
+      }),
     ).toBeNull()
   })
 })
@@ -89,11 +92,15 @@ describe("detectLicenseConflict", () => {
 describe("requiresCreatorCredit", () => {
   test("作者名の表記なしが不可のときだけ true", () => {
     expect(
-      requiresCreatorCredit({ sourceLicense: license({ allowNoCredit: false }) }),
+      requiresCreatorCredit({
+        sourceLicense: license({ allowNoCredit: false }),
+      }),
     ).toBe(true)
     expect(requiresCreatorCredit({ sourceLicense: license() })).toBe(false)
     expect(
-      requiresCreatorCredit({ sourceLicense: license({ allowNoCredit: null }) }),
+      requiresCreatorCredit({
+        sourceLicense: license({ allowNoCredit: null }),
+      }),
     ).toBe(false)
     expect(requiresCreatorCredit({ sourceLicense: null })).toBe(false)
   })

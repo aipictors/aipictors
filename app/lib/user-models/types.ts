@@ -107,7 +107,11 @@ export type UserModel = {
   /**
    * 許可できない理由（IMPORTED = 他サイトから取り込み / NOT_ORIGINAL = 自作の申告がない）
    */
-  downloadIneligibleReason?: "IMPORTED" | "NOT_ORIGINAL" | "DUPLICATE_OF_IMPORT" | null
+  downloadIneligibleReason?:
+    | "IMPORTED"
+    | "NOT_ORIGINAL"
+    | "DUPLICATE_OF_IMPORT"
+    | null
   downloadCount?: number
   /**
    * バージョン: まとまりの代表のモデルの id（単独は null）

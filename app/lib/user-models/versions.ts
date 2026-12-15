@@ -10,8 +10,7 @@ export const MAX_VERSION_NAME_LENGTH = 32
  */
 export const hasVersions = (
   model: Pick<UserModel, "versions" | "versionCount">,
-): boolean =>
-  (model.versions?.length ?? 0) > 1 || (model.versionCount ?? 1) > 1
+): boolean => (model.versions?.length ?? 0) > 1 || (model.versionCount ?? 1) > 1
 
 /**
  * 「モデル名 v2」のように、バージョン名を付けた表示名（名前がすでにバージョン名で終わっていれば足さない）
@@ -145,3 +144,27 @@ export const versionParentCandidates = (
       item.status !== "UPLOADING" &&
       (!item.versionGroupId || item.versionGroupId === item.id),
   )
+
+/**
+ * 「別のモデルのバージョンにまとめる」のバージョン名の案。
+ * まとめ先が単独のモデルなら、登録が古い方を v1・新しい方を v2 にする
+ * （以前は編集中のモデルを必ず v2 にしていて、古い方の編集画面からまとめると逆になった）。
+ * まとめ先がすでにまとまりなら、編集中のモデルは次の番号
+ */
+export const suggestMergeVersionNames = (
+  model: Pick<UserModel, "createdAt">,
+  target: Pick<UserModel, "createdAt" | "versionName">,
+  targetIsGroup: boolean,
+  takenNames: readonly string[],
+): { joinName: string; targetName: string } => {
+  if (targetIsGroup) {
+    return {
+      joinName: suggestNextVersionName(takenNames),
+      targetName: target.versionName ?? "",
+    }
+  }
+  const isModelOlder = model.createdAt < target.createdAt
+  return isModelOlder
+    ? { joinName: "v1", targetName: "v2" }
+    : { joinName: "v2", targetName: "v1" }
+}

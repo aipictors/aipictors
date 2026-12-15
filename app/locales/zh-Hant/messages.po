@@ -960,6 +960,12 @@ msgstr "④ 位置與大小"
 msgid "スタンプを作る"
 msgstr "製作貼圖"
 
+#. placeholder {0}: target.name
+#. placeholder {1}: joinName.trim() || "?"
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
+msgstr ""
+
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
 msgstr "{imageCount, plural, other {{imageCount} 張}}"
@@ -27750,6 +27756,14 @@ msgstr "金幣"
 msgid "新しいタブで開く"
 msgstr "在新分頁開啟"
 
+#. placeholder {0}: model.name
+#. placeholder {1}: joinName.trim() || "?"
+#. placeholder {2}: target.name
+#. placeholder {3}: targetName.trim() || "?"
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "まとめると: 「{0}」が {1}、「{2}」が {3} になります。登録日の古い方を v1 にしています。逆のときは入れ替えてください。"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "クリエイター支援"
 msgstr "支持創作者"
@@ -39312,6 +39326,14 @@ msgstr "為各年年底的累計數。生成數為有紀錄的 2025 年 7 月起
 msgid "ユーザーを推した"
 msgstr "應援了使用者"
 
+#. placeholder {0}: model.name
+#. placeholder {0}: target.name
+#. placeholder {1}: formatDate(model.createdAt)
+#. placeholder {1}: formatDate(target.createdAt)
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "「{0}」（{1} 登録）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
 msgstr "可以寫下主題背後的想法或創作提示。也會顯示在主題頁面上。"
@@ -47443,6 +47465,10 @@ msgstr "個人檔案圖片與頁首圖片不可使用 R-18 圖片。圖片會在
 #: app/routes/($lang)._main.stickers._index/components/sticker-layer-list.tsx
 msgid "まだレイヤーがありません"
 msgstr "目前還沒有圖層"
+
+#: app/components/user-models/user-model-version-fields.tsx
+msgid "バージョン名を入れ替える"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "画像生成の使い方は、ヘルプとガイドにまとめています。"

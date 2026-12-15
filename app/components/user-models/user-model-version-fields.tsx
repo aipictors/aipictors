@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
-import { Loader2Icon, Layers3Icon } from "lucide-react"
+import { ArrowLeftRightIcon, Layers3Icon, Loader2Icon } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
@@ -26,7 +26,7 @@ import {
   isValidVersionName,
   MAX_VERSION_NAME_LENGTH,
   mergeTargetCandidates,
-  suggestNextVersionName,
+  suggestMergeVersionNames,
   versionMates,
 } from "~/lib/user-models/versions"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
@@ -93,14 +93,32 @@ export function UserModelVersionFields(props: Props) {
   const onSelectTarget = (id: string) => {
     setTargetId(id)
     const next = candidates.find((item) => item.id === id)
-    const taken = [
-      ...(next ? [next, ...versionMates(mineModels, next)] : []),
-    ]
+    if (!next) return
+    const taken = [next, ...versionMates(mineModels, next)]
       .map((item) => item.versionName ?? "")
       .filter(Boolean)
-    setJoinName((current) => current || suggestNextVersionName(taken))
-    setTargetName(next?.versionName ?? "v1")
+    const names = suggestMergeVersionNames(
+      model,
+      next,
+      next.versionGroupId === next.id,
+      taken,
+    )
+    setJoinName(names.joinName)
+    setTargetName(names.targetName)
   }
+
+  // まとめ先が単独のモデルのときだけ、2 つのバージョン名を入れ替えられる
+  const swapNames = () => {
+    setJoinName(targetName)
+    setTargetName(joinName)
+  }
+
+  const formatDate = (time: number) =>
+    new Date(time).toLocaleDateString(i18n.locale, {
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+    })
 
   return (
     <div
@@ -130,7 +148,9 @@ export function UserModelVersionFields(props: Props) {
               value={props.versionName}
               maxLength={MAX_VERSION_NAME_LENGTH}
               placeholder="v2.0"
-              onChange={(event) => props.onVersionNameChange(event.target.value)}
+              onChange={(event) =>
+                props.onVersionNameChange(event.target.value)
+              }
             />
             <p className="text-muted-foreground text-xs">
               {t`バージョン名は下の「保存」で反映されます（${MAX_VERSION_NAME_LENGTH}文字まで）。`}
@@ -151,7 +171,8 @@ export function UserModelVersionFields(props: Props) {
                 onClick={() =>
                   run(
                     "primary",
-                    () => changeUserModelVersions(model.id, { action: "primary" }),
+                    () =>
+                      changeUserModelVersions(model.id, { action: "primary" }),
                     t`このバージョンを代表にしました`,
                   )
                 }
@@ -213,33 +234,59 @@ export function UserModelVersionFields(props: Props) {
             </Select>
           </div>
           {target && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="space-y-1.5">
-                <Label htmlFor="user-model-join-name" className="text-xs">
-                  {t`このモデルのバージョン名`}
-                </Label>
-                <Input
-                  id="user-model-join-name"
-                  value={joinName}
-                  maxLength={MAX_VERSION_NAME_LENGTH}
-                  placeholder="v2.0"
-                  onChange={(event) => setJoinName(event.target.value)}
-                />
-              </div>
-              {!targetIsGroup && (
-                <div className="space-y-1.5">
-                  <Label htmlFor="user-model-target-name" className="text-xs">
-                    {t`まとめ先のバージョン名`}
+            <div className="space-y-3">
+              <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+                <div className="min-w-0 space-y-1.5">
+                  <Label htmlFor="user-model-join-name" className="text-xs">
+                    {t`このモデルのバージョン名`}
                   </Label>
+                  <p className="truncate text-muted-foreground text-xs">
+                    {t`「${model.name}」（${formatDate(model.createdAt)} 登録）`}
+                  </p>
                   <Input
-                    id="user-model-target-name"
-                    value={targetName}
+                    id="user-model-join-name"
+                    value={joinName}
                     maxLength={MAX_VERSION_NAME_LENGTH}
-                    placeholder="v1.0"
-                    onChange={(event) => setTargetName(event.target.value)}
+                    placeholder="v2.0"
+                    onChange={(event) => setJoinName(event.target.value)}
                   />
                 </div>
-              )}
+                {!targetIsGroup && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    className="justify-self-center"
+                    aria-label={t`バージョン名を入れ替える`}
+                    title={t`バージョン名を入れ替える`}
+                    onClick={swapNames}
+                  >
+                    <ArrowLeftRightIcon className="size-4" />
+                  </Button>
+                )}
+                {!targetIsGroup && (
+                  <div className="min-w-0 space-y-1.5">
+                    <Label htmlFor="user-model-target-name" className="text-xs">
+                      {t`まとめ先のバージョン名`}
+                    </Label>
+                    <p className="truncate text-muted-foreground text-xs">
+                      {t`「${target.name}」（${formatDate(target.createdAt)} 登録）`}
+                    </p>
+                    <Input
+                      id="user-model-target-name"
+                      value={targetName}
+                      maxLength={MAX_VERSION_NAME_LENGTH}
+                      placeholder="v1.0"
+                      onChange={(event) => setTargetName(event.target.value)}
+                    />
+                  </div>
+                )}
+              </div>
+              <p className="rounded-lg bg-muted/50 px-3 py-2 text-xs leading-relaxed">
+                {targetIsGroup
+                  ? t`まとめると「${target.name}」のまとまりに「${joinName.trim() || "?"}」として入ります。`
+                  : t`まとめると: 「${model.name}」が ${joinName.trim() || "?"}、「${target.name}」が ${targetName.trim() || "?"} になります。登録日の古い方を v1 にしています。逆のときは入れ替えてください。`}
+              </p>
             </div>
           )}
           <Button

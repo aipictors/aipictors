@@ -8,14 +8,14 @@ import type {
   UploadedPart,
   UserModel,
   UserModelEditableFields,
-  UserModelPickup,
-  UserModelPickupAdmin,
-  UserModelPickupAdminEntry,
   UserModelImportPreview,
   UserModelImportStatus,
   UserModelListParams,
   UserModelListResult,
   UserModelModerationAction,
+  UserModelPickup,
+  UserModelPickupAdmin,
+  UserModelPickupAdminEntry,
   UserModelRating,
   UserModelReportReason,
   UserModelReportsResult,
@@ -68,9 +68,7 @@ type ApiEnvelope<T> = {
   data: T | null
 }
 
-const parseUserModelsResponse = async <T>(
-  response: Response,
-): Promise<T> => {
+const parseUserModelsResponse = async <T>(response: Response): Promise<T> => {
   const text = await response.text()
   const json = (() => {
     if (!text) return null
@@ -518,13 +516,14 @@ export const uploadUserModelPart = (props: {
 /**
  * 今週のピックアップモデル（無ければ null）
  */
-export const fetchUserModelPickup = async (): Promise<UserModelPickup | null> => {
-  // 誰が見ても同じなので認証を付けない（CDN のキャッシュが効く）
-  const response = await fetch("/api/user-models/pickup")
-  const data = await parseUserModelsResponse<UserModelPickup | null>(response)
-  if (!data?.model) return null
-  return { ...data, model: normalizeUserModel(data.model) }
-}
+export const fetchUserModelPickup =
+  async (): Promise<UserModelPickup | null> => {
+    // 誰が見ても同じなので認証を付けない（CDN のキャッシュが効く）
+    const response = await fetch("/api/user-models/pickup")
+    const data = await parseUserModelsResponse<UserModelPickup | null>(response)
+    if (!data?.model) return null
+    return { ...data, model: normalizeUserModel(data.model) }
+  }
 
 /**
  * ピックアップの管理（モデレーターのみ）: 直近の週と候補
@@ -533,10 +532,13 @@ export const fetchUserModelPickupAdmin = async (
   weekStart?: string | null,
 ): Promise<UserModelPickupAdmin> => {
   const query = weekStart ? `?weekStart=${encodeURIComponent(weekStart)}` : ""
-  const data = await request<UserModelPickupAdmin>(`/api/admin/user-models/pickups${query}`, {
-    method: "GET",
-    auth: "required",
-  })
+  const data = await request<UserModelPickupAdmin>(
+    `/api/admin/user-models/pickups${query}`,
+    {
+      method: "GET",
+      auth: "required",
+    },
+  )
   return {
     ...data,
     pickups: (data?.pickups ?? []).map((pickup) => ({

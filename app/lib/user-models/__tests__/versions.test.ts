@@ -8,6 +8,7 @@ import {
   pickDefaultVersionId,
   resolveSelectedVersion,
   sortVersionsNewestFirst,
+  suggestMergeVersionNames,
   suggestNextVersionName,
   usableVersions,
   versionMates,
@@ -45,7 +46,9 @@ const model = (id: string, overrides: Partial<UserModel> = {}): UserModel =>
 
 describe("modelDisplayName", () => {
   test("バージョン名を後ろに足す", () => {
-    expect(modelDisplayName({ name: "春樹", versionName: "v2" })).toBe("春樹 v2")
+    expect(modelDisplayName({ name: "春樹", versionName: "v2" })).toBe(
+      "春樹 v2",
+    )
   })
   test("単独のモデルは名前のまま", () => {
     expect(modelDisplayName({ name: "春樹", versionName: null })).toBe("春樹")
@@ -144,11 +147,41 @@ describe("まとめ先の候補", () => {
     expect(ids).toEqual(["a", "rep"])
   })
   test("同じまとまりの仲間", () => {
-    expect(versionMates(mine, model("child", { versionGroupId: "rep" })).map((m) => m.id)).toEqual(["rep"])
+    expect(
+      versionMates(mine, model("child", { versionGroupId: "rep" })).map(
+        (m) => m.id,
+      ),
+    ).toEqual(["rep"])
     expect(versionMates(mine, model("a"))).toEqual([])
   })
   test("アップロードの追加先は同じ種類の自分のモデル（代表だけ）", () => {
     const ids = versionParentCandidates(mine, "LORA", "u1").map((m) => m.id)
     expect(ids).toEqual(["self", "a", "rep"])
+  })
+})
+
+describe("suggestMergeVersionNames", () => {
+  test("単独どうしは登録が古い方を v1 にする（どちらの編集画面からまとめても同じ）", () => {
+    const older = { createdAt: 100, versionName: null }
+    const newer = { createdAt: 200, versionName: null }
+    expect(suggestMergeVersionNames(newer, older, false, [])).toEqual({
+      joinName: "v2",
+      targetName: "v1",
+    })
+    expect(suggestMergeVersionNames(older, newer, false, [])).toEqual({
+      joinName: "v1",
+      targetName: "v2",
+    })
+  })
+
+  test("まとめ先がまとまりなら次の番号", () => {
+    expect(
+      suggestMergeVersionNames(
+        { createdAt: 300 },
+        { createdAt: 100, versionName: "v1" },
+        true,
+        ["v1", "v2"],
+      ),
+    ).toEqual({ joinName: "v3", targetName: "v1" })
   })
 })
