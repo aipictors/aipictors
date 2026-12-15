@@ -1112,6 +1112,10 @@ msgstr "Không tìm thấy tác phẩm"
 msgid "現在の状態"
 msgstr "Trạng thái hiện tại"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
+msgstr "Sẽ chuyển sang {scheduledPassName} từ {scheduledChangeDateText}"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -5764,6 +5768,10 @@ msgctxt "meta"
 msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
 msgstr "Aipictors kỷ niệm 4 năm thành lập! Dữ liệu 4 năm về số bài đăng, số lần tạo, mô hình được dùng nhiều nhất cùng sự kiện kỷ niệm nhận thành tích giới hạn (21/11 - 06/12/2026)."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "それまでは今の{currentPassName}をそのままご利用いただけます。"
+msgstr "Cho đến lúc đó, bạn vẫn có thể sử dụng {currentPassName} hiện tại."
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -7697,6 +7705,10 @@ msgstr "Sao chép vào khay nhớ tạm thất bại:"
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "Khi nào, với mô hình nào và bạn đã chờ bao lâu?"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalLocalPrice} で継続されます。"
+msgstr "Không cần thanh toán vào lúc này. Gói sẽ tiếp tục với giá {renewalLocalPrice}/năm kể từ {scheduledDateText}."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "Cài đặt hồ sơ"
@@ -9621,6 +9633,10 @@ msgstr "Vòng vải có đường khâu và một ngôi sao trên đỉnh"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "詳細なし"
 msgstr "Không có chi tiết"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{nextPassName}への変更を予約しました。{effectiveDate} までは今のプランをそのままご利用いただけます。"
+msgstr "Bạn đã đặt lịch thay đổi sang {nextPassName}. Bạn vẫn có thể sử dụng gói hiện tại cho đến {effectiveDate}."
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "つくったもの"
@@ -16015,6 +16031,10 @@ msgstr "Không thể gửi tin nhắn trả lời"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
 #~ msgstr "Chọn mô hình R18 trong danh sách ở màn hình tạo ảnh, nhập nội dung muốn tạo vào ô prompt và nhấn nút tạo. Nếu dùng tính năng “Tạo với prompt này” từ các ví dụ, bạn có thể bắt đầu với nội dung prompt đã được điền sẵn."
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{currentPassName}は {scheduledDateText} まで今のままご利用いただけます。{scheduledDateText} から{nextPassName}に切り替わります。"
+msgstr "Bạn vẫn có thể sử dụng {currentPassName} như hiện tại cho đến {scheduledDateText}. Gói sẽ chuyển sang {nextPassName} từ {scheduledDateText}."
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -24110,6 +24130,10 @@ msgstr "Giảm xu miễn phí"
 msgid "前面へ"
 msgstr "Chuyển về phía trước"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "予約を取り消す"
+msgstr "Hủy đặt lịch"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "Hiển thị chú thích trước văn bản"
@@ -24976,6 +25000,10 @@ msgstr "（Mô hình này không thể dùng ControlNet, nên chỉ có thể d�
 #: app/components/image-filter-panel.tsx
 msgid "プレビュー中:"
 msgstr "Đang xem trước:"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "切り替わる日までは、このページから予約を取り消せます。"
+msgstr "Bạn có thể hủy đặt lịch từ trang này cho đến ngày thay đổi."
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを変更"
@@ -28024,6 +28052,10 @@ msgstr "Quản lý"
 msgid "支払い方法"
 msgstr "Phương thức thanh toán"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消して、{currentPassName}を続けますか？"
+msgstr "Bạn có muốn hủy đặt lịch thay đổi gói và tiếp tục với {currentPassName} không?"
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
@@ -28872,6 +28904,10 @@ msgstr "Sticker của {0}"
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "Hủy"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalLocalPrice} で継続されます。"
+msgstr "Không cần thanh toán vào lúc này. Gói sẽ tiếp tục với giá {renewalLocalPrice}/tháng kể từ {scheduledDateText}."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
@@ -33256,6 +33292,10 @@ msgstr "Thành phố tương lai neon"
 msgid "モデレーター"
 msgstr "Người điều hành"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消しました。"
+msgstr "Đã hủy đặt lịch thay đổi gói."
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "丸テーブル"
 msgstr "Bàn tròn"
@@ -35439,6 +35479,11 @@ msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績
 msgstr "Đã đạt thành tích “{highlightName}” trên Aipictors🏅 (Thành tích {unlockedCount}/{totalCount} - Lv.{level})\n"
 "#Aipictors #AipictorsThanhTich"
 
+#. placeholder {0}: scheduledChange.renewalAmountJpy
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{0}円（税込・{scheduledPassName}）"
+msgstr "{0} Yên (đã bao gồm thuế, {scheduledPassName})"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgctxt "Failed"
 msgid "解除できませんでした"
@@ -37065,6 +37110,10 @@ msgstr "Xu cho mỗi ảnh được tạo"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の準備中"
 msgstr "Đang xử lý"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "この内容で変更を予約する"
+msgstr "Đặt lịch thay đổi với các nội dung này"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "フォローをチェック"
@@ -41809,6 +41858,10 @@ msgstr "Ăn mừng bằng tác phẩm kỷ niệm"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "Không"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalAmount}円 で継続されます。"
+msgstr "Không cần thanh toán vào lúc này. Gói sẽ tiếp tục với giá {renewalAmount} Yên/tháng kể từ {scheduledDateText}."
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: okResults.length
@@ -50443,6 +50496,10 @@ msgstr "Độ dày cánh tay"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "Đang tải…"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalAmount}円 で継続されます。"
+msgstr "Không cần thanh toán vào lúc này. Gói sẽ tiếp tục với giá {renewalAmount} Yên/năm kể từ {scheduledDateText}."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱きしめる側"

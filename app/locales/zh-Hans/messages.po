@@ -1112,6 +1112,10 @@ msgstr "未找到作品"
 msgid "現在の状態"
 msgstr "当前状态"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
+msgstr "将于 {scheduledChangeDateText} 切换为 {scheduledPassName}。"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -5764,6 +5768,10 @@ msgctxt "meta"
 msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
 msgstr "Aipictors迎来了4周年！包含发布数、生成数、常用模型等4年数据的汇总，以及可获得限时成就的纪念活动（2026年11月21日〜12月6日）。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "それまでは今の{currentPassName}をそのままご利用いただけます。"
+msgstr "在此之前，你可以继续使用当前的 {currentPassName}。"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -7696,6 +7704,10 @@ msgstr "复制到剪贴板失败："
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "什么时候、使用了哪个模型、等了多久？"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalLocalPrice} で継続されます。"
+msgstr "本次无需付款。订阅将从 {scheduledDateText} 起以每年 {renewalLocalPrice} 的价格继续。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "设置个人资料"
@@ -9620,6 +9632,10 @@ msgstr "带缝线的布制光环和顶部的星星"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "詳細なし"
 msgstr "无详细信息"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{nextPassName}への変更を予約しました。{effectiveDate} までは今のプランをそのままご利用いただけます。"
+msgstr "已预约变更为 {nextPassName}。在 {effectiveDate} 之前，你可以继续使用当前方案。"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "つくったもの"
@@ -16014,6 +16030,10 @@ msgstr "回复失败"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
 #~ msgstr "在生成页面的模型列表中选择 R18 专用模型，在提示词框中输入你想制作的内容，然后点击生成按钮即可。如果通过作品示例中的“使用此提示词”进入，则可以带着提示词开始生成。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{currentPassName}は {scheduledDateText} まで今のままご利用いただけます。{scheduledDateText} から{nextPassName}に切り替わります。"
+msgstr "在 {scheduledDateText} 之前，你可以继续使用当前的 {currentPassName}。将于 {scheduledDateText} 切换为 {nextPassName}。"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -24109,6 +24129,10 @@ msgstr "免费金币减少"
 msgid "前面へ"
 msgstr "移至前面"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "予約を取り消す"
+msgstr "取消预约"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "在正文前显示说明"
@@ -24975,6 +24999,10 @@ msgstr "（该模型无法使用 ControlNet，因此只能使用视角）"
 #: app/components/image-filter-panel.tsx
 msgid "プレビュー中:"
 msgstr "预览中："
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "切り替わる日までは、このページから予約を取り消せます。"
+msgstr "在切换日期之前，你可以在本页面取消预约。"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを変更"
@@ -28023,6 +28051,10 @@ msgstr "管理"
 msgid "支払い方法"
 msgstr "付款周期"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消して、{currentPassName}を続けますか？"
+msgstr "确定要取消方案变更预约并继续使用 {currentPassName} 吗？"
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
@@ -28871,6 +28903,10 @@ msgstr "{0} 的贴纸"
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "取消"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalLocalPrice} で継続されます。"
+msgstr "本次无需付款。订阅将从 {scheduledDateText} 起以每月 {renewalLocalPrice} 的价格继续。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
@@ -33255,6 +33291,10 @@ msgstr "霓虹未来都市"
 msgid "モデレーター"
 msgstr "管理员"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消しました。"
+msgstr "已取消方案变更预约。"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "丸テーブル"
 msgstr "圆桌"
@@ -35438,6 +35478,11 @@ msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績
 msgstr "在 Aipictors 达成了“{highlightName}”成就🏅（成就 {unlockedCount}/{totalCount}、Lv.{level}）\n"
 "#Aipictors #Aipictors実績"
 
+#. placeholder {0}: scheduledChange.renewalAmountJpy
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{0}円（税込・{scheduledPassName}）"
+msgstr "{0} 日元（含税，{scheduledPassName}）"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgctxt "Failed"
 msgid "解除できませんでした"
@@ -37064,6 +37109,10 @@ msgstr "每张图片消耗的金币"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の準備中"
 msgstr "汇款准备中"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "この内容で変更を予約する"
+msgstr "按此内容预约变更"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "フォローをチェック"
@@ -41808,6 +41857,10 @@ msgstr "用纪念作品庆祝"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "否"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalAmount}円 で継続されます。"
+msgstr "本次无需付款。订阅将从 {scheduledDateText} 起以每月 {renewalAmount} 日元的价格继续。"
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: okResults.length
@@ -50442,6 +50495,10 @@ msgstr "手臂粗细"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "加载中…"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalAmount}円 で継続されます。"
+msgstr "本次无需付款。订阅将从 {scheduledDateText} 起以每年 {renewalAmount} 日元的价格继续。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱きしめる側"

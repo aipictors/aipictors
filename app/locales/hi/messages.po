@@ -1112,6 +1112,10 @@ msgstr "कृति नहीं मिली"
 msgid "現在の状態"
 msgstr "मौजूदा स्थिति"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
+msgstr "{scheduledChangeDateText} से यह {scheduledPassName} में बदल जाएगा"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -5764,6 +5768,10 @@ msgctxt "meta"
 msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
 msgstr "Aipictors के 4 साल पूरे! 4 साल का डेटा — कृतियाँ, जनरेशन, सबसे ज़्यादा इस्तेमाल किए गए मॉडल — और खास उपलब्धियों वाला सीमित समय का इवेंट (21 नवंबर – 6 दिसंबर, 2026)।"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "それまでは今の{currentPassName}をそのままご利用いただけます。"
+msgstr "तब तक आप अपने मौजूदा {currentPassName} का उपयोग जारी रख सकते हैं।"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -7696,6 +7704,10 @@ msgstr "क्लिपबोर्ड पर कॉपी करना वि�
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "कब, किस मॉडल के साथ, और आपने कितनी देर इंतज़ार किया?"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalLocalPrice} で継続されます。"
+msgstr "इस बार कोई भुगतान आवश्यक नहीं है। यह {scheduledDateText} से {renewalLocalPrice} प्रति वर्ष की दर से जारी रहेगा।"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "प्रोफ़ाइल सेट करें"
@@ -9620,6 +9632,10 @@ msgstr "शीर्ष पर सितारे के साथ सिला 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "詳細なし"
 msgstr "कोई विवरण नहीं"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{nextPassName}への変更を予約しました。{effectiveDate} までは今のプランをそのままご利用いただけます。"
+msgstr "{nextPassName} के लिए बदलाव आरक्षित कर लिया गया है। आप {effectiveDate} तक अपने मौजूदा प्लान का उपयोग जारी रख सकते हैं।"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "つくったもの"
@@ -16014,6 +16030,10 @@ msgstr "आपका जवाब भेजा नहीं जा सका"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
 #~ msgstr "जनरेशन स्क्रीन पर एक R18 मॉडल चुनें, जो आप बनाना चाहते हैं उसे प्रॉम्प्ट में लिखें और जनरेट बटन दबाएँ। किसी उदाहरण के \"इस प्रॉम्प्ट के साथ बनाएँ\" का उपयोग करके आप सीधे उस प्रॉम्प्ट के साथ शुरुआत कर सकते हैं।"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{currentPassName}は {scheduledDateText} まで今のままご利用いただけます。{scheduledDateText} から{nextPassName}に切り替わります。"
+msgstr "आप {scheduledDateText} तक {currentPassName} का उपयोग वैसे ही कर सकते हैं जैसे अभी कर रहे हैं। {scheduledDateText} से यह {nextPassName} में बदल जाएगा।"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -24108,6 +24128,10 @@ msgstr "फ़्री कॉइन कम हो गए"
 msgid "前面へ"
 msgstr "सामने लाएं"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "予約を取り消す"
+msgstr "रिज़र्वेशन रद्द करें"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "कैप्शन को टेक्स्ट से पहले दिखाएँ"
@@ -24974,6 +24998,10 @@ msgstr "(यह मॉडल ControlNet का इस्तेमाल नह�
 #: app/components/image-filter-panel.tsx
 msgid "プレビュー中:"
 msgstr "प्रीव्यू हो रहा है:"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "切り替わる日までは、このページから予約を取り消せます。"
+msgstr "बदलाव के दिन तक, आप इस पेज से रिज़र्वेशन रद्द कर सकते हैं।"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを変更"
@@ -28022,6 +28050,10 @@ msgstr "एडमिन"
 msgid "支払い方法"
 msgstr "बिलिंग अवधि"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消して、{currentPassName}を続けますか？"
+msgstr "क्या आप प्लान बदलने का रिज़र्वेशन रद्द करके {currentPassName} को जारी रखना चाहते हैं?"
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
@@ -28870,6 +28902,10 @@ msgstr "{0} के स्टिकर"
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "रद्द करें"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalLocalPrice} で継続されます。"
+msgstr "इस बार कोई भुगतान आवश्यक नहीं है। यह {scheduledDateText} से {renewalLocalPrice} प्रति माह की दर से जारी रहेगा।"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
@@ -33254,6 +33290,10 @@ msgstr "नियॉन भविष्य का शहर"
 msgid "モデレーター"
 msgstr "मॉडरेटर"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消しました。"
+msgstr "प्लान बदलने का रिज़र्वेशन रद्द कर दिया गया है।"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "丸テーブル"
 msgstr "गोल टेबल"
@@ -35437,6 +35477,11 @@ msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績
 msgstr "Aipictors पर उपलब्धि “{highlightName}” हासिल की 🏅 (उपलब्धियाँ {unlockedCount}/{totalCount} · Lv.{level})\n"
 "#Aipictors #Aipictorsउपलब्धियाँ"
 
+#. placeholder {0}: scheduledChange.renewalAmountJpy
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{0}円（税込・{scheduledPassName}）"
+msgstr "{0} येन (कर सहित, {scheduledPassName})"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgctxt "Failed"
 msgid "解除できませんでした"
@@ -37063,6 +37108,10 @@ msgstr "प्रति जनरेट इमेज कॉइन"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の準備中"
 msgstr "भुगतान की तैयारी हो रही है"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "この内容で変更を予約する"
+msgstr "इन विवरणों के साथ बदलाव रिज़र्व करें"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "フォローをチェック"
@@ -41807,6 +41856,10 @@ msgstr "अपनी कृति के साथ जश्न मनाएं"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "नहीं"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalAmount}円 で継続されます。"
+msgstr "इस बार कोई भुगतान आवश्यक नहीं है। यह {scheduledDateText} से {renewalAmount} येन प्रति माह की दर से जारी रहेगा।"
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: okResults.length
@@ -50441,6 +50494,10 @@ msgstr "बांह की मोटाई"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "लोड हो रहा है…"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalAmount}円 で継続されます。"
+msgstr "इस बार कोई भुगतान आवश्यक नहीं है। यह {scheduledDateText} से {renewalAmount} येन प्रति वर्ष की दर से जारी रहेगा।"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱きしめる側"

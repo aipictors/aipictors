@@ -1112,6 +1112,10 @@ msgstr "ไม่พบโพสต์"
 msgid "現在の状態"
 msgstr "สถานะปัจจุบัน"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
+msgstr "จะเปลี่ยนเป็น {scheduledPassName} ในวันที่ {scheduledChangeDateText}"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -5764,6 +5768,10 @@ msgctxt "meta"
 msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
 msgstr "Aipictors ครบรอบ 4 ปี! ข้อมูลตลอด 4 ปี ทั้งจำนวนการโพสต์ จำนวนการสร้าง โมเดลที่ใช้บ่อย และอีเวนต์ฉลองครบรอบรับความสำเร็จสุดพิเศษที่มีเวลาจำกัด (21 พ.ย. - 6 ธ.ค. 2026)"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "それまでは今の{currentPassName}をそのままご利用いただけます。"
+msgstr "จนกว่าจะถึงตอนนั้น คุณสามารถใช้ {currentPassName} ปัจจุบันต่อไปได้"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -7697,6 +7705,10 @@ msgstr "คัดลอกไปยังคลิปบอร์ดไม่ส
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "เมื่อไหร่ ใช้โมเดลไหน และรอนานเท่าไหร่"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalLocalPrice} で継続されます。"
+msgstr "ไม่มีการเรียกเก็บเงินในขณะนี้ จะต่ออายุรายปีในราคา {renewalLocalPrice} เริ่มตั้งแต่วันที่ {scheduledDateText}"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "ตั้งค่าโปรไฟล์"
@@ -9621,6 +9633,10 @@ msgstr "วงแหวนผ้าเย็บตะเข็บพร้อม
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "詳細なし"
 msgstr "ไม่มีรายละเอียด"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{nextPassName}への変更を予約しました。{effectiveDate} までは今のプランをそのままご利用いただけます。"
+msgstr "จองการเปลี่ยนเป็น {nextPassName} เรียบร้อยแล้ว คุณสามารถใช้แพ็กเกจปัจจุบันต่อไปได้จนถึงวันที่ {effectiveDate}"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "つくったもの"
@@ -16015,6 +16031,10 @@ msgstr "ไม่สามารถตอบกลับได้"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
 #~ msgstr "เลือกโมเดลสำหรับ R18 ในหน้าสร้างภาพ เขียนสิ่งที่คุณต้องการในพรอมต์แล้วกดปุ่มสร้าง หากเลือกจาก “ใช้พรอมต์นี้” ในหน้าตัวอย่าง พรอมต์จะถูกกรอกไว้ให้พร้อมเริ่มใช้งาน"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{currentPassName}は {scheduledDateText} まで今のままご利用いただけます。{scheduledDateText} から{nextPassName}に切り替わります。"
+msgstr "คุณสามารถใช้ {currentPassName} ต่อไปได้จนถึงวันที่ {scheduledDateText} โดยจะเปลี่ยนเป็น {nextPassName} ในวันที่ {scheduledDateText}"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -24111,6 +24131,10 @@ msgstr "เหรียญฟรีลดลง"
 msgid "前面へ"
 msgstr "ย้ายไปด้านหน้า"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "予約を取り消す"
+msgstr "ยกเลิกการจอง"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "แสดงคำบรรยายก่อนเนื้อหา"
@@ -24977,6 +25001,10 @@ msgstr "(โมเดลนี้ไม่สามารถใช้ ControlNet
 #: app/components/image-filter-panel.tsx
 msgid "プレビュー中:"
 msgstr "กำลังแสดงตัวอย่าง:"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "切り替わる日までは、このページから予約を取り消せます。"
+msgstr "คุณสามารถยกเลิกการจองได้จากหน้านี้จนกว่าจะถึงวันที่เปลี่ยนแพ็กเกจ"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを変更"
@@ -28025,6 +28053,10 @@ msgstr "จัดการ"
 msgid "支払い方法"
 msgstr "วิธีการชำระเงิน"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消して、{currentPassName}を続けますか？"
+msgstr "ต้องการยกเลิกการจองเปลี่ยนแพ็กเกจและใช้ {currentPassName} ต่อไปหรือไม่"
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
@@ -28873,6 +28905,10 @@ msgstr "สติกเกอร์ของ {0}"
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "ยกเลิก"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalLocalPrice} で継続されます。"
+msgstr "ไม่มีการเรียกเก็บเงินในขณะนี้ จะต่ออายุรายเดือนในราคา {renewalLocalPrice} เริ่มตั้งแต่วันที่ {scheduledDateText}"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
@@ -33257,6 +33293,10 @@ msgstr "เมืองแห่งอนาคตแสงนีออน"
 msgid "モデレーター"
 msgstr "ผู้ดูแล"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消しました。"
+msgstr "ยกเลิกการจองเปลี่ยนแพ็กเกจแล้ว"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "丸テーブル"
 msgstr "โต๊ะกลม"
@@ -35440,6 +35480,11 @@ msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績
 msgstr "ปลดล็อกความสำเร็จ “{highlightName}” บน Aipictors แล้ว 🏅 (ความสำเร็จ {unlockedCount}/{totalCount} · Lv.{level})\n"
 "#Aipictors #Aipictorsความสำเร็จ"
 
+#. placeholder {0}: scheduledChange.renewalAmountJpy
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{0}円（税込・{scheduledPassName}）"
+msgstr "{0} เยน (รวมภาษี・{scheduledPassName})"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgctxt "Failed"
 msgid "解除できませんでした"
@@ -37066,6 +37111,10 @@ msgstr "เหรียญต่อการสร้าง 1 รูป"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の準備中"
 msgstr "กำลังดำเนินการ"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "この内容で変更を予約する"
+msgstr "จองการเปลี่ยนด้วยรายละเอียดนี้"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "フォローをチェック"
@@ -41810,6 +41859,10 @@ msgstr "เฉลิมฉลองด้วยผลงานของคุณ
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "ไม่"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalAmount}円 で継続されます。"
+msgstr "ไม่มีการเรียกเก็บเงินในขณะนี้ จะต่ออายุรายเดือนในราคา {renewalAmount} เยน เริ่มตั้งแต่วันที่ {scheduledDateText}"
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: okResults.length
@@ -50444,6 +50497,10 @@ msgstr "ความหนาของแขน"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "กำลังโหลด…"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalAmount}円 で継続されます。"
+msgstr "ไม่มีการเรียกเก็บเงินในขณะนี้ จะต่ออายุรายปีในราคา {renewalAmount} เยน เริ่มตั้งแต่วันที่ {scheduledDateText}"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱きしめる側"

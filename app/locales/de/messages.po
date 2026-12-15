@@ -1112,6 +1112,10 @@ msgstr "Werk nicht gefunden"
 msgid "現在の状態"
 msgstr "Aktueller Status"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
+msgstr "Der Wechsel zu {scheduledPassName} erfolgt am {scheduledChangeDateText}."
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -5764,6 +5768,10 @@ msgctxt "meta"
 msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
 msgstr "Aipictors wird 4! Vier Jahre Daten – Werke, Generierungen, meistgenutzte Modelle – und ein zeitlich begrenztes Event mit exklusiven Erfolgen (21. Nov. – 6. Dez. 2026)."
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "それまでは今の{currentPassName}をそのままご利用いただけます。"
+msgstr "Bis dahin kannst du deinen aktuellen {currentPassName} weiter nutzen."
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -7696,6 +7704,10 @@ msgstr "Kopieren in die Zwischenablage fehlgeschlagen:"
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "Wann, mit welchem Modell und wie lange hast du gewartet?"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalLocalPrice} で継続されます。"
+msgstr "Es erfolgt aktuell keine Zahlung. Die Verlängerung erfolgt ab dem {scheduledDateText} für {renewalLocalPrice} pro Jahr."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "Profil einrichten"
@@ -9620,6 +9632,10 @@ msgstr "Genähter Stoffring mit einem Stern obendrauf"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "詳細なし"
 msgstr "Keine Details"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{nextPassName}への変更を予約しました。{effectiveDate} までは今のプランをそのままご利用いただけます。"
+msgstr "Der Wechsel zu {nextPassName} wurde vorgemerkt. Du kannst deinen aktuellen Tarif bis zum {effectiveDate} weiter nutzen."
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "つくったもの"
@@ -16014,6 +16030,10 @@ msgstr "Deine Antwort konnte nicht gesendet werden"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
 #~ msgstr "Wähle in der Generierungsansicht ein R18-Modell aus, gib deinen Wunsch in den Prompt ein und drücke auf „Generieren“. Wenn du bei einem Beispiel auf „Mit diesem Prompt erstellen“ klickst, wird der Prompt übernommen."
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{currentPassName}は {scheduledDateText} まで今のままご利用いただけます。{scheduledDateText} から{nextPassName}に切り替わります。"
+msgstr "Du kannst deinen {currentPassName} bis zum {scheduledDateText} wie gewohnt nutzen. Am {scheduledDateText} erfolgt der Wechsel zu {nextPassName}."
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -24109,6 +24129,10 @@ msgstr "Gratis-Münzen reduziert"
 msgid "前面へ"
 msgstr "In den Vordergrund"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "予約を取り消す"
+msgstr "Reservierung stornieren"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "Bildunterschrift vor dem Text anzeigen"
@@ -24975,6 +24999,10 @@ msgstr "(Dieses Modell unterstützt ControlNet nicht, daher kannst du nur den Wi
 #: app/components/image-filter-panel.tsx
 msgid "プレビュー中:"
 msgstr "Vorschau:"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "切り替わる日までは、このページから予約を取り消せます。"
+msgstr "Bis zum Wechseldatum kannst du die Reservierung auf dieser Seite stornieren."
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを変更"
@@ -28023,6 +28051,10 @@ msgstr "Admin"
 msgid "支払い方法"
 msgstr "Abrechnungszeitraum"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消して、{currentPassName}を続けますか？"
+msgstr "Möchtest du die Planänderung wirklich stornieren und {currentPassName} weiter nutzen?"
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
@@ -28871,6 +28903,10 @@ msgstr "Sticker von {0}"
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "Abbrechen"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalLocalPrice} で継続されます。"
+msgstr "Es erfolgt aktuell keine Zahlung. Die Verlängerung erfolgt ab dem {scheduledDateText} für {renewalLocalPrice} pro Monat."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
@@ -33255,6 +33291,10 @@ msgstr "Neon-Zukunftsstadt"
 msgid "モデレーター"
 msgstr "Moderator"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消しました。"
+msgstr "Die Reservierung für die Planänderung wurde storniert."
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "丸テーブル"
 msgstr "Runder Tisch"
@@ -35438,6 +35478,11 @@ msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績
 msgstr "Ich habe den Erfolg „{highlightName}“ bei Aipictors erreicht 🏅 (Erfolge {unlockedCount}/{totalCount} · Lv.{level})\n"
 "#Aipictors #AipictorsErfolge"
 
+#. placeholder {0}: scheduledChange.renewalAmountJpy
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{0}円（税込・{scheduledPassName}）"
+msgstr "{0} JPY (inkl. MwSt., {scheduledPassName})"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgctxt "Failed"
 msgid "解除できませんでした"
@@ -37064,6 +37109,10 @@ msgstr "Münzen pro generiertem Bild"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の準備中"
 msgstr "Auszahlung wird vorbereitet"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "この内容で変更を予約する"
+msgstr "Änderung mit diesen Details reservieren"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "フォローをチェック"
@@ -41808,6 +41857,10 @@ msgstr "Feiere mit deinem Werk"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "Nein"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalAmount}円 で継続されます。"
+msgstr "Es erfolgt aktuell keine Zahlung. Die Verlängerung erfolgt ab dem {scheduledDateText} für {renewalAmount} JPY pro Monat."
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: okResults.length
@@ -50442,6 +50495,10 @@ msgstr "Armdicke"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "Wird geladen…"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalAmount}円 で継続されます。"
+msgstr "Es erfolgt aktuell keine Zahlung. Die Verlängerung erfolgt ab dem {scheduledDateText} für {renewalAmount} JPY pro Jahr."
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱きしめる側"

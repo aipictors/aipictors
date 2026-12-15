@@ -1112,6 +1112,10 @@ msgstr "找不到作品"
 msgid "現在の状態"
 msgstr "目前狀態"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
+msgstr "將於 {scheduledChangeDateText} 切換至 {scheduledPassName}"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -5764,6 +5768,10 @@ msgctxt "meta"
 msgid "Aipictorsは4周年を迎えました。投稿数・生成数・よく使われたモデルなど4年分のデータと、期間限定の実績がもらえる記念イベント（2026年11月21日〜12月6日）。"
 msgstr "Aipictors 迎來 4 週年。回顧發布數、生成數、最常使用的模型等 4 年份的數據，並可獲得期間限定成就的紀念活動（2026 年 11 月 21 日～12 月 6 日）。"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "それまでは今の{currentPassName}をそのままご利用いただけます。"
+msgstr "在那之前，您可以繼續使用目前的 {currentPassName}。"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/utils/leave-survey.ts
 msgid "アニメ・イラスト調"
@@ -7696,6 +7704,10 @@ msgstr "複製到剪貼簿失敗："
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "何時、使用哪個模型、等了多久？"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalLocalPrice} で継続されます。"
+msgstr "本次無需付款。將於 {scheduledDateText} 起以每年 {renewalLocalPrice} 續訂。"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロフィールを設定"
 msgstr "設定個人檔案"
@@ -9620,6 +9632,10 @@ msgstr "帶有縫線的布光環，頂端有一顆星"
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "詳細なし"
 msgstr "無詳細資訊"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{nextPassName}への変更を予約しました。{effectiveDate} までは今のプランをそのままご利用いただけます。"
+msgstr "已預約變更為 {nextPassName}。在 {effectiveDate} 之前，您可以繼續使用目前的方案。"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "つくったもの"
@@ -16014,6 +16030,10 @@ msgstr "無法送出回覆"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
 #~ msgstr "在生成畫面的模型列表中選擇 R18 專用模型，並在提示詞中輸入想製作的內容後按下生成按鈕。若從範例的「使用此提示詞」開始，則可以在已填入提示詞的狀態下開始生成。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{currentPassName}は {scheduledDateText} まで今のままご利用いただけます。{scheduledDateText} から{nextPassName}に切り替わります。"
+msgstr "{currentPassName} 可使用至 {scheduledDateText}。將於 {scheduledDateText} 切換至 {nextPassName}。"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "おどる"
@@ -24109,6 +24129,10 @@ msgstr "免費金幣減少"
 msgid "前面へ"
 msgstr "移至最上層"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "予約を取り消す"
+msgstr "取消預約"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "キャプションを本文の前に表示する"
 msgstr "在內文前顯示說明"
@@ -24975,6 +24999,10 @@ msgstr "（此模型無法使用 ControlNet，僅能使用角度）"
 #: app/components/image-filter-panel.tsx
 msgid "プレビュー中:"
 msgstr "預覽中:"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "切り替わる日までは、このページから予約を取り消せます。"
+msgstr "在切換日期之前，您可以從此頁面取消預約。"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダーを変更"
@@ -28023,6 +28051,10 @@ msgstr "管理"
 msgid "支払い方法"
 msgstr "計費週期"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消して、{currentPassName}を続けますか？"
+msgstr "確定要取消方案變更預約，並繼續使用 {currentPassName} 嗎？"
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/route.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
@@ -28871,6 +28903,10 @@ msgstr "{0} 的貼圖"
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "取消"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalLocalPrice} で継続されます。"
+msgstr "本次無需付款。將於 {scheduledDateText} 起以每月 {renewalLocalPrice} 續訂。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
@@ -33255,6 +33291,10 @@ msgstr "霓虹未來都市"
 msgid "モデレーター"
 msgstr "管理員"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プラン変更の予約を取り消しました。"
+msgstr "已取消方案變更預約。"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "丸テーブル"
 msgstr "圓桌"
@@ -35438,6 +35478,11 @@ msgid "Aipictorsで実績「{highlightName}」を達成しました🏅（実績
 msgstr "在 Aipictors 達成了「{highlightName}」成就🏅（成就 {unlockedCount}/{totalCount}／Lv.{level}）\n"
 "#Aipictors #Aipictors実績"
 
+#. placeholder {0}: scheduledChange.renewalAmountJpy
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "{0}円（税込・{scheduledPassName}）"
+msgstr "{0} 日圓（含稅、{scheduledPassName}）"
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-list.tsx
 msgctxt "Failed"
 msgid "解除できませんでした"
@@ -37064,6 +37109,10 @@ msgstr "每張生成圖片所需金幣"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の準備中"
 msgstr "匯款準備中"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "この内容で変更を予約する"
+msgstr "預約此變更內容"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "フォローをチェック"
@@ -41808,6 +41857,10 @@ msgstr "用紀念作品一起慶祝"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "いいえ"
 msgstr "否"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から月額 {renewalAmount}円 で継続されます。"
+msgstr "本次無需付款。將於 {scheduledDateText} 起以每月 {renewalAmount} 日圓續訂。"
 
 #. placeholder {0}: selected.length
 #. placeholder {1}: okResults.length
@@ -50442,6 +50495,10 @@ msgstr "手臂粗細"
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "よみこみ中…"
 msgstr "載入中…"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "今回のお支払いはありません。{scheduledDateText} から年額 {renewalAmount}円 で継続されます。"
+msgstr "本次無需付款。將於 {scheduledDateText} 起以每年 {renewalAmount} 日圓續訂。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "抱きしめる側"
