@@ -612,7 +612,7 @@ msgstr "Recurso"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中: {pickupModelName}"
-msgstr ""
+msgstr "Em uso como LoRA: {pickupModelName}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
@@ -16329,7 +16329,7 @@ msgstr "Concessão diária do plano {0}"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中"
-msgstr ""
+msgstr "Em uso como LoRA"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "対象年齢: {ratingsText}"

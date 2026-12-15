@@ -612,7 +612,7 @@ msgstr "项目"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中: {pickupModelName}"
-msgstr ""
+msgstr "LoRA 使用中: {pickupModelName}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
@@ -16329,7 +16329,7 @@ msgstr "{0}方案每日发放"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中"
-msgstr ""
+msgstr "LoRA 使用中"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "対象年齢: {ratingsText}"

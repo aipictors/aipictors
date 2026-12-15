@@ -612,7 +612,7 @@ msgstr "Funktion"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中: {pickupModelName}"
-msgstr ""
+msgstr "Wird als LoRA verwendet: {pickupModelName}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
@@ -16329,7 +16329,7 @@ msgstr "Tägliche Gutschrift für Tarif {0}"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中"
-msgstr ""
+msgstr "Wird als LoRA verwendet"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-event.tsx
 msgid "対象年齢: {ratingsText}"
