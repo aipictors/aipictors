@@ -240,13 +240,16 @@ export function ReviewPage() {
                   key={index}
                   className="flex h-full flex-1 flex-col items-center justify-end gap-1"
                 >
-                  <span className="text-[10px] tabular-nums">{count}</span>
-                  <div
-                    className="w-full rounded-t bg-gradient-to-t from-pink-500 to-fuchsia-400"
-                    style={{
-                      height: `${Math.max(2, (count / maxMonthly) * 100)}%`,
-                    }}
-                  />
+                  {/* 高さの % はバーの枠だけを基準にする（列全体だと数字と月の分が足りず、多い月のバーが同じ高さに縮む） */}
+                  <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-end gap-1">
+                    <span className="text-[10px] tabular-nums">{count}</span>
+                    <div
+                      className="w-full shrink-0 rounded-t bg-gradient-to-t from-pink-500 to-fuchsia-400"
+                      style={{
+                        height: `${Math.max(2, (count / maxMonthly) * 80)}%`,
+                      }}
+                    />
+                  </div>
                   <span className="text-[10px] text-muted-foreground">
                     {index + 1}
                   </span>
