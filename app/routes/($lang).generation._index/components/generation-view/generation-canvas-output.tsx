@@ -50,6 +50,12 @@ export function GenerationCanvasOutput(props: Props) {
     updateViewTaskRef.current = context.updateViewTask
   }, [context.updateViewTask])
 
+  // 結果が届いたときに「今いちばん新しい画像を見ていたか」を比べるために、最新の id と表示中の id を控える
+  const newestIdRef = useRef<string | null>(null)
+  newestIdRef.current = results[0]?.id ?? null
+  const viewTaskIdRef = useRef<string | null>(null)
+  viewTaskIdRef.current = context.config.viewTaskId ?? null
+
   useEffect(() => {
     if (context.config.viewTaskId || !results[0]?.id) return
     updateViewTaskRef.current(results[0].id, resultIds)
@@ -57,7 +63,13 @@ export function GenerationCanvasOutput(props: Props) {
 
   useEffect(() => {
     const onResultArrived = async () => {
+      // 履歴から選んだ前の画像を見ているときは切り替えない。生成を続けて押すと、見ていた画像が
+      // 次の画像に置き換わって消えたように見えていた（最新を見ていたときだけ最新を追う）
+      const viewing = viewTaskIdRef.current
+      const isFollowingNewest =
+        viewing === null || viewing === newestIdRef.current
       const refreshed = await refetch()
+      if (!isFollowingNewest) return
       const newestResults = (
         refreshed.data?.viewer?.imageGenerationResults ?? []
       ).filter((result) => result.id && result.imageUrl)

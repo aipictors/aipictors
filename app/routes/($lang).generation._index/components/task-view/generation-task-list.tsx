@@ -27,6 +27,7 @@ import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/u
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
+import { useFinishingGenerationTasks } from "~/routes/($lang).generation._index/hooks/use-finishing-generation-tasks"
 import { usePendingGenerationRequests } from "~/routes/($lang).generation._index/hooks/use-pending-generation-requests"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import type { TaskContentPositionType } from "~/routes/($lang).generation._index/types/task-content-position-type"
@@ -87,6 +88,13 @@ export function GenerationTaskList(props: Props) {
         (task.status === "PENDING" || task.status === "IN_PROGRESS")
       )
     }).length,
+  )
+
+  // 生成が終わって生成中の一覧から抜けたが、できあがりの一覧にまだ届いていないもの（そのまま出し続ける）
+  const finishingTasks = useFinishingGenerationTasks(
+    tasks,
+    props.results.flatMap((result) => (result.nanoid ? [result.nanoid] : [])),
+    props.onRefresh,
   )
 
   const pendingCards =
@@ -262,7 +270,19 @@ export function GenerationTaskList(props: Props) {
     )
   }
 
-  const combinedTasks = [...componentTasks, ...activeResults]
+  const combinedTasks = [
+    ...componentTasks,
+    ...(props.currentPage === 0
+      ? finishingTasks.filter(
+          (task) =>
+            task.nanoid &&
+            !props.hidedTaskIds.includes(task.nanoid) &&
+            !activeResults.some((result) => result.nanoid === task.nanoid) &&
+            !componentTasks.some((current) => current.nanoid === task.nanoid),
+        )
+      : []),
+    ...activeResults,
+  ]
 
   // 左右の作品へ遷移するときに使用するnanoidのリスト
   const taskIdList = combinedTasks

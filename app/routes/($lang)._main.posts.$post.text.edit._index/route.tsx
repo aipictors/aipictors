@@ -37,6 +37,7 @@ import { sha256 } from "~/utils/sha256"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 import { uploadTextFile } from "~/utils/upload-text-file"
 import { fetchMarkdownText } from "~/utils/fetch-markdown-text"
+import { Button } from "~/components/ui/button"
 import { toUpdateFanzaUrl } from "~/routes/($lang)._main.new.image/utils/fanza-url-input"
 
 export async function loader(props: LoaderFunctionArgs) {
@@ -72,16 +73,31 @@ export default function EditText() {
 
   const [markdownContent, setMarkdownContent] = useState<string>("")
 
+  /**
+   * 保存してある本文を読めたか。読めないまま更新すると本文が空（や途中まで）で上書きされるので、
+   * 読めるまで「更新する」を押せなくする
+   */
+  const [markdownLoadState, setMarkdownLoadState] = useState<
+    "loading" | "loaded" | "error"
+  >("loading")
+
   useEffect(() => {
     // マークダウンファイルの URL からマークダウンを取得する
     if (work?.mdUrl) {
+      setMarkdownLoadState("loading")
       fetchMarkdownText(work.mdUrl)
         .then((text) => {
           setMarkdownContent(text)
+          setMarkdownLoadState("loaded")
         })
-        .catch((err) => console.error("Error fetching markdown file:", err))
+        .catch((err) => {
+          console.error("Error fetching markdown file:", err)
+          setMarkdownLoadState("error")
+        })
+    } else if (work) {
+      setMarkdownLoadState("loaded")
     }
-  }, [work?.mdUrl])
+  }, [work?.mdUrl, work !== null])
 
   useEffect(() => {
     // 本文は作品の読み込み（INITIALIZE）より後に届くことが多い。
@@ -634,6 +650,23 @@ export default function EditText() {
             isTemporaryPrivate={work.adminAccessType === "TEMPORARY_PRIVATE"}
           />
         )}
+        {markdownLoadState === "error" && (
+          <div
+            role="alert"
+            className="flex flex-wrap items-center gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm"
+          >
+            <p className="min-w-0 flex-1">
+              {t`保存してある本文を読み込めませんでした。通信が途中で切れた可能性があります。本文が消えないよう、読み込めるまで更新はできません。`}
+            </p>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={() => window.location.reload()}
+            >
+              {t`もう一度読み込む`}
+            </Button>
+          </div>
+        )}
         <PostTextFormInput
           afterBody={<EditTextFormUploader state={state} dispatch={dispatch} />}
           imageInformation={state.pngInfo}
@@ -668,7 +701,11 @@ export default function EditText() {
           ]}
           isNotLoggedIn={authContext.isNotLoggedIn}
           isLoading={authContext.isLoading}
-          isDisabled={disabledSubmit || state.progress !== 0}
+          isDisabled={
+            disabledSubmit ||
+            state.progress !== 0 ||
+            markdownLoadState !== "loaded"
+          }
           onSubmit={onPost}
           submitLabel={t`更新する`}
           onPreview={() => setIsPreviewOpen(true)}
