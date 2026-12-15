@@ -371,7 +371,7 @@ msgstr "पोज़ संदर्भ लाइब्रेरी ({count} प
 
 #: app/components/login-dialog-content.tsx
 msgid "前回と同じ方法（「前回」の印）でログインしてください"
-msgstr ""
+msgstr "पिछली बार इस्तेमाल की गई विधि (\"Last used\" चिन्हित) से लॉग इन करें"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
@@ -711,7 +711,7 @@ msgstr "समाप्ति रिमाइंडर (वैकल्पिक
 
 #: app/components/login-dialog-content.tsx
 msgid "GoogleやXなどで作ったアカウントにはパスワードがありません。"
-msgstr ""
+msgstr "Google या X आदि के माध्यम से बनाए गए अकाउंट का कोई पासवर्ड नहीं होता है।"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -6978,7 +6978,7 @@ msgstr "बुनियादी बातें"
 
 #: app/components/password-login-form.tsx
 msgid "ユーザーID または 登録メールアドレス"
-msgstr ""
+msgstr "यूज़र ID या रजिस्टर की गई ईमेल आईडी"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -7181,7 +7181,7 @@ msgstr "आज की थीम में हिस्सा लें"
 
 #: app/components/login-dialog-content.tsx
 msgid "前のアカウントに入れない・作品が見当たらない"
-msgstr ""
+msgstr "क्या आप अपने पुराने अकाउंट में नहीं पहुँच पा रहे हैं या अपनी कृतियाँ नहीं मिल रही हैं?"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
@@ -7378,7 +7378,7 @@ msgstr "रोज़ 10"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていましたか？"
-msgstr ""
+msgstr "क्या आप पहले भी Aipictors का उपयोग कर चुके हैं?"
 
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
@@ -10085,7 +10085,7 @@ msgstr "अकाउंट हटाने से पहले, क्या आ
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
-msgstr ""
+msgstr "यह स्क्रीन तब दिखाई देती है जब एक नया अकाउंट बनाया जाता है। पहले से अलग विधि (Google, X, LINE, ईमेल) का उपयोग करके लॉग इन करने पर बिना आपकी कृतियों वाला एक अलग अकाउंट बन जाता है। यदि आपके पास पहले से अकाउंट है, तो कृपया उस पर वापस जाएँ।"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "生成に使用"
@@ -13676,7 +13676,7 @@ msgstr "घोषणा का टेक्स्ट कॉपी करें"
 
 #: app/components/password-login-form.tsx
 msgid "ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。"
-msgstr ""
+msgstr "यूज़र ID आपके प्रोफ़ाइल URL (aipictors.com/users/〇〇) में 〇〇 वाला हिस्सा है। यह आपका डिस्प्ले नाम नहीं है।"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
@@ -19253,7 +19253,7 @@ msgstr "टेक्स्ट और लोगो"
 
 #: app/components/login-dialog-content.tsx
 msgid "前に使ったことがある方は、前と同じ方法でログインしてください"
-msgstr ""
+msgstr "यदि आपने पहले Aipictors का उपयोग किया है, तो कृपया उसी विधि से लॉग इन करें जैसे आप पहले करते थे"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -33311,7 +33311,7 @@ msgstr "R18 के लिए कई मॉडल"
 
 #: app/components/login-dialog-content.tsx
 msgid "作品のURLから元のアカウントを探して、本人確認をして戻れます"
-msgstr ""
+msgstr "अपनी कृति के URL से अपना ओरिजिनल अकाउंट ढूँढें और वेरिफिकेशन के बाद उस पर वापस जाएँ"
 
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
@@ -48686,7 +48686,7 @@ msgstr "यदि आपने गलती से किसी अलग लॉ
 
 #: app/components/login-dialog-content.tsx
 msgid "違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。"
-msgstr ""
+msgstr "अलग विधि चुनने पर एक नया अकाउंट बन जाएगा। यदि आप नए यूज़र हैं, तो आप किसी भी विधि से साइन अप कर सकते हैं।"
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"

@@ -371,7 +371,7 @@ msgstr "คลังท่าทาง ({count} ท่า)"
 
 #: app/components/login-dialog-content.tsx
 msgid "前回と同じ方法（「前回」の印）でログインしてください"
-msgstr ""
+msgstr "เข้าสู่ระบบด้วยวิธีเดิมที่คุณเคยใช้ (มีเครื่องหมาย “ใช้ล่าสุด”)"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
@@ -711,7 +711,7 @@ msgstr "การแจ้งเตือนก่อนหมดอายุ (�
 
 #: app/components/login-dialog-content.tsx
 msgid "GoogleやXなどで作ったアカウントにはパスワードがありません。"
-msgstr ""
+msgstr "บัญชีที่สร้างด้วย Google, X ฯลฯ จะไม่มีรหัสผ่าน"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -6979,7 +6979,7 @@ msgstr "พื้นฐาน"
 
 #: app/components/password-login-form.tsx
 msgid "ユーザーID または 登録メールアドレス"
-msgstr ""
+msgstr "ไอดีผู้ใช้ หรือ อีเมลที่ลงทะเบียนไว้"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -7182,7 +7182,7 @@ msgstr "เข้าร่วมหัวข้อวันนี้"
 
 #: app/components/login-dialog-content.tsx
 msgid "前のアカウントに入れない・作品が見当たらない"
-msgstr ""
+msgstr "เข้าบัญชีเดิมไม่ได้หรือหาผลงานไม่เจอ"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
@@ -7379,7 +7379,7 @@ msgstr "10 รูปต่อวัน"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていましたか？"
-msgstr ""
+msgstr "คุณเคยใช้ Aipictors มาก่อนไหม"
 
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
@@ -10086,7 +10086,7 @@ msgstr "ก่อนที่คุณจะลบบัญชี ช่วย�
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
-msgstr ""
+msgstr "หน้าจอนี้จะปรากฏเมื่อคุณสร้างบัญชีใหม่ หากเข้าสู่ระบบด้วยวิธีอื่นที่ไม่ใช่วิธีเดิม (Google, X, LINE, อีเมล) ระบบจะสร้างบัญชีใหม่ที่ไม่มีผลงานของคุณ หากคุณมีบัญชีอยู่แล้ว โปรดกลับไปเข้าสู่ระบบด้วยวิธีเดิม"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "生成に使用"
@@ -13677,7 +13677,7 @@ msgstr "คัดลอกข้อความประกาศ"
 
 #: app/components/password-login-form.tsx
 msgid "ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。"
-msgstr ""
+msgstr "ไอดีผู้ใช้คือส่วนท้ายของ URL หน้าโปรไฟล์ของคุณ (aipictors.com/users/〇〇) ไม่ใช่ชื่อที่ใช้แสดงบนหน้าเว็บ"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
@@ -19255,7 +19255,7 @@ msgstr "ตัวอักษร・โลโก้"
 
 #: app/components/login-dialog-content.tsx
 msgid "前に使ったことがある方は、前と同じ方法でログインしてください"
-msgstr ""
+msgstr "หากเคยใช้งาน Aipictors มาก่อน โปรดเข้าสู่ระบบด้วยวิธีเดิม"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -33314,7 +33314,7 @@ msgstr "โมเดลสำหรับ R18 มากมาย"
 
 #: app/components/login-dialog-content.tsx
 msgid "作品のURLから元のアカウントを探して、本人確認をして戻れます"
-msgstr ""
+msgstr "สามารถค้นหาบัญชีเดิมจาก URL ผลงานและยืนยันตัวตนเพื่อกลับไปใช้งานได้"
 
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
@@ -48689,7 +48689,7 @@ msgstr "หากคุณเผลอสร้างบัญชีใหม่
 
 #: app/components/login-dialog-content.tsx
 msgid "違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。"
-msgstr ""
+msgstr "การเลือกวิธีเข้าสู่ระบบใหม่จะทำให้เกิดบัญชีใหม่ หากเพิ่งเคยใช้งานครั้งแรก สามารถเลือกวิธีใดก็ได้เพื่อลงทะเบียน"
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"

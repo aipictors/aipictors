@@ -371,7 +371,7 @@ msgstr "姿势参考库（{count} 种）"
 
 #: app/components/login-dialog-content.tsx
 msgid "前回と同じ方法（「前回」の印）でログインしてください"
-msgstr ""
+msgstr "请使用与上次相同的方法（标有“上次使用”的选项）登录"
 
 #: app/routes/($lang)._main._index/components/home-discovery-links.tsx
 msgid "新規クリエイター"
@@ -711,7 +711,7 @@ msgstr "到期前提醒（可选）"
 
 #: app/components/login-dialog-content.tsx
 msgid "GoogleやXなどで作ったアカウントにはパスワードがありません。"
-msgstr ""
+msgstr "通过 Google、X 等平台创建的账号没有设置密码。"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -6978,7 +6978,7 @@ msgstr "基础"
 
 #: app/components/password-login-form.tsx
 msgid "ユーザーID または 登録メールアドレス"
-msgstr ""
+msgstr "用户 ID 或注册邮箱地址"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
@@ -7181,7 +7181,7 @@ msgstr "参加今日主题"
 
 #: app/components/login-dialog-content.tsx
 msgid "前のアカウントに入れない・作品が見当たらない"
-msgstr ""
+msgstr "无法登录旧账号或找不到作品？"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-game-section.tsx
 msgid "今週の記録が、走れた地点に看板で立つ"
@@ -7378,7 +7378,7 @@ msgstr "每天 10 张"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "前にAipictorsを使っていましたか？"
-msgstr ""
+msgstr "你以前使用过 Aipictors 吗？"
 
 #: app/routes/($lang).events.blendai/route.tsx
 msgid "デルタもんと創作活動を通じて、AI創作の楽しさのきっかけにしてみませんか？"
@@ -10085,7 +10085,7 @@ msgstr "注销账号前，请告诉我们原因"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
-msgstr ""
+msgstr "此界面显示的是新创建的账号。如果使用的登录方式与以往不同（Google、X、LINE、邮箱），会生成一个没有作品的新账号。如果你已有账号，请切回原账号。"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "生成に使用"
@@ -13676,7 +13676,7 @@ msgstr "复制公告文本"
 
 #: app/components/password-login-form.tsx
 msgid "ユーザーIDは、自分のページのURL（aipictors.com/users/〇〇）の〇〇です。表示名ではありません。"
-msgstr ""
+msgstr "用户 ID 是个人主页 URL（aipictors.com/users/〇〇）中“〇〇”的部分，并非显示名称。"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "法的問題に関わる行為"
@@ -19253,7 +19253,7 @@ msgstr "文字、Logo"
 
 #: app/components/login-dialog-content.tsx
 msgid "前に使ったことがある方は、前と同じ方法でログインしてください"
-msgstr ""
+msgstr "若你以前使用过，请使用与此前相同的方法登录"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の四隅がすべて写るようにし、指で隠さないでください"
@@ -33312,7 +33312,7 @@ msgstr "海量 R18 专用模型"
 
 #: app/components/login-dialog-content.tsx
 msgid "作品のURLから元のアカウントを探して、本人確認をして戻れます"
-msgstr ""
+msgstr "可以从作品 URL 中寻找原账号，并完成身份验证以找回"
 
 #: app/routes/($lang).items/route.tsx
 msgctxt "meta"
@@ -48687,7 +48687,7 @@ msgstr "如果因使用不同的登录方式创建了新账号，可以通过身
 
 #: app/components/login-dialog-content.tsx
 msgid "違う方法を選ぶと、別の新しいアカウントが作られます。はじめての方は、どの方法からでもそのまま登録できます。"
-msgstr ""
+msgstr "若选择不同的方法，将会创建一个新的账号。若是初次使用，可通过任意方式直接注册。"
 
 #: app/routes/($lang)._main.fan-works-policy/route.tsx
 msgid "二次創作の投稿や、推し・クリエイター報酬との関係について、運営の立場をまとめています。"
