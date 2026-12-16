@@ -1,13 +1,25 @@
-import { beforeAll, describe, expect, test } from "bun:test"
+import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { fetchImageBlob } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { getDownloadFetchUrls } from "~/routes/($lang).generation._index/utils/get-download-proxy-url"
 
-beforeAll(() => {
-  ;(globalThis as { window?: unknown }).window = {
+// window を置いたままにすると、後に走る React の描画のテストがブラウザだと思って落ちるので、各テストの間だけ置く
+const globals = globalThis as { window?: unknown }
+const previousWindow = globals.window
+
+beforeEach(() => {
+  globals.window = {
     location: {
       href: "https://www.aipictors.com/generation",
       origin: "https://www.aipictors.com",
     },
+  }
+})
+
+afterEach(() => {
+  if (previousWindow === undefined) {
+    delete globals.window
+  } else {
+    globals.window = previousWindow
   }
 })
 
