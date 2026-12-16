@@ -2446,6 +2446,10 @@ msgstr "Submit your works by tagging them with '!Wakiaiai Halloween Event' on Ai
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "Buy avatar frames or pull the frame gacha"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
 msgstr "Previous frame"
@@ -8236,6 +8240,7 @@ msgstr "Preferred delivery (after acceptance)"
 msgid "生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。"
 msgstr "Please enter the illustration you want to generate in words."
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "キャンセルしました"
@@ -13906,6 +13911,7 @@ msgstr "Top questions"
 msgid "順番待ちが長い"
 msgstr "Long queue before starting"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "まもなく開始"
 msgstr "Starting soon"
@@ -16591,6 +16597,7 @@ msgctxt "meta"
 msgid "フォロー中"
 msgstr "Followings"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "生成中 {percent}%"
 msgstr "Generating {percent}%"
@@ -17597,6 +17604,7 @@ msgstr "Also display R-18G works"
 
 #. placeholder {0}: progress.queuePosition
 #. placeholder {0}: props.imageGenerationWaitCount
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "順番待ち（あと{0}件）"
@@ -20829,7 +20837,6 @@ msgstr "Sunset slope"
 msgid "納期"
 msgstr "Due"
 
-#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成中…"
 msgstr "Generating..."
@@ -29252,6 +29259,7 @@ msgstr "Stickers by {0}"
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
@@ -31824,6 +31832,10 @@ msgstr "2.5D adult AI illustrations for people aged 18 and over. Find new and po
 msgid "他の人が作ったモデル"
 msgstr "A model made by someone else"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "ふつうは30秒ほどでできます"
+msgstr ""
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
 msgstr "You can bulk download selected items."
@@ -32767,6 +32779,7 @@ msgstr "R18 daily themes and AI art for {date}"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "準備中…"
 msgstr "Getting ready…"
@@ -39557,6 +39570,10 @@ msgstr "Line art (will be colored)"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scheduler.tsx
 msgid "Schedule type（ノイズの減らし方）"
 msgstr "Schedule type"
+
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "生成をキャンセルしました"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -46851,6 +46868,10 @@ msgstr "Email sent"
 msgid "タスクをキャンセルしました"
 msgstr "Task canceled"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "混み合っています（{elapsed}秒経過）"
+msgstr ""
+
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替え"
@@ -49328,6 +49349,7 @@ msgstr "Free users: up to 60 total seconds/day. Subscribers: up to 180 total sec
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "仕上げ中…"
@@ -49336,6 +49358,10 @@ msgstr "Finishing up…"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推した"
 msgstr "Given this week"
+
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "生成中 {percent}%・あと約{remaining}秒"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

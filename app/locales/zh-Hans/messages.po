@@ -2439,6 +2439,10 @@ msgstr "参与方式为在Aipictors发布作品并添加“!和気あいAIハロ
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "购买头像框，或抽限定头像框扭蛋"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
 msgstr "上一帧"
@@ -8229,6 +8233,7 @@ msgstr "期望交稿期（接单后）"
 msgid "生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。"
 msgstr "请用文字输入想要生成的插图。AI将根据文章自动生成提示词。"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "キャンセルしました"
@@ -13899,6 +13904,7 @@ msgstr "热门问题"
 msgid "順番待ちが長い"
 msgstr "排队等待时间长"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "まもなく開始"
 msgstr "即将开始"
@@ -16584,6 +16590,7 @@ msgctxt "meta"
 msgid "フォロー中"
 msgstr "关注中"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "生成中 {percent}%"
 msgstr "生成中 {percent}%"
@@ -17590,6 +17597,7 @@ msgstr "同时显示R-18G作品"
 
 #. placeholder {0}: progress.queuePosition
 #. placeholder {0}: props.imageGenerationWaitCount
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "順番待ち（あと{0}件）"
@@ -20822,7 +20830,6 @@ msgstr "夕阳下的坡道"
 msgid "納期"
 msgstr "交稿期限"
 
-#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成中…"
 msgstr "生成中…"
@@ -29245,6 +29252,7 @@ msgstr "{0} 的贴纸"
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
@@ -31817,6 +31825,10 @@ msgstr "面向 18 岁以上用户的 2.5D 成人 AI 插画。查找最新和热�
 msgid "他の人が作ったモデル"
 msgstr "其他人制作的模型"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "ふつうは30秒ほどでできます"
+msgstr ""
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
 msgstr "可以多选并批量下载。"
@@ -32760,6 +32772,7 @@ msgstr "{date}的 R18 主题一览与 AI 插画"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "準備中…"
 msgstr "准备中…"
@@ -39550,6 +39563,10 @@ msgstr "线稿（进行上色）"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scheduler.tsx
 msgid "Schedule type（ノイズの減らし方）"
 msgstr "Schedule type（降噪方式）"
+
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "生成をキャンセルしました"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -46844,6 +46861,10 @@ msgstr "邮件已发送"
 msgid "タスクをキャンセルしました"
 msgstr "已取消任务"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "混み合っています（{elapsed}秒経過）"
+msgstr ""
+
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替え"
@@ -49321,6 +49342,7 @@ msgstr "免费用户：每天共最多 60 秒。订阅用户：每天共最多 1
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "仕上げ中…"
@@ -49329,6 +49351,10 @@ msgstr "正在完成…"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推した"
 msgstr "本周应援"
+
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "生成中 {percent}%・あと約{remaining}秒"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

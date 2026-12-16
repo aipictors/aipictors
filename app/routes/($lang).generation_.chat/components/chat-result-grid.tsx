@@ -10,6 +10,7 @@ import {
 } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
+import { GenerationContinueNotice } from "~/components/generation/generation-continue-notice"
 import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
@@ -61,136 +62,156 @@ export function ChatResultGrid(props: Props) {
     }
   }
 
+  const hasGenerating = props.items.some((item) => {
+    const status = item.result?.status ?? null
+    return (
+      status !== "DONE" &&
+      status !== "ERROR" &&
+      status !== "CANCELED" &&
+      props.now - item.createdAt * 1000 <= 8 * 60 * 1000
+    )
+  })
+
   return (
-    <div
-      className={cn(
-        "mt-2 grid gap-2",
-        props.items.length === 1 ? "grid-cols-1 sm:max-w-sm" : "grid-cols-2",
-      )}
-      data-testid="chat-result-grid"
-    >
-      {props.items.map((item) => {
-        const result = item.result
-        const isDone = result?.status === "DONE" && result.imageUrl
-        const isFailed =
-          result?.status === "ERROR" || result?.status === "CANCELED"
-        const isTimeout =
-          !isDone && !isFailed && props.now - item.createdAt * 1000 > 8 * 60 * 1000
-        const ratio =
-          result && result.width > 0 && result.height > 0
-            ? `${result.width} / ${result.height}`
-            : "2 / 3"
-        return (
-          <div
-            key={item.nanoid}
-            className="overflow-hidden rounded-xl border bg-muted/40"
-          >
-            <div className="relative" style={{ aspectRatio: ratio }}>
-              {isDone && result ? (
-                <button
-                  type="button"
-                  className="block size-full"
-                  onClick={() =>
-                    setOpenUrl(normalizeGenerativeFileUrl(result.imageUrl ?? ""))
-                  }
-                  aria-label={t`拡大して見る`}
-                >
-                  <img
-                    src={toResizedImageUrl(
-                      normalizeGenerativeFileUrl(
-                        result.thumbnailUrl || result.imageUrl || "",
-                      ),
-                      640,
-                    )}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="size-full object-cover"
+    <>
+      {hasGenerating && <GenerationContinueNotice compact className="mt-2" />}
+      <div
+        className={cn(
+          "mt-2 grid gap-2",
+          props.items.length === 1 ? "grid-cols-1 sm:max-w-sm" : "grid-cols-2",
+        )}
+        data-testid="chat-result-grid"
+      >
+        {props.items.map((item) => {
+          const result = item.result
+          const isDone = result?.status === "DONE" && result.imageUrl
+          const isFailed =
+            result?.status === "ERROR" || result?.status === "CANCELED"
+          const isTimeout =
+            !isDone &&
+            !isFailed &&
+            props.now - item.createdAt * 1000 > 8 * 60 * 1000
+          const ratio =
+            result && result.width > 0 && result.height > 0
+              ? `${result.width} / ${result.height}`
+              : "2 / 3"
+          return (
+            <div
+              key={item.nanoid}
+              className="overflow-hidden rounded-xl border bg-muted/40"
+            >
+              <div className="relative" style={{ aspectRatio: ratio }}>
+                {isDone && result ? (
+                  <button
+                    type="button"
+                    className="block size-full"
+                    onClick={() =>
+                      setOpenUrl(
+                        normalizeGenerativeFileUrl(result.imageUrl ?? ""),
+                      )
+                    }
+                    aria-label={t`拡大して見る`}
+                  >
+                    <img
+                      src={toResizedImageUrl(
+                        normalizeGenerativeFileUrl(
+                          result.thumbnailUrl || result.imageUrl || "",
+                        ),
+                        640,
+                      )}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
+                    <span className="absolute top-1.5 right-1.5 rounded-full bg-black/40 p-1 text-white">
+                      <ExpandIcon className="size-3.5" />
+                    </span>
+                  </button>
+                ) : (
+                  <div className="flex size-full flex-col items-center justify-center gap-2 p-3 text-center text-muted-foreground text-xs">
+                    {isFailed ? (
+                      <>
+                        <AlertTriangleIcon className="size-5 text-amber-500" />
+                        {t`生成に失敗しました`}
+                      </>
+                    ) : isTimeout ? (
+                      <>
+                        <Loader2Icon className="size-5" />
+                        {t`時間がかかっています。`}
+                        <Link
+                          to="/generation?mode=advanced"
+                          className="underline"
+                        >
+                          {t`生成履歴で確かめる`}
+                        </Link>
+                      </>
+                    ) : null}
+                  </div>
+                )}
+                {!isDone && !isFailed && !isTimeout && (
+                  <div className="absolute inset-0">
+                    <ChatGeneratingTile
+                      nanoid={item.nanoid}
+                      createdAt={item.createdAt}
+                      now={props.now}
+                      status={result?.status ?? null}
+                    />
+                  </div>
+                )}
+              </div>
+              {isDone && result && (
+                <div className="flex flex-wrap gap-1 p-1.5">
+                  <ActionButton
+                    icon={<WandSparklesIcon className="size-3.5" />}
+                    label={t`これを元に`}
+                    onClick={() => props.onUseAsSource(result)}
                   />
-                  <span className="absolute top-1.5 right-1.5 rounded-full bg-black/40 p-1 text-white">
-                    <ExpandIcon className="size-3.5" />
-                  </span>
-                </button>
-              ) : (
-                <div className="flex size-full flex-col items-center justify-center gap-2 p-3 text-center text-muted-foreground text-xs">
-                  {isFailed ? (
-                    <>
-                      <AlertTriangleIcon className="size-5 text-amber-500" />
-                      {t`生成に失敗しました`}
-                    </>
-                  ) : isTimeout ? (
-                    <>
-                      <Loader2Icon className="size-5" />
-                      {t`時間がかかっています。`}
-                      <Link to="/generation?mode=advanced" className="underline">
-                        {t`生成履歴で確かめる`}
-                      </Link>
-                    </>
-                  ) : null}
-                </div>
-              )}
-              {!isDone && !isFailed && !isTimeout && (
-                <div className="absolute inset-0">
-                  <ChatGeneratingTile
-                    nanoid={item.nanoid}
-                    createdAt={item.createdAt}
-                    now={props.now}
-                    status={result?.status ?? null}
+                  <ActionButton
+                    icon={<PenLineIcon className="size-3.5" />}
+                    label={t`線画にする`}
+                    onClick={() => props.onMakeLineart(result)}
+                  />
+                  <ActionButton
+                    icon={
+                      downloading === result.nanoid ? (
+                        <Loader2Icon className="size-3.5 animate-spin" />
+                      ) : (
+                        <DownloadIcon className="size-3.5" />
+                      )
+                    }
+                    label={t`保存`}
+                    onClick={() => download(result)}
+                  />
+                  <ActionButton
+                    icon={<SendIcon className="size-3.5" />}
+                    label={t`投稿`}
+                    onClick={() =>
+                      openPostPage(`/new/image?generation=${result.nanoid}`)
+                    }
                   />
                 </div>
               )}
             </div>
-            {isDone && result && (
-              <div className="flex flex-wrap gap-1 p-1.5">
-                <ActionButton
-                  icon={<WandSparklesIcon className="size-3.5" />}
-                  label={t`これを元に`}
-                  onClick={() => props.onUseAsSource(result)}
-                />
-                <ActionButton
-                  icon={<PenLineIcon className="size-3.5" />}
-                  label={t`線画にする`}
-                  onClick={() => props.onMakeLineart(result)}
-                />
-                <ActionButton
-                  icon={
-                    downloading === result.nanoid ? (
-                      <Loader2Icon className="size-3.5 animate-spin" />
-                    ) : (
-                      <DownloadIcon className="size-3.5" />
-                    )
-                  }
-                  label={t`保存`}
-                  onClick={() => download(result)}
-                />
-                <ActionButton
-                  icon={<SendIcon className="size-3.5" />}
-                  label={t`投稿`}
-                  onClick={() =>
-                    openPostPage(`/new/image?generation=${result.nanoid}`)
-                  }
-                />
-              </div>
+          )
+        })}
+        <Dialog
+          open={openUrl !== null}
+          onOpenChange={(open) => !open && setOpenUrl(null)}
+        >
+          <DialogContent className="max-w-3xl p-2">
+            <DialogTitle className="sr-only">{t`生成結果`}</DialogTitle>
+            {openUrl && (
+              <img
+                src={openUrl}
+                alt=""
+                className="max-h-[85vh] w-full object-contain"
+              />
             )}
-          </div>
-        )
-      })}
-      <Dialog
-        open={openUrl !== null}
-        onOpenChange={(open) => !open && setOpenUrl(null)}
-      >
-        <DialogContent className="max-w-3xl p-2">
-          <DialogTitle className="sr-only">{t`生成結果`}</DialogTitle>
-          {openUrl && (
-            <img
-              src={openUrl}
-              alt=""
-              className="max-h-[85vh] w-full object-contain"
-            />
-          )}
-        </DialogContent>
-      </Dialog>
-    </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+    </>
   )
 }
 

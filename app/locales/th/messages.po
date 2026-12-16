@@ -2439,6 +2439,10 @@ msgstr "วิธีการเข้าร่วมคือโพสต์ผ
 msgid "アイコン枠を買ったり、限定枠ガチャを引いたり"
 msgstr "ซื้อกรอบรูปโปรไฟล์ หรือสุ่มกาชากรอบลิมิเต็ด"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
 msgstr "เฟรมก่อนหน้า"
@@ -8230,6 +8234,7 @@ msgstr "ระยะเวลาส่งมอบที่ต้องการ
 msgid "生成したいイラストを言葉で入力してください。文章からAIでプロンプトを自動生成します。"
 msgstr "กรุณาระบุภาพประกอบที่ต้องการสร้างเป็นข้อความ AI จะสร้างพรอมต์จากข้อความให้โดยอัตโนมัติ"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "キャンセルしました"
@@ -13900,6 +13905,7 @@ msgstr "คำถามที่พบบ่อย"
 msgid "順番待ちが長い"
 msgstr "คิวรอนานเกินไป"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "まもなく開始"
 msgstr "กำลังจะเริ่ม"
@@ -16585,6 +16591,7 @@ msgctxt "meta"
 msgid "フォロー中"
 msgstr "กำลังติดตาม"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "生成中 {percent}%"
 msgstr "กำลังสร้าง {percent}%"
@@ -17591,6 +17598,7 @@ msgstr "แสดงผลงาน R-18G ด้วย"
 
 #. placeholder {0}: progress.queuePosition
 #. placeholder {0}: props.imageGenerationWaitCount
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "順番待ち（あと{0}件）"
@@ -20824,7 +20832,6 @@ msgstr "ทางลาดตอนพระอาทิตย์ตก"
 msgid "納期"
 msgstr "กำหนดส่ง"
 
-#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成中…"
 msgstr "กำลังสร้าง..."
@@ -29247,6 +29254,7 @@ msgstr "สติกเกอร์ของ {0}"
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-delete-memo-confirm-dialog.tsx
@@ -31819,6 +31827,10 @@ msgstr "รายการภาพประกอบ AI 2.5D สำหรับ
 msgid "他の人が作ったモデル"
 msgstr "โมเดลที่คนอื่นสร้าง"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "ふつうは30秒ほどでできます"
+msgstr ""
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
 msgstr "สามารถเลือกหลายรายการเพื่อดาวน์โหลดพร้อมกันได้"
@@ -32762,6 +32774,7 @@ msgstr "หัวข้อประจำวัน R18 และภาพ AI {da
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "準備中…"
 msgstr "กำลังเตรียมการ…"
@@ -39552,6 +39565,10 @@ msgstr "ภาพวาดเส้น (จะลงสีให้)"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scheduler.tsx
 msgid "Schedule type（ノイズの減らし方）"
 msgstr "Schedule type (วิธีลดสัญญาณรบกวน)"
+
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "生成をキャンセルしました"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -46846,6 +46863,10 @@ msgstr "ส่งอีเมลเรียบร้อยแล้ว"
 msgid "タスクをキャンセルしました"
 msgstr "ยกเลิกงานแล้ว"
 
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "混み合っています（{elapsed}秒経過）"
+msgstr ""
+
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "並べ替え"
@@ -49323,6 +49344,7 @@ msgstr "ผู้ใช้ฟรี: สูงสุด 60 วินาที/�
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 #: app/routes/($lang).generation._index/components/in-progress-generation-card.tsx
 msgid "仕上げ中…"
@@ -49331,6 +49353,10 @@ msgstr "กำลังทำขั้นตอนสุดท้าย…"
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "今週 推した"
 msgstr "สนับสนุนสัปดาห์นี้"
+
+#: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
+msgid "生成中 {percent}%・あと約{remaining}秒"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
