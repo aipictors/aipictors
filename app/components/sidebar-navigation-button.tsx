@@ -69,6 +69,7 @@ export function SidebarNavigationButton({
             }
             aria-current={active ? "page" : undefined}
             className={clsx(
+              "icon-motion",
               sidebarItemClassName(sidebarState === "expanded"),
               active
                 ? "bg-primary/10 font-semibold text-primary"

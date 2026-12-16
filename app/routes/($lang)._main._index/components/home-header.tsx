@@ -417,6 +417,7 @@ function HomeHeader(props: Props) {
               size="icon"
               aria-label={t`メニュー`}
               className={cn(
+                "icon-motion",
                 props.showPcSheetMenu
                   ? "size-9 rounded-lg hover:bg-muted md:size-10" // PC版でも表示（Buttonのinline-flexを潰さない）
                   : "size-10 md:hidden", // PC版では非表示
@@ -591,7 +592,7 @@ function HomeHeader(props: Props) {
               <div className="flex items-center gap-1.5">
                 <Button
                   variant="ghost"
-                  className="relative h-9 gap-1.5 rounded-full px-3.5 text-muted-foreground hover:text-foreground"
+                  className="icon-motion relative h-9 gap-1.5 rounded-full px-3.5 text-muted-foreground hover:text-foreground"
                   data-testid="header-generation-button"
                   onClick={() => {
                     if (generationDone.count > 0) generationDone.open()
@@ -616,7 +617,7 @@ function HomeHeader(props: Props) {
                 <Button
                   // 未ログインのときはログインボタンを主役にする
                   variant={authContext.isLoggedIn ? "default" : "secondary"}
-                  className="h-9 gap-1.5 rounded-full px-4 shadow-sm"
+                  className="icon-motion h-9 gap-1.5 rounded-full px-4 shadow-sm"
                   onClick={() => handleNavigate("/new/image")}
                 >
                   <ImagePlusIcon className="size-4" />
@@ -627,7 +628,7 @@ function HomeHeader(props: Props) {
             <div className="flex shrink-0 items-center gap-1 md:hidden">
               <HomeHeaderContentToggle />
               <Button
-                className="size-10 rounded-full max-[359px]:size-9"
+                className="icon-motion size-10 rounded-full max-[359px]:size-9"
                 onClick={onToggleSearchForm}
                 variant="ghost"
                 size="icon"

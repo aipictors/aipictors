@@ -96,7 +96,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
         onClick={toggleSidebar}
         aria-label={tl`メニューの表示を切り替える`}
         aria-expanded={isExpanded}
-        className="size-10 rounded-lg hover:bg-muted"
+        className="icon-motion size-10 rounded-lg hover:bg-muted"
       >
         <MenuIcon className="size-5" />
       </Button>
@@ -204,6 +204,7 @@ export function HomeRouteList({ title: propTitle, onClickMenuItem }: Props) {
               aria-label={tl`メニューを閉じる`}
               title={tl`メニューを閉じる`}
               className={cn(
+                "icon-motion",
                 sidebarItemClassName(false),
                 "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
