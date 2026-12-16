@@ -12,6 +12,9 @@ import { LOCALE_PREFIX_PATTERN } from "~/lib/i18n/locales"
  * - modulepreload は rel を読み込まない値に変えておき、描画後に戻す
  * - module script は、描画を待ってから元の中身を Blob のモジュールとして実行する
  *   （静的 import のまま実行するので、評価の順番や manifest を入れるタイミングは元と同じ）
+ * - その読み込みが失敗したら（デプロイの切り替わり直後に新しい HTML の JS がまだ無い拠点に当たったときなど）、
+ *   1 回だけ読み込み直す。失敗したままだと画面は出ても何も押せず、作品ダイアログも開かなかった
+ *   （vite:preloadError の読み込み直しは hydration の後の遅延チャンクだけで、ここは対象外だった。印は CHUNK_RELOAD_SCRIPT と共有）
  */
 
 const DEFERRED_REL = "aipictors-deferred-modulepreload"
@@ -97,7 +100,7 @@ ${waitForInteraction}await Promise.race([Promise.all(Array.prototype.map.call(do
 document.querySelectorAll('link[rel="aipictors-deferred-stylesheet"]').forEach(function(l){l.rel="stylesheet"});
 document.querySelectorAll('link[rel="${DEFERRED_REL}"]').forEach(function(l){l.rel="modulepreload"});
 ${options.contextToken ? toContextLoader(options.contextToken) : ""}const source = ${json}.replace(/(from\\s*|import\\s*\\(\\s*|import\\s+)"\\//g, "$1\\"" + location.origin + "/");
-await import(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));`
+await import(URL.createObjectURL(new Blob([source], { type: "text/javascript" }))).catch(function(e){try{if(!window.__aipictorsLeaving&&!sessionStorage.getItem("aipictors-chunk-reload")){sessionStorage.setItem("aipictors-chunk-reload","1");location.reload();return}}catch(_){}throw e});`
 }
 
 export const deferHydration = (

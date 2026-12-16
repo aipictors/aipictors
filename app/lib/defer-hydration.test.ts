@@ -23,3 +23,14 @@ test("データを外したページは hydration の前にデータを読み込
   expect(script).toContain('fetch("/__ctx/abc?p="')
   expect(script.indexOf("/__ctx/abc")).toBeLessThan(script.indexOf("await import("))
 })
+
+test("本体の JS が読めなければ 1 回だけ読み込み直す（印は CHUNK_RELOAD_SCRIPT と共有）", () => {
+  const script = toDeferredModuleScript("x")
+  const importAt = script.indexOf("await import(")
+  expect(importAt).toBeGreaterThan(-1)
+  const after = script.slice(importAt)
+  expect(after).toContain(".catch(")
+  expect(after).toContain('sessionStorage.getItem("aipictors-chunk-reload")')
+  expect(after).toContain("location.reload()")
+  expect(after).toContain("__aipictorsLeaving")
+})
