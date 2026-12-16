@@ -4994,6 +4994,10 @@ msgstr "Kalung Permata"
 msgid "読んだ内容を、生成画面で試してみましょう"
 msgstr "Mari coba apa yang telah Anda pelajari di layar pembuatan"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます"
+msgstr "Ditampilkan dari yang terlama. Anda dapat menelusuri riwayat mulai dari yang paling lama hingga jumlah halaman yang sama dengan urutan terbaru."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "Sedikit mengubah gaya gambar. Biasanya 2 untuk model anime."
@@ -21752,6 +21756,7 @@ msgstr "Buat gambar AI"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -27725,6 +27730,11 @@ msgstr "Saat model ini dipilih pada layar pembuatan, model akan otomatis ditamba
 msgid "カメラの操作を開く"
 msgstr "Buka kontrol kamera"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "新しい順に戻す"
+msgstr "Kembali ke yang terbaru"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "Anda miliki"
@@ -30717,6 +30727,10 @@ msgstr "Temukan kreator"
 msgid "表示件数"
 msgstr "Item per halaman"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "古い順に表示する（いちばん古い履歴から）"
+msgstr "Tampilkan dari yang terlama (mulai dari riwayat paling lama)"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Before Free"
 msgid "無料より先"
@@ -30834,6 +30848,10 @@ msgstr "Lihat pengguna yang direkomendasikan"
 msgctxt "gacha-prize"
 msgid "細い金のふちに、小さな星がひとつ"
 msgstr "Satu bintang kecil di tepi emas tipis"
+
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
+msgid "さんにフォローされ、相互フォローになりました"
+msgstr "telah mengikuti Anda, dan sekarang kalian saling mengikuti."
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "見たい作品をえらぼう！"
@@ -38467,6 +38485,7 @@ msgid "休憩中"
 msgstr "Sedang istirahat"
 
 #: app/components/user/follow-relation-view.tsx
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "相互"
 msgstr "Saling"
 

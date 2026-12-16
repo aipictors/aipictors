@@ -4994,6 +4994,10 @@ msgstr "Collana di gioielli"
 msgid "読んだ内容を、生成画面で試してみましょう"
 msgstr "Prova ciò che hai appena letto nella schermata di generazione"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます"
+msgstr "Ordinato dal più vecchio. Puoi tornare indietro dalla cronologia più remota fino allo stesso numero di pagine dell'ordine più recente."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "Cambia leggermente lo stile. Di solito è 2 per i modelli anime."
@@ -21752,6 +21756,7 @@ msgstr "Genera immagini con IA"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -27726,6 +27731,11 @@ msgstr "Selezionando questo modello nella schermata di generazione, verrà aggiu
 msgid "カメラの操作を開く"
 msgstr "Apri i controlli fotocamera"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "新しい順に戻す"
+msgstr "Torna al più recente"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "Possiedi attualmente"
@@ -30718,6 +30728,10 @@ msgstr "Scopri i creator"
 msgid "表示件数"
 msgstr "Elementi per pagina"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "古い順に表示する（いちばん古い履歴から）"
+msgstr "Mostra dal più vecchio (dalla cronologia più remota)"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Before Free"
 msgid "無料より先"
@@ -30835,6 +30849,10 @@ msgstr "Guarda gli utenti consigliati"
 msgctxt "gacha-prize"
 msgid "細い金のふちに、小さな星がひとつ"
 msgstr "Una piccola stella singola su un sottile bordo d'oro"
+
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
+msgid "さんにフォローされ、相互フォローになりました"
+msgstr "ti ha seguito e ora vi seguite a vicenda."
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "見たい作品をえらぼう！"
@@ -38468,6 +38486,7 @@ msgid "休憩中"
 msgstr "In pausa"
 
 #: app/components/user/follow-relation-view.tsx
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "相互"
 msgstr "Reciproco"
 

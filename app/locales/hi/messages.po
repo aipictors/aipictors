@@ -4994,6 +4994,10 @@ msgstr "ज्वेल नेकलेस"
 msgid "読んだ内容を、生成画面で試してみましょう"
 msgstr "जो आपने पढ़ा है उसे जनरेशन स्क्रीन पर आज़माएं"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます"
+msgstr "पुराने से नए के क्रम में दिखाया जा रहा है। आप सबसे पुराने इतिहास से नए क्रम वाली संख्या के बराबर पेज तक पीछे जा सकते हैं।"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "स्टाइल में थोड़ा बदलाव होता है। एनीमे मॉडल के लिए आमतौर पर 2 होता है।"
@@ -21750,6 +21754,7 @@ msgstr "AI से इमेज जनरेट करें"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -27723,6 +27728,11 @@ msgstr "जब जनरेशन स्क्रीन पर इस मॉड�
 msgid "カメラの操作を開く"
 msgstr "कैमरा कंट्रोल्स खोलें"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "新しい順に戻す"
+msgstr "सबसे नए पर वापस जाएँ"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "आपके पास हैं"
@@ -30715,6 +30725,10 @@ msgstr "क्रिएटर खोजें"
 msgid "表示件数"
 msgstr "प्रति पेज आइटम"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "古い順に表示する（いちばん古い履歴から）"
+msgstr "पुराने से नए के क्रम में दिखाएं (सबसे पुराने इतिहास से शुरू करके)"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Before Free"
 msgid "無料より先"
@@ -30832,6 +30846,10 @@ msgstr "सुझाए गए यूज़र्स देखें"
 msgctxt "gacha-prize"
 msgid "細い金のふちに、小さな星がひとつ"
 msgstr "पतले सुनहरे बॉर्डर पर एक छोटा तारा"
+
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
+msgid "さんにフォローされ、相互フォローになりました"
+msgstr "ने आपको फ़ॉलो किया है और अब आप एक-दूसरे को फ़ॉलो कर रहे हैं"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "見たい作品をえらぼう！"
@@ -38465,6 +38483,7 @@ msgid "休憩中"
 msgstr "ब्रेक पर"
 
 #: app/components/user/follow-relation-view.tsx
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "相互"
 msgstr "म्यूचुअल"
 

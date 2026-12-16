@@ -4994,6 +4994,10 @@ msgstr "สร้อยคออัญมณี"
 msgid "読んだ内容を、生成画面で試してみましょう"
 msgstr "ลองนำสิ่งที่อ่านไปใช้ในหน้าสร้างรูปภาพดูเลย"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます"
+msgstr "เรียงลำดับจากเก่าที่สุด คุณสามารถย้อนกลับจากประวัติที่เก่าที่สุดไปยังจำนวนหน้าเดียวกับที่เรียงลำดับจากใหม่ที่สุดได้"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "เปลี่ยนสไตล์เล็กน้อย ปกติโมเดลอนิเมะจะใช้ 2"
@@ -21752,6 +21756,7 @@ msgstr "สร้างรูปภาพด้วย AI"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -27726,6 +27731,11 @@ msgstr "เมื่อเลือกโมเดลนี้ในหน้า
 msgid "カメラの操作を開く"
 msgstr "เปิดการควบคุมกล้อง"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "新しい順に戻す"
+msgstr "กลับไปเรียงจากใหม่ที่สุด"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "มีอยู่ตอนนี้"
@@ -30718,6 +30728,10 @@ msgstr "ค้นหาครีเอเตอร์"
 msgid "表示件数"
 msgstr "จำนวนที่แสดง"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "古い順に表示する（いちばん古い履歴から）"
+msgstr "เรียงลำดับจากเก่าที่สุด (เริ่มจากประวัติที่เก่าที่สุด)"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Before Free"
 msgid "無料より先"
@@ -30835,6 +30849,10 @@ msgstr "ดูผู้ใช้แนะนำ"
 msgctxt "gacha-prize"
 msgid "細い金のふちに、小さな星がひとつ"
 msgstr "ดาวดวงเล็กหนึ่งดวงบนขอบสีทองบางๆ"
+
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
+msgid "さんにフォローされ、相互フォローになりました"
+msgstr "ติดตามคุณแล้ว และกลายเป็นเพื่อนที่ติดตามกันและกัน"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "見たい作品をえらぼう！"
@@ -38468,6 +38486,7 @@ msgid "休憩中"
 msgstr "กำลังพัก"
 
 #: app/components/user/follow-relation-view.tsx
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "相互"
 msgstr "ติดตามกันและกัน"
 

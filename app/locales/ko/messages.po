@@ -4994,6 +4994,10 @@ msgstr "보석 목걸이"
 msgid "読んだ内容を、生成画面で試してみましょう"
 msgstr "읽은 내용을 생성 화면에서 시도해 보세요"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます"
+msgstr "오래된 순으로 표시 중입니다. 가장 오래된 기록부터 최신순과 동일한 페이지 수까지 거슬러 올라갈 수 있습니다."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "그림체 분위기가 조금 바뀌어요. 애니메이션 계열 모델은 보통 2예요."
@@ -21750,6 +21754,7 @@ msgstr "AI로 이미지 생성하기"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -27723,6 +27728,11 @@ msgstr "생성 화면에서 이 모델을 선택하면 프롬프트에 자동으
 msgid "カメラの操作を開く"
 msgstr "카메라 조작 열기"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "新しい順に戻す"
+msgstr "최신순으로 돌아가기"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "현재 보유"
@@ -30715,6 +30725,10 @@ msgstr "크리에이터 찾기"
 msgid "表示件数"
 msgstr "페이지당 표시 수"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "古い順に表示する（いちばん古い履歴から）"
+msgstr "오래된 순으로 표시(가장 오래된 기록부터)"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Before Free"
 msgid "無料より先"
@@ -30832,6 +30846,10 @@ msgstr "추천 사용자 보기"
 msgctxt "gacha-prize"
 msgid "細い金のふちに、小さな星がひとつ"
 msgstr "얇은 금빛 테두리에 작은 별 하나"
+
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
+msgid "さんにフォローされ、相互フォローになりました"
+msgstr "님에게 팔로우되어 맞팔로우 상태가 되었습니다"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "見たい作品をえらぼう！"
@@ -38465,6 +38483,7 @@ msgid "休憩中"
 msgstr "휴식 중"
 
 #: app/components/user/follow-relation-view.tsx
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "相互"
 msgstr "맞팔로우"
 

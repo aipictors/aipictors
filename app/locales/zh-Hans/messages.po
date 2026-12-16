@@ -4994,6 +4994,10 @@ msgstr "宝石项链"
 msgid "読んだ内容を、生成画面で試してみましょう"
 msgstr "去生成页面尝试一下刚才学到的内容吧"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます"
+msgstr "按时间先后顺序（旧到新）显示。你可以从最旧的记录回溯到与按最新顺序排列时相同的页数。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-clip-skip.tsx
 msgid "絵柄の雰囲気が少し変わります。アニメ系のモデルはふつう 2 です。"
 msgstr "画风会产生轻微变化。动漫系模型通常设为 2。"
@@ -21750,6 +21754,7 @@ msgstr "使用 AI 生成图片"
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
 #: app/routes/($lang)._main.search/components/search-filter-bar.tsx
 #: app/routes/($lang)._main.stickers._index/utils/sticker-list-params.ts
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
@@ -27724,6 +27729,11 @@ msgstr "在生成页面选择此模型时，会自动添加到提示词中"
 msgid "カメラの操作を開く"
 msgstr "打开相机控制"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "新しい順に戻す"
+msgstr "返回按最新顺序显示"
+
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "いまの保有"
 msgstr "当前持有"
@@ -30716,6 +30726,10 @@ msgstr "寻找创作者"
 msgid "表示件数"
 msgstr "每页显示数量"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
+msgid "古い順に表示する（いちばん古い履歴から）"
+msgstr "按时间先后顺序显示（从最旧的记录开始）"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Before Free"
 msgid "無料より先"
@@ -30833,6 +30847,10 @@ msgstr "查看推荐用户"
 msgctxt "gacha-prize"
 msgid "細い金のふちに、小さな星がひとつ"
 msgstr "金色细边框上有一颗小星星"
+
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
+msgid "さんにフォローされ、相互フォローになりました"
+msgstr "关注了你，你们现在互相关注了"
 
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "見たい作品をえらぼう！"
@@ -38466,6 +38484,7 @@ msgid "休憩中"
 msgstr "休息中"
 
 #: app/components/user/follow-relation-view.tsx
+#: app/routes/($lang)._main._index/components/home-notification-row.tsx
 msgid "相互"
 msgstr "互相关注"
 
