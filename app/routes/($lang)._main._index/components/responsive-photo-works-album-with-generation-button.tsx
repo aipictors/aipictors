@@ -75,6 +75,8 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                   subWorksCount={workItem.subWorksCount}
                   commentsCount={workItem.commentsCount}
                   imageUrl={workItem.smallThumbnailImageURL}
+                  largeImageUrl={workItem.largeThumbnailImageURL}
+                  largeImageWidth={workItem.largeThumbnailImageWidth}
                   thumbnailImagePosition={workItem.thumbnailImagePosition ?? 0}
                   size="lg"
                   imageWidth={workItem.smallThumbnailImageWidth}
@@ -142,6 +144,8 @@ export function ResponsivePhotoWorksAlbumWithGenerationButton(props: Props) {
                   subWorksCount={work.subWorksCount}
                   commentsCount={work.commentsCount}
                   imageUrl={work.smallThumbnailImageURL}
+                  largeImageUrl={work.largeThumbnailImageURL}
+                  largeImageWidth={work.largeThumbnailImageWidth}
                   thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
                   size="auto"
                   displayWidth="(min-width: 1536px) 15vw, (min-width: 1280px) 18vw, 23vw"
@@ -453,6 +457,8 @@ function HomeCroppedWorksWithGenerationButton(props: {
               title={t.workTitle(work.title, work.enTitle, work)}
               workId={work.id}
               imageUrl={work.smallThumbnailImageURL}
+              largeImageUrl={work.largeThumbnailImageURL}
+              largeImageWidth={work.largeThumbnailImageWidth}
               thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
               size="auto"
               media="(max-width: 767.98px)"

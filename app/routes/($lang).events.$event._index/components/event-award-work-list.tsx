@@ -132,6 +132,8 @@ export function EventAwardWorkList(props: Props) {
                         title={t.workTitle(work.title, work.enTitle, work)}
                         workId={work.id}
                         imageUrl={work.smallThumbnailImageURL}
+                        largeImageUrl={work.largeThumbnailImageURL}
+                        largeImageWidth={work.largeThumbnailImageWidth}
                         subWorksCount={work.subWorksCount}
                         thumbnailImagePosition={
                           work.thumbnailImagePosition ?? 0

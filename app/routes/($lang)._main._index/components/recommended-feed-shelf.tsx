@@ -58,6 +58,8 @@ export function RecommendedFeedShelf(props: Props) {
               workId={work.id}
               title={work.title}
               imageUrl={work.smallThumbnailImageURL}
+              largeImageUrl={work.largeThumbnailImageURL}
+              largeImageWidth={work.largeThumbnailImageWidth}
               imageWidth={work.smallThumbnailImageWidth}
               imageHeight={work.smallThumbnailImageHeight}
               thumbnailImagePosition={work.thumbnailImagePosition ?? 0}

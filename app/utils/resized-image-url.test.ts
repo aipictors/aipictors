@@ -1,9 +1,12 @@
 import {
   nextResizedImageUrl,
   RESIZED_IMAGE_FALLBACK_SCRIPT,
+  scaleCoverImageSizes,
   toCoverImageSizes,
   toMainImageSrcSetOptions,
   toOriginalImageMaxWidth,
+  toResizedImageDensitySrcSet,
+  toThumbnailSrcSet,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "./resized-image-url"
@@ -277,4 +280,76 @@ describe("toOriginalImageMaxWidth", () => {
     expect(srcSet).toContain("/1280/")
     expect(srcSet).not.toContain("192w")
   })
+})
+
+test("決まった大きさの画像は 2 倍・3 倍の画面に大きい版を選ばせる", () => {
+  expect(toResizedImageDensitySrcSet(URL, 240)).toBe(
+    `${V}/240/abc-123 1x, ${V}/480/abc-123 2x, ${V}/800/abc-123 3x`,
+  )
+  // 一番大きい版で打ち止め（同じ URL は並べない）
+  expect(toResizedImageDensitySrcSet(URL, 640)).toBe(
+    `${V}/640/abc-123 1x, ${V}/1280/abc-123 2x`,
+  )
+  expect(toResizedImageDensitySrcSet(URL, 96, { still: true })).toBe(
+    `${V}/96/abc-123?still=1 1x, ${V}/240/abc-123?still=1 2x, ${V}/480/abc-123?still=1 3x`,
+  )
+  expect(toResizedImageDensitySrcSet(URL, 1280)).toBeUndefined()
+  expect(
+    toResizedImageDensitySrcSet("https://assets.aipictors.com/a.webp", 96),
+  ).toBeUndefined()
+})
+
+test("枠より横長の絵は、切り抜いた分だけ sizes を大きくする", () => {
+  expect(
+    scaleCoverImageSizes("(min-width: 1280px) 180px, 50vw", 16 / 9, 3 / 4),
+  ).toBe("(min-width: 1280px) 427px, 119vw")
+  // 枠より縦長・分からないときはそのまま
+  expect(scaleCoverImageSizes("50vw", 2 / 3, 1)).toBe("50vw")
+  expect(scaleCoverImageSizes("50vw", undefined, 1)).toBe("50vw")
+})
+
+test("小さいサムネイルの srcset に、大きい幅を大きいサムネイルから足す", () => {
+  const large = "https://files.aipictors.com/large-1"
+  expect(
+    toThumbnailSrcSet(
+      { url: URL, width: 273 },
+      { url: large, width: 683 },
+      { minWidth: 160 },
+    ),
+  ).toBe(
+    [
+      `${V}/240/abc-123 240w`,
+      `${V}/480/abc-123 273w`,
+      `${V}/480/large-1 480w`,
+      `${V}/640/large-1 640w`,
+      `${V}/800/large-1 683w`,
+    ].join(", "),
+  )
+  // 大きいサムネイルが 1280px を超えるときは 1280px 版で終わる
+  expect(
+    toThumbnailSrcSet({ url: URL, width: 600 }, { url: large, width: 1536 }),
+  ).toBe(
+    [
+      `${V}/96/abc-123 96w`,
+      `${V}/240/abc-123 240w`,
+      `${V}/480/abc-123 480w`,
+      `${V}/640/abc-123 600w`,
+      `${V}/640/large-1 640w`,
+      `${V}/800/large-1 800w`,
+      `${V}/1280/large-1 1280w`,
+    ].join(", "),
+  )
+  // 幅が分からない・大きくない・縮小できないときは今までどおり
+  expect(toThumbnailSrcSet({ url: URL }, { url: large, width: 1536 })).toBe(
+    toResizedImageSrcSet(URL) ?? "",
+  )
+  expect(
+    toThumbnailSrcSet({ url: URL, width: 600 }, { url: large, width: 600 }),
+  ).toBe(toResizedImageSrcSet(URL, { maxWidth: 600 }) ?? "")
+  expect(
+    toThumbnailSrcSet(
+      { url: URL, width: 600 },
+      { url: "https://example.com/a.png", width: 1536 },
+    ),
+  ).toBe(toResizedImageSrcSet(URL, { maxWidth: 600 }) ?? "")
 })

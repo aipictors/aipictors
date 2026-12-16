@@ -74,6 +74,8 @@ export function HomeCroppedWorkList(props: Props) {
                 isInsideInteractive={isInsideInteractive}
                 workId={work.id}
                 imageUrl={work.smallThumbnailImageURL}
+                largeImageUrl={work.largeThumbnailImageURL}
+                largeImageWidth={work.largeThumbnailImageWidth}
                 videoUrl={work.url}
                 streamUid={work.streamUid}
                 isAutoPlay={props.autoPlayVideoPreview}
@@ -151,6 +153,8 @@ export function HomeCroppedWorkList(props: Props) {
                   isInsideInteractive={true}
                   workId={work.id}
                   imageUrl={work.smallThumbnailImageURL}
+                  largeImageUrl={work.largeThumbnailImageURL}
+                  largeImageWidth={work.largeThumbnailImageWidth}
                   videoUrl={work.url}
                   streamUid={work.streamUid}
                   isAutoPlay={props.autoPlayVideoPreview}

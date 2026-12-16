@@ -69,7 +69,10 @@ import {
 } from "~/routes/($lang)._main.tags.$tag._index/use-tag-work-open-mode"
 import { ALL_AGES_SWITCH_LINK_ATTRIBUTE } from "~/utils/content-mode"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type LoaderData = Awaited<ReturnType<typeof loader>>
@@ -1267,6 +1270,10 @@ export function TagPageView(props: Props) {
                     <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
                       <img
                         src={toResizedImageUrl(
+                          work.smallThumbnailImageURL,
+                          240,
+                        )}
+                        srcSet={toResizedImageDensitySrcSet(
                           work.smallThumbnailImageURL,
                           240,
                         )}

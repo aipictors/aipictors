@@ -23,7 +23,10 @@ import {
   SQUARE_GRID_BREAKPOINTS,
 } from "~/utils/grid-layout"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
-import { toResizedImageSrcSet } from "~/utils/resized-image-url"
+import {
+  toResizedImageSrcSet,
+  toThumbnailSrcSet,
+} from "~/utils/resized-image-url"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type Props = {
@@ -163,6 +166,8 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                     subWorksCount={workItem.subWorksCount}
                     commentsCount={workItem.commentsCount}
                     imageUrl={workItem.smallThumbnailImageURL}
+                    largeImageUrl={workItem.largeThumbnailImageURL}
+                    largeImageWidth={workItem.largeThumbnailImageWidth}
                     videoUrl={workItem.url}
                     streamUid={workItem.streamUid}
                     isAutoPlay={props.autoPlayVideoPreview}
@@ -316,10 +321,20 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                 props.priorityCount !== undefined && index < props.priorityCount
               // 表示幅は flex-basis から少し伸びる程度なので、それに合う縮小版を読む
               // （元のサムネイルは 600px 前後で、PC の一覧では倍近く大きかった）
-              const srcSet = toResizedImageSrcSet(imageUrl, {
-                minWidth: 160,
-                maxWidth: width > 1 ? width : undefined,
-              })
+              const srcSet = isLarge
+                ? toResizedImageSrcSet(imageUrl, {
+                    minWidth: 160,
+                    maxWidth: width > 1 ? width : undefined,
+                  })
+                : // Retina などで小さいサムネイルの幅を超えるときは、大きいサムネイルの版を選ばせる
+                  toThumbnailSrcSet(
+                    { url: imageUrl, width: width > 1 ? width : undefined },
+                    {
+                      url: work.largeThumbnailImageURL,
+                      width: work.largeThumbnailImageWidth,
+                    },
+                    { minWidth: 160 },
+                  )
               const sizes = `${Math.round(ratio * targetRowHeight * 1.4)}px`
               return (
                 <div

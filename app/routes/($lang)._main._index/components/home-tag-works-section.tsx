@@ -20,7 +20,10 @@ import {
 } from "~/utils/grid-layout"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
 import { getJstDate } from "~/utils/jst-date"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { filterWorksByRatings } from "~/utils/viewer-ratings"
 
 /** 作品を折り返して並べる（ちちぷいのトップと同じく、横にスクロールさせず何段も見せる。PC は 6 列） */
@@ -174,6 +177,11 @@ export function HomeWorksShelf(props: {
                           props.imageWidth ?? 240,
                         ) ?? work.smallThumbnailImageURL
                       }
+                      // 2 倍・3 倍の画面では大きい版（同じ版だと引き伸ばされてぼける）
+                      srcSet={toResizedImageDensitySrcSet(
+                        work.smallThumbnailImageURL,
+                        props.imageWidth ?? 240,
+                      )}
                       alt={title}
                       loading="lazy"
                       decoding="async"

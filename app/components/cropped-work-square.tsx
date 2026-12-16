@@ -7,7 +7,7 @@ import { WorkMediaBadge } from "~/components/work-media-badge"
 import { Link } from "~/lib/app/locale-router"
 import { isPlainLeftClick } from "~/lib/is-plain-left-click"
 import { cn } from "~/lib/utils"
-import { toResizedImageSrcSet } from "~/utils/resized-image-url"
+import { toThumbnailSrcSet } from "~/utils/resized-image-url"
 import { toThumbnailObjectPosition } from "~/utils/thumbnail-object-position"
 
 type Props = {
@@ -17,6 +17,12 @@ type Props = {
   size: "xs" | "sm" | "md" | "lg" | "auto"
   imageWidth: number
   imageHeight: number
+  /**
+   * 大きいサムネイル（imageUrl が小さいサムネイルのとき）。PC の Retina やスマホで
+   * imageUrl の幅では足りない大きさに出すときだけ、こちらから作った縮小版を選ばせる
+   */
+  largeImageUrl?: string | null
+  largeImageWidth?: number | null
   ranking?: number
   subWorksCount?: number
   commentsCount?: number
@@ -93,8 +99,10 @@ function toSizes(props: Props): string {
     return `${Math.round(SQUARE_WIDTH[props.size] * ratio)}px`
   }
   const base = scale(props.displayWidth ?? "(min-width: 768px) 240px, 48vw")
-  // 遅延読み込みの画像は、実際の表示幅から選ばせる（対応ブラウザのみ）
-  return props.isPriority ? base : `auto, ${base}`
+  // 遅延読み込みの画像は、実際の表示幅から選ばせる（対応ブラウザのみ）。
+  // auto は枠（img 要素）の幅で選ぶので、枠より横長で横にはみ出して描かれる画像には使わない
+  // （16:9 の絵が 183px の正方形で 240px 版になり、引き伸ばされてぼけていた）
+  return props.isPriority || ratio > 1.05 ? base : `auto, ${base}`
 }
 
 /**
@@ -152,10 +160,11 @@ export function CroppedWorkSquare(props: Props): React.ReactNode {
           props.isPriority ? "high" : props.isLowPriority ? "low" : undefined
         }
         media={props.media}
-        srcSet={toResizedImageSrcSet(props.imageUrl, {
-          minWidth: props.size === "auto" ? 160 : SQUARE_WIDTH[props.size],
-          maxWidth: props.imageWidth,
-        })}
+        srcSet={toThumbnailSrcSet(
+          { url: props.imageUrl, width: props.imageWidth },
+          { url: props.largeImageUrl, width: props.largeImageWidth },
+          { minWidth: props.size === "auto" ? 160 : SQUARE_WIDTH[props.size] },
+        )}
         sizes={toSizes(props)}
         width={props.imageWidth}
         height={props.imageHeight}

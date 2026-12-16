@@ -17,7 +17,11 @@ import {
   type SupportedLocale,
 } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
-import { toResizedImageSrcSet } from "~/utils/resized-image-url"
+import {
+  toCoverImageSizes,
+  toResizedImageSrcSet,
+  toThumbnailSrcSet,
+} from "~/utils/resized-image-url"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 /**
@@ -32,8 +36,10 @@ export type RankingAwardItem = {
     enTitle?: string | null
     smallThumbnailImageURL: string
     smallThumbnailImageWidth?: number | null
+    smallThumbnailImageHeight?: number | null
     largeThumbnailImageURL?: string | null
     largeThumbnailImageWidth?: number | null
+    largeThumbnailImageHeight?: number | null
     likesCount?: number | null
     rating?: string | null
     subWorksCount?: number | null
@@ -54,6 +60,12 @@ const formatCount = (value: number, locale: SupportedLocale) => {
     ? `${(value / 10000).toFixed(value >= 100000 ? 0 : 1)}万`
     : value.toLocaleString("ja-JP")
 }
+
+/** 画像の縦横比（幅 / 高さ）。分からないときは undefined */
+const toAspectRatio = (
+  width: number | null | undefined,
+  height: number | null | undefined,
+) => (width && height ? width / height : undefined)
 
 const likesOf = (item: RankingAwardItem) =>
   item.snapshotLikedCount ?? item.work?.likesCount ?? 0
@@ -105,6 +117,9 @@ const PODIUM_ASPECT = {
   2: "aspect-[5/6]",
   3: "aspect-square",
 } as const
+
+/** 上の枠の縦横比（幅 / 高さ。sizes の計算用） */
+const PODIUM_ASPECT_RATIO = { 1: 3 / 4, 2: 5 / 6, 3: 1 } as const
 
 /** ブロックした人・ミュートした人の作品の枠（順位の数字がずれないよう、枠は残して中身だけ伏せる） */
 function HiddenWorkLabel() {
@@ -216,7 +231,25 @@ function PodiumCard(props: {
               work.smallThumbnailImageWidth ??
               undefined,
           })}
-          sizes="(min-width: 1024px) 300px, 34vw"
+          sizes={toCoverImageSizes(
+            [
+              {
+                media: "(min-width: 1024px)",
+                width: "300px",
+                aspectRatio: PODIUM_ASPECT_RATIO[props.rank],
+              },
+              { width: "34vw", aspectRatio: PODIUM_ASPECT_RATIO[props.rank] },
+            ],
+            work.largeThumbnailImageURL
+              ? toAspectRatio(
+                  work.largeThumbnailImageWidth,
+                  work.largeThumbnailImageHeight,
+                )
+              : toAspectRatio(
+                  work.smallThumbnailImageWidth,
+                  work.smallThumbnailImageHeight,
+                ),
+          )}
           className="absolute inset-0 size-full rounded-2xl object-cover md:rounded-3xl"
         />
         {work.rating === "R15" && (
@@ -350,11 +383,28 @@ function RankingListItem(props: {
           src={work.smallThumbnailImageURL}
           alt={title}
           loading="lazy"
-          srcSet={toResizedImageSrcSet(work.smallThumbnailImageURL, {
-            minWidth: 160,
-            maxWidth: work.smallThumbnailImageWidth ?? undefined,
-          })}
-          sizes="(min-width: 1024px) 240px, 80px"
+          srcSet={toThumbnailSrcSet(
+            {
+              url: work.smallThumbnailImageURL,
+              width: work.smallThumbnailImageWidth,
+            },
+            {
+              url: work.largeThumbnailImageURL,
+              width: work.largeThumbnailImageWidth,
+            },
+            { minWidth: 160 },
+          )}
+          // 正方形に切り抜くので、横長の絵は枠より横に広く描かれる（その分大きい版を選ばせる）
+          sizes={toCoverImageSizes(
+            [
+              { media: "(min-width: 1024px)", width: "240px", aspectRatio: 1 },
+              { width: "80px", aspectRatio: 1 },
+            ],
+            toAspectRatio(
+              work.smallThumbnailImageWidth,
+              work.smallThumbnailImageHeight,
+            ),
+          )}
           className="absolute inset-0 size-full object-cover"
         />
         {/* PC: 画像の左上の番号 */}

@@ -19,6 +19,8 @@ export function WorkList(props: Props) {
             title={t.workTitle(work.title, work.enTitle, work)}
             workId={work.id}
             imageUrl={work.smallThumbnailImageURL}
+            largeImageUrl={work.largeThumbnailImageURL}
+            largeImageWidth={work.largeThumbnailImageWidth}
             thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
             size="lg"
             imageWidth={work.smallThumbnailImageWidth}

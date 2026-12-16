@@ -93,6 +93,8 @@ export function HomeAwardWorkSection(props: Props) {
                         )}
                         workId={work.work.id}
                         imageUrl={work.work?.smallThumbnailImageURL}
+                        largeImageUrl={work.work?.largeThumbnailImageURL}
+                        largeImageWidth={work.work?.largeThumbnailImageWidth}
                         subWorksCount={work.work.subWorksCount}
                         thumbnailImagePosition={
                           work.work.thumbnailImagePosition ?? 0
@@ -173,6 +175,8 @@ export const HomeWorkAwardFragment = graphql(
         smallThumbnailImageURL
         smallThumbnailImageHeight
         smallThumbnailImageWidth
+        largeThumbnailImageURL
+        largeThumbnailImageWidth
         thumbnailImagePosition
         subWorksCount
         user {

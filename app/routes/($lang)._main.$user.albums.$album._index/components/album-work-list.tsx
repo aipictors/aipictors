@@ -286,6 +286,8 @@ function SquareAlbumWorkGrid(props: {
                   subWorksCount={work.subWorksCount}
                   commentsCount={work.commentsCount}
                   imageUrl={work.smallThumbnailImageURL}
+                  largeImageUrl={work.largeThumbnailImageURL}
+                  largeImageWidth={work.largeThumbnailImageWidth}
                   thumbnailImagePosition={work.thumbnailImagePosition ?? 0}
                   size="auto"
                   imageWidth={work.smallThumbnailImageWidth}

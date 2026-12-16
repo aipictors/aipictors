@@ -142,6 +142,8 @@ function RankingWorkCard(props: {
                 workId={workItem.work.id}
                 subWorksCount={workItem.work.subWorksCount}
                 imageUrl={workItem.work.smallThumbnailImageURL}
+                largeImageUrl={workItem.work.largeThumbnailImageURL}
+                largeImageWidth={workItem.work.largeThumbnailImageWidth}
                 thumbnailImagePosition={
                   workItem.work.thumbnailImagePosition ?? 0
                 }
@@ -339,6 +341,7 @@ export const AiEvaluationRankingListItemFragment = graphql(
       smallThumbnailImageHeight
       smallThumbnailImageWidth
       largeThumbnailImageURL
+      largeThumbnailImageWidth
       isLiked
       thumbnailImagePosition
       subWorksCount

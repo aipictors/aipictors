@@ -53,6 +53,8 @@ export function HomePromotionStrip(props: Props) {
               workId={work.id}
               title={t.workTitle(work.title, work.enTitle, work)}
               imageUrl={work.smallThumbnailImageURL}
+              largeImageUrl={work.largeThumbnailImageURL}
+              largeImageWidth={work.largeThumbnailImageWidth}
               imageWidth={work.smallThumbnailImageWidth}
               imageHeight={work.smallThumbnailImageHeight}
               thumbnailImagePosition={work.thumbnailImagePosition ?? 0}

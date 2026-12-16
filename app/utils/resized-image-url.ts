@@ -95,6 +95,28 @@ export function toResizedImageUrl(
 }
 
 /**
+ * 決まった大きさで出す画像（src を toResizedImageUrl(url, width) にしているもの）の、画素密度ごとの srcset。
+ * PC の Retina（2 倍）やスマホ（3 倍）では width の版だと画素が足りず、引き伸ばされてぼけるので、
+ * 2 倍・3 倍の画面には大きい版を選ばせる。files.aipictors.com 以外（縮小版の置き場が違うもの）は undefined
+ */
+export function toResizedImageDensitySrcSet(
+  url: string | null | undefined,
+  width: number,
+  options: { still?: boolean } = {},
+): string | undefined {
+  if (!isResizable(url)) return undefined
+  const entries: string[] = []
+  let previous: string | undefined
+  for (const density of [1, 2, 3]) {
+    const resized = toResizedImageUrl(url, width * density, options)
+    if (!resized || resized === previous) break
+    entries.push(`${resized} ${density}x`)
+    previous = resized
+  }
+  return entries.length > 1 ? entries.join(", ") : undefined
+}
+
+/**
  * 縮小版の URL が読めなかったときに次に試す URL。
  * R2 に無い縮小版 → 縮小の Worker（作って返す）→ 元の画像。それ以外は null
  */
@@ -152,6 +174,34 @@ export function toCoverImageSizes(
 }
 
 /**
+ * object-cover の枠（縦横比 frameAspectRatio）に画像（imageAspectRatio）を切り抜いて出すときの sizes。
+ * 枠より横長の絵は高さで合わせて横にはみ出すので、sizes の各幅をその分だけ大きくする（メディア条件はそのまま）。
+ * 分からないとき・枠より縦長のときは sizes をそのまま返す
+ */
+export function scaleCoverImageSizes(
+  sizes: string,
+  imageAspectRatio: number | null | undefined,
+  frameAspectRatio: number,
+): string {
+  if (!imageAspectRatio || imageAspectRatio <= 0 || frameAspectRatio <= 0) {
+    return sizes
+  }
+  const scale = imageAspectRatio / frameAspectRatio
+  if (scale <= 1.05) return sizes
+  const factor = Math.round(scale * 100) / 100
+  return sizes
+    .split(",")
+    .map((entry) =>
+      entry.replace(
+        /(\d+(?:\.\d+)?)(px|vw)\s*$/,
+        (_, n: string, unit: string) =>
+          `${Math.round(Number(n) * factor)}${unit}`,
+      ),
+    )
+    .join(",")
+}
+
+/**
  * srcset 用の文字列。maxWidth（元画像の幅）を超える幅は作らない。
  * 一番大きい候補も元画像ではなく再圧縮版にする（元画像は画質が高く重い）。
  * large は元画像の幅（maxWidth）が分かっている大きい表示用で、1920・2560px も候補にする
@@ -187,6 +237,47 @@ export function toResizedImageSrcSet(
     entries.push(`${toUrl(maxWidth)} ${Math.round(maxWidth)}w`)
   }
   return entries.length > 0 ? entries.join(", ") : undefined
+}
+
+/**
+ * 小さいサムネイル（高さ 400px ほど）の srcset に、それより大きい幅の候補を大きいサムネイルから足す。
+ * 一覧は小さいサムネイルから縮小版を作るが、PC の Retina やスマホで大きめの枠に出すと
+ * 小さいサムネイルの幅（270〜600px）では画素が足りず、引き伸ばされてぼけていた。
+ * 小さい幅の候補は今までどおり小さいサムネイルの版（作り済みの縮小版がそのまま使える）。
+ * 幅が分からないときは足さない（どの候補が本当に大きいか分からないため）
+ */
+export function toThumbnailSrcSet(
+  small: { url: string | null | undefined; width?: number | null },
+  large: { url?: string | null; width?: number | null } | null | undefined,
+  options: { minWidth?: number } = {},
+): string | undefined {
+  const smallWidth = small.width || undefined
+  const base = toResizedImageSrcSet(small.url, {
+    minWidth: options.minWidth,
+    maxWidth: smallWidth,
+  })
+  const largeWidth = large?.width || 0
+  if (!smallWidth || !isResizable(large?.url) || largeWidth <= smallWidth) {
+    return base
+  }
+  const largeKey = large.url.slice(RESIZABLE_ORIGIN.length)
+  const toLargeUrl = (w: number) =>
+    `${VARIANT_PREFIX}${pickWidth(w)}/${largeKey}`
+  const extra = RESIZED_IMAGE_WIDTHS.filter(
+    (w) => w > smallWidth && w < largeWidth,
+  ).map((w) => `${toLargeUrl(w)} ${w}w`)
+  // 一番大きい候補は大きいサムネイルの実際の幅（1280px を超えるときは 1280px 版）
+  const lastWidth = Math.min(
+    largeWidth,
+    RESIZED_IMAGE_WIDTHS[RESIZED_IMAGE_WIDTHS.length - 1],
+  )
+  if (
+    lastWidth > smallWidth &&
+    !extra.some((e) => e.endsWith(` ${lastWidth}w`))
+  ) {
+    extra.push(`${toLargeUrl(lastWidth)} ${Math.round(lastWidth)}w`)
+  }
+  return [base, ...extra].filter(Boolean).join(", ") || undefined
 }
 
 /**

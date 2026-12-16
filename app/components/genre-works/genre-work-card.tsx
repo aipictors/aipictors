@@ -6,8 +6,9 @@ import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
-  toResizedImageSrcSet,
+  scaleCoverImageSizes,
   toResizedImageUrl,
+  toThumbnailSrcSet,
 } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
@@ -21,6 +22,16 @@ type Props = {
   sizes: string
   /** 順位（1 始まり）。あれば画像の左上に出す */
   rank?: number
+}
+
+/** aspect-square・aspect-[3/4] などのクラスの縦横比（幅 / 高さ） */
+const toFrameAspectRatio = (aspectClassName: string): number => {
+  const match = aspectClassName.match(
+    /aspect-\[(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\]/,
+  )
+  if (match) return Number(match[1]) / Number(match[2])
+  if (aspectClassName.includes("aspect-video")) return 16 / 9
+  return 1
 }
 
 const RANK_CLASS_NAMES: Record<number, string> = {
@@ -50,11 +61,22 @@ export function GenreWorkCard(props: Props) {
       >
         <OptimizedImage
           src={toResizedImageUrl(imageUrl, 320) ?? imageUrl}
-          srcSet={toResizedImageSrcSet(imageUrl, {
-            minWidth: 160,
-            maxWidth: work.smallThumbnailImageWidth || undefined,
-          })}
-          sizes={props.sizes}
+          srcSet={toThumbnailSrcSet(
+            { url: imageUrl, width: work.smallThumbnailImageWidth },
+            {
+              url: work.largeThumbnailImageURL,
+              width: work.largeThumbnailImageWidth,
+            },
+            { minWidth: 160 },
+          )}
+          // 枠に切り抜くので、枠より横長の絵は横に広く描かれる（その分大きい版を選ばせる）
+          sizes={scaleCoverImageSizes(
+            props.sizes,
+            work.smallThumbnailImageWidth && work.smallThumbnailImageHeight
+              ? work.smallThumbnailImageWidth / work.smallThumbnailImageHeight
+              : undefined,
+            toFrameAspectRatio(props.aspectClassName),
+          )}
           alt={t.workTitle(work.title, work.enTitle, work)}
           width={work.smallThumbnailImageWidth}
           height={work.smallThumbnailImageHeight}

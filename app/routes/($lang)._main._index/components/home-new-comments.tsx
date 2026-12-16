@@ -5,7 +5,10 @@ import { containsJapanese, useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
 import { isEmptyComment } from "~/utils/empty-comment"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { toElapsedTimeEnText } from "~/utils/to-elapsed-time-en-text"
 import { toElapsedTimeText } from "~/utils/to-elapsed-time-text"
 
@@ -65,6 +68,10 @@ export function HomeNewCommentsSection(props: Props) {
               >
                 <img
                   src={toResizedImageUrl(work.smallThumbnailImageURL, 96)}
+                  srcSet={toResizedImageDensitySrcSet(
+                    work.smallThumbnailImageURL,
+                    96,
+                  )}
                   alt=""
                   width={48}
                   height={48}
