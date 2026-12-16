@@ -14589,6 +14589,10 @@ msgstr "注意事項（加入期間・解約・返金について）"
 msgid "夜のネオン街"
 msgstr "夜のネオン街"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr "この画面を閉じても生成は続きます。"
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16355,6 +16359,7 @@ msgstr "R15も表示する"
 msgid "Camera Raw フィルター"
 msgstr "Camera Raw フィルター"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "設定できませんでした。時間をおいてもう一度お試しください。"
@@ -26608,6 +26613,10 @@ msgstr "プロフィールに出す実績"
 msgid "使う"
 msgstr "使う"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr "生成が終わったら通知でお知らせします。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "ControlNetの手法を選ぶ"
@@ -30785,6 +30794,10 @@ msgstr "本当にこの作品を削除しますか？"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "使えるスタンプはありません"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr "終わったら通知でお知らせします"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35046,6 +35059,10 @@ msgstr "ひとつ星"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "作品の説明などに作者の名前を書いて使ってください"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr "終わったら通知する"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44486,6 +44503,7 @@ msgstr "{0} で作者が設定した利用条件（参考）"
 msgid "リクエストを送りました"
 msgstr "リクエストを送りました"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "ブラウザで通知が許可されませんでした。"

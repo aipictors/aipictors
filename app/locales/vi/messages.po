@@ -14590,6 +14590,10 @@ msgstr "Lưu ý (chu kỳ thanh toán, hủy, hoàn tiền)"
 msgid "夜のネオン街"
 msgstr "Phố neon về đêm"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16356,6 +16360,7 @@ msgstr "Hiển thị cả R15"
 msgid "Camera Raw フィルター"
 msgstr "Bộ lọc Camera Raw"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Không thể cài đặt. Vui lòng thử lại sau."
@@ -26609,6 +26614,10 @@ msgstr "Thành tựu hiển thị trên hồ sơ"
 msgid "使う"
 msgstr "Sử dụng"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Chọn phương thức ControlNet"
@@ -30786,6 +30795,10 @@ msgstr "Bạn có chắc chắn muốn xóa tác phẩm này không?"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "Không có sticker nào khả dụng"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35047,6 +35060,10 @@ msgstr "Ngôi sao đơn"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "Vui lòng ghi nguồn tác giả trong mô tả tác phẩm khi sử dụng"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44487,6 +44504,7 @@ msgstr "Điều kiện sử dụng do tác giả thiết lập trên {0} (Tham k
 msgid "リクエストを送りました"
 msgstr "Đã gửi yêu cầu đặt hàng"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "Trình duyệt không cho phép thông báo."

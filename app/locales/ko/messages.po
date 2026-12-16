@@ -14589,6 +14589,10 @@ msgstr "유의 사항(가입 기간, 해지, 환불)"
 msgid "夜のネオン街"
 msgstr "밤의 네온 거리"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16355,6 +16359,7 @@ msgstr "R15도 표시"
 msgid "Camera Raw フィルター"
 msgstr "Camera Raw 필터"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "설정하지 못했어요. 잠시 후 다시 시도해 주세요."
@@ -26607,6 +26612,10 @@ msgstr "프로필에 표시할 업적"
 msgid "使う"
 msgstr "사용"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "ControlNet 방식 선택"
@@ -30784,6 +30793,10 @@ msgstr "정말 이 항목을 삭제할까요?"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "사용 가능한 스티커가 없어요"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35045,6 +35058,10 @@ msgstr "별 하나"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "사용 시 작품 설명 등에 저자 이름을 기재해 주세요"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44485,6 +44502,7 @@ msgstr "{0}에서 제작자가 설정한 이용 조건(참고)"
 msgid "リクエストを送りました"
 msgstr "의뢰를 보냈어요"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "브라우저에서 알림이 허용되지 않았어요."

@@ -14589,6 +14589,10 @@ msgstr "Важные условия (период оплаты, отмена, в
 msgid "夜のネオン街"
 msgstr "Ночной неоновый город"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16355,6 +16359,7 @@ msgstr "Показывать R15"
 msgid "Camera Raw フィルター"
 msgstr "Фильтр Camera Raw"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Не удалось настроить уведомления. Пожалуйста, попробуйте позже."
@@ -26607,6 +26612,10 @@ msgstr "Достижения в профиле"
 msgid "使う"
 msgstr "Использовать"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Выбрать метод ControlNet"
@@ -30784,6 +30793,10 @@ msgstr "Вы действительно хотите удалить эту ра�
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "Нет доступных стикеров"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35045,6 +35058,10 @@ msgstr "Одиночная звезда"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "Пожалуйста, укажите автора в описании работы при использовании"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44485,6 +44502,7 @@ msgstr "Условия использования, установленные а
 msgid "リクエストを送りました"
 msgstr "Заказ отправлен"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "Уведомления не разрешены в браузере."

@@ -14589,6 +14589,10 @@ msgstr "Letras miúdas (período de cobrança, cancelamento, reembolsos)"
 msgid "夜のネオン街"
 msgstr "Cidade de Néon"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16355,6 +16359,7 @@ msgstr "Mostrar R15"
 msgid "Camera Raw フィルター"
 msgstr "Filtro Camera Raw"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Não foi possível configurar as notificações. Tente novamente mais tarde."
@@ -26608,6 +26613,10 @@ msgstr "Conquistas exibidas no perfil"
 msgid "使う"
 msgstr "Usar"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Escolher método do ControlNet"
@@ -30785,6 +30794,10 @@ msgstr "Tem certeza de que deseja excluir este item?"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "Nenhuma figurinha utilizável"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35046,6 +35059,10 @@ msgstr "Estrela Solitária"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "Por favor, dê crédito ao autor na descrição da obra ao usar isto"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44486,6 +44503,7 @@ msgstr "Condições de uso definidas pelo autor em {0} (referência)"
 msgid "リクエストを送りました"
 msgstr "Encomenda enviada"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "As notificações não foram permitidas no navegador."

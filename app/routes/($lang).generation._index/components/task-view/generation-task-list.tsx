@@ -1,16 +1,16 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { type FragmentOf, graphql } from "gql.tada"
-import { StudioTaskSceneBadge } from "~/routes/($lang).generation_.studio/components/studio-task-scene-badge"
 import { Suspense, useEffect, useMemo, useState } from "react"
 import { ErrorBoundary } from "react-error-boundary"
 import { toast } from "sonner"
+import { GenerationContinueNotice } from "~/components/generation/generation-continue-notice"
 import { ResponsivePagination } from "~/components/responsive-pagination"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { ScrollArea } from "~/components/ui/scroll-area"
-import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { useContentText } from "~/hooks/use-content-text"
+import { useLayoutVariant } from "~/hooks/use-layout-variant"
 import { cn } from "~/lib/utils"
 import { ErrorResultCard } from "~/routes/($lang).generation._index/components/error-result-card"
 import { FallbackTaskCard } from "~/routes/($lang).generation._index/components/fallback-task-card"
@@ -23,12 +23,12 @@ import { PendingGenerationCard } from "~/routes/($lang).generation._index/compon
 import { PlanUpgradePrompt } from "~/routes/($lang).generation._index/components/plan-upgrade-prompt"
 import { MobilePullToRefresh } from "~/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
+import { useFinishingGenerationTasks } from "~/routes/($lang).generation._index/hooks/use-finishing-generation-tasks"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
-import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
-import { useFinishingGenerationTasks } from "~/routes/($lang).generation._index/hooks/use-finishing-generation-tasks"
 import { usePendingGenerationRequests } from "~/routes/($lang).generation._index/hooks/use-pending-generation-requests"
+import { useRestoreGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-restore-generation-noise"
 import { toTaskSizeType } from "~/routes/($lang).generation._index/types/generation-size"
 import type { TaskContentPositionType } from "~/routes/($lang).generation._index/types/task-content-position-type"
 import { isInfoOnlyHistory } from "~/routes/($lang).generation._index/utils/generation-retention"
@@ -37,6 +37,7 @@ import {
   toPostedWorkMap,
   toSearchableSeeds,
 } from "~/routes/($lang).generation._index/utils/posted-generations"
+import { StudioTaskSceneBadge } from "~/routes/($lang).generation_.studio/components/studio-task-scene-badge"
 
 type Props = {
   rating: number
@@ -336,36 +337,50 @@ export function GenerationTaskList(props: Props) {
       ))}
       {combinedTasks.map((task) => (
         <div key={task.id} className="relative">
-        <StudioTaskSceneBadge nanoid={task.nanoid} />
-        <ErrorBoundary fallback={<ErrorResultCard />}>
-          <Suspense fallback={<FallbackTaskCard />}>
-            <GenerationTaskCard
-              task={task}
-              taskIds={taskIdList}
-              taskContentPositionType={props.taskContentPositionType}
-              isEditMode={props.isEditMode}
-              isSelected={props.selectedTaskIds.includes(task.nanoid ?? "")}
-              sizeType={props.thumbnailSize}
-              isDialog={state === "HISTORY_LIST_FULL"}
-              rating={props.rating}
-              selectedTaskIds={props.selectedTaskIds}
-              userToken={props.userToken}
-              onClick={() => onSelectTask(task.nanoid, task.status)}
-              onCancel={props.onCancel}
-              onRestore={onRestore}
-              onSelectTask={onSelectTask}
-              onDelete={onDelete}
-              postedWorkId={postedWorks.get(task.nanoid ?? "")}
-            />
-          </Suspense>
-        </ErrorBoundary>
+          <StudioTaskSceneBadge nanoid={task.nanoid} />
+          <ErrorBoundary fallback={<ErrorResultCard />}>
+            <Suspense fallback={<FallbackTaskCard />}>
+              <GenerationTaskCard
+                task={task}
+                taskIds={taskIdList}
+                taskContentPositionType={props.taskContentPositionType}
+                isEditMode={props.isEditMode}
+                isSelected={props.selectedTaskIds.includes(task.nanoid ?? "")}
+                sizeType={props.thumbnailSize}
+                isDialog={state === "HISTORY_LIST_FULL"}
+                rating={props.rating}
+                selectedTaskIds={props.selectedTaskIds}
+                userToken={props.userToken}
+                onClick={() => onSelectTask(task.nanoid, task.status)}
+                onCancel={props.onCancel}
+                onRestore={onRestore}
+                onSelectTask={onSelectTask}
+                onDelete={onDelete}
+                postedWorkId={postedWorks.get(task.nanoid ?? "")}
+              />
+            </Suspense>
+          </ErrorBoundary>
         </div>
       ))}
     </div>
   )
 
+  // 生成中（送信中・順番待ち・予約を含む）の間だけ、画面を閉じても続くことと完了通知の案内を出す
+  const isGeneratingNow =
+    pendingCards.length > 0 ||
+    activeTasks.some(
+      (task) =>
+        !task.imageUrl &&
+        (task.status === "PENDING" ||
+          task.status === "IN_PROGRESS" ||
+          task.status === "RESERVED"),
+    )
+
   return (
     <div className="flex min-h-0 flex-1 flex-col">
+      {isGeneratingNow && (
+        <GenerationContinueNotice className="shrink-0 px-2 pb-1 md:px-4" />
+      )}
       {/* モバイル: プル・トゥ・リフレッシュ付きスクロール */}
       {showMobile && (
         <div className="md:hidden">

@@ -14590,6 +14590,10 @@ msgstr "ข้อควรระวัง (รอบบิล ยกเลิก
 msgid "夜のネオン街"
 msgstr "เมืองนีออนยามค่ำคืน"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16356,6 +16360,7 @@ msgstr "แสดง R15 ด้วย"
 msgid "Camera Raw フィルター"
 msgstr "ฟิลเตอร์ Camera Raw"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "ไม่สามารถตั้งค่าได้ โปรดลองอีกครั้งในภายหลัง"
@@ -26610,6 +26615,10 @@ msgstr "ความสำเร็จที่แสดงบนโปรไฟ
 msgid "使う"
 msgstr "ใช้"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "เลือกวิธี ControlNet"
@@ -30787,6 +30796,10 @@ msgstr "ต้องการลบผลงานนี้จริงๆ ห�
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "ไม่มีสติกเกอร์ที่ใช้งานได้"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35048,6 +35061,10 @@ msgstr "ดาวดวงเดียว"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "โปรดให้เครดิตผู้สร้างในคำอธิบายผลงานเมื่อนำไปใช้"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44488,6 +44505,7 @@ msgstr "เงื่อนไขการใช้งานที่ผู้ส
 msgid "リクエストを送りました"
 msgstr "ส่งคอมมิชชันแล้ว"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "เบราว์เซอร์ไม่อนุญาตการแจ้งเตือน"

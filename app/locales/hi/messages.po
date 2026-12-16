@@ -14589,6 +14589,10 @@ msgstr "बारीक शर्तें (बिलिंग अवधि, र
 msgid "夜のネオン街"
 msgstr "नियॉन सिटी"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16355,6 +16359,7 @@ msgstr "R15 भी दिखाएँ"
 msgid "Camera Raw フィルター"
 msgstr "Camera Raw फ़िल्टर"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "सेटअप नहीं हो सका। कृपया कुछ समय बाद फिर से प्रयास करें।"
@@ -26607,6 +26612,10 @@ msgstr "प्रोफ़ाइल पर दिखने वाली उप�
 msgid "使う"
 msgstr "उपयोग करें"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "ControlNet का तरीका चुनें"
@@ -30784,6 +30793,10 @@ msgstr "क्या आप वाकई इस कृति को हटान
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "कोई उपयोग करने योग्य स्टिकर नहीं"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35045,6 +35058,10 @@ msgstr "सिंगल स्टार"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "इसका उपयोग करते समय कृपया काम के विवरण में लेखक का श्रेय दें"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44485,6 +44502,7 @@ msgstr "{0} पर लेखक द्वारा निर्धारित �
 msgid "リクエストを送りました"
 msgstr "कमीशन भेजा गया"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "ब्राउज़र में सूचनाओं की अनुमति नहीं दी गई थी।"

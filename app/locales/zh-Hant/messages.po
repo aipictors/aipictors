@@ -14589,6 +14589,10 @@ msgstr "注意事項（計費週期、取消、退款）"
 msgid "夜のネオン街"
 msgstr "霓虹夜街"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16355,6 +16359,7 @@ msgstr "同時顯示 R15"
 msgid "Camera Raw フィルター"
 msgstr "Camera Raw 濾鏡"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "無法設定，請稍後再試。"
@@ -26608,6 +26613,10 @@ msgstr "個人檔案中展示的成就"
 msgid "使う"
 msgstr "使用"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "選擇 ControlNet 方法"
@@ -30785,6 +30794,10 @@ msgstr "確定要刪除這個作品嗎？"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "沒有可用的貼圖"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35046,6 +35059,10 @@ msgstr "一顆星"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "使用此素材時，請在作品說明等處註明作者名稱"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44486,6 +44503,7 @@ msgstr "作者在 {0} 上設定的使用條件（參考）"
 msgid "リクエストを送りました"
 msgstr "已送出委託"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "瀏覽器未允許通知。"

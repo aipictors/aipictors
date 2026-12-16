@@ -14590,6 +14590,10 @@ msgstr "Viktig information (abonnemangsperiod, uppsägning, återbetalning)"
 msgid "夜のネオン街"
 msgstr "Neonstad på natten"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16356,6 +16360,7 @@ msgstr "Visa R15"
 msgid "Camera Raw フィルター"
 msgstr "Camera Raw-filter"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Kunde inte ställa in aviseringar. Försök igen senare."
@@ -26609,6 +26614,10 @@ msgstr "Prestationer som visas på profilen"
 msgid "使う"
 msgstr "Använd"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Välj ControlNet-metod"
@@ -30786,6 +30795,10 @@ msgstr "Är du säker på att du vill ta bort detta verk?"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "Inga användbara klistermärken"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35047,6 +35060,10 @@ msgstr "Ensam stjärna"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "Ange författarens namn i beskrivningen när du använder detta"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44487,6 +44504,7 @@ msgstr "Användarvillkor satta av författaren på {0} (referens)"
 msgid "リクエストを送りました"
 msgstr "Beställning skickad"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "Aviseringar tilläts inte i webbläsaren."

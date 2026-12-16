@@ -14590,6 +14590,10 @@ msgstr "Perhatian (Periode langganan, pembatalan, pengembalian dana)"
 msgid "夜のネオン街"
 msgstr "Kota Neon Malam"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "この画面を閉じても生成は続きます。"
+msgstr ""
+
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "ランキング条件すべて"
@@ -16356,6 +16360,7 @@ msgstr "Tampilkan juga R15"
 msgid "Camera Raw フィルター"
 msgstr "Filter Camera Raw"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "設定できませんでした。時間をおいてもう一度お試しください。"
 msgstr "Gagal mengatur. Silakan coba lagi nanti."
@@ -26609,6 +26614,10 @@ msgstr "Pencapaian yang ditampilkan di profil"
 msgid "使う"
 msgstr "Gunakan"
 
+#: app/components/generation/generation-continue-notice.tsx
+msgid "生成が終わったら通知でお知らせします。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
 msgstr "Pilih metode ControlNet"
@@ -30786,6 +30795,10 @@ msgstr "Apakah Anda yakin ingin menghapus karya ini?"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "使えるスタンプはありません"
 msgstr "Tidak ada stiker yang dapat digunakan"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知でお知らせします"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -35047,6 +35060,10 @@ msgstr "Bintang Tunggal"
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 msgid "作品の説明などに作者の名前を書いて使ってください"
 msgstr "Cantumkan nama penulis dalam deskripsi karya saat menggunakan ini"
+
+#: app/components/generation/generation-continue-notice.tsx
+msgid "終わったら通知する"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -44487,6 +44504,7 @@ msgstr "Ketentuan penggunaan yang ditetapkan penulis di {0} (Referensi)"
 msgid "リクエストを送りました"
 msgstr "Komisi telah dikirim"
 
+#: app/components/generation/generation-continue-notice.tsx
 #: app/routes/($lang).settings.push-notification/components/setting-fcm-form.tsx
 msgid "ブラウザで通知が許可されませんでした。"
 msgstr "Notifikasi tidak diizinkan di browser."

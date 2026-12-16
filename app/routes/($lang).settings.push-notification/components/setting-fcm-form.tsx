@@ -1,6 +1,4 @@
 import { useLingui } from "@lingui/react/macro"
-import { useMutation, useQuery } from "@apollo/client/index"
-import { graphql } from "gql.tada"
 import {
   BellOffIcon,
   BellRingIcon,
@@ -9,113 +7,28 @@ import {
   SendIcon,
   ShieldAlertIcon,
 } from "lucide-react"
-import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
-import { config } from "~/config"
-import { AuthContext } from "~/contexts/auth-context"
+import { useWebPushRegistration } from "~/hooks/use-web-push-registration"
 import { cn } from "~/lib/utils"
 import {
   isIosBrowserTab,
-  LOCAL_TOKEN_KEY,
   type PushStatus,
-  shouldRefreshToken,
-  toPushStatus,
 } from "~/routes/($lang).settings.push-notification/utils/push-status"
-
-const isPushSupported = () =>
-  typeof window !== "undefined" &&
-  "Notification" in window &&
-  "serviceWorker" in navigator &&
-  "PushManager" in window
-
-const readLocalToken = () => {
-  try {
-    return window.localStorage.getItem(LOCAL_TOKEN_KEY)
-  } catch {
-    return null
-  }
-}
-
-const writeLocalToken = (token: string | null) => {
-  try {
-    if (token === null) window.localStorage.removeItem(LOCAL_TOKEN_KEY)
-    else window.localStorage.setItem(LOCAL_TOKEN_KEY, token)
-  } catch {}
-}
-
-/** このブラウザのトークン。通知が許可されていないと許可のダイアログが出る */
-const fetchBrowserToken = async () => {
-  const { getMessaging, getToken } = await import("firebase/messaging")
-  return getToken(getMessaging(), { vapidKey: config.fcm.vapidKey })
-}
 
 /**
  * ブラウザのPush通知をオン・オフする。今の状態（このブラウザに届くか）を大きく見せる
  */
 export function SettingFcmForm() {
   const { t } = useLingui()
-  const authContext = useContext(AuthContext)
+  const push = useWebPushRegistration()
+  const { status, busy } = push
 
-  const { data, loading: isLoadingViewer } = useQuery(viewerWebFcmTokenQuery, {
-    skip: authContext.isLoading || authContext.isNotLoggedIn,
-    fetchPolicy: "network-only",
-  })
-  const [mutation] = useMutation(updateAccountWebFcmTokenMutation)
-
-  const [isMounted, setIsMounted] = useState(false)
-  const [permission, setPermission] = useState<NotificationPermission | null>(
-    null,
-  )
-  const [serverToken, setServerToken] = useState<string | null>(null)
-  const [currentToken, setCurrentToken] = useState<string | null | undefined>(
-    undefined,
-  )
-  const [busy, setBusy] = useState<"enable" | "test" | "disable" | null>(null)
-
-  useEffect(() => {
-    setIsMounted(true)
-    if (isPushSupported()) setPermission(Notification.permission)
-  }, [])
-
-  useEffect(() => {
-    setServerToken(data?.viewer?.user.webFcmToken ?? null)
-  }, [data])
-
-  // 許可済みなら、このブラウザのトークンを取って、届く先がこのブラウザか確かめる
-  useEffect(() => {
-    if (!isMounted || permission !== "granted" || data === undefined) return
-    let isCancelled = false
-    fetchBrowserToken()
-      .then(async (token) => {
-        if (isCancelled) return
-        setCurrentToken(token)
-        const savedToken = data?.viewer?.user.webFcmToken ?? null
-        if (
-          shouldRefreshToken({
-            serverToken: savedToken,
-            currentToken: token,
-            localToken: readLocalToken(),
-          })
-        ) {
-          await mutation({ variables: { input: { token } } })
-          writeLocalToken(token)
-          setServerToken(token)
-        }
-      })
-      .catch(() => {
-        if (!isCancelled) setCurrentToken(null)
-      })
-    return () => {
-      isCancelled = true
-    }
-  }, [isMounted, permission, data, mutation])
-
-  if (!isMounted || authContext.isLoading || isLoadingViewer) {
+  if (push.isChecking) {
     return <StatusCard status="checking" />
   }
 
-  if (authContext.isNotLoggedIn) {
+  if (!push.isLoggedIn) {
     return (
       <p className="text-muted-foreground text-sm">
         {t`Push通知を設定するにはログインしてください。`}
@@ -123,51 +36,26 @@ export function SettingFcmForm() {
     )
   }
 
-  const status: PushStatus = toPushStatus({
-    isSupported: isPushSupported(),
-    permission,
-    serverToken,
-    currentToken,
-  })
-
   const register = async (kind: "enable" | "test") => {
-    setBusy(kind)
-    try {
-      const result = await Notification.requestPermission()
-      setPermission(result)
-      if (result !== "granted") {
-        toast(t`ブラウザで通知が許可されませんでした。`)
-        return
-      }
-      const token = await fetchBrowserToken()
-      // 登録するとサーバーからテスト通知が送られる
-      await mutation({ variables: { input: { token } } })
-      writeLocalToken(token)
-      setCurrentToken(token)
-      setServerToken(token)
+    const result = await push.register(kind)
+    if (result === "denied") {
+      toast(t`ブラウザで通知が許可されませんでした。`)
+    } else if (result === "error") {
+      toast(t`設定できませんでした。時間をおいてもう一度お試しください。`)
+    } else {
       toast(
         kind === "enable"
           ? t`このブラウザで通知を受け取る設定をしました。テスト通知が届きます。`
           : t`テスト通知を送りました。数秒たっても届かないときは、下の「通知が届かないとき」をご確認ください。`,
       )
-    } catch {
-      toast(t`設定できませんでした。時間をおいてもう一度お試しください。`)
-    } finally {
-      setBusy(null)
     }
   }
 
   const disable = async () => {
-    setBusy("disable")
-    try {
-      await mutation({ variables: { input: { token: null } } })
-      writeLocalToken(null)
-      setServerToken(null)
+    if (await push.disable()) {
       toast(t`Push通知をオフにしました。`)
-    } catch {
+    } else {
       toast(t`オフにできませんでした。時間をおいてもう一度お試しください。`)
-    } finally {
-      setBusy(null)
     }
   }
 
@@ -297,23 +185,3 @@ function StatusCard(props: { status: PushStatus; children?: React.ReactNode }) {
     </div>
   )
 }
-
-const viewerWebFcmTokenQuery = graphql(
-  `query ViewerWebFcmToken {
-    viewer {
-      id
-      user {
-        id
-        webFcmToken
-      }
-    }
-  }`,
-)
-
-const updateAccountWebFcmTokenMutation = graphql(
-  `mutation UpdateAccountWebFcmToken($input: UpdateAccountWebFcmTokenInput!) {
-    updateAccountWebFcmToken(input: $input) {
-      id
-    }
-  }`,
-)
