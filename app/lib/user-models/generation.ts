@@ -88,6 +88,19 @@ export const splitTriggerWords = (
     .filter((word) => word.length > 0)
 }
 
+/**
+ * みんなのモデルのトリガーワードを、プロンプトに入れる文字列にする。
+ * 語が 1 つだけで空白を含むとき（"stylized anime illustration" のような 1 続きの語句）は、
+ * 末尾にカンマを付けて「区切り済み」にする（付けないと公式 LoRA 用の空白区切りの変換で分割される）
+ */
+export const joinUserTriggerWords = (
+  text: string | null | undefined,
+): string => {
+  const words = splitTriggerWords(text)
+  const joined = words.join(", ")
+  return words.length === 1 && /\s/.test(joined) ? `${joined},` : joined
+}
+
 export const formatBytes = (bytes: number): string => {
   if (!Number.isFinite(bytes) || bytes <= 0) return "0 B"
   const units = ["B", "KB", "MB", "GB", "TB"]

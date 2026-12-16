@@ -18,6 +18,7 @@ import { Button } from "~/components/ui/button"
 import { AuthContext } from "~/contexts/auth-context"
 import { MODEL_GENRE_LABELS } from "~/lib/model-genre-label"
 import {
+  joinUserTriggerWords,
   parseUserLoraName,
   splitTriggerWords,
 } from "~/lib/user-models/generation"
@@ -310,9 +311,9 @@ export function GenerationModelLibraryProvider(props: Props) {
       const isSelected = userModelSelection.selectedLoraIds.includes(
         item.userModel.id,
       )
-      const triggerWords = splitTriggerWords(item.userModel.triggerWords)
+      const triggerWords = joinUserTriggerWords(item.userModel.triggerWords)
       if (isSelected || !isFull) {
-        notifyLoraChange(item, !isSelected, triggerWords.join(", "))
+        notifyLoraChange(item, !isSelected, triggerWords)
       }
       userModelSelection.toggleLora(item.userModel)
       return

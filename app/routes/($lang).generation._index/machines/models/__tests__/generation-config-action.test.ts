@@ -375,6 +375,22 @@ describe("getNegativePromptTextFromSd", () => {
       expect(removed.getState().promptText).toBe("hot spring")
     })
 
+    test("みんなのモデルの 1 続きの語句は空白で割らずに入れ、外すと消える", () => {
+      const added = action("hot spring").changeLoraModel(
+        "user_abc",
+        "stylized anime illustration,",
+        0.7,
+      )
+      expect(added.getState().promptText).toBe(
+        "hot spring stylized anime illustration, <lora:user_abc:0.7>,",
+      )
+      const removed = added.changeLoraModel(
+        "user_abc",
+        "stylized anime illustration,",
+      )
+      expect(removed.getState().promptText).toBe("hot spring")
+    })
+
     test("公式 LoRA の空白区切りのトリガーワードも消える・ほかの LoRA は残る", () => {
       const added = action("1girl <lora:other:1>")
         .changeLoraModel("flat2", "flat color", 1)

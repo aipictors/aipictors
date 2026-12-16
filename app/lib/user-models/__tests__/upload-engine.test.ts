@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { createHash } from "node:crypto"
 import {
+  joinUserTriggerWords,
   normalizeLoraWeight,
   parseUserLoraName,
   splitTriggerWords,
@@ -180,5 +181,12 @@ describe("generation helpers", () => {
     expect(normalizeLoraWeight(undefined)).toBe(0.8)
     expect(normalizeLoraWeight(5)).toBe(1)
     expect(splitTriggerWords("a, b、c\n")).toEqual(["a", "b", "c"])
+    expect(joinUserTriggerWords("a, b、c\n")).toBe("a, b, c")
+    // 1 続きの語句は空白で割らない（末尾のカンマで区切り済みにする）
+    expect(joinUserTriggerWords("stylized anime illustration")).toBe(
+      "stylized anime illustration,",
+    )
+    expect(joinUserTriggerWords("watercolor")).toBe("watercolor")
+    expect(joinUserTriggerWords("")).toBe("")
   })
 })

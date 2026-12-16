@@ -3,10 +3,10 @@ import { useLingui } from "@lingui/react/macro"
 import { toast } from "sonner"
 import { useLocalStorage } from "usehooks-ts"
 import {
+  joinUserTriggerWords,
   normalizeLoraWeight,
   parseUserLoraName,
   type SelectedUserCheckpoint,
-  splitTriggerWords,
   toGenerationModelType,
   toUserCheckpointModelName,
   toUserLoraName,
@@ -112,7 +112,7 @@ export function useUserModelSelection() {
       )
       return
     }
-    const triggerWords = splitTriggerWords(model.triggerWords).join(", ")
+    const triggerWords = joinUserTriggerWords(model.triggerWords)
     context.changeLoraModel(
       name,
       // 外すときも渡す（足したときに入れたトリガーワードを消す）
