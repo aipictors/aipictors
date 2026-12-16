@@ -1,7 +1,7 @@
 import { useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
-import { LockKeyholeIcon } from "lucide-react"
+import { ArrowUpNarrowWideIcon, LockKeyholeIcon } from "lucide-react"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
@@ -47,6 +47,9 @@ export function GenerationTaskListView(props: Props) {
 
   const [hidedTaskIds, setHidedTaskIds] = useState<string[]>([])
 
+  // 古い順（いちばん古い履歴から、新しい順と同じページ数までさかのぼれる。サーバーは同じ索引を逆から読むだけ）
+  const [isOldestFirst, setIsOldestFirst] = useState(false)
+
   const page = context.config.page ?? 0
 
   const setPage = (page: number) => {
@@ -56,7 +59,8 @@ export function GenerationTaskListView(props: Props) {
   const { data: tasks, refetch: taskRefetch } = useQuery(
     viewerImageGenerationTasksQuery,
     {
-      skip: authContext.isLoading || authContext.isNotLoggedIn,
+      // 生成中・待ちの分はいちばん新しいので、古い順では取らない
+      skip: authContext.isLoading || authContext.isNotLoggedIn || isOldestFirst,
       variables: {
         limit:
           props.protect !== 1 && (props.rating === 0 || props.rating === -1)
@@ -85,10 +89,12 @@ export function GenerationTaskListView(props: Props) {
           props.protect !== 1 && (props.rating === 0 || props.rating === -1)
             ? 56
             : config.query.maxLimit,
-        offset: Math.max(
-          0,
-          page * 56 - (tasks?.viewer?.imageGenerationTasks?.length ?? 0),
-        ),
+        offset: isOldestFirst
+          ? page * 56
+          : Math.max(
+              0,
+              page * 56 - (tasks?.viewer?.imageGenerationTasks?.length ?? 0),
+            ),
         where: {
           ...(props.rating !== -1 && {
             rating: props.rating,
@@ -96,6 +102,7 @@ export function GenerationTaskListView(props: Props) {
           ...(props.protect !== -1 && {
             isProtected: props.protect === 1,
           }),
+          ...(isOldestFirst && { isOldestFirst: true }),
         },
       },
       fetchPolicy: "cache-and-network",
@@ -184,6 +191,16 @@ export function GenerationTaskListView(props: Props) {
     // ページングもリセットする
     setPage(0)
   }
+
+  const onChangeOldestFirst = (value: boolean) => {
+    setIsOldestFirst(value)
+    setSelectedTaskIds([])
+    setPage(0)
+  }
+
+  const listTasks = isOldestFirst
+    ? []
+    : (tasks?.viewer?.imageGenerationTasks ?? [])
 
   /**
    * 編集モードを切り替える
@@ -393,6 +410,8 @@ export function GenerationTaskListView(props: Props) {
         onChangeThumbnailType={changeThumbnailType}
         onChangeRating={onChangeRating}
         onChangeProtect={onChangeProtect}
+        isOldestFirst={isOldestFirst}
+        onChangeOldestFirst={onChangeOldestFirst}
         setThumbnailSize={updateThumbnailSize}
         setSelectedTaskIds={setSelectedTaskIds}
         setHidedTaskIds={setHidedTaskIds}
@@ -404,7 +423,7 @@ export function GenerationTaskListView(props: Props) {
         )}
         generationInfoItems={[
           ...(results?.viewer?.imageGenerationResults ?? []),
-          ...(tasks?.viewer?.imageGenerationTasks ?? []),
+          ...listTasks,
         ]}
         protectedTaskIds={protectedTaskIds}
         maxProtectedCount={maxProtectedCount}
@@ -431,7 +450,22 @@ export function GenerationTaskListView(props: Props) {
           </button>
         </div>
       )}
-      {tasks !== undefined && results !== undefined && (
+      {isOldestFirst && (
+        <div className="mx-2 mb-2 flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs md:mx-4">
+          <ArrowUpNarrowWideIcon className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <p className="min-w-0 flex-1">
+            {t`古い順に表示しています。いちばん古い履歴から、新しい順と同じページ数までさかのぼれます`}
+          </p>
+          <button
+            type="button"
+            onClick={() => onChangeOldestFirst(false)}
+            className="shrink-0 font-bold text-amber-700 underline-offset-2 hover:underline dark:text-amber-300"
+          >
+            {t`新しい順に戻す`}
+          </button>
+        </div>
+      )}
+      {(isOldestFirst || tasks !== undefined) && results !== undefined && (
         <GenerationTaskList
           currentPage={page}
           hidedTaskIds={hidedTaskIds}
@@ -440,7 +474,7 @@ export function GenerationTaskListView(props: Props) {
           isEditMode={props.isEditMode}
           selectedTaskIds={selectedTaskIds}
           results={results.viewer?.imageGenerationResults ?? []}
-          tasks={tasks.viewer?.imageGenerationTasks ?? []}
+          tasks={listTasks}
           userToken={props.currentUserToken}
           taskContentPositionType={showTaskPositionType}
           onCancel={undefined}

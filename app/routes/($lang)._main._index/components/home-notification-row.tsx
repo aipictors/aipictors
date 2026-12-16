@@ -25,6 +25,8 @@ import {
 import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
 import { useContentText } from "~/hooks/use-content-text"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { formatDate } from "~/utils/format-date"
+import { toJstDisplayDate } from "~/utils/to-jst-display-date"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { NotificationLikedUsers } from "~/routes/($lang)._main._index/components/home-notification-liked-users"
@@ -150,6 +152,20 @@ export function NotificationRowView(props: {
           {i18n.locale === DEFAULT_LOCALE
             ? toElapsedTimeText(item.createdAt)
             : toElapsedTimeEnText(item.createdAt)}
+          {/* フォローはいつのことか日付で追えるように、日時も出す */}
+          {item.kind === "follow" && (
+            <span>
+              {formatDate(
+                toJstDisplayDate(item.createdAt * 1000),
+                "yyyy/MM/dd HH:mm",
+              )}
+            </span>
+          )}
+          {item.isMutual && (
+            <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+              {tl`相互`}
+            </span>
+          )}
           {item.kind === "reply" && (
             <span className="rounded-full bg-indigo-500/15 px-1.5 py-0.5 font-medium text-indigo-700 dark:text-indigo-300">
               {tl`返信`}
@@ -363,7 +379,9 @@ function RowTitle(props: { item: PanelItem; group: PanelItem[] }) {
       return (
         <p className={className}>
           {name}
-          {tl`さんにフォローされました`}
+          {item.isMutual
+            ? tl`さんにフォローされ、相互フォローになりました`
+            : tl`さんにフォローされました`}
         </p>
       )
     case "request":

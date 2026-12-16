@@ -43,6 +43,7 @@ const PanelFollowFragment = graphql(
   `fragment PanelFollow on FollowNotificationNode @_unmask {
     id
     createdAt
+    isMutual
     user { id name iconUrl isFollowee }
   }`,
 )

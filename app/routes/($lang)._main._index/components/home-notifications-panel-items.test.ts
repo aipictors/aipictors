@@ -214,3 +214,29 @@ test("本文もスタンプも推しも無いコメントの通知は出さな�
   ])
   expect(items.map((item) => item.id)).toEqual(["support"])
 })
+
+test("フォローで相互になった通知だけ isMutual にする（ほかの種類には付けない）", () => {
+  const items = toPanelItems([
+    {
+      __typename: "FollowNotificationNode",
+      id: "m",
+      createdAt: 3,
+      user,
+      isMutual: true,
+    },
+    { __typename: "FollowNotificationNode", id: "f", createdAt: 2, user },
+    {
+      __typename: "LikedWorkNotificationNode",
+      id: "l",
+      createdAt: 1,
+      work,
+      user,
+      isMutual: true,
+    },
+  ])
+  expect(items.map((item) => [item.id, item.isMutual])).toEqual([
+    ["m", true],
+    ["f", false],
+    ["l", false],
+  ])
+})

@@ -57,6 +57,8 @@ export type PanelItem = {
   requestId?: string | null
   /** いいねの通知 1 件に含まれるいいねの数（匿名いいねは数件が 1 件にまとまることがある。ふつうは 1） */
   likeCount?: number
+  /** フォローの通知で、このフォローで相互になった（こちらが先にフォローしていた） */
+  isMutual?: boolean
 }
 
 /** 通知ノード（種類で持っている項目が違う） */
@@ -79,6 +81,7 @@ type PanelNode = {
   requestId?: string | null
   /** いいねの通知にまとまっているいいねの数 */
   count?: number | null
+  isMutual?: boolean | null
 }
 
 const KIND_BY_TYPENAME: Record<string, NotificationPanelKind> = {
@@ -118,6 +121,7 @@ const toPanelItem = (node: PanelNode): PanelItem | null => {
     parentComment: kind === "reply" ? (node.comment ?? null) : null,
     requestId: node.requestId ?? null,
     likeCount: kind === "liked" ? Math.max(1, node.count ?? 1) : 1,
+    isMutual: kind === "follow" && node.isMutual === true,
   }
 }
 

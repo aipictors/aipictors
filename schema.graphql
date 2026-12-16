@@ -2351,6 +2351,9 @@ type FollowNotificationNode implements Node {
   createdAt: Int!
   id: ID!
 
+  """このフォローで相互になった（通知を受け取った人が先にフォローしていた）。2026-12-17 より前の通知は false"""
+  isMutual: Boolean!
+
   """種別"""
   type: String!
 
@@ -2870,6 +2873,9 @@ type ImageGenerationResultNode implements Node {
 input ImageGenerationResultsWhereInput {
   dateText: String
   fromDate: String
+
+  """古い順に並べる"""
+  isOldestFirst: Boolean
   isProtected: Boolean
   minRating: Int
 

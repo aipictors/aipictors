@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
+  ArrowUpNarrowWideIcon,
   LockKeyholeIcon,
   MaximizeIcon,
   MinimizeIcon,
@@ -40,6 +41,9 @@ type Props = {
   viewCount?: number
   onChangeRating(rating: number): void
   onChangeProtect(protect: number): void
+  /** 古い順に並べている */
+  isOldestFirst?: boolean
+  onChangeOldestFirst?(value: boolean): void
   onChangeViewCount(count: number): void
   onChangeThumbnailType(type: TaskListThumbnailType): void
   setThumbnailSize(size: number): void
@@ -255,6 +259,26 @@ export function GenerationTaskListActions(props: Props) {
           </span>
         )}
       </Button>
+      {/* 古い順（押すたびに切り替え）。スマホはアイコンだけ */}
+      {props.onChangeOldestFirst && (
+        <Button
+          type="button"
+          onClick={() => props.onChangeOldestFirst?.(!props.isOldestFirst)}
+          variant={props.isOldestFirst ? "default" : "outline"}
+          size="sm"
+          aria-pressed={props.isOldestFirst === true}
+          title={
+            props.isOldestFirst
+              ? t`新しい順に戻す`
+              : t`古い順に表示する（いちばん古い履歴から）`
+          }
+          aria-label={t`古い順`}
+          className="size-8 shrink-0 gap-1 px-0 md:w-auto md:px-2"
+        >
+          <ArrowUpNarrowWideIcon className="size-4" />
+          <span className="hidden md:inline">{t`古い順`}</span>
+        </Button>
+      )}
       {props.showCountInput && props.viewCount && (
         <GenerationTaskCountSelect
           value={props.viewCount}
