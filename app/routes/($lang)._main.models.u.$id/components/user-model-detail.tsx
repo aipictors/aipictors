@@ -39,20 +39,19 @@ import {
   UserModelRatingBadge,
 } from "~/components/user-models/user-model-badges"
 import { UserModelCard } from "~/components/user-models/user-model-card"
-import { UserModelPublishDialog } from "~/components/user-models/user-model-publish-dialog"
 import { UserModelDeleteDialog } from "~/components/user-models/user-model-delete-dialog"
 import { UserModelEditDialog } from "~/components/user-models/user-model-edit-dialog"
-import { UserModelVersionTabs } from "~/routes/($lang)._main.models.u.$id/components/user-model-version-tabs"
 import { UserModelGenerateFlow } from "~/components/user-models/user-model-generate-flow"
 import { useUserModelPickup } from "~/components/user-models/user-model-pickup-banner"
+import { UserModelPublishDialog } from "~/components/user-models/user-model-publish-dialog"
 import { UserModelReportDialog } from "~/components/user-models/user-model-report-dialog"
 import { AuthContext } from "~/contexts/auth-context"
 import { useR18Allowed } from "~/hooks/use-r18-allowed"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { describeRecommendedSettings } from "~/lib/generation-sampler"
 import {
-  isSensitiveUserModelRating,
   baseModelLabel,
+  isSensitiveUserModelRating,
   kindLabel,
   ratingLabel,
 } from "~/lib/user-models/constants"
@@ -72,9 +71,14 @@ import {
 import type { UserModel } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
 import { UserModelDownloadSection } from "~/routes/($lang)._main.models.u.$id/components/user-model-download-section"
+import { UserModelVersionTabs } from "~/routes/($lang)._main.models.u.$id/components/user-model-version-tabs"
 import { UserModelWorksSection } from "~/routes/($lang)._main.models.u.$id/components/user-model-works-section"
 import { dedupeModelImages } from "~/utils/dedupe-model-images"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 
 type Props = {
   id: string
@@ -175,19 +179,27 @@ function UserModelDescriptionRules(props: {
   if (rules.length === 0) return null
   const ja = props.license.descriptionRulesJa
   const showJa =
-    i18n.locale.startsWith("ja") && Array.isArray(ja) && ja.length === rules.length
+    i18n.locale.startsWith("ja") &&
+    Array.isArray(ja) &&
+    ja.length === rules.length
   return (
     <div className="space-y-1.5 rounded-lg border border-dashed px-3 py-2.5">
       <p className="font-medium">{t`作者が説明欄に書いたルール`}</p>
       <ul className="space-y-1.5">
         {rules.map((rule, index) => (
           <li key={rule} className="flex gap-1.5">
-            <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-foreground/50" />
+            <span
+              aria-hidden
+              className="mt-1.5 size-1 shrink-0 rounded-full bg-foreground/50"
+            />
             <span className="min-w-0">
               {showJa ? (
                 <>
                   <span className="block">{ja[index]}</span>
-                  <span className="block text-[11px] text-muted-foreground" lang="en">
+                  <span
+                    className="block text-[11px] text-muted-foreground"
+                    lang="en"
+                  >
                     {rule}
                   </span>
                 </>
@@ -317,7 +329,9 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
               rel="noopener noreferrer nofollow ugc"
               className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
             >
-              <Trans>{sourceSiteName(model.sourceUrl)} で元の条件を確認する</Trans>
+              <Trans>
+                {sourceSiteName(model.sourceUrl)} で元の条件を確認する
+              </Trans>
               <ExternalLinkIcon className="size-3" />
             </a>
           )}
@@ -453,7 +467,8 @@ export function UserModelDetail(props: Props) {
   return (
     <div className="mx-auto w-full max-w-(--breakpoint-xl) px-3 py-4 md:px-6 md:py-6">
       <nav
-        data-breadcrumb aria-label={t`パンくずリスト`}
+        data-breadcrumb
+        aria-label={t`パンくずリスト`}
         className="mb-4 flex items-center gap-1 overflow-x-auto whitespace-nowrap text-muted-foreground text-xs"
       >
         <Link to="/" className="hover:text-foreground">
@@ -510,7 +525,8 @@ export function UserModelDetail(props: Props) {
           {mainImage && isImageBlurred ? (
             <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border bg-muted md:aspect-[4/3]">
               <img
-                src={mainImage}
+                // ぼかして出すだけなので小さい縮小版で足りる
+                src={toResizedImageUrl(mainImage, 240, { generative: true })}
                 alt=""
                 className="size-full scale-110 object-cover blur-2xl"
                 draggable={false}
@@ -563,7 +579,10 @@ export function UserModelDetail(props: Props) {
                   aria-label={t`サンプル画像を表示`}
                 >
                   <img
-                    src={url}
+                    src={toResizedImageUrl(url, 96, { generative: true })}
+                    srcSet={toResizedImageDensitySrcSet(url, 80, {
+                      generative: true,
+                    })}
                     alt={sampleImageAlt}
                     className="size-full object-cover"
                     loading="lazy"

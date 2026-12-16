@@ -6,9 +6,9 @@ import {
   toMainImageSrcSetOptions,
   toOriginalImageMaxWidth,
   toResizedImageDensitySrcSet,
-  toThumbnailSrcSet,
   toResizedImageSrcSet,
   toResizedImageUrl,
+  toThumbnailSrcSet,
 } from "./resized-image-url"
 
 const URL = "https://files.aipictors.com/abc-123"
@@ -188,8 +188,9 @@ test("still を付けた縮小版は縮小の Worker に切り替わっても付
     `${W}/240/abc-123?still=1`,
   )
   expect(nextResizedImageUrl(`${W}/240/abc-123?still=1`)).toBe(URL)
-  expect(toResizedImageSrcSet(URL, { minWidth: 96, maxWidth: 240, still: true }))
-    .toContain("/96/abc-123?still=1 96w")
+  expect(
+    toResizedImageSrcSet(URL, { minWidth: 96, maxWidth: 240, still: true }),
+  ).toContain("/96/abc-123?still=1 96w")
 })
 
 describe("toMainImageSrcSetOptions", () => {
@@ -218,7 +219,11 @@ const S = "https://www.aipictors.com/v2"
 
 test("作品ページのメイン画像はページと同じドメインの縮小版にできる", () => {
   expect(
-    toResizedImageSrcSet(URL, { minWidth: 400, maxWidth: 900, sameOrigin: true }),
+    toResizedImageSrcSet(URL, {
+      minWidth: 400,
+      maxWidth: 900,
+      sameOrigin: true,
+    }),
   ).toBe(
     `${S}/480/abc-123 480w, ${S}/640/abc-123 640w, ${S}/800/abc-123 800w, ${S}/1280/abc-123 900w`,
   )
@@ -252,9 +257,9 @@ test("assets.aipictors.com の webp は _t/<幅>/ の縮小版にする（対応
 })
 
 test("assets の縮小版が無いときは元の画像に戻す", () => {
-  expect(nextResizedImageUrl(`${A}/_t/240/style-gallery/illust/chibi.webp`)).toBe(
-    `${A}/style-gallery/illust/chibi.webp`,
-  )
+  expect(
+    nextResizedImageUrl(`${A}/_t/240/style-gallery/illust/chibi.webp`),
+  ).toBe(`${A}/style-gallery/illust/chibi.webp`)
   const img = element("IMG", { src: `${A}/_t/96/x.webp` })
   img.currentSrc = `${A}/_t/96/x.webp`
   expect(fireError(img)).toBe(true)
@@ -352,4 +357,53 @@ test("小さいサムネイルの srcset に、大きい幅を大きいサムネ
       { url: "https://example.com/a.png", width: 1536 },
     ),
   ).toBe(toResizedImageSrcSet(URL, { maxWidth: 600 }) ?? "")
+})
+
+describe("生成画像（みんなのモデルの画像）", () => {
+  const G =
+    "https://generative-files.aipictors.com/7f855071-8193-4144-b6a4-45fd0db1bf5e"
+  const GK = "g/7f855071-8193-4144-b6a4-45fd0db1bf5e"
+
+  test("generative を付けたときだけ縮小版にする", () => {
+    expect(toResizedImageUrl(G, 200)).toBe(G)
+    expect(toResizedImageUrl(G, 200, { generative: true })).toBe(
+      `${V}/240/${GK}`,
+    )
+    expect(
+      toResizedImageSrcSet(G, { minWidth: 240, maxWidth: 800 }),
+    ).toBeUndefined()
+    expect(
+      toResizedImageSrcSet(G, {
+        generative: true,
+        minWidth: 240,
+        maxWidth: 480,
+      }),
+    ).toBe(`${V}/240/${GK} 240w, ${V}/480/${GK} 480w`)
+    expect(toResizedImageDensitySrcSet(G, 80, { generative: true })).toBe(
+      `${V}/96/${GK} 1x, ${V}/240/${GK} 2x`,
+    )
+  })
+
+  test("uuid でない・クエリ付きの生成画像の URL はそのまま", () => {
+    const odd = "https://generative-files.aipictors.com/abc/thumbnail?token=x"
+    expect(toResizedImageUrl(odd, 200, { generative: true })).toBe(odd)
+  })
+
+  test("縮小の Worker でも読めなければ元の生成画像に戻す", () => {
+    expect(nextResizedImageUrl(`${V}/240/${GK}`)).toBe(`${W}/240/${GK}`)
+    expect(nextResizedImageUrl(`${W}/240/${GK}`)).toBe(G)
+  })
+})
+
+test("head のスクリプト: 生成画像の縮小版は Worker を経て元の生成画像に戻す", () => {
+  const GK = "g/7f855071-8193-4144-b6a4-45fd0db1bf5e"
+  const img = element("IMG", { src: `${V}/240/${GK}` })
+  img.currentSrc = `${V}/240/${GK}`
+  expect(fireError(img)).toBe(true)
+  expect(img.getAttribute("src")).toBe(`${W}/240/${GK}`)
+  img.currentSrc = `${W}/240/${GK}`
+  expect(fireError(img)).toBe(true)
+  expect(img.getAttribute("src")).toBe(
+    "https://generative-files.aipictors.com/7f855071-8193-4144-b6a4-45fd0db1bf5e",
+  )
 })

@@ -11,9 +11,9 @@ import {
 import { Scene3dButton } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-button"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
-import { useGenerationPerkFocus } from "~/routes/($lang).generation._index/utils/generation-perk-focus"
 import { findControlNetUnsupportedLabel } from "~/routes/($lang).generation._index/utils/controlnet-support"
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
+import { useGenerationPerkFocus } from "~/routes/($lang).generation._index/utils/generation-perk-focus"
 
 /** composite = 「3Dで構図」の合成（画像から生成と ControlNet を一緒に使う。ボタンには出さない） */
 type ReferenceImageMode = "none" | "i2i" | "controlnet" | "composite"
@@ -132,12 +132,12 @@ export function GenerationConfigReferenceImage() {
   }[] = [
     {
       value: "none",
-      label: t({ message: `なし`, context: "None" }),
+      label: t({ message: "なし", context: "None" }),
       description: t`参照画像を使いません。`,
     },
     {
       value: "i2i",
-      label: t({ message: `画像から生成`, context: "Generate from image" }),
+      label: t({ message: "画像から生成", context: "Generate from image" }),
       description: t`元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。`,
     },
     ...(controlNetUnsupportedLabel === null

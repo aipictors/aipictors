@@ -218,7 +218,7 @@ export function UserModelRecommendedSettingsFields(props: Props) {
       </div>
       <div className="space-y-1.5">
         <Label className="text-xs" htmlFor="recommended-negative-prompt">
-          {t({ message: `ネガティブプロンプト`, context: "Negative Prompt" })}
+          {t({ message: "ネガティブプロンプト", context: "Negative Prompt" })}
         </Label>
         <Textarea
           id="recommended-negative-prompt"

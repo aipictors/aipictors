@@ -120,7 +120,7 @@ export function ImageModelCard(props: Props) {
               <Badge className="gap-1">
                 <CoinIcon className="h-4 w-4 shrink-0" />
                 <span>{coinCost}</span>
-                <span>{t({ message: `コイン`, context: "coins" })}</span>
+                <span>{t({ message: "コイン", context: "coins" })}</span>
               </Badge>
             )}
             {props.displayName === "flux.1 schnell" && (
@@ -141,7 +141,7 @@ export function ImageModelCard(props: Props) {
         <div className="absolute right-2 bottom-2 left-2 z-10 flex flex-wrap gap-1">
           {props.type === "FLUX" && (
             <Badge>
-              {t({ message: `STANDARD以上`, context: "super fast generation" })}
+              {t({ message: "STANDARD以上", context: "super fast generation" })}
             </Badge>
           )}
           {isNoQueueModel && (
@@ -157,7 +157,7 @@ export function ImageModelCard(props: Props) {
           <p className="flex items-center gap-1 font-semibold text-sky-600 text-xs dark:text-sky-400">
             <CoinIcon className="h-4 w-4 shrink-0" />
             <span>{coinCost}</span>
-            <span>{t({ message: `コイン`, context: "coins" })}</span>
+            <span>{t({ message: "コイン", context: "coins" })}</span>
             {generationSeconds !== null && (
               <span className="font-normal text-muted-foreground">
                 {t`・1枚 約${generationSeconds}秒`}

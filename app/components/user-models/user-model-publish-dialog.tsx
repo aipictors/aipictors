@@ -35,7 +35,10 @@ export function UserModelPublishDialog(props: Props) {
     setIsPublishing(true)
     try {
       const updated = await publishUserModel(props.model.id)
-      queryClient.setQueryData(userModelsQueryKeys.detail(props.model.id), updated)
+      queryClient.setQueryData(
+        userModelsQueryKeys.detail(props.model.id),
+        updated,
+      )
       queryClient.invalidateQueries({ queryKey: userModelsQueryKeys.all })
       toast(t`モデルを公開しました`)
       props.onOpenChange(false)

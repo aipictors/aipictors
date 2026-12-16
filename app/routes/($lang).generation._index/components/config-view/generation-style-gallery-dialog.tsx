@@ -1,8 +1,7 @@
-import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { ChevronRightIcon, PaletteIcon } from "lucide-react"
-import { Link } from "~/lib/app/locale-router"
 import { lazy, Suspense, useState } from "react"
+import { useStyleText } from "~/components/style-gallery/use-style-text"
 import {
   Dialog,
   DialogContent,
@@ -10,15 +9,16 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
+import { Link } from "~/lib/app/locale-router"
 import { STYLE_GALLERY_IMAGES } from "~/lib/style-presets/style-gallery-images"
 import {
   STYLE_GALLERY_MODELS,
   STYLE_PRESET_MAP,
   styleImageUrl,
 } from "~/lib/style-presets/style-presets"
-import { useStyleText } from "~/components/style-gallery/use-style-text"
 import { useApplyStyle } from "~/routes/($lang).generation._index/hooks/use-apply-style"
 import { useScrollTapGuard } from "~/routes/($lang).generation._index/hooks/use-scroll-tap-guard"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 const StyleGalleryView = lazy(() =>
   import("~/components/style-gallery/style-gallery-view").then((module) => ({
@@ -90,7 +90,10 @@ export function GenerationStyleStrip() {
                 className="w-[68px] shrink-0 snap-start space-y-1 text-center"
               >
                 <img
-                  src={toResizedImageUrl(styleImageUrl(model.id, style.slug), 240)}
+                  src={toResizedImageUrl(
+                    styleImageUrl(model.id, style.slug),
+                    240,
+                  )}
                   alt=""
                   loading="lazy"
                   draggable={false}

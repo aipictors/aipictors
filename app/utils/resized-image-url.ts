@@ -73,6 +73,34 @@ function isResizable(url: string | null | undefined): url is string {
   return key.length > 0 && !key.startsWith("_w/") && !key.includes("?")
 }
 
+/**
+ * 生成画像（generative-files.aipictors.com/<uuid>）。みんなのモデルの見本・サムネイルは生成画像の URL のままで、
+ * 1〜1.5MB の PNG を 128〜300px の枠に出していた。options.generative を付けた所（モデルの画像）だけ、
+ * 縮小の Worker の g/<uuid>（元は R2 generative-files）にする。生成履歴には付けない（縮小版が R2 に増えるだけなので）
+ */
+const GENERATIVE_ORIGIN = "https://generative-files.aipictors.com/"
+const GENERATIVE_KEY_PREFIX = "g/"
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** 縮小版のキー（files のキー、または g/<uuid>）。縮小できない URL は null */
+function resizeKeyOf(
+  url: string | null | undefined,
+  generative = false,
+): string | null {
+  if (isResizable(url)) return url.slice(RESIZABLE_ORIGIN.length)
+  if (!generative || !url?.startsWith(GENERATIVE_ORIGIN)) return null
+  const id = url.slice(GENERATIVE_ORIGIN.length)
+  return UUID_PATTERN.test(id) ? `${GENERATIVE_KEY_PREFIX}${id}` : null
+}
+
+/** 縮小の Worker の URL（_w/<幅>/<キー>）のキーから元の画像の URL */
+function originalOfResizeKey(key: string): string {
+  return key.startsWith(GENERATIVE_KEY_PREFIX)
+    ? GENERATIVE_ORIGIN + key.slice(GENERATIVE_KEY_PREFIX.length)
+    : RESIZABLE_ORIGIN + key
+}
+
 function pickWidth(
   width: number,
   widths: readonly number[] = RESIZED_IMAGE_WIDTHS,
@@ -86,11 +114,11 @@ function pickWidth(
 export function toResizedImageUrl(
   url: string | null | undefined,
   width: number,
-  options: { still?: boolean } = {},
+  options: { still?: boolean; generative?: boolean } = {},
 ): string | undefined {
   if (!url) return undefined
-  if (!isResizable(url)) return toAssetThumbUrl(url, width)
-  const key = url.slice(RESIZABLE_ORIGIN.length)
+  const key = resizeKeyOf(url, options.generative)
+  if (key === null) return toAssetThumbUrl(url, width)
   return `${VARIANT_PREFIX}${pickWidth(width)}/${key}${options.still ? STILL_QUERY : ""}`
 }
 
@@ -102,9 +130,9 @@ export function toResizedImageUrl(
 export function toResizedImageDensitySrcSet(
   url: string | null | undefined,
   width: number,
-  options: { still?: boolean } = {},
+  options: { still?: boolean; generative?: boolean } = {},
 ): string | undefined {
-  if (!isResizable(url)) return undefined
+  if (resizeKeyOf(url, options.generative) === null) return undefined
   const entries: string[] = []
   let previous: string | undefined
   for (const density of [1, 2, 3]) {
@@ -122,7 +150,9 @@ export function toResizedImageDensitySrcSet(
  */
 export function nextResizedImageUrl(url: string): string | null {
   if (url.startsWith(ASSET_THUMB_PREFIX)) {
-    return ASSET_ORIGIN + url.slice(ASSET_THUMB_PREFIX.length).replace(/^\d+\//, "")
+    return (
+      ASSET_ORIGIN + url.slice(ASSET_THUMB_PREFIX.length).replace(/^\d+\//, "")
+    )
   }
   for (const prefix of [VARIANT_PREFIX, SAME_ORIGIN_VARIANT_PREFIX]) {
     if (url.startsWith(prefix)) {
@@ -134,7 +164,7 @@ export function nextResizedImageUrl(url: string): string | null {
       .slice(RESIZE_WORKER_PREFIX.length)
       .replace(/^\d+\//, "")
       .replace(/\?.*$/, "")
-    return RESIZABLE_ORIGIN + key
+    return originalOfResizeKey(key)
   }
   return null
 }
@@ -145,7 +175,7 @@ export function nextResizedImageUrl(url: string): string | null {
  * hydration 前の SSR の画像も扱えるように、React ではなく window の capture で受ける。
  * 差し替えたときはイベントを止める（各コンポーネントの onError は最後の元画像でも読めなかったときだけ動く）
  */
-export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},S=${JSON.stringify(SAME_ORIGIN_VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)},AT=${JSON.stringify(ASSET_THUMB_PREFIX)},AO=${JSON.stringify(ASSET_ORIGIN)};function p(u){return u.indexOf(V)===0?V:u.indexOf(S)===0?S:null}function n(u){if(u.indexOf(AT)===0)return AO+u.slice(AT.length).replace(/^\\d+\\//,"");var q=p(u);if(q)return W+u.slice(q.length);if(u.indexOf(W)===0)return O+u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=p(u)!==null;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0||s.indexOf(S)>=0)el.setAttribute("srcset",s.split(V).join(W).split(S).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var r=t.parentNode;if(r&&r.tagName==="PICTURE")for(var i=0;i<r.children.length;i++)if(r.children[i].tagName==="SOURCE")f(r.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(p(a))t.setAttribute("src",n(a))},true)})()`
+export const RESIZED_IMAGE_FALLBACK_SCRIPT = `(function(){var V=${JSON.stringify(VARIANT_PREFIX)},S=${JSON.stringify(SAME_ORIGIN_VARIANT_PREFIX)},W=${JSON.stringify(RESIZE_WORKER_PREFIX)},O=${JSON.stringify(RESIZABLE_ORIGIN)},AT=${JSON.stringify(ASSET_THUMB_PREFIX)},AO=${JSON.stringify(ASSET_ORIGIN)},G=${JSON.stringify(GENERATIVE_ORIGIN)};function p(u){return u.indexOf(V)===0?V:u.indexOf(S)===0?S:null}function n(u){if(u.indexOf(AT)===0)return AO+u.slice(AT.length).replace(/^\\d+\\//,"");var q=p(u);if(q)return W+u.slice(q.length);if(u.indexOf(W)===0){var k=u.slice(W.length).replace(/^\\d+\\//,"").replace(/\\?.*$/,"");return k.indexOf("g/")===0?G+k.slice(2):O+k}return null}addEventListener("error",function(e){var t=e.target;if(!t||t.tagName!=="IMG")return;var u=t.currentSrc||t.src||"",x=n(u);if(!x)return;e.stopImmediatePropagation();var v=p(u)!==null;function f(el){var s=el.getAttribute("srcset");if(!s)return;if(v){if(s.indexOf(V)>=0||s.indexOf(S)>=0)el.setAttribute("srcset",s.split(V).join(W).split(S).join(W))}else if(s.indexOf(W)>=0)el.removeAttribute("srcset")}var r=t.parentNode;if(r&&r.tagName==="PICTURE")for(var i=0;i<r.children.length;i++)if(r.children[i].tagName==="SOURCE")f(r.children[i]);f(t);var a=t.getAttribute("src")||"";if(!v)t.setAttribute("src",x);else if(p(a))t.setAttribute("src",n(a))},true)})()`
 
 /**
  * object-cover で枠いっぱいに切り抜くときの sizes。
@@ -215,17 +245,21 @@ export function toResizedImageSrcSet(
     still?: boolean
     /** ページと同じドメインの縮小版にする（作品ページのメイン画像だけ。SAME_ORIGIN_VARIANT_PREFIX） */
     sameOrigin?: boolean
+    /** 生成画像の URL も縮小する（みんなのモデルの画像だけ。GENERATIVE_ORIGIN） */
+    generative?: boolean
   } = {},
 ): string | undefined {
-  if (!isResizable(url)) return undefined
+  const key = resizeKeyOf(url, options.generative)
+  if (key === null) return undefined
   const minWidth = options.minWidth ?? 0
   const maxWidth = options.maxWidth ?? Number.POSITIVE_INFINITY
   const allWidths: readonly number[] =
     options.large && Number.isFinite(maxWidth)
       ? [...RESIZED_IMAGE_WIDTHS, ...LARGE_RESIZED_IMAGE_WIDTHS]
       : RESIZED_IMAGE_WIDTHS
-  const key = url.slice(RESIZABLE_ORIGIN.length)
-  const prefix = options.sameOrigin ? SAME_ORIGIN_VARIANT_PREFIX : VARIANT_PREFIX
+  const prefix = options.sameOrigin
+    ? SAME_ORIGIN_VARIANT_PREFIX
+    : VARIANT_PREFIX
   const toUrl = (w: number) =>
     `${prefix}${pickWidth(w, allWidths)}/${key}${options.still ? STILL_QUERY : ""}`
   const widths = allWidths.filter((w) => w >= minWidth && w < maxWidth)

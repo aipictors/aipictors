@@ -1,5 +1,4 @@
 import type { I18n } from "@lingui/core"
-import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
 import { msg } from "@lingui/core/macro"
 import type {
   HeadersFunction,
@@ -10,6 +9,8 @@ import { useLoaderData, useParams } from "@remix-run/react"
 import { ClientOnly } from "remix-utils/client-only"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import { config, META } from "~/config"
+import { getLinguiI18n, getLinguiI18nForLang } from "~/lib/i18n/lingui"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
 import {
   callUserModelsApi,
   fetchPublicUserModels,
@@ -21,7 +22,6 @@ import { splitTriggerWords } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
 import { UserModelDetail } from "~/routes/($lang)._main.models.u.$id/components/user-model-detail"
 import { createMeta } from "~/utils/create-meta"
-import { toLocaleFromLang } from "~/lib/i18n/locales"
 import { toLocalePathPrefix } from "~/utils/locale-path"
 
 /**

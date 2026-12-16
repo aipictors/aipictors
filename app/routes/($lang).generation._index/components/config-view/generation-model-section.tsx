@@ -59,8 +59,8 @@ import {
   useModelLibraryLauncher,
 } from "~/routes/($lang).generation._index/components/config-view/generation-model-library-provider"
 import { GenerationStyleStrip } from "~/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog"
-import { useScrollTapGuard } from "~/routes/($lang).generation._index/hooks/use-scroll-tap-guard"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import { useScrollTapGuard } from "~/routes/($lang).generation._index/hooks/use-scroll-tap-guard"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { getGenerationModelSeconds } from "~/routes/($lang).generation._index/utils/generation-model-seconds"
 import {
@@ -390,7 +390,7 @@ export function GenerationModelSection(props: Props) {
           <span className="size-12 shrink-0 overflow-hidden rounded-md bg-muted">
             {thumbnailUrl ? (
               <img
-                src={toResizedImageUrl(thumbnailUrl, 96)}
+                src={toResizedImageUrl(thumbnailUrl, 96, { generative: true })}
                 alt=""
                 className={cn(
                   "size-full object-cover",

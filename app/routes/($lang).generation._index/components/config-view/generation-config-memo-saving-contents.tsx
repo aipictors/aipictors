@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { Loader2 } from "lucide-react"
 import { useState } from "react"
@@ -118,24 +118,24 @@ export function GenerationConfigMemoSavingContent(props: Props) {
         value={description}
         placeholder={t`説明（省略可）`}
       />
-      {t({ message: `プロンプト`, context: "Prompts" })}
+      {t({ message: "プロンプト", context: "Prompts" })}
       <Textarea
         onChange={(event) => {
           setPrompts(event.target.value)
         }}
         value={prompts}
-        placeholder={t({ message: `プロンプト`, context: "Prompts" })}
+        placeholder={t({ message: "プロンプト", context: "Prompts" })}
       >
         {prompts}
       </Textarea>
-      {t({ message: `ネガティブプロンプト`, context: "Negative Prompts" })}
+      {t({ message: "ネガティブプロンプト", context: "Negative Prompts" })}
       <Textarea
         onChange={(event) => {
           setNegativePrompts(event.target.value)
         }}
         value={negativePrompts}
         placeholder={t({
-          message: `ネガティブプロンプト`,
+          message: "ネガティブプロンプト",
           context: "Negative Prompts",
         })}
       >

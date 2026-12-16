@@ -33,7 +33,7 @@ export function ModelPermissionNotice(props: {
           <p>
             {t.pick(
               "Civitai の許可に「Run on services that generate images for money（有料の画像生成サービスでの利用）」が含まれていません。Aipictors には有料のプランがあります。作者から別に許諾を得ている場合を除き、取り込まないでください。作者や権利者から申請があれば、モデルは公開停止になります。",
-              "The author's Civitai permissions do not include \"Run on services that generate images for money\". Aipictors has paid plans. Unless you have separate permission from the author, please do not import it. If the author or rights holder files a notice, the model will be suspended.",
+              'The author\'s Civitai permissions do not include "Run on services that generate images for money". Aipictors has paid plans. Unless you have separate permission from the author, please do not import it. If the author or rights holder files a notice, the model will be suspended.',
             )}
           </p>
         </div>

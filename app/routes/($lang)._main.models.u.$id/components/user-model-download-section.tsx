@@ -40,7 +40,13 @@ export function UserModelDownloadSection(props: Props) {
     try {
       await startUserModelDownload(model.id, { r18: isR18Allowed })
     } catch (error) {
-      toast(toLocalizedErrorMessage(i18n, error, t`ダウンロードを開始できませんでした`))
+      toast(
+        toLocalizedErrorMessage(
+          i18n,
+          error,
+          t`ダウンロードを開始できませんでした`,
+        ),
+      )
     } finally {
       // ファイルは別のリクエストで届く。ボタンはすぐ戻して二重押しだけ防ぐ
       setTimeout(() => setIsStarting(false), 1500)

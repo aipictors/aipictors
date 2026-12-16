@@ -1,13 +1,13 @@
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
+import { Layers3Icon } from "lucide-react"
 import {
   baseModelLabel,
   kindLabel,
   ratingLabel,
 } from "~/lib/user-models/constants"
 import type { UserModel } from "~/lib/user-models/types"
-import { Layers3Icon } from "lucide-react"
 import { cn } from "~/lib/utils"
 
 type KindProps = {

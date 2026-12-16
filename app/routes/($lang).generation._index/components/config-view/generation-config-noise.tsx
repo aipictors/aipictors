@@ -1,4 +1,3 @@
-import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, SparklesIcon, XIcon } from "lucide-react"
 import { useState } from "react"
@@ -23,6 +22,7 @@ import {
   toGenerationNoiseSampleUrl,
   toGenerationNoiseThumbUrl,
 } from "~/routes/($lang).generation._index/utils/generation-noise"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Props = {
   value: GenerationNoiseSetting

@@ -1,10 +1,10 @@
-import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useLingui } from "@lingui/react/macro"
 import { SearchIcon } from "lucide-react"
 import { CoinIcon } from "~/components/coin-icon"
 import { Badge } from "~/components/ui/badge"
 import { Button } from "~/components/ui/button"
 import { getGenerationModelCoinMultiplier } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 
 type Props = {
   imageURL: string
@@ -108,12 +108,12 @@ export function ConfigModelButton(props: Props) {
                   <Badge className="gap-1 text-xs opacity-80">
                     <CoinIcon className="h-4 w-4 shrink-0" />
                     <span>{coinCost}</span>
-                    <span>{t({ message: `コイン`, context: "coins" })}</span>
+                    <span>{t({ message: "コイン", context: "coins" })}</span>
                   </Badge>
                   {props.type === "FLUX" && (
                     <Badge className="text-xs text-muted-foreground">
                       {t({
-                        message: `STANDARD以上`,
+                        message: "STANDARD以上",
                         context: "super fast generation",
                       })}
                     </Badge>
@@ -166,7 +166,7 @@ export function ConfigModelButton(props: Props) {
                 <p className="flex items-center gap-1 text-left font-semibold text-sky-600 text-xs dark:text-sky-400">
                   <CoinIcon className="h-4 w-4 shrink-0" />
                   <span>{coinCost}</span>
-                  <span>{t({ message: `コイン`, context: "coins" })}</span>
+                  <span>{t({ message: "コイン", context: "coins" })}</span>
                 </p>
                 {(props.name === "Gemini 2.5" ||
                   props.name === "GeminiNanoBanana" ||

@@ -89,7 +89,9 @@ export function UserModelPickupBanner(props: Props) {
           {images.slice(0, 3).map((url, index) => (
             <img
               key={url}
-              src={toResizedImageUrl(url, index === 0 ? 256 : 192)}
+              src={toResizedImageUrl(url, index === 0 ? 256 : 192, {
+                generative: true,
+              })}
               alt={index === 0 ? model.name : ""}
               loading="lazy"
               className={cn(
@@ -131,7 +133,7 @@ export function UserModelPickupBanner(props: Props) {
             </span>
             <span>
               {t`使用`} {formatCount(model.useCount, i18n.locale)}
-              {t({ message: `回`, context: " times" })}
+              {t({ message: "回", context: " times" })}
             </span>
           </div>
           <p className="text-muted-foreground text-sm leading-relaxed">

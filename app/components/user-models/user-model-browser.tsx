@@ -1,5 +1,4 @@
 import { useLingui } from "@lingui/react/macro"
-import { Link } from "~/lib/app/locale-router"
 import { Loader2Icon, SearchIcon, UploadIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { PictorChanSays } from "~/components/pictor-chan-says"
@@ -17,6 +16,7 @@ import {
   UserModelCard,
   UserModelCardSkeleton,
 } from "~/components/user-models/user-model-card"
+import { Link } from "~/lib/app/locale-router"
 import {
   USER_MODEL_BASE_MODELS,
   USER_MODEL_KINDS,
@@ -275,7 +275,7 @@ export function UserModelBrowser(props: Props) {
             className="mt-3"
             onClick={() => query.refetch()}
           >
-            {t({ message: `再読み込み`, context: "Reload" })}
+            {t({ message: "再読み込み", context: "Reload" })}
           </Button>
         </div>
       )}
@@ -329,7 +329,7 @@ export function UserModelBrowser(props: Props) {
             size="sm"
             onClick={() => query.fetchNextPage()}
           >
-            {t({ message: `もっと見る`, context: "See more" })}
+            {t({ message: "もっと見る", context: "See more" })}
           </Button>
         )}
       </div>

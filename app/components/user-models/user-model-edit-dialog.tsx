@@ -14,12 +14,12 @@ import {
 } from "~/components/ui/dialog"
 import { userModelsQueryKeys } from "~/components/user-models/use-user-models"
 import {
-  UserModelAuthorshipFields,
   isAuthorshipComplete,
+  UserModelAuthorshipFields,
 } from "~/components/user-models/user-model-authorship-fields"
 import {
-  UserModelDownloadFields,
   isDownloadConsentComplete,
+  UserModelDownloadFields,
 } from "~/components/user-models/user-model-download-fields"
 import { UserModelMetadataFields } from "~/components/user-models/user-model-metadata-fields"
 import { UserModelVersionFields } from "~/components/user-models/user-model-version-fields"
@@ -98,22 +98,25 @@ export function UserModelEditDialog(props: Props) {
     const downloadEligible = isDownloadEligible(props.model, value)
     const alreadyAllowed = props.model.isDownloadAllowed === true
     if (!isDownloadConsentComplete(value, downloadEligible, alreadyAllowed)) {
-      toast(t`ダウンロードを許可するには、モデルの権利についての確認にチェックしてください`)
+      toast(
+        t`ダウンロードを許可するには、モデルの権利についての確認にチェックしてください`,
+      )
       return
     }
     setIsSaving(true)
     try {
       const isGrouped = Boolean(props.model.versionGroupId)
       if (isGrouped && !isValidVersionName(value.versionName ?? "")) {
-        toast(t`バージョン名を入力してください（${MAX_VERSION_NAME_LENGTH}文字まで）`)
+        toast(
+          t`バージョン名を入力してください（${MAX_VERSION_NAME_LENGTH}文字まで）`,
+        )
         setIsSaving(false)
         return
       }
       const updated = await updateUserModel(props.model.id, {
         ...value,
         versionName: isGrouped ? value.versionName?.trim() : undefined,
-        isDownloadAllowed:
-          downloadEligible && value.isDownloadAllowed === true,
+        isDownloadAllowed: downloadEligible && value.isDownloadAllowed === true,
         name: value.name.trim(),
         sourceUrl: value.isOriginal ? null : value.sourceUrl?.trim() || null,
         sourceCreator: value.isOriginal

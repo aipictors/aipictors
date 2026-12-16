@@ -1,5 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { Trans, useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { Loader2Icon } from "lucide-react"
 import { useState } from "react"

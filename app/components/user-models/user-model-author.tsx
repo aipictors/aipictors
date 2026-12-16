@@ -1,9 +1,9 @@
-import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { useQuery } from "@apollo/client/index"
-import { Link } from "~/lib/app/locale-router"
 import { graphql } from "gql.tada"
+import { Link } from "~/lib/app/locale-router"
 import type { UserModelAuthor as Author } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
+import { toResizedImageUrl } from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type Props = {

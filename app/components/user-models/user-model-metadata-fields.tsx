@@ -16,8 +16,8 @@ import { Textarea } from "~/components/ui/textarea"
 import { useModelImageUploader } from "~/components/user-models/use-image-uploader"
 import { UserModelRecommendedSettingsFields } from "~/components/user-models/user-model-recommended-settings-fields"
 import {
-  USER_MODEL_RATINGS,
   isBelowMinRating,
+  USER_MODEL_RATINGS,
   userModelBaseModelsFor,
   userModelOptionLabel,
 } from "~/lib/user-models/constants"

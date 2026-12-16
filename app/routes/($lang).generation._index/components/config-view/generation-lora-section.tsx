@@ -63,7 +63,9 @@ function LoraItem(props: ItemProps) {
         <span className="size-12 shrink-0 overflow-hidden rounded-md bg-muted">
           {props.thumbnailUrl ? (
             <img
-              src={toResizedImageUrl(props.thumbnailUrl, 96)}
+              src={toResizedImageUrl(props.thumbnailUrl, 96, {
+                generative: true,
+              })}
               alt=""
               className={cn(
                 "size-full object-cover",
@@ -412,7 +414,9 @@ function LoraChip(props: ChipProps) {
         <span className="size-6 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-sky-500 dark:ring-sky-400">
           {props.thumbnailUrl ? (
             <img
-              src={toResizedImageUrl(props.thumbnailUrl, 48)}
+              src={toResizedImageUrl(props.thumbnailUrl, 48, {
+                generative: true,
+              })}
               alt=""
               className={cn(
                 "size-full object-cover",

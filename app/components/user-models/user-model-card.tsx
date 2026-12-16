@@ -1,5 +1,4 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { Link } from "~/lib/app/locale-router"
 import { CheckIcon, ImageOffIcon, PlayIcon } from "lucide-react"
 import { UserModelAuthor } from "~/components/user-models/user-model-author"
 import {
@@ -9,6 +8,7 @@ import {
   UserModelVersionBadge,
 } from "~/components/user-models/user-model-badges"
 import { useR18Allowed } from "~/hooks/use-r18-allowed"
+import { Link } from "~/lib/app/locale-router"
 import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
 import { formatCount } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
@@ -44,8 +44,11 @@ export function UserModelCard(props: Props) {
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
         {model.thumbnailUrl ? (
           <img
-            src={toResizedImageUrl(model.thumbnailUrl, 480)}
+            src={toResizedImageUrl(model.thumbnailUrl, 480, {
+              generative: true,
+            })}
             srcSet={toResizedImageSrcSet(model.thumbnailUrl, {
+              generative: true,
               minWidth: 240,
               maxWidth: 800,
             })}

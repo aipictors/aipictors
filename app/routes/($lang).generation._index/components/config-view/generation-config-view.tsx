@@ -1,8 +1,7 @@
-import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { useContext, useEffect, useRef, useState } from "react"
-import { isControlNetIncomplete } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
 import {
   Accordion,
   AccordionContent,
@@ -17,11 +16,10 @@ import { toGenerationModelType } from "~/lib/user-models/generation"
 import { GenerationConfigClipSkip } from "~/routes/($lang).generation._index/components/config-view/generation-config-clip-skip"
 import { GenerationConfigCount } from "~/routes/($lang).generation._index/components/config-view/generation-config-count"
 import { GenerationConfigFaceFix } from "~/routes/($lang).generation._index/components/config-view/generation-config-face-fix"
-import { GenerationConfigTransparentBackground } from "~/routes/($lang).generation._index/components/config-view/generation-config-transparent-background"
-import { GenerationConfigNoise } from "~/routes/($lang).generation._index/components/config-view/generation-config-noise"
 import { GenerationConfigMemoButton } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-button"
 import { GenerationConfigMemoSettingDialog } from "~/routes/($lang).generation._index/components/config-view/generation-config-memo-setting-dialog"
 import { GenerationConfigModelRecommendation } from "~/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation"
+import { GenerationConfigNoise } from "~/routes/($lang).generation._index/components/config-view/generation-config-noise"
 import { GenerationConfigOutput } from "~/routes/($lang).generation._index/components/config-view/generation-config-output"
 import { GenerationConfigReferenceImage } from "~/routes/($lang).generation._index/components/config-view/generation-config-reference-image"
 import { GenerationConfigResetConfirmDialog } from "~/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog"
@@ -31,6 +29,7 @@ import { GenerationConfigScale } from "~/routes/($lang).generation._index/compon
 import { GenerationConfigScheduler } from "~/routes/($lang).generation._index/components/config-view/generation-config-scheduler"
 import { GenerationConfigSeed } from "~/routes/($lang).generation._index/components/config-view/generation-config-seed"
 import { GenerationConfigStep } from "~/routes/($lang).generation._index/components/config-view/generation-config-step"
+import { GenerationConfigTransparentBackground } from "~/routes/($lang).generation._index/components/config-view/generation-config-transparent-background"
 import { GenerationConfigVae } from "~/routes/($lang).generation._index/components/config-view/generation-config-vae"
 import { GenerationLoraSection } from "~/routes/($lang).generation._index/components/config-view/generation-lora-section"
 import { GenerationModelLibraryProvider } from "~/routes/($lang).generation._index/components/config-view/generation-model-library-provider"
@@ -39,13 +38,14 @@ import { GenerationViewCard } from "~/routes/($lang).generation._index/component
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/use-generation-face-fix"
-import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
-import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
-import { isGenerationNoiseSupportedModel } from "~/routes/($lang).generation._index/utils/generation-noise"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
+import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
+import { isControlNetIncomplete } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
+import { isGenerationNoiseSupportedModel } from "~/routes/($lang).generation._index/utils/generation-noise"
 
 /**
  * エディタの設定
