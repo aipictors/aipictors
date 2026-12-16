@@ -190,6 +190,16 @@ export function toResizedImageSrcSet(
 }
 
 /**
+ * 元画像の幅（DB の値）を srcset の上限に使えるときだけ返す。400px に満たない記録は誤りとみなして使わない
+ * （実際は 1024px の画像で 192 と記録されていることがあり、上限にすると 192px の縮小版 1 枚だけになってぼける）
+ */
+export function toOriginalImageMaxWidth(
+  width: number | null | undefined,
+): number | undefined {
+  return width && width >= 400 ? width : undefined
+}
+
+/**
  * 作品ページの大きい画像用の srcset の指定。
  * 元の幅（DB の値）が 400px に満たないときは、記録の誤りとみなして上限に使わない
  * （実際は 1024px の画像で幅が 192 と記録されていると、240px の縮小版 1 枚だけが候補になり、ぼけて表示された）
@@ -198,7 +208,6 @@ export function toMainImageSrcSetOptions(
   hint: { width: number } | null | undefined,
 ): { minWidth: number; maxWidth?: number; large?: boolean } {
   const minWidth = 400
-  return hint && hint.width >= minWidth
-    ? { minWidth, maxWidth: hint.width, large: true }
-    : { minWidth }
+  const maxWidth = toOriginalImageMaxWidth(hint?.width)
+  return maxWidth ? { minWidth, maxWidth, large: true } : { minWidth }
 }

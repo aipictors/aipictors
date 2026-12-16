@@ -3,6 +3,7 @@ import {
   RESIZED_IMAGE_FALLBACK_SCRIPT,
   toCoverImageSizes,
   toMainImageSrcSetOptions,
+  toOriginalImageMaxWidth,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "./resized-image-url"
@@ -255,4 +256,25 @@ test("assets の縮小版が無いときは元の画像に戻す", () => {
   img.currentSrc = `${A}/_t/96/x.webp`
   expect(fireError(img)).toBe(true)
   expect(img.getAttribute("src")).toBe(`${A}/x.webp`)
+})
+
+describe("toOriginalImageMaxWidth", () => {
+  test("400px 以上なら上限に使う", () => {
+    expect(toOriginalImageMaxWidth(1024)).toBe(1024)
+  })
+
+  test("400px に満たない記録（誤り）や未設定は上限に使わない", () => {
+    expect(toOriginalImageMaxWidth(192)).toBeUndefined()
+    expect(toOriginalImageMaxWidth(0)).toBeUndefined()
+    expect(toOriginalImageMaxWidth(null)).toBeUndefined()
+  })
+
+  test("誤った幅のとき、ピックアップの srcset は 240px の 1 枚だけにならない", () => {
+    const srcSet = toResizedImageSrcSet(URL, {
+      minWidth: 240,
+      maxWidth: toOriginalImageMaxWidth(192),
+    })
+    expect(srcSet).toContain("/1280/")
+    expect(srcSet).not.toContain("192w")
+  })
 })

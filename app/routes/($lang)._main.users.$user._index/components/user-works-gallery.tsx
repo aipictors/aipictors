@@ -11,6 +11,7 @@ import { cn } from "~/lib/utils"
 import type { HomeWorkFragment } from "~/routes/($lang)._main._index/components/home-work-section"
 import {
   toCoverImageSizes,
+  toOriginalImageMaxWidth,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "~/utils/resized-image-url"
@@ -88,7 +89,7 @@ function UserWorkCard(props: {
             props.isOriginalSource
               ? toResizedImageSrcSet(work.imageURL, {
                   minWidth: 240,
-                  maxWidth: work.imageWidth || undefined,
+                  maxWidth: toOriginalImageMaxWidth(work.imageWidth),
                   large: props.isLarge,
                 })
               : toResizedImageSrcSet(work.largeThumbnailImageURL, {
