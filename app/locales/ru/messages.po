@@ -1285,7 +1285,7 @@ msgstr "Если поставить галочку, в течение 7 дней
 #. placeholder {0}: items.length
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "直近 {0} 件の平均"
-msgstr ""
+msgstr "Среднее из последних {0}"
 
 #: app/lib/prompt-keyword-labels.ts
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
@@ -1725,7 +1725,7 @@ msgstr "Разворот, закладки и размер текста. Под�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "やわらかい言葉で、雰囲気や気持ちの伝わり方を見ます"
-msgstr ""
+msgstr "Оценивает настроение и чувства мягкими словами"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "友だちを招待して、"
@@ -3873,7 +3873,7 @@ msgstr "Ночь"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "この作品"
-msgstr ""
+msgstr "Эта работа"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
@@ -10533,7 +10533,7 @@ msgstr "Перетаскивайте круглые точки на линиях
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "光・色・質感を、分析するように見ます"
-msgstr ""
+msgstr "Анализирует свет, цвет и текстуру"
 
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
@@ -10804,7 +10804,7 @@ msgstr "Первая роль (имя слева)"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "ロボットAI"
-msgstr ""
+msgstr "Робот-ИИ"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
@@ -13118,7 +13118,7 @@ msgstr "Принимается поддержка только бесплатн�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "賢人AI"
-msgstr ""
+msgstr "Мудрый ИИ"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "交流と多言語対応"
@@ -18620,7 +18620,7 @@ msgstr "Шаг 3: Публикация завершена!"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
-msgstr ""
+msgstr "Выбрать оценщика"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -21546,7 +21546,7 @@ msgstr "Купить премиум-монеты"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
-msgstr ""
+msgstr "Лучшее"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
@@ -22866,7 +22866,7 @@ msgstr "Показать еще (осталось: {0})"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{name}がほかに評価した作品を見る"
-msgstr ""
+msgstr "Смотреть другие работы, оцененные {name}"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -24991,7 +24991,7 @@ msgstr "Лайк"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "率直に、構図や見せ方の工夫を見ます"
-msgstr ""
+msgstr "Откровенно оценивает композицию и подачу"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインだけ買う（100コイン80円〜）{coinUsd}"
@@ -25826,7 +25826,7 @@ msgstr "2026 год"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "落ち着いた目で、表現の深さや意図を見ます"
-msgstr ""
+msgstr "Спокойно оценивает глубину и замысел"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -28777,7 +28777,7 @@ msgstr "Невозможно получить доступ к приватной
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "まだ公開されている評価がありません"
-msgstr ""
+msgstr "Публичных оценок пока нет"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34134,7 +34134,7 @@ msgstr "{localYearlyPrice}/год. При отмене вы сможете по�
 #. placeholder {0}: props.name
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{0}の評価ノートを見る"
-msgstr ""
+msgstr "Открыть заметки оценки {0}"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者限定のページです"
@@ -34885,7 +34885,7 @@ msgstr "Публикуйте ИИ-иллюстрации по темам, кот
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "女性AI"
-msgstr ""
+msgstr "ИИ (женский образ)"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
@@ -39818,7 +39818,7 @@ msgstr "Настройки уведомлений и лайков"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "男性AI"
-msgstr ""
+msgstr "ИИ (мужской образ)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "重厚な異世界"
@@ -46455,7 +46455,7 @@ msgstr "Монеты к оплате"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価ノート"
-msgstr ""
+msgstr "Заметки оценки"
 
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 msgid "ログインして投稿"
@@ -48160,7 +48160,7 @@ msgstr "Пожалуйста, загляните и на мою страницу
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "もっと前の評価を見る"
-msgstr ""
+msgstr "Смотреть более старые оценки"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -51610,7 +51610,7 @@ msgstr "Еженедельный рейтинг"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "Aipictors の看板娘。好きなところを見つけて、うれしそうに話します"
-msgstr ""
+msgstr "Маскот Aipictors. Находит то, что ей нравится, и радостно об этом рассказывает"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
@@ -52973,7 +52973,7 @@ msgstr "Ожидаем согласия автора (до {0}). Если отв
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "ここまでです"
-msgstr ""
+msgstr "На этом всё"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ブロック中のユーザー"

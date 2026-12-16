@@ -1285,7 +1285,7 @@ msgstr "Khi chọn, tác phẩm của bạn sẽ xuất hiện đầu tiên tron
 #. placeholder {0}: items.length
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "直近 {0} 件の平均"
-msgstr ""
+msgstr "Trung bình của {0} mục gần nhất"
 
 #: app/lib/prompt-keyword-labels.ts
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
@@ -1725,7 +1725,7 @@ msgstr "Trang đôi, dấu trang và cỡ chữ. Dành cho cả máy tính bản
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "やわらかい言葉で、雰囲気や気持ちの伝わり方を見ます"
-msgstr ""
+msgstr "Nhìn nhận bằng những lời lẽ nhẹ nhàng về tâm trạng và cảm xúc"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "友だちを招待して、"
@@ -3873,7 +3873,7 @@ msgstr "Đêm"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "この作品"
-msgstr ""
+msgstr "Tác phẩm này"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
@@ -10534,7 +10534,7 @@ msgstr "Kéo các điểm tròn trên đường ngón tay sang trái hoặc ph�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "光・色・質感を、分析するように見ます"
-msgstr ""
+msgstr "Phân tích về ánh sáng, màu sắc và chất liệu"
 
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
@@ -10805,7 +10805,7 @@ msgstr "Vai trò đầu (tên bên trái)"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "ロボットAI"
-msgstr ""
+msgstr "AI Robot"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
@@ -13119,7 +13119,7 @@ msgstr "Chỉ nhận ủng hộ bằng xu miễn phí"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "賢人AI"
-msgstr ""
+msgstr "AI Hiền triết"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "交流と多言語対応"
@@ -18622,7 +18622,7 @@ msgstr "Bước 3: Hoàn tất!"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
-msgstr ""
+msgstr "Chọn người đánh giá"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -21548,7 +21548,7 @@ msgstr "Mua xu premium"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
-msgstr ""
+msgstr "Tốt nhất"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
@@ -22868,7 +22868,7 @@ msgstr "Xem thêm (còn {0})"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{name}がほかに評価した作品を見る"
-msgstr ""
+msgstr "Xem các tác phẩm khác mà {name} đã đánh giá"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -24993,7 +24993,7 @@ msgstr "Thích"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "率直に、構図や見せ方の工夫を見ます"
-msgstr ""
+msgstr "Nhìn nhận thẳng thắn về bố cục và thủ thuật trình bày"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインだけ買う（100コイン80円〜）{coinUsd}"
@@ -25828,7 +25828,7 @@ msgstr "Năm 2026"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "落ち着いた目で、表現の深さや意図を見ます"
-msgstr ""
+msgstr "Nhìn nhận điềm tĩnh về chiều sâu và ý đồ thể hiện"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -28779,7 +28779,7 @@ msgstr "Không thể truy cập thư mục riêng tư của người dùng khác
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "まだ公開されている評価がありません"
-msgstr ""
+msgstr "Chưa có đánh giá công khai nào"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34136,7 +34136,7 @@ msgstr "{localYearlyPrice}/năm · Nếu hủy, bạn vẫn có thể sử dụn
 #. placeholder {0}: props.name
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{0}の評価ノートを見る"
-msgstr ""
+msgstr "Xem ghi chú đánh giá của {0}"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者限定のページです"
@@ -34887,7 +34887,7 @@ msgstr "Tạo và chia sẻ hình ảnh AI theo chủ đề cập nhật mỗi n
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "女性AI"
-msgstr ""
+msgstr "AI Nữ"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
@@ -39820,7 +39820,7 @@ msgstr "Cài đặt thông báo & thích"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "男性AI"
-msgstr ""
+msgstr "AI Nam"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "重厚な異世界"
@@ -46457,7 +46457,7 @@ msgstr "Thanh toán bằng xu"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価ノート"
-msgstr ""
+msgstr "Ghi chú đánh giá"
 
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 msgid "ログインして投稿"
@@ -48162,7 +48162,7 @@ msgstr "Hãy ghé thăm trang của tôi nữa nhé, cảm ơn bạn"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "もっと前の評価を見る"
-msgstr ""
+msgstr "Xem các đánh giá cũ hơn"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -51612,7 +51612,7 @@ msgstr "Bảng xếp hạng tuần"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "Aipictors の看板娘。好きなところを見つけて、うれしそうに話します"
-msgstr ""
+msgstr "Linh vật của Aipictors. Tìm ra những điểm yêu thích và chia sẻ một cách vui vẻ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
@@ -52975,7 +52975,7 @@ msgstr "Đang chờ nhà sáng tạo chấp nhận (đến {0}). Nếu không c�
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "ここまでです"
-msgstr ""
+msgstr "Đến đây là hết"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ブロック中のユーザー"

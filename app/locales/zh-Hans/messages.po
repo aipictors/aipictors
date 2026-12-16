@@ -1285,7 +1285,7 @@ msgstr "勾选后，你的作品将在发布后 7 天内带 PR 标记显示在�
 #. placeholder {0}: items.length
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "直近 {0} 件の平均"
-msgstr ""
+msgstr "最近 {0} 件的平均"
 
 #: app/lib/prompt-keyword-labels.ts
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
@@ -1725,7 +1725,7 @@ msgstr "跨页、书签及字体大小。也适用于平板和折叠屏手机"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "やわらかい言葉で、雰囲気や気持ちの伝わり方を見ます"
-msgstr ""
+msgstr "用温和的语言，感受氛围与情感的传递方式"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "友だちを招待して、"
@@ -3873,7 +3873,7 @@ msgstr "夜晚"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "この作品"
-msgstr ""
+msgstr "此作品"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
@@ -10533,7 +10533,7 @@ msgstr "左右拖动手指线条上的圆点，即可弯曲对应的关节"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "光・色・質感を、分析するように見ます"
-msgstr ""
+msgstr "以分析的视角审视光影、色彩与质感"
 
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
@@ -10804,7 +10804,7 @@ msgstr "初始角色（左侧名称）"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "ロボットAI"
-msgstr ""
+msgstr "机器人 AI"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
@@ -13118,7 +13118,7 @@ msgstr "仅接受免费金币应援"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "賢人AI"
-msgstr ""
+msgstr "贤者 AI"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "交流と多言語対応"
@@ -18620,7 +18620,7 @@ msgstr "Step 3：发布完成！"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
-msgstr ""
+msgstr "选择评估者"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -21546,7 +21546,7 @@ msgstr "购买高级金币"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
-msgstr ""
+msgstr "最高"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
@@ -22867,7 +22867,7 @@ msgstr "查看更多（还有 {0} 个）"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{name}がほかに評価した作品を見る"
-msgstr ""
+msgstr "查看 {name} 评估的其他作品"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -24992,7 +24992,7 @@ msgstr "点赞"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "率直に、構図や見せ方の工夫を見ます"
-msgstr ""
+msgstr "直率地审视构图与展示手法"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインだけ買う（100コイン80円〜）{coinUsd}"
@@ -25827,7 +25827,7 @@ msgstr "2026年"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "落ち着いた目で、表現の深さや意図を見ます"
-msgstr ""
+msgstr "以沉稳的目光，审视表现的深度与意图"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -28778,7 +28778,7 @@ msgstr "无法获取他人的私人文件夹"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "まだ公開されている評価がありません"
-msgstr ""
+msgstr "暂无公开的评估"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34135,7 +34135,7 @@ msgstr "{localYearlyPrice}/年，取消后可使用至更新日"
 #. placeholder {0}: props.name
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{0}の評価ノートを見る"
-msgstr ""
+msgstr "查看 {0} 的评估笔记"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者限定のページです"
@@ -34886,7 +34886,7 @@ msgstr "每日主题已更新。根据今天的主题创作并分享你的 AI �
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "女性AI"
-msgstr ""
+msgstr "女性 AI"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
@@ -39819,7 +39819,7 @@ msgstr "通知与点赞设置"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "男性AI"
-msgstr ""
+msgstr "男性 AI"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "重厚な異世界"
@@ -46456,7 +46456,7 @@ msgstr "支付的金币"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価ノート"
-msgstr ""
+msgstr "评估笔记"
 
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 msgid "ログインして投稿"
@@ -48161,7 +48161,7 @@ msgstr "也请去看看我的主页吧，请多关照"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "もっと前の評価を見る"
-msgstr ""
+msgstr "查看更早的评估"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -51611,7 +51611,7 @@ msgstr "周排行榜"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "Aipictors の看板娘。好きなところを見つけて、うれしそうに話します"
-msgstr ""
+msgstr "Aipictors 的看板娘。擅长发现喜爱之处，并乐于分享"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
@@ -52974,7 +52974,7 @@ msgstr "正在等待创作者接受（截至 {0}）。如果没有回复，金�
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "ここまでです"
-msgstr ""
+msgstr "到底了"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ブロック中のユーザー"

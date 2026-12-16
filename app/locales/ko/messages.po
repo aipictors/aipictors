@@ -1285,7 +1285,7 @@ msgstr "체크하면 공개 후 7일간 메인 페이지 추천 작품 맨 앞�
 #. placeholder {0}: items.length
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "直近 {0} 件の平均"
-msgstr ""
+msgstr "최근 {0}건의 평균"
 
 #: app/lib/prompt-keyword-labels.ts
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
@@ -1725,7 +1725,7 @@ msgstr "두 쪽 보기, 책갈피, 글자 크기. 태블릿이나 폴더블폰�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "やわらかい言葉で、雰囲気や気持ちの伝わり方を見ます"
-msgstr ""
+msgstr "부드러운 언어로 분위기와 감정이 어떻게 전달되는지 확인합니다"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "友だちを招待して、"
@@ -3873,7 +3873,7 @@ msgstr "밤"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "この作品"
-msgstr ""
+msgstr "이 작품"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
@@ -10533,7 +10533,7 @@ msgstr "손가락 선의 둥근 점을 좌우로 드래그하면 관절이 굽�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "光・色・質感を、分析するように見ます"
-msgstr ""
+msgstr "빛, 색감, 질감을 분석하듯 확인합니다"
 
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
@@ -10804,7 +10804,7 @@ msgstr "첫 번째 역할(왼쪽 이름)"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "ロボットAI"
-msgstr ""
+msgstr "로봇 AI"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
@@ -13118,7 +13118,7 @@ msgstr "무료 코인 응원만 받고 있어요"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "賢人AI"
-msgstr ""
+msgstr "현자 AI"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "交流と多言語対応"
@@ -18620,7 +18620,7 @@ msgstr "Step 3: 게시 완료!"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
-msgstr ""
+msgstr "평가자 선택"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -21546,7 +21546,7 @@ msgstr "프리미엄 코인 구매"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
-msgstr ""
+msgstr "최고"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
@@ -22866,7 +22866,7 @@ msgstr "더 보기 ({0}개 남음)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{name}がほかに評価した作品を見る"
-msgstr ""
+msgstr "{name}이(가) 평가한 다른 작품 보기"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -24991,7 +24991,7 @@ msgstr "좋아요"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "率直に、構図や見せ方の工夫を見ます"
-msgstr ""
+msgstr "솔직하게 구도와 보여주는 방식의 기교를 확인합니다"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインだけ買う（100コイン80円〜）{coinUsd}"
@@ -25826,7 +25826,7 @@ msgstr "2026년"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "落ち着いた目で、表現の深さや意図を見ます"
-msgstr ""
+msgstr "차분한 시선으로 표현의 깊이와 의도를 확인합니다"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -28777,7 +28777,7 @@ msgstr "타인의 비공개 폴더는 가져올 수 없습니다."
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "まだ公開されている評価がありません"
-msgstr ""
+msgstr "아직 공개된 평가가 없습니다"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34134,7 +34134,7 @@ msgstr "{localYearlyPrice}/년·해지해도 갱신일까지 이용 가능"
 #. placeholder {0}: props.name
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{0}の評価ノートを見る"
-msgstr ""
+msgstr "{0}의 평가 노트 보기"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者限定のページです"
@@ -34885,7 +34885,7 @@ msgstr "매일 0시에 바뀌는 주제에 맞춰 AI 일러스트를 게시하�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "女性AI"
-msgstr ""
+msgstr "여성 AI"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
@@ -39818,7 +39818,7 @@ msgstr "알림·좋아요 설정"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "男性AI"
-msgstr ""
+msgstr "남성 AI"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "重厚な異世界"
@@ -46455,7 +46455,7 @@ msgstr "결제할 코인"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価ノート"
-msgstr ""
+msgstr "평가 노트"
 
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 msgid "ログインして投稿"
@@ -48160,7 +48160,7 @@ msgstr "제 페이지도 구경해 주세요. 감사합니다."
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "もっと前の評価を見る"
-msgstr ""
+msgstr "더 이전 평가 보기"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -51610,7 +51610,7 @@ msgstr "주간 랭킹"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "Aipictors の看板娘。好きなところを見つけて、うれしそうに話します"
-msgstr ""
+msgstr "Aipictors의 마스코트. 좋아하는 부분을 찾아 기쁘게 이야기합니다"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
@@ -52973,7 +52973,7 @@ msgstr "크리에이터의 수락을 기다리는 중이에요({0}까지). 답�
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "ここまでです"
-msgstr ""
+msgstr "여기까지입니다"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ブロック中のユーザー"

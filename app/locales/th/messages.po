@@ -1285,7 +1285,7 @@ msgstr "เมื่อทำเครื่องหมาย ผลงาน�
 #. placeholder {0}: items.length
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "直近 {0} 件の平均"
-msgstr ""
+msgstr "ค่าเฉลี่ยของ {0} รายการล่าสุด"
 
 #: app/lib/prompt-keyword-labels.ts
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
@@ -1725,7 +1725,7 @@ msgstr "หน้าคู่ บุ๊กมาร์ก และขนาด�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "やわらかい言葉で、雰囲気や気持ちの伝わり方を見ます"
-msgstr ""
+msgstr "มองหาบรรยากาศและความรู้สึกด้วยถ้อยคำที่อ่อนโยน"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "友だちを招待して、"
@@ -3873,7 +3873,7 @@ msgstr "กลางคืน"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "この作品"
-msgstr ""
+msgstr "ผลงานนี้"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
@@ -10534,7 +10534,7 @@ msgstr "ลากจุดกลมบนเส้นนิ้วไปทาง
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "光・色・質感を、分析するように見ます"
-msgstr ""
+msgstr "วิเคราะห์แสง สี และพื้นผิวอย่างละเอียด"
 
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
@@ -10805,7 +10805,7 @@ msgstr "บทบาทแรก (ชื่อด้านซ้าย)"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "ロボットAI"
-msgstr ""
+msgstr "AI หุ่นยนต์"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
@@ -13119,7 +13119,7 @@ msgstr "รับการสนับสนุนด้วยเหรียญ
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "賢人AI"
-msgstr ""
+msgstr "AI ปราชญ์"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "交流と多言語対応"
@@ -18622,7 +18622,7 @@ msgstr "Step 3: โพสต์สำเร็จ!"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
-msgstr ""
+msgstr "เลือกผู้ประเมิน"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -21548,7 +21548,7 @@ msgstr "ซื้อเหรียญพรีเมียม"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
-msgstr ""
+msgstr "ดีที่สุด"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
@@ -22869,7 +22869,7 @@ msgstr "ดูเพิ่มเติม (เหลืออีก {0} รา�
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{name}がほかに評価した作品を見る"
-msgstr ""
+msgstr "ดูผลงานอื่นที่ {name} ประเมินไว้"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -24994,7 +24994,7 @@ msgstr "ถูกใจ"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "率直に、構図や見せ方の工夫を見ます"
-msgstr ""
+msgstr "วิเคราะห์องค์ประกอบและวิธีการนำเสนออย่างตรงไปตรงมา"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインだけ買う（100コイン80円〜）{coinUsd}"
@@ -25829,7 +25829,7 @@ msgstr "2026"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "落ち着いた目で、表現の深さや意図を見ます"
-msgstr ""
+msgstr "มองความลึกซึ้งและเจตนาของผลงานอย่างใจเย็น"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -28780,7 +28780,7 @@ msgstr "ไม่สามารถเข้าถึงโฟลเดอร์
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "まだ公開されている評価がありません"
-msgstr ""
+msgstr "ยังไม่มีการเผยแพร่คะแนน AI"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -34137,7 +34137,7 @@ msgstr "{localYearlyPrice}/ปี หากยกเลิก คุณยัง
 #. placeholder {0}: props.name
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "{0}の評価ノートを見る"
-msgstr ""
+msgstr "ดูบันทึกการประเมินของ {0}"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者限定のページです"
@@ -34888,7 +34888,7 @@ msgstr "สนุกกับการโพสต์ภาพวาด AI ต�
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "女性AI"
-msgstr ""
+msgstr "AI หญิง"
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
@@ -39821,7 +39821,7 @@ msgstr "การตั้งค่าการแจ้งเตือนแล
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "男性AI"
-msgstr ""
+msgstr "AI ชาย"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "重厚な異世界"
@@ -46458,7 +46458,7 @@ msgstr "จ่ายด้วย"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価ノート"
-msgstr ""
+msgstr "บันทึกการประเมิน"
 
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 msgid "ログインして投稿"
@@ -48163,7 +48163,7 @@ msgstr "ฝากแวะไปดูหน้าโปรไฟล์ของ
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "もっと前の評価を見る"
-msgstr ""
+msgstr "ดูการประเมินก่อนหน้านี้"
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -51613,7 +51613,7 @@ msgstr "อันดับประจำสัปดาห์"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "Aipictors の看板娘。好きなところを見つけて、うれしそうに話します"
-msgstr ""
+msgstr "มาสคอตของ Aipictors คอยหาจุดที่ชอบและพูดคุยอย่างมีความสุข"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
@@ -52976,7 +52976,7 @@ msgstr "กำลังรอการตอบรับจากครีเอ
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "ここまでです"
-msgstr ""
+msgstr "จบรายการเพียงเท่านี้"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ブロック中のユーザー"
