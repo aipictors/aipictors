@@ -26321,7 +26321,7 @@ msgstr "Ngồi quỳ"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "生成履歴（作った絵の一覧）"
-msgstr ""
+msgstr "Lịch sử tạo ảnh (danh sách ảnh đã tạo)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"

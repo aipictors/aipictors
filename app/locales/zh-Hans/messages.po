@@ -26320,7 +26320,7 @@ msgstr "正坐"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "生成履歴（作った絵の一覧）"
-msgstr ""
+msgstr "生成历史（作品列表）"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"

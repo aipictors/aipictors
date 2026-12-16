@@ -26321,7 +26321,7 @@ msgstr "Assis sur les talons"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "生成履歴（作った絵の一覧）"
-msgstr ""
+msgstr "Historique de génération (vos images)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"

@@ -26319,7 +26319,7 @@ msgstr "Сидя на пятках"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "生成履歴（作った絵の一覧）"
-msgstr ""
+msgstr "История генерации (список созданных изображений)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"

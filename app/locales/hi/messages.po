@@ -26319,7 +26319,7 @@ msgstr "एड़ी पर बैठना"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "生成履歴（作った絵の一覧）"
-msgstr ""
+msgstr "जनरेशन हिस्ट्री (आपके द्वारा बनाए गए इमेज)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"
