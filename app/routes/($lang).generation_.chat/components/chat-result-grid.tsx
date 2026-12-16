@@ -13,6 +13,7 @@ import { toast } from "sonner"
 import { Dialog, DialogContent, DialogTitle } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { ChatGeneratingTile } from "~/routes/($lang).generation_.chat/components/chat-generating-tile"
 import type { GenerationChatResult } from "~/routes/($lang).generation_.chat/hooks/use-generation-chat-results"
 import { downloadImageFile } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
@@ -125,12 +126,17 @@ export function ChatResultGrid(props: Props) {
                         {t`生成履歴で確かめる`}
                       </Link>
                     </>
-                  ) : (
-                    <>
-                      <Loader2Icon className="size-6 animate-spin text-violet-500" />
-                      {t`生成中…`}
-                    </>
-                  )}
+                  ) : null}
+                </div>
+              )}
+              {!isDone && !isFailed && !isTimeout && (
+                <div className="absolute inset-0">
+                  <ChatGeneratingTile
+                    nanoid={item.nanoid}
+                    createdAt={item.createdAt}
+                    now={props.now}
+                    status={result?.status ?? null}
+                  />
                 </div>
               )}
             </div>

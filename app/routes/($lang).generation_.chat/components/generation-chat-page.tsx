@@ -120,6 +120,11 @@ export function GenerationChatPage() {
   >(null)
   const [pendingSubmit, setPendingSubmit] = useState<PendingSubmit | null>(null)
   const [submitTarget, setSubmitTarget] = useState<HTMLDivElement | null>(null)
+  /** 送った発言への返事に提案があれば、そのまま生成する（送ったときの最後の返事・元の画像） */
+  const autoGenerateRef = useRef<{
+    afterMessageId: number | null
+    source: ChatSource | null
+  } | null>(null)
   const awaitingRef = useRef<{
     messageId: number | null
     kind: string
@@ -292,6 +297,11 @@ export function GenerationChatPage() {
 
   const sendText = async (value: string, overrideSource?: ChatSource | null) => {
     const usedSource = overrideSource === undefined ? source : overrideSource
+    // 返事に提案があれば、そのまま生成する（送った時点の最後の返事より新しいものだけ）
+    autoGenerateRef.current = {
+      afterMessageId: lastAssistantIdRef.current,
+      source: usedSource,
+    }
     const ok = await chat.send({
       text: value,
       current: {
@@ -313,6 +323,7 @@ export function GenerationChatPage() {
       canControlNet: keepModel !== null && isStableDiffusionModel(keepModel),
     })
     if (ok) setInput("")
+    else autoGenerateRef.current = null
     return ok
   }
 
@@ -321,6 +332,8 @@ export function GenerationChatPage() {
     .reverse()
     .find((m) => m.role === "assistant")
   const lastAssistantId = lastAssistant?.id ?? null
+  const lastAssistantIdRef = useRef<number | null>(null)
+  lastAssistantIdRef.current = lastAssistantId
   const sourceRef = useRef(source)
   sourceRef.current = source
   useEffect(() => {
@@ -369,9 +382,13 @@ export function GenerationChatPage() {
   const onGenerate = async (
     message: GenerationChatMessage,
     proposal: GenerationChatProposal,
+    sourceOverride?: ChatSource | null,
   ) => {
     if (generatingMessageId !== null || pendingSubmit !== null) return
-    const messageSource = findMessageSource(message)
+    const messageSource =
+      sourceOverride !== undefined && sourceOverride !== null
+        ? sourceOverride
+        : findMessageSource(message)
     const plan = buildChatGenerationPlan({
       proposal,
       models,
@@ -432,6 +449,19 @@ export function GenerationChatPage() {
       hasControlNet: plan.reference.kind === "controlnet",
     })
   }
+
+  // 返事が来たら、提案をそのまま生成する（指示されたら一旦そのまま作って結果を出す）
+  const onGenerateRef = useRef(onGenerate)
+  onGenerateRef.current = onGenerate
+  useEffect(() => {
+    const auto = autoGenerateRef.current
+    if (auto === null || lastAssistant === undefined) return
+    if (lastAssistant.id === auto.afterMessageId) return
+    autoGenerateRef.current = null
+    if (lastAssistant.intent !== "propose" || !lastAssistant.proposal) return
+    if (!authContext.isLoggedIn) return
+    void onGenerateRef.current(lastAssistant, lastAssistant.proposal, auto.source)
+  }, [lastAssistant, authContext.isLoggedIn])
 
   const errorText = (code: GenerationChatErrorCode): string => {
     switch (code) {

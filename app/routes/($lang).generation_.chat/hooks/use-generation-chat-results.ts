@@ -148,9 +148,13 @@ export function useGenerationChatResults(props: {
       setNow(Date.now())
       void refetch()
     }
+    // 途中経過で GPU の生成が終わったと分かったら、すぐ結果を取り直す
     window.addEventListener("generation:task-requested", onRequested)
-    return () =>
+    window.addEventListener("generation:task-completed", onRequested)
+    return () => {
       window.removeEventListener("generation:task-requested", onRequested)
+      window.removeEventListener("generation:task-completed", onRequested)
+    }
   }, [refetch])
 
   const reportedRef = useRef(new Set<string>())
