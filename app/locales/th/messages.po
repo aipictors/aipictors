@@ -17616,7 +17616,7 @@ msgstr "ซื้อ"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "うまく言葉にできないときは、AIと相談して作る"
-msgstr ""
+msgstr "ถ้าไม่รู้จะอธิบายยังไง ลองปรึกษา AI แล้วสร้างดู"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "次の振込に入る"
@@ -22493,7 +22493,7 @@ msgstr "ดึงลงเพื่อรีเฟรช"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "いま書いた文章から相談を始めます"
-msgstr ""
+msgstr "เริ่มการปรึกษาจากข้อความที่เขียนไว้ตอนนี้"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "クッション"
@@ -27410,7 +27410,7 @@ msgstr "สินค้า {0} ชิ้น"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "作りたいイメージを話すと、AIがモデルや設定を選んで作ります"
-msgstr ""
+msgstr "บอกสิ่งที่คุณอยากสร้าง แล้ว AI จะเลือกโมเดลและการตั้งค่าเพื่อสร้างงานให้คุณ"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"

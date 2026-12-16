@@ -17616,7 +17616,7 @@ msgstr "Mua"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "うまく言葉にできないときは、AIと相談して作る"
-msgstr ""
+msgstr "Nếu bạn không biết diễn đạt thế nào, hãy nhờ AI tư vấn"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "次の振込に入る"
@@ -22492,7 +22492,7 @@ msgstr "Vuốt xuống để làm mới"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "いま書いた文章から相談を始めます"
-msgstr ""
+msgstr "Bắt đầu cuộc trò chuyện từ những gì bạn vừa viết"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "クッション"
@@ -27409,7 +27409,7 @@ msgstr "{0} sản phẩm"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "作りたいイメージを話すと、AIがモデルや設定を選んで作ります"
-msgstr ""
+msgstr "Hãy mô tả hình ảnh bạn muốn tạo, AI sẽ chọn mô hình và cài đặt giúp bạn"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"
