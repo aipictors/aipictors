@@ -70,7 +70,8 @@ export function HomePaginationWorksSection(props: Props) {
   const { data: worksResp } = useQuery(WorksQuery, {
     skip: appContext.isLoading || canUseInitialWorks || !viewerRatings.isReady,
     errorPolicy: "all",
-    fetchPolicy: "cache-first",
+    // 画面を開き直すたびに最新を取り直す（cache-first だとアプリ内の移動で前回の一覧が残る）
+    fetchPolicy: "cache-and-network",
     nextFetchPolicy: "cache-first",
     variables: {
       offset: props.page * perPageCount,
