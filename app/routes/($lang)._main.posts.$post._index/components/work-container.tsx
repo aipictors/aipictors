@@ -47,6 +47,10 @@ import {
   newCommentsQuery,
   workCommentsQuery,
 } from "~/routes/($lang)._main.posts.$post._index/route"
+import {
+  nextCommentsRetryDelay,
+  pickShownComments,
+} from "~/routes/($lang)._main.posts.$post._index/utils/comments-fallback"
 import { mergeWorkViewerState } from "~/routes/($lang)._main.posts.$post._index/utils/merge-work-viewer-state"
 import type {
   WorkDiscovery,
@@ -142,6 +146,7 @@ export function WorkContainer(props: Props) {
   const {
     data: workCommentsRet,
     loading: isFetchingComments,
+    error: commentsError,
     refetch: refetchComments,
   } = useQuery(workCommentsQuery, {
     skip: authContext.isLoading,
@@ -151,10 +156,46 @@ export function WorkContainer(props: Props) {
       workId: props.post,
     },
   })
+  // 取り直しに失敗しても、前に読めたコメント（無ければサーバーの描画）を残す（utils/comments-fallback.ts）
+  const lastGoodCommentsRef = useRef<{
+    post: string
+    comments: NonNullable<
+      NonNullable<typeof workCommentsRet>["work"]
+    >["comments"]
+  } | null>(null)
+  const currentComments = workCommentsRet?.work?.comments
+  if (currentComments) {
+    lastGoodCommentsRef.current = {
+      post: props.post,
+      comments: currentComments,
+    }
+  }
+  const shownComments = pickShownComments({
+    post: props.post,
+    current: currentComments,
+    lastGood: lastGoodCommentsRef.current,
+  })
+  const isCommentsFailed = commentsError !== undefined && shownComments === null
+
+  // 失敗したら少し間を空けて取り直す（作品ごとに 3 回まで）
+  const commentsRetryRef = useRef({ post: props.post, attempt: 0 })
+  useEffect(() => {
+    if (commentsRetryRef.current.post !== props.post) {
+      commentsRetryRef.current = { post: props.post, attempt: 0 }
+    }
+    if (commentsError === undefined || isFetchingComments) return
+    const delay = nextCommentsRetryDelay(commentsRetryRef.current.attempt)
+    if (delay === null) return
+    const timer = setTimeout(() => {
+      commentsRetryRef.current.attempt += 1
+      void refetchComments().catch(() => {})
+    }, delay)
+    return () => clearTimeout(timer)
+  }, [commentsError, isFetchingComments, props.post])
+
   // 前に読んだ分があれば取り直し中でも読み込み中の枠を出さない（0 件の作品で戻ると、読み込み中の枠が出てから縮んでいた）
   const isLoadingComments =
-    (isFetchingComments && workCommentsRet === undefined) ||
-    authContext.isLoading
+    (isFetchingComments && shownComments === null) || authContext.isLoading
 
   // 開いている作品の通知などから同じ作品へ移ったときは画面が作り直されないので、コメントといいねを取り直す
   // （Discord の要望: 通知から飛ぶと、届いたコメントが再読み込みするまで出ない）
@@ -172,7 +213,7 @@ export function WorkContainer(props: Props) {
     if (isWorkOwner) void refetchLikedUsers().catch(() => {})
   }, [locationKey])
 
-  const comments = workCommentsRet?.work?.comments ?? []
+  const comments = shownComments ?? []
   // サーバーの描画だけにあるコメント（ローダーが置く。ページには埋め込まない）
   const ssrComments = useSsrOnlyData<WorkCommentsData>(WORK_COMMENTS_SSR_KEY)
 
@@ -355,7 +396,8 @@ export function WorkContainer(props: Props) {
                       />
                     ) : null
                   }
-                  ready={!isLoadingComments}
+                  // 取り直しに失敗している間はサーバーの描画のコメントを残す（空の一覧で消さない）
+                  ready={!isLoadingComments && !isCommentsFailed}
                 >
                   <WorkCommentList
                     workId={work.id}
@@ -501,10 +543,7 @@ export function WorkContainer(props: Props) {
         </div>
       </div>
       {props.discoveryTarget ? (
-        <WorkDiscoverySlot
-          post={props.post}
-          target={props.discoveryTarget}
-        />
+        <WorkDiscoverySlot post={props.post} target={props.discoveryTarget} />
       ) : props.discovery ? (
         // 一覧のデータをページに埋め込んでいたころの HTML（キャッシュに残っているもの）
         <div className="space-y-6">
