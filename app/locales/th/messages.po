@@ -31858,7 +31858,7 @@ msgstr "ไม่สามารถเผยแพร่ได้"
 
 #: app/lib/generation-sampler.ts
 msgid "高速"
-msgstr ""
+msgstr "รวดเร็ว"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "月額"
@@ -41405,7 +41405,7 @@ msgstr "คุณสามารถเปลี่ยนแปลงได้ต
 
 #: app/lib/generation-sampler.ts
 msgid "12回で速く描きます。細かい描き込みは少し控えめになります"
-msgstr ""
+msgstr "วาดเร็วใน 12 ขั้นตอน รายละเอียดเล็กน้อยจะลดลงเล็กน้อย"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています"

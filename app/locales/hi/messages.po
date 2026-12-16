@@ -31855,7 +31855,7 @@ msgstr "पब्लिश नहीं किया जा सका"
 
 #: app/lib/generation-sampler.ts
 msgid "高速"
-msgstr ""
+msgstr "फ़ास्ट"
 
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "月額"
@@ -41402,7 +41402,7 @@ msgstr "आप इसे कभी भी सेटिंग्स में ब
 
 #: app/lib/generation-sampler.ts
 msgid "12回で速く描きます。細かい描き込みは少し控えめになります"
-msgstr ""
+msgstr "12 स्टेप्स में तेज़ी से ड्रा करता है। बारीक विवरण थोड़े कम हो जाएंगे"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています"
