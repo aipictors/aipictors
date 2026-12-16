@@ -5,6 +5,7 @@ import { TextWorkRatingChip } from "~/components/work/text-work-rating-chip"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import {
+  scaleCoverImageSizes,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "~/utils/resized-image-url"
@@ -24,6 +25,7 @@ export const ReadingWorkFragment = graphql(
     createdAt
     smallThumbnailImageURL
     smallThumbnailImageWidth
+    smallThumbnailImageHeight
     user {
       id
       name
@@ -75,7 +77,14 @@ export function ReadingWorkCard(props: Props) {
               minWidth: 160,
               maxWidth: work.smallThumbnailImageWidth || undefined,
             })}
-            sizes="96px"
+            // 縦長の枠に切り抜くので、横長の表紙（タイトル入りの画像など）は枠より横に広く描かれる
+            sizes={scaleCoverImageSizes(
+              "96px",
+              work.smallThumbnailImageWidth && work.smallThumbnailImageHeight
+                ? work.smallThumbnailImageWidth / work.smallThumbnailImageHeight
+                : undefined,
+              3 / 4,
+            )}
             alt=""
             loading={props.isPriority ? "eager" : "lazy"}
             fetchPriority={props.isPriority ? "high" : undefined}

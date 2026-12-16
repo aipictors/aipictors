@@ -12,7 +12,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { type ContentText, useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type RankingWork = {
@@ -168,6 +171,7 @@ function FeaturedRankingBlock(props: {
             {primaryItem.imageUrl ? (
               <img
                 src={toResizedImageUrl(primaryItem.imageUrl, 240)}
+                srcSet={toResizedImageDensitySrcSet(primaryItem.imageUrl, 240)}
                 alt={primaryItem.title}
                 className="aspect-square h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 loading="lazy"

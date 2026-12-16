@@ -6,7 +6,10 @@ import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import {
   isFeaturableSensitiveWork,
   isMinorLeaningTag,
@@ -155,6 +158,11 @@ export function StyleCreatorCard(props: Props) {
           >
             <img
               src={toResizedImageUrl(work.smallThumbnailImageURL, 320)}
+              // 2 倍・3 倍の画面では大きい版（縦長の枠に横長の絵を切り抜くと 320px 版では足りずぼける）
+              srcSet={toResizedImageDensitySrcSet(
+                work.smallThumbnailImageURL,
+                320,
+              )}
               alt={text.workTitle(work.title, work.enTitle, work)}
               loading="lazy"
               decoding="async"

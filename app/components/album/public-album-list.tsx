@@ -8,6 +8,11 @@ import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
+import {
+  scaleCoverImageSizes,
+  toResizedImageSrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 import { toRatingText } from "~/utils/work/to-rating-text"
 
@@ -32,8 +37,23 @@ export function PublicAlbumCard(props: {
 
   const href = `/${album.user.login}/albums/${album.slug}`
 
+  const firstWork = album.works[0]
   const coverUrl =
-    album.thumbnailImageURL || album.works[0]?.smallThumbnailImageURL || ""
+    album.thumbnailImageURL || firstWork?.smallThumbnailImageURL || ""
+  // 表紙が先頭の作品の小さいサムネイル（高さ 400px ほど）のときは、大きいサムネイルの縮小版にする
+  // （カードは 180〜270px 幅で、Retina やスマホでは小さいサムネイルだと引き伸ばされてぼけていた）
+  const isFirstWorkCover =
+    firstWork?.largeThumbnailImageURL &&
+    coverUrl === firstWork.smallThumbnailImageURL
+  const coverSourceUrl = isFirstWorkCover
+    ? firstWork.largeThumbnailImageURL
+    : coverUrl
+  const coverAspectRatio =
+    isFirstWorkCover &&
+    firstWork.largeThumbnailImageWidth &&
+    firstWork.largeThumbnailImageHeight
+      ? firstWork.largeThumbnailImageWidth / firstWork.largeThumbnailImageHeight
+      : undefined
 
   const isAdult = album.rating === "R18" || album.rating === "R18G"
 
@@ -44,7 +64,18 @@ export function PublicAlbumCard(props: {
           {coverUrl ? (
             <img
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-              src={coverUrl}
+              src={toResizedImageUrl(coverSourceUrl, 480) ?? coverUrl}
+              srcSet={toResizedImageSrcSet(coverSourceUrl, {
+                minWidth: 240,
+                maxWidth: isFirstWorkCover
+                  ? firstWork.largeThumbnailImageWidth || undefined
+                  : undefined,
+              })}
+              sizes={scaleCoverImageSizes(
+                "(min-width: 1280px) 25vw, (min-width: 640px) 33vw, 50vw",
+                coverAspectRatio,
+                4 / 3,
+              )}
               alt={album.title}
               loading="lazy"
               decoding="async"
@@ -397,6 +428,9 @@ export const PublicAlbumListItemFragment = graphql(
     }
     works(limit: 1, offset: 0) {
       smallThumbnailImageURL
+      largeThumbnailImageURL
+      largeThumbnailImageWidth
+      largeThumbnailImageHeight
     }
   }`,
 )

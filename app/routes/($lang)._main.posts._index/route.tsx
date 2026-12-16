@@ -95,6 +95,12 @@ export async function loader(props: LoaderFunctionArgs) {
   }
 }
 
+const toCoverUrl = (
+  work:
+    | { smallThumbnailImageURL: string; largeThumbnailImageURL: string }
+    | undefined,
+) => work?.largeThumbnailImageURL || work?.smallThumbnailImageURL || null
+
 const loadEntries = async () => {
   const toCoverWhere = (style: WorksWhere["style"]): WorksWhere => ({
     ...BASE_WHERE,
@@ -116,12 +122,14 @@ const loadEntries = async () => {
   })
 
   return {
+    // 枠は 128〜215px 幅の 4:3。小さいサムネイル（高さ 400px）だと縦長の絵は幅 220px ほどしかなく、
+    // Retina・スマホで引き伸ばされてぼけるので、大きいサムネイルを使う（縮小版にして読む）
     covers: {
-      "2d": data.cover2d[0]?.smallThumbnailImageURL ?? null,
-      "2.5d": data.cover25d[0]?.smallThumbnailImageURL ?? null,
-      "3d": data.cover3d[0]?.smallThumbnailImageURL ?? null,
-      novel: data.novelCover[0]?.smallThumbnailImageURL ?? null,
-      column: data.columnCover[0]?.smallThumbnailImageURL ?? null,
+      "2d": toCoverUrl(data.cover2d[0]),
+      "2.5d": toCoverUrl(data.cover25d[0]),
+      "3d": toCoverUrl(data.cover3d[0]),
+      novel: toCoverUrl(data.novelCover[0]),
+      column: toCoverUrl(data.columnCover[0]),
     },
     novelsCount: data.novelsCount,
     columnsCount: data.columnsCount,
@@ -182,18 +190,23 @@ const PostsIndexEntriesQuery = graphql(
   ) {
     cover2d: works(offset: 0, limit: 1, where: $cover2d) {
       smallThumbnailImageURL
+      largeThumbnailImageURL
     }
     cover25d: works(offset: 0, limit: 1, where: $cover25d) {
       smallThumbnailImageURL
+      largeThumbnailImageURL
     }
     cover3d: works(offset: 0, limit: 1, where: $cover3d) {
       smallThumbnailImageURL
+      largeThumbnailImageURL
     }
     novelCover: works(offset: 0, limit: 1, where: $novel) {
       smallThumbnailImageURL
+      largeThumbnailImageURL
     }
     columnCover: works(offset: 0, limit: 1, where: $column) {
       smallThumbnailImageURL
+      largeThumbnailImageURL
     }
     novelsCount: worksCount(where: $novel)
     columnsCount: worksCount(where: $column)

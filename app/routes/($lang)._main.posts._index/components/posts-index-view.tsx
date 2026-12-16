@@ -22,7 +22,10 @@ import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { getLocaleConfig } from "~/lib/i18n/locales"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 
 const POSTS_INDEX_SORTS = ["new", "week", "popular"] as const
 
@@ -230,6 +233,7 @@ export function PostsIndexView(props: Props) {
                     {imageUrl && (
                       <img
                         src={toResizedImageUrl(imageUrl, 320) ?? imageUrl}
+                        srcSet={toResizedImageDensitySrcSet(imageUrl, 320)}
                         alt=""
                         width={320}
                         height={240}
