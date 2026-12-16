@@ -21,7 +21,7 @@ export const userNavigationStyles = {
 
   // メニュー項目の共通スタイル（コンパクト化）
   menuItem:
-    "flex items-center rounded-sm px-1.5 py-1 hover:bg-accent min-h-[28px]", // パディングと高さを削減
+    "icon-motion flex items-center rounded-sm px-1.5 py-1 hover:bg-accent min-h-[28px]", // パディングと高さを削減。icon-motion: ホバーでアイコンが動く（app/icon-motion.css）
   menuIcon: "mr-1.5 h-4 w-4 shrink-0", // マージンを削減
   menuText: "h-4 text-sm", // テキストの高さとサイズを統一
   menuItemText: "flex-1 truncate", // テキスト部分は省略表示

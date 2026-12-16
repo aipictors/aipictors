@@ -96,6 +96,7 @@ import {
   RESIZED_IMAGE_FALLBACK_SCRIPT,
   RESIZED_IMAGE_ORIGIN,
 } from "~/utils/resized-image-url"
+import { installIconMotion } from "~/utils/icon-motion"
 import { runAfterLoadIdle } from "~/utils/run-after-load-idle"
 import { serializeJsonLd } from "~/utils/serialize-json-ld"
 import { createSiteJsonLd } from "~/utils/site-json-ld"
@@ -694,6 +695,9 @@ export function Layout(props: Props): React.ReactNode {
   useEffect(() => {
     document.documentElement.classList.add("aip-hydrated")
   }, [])
+
+  // メニュー・ヘッダーのアイコンの動き（マウスが外れても最後まで再生する。app/utils/icon-motion.ts）
+  useEffect(() => installIconMotion(), [])
 
   return (
     <html lang={getLocaleConfig(htmlLang).hreflang} suppressHydrationWarning>

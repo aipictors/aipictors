@@ -1,146 +1,219 @@
 /*
  * メニュー・ヘッダーのアイコンを、ホバー（キーボードのフォーカス）でアイコンごとに少し動かす。
- * 動かしたい行・ボタンに .icon-motion を付けると、中の lucide のアイコン（.lucide-<名前>）が動く。
- * 名前の無いアイコンは小さく弾む。マウスの無い端末と「視差効果を減らす」の設定では動かさない
+ * 動かしたい行・ボタンに .icon-motion を付けると、マウスが乗ったとき app/utils/icon-motion.ts が .icon-motion-play を
+ * 約 1 秒付け、中の lucide のアイコン（.lucide-<名前>）が最後まで動く（途中でマウスが外れても止めない）。
+ * 名前の無いアイコンは小さく弾む。タッチの操作と「視差効果を減らす」の設定では動かさない
  */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .icon-motion svg.lucide,
   .icon-motion svg.lucide > * {
     transform-box: fill-box;
     transform-origin: center;
   }
 
-  .icon-motion:is(:hover, :focus-visible) svg.lucide {
+  .icon-motion.icon-motion-play svg.lucide {
     animation: icon-motion-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* ホーム: 跳ねて着地でつぶれる */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-house {
+  .icon-motion.icon-motion-play svg.lucide-house {
     transform-origin: 50% 100%;
     animation: icon-motion-hop 0.6s cubic-bezier(0.33, 1, 0.68, 1);
   }
 
   /* 検索: 虫眼鏡で見回す */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-search {
+  .icon-motion.icon-motion-play svg.lucide-search {
     animation: icon-motion-look 0.7s ease-in-out;
   }
 
   /* ランキング・お知らせ: 上を支点に揺れる */
-  .icon-motion:is(:hover, :focus-visible) svg:is(.lucide-award, .lucide-tag) {
+  .icon-motion.icon-motion-play svg:is(.lucide-award, .lucide-tag) {
     transform-origin: 50% 0%;
     animation: icon-motion-swing 0.8s ease-in-out;
   }
 
   /* ベル: 本体が揺れ、舌が遅れて揺れる */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-bell {
+  .icon-motion.icon-motion-play svg.lucide-bell {
     transform-origin: 50% 0%;
     animation: icon-motion-ring 0.8s ease-in-out;
   }
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-bell > :first-child {
+  .icon-motion.icon-motion-play svg.lucide-bell > :first-child {
     transform-origin: 50% 0%;
     animation: icon-motion-clapper 0.8s ease-in-out;
   }
 
   /* 三本線: 線が順に伸び縮みする */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-menu {
+  .icon-motion.icon-motion-play svg.lucide-menu {
     animation: none;
   }
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-menu > * {
+  .icon-motion.icon-motion-play svg.lucide-menu > * {
     transform-origin: 0% 50%;
     animation: icon-motion-line 0.5s ease-in-out both;
   }
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-menu > :nth-child(2) {
+  .icon-motion.icon-motion-play svg.lucide-menu > :nth-child(2) {
     animation-delay: 0.06s;
   }
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-menu > :nth-child(3) {
+  .icon-motion.icon-motion-play svg.lucide-menu > :nth-child(3) {
     animation-delay: 0.12s;
   }
 
   /* 地球儀: 経線がつぶれて回って見える */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-globe {
+  .icon-motion.icon-motion-play svg.lucide-globe {
     animation: none;
   }
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-globe > :nth-child(2) {
+  .icon-motion.icon-motion-play svg.lucide-globe > :nth-child(2) {
     animation: icon-motion-spin-y 0.9s ease-in-out;
   }
 
   /* 履歴（過去の名作）: 針を巻き戻す */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-history {
+  .icon-motion.icon-motion-play svg.lucide-history {
     animation: icon-motion-rewind 0.7s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   /* 生成（魔法の杖）・キラキラ: 杖を振り、星がまたたく */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-wand-sparkles {
+  .icon-motion.icon-motion-play svg.lucide-wand-sparkles {
     transform-origin: 0% 100%;
     animation: icon-motion-wave 0.7s ease-in-out;
   }
-  .icon-motion:is(:hover, :focus-visible) svg:is(.lucide-wand-sparkles, .lucide-sparkles) > :not(:first-child) {
+  .icon-motion.icon-motion-play svg:is(.lucide-wand-sparkles, .lucide-sparkles) > :not(:first-child) {
     animation: icon-motion-twinkle 0.7s ease-in-out;
   }
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-sparkles {
+  .icon-motion.icon-motion-play svg.lucide-sparkles {
     animation: icon-motion-sparkle 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* 投稿（画像＋）: ＋が回る */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-image-plus > :is(:nth-child(1), :nth-child(2)) {
+  .icon-motion.icon-motion-play svg.lucide-image-plus > :is(:nth-child(1), :nth-child(2)) {
     animation: icon-motion-turn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* 動画生成: カチンコを鳴らす */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-clapperboard {
+  .icon-motion.icon-motion-play svg.lucide-clapperboard {
     transform-origin: 0% 100%;
     animation: icon-motion-clap 0.6s ease-in-out;
   }
 
   /* お題（電球）: 点灯する */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-lightbulb {
+  .icon-motion.icon-motion-play svg.lucide-lightbulb {
     animation: icon-motion-glow 0.8s ease-in-out;
   }
 
   /* イベント（星）: くるっと回る */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-star {
+  .icon-motion.icon-motion-play svg.lucide-star {
     animation: icon-motion-star 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* ぴくたーちゃん（ハート）: 鼓動 */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-heart {
+  .icon-motion.icon-motion-play svg.lucide-heart {
     animation: icon-motion-beat 0.8s ease-in-out;
   }
 
   /* お知らせ（ロケット）: 飛び出して戻る */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-rocket {
+  .icon-motion.icon-motion-play svg.lucide-rocket {
     animation: icon-motion-launch 0.7s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   /* パレット・使い方（？）: 傾ける */
-  .icon-motion:is(:hover, :focus-visible) svg:is(.lucide-palette, .lucide-circle-question-mark) {
+  .icon-motion.icon-motion-play svg:is(.lucide-palette, .lucide-circle-question-mark) {
     animation: icon-motion-tilt 0.6s ease-in-out;
   }
 
   /* 本・小説・シリーズ・ジェム: 横に返す */
-  .icon-motion:is(:hover, :focus-visible) svg:is(.lucide-book-open, .lucide-book-image, .lucide-library-big, .lucide-gem) {
+  .icon-motion.icon-motion-play svg:is(.lucide-book-open, .lucide-book-image, .lucide-library-big, .lucide-gem) {
     animation: icon-motion-flip 0.7s ease-in-out;
   }
 
   /* はんこ（スタンプ）: 押す */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-stamp {
+  .icon-motion.icon-motion-play svg.lucide-stamp {
     transform-origin: 50% 100%;
     animation: icon-motion-stamp 0.6s ease-in-out;
   }
 
   /* お金・コイン・かばん: 少し持ち上げる */
-  .icon-motion:is(:hover, :focus-visible) svg:is(.lucide-banknote, .lucide-hand-coins, .lucide-shopping-bag, .lucide-boxes) {
+  .icon-motion.icon-motion-play svg:is(.lucide-banknote, .lucide-hand-coins, .lucide-shopping-bag, .lucide-boxes) {
     animation: icon-motion-lift 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   /* 新聞・コラム: 小さく揺らす */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-newspaper {
+  .icon-motion.icon-motion-play svg.lucide-newspaper {
     animation: icon-motion-shake 0.5s ease-in-out;
   }
 
   /* 閉じる（左向き）: 左へ押す */
-  .icon-motion:is(:hover, :focus-visible) svg.lucide-chevron-left {
+  .icon-motion.icon-motion-play svg.lucide-chevron-left {
     animation: icon-motion-nudge-left 0.5s ease-in-out;
+  }
+
+  /* 右上のアカウントメニュー */
+  /* 設定（歯車）: 回る */
+  .icon-motion.icon-motion-play svg.lucide-settings {
+    animation: icon-motion-gear 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* マイページ・アカウント: うなずく */
+  .icon-motion.icon-motion-play svg:is(.lucide-circle-user, .lucide-user) {
+    animation: icon-motion-nod 0.6s ease-in-out;
+  }
+  /* ダッシュボード・自分の作品（グラフ）: 棒が伸び縮みする */
+  .icon-motion.icon-motion-play svg.lucide-square-kanban {
+    animation: none;
+  }
+  .icon-motion.icon-motion-play svg.lucide-square-kanban > :not(:first-child) {
+    transform-origin: 50% 0%;
+    animation: icon-motion-bar 0.6s ease-in-out both;
+  }
+  .icon-motion.icon-motion-play svg.lucide-square-kanban > :nth-child(3) {
+    animation-delay: 0.08s;
+  }
+  .icon-motion.icon-motion-play svg.lucide-square-kanban > :nth-child(4) {
+    animation-delay: 0.16s;
+  }
+  /* メダル: 下げたリボンから揺れる */
+  .icon-motion.icon-motion-play svg.lucide-medal {
+    transform-origin: 50% 0%;
+    animation: icon-motion-swing 0.8s ease-in-out;
+  }
+  /* お問い合わせ（吹き出し）: 話すように弾む */
+  .icon-motion.icon-motion-play svg.lucide-message-circle {
+    transform-origin: 0% 100%;
+    animation: icon-motion-talk 0.6s ease-in-out;
+  }
+  /* ガチャ（サイコロ）: 転がす */
+  .icon-motion.icon-motion-play svg.lucide-dices {
+    animation: icon-motion-roll 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* プレゼント: ふたが跳ねる */
+  .icon-motion.icon-motion-play svg.lucide-gift {
+    animation: icon-motion-shake 0.5s ease-in-out;
+  }
+  .icon-motion.icon-motion-play svg.lucide-gift > :first-child {
+    animation: icon-motion-lid 0.6s ease-in-out;
+  }
+  /* テーマ（月・太陽）: 月は傾き、太陽は回る */
+  .icon-motion.icon-motion-play svg.lucide-moon {
+    animation: icon-motion-tilt 0.7s ease-in-out;
+  }
+  .icon-motion.icon-motion-play svg.lucide-sun {
+    animation: icon-motion-gear 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  /* ログアウト: 矢印が出ていく */
+  .icon-motion.icon-motion-play svg.lucide-log-out {
+    animation: none;
+  }
+  .icon-motion.icon-motion-play svg.lucide-log-out > :not(:last-child) {
+    animation: icon-motion-exit 0.7s ease-in-out;
+  }
+  /* その他（︙）: 点が順に跳ねる */
+  .icon-motion.icon-motion-play svg.lucide-ellipsis-vertical {
+    animation: none;
+  }
+  .icon-motion.icon-motion-play svg.lucide-ellipsis-vertical > * {
+    animation: icon-motion-dot 0.5s ease-in-out both;
+  }
+  .icon-motion.icon-motion-play svg.lucide-ellipsis-vertical > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .icon-motion.icon-motion-play svg.lucide-ellipsis-vertical > :nth-child(3) {
+    animation-delay: 0.16s;
   }
 }
 
@@ -278,4 +351,42 @@
 @keyframes icon-motion-nudge-left {
   0%, 100% { transform: translateX(0); }
   40% { transform: translateX(-3px); }
+}
+@keyframes icon-motion-gear {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(180deg); }
+}
+@keyframes icon-motion-nod {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(1.5px) scale(0.96); }
+  60% { transform: translateY(-1px); }
+}
+@keyframes icon-motion-bar {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.4); }
+}
+@keyframes icon-motion-talk {
+  0%, 100% { transform: scale(1) rotate(0); }
+  25% { transform: scale(1.12) rotate(-6deg); }
+  50% { transform: scale(0.96) rotate(3deg); }
+  75% { transform: scale(1.06) rotate(-2deg); }
+}
+@keyframes icon-motion-roll {
+  0% { transform: rotate(0) translateX(0); }
+  60% { transform: rotate(90deg) translateX(1px); }
+  100% { transform: rotate(90deg) translateX(0); }
+}
+@keyframes icon-motion-lid {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-3px) rotate(-8deg); }
+  65% { transform: translateY(0) rotate(2deg); }
+}
+@keyframes icon-motion-exit {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(4px); opacity: 0; }
+  46% { transform: translateX(-3px); opacity: 0; }
+}
+@keyframes icon-motion-dot {
+  0%, 100% { transform: translateX(0); }
+  40% { transform: translateX(2px); }
 }

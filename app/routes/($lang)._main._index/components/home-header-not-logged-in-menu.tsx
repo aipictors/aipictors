@@ -91,7 +91,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
         {props.variant === "row" ? (
           <button
             type="button"
-            className="flex w-full items-center rounded-md px-3 py-2 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted/20 hover:text-foreground"
+            className="icon-motion flex w-full items-center rounded-md px-3 py-2 font-medium text-muted-foreground text-sm transition-colors hover:bg-muted/20 hover:text-foreground"
           >
             <SettingsIcon className="size-5 shrink-0" />
             <span className="ml-3">{t`表示の設定`}</span>
@@ -100,7 +100,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
           <Button
             variant={"ghost"}
             size={"icon"}
-            className="size-9 md:size-10"
+            className="icon-motion size-9 md:size-10"
             aria-label={t`その他のメニュー`}
           >
             <EllipsisVerticalIcon className="w-16" />
@@ -109,7 +109,7 @@ export const HomeHeaderNotLoggedInMenu = (props: Props) => {
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger>
+          <DropdownMenuSubTrigger className="icon-motion">
             {getThemeIcon()}
             {t({ message: `テーマ`, context: "theme" })}
           </DropdownMenuSubTrigger>
