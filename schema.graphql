@@ -848,6 +848,14 @@ enum BotGradingType {
   SCORE_ONLY
 }
 
+"""AI 評価者ごとの評価の一覧（新しい順）"""
+type BotEvaluationPage {
+  items: [WorkEvaluationNode!]!
+
+  """続きを読むときに before に渡す。null なら終わり"""
+  nextBefore: ID
+}
+
 """BOT性格の種別"""
 enum BotPersonality {
   """女性"""
@@ -5208,6 +5216,11 @@ type Query {
   """
   aiEvaluationWorkRankings(limit: Int!, offset: Int!, where: AiEvaluationWorkRankingsWhereInput!): [AiEvaluationWorkRankingNode!]!
 
+  """
+  AI 評価者（ぴくたーちゃんなど）が評価した作品の一覧（新しい順）。公開・評価公開の作品だけ。ログイン不要
+  """
+  botEvaluations(before: ID, isSensitive: Boolean, limit: Int, personality: BotPersonality!): BotEvaluationPage!
+
   """モデル"""
   aiModel(where: AiModelWhereInput!): AiModelNode
 
@@ -8417,6 +8430,15 @@ type WorkEvaluationNode {
 
   """評価者の性格タイプ"""
   personality: BotPersonality
+
+  """評価した日時（UNIX 秒）"""
+  createdAt: Int!
+
+  """評価の ID"""
+  id: ID!
+
+  """評価した作品（削除・運営非公開なら null）"""
+  work: WorkNode
 }
 
 """作品"""

@@ -481,6 +481,7 @@ export function WorkArticle(props: Props) {
             isBotGradingPublic={props.work.isBotGradingPublic ?? false}
             isOwner={props.work.user?.id === appContext.userId}
             workId={props.work.id}
+            isSensitive={props.work.isSensitive}
           />
         </div>
 

@@ -1,4 +1,3 @@
-import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -8,6 +7,7 @@ import {
   EyeOff,
   Loader2,
   MessageSquare,
+  NotebookPen,
   RotateCcw,
   Sparkles,
   TriangleAlert,
@@ -20,6 +20,13 @@ import { Button } from "~/components/ui/button"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
+import { AiEvaluationHistorySheet } from "~/components/ai-evaluation/ai-evaluation-history-sheet"
+import {
+  AI_EVALUATOR_AVATARS,
+  AI_EVALUATOR_META,
+  isAiEvaluatorPersonality,
+  toScoreBand,
+} from "~/components/ai-evaluation/ai-evaluation-personas"
 import { AiEvaluationRadarChart } from "~/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart"
 
 type BotEvaluation = {
@@ -46,6 +53,8 @@ type Props = {
   workId: string
   /** 評価がないときの状況（FAILED: 何度か試してもできなかった / REFUSED: 内容を理由に評価しなかった） */
   status?: string | null
+  /** この作品が R18 か（評価ノートを R18 の一覧から始める） */
+  isSensitive?: boolean
 }
 
 /** 作成中のあいだ、結果が出たか見に行く間隔 */
@@ -74,46 +83,7 @@ const saveAiEvaluationHidden = (workId: string, hidden: boolean): void => {
   }
 }
 
-const AVATARS: Record<string, string> = {
-  female: "/images/ai-avatars/girl-128.webp",
-  male: "/images/ai-avatars/man-128.webp",
-  robot: "/images/ai-avatars/robot-128.webp",
-  sage: "/images/ai-avatars/sage-128.webp",
-  pictor_chan: "/images/ai-avatars/pictor-chan-128.webp",
-}
-
-/** 総合点の言葉と色（点数の目安は採点の基準と揃える） */
-const toScoreBand = (score: number) => {
-  if (score >= 90)
-    return {
-      label: msg`圧巻`,
-      ring: "#d946ef",
-      text: "text-fuchsia-600 dark:text-fuchsia-400",
-    }
-  if (score >= 80)
-    return {
-      label: msg`とても良い`,
-      ring: "#f59e0b",
-      text: "text-amber-600 dark:text-amber-400",
-    }
-  if (score >= 70)
-    return {
-      label: msg`良い`,
-      ring: "#10b981",
-      text: "text-emerald-600 dark:text-emerald-400",
-    }
-  if (score >= 60)
-    return {
-      label: msg`いい感じ`,
-      ring: "#0ea5e9",
-      text: "text-sky-600 dark:text-sky-400",
-    }
-  return {
-    label: msg`伸びしろあり`,
-    ring: "#94a3b8",
-    text: "text-slate-600 dark:text-slate-300",
-  }
-}
+const AVATARS = AI_EVALUATOR_AVATARS
 
 function ScoreRing(props: { score: number }) {
   const band = toScoreBand(props.score)
@@ -213,6 +183,8 @@ function AiEvaluationComment(props: {
   comment: string
   name: string
   avatar: string
+  /** アイコン・名前を押したとき（評価ノートを開く） */
+  onOpenHistory?: () => void
 }) {
   const { t } = useLingui()
   const [isCommentExpanded, setIsCommentExpanded] = useState(false)
@@ -222,17 +194,42 @@ function AiEvaluationComment(props: {
 
   return (
     <div className="mt-3 flex items-start gap-2.5">
-      <img
-        src={props.avatar}
-        alt=""
-        className="size-8 shrink-0 rounded-full object-cover"
-        width={32}
-        height={32}
-        loading="lazy"
-        decoding="async"
-      />
+      <button
+        type="button"
+        onClick={props.onOpenHistory}
+        disabled={!props.onOpenHistory}
+        className="group/avatar relative shrink-0 rounded-full transition-transform enabled:hover:scale-105"
+        aria-label={t`${props.name}の評価ノートを見る`}
+        title={t`${props.name}の評価ノートを見る`}
+        data-testid="ai-evaluation-avatar"
+      >
+        <img
+          src={props.avatar}
+          alt=""
+          className="size-9 rounded-full object-cover ring-2 ring-transparent transition-shadow group-enabled/avatar:group-hover/avatar:ring-primary/50"
+          width={36}
+          height={36}
+          loading="lazy"
+          decoding="async"
+        />
+        {props.onOpenHistory && (
+          <span className="-right-0.5 -bottom-0.5 absolute flex size-4 items-center justify-center rounded-full bg-background shadow ring-1 ring-border">
+            <NotebookPen className="size-2.5 text-muted-foreground" />
+          </span>
+        )}
+      </button>
       <div className="min-w-0 flex-1">
-        <p className="font-medium text-xs">{props.name}</p>
+        {props.onOpenHistory ? (
+          <button
+            type="button"
+            onClick={props.onOpenHistory}
+            className="font-medium text-xs hover:underline"
+          >
+            {props.name}
+          </button>
+        ) : (
+          <p className="font-medium text-xs">{props.name}</p>
+        )}
         <p className="mt-0.5 whitespace-pre-wrap break-words text-sm leading-relaxed">
           {isCommentLong && !isCommentExpanded
             ? `${comment.substring(0, COMMENT_PREVIEW_LENGTH)}…`
@@ -262,6 +259,7 @@ export function AiEvaluationDisplay(props: Props) {
   const { t: tl, i18n } = useLingui()
   const [isExpanded, setIsExpanded] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
 
   useEffect(() => {
     setIsHidden(loadAiEvaluationHidden(props.workId))
@@ -316,7 +314,25 @@ export function AiEvaluationDisplay(props: Props) {
     : (latest?.work?.botEvaluationStatus ?? props.status)
   const personality = props.personality ?? evaluation?.personality ?? null
 
-  const name = personality === "pictor_chan" ? tl`ぴくたーちゃん` : "AI"
+  const historyPersonality = isAiEvaluatorPersonality(personality)
+    ? personality
+    : null
+  // 評価者の名前（ぴくたーちゃん・女性AI など。評価ノートの見出しと同じ）
+  const name = historyPersonality
+    ? i18n._(AI_EVALUATOR_META[historyPersonality].name)
+    : "AI"
+  const openHistory = historyPersonality
+    ? () => setIsHistoryOpen(true)
+    : undefined
+  const historySheet = historyPersonality ? (
+    <AiEvaluationHistorySheet
+      open={isHistoryOpen}
+      onOpenChange={setIsHistoryOpen}
+      personality={historyPersonality}
+      currentWorkId={props.workId}
+      isCurrentSensitive={props.isSensitive}
+    />
+  ) : null
   const avatar = AVATARS[personality ?? ""] ?? AVATARS.robot
 
   if (isHidden) {
@@ -519,7 +535,12 @@ export function AiEvaluationDisplay(props: Props) {
       </div>
 
       {comment && (
-        <AiEvaluationComment comment={comment} name={name} avatar={avatar} />
+        <AiEvaluationComment
+          comment={comment}
+          name={name}
+          avatar={avatar}
+          onOpenHistory={openHistory}
+        />
       )}
 
       {hasScores && (
@@ -587,6 +608,19 @@ export function AiEvaluationDisplay(props: Props) {
           )}
         </>
       )}
+
+      {openHistory && (
+        <button
+          type="button"
+          onClick={openHistory}
+          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg py-1.5 text-muted-foreground text-xs transition-colors hover:bg-muted hover:text-foreground"
+          data-testid="ai-evaluation-open-history"
+        >
+          <NotebookPen className="size-3.5" />
+          {tl`${name}がほかに評価した作品を見る`}
+        </button>
+      )}
+      {historySheet}
     </section>
   )
 }

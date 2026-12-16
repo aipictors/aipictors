@@ -88,9 +88,12 @@ function resizeKeyOf(
   url: string | null | undefined,
   generative = false,
 ): string | null {
+  if (!url) return null
   if (isResizable(url)) return url.slice(RESIZABLE_ORIGIN.length)
-  if (!generative || !url?.startsWith(GENERATIVE_ORIGIN)) return null
-  const id = url.slice(GENERATIVE_ORIGIN.length)
+  // isResizable は型の絞り込みをするので、ここでは string として扱い直す
+  const text: string = url
+  if (!generative || !text.startsWith(GENERATIVE_ORIGIN)) return null
+  const id = text.slice(GENERATIVE_ORIGIN.length)
   return UUID_PATTERN.test(id) ? `${GENERATIVE_KEY_PREFIX}${id}` : null
 }
 

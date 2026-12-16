@@ -1282,6 +1282,11 @@ msgstr "Atualizar"
 msgid "チェックすると、公開から7日間、トップの「おすすめ作品」の一覧の先頭に、PR の印付きで表示されます。作品ページには宣伝の帯と関連リンクへのボタン、一覧のサムネイルには PR のしるしが付きます。"
 msgstr "Se marcado, sua obra aparecerá no topo das “Obras recomendadas” na página inicial, com uma marca de PR, por 7 dias após ser publicada. A página da obra recebe uma faixa de promoção e um botão para seu link relacionado, e as miniaturas recebem uma marca de PR."
 
+#. placeholder {0}: items.length
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "直近 {0} 件の平均"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
@@ -1718,6 +1723,10 @@ msgstr "O número de curtidas das 8 melhores obras é até 20 de novembro de 202
 msgid "見開き・しおり・文字の大きさ。タブレットや折りたたみスマホにも"
 msgstr "Página dupla, marcadores e tamanho do texto"
 
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "やわらかい言葉で、雰囲気や気持ちの伝わり方を見ます"
+msgstr ""
+
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "友だちを招待して、"
 msgstr "Convide amigos,"
@@ -1726,6 +1735,7 @@ msgstr "Convide amigos,"
 msgid "実績カード"
 msgstr "Cartão de conquista"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/routes/($lang)._main._index/components/follow-feed-notice.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
@@ -3861,6 +3871,10 @@ msgctxt "prompt-keyword"
 msgid "夜"
 msgstr "Noite"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "この作品"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "夕やけの砂漠"
 msgstr "Deserto ao Pôr do Sol"
@@ -3972,6 +3986,7 @@ msgstr "Esta proposta não pode mais ser cancelada"
 msgid "ぴくたーちゃんの 3D モデルも用意しています。個人・法人、商用を問わず使えます。"
 msgstr "Também há um modelo 3D da Pictor-chan, gratuito para uso pessoal e comercial."
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/model-library/model-library.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
@@ -10320,6 +10335,7 @@ msgstr "Acessórios"
 msgid "タイトル・説明・タグに露骨すぎる言葉を使わず、内容を誤解させないタグを付けてください。"
 msgstr "Por favor, não use palavras explícitas demais em títulos, descrições ou tags, e adicione tags que não distorçam o conteúdo."
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/market/market-layout.tsx
 #: app/components/market/market-product-card.tsx
 #: app/components/market/market-product-editor.tsx
@@ -10514,6 +10530,10 @@ msgstr "Arraste os pontos redondos nas linhas dos dedos para a esquerda ou direi
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "保護できる生成画像 +100枚"
 #~ msgstr "+100 imagens geradas protegidas"
+
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "光・色・質感を、分析するように見ます"
+msgstr ""
 
 #: app/components/market/market-home-page.tsx
 #: app/routes/($lang).items/route.tsx
@@ -10781,6 +10801,10 @@ msgstr "Esta compra do Google Play está vinculada a outra conta Aipictors e nã
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "はじめの役（左側の名前）"
 msgstr "Primeira função (nome à esquerda)"
+
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "ロボットAI"
+msgstr ""
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "に参加していれば、有料コインの分は報酬（円）に）。"
@@ -13092,6 +13116,10 @@ msgstr "Verificado com o mosaico automático (nada precisou de mosaico)."
 msgid "フリーコインでの推しだけ受け付けています"
 msgstr "Aceitando apenas apoio com moedas grátis"
 
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "賢人AI"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "交流と多言語対応"
 msgstr "Interação e suporte multilíngue"
@@ -13241,7 +13269,7 @@ msgstr "Você pode adicionar até {maxTags} tags. Algumas tags não foram adicio
 msgid "作り直したい理由を具体的に教えてください"
 msgstr "Conte mais sobre por que você quer criar uma nova conta"
 
-#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "伸びしろあり"
 msgstr "Pode evoluir"
 
@@ -18590,6 +18618,10 @@ msgstr "Passo 3: Concluído!"
 #~ msgid "AIでエロ画像を無料で生成。Aipictorsの画像生成はR18向けのモデルで、アニメ・イラスト調からセミリアルまで、えっちなAIイラストを作れます。呪文公開の作例をモザイク付きで紹介。毎日無料コインつき、ブラウザだけで使えます（18歳以上）。"
 #~ msgstr "Gere imagens eróticas com IA gratuitamente. O gerador de imagens da Aipictors possui modelos R18 para criar ilustrações sensuais, de estilos de anime a semi-realistas. Confira exemplos com prompts públicos e mosaico aplicado. Ganhe moedas grátis todos os dias, tudo direto pelo navegador (maiores de 18 anos)."
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "評価者を選ぶ"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
 msgstr "Grátis: 10 imagens por dia. Lite ¥480, Standard ¥1.980 e Premium ¥3.980 mensais podem gerar 4 imagens por vez, até 200 por dia."
@@ -18933,6 +18965,7 @@ msgstr "Coleção <0>{ownedCount} / {0}</0>"
 msgid "自己紹介"
 msgstr "Sobre você"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
@@ -21511,6 +21544,10 @@ msgstr "Crie ilustrações ou fotos com o tema “Halloween” para o evento “
 msgid "プレミアムコインを購入する"
 msgstr "Comprar moedas premium"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "最高"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "投稿画面でテイストを「セミリアル」にすると、このページに載ります。"
 msgstr "Escolha o estilo “Semirrealista” ao publicar e sua obra aparecerá nesta página."
@@ -22827,6 +22864,10 @@ msgstr "Obra de aparência realista com conteúdo que pode ser considerado porno
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もっと見る（あと {0} 個）"
 msgstr "Mostrar mais (restam {0})"
+
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "{name}がほかに評価した作品を見る"
+msgstr ""
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
@@ -24949,6 +24990,10 @@ msgstr "Preço ({PRICE_MIN} a {0} moedas)"
 msgid "いいね"
 msgstr "Curtir"
 
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "率直に、構図や見せ方の工夫を見ます"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 msgid "コインだけ買う（100コイン80円〜）{coinUsd}"
 msgstr "Comprar apenas moedas (a partir de ¥80, {coinUsd})"
@@ -25779,6 +25824,10 @@ msgstr "Nenhuma imagem para avaliação por IA encontrada"
 msgctxt "4th anniversary stats"
 msgid "2026年"
 msgstr "2026"
+
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "落ち着いた目で、表現の深さや意図を見ます"
+msgstr ""
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -26921,6 +26970,7 @@ msgstr "Próxima imagem"
 msgid "新着"
 msgstr "Recentes"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
@@ -28726,6 +28776,10 @@ msgctxt "server-error"
 msgid "他人のプライベートフォルダは取得することができません"
 msgstr "Não é possível acessar a pasta privada de outro usuário."
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "まだ公開されている評価がありません"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "プールサイド"
@@ -28864,7 +28918,7 @@ msgstr "Desbloquear"
 msgid "小見出し"
 msgstr "Título 3"
 
-#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "とても良い"
 msgstr "Excelente"
 
@@ -34078,6 +34132,11 @@ msgstr "Lista de histórias de IA publicadas no Aipictors. Leia contos escritos 
 msgid "{localYearlyPrice}/年・解約すると更新日まで使えます"
 msgstr "{localYearlyPrice}/ano. Se você cancelar, poderá continuar usando até a data de renovação."
 
+#. placeholder {0}: props.name
+#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+msgid "{0}の評価ノートを見る"
+msgstr ""
+
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者限定のページです"
 msgstr "Esta página é apenas para compradores"
@@ -34824,6 +34883,10 @@ msgstr "Como se cadastrar, entrar e configurações iniciais"
 msgctxt "meta"
 msgid "毎日 0 時に変わるお題に沿って、AIイラストを投稿して楽しめます。今日のお題と過去のお題、投稿された作品を見られます。"
 msgstr "Divirta-se publicando ilustrações de IA com base no tema do dia, que muda à meia-noite. Veja o tema de hoje, temas passados e obras publicadas."
+
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "女性AI"
+msgstr ""
 
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
@@ -36340,6 +36403,7 @@ msgstr "Novos seguidores"
 msgid "デッサン人形（ややデフォルメ）"
 msgstr "Boneco de desenho (levemente estilizado)"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18"
 msgstr "R18"
@@ -38742,7 +38806,7 @@ msgstr "Configure do seu jeito"
 msgid "履歴を大きく進める（全ページの約1/3）"
 msgstr "Avançar bastante no histórico (~1/3 das páginas)"
 
-#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "いい感じ"
 msgstr "Bom"
 
@@ -39338,7 +39402,7 @@ msgctxt "50% off"
 msgid "初月半額"
 msgstr "50% de desconto"
 
-#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "良い"
 msgstr "Ótimo"
 
@@ -39752,6 +39816,10 @@ msgstr "Você pode escolher apenas um entre “Gerar a partir de imagem” e “
 #: app/routes/($lang).settings.push-notification/route.tsx
 msgid "通知・いいねの設定"
 msgstr "Configurações de notificações e curtidas"
+
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "男性AI"
+msgstr ""
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "重厚な異世界"
@@ -41127,7 +41195,7 @@ msgstr "{rankLabelPrefix} #{rank}"
 msgid "コメントを入力してください"
 msgstr "Digite um comentário"
 
-#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
 msgstr "Impressionante"
 
@@ -42158,6 +42226,7 @@ msgstr "O período de assinatura deste plano é de um mês, da data de assinatur
 msgid "描き込みが細かい。少しランダム"
 msgstr "Detalhes finos. Ligeiramente aleatório"
 
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.ai-rankings._index/components/ai-evaluation-ranking-work-list.tsx
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
@@ -42167,7 +42236,6 @@ msgstr "Detalhes finos. Ligeiramente aleatório"
 #: app/routes/($lang)._main.pictor-chan.license/route.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
-#: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 #: app/routes/($lang)._main.presskit._index/route.tsx
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
@@ -42823,6 +42891,7 @@ msgctxt "Font"
 msgid "手書き風"
 msgstr "Manuscrito"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/market/market-linked-works.tsx
 #: app/components/market/market-work-viewer.tsx
 msgid "無題"
@@ -46385,6 +46454,10 @@ msgstr "Imagem {0} (ampliada)"
 msgid "払うコイン"
 msgstr "Pagar com"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "評価ノート"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-submit-bar.tsx
 msgid "ログインして投稿"
 msgstr "Entrar e publicar"
@@ -48085,6 +48158,10 @@ msgstr "Posição e tamanho"
 msgctxt "server-error"
 msgid "私のページも見に行ってくださいね、よろしくお願いします"
 msgstr "Por favor, visite minha página também. Conto com você"
+
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "もっと前の評価を見る"
+msgstr ""
 
 #: app/components/button/follow-button.tsx
 msgid "解除する"
@@ -51532,6 +51609,10 @@ msgctxt "meta"
 msgid "週間ランキング"
 msgstr "Ranking Semanal"
 
+#: app/components/ai-evaluation/ai-evaluation-personas.ts
+msgid "Aipictors の看板娘。好きなところを見つけて、うれしそうに話します"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "休止を取り消しました。これまでどおり続きます。"
 msgstr "Pausa cancelada. Seu plano continua como antes."
@@ -52699,6 +52780,7 @@ msgstr "Data de publicação"
 msgid "プレミアムコインを購入"
 msgstr "Comprar moedas premium"
 
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx
@@ -52889,6 +52971,10 @@ msgstr "Avaliar com estrelas"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "クリエイターの承諾を待っています（{0} まで）。返事がなければコインは全額戻ります。"
 msgstr "Aguardando a aceitação do criador (até {0}). Se não houver resposta, todas as suas moedas serão devolvidas."
+
+#: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+msgid "ここまでです"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ブロック中のユーザー"
