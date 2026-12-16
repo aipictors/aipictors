@@ -21,6 +21,7 @@ import { marked } from "marked"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
+import { LoginDialogButton } from "~/components/login-dialog-button"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
 import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
@@ -71,17 +72,36 @@ const STATUS_LABEL: Record<SupportTicket["status"], MessageDescriptor> = {
   resolved: msg`解決済み`,
 }
 
+const GUEST_ID_STORAGE_KEY = "aipictors:support-guest-id"
+const GUEST_EMAIL_STORAGE_KEY = "aipictors:support-guest-email"
+
+/** ログインしていない人の目印（この端末だけの 32 桁のランダムな ID。お問い合わせの続きを開くのに使う） */
+const getGuestId = (): string => {
+  const saved = window.localStorage.getItem(GUEST_ID_STORAGE_KEY)
+  if (saved && /^[a-f0-9]{32}$/.test(saved)) return saved
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  const id = Array.from(bytes, (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("")
+  window.localStorage.setItem(GUEST_ID_STORAGE_KEY, id)
+  return id
+}
+
 const callSupportApi = async <T,>(
   op: string,
   body: Record<string, unknown>,
+  options?: { isGuest?: boolean },
 ): Promise<T> => {
-  const headers = await getViewerRequestHeaders({
-    includeJsonContentType: true,
-  })
+  // ログイン中の人はゲスト ID を使わない
+  const headers = options?.isGuest
+    ? { "content-type": "application/json" }
+    : await getViewerRequestHeaders({ includeJsonContentType: true })
   const response = await fetch(`/api/support/${op}`, {
     method: "POST",
     headers,
-    body: JSON.stringify(body),
+    body: JSON.stringify(
+      options?.isGuest ? { ...body, guestId: getGuestId() } : body,
+    ),
   })
   const json = (await response.json().catch(() => null)) as {
     error?: string | null
@@ -130,10 +150,13 @@ export function SupportDesk() {
   const [pendingText, setPendingText] = useState<string | null>(null)
   const [text, setText] = useState("")
   const [isComposing, setIsComposing] = useState(false)
+  const [guestEmail, setGuestEmail] = useState("")
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const hasSentMessageRef = useRef(false)
 
+  // ログインしていない人（ゲスト）。ログインの確認が終わるまでは決めない
+  const isGuest = !authContext.isLoading && authContext.isNotLoggedIn
   const ticket = thread?.ticket ?? null
   const messages = thread?.messages ?? []
   const isOpenTicket = ticket !== null && ticket.status !== "resolved"
@@ -159,23 +182,35 @@ export function SupportDesk() {
         : [],
   )
 
-  const load = useCallback(async (ticketId?: string) => {
-    try {
-      const data = await callSupportApi<ThreadData>("thread", { ticketId })
-      setThread(data)
-    } catch (error) {
-      toast.error(
-        toLocalizedErrorMessage(i18n, error, t`読み込みに失敗しました`),
-      )
-    } finally {
-      setIsLoading(false)
-    }
-  }, [])
+  useEffect(() => {
+    if (!isGuest) return
+    setGuestEmail(window.localStorage.getItem(GUEST_EMAIL_STORAGE_KEY) ?? "")
+  }, [isGuest])
+
+  const load = useCallback(
+    async (ticketId?: string) => {
+      try {
+        const data = await callSupportApi<ThreadData>(
+          "thread",
+          { ticketId },
+          { isGuest },
+        )
+        setThread(data)
+      } catch (error) {
+        toast.error(
+          toLocalizedErrorMessage(i18n, error, t`読み込みに失敗しました`),
+        )
+      } finally {
+        setIsLoading(false)
+      }
+    },
+    [isGuest],
+  )
 
   useEffect(() => {
-    if (authContext.isLoading || authContext.isNotLoggedIn) return
+    if (authContext.isLoading) return
     void load()
-  }, [authContext.isLoading, authContext.isNotLoggedIn, load])
+  }, [authContext.isLoading, load])
 
   // 運営が確認中は、返事が来ていないかときどき確かめる（開いているときだけ・1 分ごと）
   useEffect(() => {
@@ -208,6 +243,15 @@ export function SupportDesk() {
       toast.error(t`${MAX_LENGTH}文字以内で入力してください`)
       return
     }
+    const email = isGuest ? guestEmail.trim() : ""
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      toast.error(t`メールアドレスの形式を確かめてください`)
+      return
+    }
+    if (isGuest) {
+      if (email) window.localStorage.setItem(GUEST_EMAIL_STORAGE_KEY, email)
+      else window.localStorage.removeItem(GUEST_EMAIL_STORAGE_KEY)
+    }
     hasSentMessageRef.current = true
     setIsSending(true)
     setPendingText(body)
@@ -216,17 +260,22 @@ export function SupportDesk() {
       const data = await callSupportApi<{
         ticket: SupportTicket
         messages: SupportMessage[]
-      }>("messages", {
-        body,
-        ticketId: options?.newTicket
-          ? undefined
-          : isOpenTicket
-            ? ticket?.id
-            : undefined,
-        newTicket: options?.newTicket === true,
-        escalate: options?.escalate === true,
-        userName: authContext.displayName ?? undefined,
-      })
+      }>(
+        "messages",
+        {
+          body,
+          ticketId: options?.newTicket
+            ? undefined
+            : isOpenTicket
+              ? ticket?.id
+              : undefined,
+          newTicket: options?.newTicket === true,
+          escalate: options?.escalate === true,
+          userName: authContext.displayName ?? undefined,
+          contactEmail: email || undefined,
+        },
+        { isGuest },
+      )
       setThread((prev) => {
         const sameTicket = prev?.ticket?.id === data.ticket.id
         return {
@@ -250,9 +299,11 @@ export function SupportDesk() {
   const resolve = async () => {
     if (!ticket) return
     try {
-      const data = await callSupportApi<{ ticket: SupportTicket }>("resolve", {
-        ticketId: ticket.id,
-      })
+      const data = await callSupportApi<{ ticket: SupportTicket }>(
+        "resolve",
+        { ticketId: ticket.id },
+        { isGuest },
+      )
       setThread((prev) => (prev ? { ...prev, ticket: data.ticket } : prev))
       toast.success(t`解決済みにしました。ご利用ありがとうございました`)
     } catch (error) {
@@ -267,7 +318,7 @@ export function SupportDesk() {
       const data = await callSupportApi<{
         ticket: SupportTicket
         messages: SupportMessage[]
-      }>("escalate", { ticketId: ticket.id })
+      }>("escalate", { ticketId: ticket.id }, { isGuest })
       setThread((prev) =>
         prev
           ? {
@@ -294,7 +345,11 @@ export function SupportDesk() {
         : prev,
     )
     try {
-      await callSupportApi("feedback", { messageId: message.id, helpful })
+      await callSupportApi(
+        "feedback",
+        { messageId: message.id, helpful },
+        { isGuest },
+      )
     } catch {
       // 評価が送れなくても会話は続けられるので何もしない
     }
@@ -340,7 +395,7 @@ export function SupportDesk() {
 
       {/* メッセージ */}
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4 md:px-4">
-        {letters.length > 0 && (
+        {!isGuest && letters.length > 0 && (
           <SupportLetters
             letters={letters}
             focusedLetterId={focusedLetterId}
@@ -366,8 +421,20 @@ export function SupportDesk() {
             <div className="rounded-xl border bg-muted/40 p-4 text-sm leading-relaxed">
               <p className="font-bold">{t`こんにちは！Aipictors のサポートです`}</p>
               <p className="mt-1 text-muted-foreground">
-                {t`あなたのプランやコイン、最近の生成の記録、運営からのメッセージを確認しながら AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。`}
+                {isGuest
+                  ? t`AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。`
+                  : t`あなたのプランやコイン、最近の生成の記録、運営からのメッセージを確認しながら AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。`}
               </p>
+              {isGuest && (
+                <div className="mt-3 space-y-2 rounded-lg bg-background p-3 text-xs">
+                  <p>{t`ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます`}</p>
+                  <LoginDialogButton
+                    label={t`ログインする`}
+                    description={t`ログインすると、プランやコインの状況をふまえてお答えできます`}
+                    variant="outline"
+                  />
+                </div>
+              )}
             </div>
             <div>
               <p className="mb-2 font-medium text-muted-foreground text-xs">
@@ -503,6 +570,22 @@ export function SupportDesk() {
             )}
           </Button>
         </div>
+        {isGuest && (
+          <div className="mt-2 space-y-1">
+            <input
+              type="email"
+              value={guestEmail}
+              maxLength={254}
+              autoComplete="email"
+              placeholder={t`返信をメールでも受け取る（任意）`}
+              onChange={(event) => setGuestEmail(event.target.value)}
+              className="h-9 w-full rounded-lg border bg-background px-3 text-sm outline-none focus:border-sky-400"
+            />
+            <p className="text-[11px] text-muted-foreground">
+              {t`お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします`}
+            </p>
+          </div>
+        )}
         <p className="mt-1 text-[11px] text-muted-foreground">
           {t`Enter で送信・Shift+Enter で改行。パスワードやカード番号は書かないでください`}
         </p>

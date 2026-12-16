@@ -21563,6 +21563,10 @@ msgctxt "meta"
 msgid "推しで受け取った報酬の明細と、銀行口座への振込"
 msgstr "来自应援的创作者奖励及银行提现"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "发布规则"
@@ -22129,6 +22133,10 @@ msgstr "已标记为已解决。感谢你的使用"
 msgctxt "server-error"
 msgid "空のコメントは出来ません。"
 msgstr "评论不能为空。"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "メールアドレスの形式を確かめてください"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -28276,6 +28284,10 @@ msgstr "提示词搜索"
 msgid "扉"
 msgstr "扉页"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
@@ -28581,6 +28593,10 @@ msgstr "Gemini Nano Banana 可在 Lite 及以上方案使用，Nano Banana 2 可
 msgid "最近更新した順"
 msgstr "最近更新"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
+msgstr ""
+
 #: app/utils/theme-meta.ts
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
@@ -28748,6 +28764,7 @@ msgstr "各分级的内容标准、无法判定时的处理方式，以及发布
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインする"
 msgstr "登录"
 
@@ -43041,6 +43058,10 @@ msgstr "金币购买成功。你可以继续购买商品"
 msgid "{asOfText} 時点"
 msgstr "截至 {asOfText}"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
+msgstr ""
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -44157,6 +44178,10 @@ msgstr "添加“{TAG}”标签并发布作品"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像を修正(50コイン消費)"
 msgstr "修改图片（消耗50金币）"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "返信をメールでも受け取る（任意）"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"

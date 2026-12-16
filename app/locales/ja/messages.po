@@ -21564,6 +21564,10 @@ msgctxt "meta"
 msgid "推しで受け取った報酬の明細と、銀行口座への振込"
 msgstr "推しで受け取った報酬の明細と、銀行口座への振込"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
+msgstr "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "投稿ルール"
@@ -22129,6 +22133,10 @@ msgstr "解決済みにしました。ご利用ありがとうございました
 msgctxt "server-error"
 msgid "空のコメントは出来ません。"
 msgstr "空のコメントは出来ません。"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "メールアドレスの形式を確かめてください"
+msgstr "メールアドレスの形式を確かめてください"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -28276,6 +28284,10 @@ msgstr "プロンプト検索"
 msgid "扉"
 msgstr "扉"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
+msgstr "ログインすると、プランやコインの状況をふまえてお答えできます"
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
@@ -28581,6 +28593,10 @@ msgstr "Gemini Nano Banana はライト以上、Nano Banana 2 はスタンダー
 msgid "最近更新した順"
 msgstr "最近更新した順"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
+msgstr "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
+
 #: app/utils/theme-meta.ts
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
@@ -28748,6 +28764,7 @@ msgstr "区分ごとの中身の目安と、迷ったときの決め方、投稿
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインする"
 msgstr "ログインする"
 
@@ -43041,6 +43058,10 @@ msgstr "コインを購入しました。続けて商品を購入できます"
 msgid "{asOfText} 時点"
 msgstr "{asOfText} 時点"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
+msgstr "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -44157,6 +44178,10 @@ msgstr "「{TAG}」タグを付けて作品を投稿する"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像を修正(50コイン消費)"
 msgstr "画像を修正(50コイン消費)"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "返信をメールでも受け取る（任意）"
+msgstr "返信をメールでも受け取る（任意）"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"

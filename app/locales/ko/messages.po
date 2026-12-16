@@ -21563,6 +21563,10 @@ msgctxt "meta"
 msgid "推しで受け取った報酬の明細と、銀行口座への振込"
 msgstr "응원으로 받은 보상 내역 및 은행 계좌 입금"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "게시 규칙"
@@ -22128,6 +22132,10 @@ msgstr "해결됨으로 처리했어요. 이용해 주셔서 감사합니다"
 msgctxt "server-error"
 msgid "空のコメントは出来ません。"
 msgstr "빈 댓글은 작성할 수 없습니다."
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "メールアドレスの形式を確かめてください"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -28275,6 +28283,10 @@ msgstr "프롬프트 검색"
 msgid "扉"
 msgstr "표지"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
@@ -28580,6 +28592,10 @@ msgstr "Gemini Nano Banana는 Lite 이상, Nano Banana 2는 Standard 이상 플�
 msgid "最近更新した順"
 msgstr "최근 업데이트순"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
+msgstr ""
+
 #: app/utils/theme-meta.ts
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
@@ -28747,6 +28763,7 @@ msgstr "구분별 기준, 고민될 때의 결정 방법, 게시 시 주의사�
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインする"
 msgstr "로그인하기"
 
@@ -43040,6 +43057,10 @@ msgstr "코인을 구매했습니다. 이어서 상품을 구매할 수 있습�
 msgid "{asOfText} 時点"
 msgstr "{asOfText} 기준"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
+msgstr ""
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -44156,6 +44177,10 @@ msgstr "‘{TAG}’ 태그를 붙여 작품 게시하기"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像を修正(50コイン消費)"
 msgstr "이미지 수정(50코인 소비)"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "返信をメールでも受け取る（任意）"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"

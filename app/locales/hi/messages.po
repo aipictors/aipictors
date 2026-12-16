@@ -21563,6 +21563,10 @@ msgctxt "meta"
 msgid "推しで受け取った報酬の明細と、銀行口座への振込"
 msgstr "सपोर्ट से मिले आपके क्रिएटर रिवॉर्ड और बैंक भुगतान"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "पोस्ट करने के नियम"
@@ -22128,6 +22132,10 @@ msgstr "सुलझाया गया के तौर पर मार्क 
 msgctxt "server-error"
 msgid "空のコメントは出来ません。"
 msgstr "कमेंट खाली नहीं हो सकता।"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "メールアドレスの形式を確かめてください"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -28275,6 +28283,10 @@ msgstr "प्रॉम्प्ट खोज"
 msgid "扉"
 msgstr "शीर्षक पेज"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
@@ -28580,6 +28592,10 @@ msgstr "Gemini Nano Banana, Lite या उससे ऊपर के प्ल�
 msgid "最近更新した順"
 msgstr "हाल ही में अपडेट किया"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
+msgstr ""
+
 #: app/utils/theme-meta.ts
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
@@ -28747,6 +28763,7 @@ msgstr "प्रत्येक वर्गीकरण के लिए द�
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインする"
 msgstr "लॉग इन करें"
 
@@ -43040,6 +43057,10 @@ msgstr "कॉइन खरीदे गए। आप प्रोडक्ट �
 msgid "{asOfText} 時点"
 msgstr "{asOfText} के अनुसार"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
+msgstr ""
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -44156,6 +44177,10 @@ msgstr "\"{TAG}\" टैग के साथ कृति पोस्ट कर
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像を修正(50コイン消費)"
 msgstr "इमेज मोडिफ़ाई करें (50 कॉइन खर्च करें)"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "返信をメールでも受け取る（任意）"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"

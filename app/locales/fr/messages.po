@@ -21565,6 +21565,10 @@ msgctxt "meta"
 msgid "推しで受け取った報酬の明細と、銀行口座への振込"
 msgstr "Détails de vos récompenses des créateurs issues des soutiens et virements bancaires."
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
 msgstr "Règles de publication"
@@ -22130,6 +22134,10 @@ msgstr "Marqué comme résolu. Merci de nous avoir contactés"
 msgctxt "server-error"
 msgid "空のコメントは出来ません。"
 msgstr "Le commentaire ne peut pas être vide."
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "メールアドレスの形式を確かめてください"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -28277,6 +28285,10 @@ msgstr "Recherche de prompt"
 msgid "扉"
 msgstr "Page de titre"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
+msgstr ""
+
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx
@@ -28582,6 +28594,10 @@ msgstr "Gemini Nano Banana est disponible avec l'offre Lite ou supérieure, et N
 msgid "最近更新した順"
 msgstr "Récemment mis à jour"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
+msgstr ""
+
 #: app/utils/theme-meta.ts
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿されたAIイラスト{count}件。Aipictorsでは毎日0時にお題が変わり、お題に沿ったAIイラストを誰でも投稿できます。"
@@ -28749,6 +28765,7 @@ msgstr "Directives pour chaque catégorie, comment décider en cas de doute, et 
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインする"
 msgstr "Se connecter"
 
@@ -43042,6 +43059,10 @@ msgstr "Pièces achetées. Vous pouvez continuer à acheter des produits"
 msgid "{asOfText} 時点"
 msgstr "En date du {asOfText}"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
+msgstr ""
+
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-input.tsx
@@ -44158,6 +44179,10 @@ msgstr "Publier une œuvre avec le tag « {TAG} »"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像を修正(50コイン消費)"
 msgstr "Modifier l'image (consomme 50 pièces)"
+
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "返信をメールでも受け取る（任意）"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"

@@ -28,7 +28,8 @@ export default function SupportLayout() {
     return <AppLoadingPage />
   }
 
-  if (authContext.isNotLoggedIn) {
+  // チャット（outlet）はログインしなくても使える（ゲスト）。/support そのものはログインが必要
+  if (authContext.isNotLoggedIn && outlet === null) {
     return <LoginPage />
   }
 

@@ -81,7 +81,9 @@ const ROLE_LABEL = {
 } as const
 
 const callAdmin = async <T,>(op: string, body: Record<string, unknown>) => {
-  const headers = await getViewerRequestHeaders({ includeJsonContentType: true })
+  const headers = await getViewerRequestHeaders({
+    includeJsonContentType: true,
+  })
   const response = await fetch(`/api/admin/support/${op}`, {
     method: "POST",
     headers,
@@ -123,7 +125,9 @@ export default function AdminSupport() {
     try {
       setList(await callAdmin<ListData>("tickets", { status }))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "読み込みに失敗しました")
+      toast.error(
+        error instanceof Error ? error.message : "読み込みに失敗しました",
+      )
     } finally {
       setIsLoading(false)
     }
@@ -133,7 +137,9 @@ export default function AdminSupport() {
     try {
       setDetail(await callAdmin<TicketDetail>("ticket", { ticketId }))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "読み込みに失敗しました")
+      toast.error(
+        error instanceof Error ? error.message : "読み込みに失敗しました",
+      )
     }
   }, [])
 
@@ -157,7 +163,9 @@ export default function AdminSupport() {
       })
       if (text.trim().length > 0) {
         toast.success(
-          data.emailed ? "返信しました（メールでもお知らせしました）" : "返信しました",
+          data.emailed
+            ? "返信しました（メールでもお知らせしました）"
+            : "返信しました",
         )
       } else {
         toast.success("状態を変更しました")
@@ -187,7 +195,8 @@ export default function AdminSupport() {
         {stats && (
           <p className="text-slate-400 text-xs">
             直近 30 日: AI の回答 {stats.aiReplies} 件
-            {helpfulRate !== null && `・解決したと答えた人 ${helpfulRate}%（${stats.helpful}/${stats.helpful + stats.notHelpful}）`}
+            {helpfulRate !== null &&
+              `・解決したと答えた人 ${helpfulRate}%（${stats.helpful}/${stats.helpful + stats.notHelpful}）`}
             ・トークン 入力 {stats.inputTokens.toLocaleString()} / 出力{" "}
             {stats.outputTokens.toLocaleString()}
           </p>
@@ -248,7 +257,9 @@ export default function AdminSupport() {
                     {ticket.userName ?? "（名前なし）"}
                   </span>
                   <span className="text-slate-400">
-                    #{ticket.userId}・{ticket.passType ?? "FREE"}
+                    {ticket.userId.startsWith("guest:")
+                      ? "ゲスト"
+                      : `#${ticket.userId}・${ticket.passType ?? "FREE"}`}
                   </span>
                   <span className="ml-auto text-slate-400">
                     {formatTime(ticket.updatedAt)}
@@ -273,27 +284,37 @@ export default function AdminSupport() {
             {detail && (
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    to={`/users/${detail.ticket.userId}`}
-                    target="_blank"
-                    className="font-bold underline"
-                  >
-                    {detail.ticket.userName ?? `#${detail.ticket.userId}`}
-                  </Link>
+                  {detail.ticket.userId.startsWith("guest:") ? (
+                    <span className="font-bold">
+                      ゲスト（{detail.ticket.userId.slice(6, 14)}）
+                    </span>
+                  ) : (
+                    <Link
+                      to={`/users/${detail.ticket.userId}`}
+                      target="_blank"
+                      className="font-bold underline"
+                    >
+                      {detail.ticket.userName ?? `#${detail.ticket.userId}`}
+                    </Link>
+                  )}
                   <Badge variant="outline">{detail.ticket.status}</Badge>
                   {detail.ticket.category && (
                     <Badge variant="outline">{detail.ticket.category}</Badge>
                   )}
                   <span className="text-slate-400 text-xs">
-                    {detail.ticket.contactEmail ? "メール通知あり" : "メール通知なし"}
+                    {detail.ticket.contactEmail
+                      ? "メール通知あり"
+                      : "メール通知なし"}
                   </span>
-                  <Link
-                    to={`/admin/coin-histories?userId=${detail.ticket.userId}`}
-                    target="_blank"
-                    className="ml-auto text-sky-300 text-xs underline"
-                  >
-                    コイン履歴
-                  </Link>
+                  {!detail.ticket.userId.startsWith("guest:") && (
+                    <Link
+                      to={`/admin/coin-histories?userId=${detail.ticket.userId}`}
+                      target="_blank"
+                      className="ml-auto text-sky-300 text-xs underline"
+                    >
+                      コイン履歴
+                    </Link>
+                  )}
                 </div>
 
                 <div className="max-h-[50vh] space-y-3 overflow-y-auto pr-1">
@@ -309,11 +330,14 @@ export default function AdminSupport() {
                       )}
                     >
                       <p className="mb-1 text-slate-400 text-xs">
-                        {ROLE_LABEL[message.role]}・{formatTime(message.createdAt)}
+                        {ROLE_LABEL[message.role]}・
+                        {formatTime(message.createdAt)}
                         {message.helpful === 1 && "・👍"}
                         {message.helpful === -1 && "・👎"}
                       </p>
-                      <p className="whitespace-pre-wrap break-words">{message.body}</p>
+                      <p className="whitespace-pre-wrap break-words">
+                        {message.body}
+                      </p>
                     </div>
                   ))}
                 </div>

@@ -125,8 +125,86 @@ async function loadModerationContext(props: {
   }
 }
 
+// ログインしていない人（ゲスト）が使える op。生成画像の報告はログインが必要
+const GUEST_OPS = new Set([
+  "thread",
+  "messages",
+  "escalate",
+  "feedback",
+  "resolve",
+  "unread",
+])
+
+const GUEST_ID_PATTERN = /^[a-f0-9]{32}$/
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/** 回線の目印（生の IP は API に送らない。SHA-256 の先頭 16 桁） */
+async function hashClientIp(request: Request): Promise<string | undefined> {
+  const ip = request.headers.get("cf-connecting-ip")
+  if (!ip) return undefined
+  const data = new TextEncoder().encode(`aipictors-support-guest:${ip}`)
+  const digest = await crypto.subtle.digest("SHA-256", data)
+  return Array.from(new Uint8Array(digest))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
+    .slice(0, 16)
+}
+
 export async function loader(_props: LoaderFunctionArgs): Promise<Response> {
   return toJson({ error: "Method not allowed", data: null }, 405)
+}
+
+async function handleGuest(props: {
+  request: Request
+  context: ActionFunctionArgs["context"]
+  op: string
+}): Promise<Response> {
+  const input = (await props.request.json().catch(() => ({}))) as Record<
+    string,
+    unknown
+  >
+  const guestId = typeof input.guestId === "string" ? input.guestId : ""
+  if (!GUEST_ID_PATTERN.test(guestId)) {
+    return toJson({ error: "Unauthorized", data: null }, 401)
+  }
+  const rawEmail =
+    typeof input.contactEmail === "string" ? input.contactEmail.trim() : ""
+  if (rawEmail && (rawEmail.length > 254 || !EMAIL_PATTERN.test(rawEmail))) {
+    return toJson(
+      { error: "メールアドレスの形式を確かめてください", data: null },
+      400,
+    )
+  }
+  // ゲストの ID・メールアドレス以外は、ログイン中の人と同じく送られてきた値を使わない（プランは無し）
+  const body: Record<string, unknown> = {
+    ticketId: typeof input.ticketId === "string" ? input.ticketId : undefined,
+    body: typeof input.body === "string" ? input.body : undefined,
+    escalate: input.escalate === true,
+    newTicket: input.newTicket === true,
+    messageId:
+      typeof input.messageId === "string" ? input.messageId : undefined,
+    helpful: input.helpful === true,
+    userId: `guest:${guestId}`,
+    passType: null,
+    contactEmail: rawEmail || undefined,
+    guestIpHash: await hashClientIp(props.request),
+  }
+  const response = await fetch(
+    `${getApiBaseUrl(props.context)}/internal/support/${props.op}`,
+    {
+      method: "POST",
+      headers: getInternalHeaders(props.context),
+      body: JSON.stringify(body),
+    },
+  )
+  const text = await response.text()
+  return new Response(text, {
+    status: response.status,
+    headers: {
+      "content-type": "application/json",
+      "cache-control": "no-store",
+    },
+  })
 }
 
 export async function action({
@@ -140,8 +218,12 @@ export async function action({
   }
 
   const authorization = request.headers.get("authorization")
+  // ログインの情報がまったく無いときだけゲストとして扱う（ログイン中の人の情報が壊れているときは今までどおり 401）
   if (!authorization?.startsWith("Bearer ")) {
-    return toJson({ error: "Unauthorized", data: null }, 401)
+    if (!GUEST_OPS.has(op)) {
+      return toJson({ error: "Unauthorized", data: null }, 401)
+    }
+    return handleGuest({ request, context, op })
   }
 
   const graphqlEndpoint = getServerEnvValue(
