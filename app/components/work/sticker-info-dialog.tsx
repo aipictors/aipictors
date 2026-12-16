@@ -1,18 +1,20 @@
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { Loader2Icon } from "lucide-react"
+import { CheckIcon, ExternalLinkIcon, Loader2Icon } from "lucide-react"
 import React, { useEffect } from "react"
+import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
   DialogContent,
-  DialogFooter,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
+import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 
 type Props = {
   title: string
@@ -23,7 +25,8 @@ type Props = {
 }
 
 /**
- * スタンプ情報ダイアログ（作品ダイアログ用）
+ * コメントのスタンプを押したときの詳細（作品ページ・作品ダイアログ・ユーザーページ共通）。
+ * 見出しはスタンプの名前だけにし（以前は「タイトル：」を付けていた）、何ができるかを 1 行で添える
  */
 export function StickerInfoDialog(props: Props): React.ReactNode {
   const [createUserSticker, { loading: isCreatingUserSticker }] = useMutation(
@@ -32,57 +35,76 @@ export function StickerInfoDialog(props: Props): React.ReactNode {
 
   const { t } = useLingui()
 
-  const onDownload = async () => {
-    await createUserSticker({
-      variables: {
-        input: {
-          stickerId: props.stickerId,
-        },
-      },
-    })
-    setIsDownloaded(true)
-  }
+  const [isDownloaded, setIsDownloaded] = React.useState(props.isDownloaded)
 
   useEffect(() => {
     setIsDownloaded(props.isDownloaded)
   }, [props.isDownloaded])
 
-  const [isDownloaded, setIsDownloaded] = React.useState(props.isDownloaded)
+  const onDownload = async () => {
+    try {
+      await createUserSticker({
+        variables: {
+          input: {
+            stickerId: props.stickerId,
+          },
+        },
+      })
+      setIsDownloaded(true)
+      toast(t`マイスタンプに追加しました`)
+    } catch (error) {
+      toast(
+        getApolloErrorMessage(error) ??
+          t`追加できませんでした。しばらくしてから再度お試しください。`,
+      )
+    }
+  }
 
   return (
     <Dialog>
       <DialogTrigger asChild>{props.children}</DialogTrigger>
-      <DialogContent>
+      <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle>
-            {t`タイトル：`}
-            {props.title}
-          </DialogTitle>
+          <DialogTitle className="pr-8">{props.title}</DialogTitle>
+          <DialogDescription>
+            {isDownloaded
+              ? t`マイスタンプに入っています。コメントのスタンプから使えます。`
+              : t`マイスタンプに追加すると、コメントで使えます。`}
+          </DialogDescription>
         </DialogHeader>
         {props.imageUrl && (
-          <Link className="m-auto w-24" to={`/stickers/${props.stickerId}`}>
-            <img
-              className="m-auto mb-2 w-24 cursor-pointer duration-500 hover:scale-105"
-              src={props.imageUrl}
-              alt={props.title}
-            />
-          </Link>
+          <img
+            className="m-auto size-32 rounded-md object-contain"
+            src={props.imageUrl}
+            alt={props.title}
+          />
         )}
-        <DialogFooter>
+        {/* 追加を上・ページへのリンクを下に（DialogFooter はスマホで順が逆になるので使わない） */}
+        <div className="flex flex-col gap-2">
           {!isDownloaded ? (
-            <Button className="w-full" onClick={onDownload}>
-              {isCreatingUserSticker ? (
+            <Button
+              className="w-full"
+              onClick={onDownload}
+              disabled={isCreatingUserSticker}
+            >
+              {isCreatingUserSticker && (
                 <Loader2Icon className="mr-2 size-4 animate-spin" />
-              ) : (
-                <span>{t`マイスタンプに追加`}</span>
               )}
+              {t`マイスタンプに追加`}
             </Button>
           ) : (
-            <Button disabled={true} className="w-full" onClick={onDownload}>
+            <Button disabled={true} className="w-full" variant="secondary">
+              <CheckIcon className="mr-1 size-4" />
               {t({ message: `追加済み`, context: "Already Added" })}
             </Button>
           )}
-        </DialogFooter>
+          <Button asChild variant="ghost" className="w-full">
+            <Link to={`/stickers/${props.stickerId}`}>
+              <ExternalLinkIcon className="mr-1 size-4" />
+              {t`スタンプのページを見る`}
+            </Link>
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   )

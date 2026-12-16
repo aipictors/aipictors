@@ -22,7 +22,7 @@ test("右上の「✕」で閉じる", async () => {
   const closed = setup()
 
   const user = userEvent.setup()
-  await user.click(screen.getByRole("button", { name: "Close" }))
+  await user.click(screen.getByRole("button", { name: "閉じる" }))
 
   expect(closed).toEqual(["close"])
 })

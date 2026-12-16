@@ -507,7 +507,8 @@ function SupportButtonContent({
               {variant === "profile" && (
                 <button
                   type="button"
-                  className="shrink-0 text-muted-foreground hover:text-foreground"
+                  // 押せる大きさを 28px に（アイコンだけだと 16px）。右の閉じるボタンと離す
+                  className="-m-1.5 mr-6 box-content shrink-0 rounded-full p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
                   aria-label={t`推すとは`}
                   title={t`推すとは`}
                   onClick={() => setIsInfoOpen(true)}

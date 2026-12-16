@@ -549,9 +549,10 @@ export function ModelLibrary(props: ModelLibraryProps) {
             ? t`今のモデルに合わない LoRA も表示しています（選んでも効きません）`
             : t`今のモデルに合わない LoRA を ${hiddenUnusableCount} 件隠しています`}
         </span>
+        {/* 文字だけだと地の文と見分けにくく、高さ 16px で押しにくかったので小さなボタンの形にする */}
         <button
           type="button"
-          className="font-medium text-primary hover:underline"
+          className="inline-flex min-h-6 items-center rounded-full border bg-background px-2.5 font-medium text-foreground hover:bg-muted"
           onClick={() => setIsShowingUnusableLoras((value) => !value)}
         >
           {isShowingUnusableLoras ? t`隠す` : t`表示する`}

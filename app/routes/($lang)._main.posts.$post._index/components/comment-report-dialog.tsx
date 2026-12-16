@@ -6,7 +6,9 @@ import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import {
   Dialog,
+  DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -93,12 +95,16 @@ export function CommentReportDialog(props: Props) {
           {!props.iconOnly && t`問題を報告`}
         </Button>
       </DialogTrigger>
-      <DialogContent>
+      {/* 開いた瞬間に理由の選択へフォーカスを当てない（スマホで太い枠が出て、押す前から選択中に見えた） */}
+      <DialogContent onOpenAutoFocus={(event) => event.preventDefault()}>
         <DialogHeader>
           <DialogTitle>{t`コメントを報告する`}</DialogTitle>
+          <DialogDescription>
+            {t`報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。`}
+          </DialogDescription>
         </DialogHeader>
         <Select value={reason} onValueChange={setReason}>
-          <SelectTrigger>
+          <SelectTrigger aria-label={t`報告の理由`}>
             <SelectValue placeholder={t`理由を選択`} />
           </SelectTrigger>
           <SelectContent>
@@ -126,10 +132,17 @@ export function CommentReportDialog(props: Props) {
           value={details}
           onChange={(event) => setDetails(event.target.value)}
           placeholder={t`必要であれば詳細を入力してください`}
+          aria-label={t`詳細（任意）`}
           className="min-h-28 resize-none"
         />
-        <DialogFooter>
-          <Button onClick={onReport} disabled={loading}>
+        <DialogFooter className="gap-2">
+          <DialogClose asChild>
+            <Button variant="secondary">
+              {t`キャンセル`}
+            </Button>
+          </DialogClose>
+          {/* 理由を選ぶまでは送れない（押してからトーストで知らせるより分かりやすい） */}
+          <Button onClick={onReport} disabled={loading || reason.length === 0}>
             {t({ message: `送信`, context: "Submit" })}
           </Button>
         </DialogFooter>

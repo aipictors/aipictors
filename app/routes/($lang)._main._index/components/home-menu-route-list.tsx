@@ -218,7 +218,7 @@ export function HomeMenuRouteList({
           <div className="space-y-3 pt-2">
             <LocaleSwitcherButton />
             {/* ナビゲーションリンク */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs [&>a]:inline-flex [&>a]:min-h-6 [&>a]:items-center">
               <Link className="hover:text-foreground" to="/contact">
                 {tl`お問い合わせ`}
               </Link>

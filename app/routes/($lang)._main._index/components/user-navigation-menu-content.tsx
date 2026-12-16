@@ -268,31 +268,30 @@ function UserNavigationMenuContent(props: Props) {
         </h3>
         <p className={userNavigationStyles.userLogin}>@{viewerLogin}</p>
         {/* フォロー・フォロワー情報 */}
+        {/* 数と「フォロー中」をまとめて 1 つのリンクにする（文字だけのリンクは高さ 17px で押しにくかった） */}
         <div className="mt-3 flex items-center gap-x-4">
-          {" "}
-          {/* gap を削減 */}
-          <div className="text-center">
+          <Link
+            to={getSensitiveLink("/following")}
+            className="-mx-2 rounded-md px-2 py-1 text-center hover:bg-muted"
+          >
             <div className={userNavigationStyles.followCount}>
               {isViewerLoading ? "–" : followCount}
             </div>
-            <Link
-              to={getSensitiveLink("/following")}
-              className={`cursor-pointer hover:underline ${userNavigationStyles.followLabel}`}
-            >
+            <span className={userNavigationStyles.followLabel}>
               {t`フォロー中`}
-            </Link>
-          </div>
-          <div className="text-center">
+            </span>
+          </Link>
+          <Link
+            to={getSensitiveLink("/followers")}
+            className="-mx-2 rounded-md px-2 py-1 text-center hover:bg-muted"
+          >
             <div className={userNavigationStyles.followCount}>
               {isViewerLoading ? "–" : followerCount}
             </div>
-            <Link
-              to={getSensitiveLink("/followers")}
-              className={`cursor-pointer hover:underline ${userNavigationStyles.followLabel}`}
-            >
+            <span className={userNavigationStyles.followLabel}>
               {t`フォロワー`}
-            </Link>
-          </div>
+            </span>
+          </Link>
         </div>
         <Link
           to="/settings/points"

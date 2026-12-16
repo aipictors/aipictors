@@ -80,7 +80,7 @@ export function WorkCommentQuickStickers(props: Props) {
           type="button"
           onClick={props.onOpenAll}
           disabled={props.disabled}
-          className="inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-medium text-[11px] text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:opacity-50"
+          className="inline-flex min-h-6 items-center gap-0.5 rounded-full px-2 py-0.5 font-medium text-[11px] text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:opacity-50"
         >
           {t`すべてのスタンプ`}
           <ChevronRightIcon className="size-3" />

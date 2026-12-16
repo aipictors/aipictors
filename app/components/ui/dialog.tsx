@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { X } from "lucide-react"
 import * as React from "react"
@@ -27,6 +28,16 @@ const DialogOverlay = React.forwardRef<
 ))
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
+/** 閉じるボタンの読み上げ（画面の言語で） */
+export function DialogCloseLabel() {
+  const { t } = useLingui()
+  return (
+    <span className="sr-only">
+      {t({ message: `閉じる`, context: "Close dialog" })}
+    </span>
+  )
+}
+
 const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
@@ -42,9 +53,9 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-2 top-2 rounded-md bg-background/80 p-2 opacity-90 ring-offset-background backdrop-blur-sm transition-all hover:bg-background hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none">
+      <DialogPrimitive.Close className="absolute right-2 top-2 rounded-md bg-background/80 p-2 opacity-90 ring-offset-background backdrop-blur-sm transition-all hover:bg-background hover:opacity-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none">
         <X className="size-6" />
-        <span className="sr-only">Close</span>
+        <DialogCloseLabel />
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>

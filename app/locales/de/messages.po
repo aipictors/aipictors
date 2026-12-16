@@ -2396,6 +2396,11 @@ msgstr "Rücken an Rücken"
 msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
 msgstr "Schneide die {count} ausgewählten Personen oder Objekte aus und erstelle ein PNG mit transparentem Hintergrund."
 
+#: app/components/ui/dialog.tsx
+msgctxt "Close dialog"
+msgid "閉じる"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "Ganzer Körper"
@@ -2487,7 +2492,6 @@ msgid "写真のようなAIフォトや3D調の作品を集めました。ポー
 msgstr "Eine Sammlung fotoähnlicher KI-Bilder und Werke im 3D-Stil: Porträts, Gravure-Aufnahmen, Essen, Nachtansichten und mehr."
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
-#: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
 msgid "追加済み"
 msgstr "Hinzugefügt"
 
@@ -2510,8 +2514,6 @@ msgstr "Verlauf nicht gefunden. Bitte lade die Seite neu."
 msgid "記録"
 msgstr "Punktzahl"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "コメントする"
@@ -4646,7 +4648,6 @@ msgstr "Deine nächsten täglichen Münzen kommen in {0} Std. {1} Min."
 msgid "ページを閉じても、同じファイルを選び直すと続きから再開できます"
 msgstr "Auch wenn du die Seite schließt, kannst du durch erneute Auswahl derselben Datei fortfahren."
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
@@ -6171,8 +6172,8 @@ msgid "{exampleAlt}（オン）"
 msgstr "{exampleAlt} (an)"
 
 #: app/components/work/sticker-info-dialog.tsx
-msgid "タイトル："
-msgstr "Titel:"
+#~ msgid "タイトル："
+#~ msgstr "Titel:"
 
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。"
@@ -12633,8 +12634,6 @@ msgstr "Höhe (+ schaut nach unten)"
 msgid "ドロップ可"
 msgstr "oder ablegen"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
@@ -13505,7 +13504,6 @@ msgctxt "prompt-keyword"
 msgid "ロゴやテキストを取り除く"
 msgstr "Logos oder Text entfernen"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
@@ -15500,8 +15498,8 @@ msgid "毎日のお題と参加作品"
 msgstr "Tägliche Themen und eingereichte Werke"
 
 #: app/components/work/work-comment-section-final.tsx
-msgid "まだコメントはありません"
-msgstr "Noch keine Kommentare"
+#~ msgid "まだコメントはありません"
+#~ msgstr "Noch keine Kommentare"
 
 #: app/utils/leave-survey.ts
 msgid "速い"
@@ -17718,6 +17716,7 @@ msgctxt "prompt-keyword"
 msgid "競泳水着"
 msgstr "Sportbadeanzug"
 
+#: app/components/work/sticker-info-dialog.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "マイスタンプに追加しました"
 msgstr "Zu meinen Stickern hinzugefügt"
@@ -17986,8 +17985,8 @@ msgstr "Unterstützungs- und Beitrags-Ranking"
 
 #. placeholder {0}: props.title
 #: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
-msgid "タイトル：{0}"
-msgstr "Titel: {0}"
+#~ msgid "タイトル：{0}"
+#~ msgstr "Titel: {0}"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "スタンプの履歴は残りますが、どのユーザーのものかは表示されなくなります。"
@@ -20939,6 +20938,10 @@ msgctxt "prompt-keyword"
 msgid "黒髪"
 msgstr "Schwarze Haare"
 
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
 msgstr "Nach oben"
@@ -22222,7 +22225,6 @@ msgstr "Unterstützungen und Ranking auf deinem Bildschirm verbergen"
 msgid "英語表記（任意）例: I'm taking a break from posting this week"
 msgstr "Englischer Text (optional), z. B. I'm taking a break from posting this week"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
 msgstr "Kommentar eines stummgeschalteten Nutzers"
@@ -24078,6 +24080,10 @@ msgstr "<0>{loraCount} / {0}</0> LoRAs in Verwendung"
 #: app/root.tsx
 msgid "平素よりご利用いただき、誠にありがとうございます。現在、システムメンテナンス実施中のため、サービスをご利用いただくことができません。ご利用の皆様にはご不便をおかけしておりますこと、深くお詫び申し上げます。メンテナンス完了次第、順次サービスを再開いたしますので、今しばらくお待ちくださいますようお願い申し上げます。"
 msgstr "Vielen Dank, dass du Aipictors nutzt. Der Dienst ist derzeit wegen Wartungsarbeiten nicht verfügbar. Wir entschuldigen uns aufrichtig für die Unannehmlichkeiten. Der Dienst wird fortgesetzt, sobald die Wartung abgeschlossen ist. Bitte habe noch etwas Geduld."
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに追加すると、コメントで使えます。"
+msgstr ""
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25961,6 +25967,10 @@ msgstr "Bilder wirken grob oder verschwommen"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集リクエスト | Aipictors"
 msgstr "Offene Aufträge | Aipictors"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "スタンプのページを見る"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28377,6 +28387,10 @@ msgstr "Schalte im Header über „Alle Altersgruppen/R18“ auf „R18“ um, u
 msgid "振込予定"
 msgstr "Geplant"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告の理由"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
 msgstr "Dein Tarif wird am {nextBilling} automatisch fortgesetzt, und dann wird dir der Betrag berechnet. Wenn du früher zurückkommen möchtest, wähle unten einen Tarif (das pausierte Abo endet automatisch, dir wird also nicht doppelt etwas berechnet)."
@@ -29254,6 +29268,7 @@ msgstr "Sticker von {0}"
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
@@ -29749,6 +29764,10 @@ msgstr "In Verwendung. Schließen"
 #: app/lib/achievements/achievement-ui.ts
 msgid "閲覧・交流"
 msgstr "Community"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "追加できませんでした。しばらくしてから再度お試しください。"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -34894,7 +34913,6 @@ msgstr "Nach Titel, Beschreibung oder Tag suchen"
 msgid "できた画像はそのまま投稿できる"
 msgstr "Generierte Bilder direkt veröffentlichen"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "ブロック中のユーザーにはコメントできません"
 msgstr "Du kannst geblockten Nutzern keine Kommentare hinterlassen"
@@ -39171,7 +39189,6 @@ msgstr "Hund (stehend)"
 msgid "ベージュのスカート"
 msgstr "Beiger Rock"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "隠し付き（もしくはセンシティブ）なコメントです"
 msgstr "Dies ist ein versteckter (oder sensibler) Kommentar"
@@ -39893,7 +39910,6 @@ msgstr "Hintergrund konnte nicht aus dem Bild gelesen werden. Bitte beschreibe i
 
 #: app/components/work/sticker-info-dialog.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
-#: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
 msgid "マイスタンプに追加"
 msgstr "Zu meinen Stickern hinzufügen"
 
@@ -40800,6 +40816,10 @@ msgstr "Menü"
 msgid "またはここにドラッグ＆ドロップ"
 msgstr "oder hierher ziehen & ablegen"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"
 msgstr "Schreibe auf Englisch, was nicht im Bild sein soll. Der Standardwert sorgt für eine hohe Qualität."
@@ -40849,8 +40869,8 @@ msgid "出した依頼"
 msgstr "Gesendeter Auftrag"
 
 #: app/components/work/work-comment-section-final.tsx
-msgid "最初のコメントを投稿してみましょう！"
-msgstr "Schreibe den ersten Kommentar!"
+#~ msgid "最初のコメントを投稿してみましょう！"
+#~ msgstr "Schreibe den ersten Kommentar!"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "背景を透過した画像"
@@ -41098,8 +41118,6 @@ msgstr "Zurücksetzen"
 msgid "{rankLabelPrefix} {rank}位"
 msgstr "{rankLabelPrefix} #{rank}"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "コメントを入力してください"
@@ -44807,7 +44825,6 @@ msgstr "Heller Hintergrund"
 msgid "ニックネーム未設定"
 msgstr "Kein Spitzname"
 
-#: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "このユーザーをブロック中のため、コメントとスタンプは送信できません。"
 msgstr "Du kannst keine Kommentare oder Sticker senden, da dieser Nutzer blockiert ist."
@@ -45002,8 +45019,6 @@ msgstr "Folge deinen Lieblings-Creatorn"
 msgid "コイン・pt・推しをもっと詳しく"
 msgstr "Mehr über Münzen, Pt und Unterstützung"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -45272,7 +45287,6 @@ msgid "その他のメニュー"
 msgstr "Mehr"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -48815,6 +48829,7 @@ msgctxt "prompt-keyword"
 msgid "ツインテール"
 msgstr "Twintails"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細（任意）"
 msgstr "Details (optional)"
@@ -50094,8 +50109,6 @@ msgstr "Aipictors-Marktplatz"
 msgid "グリッドで表示"
 msgstr "Rasteransicht"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts

@@ -237,7 +237,7 @@ export function SupportRewardJoinedBadge(props: { className?: string }) {
       title={label}
       aria-label={label}
       className={cn(
-        "inline-flex w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-amber-500/10 px-2 py-0.5 font-bold text-[11px] text-amber-700 ring-1 ring-amber-500/30 hover:bg-amber-500/20 dark:text-amber-300",
+        "inline-flex min-h-6 w-fit shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-amber-500/10 px-2 py-0.5 font-bold text-[11px] text-amber-700 ring-1 ring-amber-500/30 hover:bg-amber-500/20 dark:text-amber-300",
         props.className,
       )}
     >

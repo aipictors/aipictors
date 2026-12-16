@@ -2396,6 +2396,11 @@ msgstr "Dựa lưng"
 msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
 msgstr "Chỉ cắt {count} người hoặc vật thể đã chọn và tạo ảnh PNG có nền trong suốt."
 
+#: app/components/ui/dialog.tsx
+msgctxt "Close dialog"
+msgid "閉じる"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "Toàn thân"
@@ -2487,7 +2492,6 @@ msgid "写真のようなAIフォトや3D調の作品を集めました。ポー
 msgstr "Bộ sưu tập ảnh AI chân thực và tác phẩm 3D. Bạn có thể tìm thấy các bức ảnh chụp chân dung, phong cách gravure, ẩm thực, hay cảnh đêm với ánh sáng và bầu không khí tuyệt vời."
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
-#: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
 msgid "追加済み"
 msgstr "Đã thêm"
 
@@ -2510,8 +2514,6 @@ msgstr "Không tìm thấy lịch sử, vui lòng làm mới trang."
 msgid "記録"
 msgstr "Điểm số"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "コメントする"
@@ -4646,7 +4648,6 @@ msgstr "Xu hàng ngày của bạn sẽ đến sau {0} giờ {1} phút nữa"
 msgid "ページを閉じても、同じファイルを選び直すと続きから再開できます"
 msgstr "Ngay cả khi bạn đóng trang, bạn vẫn có thể tiếp tục từ chỗ đã dừng bằng cách chọn lại đúng tệp đó."
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
@@ -6171,8 +6172,8 @@ msgid "{exampleAlt}（オン）"
 msgstr "{exampleAlt} (bật)"
 
 #: app/components/work/sticker-info-dialog.tsx
-msgid "タイトル："
-msgstr "Tiêu đề:"
+#~ msgid "タイトル："
+#~ msgstr "Tiêu đề:"
 
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。"
@@ -12634,8 +12635,6 @@ msgstr "Độ cao (+ để nhìn xuống)"
 msgid "ドロップ可"
 msgstr "hoặc thả tệp"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
@@ -13506,7 +13505,6 @@ msgctxt "prompt-keyword"
 msgid "ロゴやテキストを取り除く"
 msgstr "Xóa logo hoặc văn bản"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
@@ -15501,8 +15499,8 @@ msgid "毎日のお題と参加作品"
 msgstr "Chủ đề hôm nay và tác phẩm tham gia"
 
 #: app/components/work/work-comment-section-final.tsx
-msgid "まだコメントはありません"
-msgstr "Chưa có bình luận nào"
+#~ msgid "まだコメントはありません"
+#~ msgstr "Chưa có bình luận nào"
 
 #: app/utils/leave-survey.ts
 msgid "速い"
@@ -17719,6 +17717,7 @@ msgctxt "prompt-keyword"
 msgid "競泳水着"
 msgstr "Đồ bơi thi đấu"
 
+#: app/components/work/sticker-info-dialog.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "マイスタンプに追加しました"
 msgstr "Đã thêm vào Sticker của tôi"
@@ -17988,8 +17987,8 @@ msgstr "Bảng xếp hạng ủng hộ và đóng góp"
 
 #. placeholder {0}: props.title
 #: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
-msgid "タイトル：{0}"
-msgstr "Tiêu đề: {0}"
+#~ msgid "タイトル：{0}"
+#~ msgstr "Tiêu đề: {0}"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "スタンプの履歴は残りますが、どのユーザーのものかは表示されなくなります。"
@@ -20941,6 +20940,10 @@ msgctxt "prompt-keyword"
 msgid "黒髪"
 msgstr "Tóc đen"
 
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
 msgstr "Di chuyển lên"
@@ -22223,7 +22226,6 @@ msgstr "Cài đặt ẩn ủng hộ và bảng xếp hạng ủng hộ trên mà
 msgid "英語表記（任意）例: I'm taking a break from posting this week"
 msgstr "Văn bản tiếng Anh (không bắt buộc), ví dụ: I'm taking a break from posting this week"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
 msgstr "Đây là bình luận từ người dùng đã bị tắt tiếng"
@@ -24079,6 +24081,10 @@ msgstr "Đang dùng <0>{loraCount} / {0}</0> LoRA"
 #: app/root.tsx
 msgid "平素よりご利用いただき、誠にありがとうございます。現在、システムメンテナンス実施中のため、サービスをご利用いただくことができません。ご利用の皆様にはご不便をおかけしておりますこと、深くお詫び申し上げます。メンテナンス完了次第、順次サービスを再開いたしますので、今しばらくお待ちくださいますようお願い申し上げます。"
 msgstr "Cảm ơn bạn đã sử dụng Aipictors. Hiện tại dịch vụ đang tạm ngưng do bảo trì hệ thống. Chúng tôi thành thật xin lỗi vì sự bất tiện này. Dịch vụ sẽ hoạt động trở lại ngay khi bảo trì hoàn tất, vui lòng đợi thêm một chút."
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに追加すると、コメントで使えます。"
+msgstr ""
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25962,6 +25968,10 @@ msgstr "Hình ảnh bị thô hoặc mờ"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集リクエスト | Aipictors"
 msgstr "Đặt hàng đang mở | Aipictors"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "スタンプのページを見る"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28378,6 +28388,10 @@ msgstr "Chuyển sang \"R18\" bằng cách sử dụng \"Mọi lứa tuổi/R18\
 msgid "振込予定"
 msgstr "Dự kiến chuyển khoản"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告の理由"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
 msgstr "Gói sẽ tự động tiếp tục vào {nextBilling}, và khi đó bạn sẽ bị tính phí. Để quay lại sớm hơn, hãy chọn một gói bên dưới (gói đang tạm dừng sẽ tự động hủy, vì vậy bạn sẽ không bị tính phí hai lần)."
@@ -29255,6 +29269,7 @@ msgstr "Sticker của {0}"
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
@@ -29750,6 +29765,10 @@ msgstr "Đang sử dụng. Đóng"
 #: app/lib/achievements/achievement-ui.ts
 msgid "閲覧・交流"
 msgstr "Cộng đồng"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "追加できませんでした。しばらくしてから再度お試しください。"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -34895,7 +34914,6 @@ msgstr "Tìm kiếm theo tên sự kiện, mô tả hoặc thẻ"
 msgid "できた画像はそのまま投稿できる"
 msgstr "Đăng ngay hình ảnh vừa tạo"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "ブロック中のユーザーにはコメントできません"
 msgstr "Không thể bình luận với người dùng đã chặn"
@@ -39172,7 +39190,6 @@ msgstr "Chó (đứng)"
 msgid "ベージュのスカート"
 msgstr "Váy màu be"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "隠し付き（もしくはセンシティブ）なコメントです"
 msgstr "Bình luận bị ẩn (hoặc chứa nội dung nhạy cảm)"
@@ -39894,7 +39911,6 @@ msgstr "Không thể đọc đặc điểm bối cảnh từ hình ảnh. Vui l�
 
 #: app/components/work/sticker-info-dialog.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
-#: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
 msgid "マイスタンプに追加"
 msgstr "Thêm vào sticker của tôi"
 
@@ -40801,6 +40817,10 @@ msgstr "Menu"
 msgid "またはここにドラッグ＆ドロップ"
 msgstr "hoặc kéo và thả vào đây"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"
 msgstr "Viết bằng tiếng Anh những thứ bạn không muốn vẽ. Giá trị có sẵn giúp đảm bảo chất lượng cao."
@@ -40850,8 +40870,8 @@ msgid "出した依頼"
 msgstr "Đặt hàng đã gửi"
 
 #: app/components/work/work-comment-section-final.tsx
-msgid "最初のコメントを投稿してみましょう！"
-msgstr "Hãy là người đầu tiên bình luận!"
+#~ msgid "最初のコメントを投稿してみましょう！"
+#~ msgstr "Hãy là người đầu tiên bình luận!"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "背景を透過した画像"
@@ -41099,8 +41119,6 @@ msgstr "Đặt lại"
 msgid "{rankLabelPrefix} {rank}位"
 msgstr "{rankLabelPrefix} hạng {rank}"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "コメントを入力してください"
@@ -44808,7 +44826,6 @@ msgstr "Nền sáng"
 msgid "ニックネーム未設定"
 msgstr "Chưa đặt biệt danh"
 
-#: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "このユーザーをブロック中のため、コメントとスタンプは送信できません。"
 msgstr "Không thể gửi bình luận và sticker vì bạn đang chặn người dùng này."
@@ -45003,8 +45020,6 @@ msgstr "Theo dõi nhà sáng tạo yêu thích của bạn"
 msgid "コイン・pt・推しをもっと詳しく"
 msgstr "Tìm hiểu thêm về xu, điểm và ủng hộ"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -45273,7 +45288,6 @@ msgid "その他のメニュー"
 msgstr "Menu khác"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -48816,6 +48830,7 @@ msgctxt "prompt-keyword"
 msgid "ツインテール"
 msgstr "Tóc cột hai bên"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細（任意）"
 msgstr "Chi tiết (tùy chọn)"
@@ -50095,8 +50110,6 @@ msgstr "Aipictors Market"
 msgid "グリッドで表示"
 msgstr "Chế độ lưới"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts

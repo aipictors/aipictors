@@ -2396,6 +2396,11 @@ msgstr "Rygg mot rygg"
 msgid "選んだ{count}枚の人物や物だけを切り抜いて、背景が透明な PNG にします。"
 msgstr "Klipp ut de {count} valda personerna eller objekten och skapa en PNG med transparent bakgrund."
 
+#: app/components/ui/dialog.tsx
+msgctxt "Close dialog"
+msgid "閉じる"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
 msgstr "Hela kroppen"
@@ -2487,7 +2492,6 @@ msgid "写真のようなAIフォトや3D調の作品を集めました。ポー
 msgstr "En samling fotolika AI-bilder och verk i 3D-stil: porträtt, bilder i gravyrstil, mat, nattvyer med mera."
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
-#: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
 msgid "追加済み"
 msgstr "Tillagd"
 
@@ -2510,8 +2514,6 @@ msgstr "Historiken hittades inte. Ladda om sidan."
 msgid "記録"
 msgstr "Poäng"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "コメントする"
@@ -4646,7 +4648,6 @@ msgstr "Dina nästa dagliga mynt anländer om {0}h {1}m"
 msgid "ページを閉じても、同じファイルを選び直すと続きから再開できます"
 msgstr "Även om du stänger sidan kan du återuppta genom att välja samma fil igen."
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
@@ -6171,8 +6172,8 @@ msgid "{exampleAlt}（オン）"
 msgstr "{exampleAlt} (på)"
 
 #: app/components/work/sticker-info-dialog.tsx
-msgid "タイトル："
-msgstr "Titel:"
+#~ msgid "タイトル："
+#~ msgstr "Titel:"
 
 #: app/utils/login-flow.ts
 msgid "ログインできませんでした。別の方法もお試しください。"
@@ -12634,8 +12635,6 @@ msgstr "Höjd (+ tittar ner)"
 msgid "ドロップ可"
 msgstr "eller släpp"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
@@ -13506,7 +13505,6 @@ msgctxt "prompt-keyword"
 msgid "ロゴやテキストを取り除く"
 msgstr "Ta bort logotyper eller text"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
@@ -15501,8 +15499,8 @@ msgid "毎日のお題と参加作品"
 msgstr "Dagens tema och bidrag"
 
 #: app/components/work/work-comment-section-final.tsx
-msgid "まだコメントはありません"
-msgstr "Inga kommentarer ännu"
+#~ msgid "まだコメントはありません"
+#~ msgstr "Inga kommentarer ännu"
 
 #: app/utils/leave-survey.ts
 msgid "速い"
@@ -17719,6 +17717,7 @@ msgctxt "prompt-keyword"
 msgid "競泳水着"
 msgstr "Tävlingsbaddräkt"
 
+#: app/components/work/sticker-info-dialog.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
 msgid "マイスタンプに追加しました"
 msgstr "Lades till i Mina klistermärken"
@@ -17988,8 +17987,8 @@ msgstr "Stöd- och bidragstopplista"
 
 #. placeholder {0}: props.title
 #: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
-msgid "タイトル：{0}"
-msgstr "Titel: {0}"
+#~ msgid "タイトル：{0}"
+#~ msgstr "Titel: {0}"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "スタンプの履歴は残りますが、どのユーザーのものかは表示されなくなります。"
@@ -20941,6 +20940,10 @@ msgctxt "prompt-keyword"
 msgid "黒髪"
 msgstr "Svart hår"
 
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
 msgstr "Flytta upp"
@@ -22223,7 +22226,6 @@ msgstr "Inställningar för att dölja stöd och topplistor för stöd på din s
 msgid "英語表記（任意）例: I'm taking a break from posting this week"
 msgstr "Engelsk text (valfritt), t.ex. I'm taking a break from posting this week"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "ミュートしているユーザのコメントです"
 msgstr "Det här är en kommentar från en dämpad användare"
@@ -24079,6 +24081,10 @@ msgstr "Använder <0>{loraCount} / {0}</0> LoRA"
 #: app/root.tsx
 msgid "平素よりご利用いただき、誠にありがとうございます。現在、システムメンテナンス実施中のため、サービスをご利用いただくことができません。ご利用の皆様にはご不便をおかけしておりますこと、深くお詫び申し上げます。メンテナンス完了次第、順次サービスを再開いたしますので、今しばらくお待ちくださいますようお願い申し上げます。"
 msgstr "Tack för att du använder Aipictors. Tjänsten är för närvarande otillgänglig på grund av systemunderhåll. Vi ber om ursäkt för besväret. Tjänsten kommer att återupptas så snart underhållet är klart, så vänligen vänta ett litet tag."
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "マイスタンプに追加すると、コメントで使えます。"
+msgstr ""
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25962,6 +25968,10 @@ msgstr "Bilderna ser grova eller suddiga ut"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "募集リクエスト | Aipictors"
 msgstr "Öppna beställningar | Aipictors"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "スタンプのページを見る"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28378,6 +28388,10 @@ msgstr "Växla till \"R18\" med \"Alla åldrar/R18\" i sidhuvudet för att se ve
 msgid "振込予定"
 msgstr "Planerad"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告の理由"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
 msgstr "Ditt abonnemang återupptas automatiskt den {nextBilling}, och du debiteras då. För att komma tillbaka tidigare, välj ett abonnemang nedan (det pausade avtalet stoppas automatiskt, så du debiteras inte dubbelt)."
@@ -29255,6 +29269,7 @@ msgstr "Klistermärken av {0}"
 #: app/routes/($lang)._main.new.image/components/thumbnail-position-adjust-dialog.tsx
 #: app/routes/($lang)._main.new.image/route.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-comment-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
@@ -29750,6 +29765,10 @@ msgstr "Används. Stäng"
 #: app/lib/achievements/achievement-ui.ts
 msgid "閲覧・交流"
 msgstr "Community"
+
+#: app/components/work/sticker-info-dialog.tsx
+msgid "追加できませんでした。しばらくしてから再度お試しください。"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -34895,7 +34914,6 @@ msgstr "Sök på titel, beskrivning eller tagg"
 msgid "できた画像はそのまま投稿できる"
 msgstr "Publicera dina resultat direkt"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 msgid "ブロック中のユーザーにはコメントできません"
 msgstr "Kan inte kommentera hos blockerade användare"
@@ -39172,7 +39190,6 @@ msgstr "Hund (stående)"
 msgid "ベージュのスカート"
 msgstr "Beige kjol"
 
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "隠し付き（もしくはセンシティブ）なコメントです"
 msgstr "Detta är en dold (eller känslig) kommentar"
@@ -39894,7 +39911,6 @@ msgstr "Kunde inte läsa bakgrundens egenskaper från bilden. Beskriv den med or
 
 #: app/components/work/sticker-info-dialog.tsx
 #: app/routes/($lang)._main.stickers.$sticker/components/sticker-article.tsx
-#: app/routes/($lang)._main.users.$user._index/components/sticker-info-dialog.tsx
 msgid "マイスタンプに追加"
 msgstr "Lägg till i mina klistermärken"
 
@@ -40801,6 +40817,10 @@ msgstr "Meny"
 msgid "またはここにドラッグ＆ドロップ"
 msgstr "eller dra och släpp här"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
+msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"
 msgstr "Skriv på engelska vad du inte vill ha med. Standardvärdet hjälper till att höja kvaliteten."
@@ -40850,8 +40870,8 @@ msgid "出した依頼"
 msgstr "Skickad beställning"
 
 #: app/components/work/work-comment-section-final.tsx
-msgid "最初のコメントを投稿してみましょう！"
-msgstr "Skriv den första kommentaren!"
+#~ msgid "最初のコメントを投稿してみましょう！"
+#~ msgstr "Skriv den första kommentaren!"
 
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 msgid "背景を透過した画像"
@@ -41099,8 +41119,6 @@ msgstr "Återställ"
 msgid "{rankLabelPrefix} {rank}位"
 msgstr "{rankLabelPrefix} #{rank}"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
 msgid "コメントを入力してください"
@@ -44808,7 +44826,6 @@ msgstr "Ljus"
 msgid "ニックネーム未設定"
 msgstr "Inget smeknamn"
 
-#: app/components/work/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 msgid "このユーザーをブロック中のため、コメントとスタンプは送信できません。"
 msgstr "Du kan inte skicka kommentarer eller klistermärken eftersom den här användaren är blockerad."
@@ -45003,8 +45020,6 @@ msgstr "Följ dina favoritkreatörer"
 msgid "コイン・pt・推しをもっと詳しく"
 msgstr "Mer om mynt, pt och stöd"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-form.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
@@ -45273,7 +45288,6 @@ msgid "その他のメニュー"
 msgstr "Mer"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main._index/components/home-notification-row.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -48816,6 +48830,7 @@ msgctxt "prompt-keyword"
 msgid "ツインテール"
 msgstr "Twin tails"
 
+#: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "詳細（任意）"
 msgstr "Detaljer (valfritt)"
@@ -50095,8 +50110,6 @@ msgstr "Aipictors-marknaden"
 msgid "グリッドで表示"
 msgstr "Rutnätsvy"
 
-#: app/components/work/work-comment-input.tsx
-#: app/components/work/work-comment-section-final.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
 #: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts

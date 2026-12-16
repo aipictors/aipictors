@@ -10,7 +10,6 @@ import {
   useRef,
   useState,
 } from "react"
-import type { CommentAchievementBadge } from "~/components/achievements/comment-achievement-chip"
 import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works-album"
 import { Avatar, AvatarFallback, AvatarImage } from "~/components/ui/avatar"
 import { Button } from "~/components/ui/button"
@@ -21,12 +20,15 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { ViewerNextWorkCard } from "~/components/work/viewer-next-work-card"
-import { WorkCommentSectionEnhanced } from "~/components/work/work-comment-section-final"
 import { useContentText } from "~/hooks/use-content-text"
 import { logWorkView } from "~/hooks/use-count-work-view"
 import { useLocalizedWork } from "~/hooks/use-localized-work"
 import { WorkActionContainer } from "~/routes/($lang)._main.posts.$post._index/components/work-action-container"
 import { WorkArticle } from "~/routes/($lang)._main.posts.$post._index/components/work-article"
+import {
+  CommentListItemFragment,
+  WorkCommentList,
+} from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
 import {
   toIconImageUrl,
@@ -396,90 +398,13 @@ export function WorkViewerDialog({
     )
   }
 
-  // 作品を切り替えたら本文のスクロールを先頭に戻す
-  const commentsOf = (target: typeof currentWork) => {
-    const currentWork = target
-    return Array.isArray(
-      (currentWork as unknown as { comments?: unknown[] }).comments,
-    )
-      ? (
-          currentWork as unknown as {
-            comments: unknown[]
-          }
-        ).comments.map((c: unknown) => ({
-          id: (c as { id: string }).id,
-          text: (c as { text?: string | null }).text,
-          createdAt: (c as { createdAt: number }).createdAt,
-          likesCount: (c as { likesCount: number }).likesCount,
-          isLiked: (c as { isLiked: boolean }).isLiked,
-          isWorkOwnerLiked: (c as { isWorkOwnerLiked: boolean })
-            .isWorkOwnerLiked,
-          isMuted: (c as { isMuted?: boolean }).isMuted,
-          isSensitive: (c as { isSensitive?: boolean }).isSensitive,
-          user: (
-            c as {
-              user?: {
-                id: string
-                name: string
-                iconUrl?: string | null
-              }
-            }
-          ).user
-            ? {
-                id: (c as { user: { id: string } }).user.id,
-                name: (c as { user: { name: string } }).user.name || "",
-                iconUrl: (
-                  c as {
-                    user: { iconUrl?: string | null }
-                  }
-                ).user.iconUrl,
-                commentBadge:
-                  (
-                    c as {
-                      user: {
-                        commentBadge?: CommentAchievementBadge | null
-                      }
-                    }
-                  ).user.commentBadge ?? null,
-              }
-            : undefined,
-          sticker: (
-            c as {
-              sticker?: {
-                id: string
-                title: string
-                imageUrl?: string | null
-                accessType: string
-                isDownloaded?: boolean
-              }
-            }
-          ).sticker
-            ? {
-                id: (c as { sticker: { id: string } }).sticker.id || "",
-                title:
-                  (c as { sticker: { title: string } }).sticker.title || "",
-                imageUrl: (
-                  c as {
-                    sticker: { imageUrl?: string | null }
-                  }
-                ).sticker.imageUrl,
-                accessType:
-                  (
-                    c as {
-                      sticker: { accessType: string }
-                    }
-                  ).sticker.accessType || "PUBLIC",
-                isDownloaded: (
-                  c as {
-                    sticker: { isDownloaded?: boolean }
-                  }
-                ).sticker.isDownloaded,
-              }
-            : undefined,
-          responses: [],
-        }))
-      : []
-  }
+  // コメントは作品ページと同じ一覧（返信・クイックスタンプ・並び替え・リアクション）で出す
+  const dialogComments =
+    (
+      currentWork as unknown as {
+        comments?: FragmentOf<typeof CommentListItemFragment>[] | null
+      }
+    ).comments ?? null
 
   const hasPrev = index > 0
   const hasNext = index < works.length - 1 || hasNextPage
@@ -644,19 +569,20 @@ export function WorkViewerDialog({
                 {/* コメント（入力欄も一覧の下に置き、画像の表示を狭めない） */}
                 {currentWork.isCommentsEditable && (
                   <div className="mt-6 md:-mx-10">
-                    <WorkCommentSectionEnhanced
+                    <WorkCommentList
                       key={currentWork.id}
                       workId={currentWork.id}
+                      comments={dialogComments ?? []}
+                      isLoadingComments={dialogComments === null}
+                      workOwnerId={currentWork.user?.id}
                       workOwnerIconImageURL={withIconUrlFallback(
                         currentWork.user?.iconUrl,
                       )}
+                      workOwnerName={currentWork.user?.name}
                       isWorkOwnerBlocked={
                         (currentWork as { user?: { isBlocked?: boolean } }).user
                           ?.isBlocked ?? false
                       }
-                      isFixedInput={false}
-                      isCompact
-                      comments={commentsOf(currentWork)}
                     />
                   </div>
                 )}
@@ -909,61 +835,12 @@ const workArticleFragment = graphql(`fragment WorkArticle on WorkNode @_unmask {
   }
 }`)
 
-const WorkCommentFragment =
-  graphql(`fragment WorkComment on CommentNode @_unmask {
-  id
-  createdAt
-  text
-  likesCount
-  isWorkOwnerLiked
-  isLiked
-  user {
-    id
-    name
-    enName
-    login
-    isOfficial
-    isModerator
-    isWithdrawn
-    iconUrl
-    avatarFrame {
-      id
-      frameType
-      backgroundStyle
-      overlayImageUrl
-      borderPadding
-    }
-    nanoid
-    commentBadge {
-      level
-      achievement {
-        key
-        name
-        enName
-        tier
-        isHidden
-      }
-    }
-  }
-  sticker {
-    id
-    imageUrl
-    title
-    enTitle
-    isDownloaded
-    likesCount
-    usesCount
-    downloadsCount
-    accessType
-  }
-}`)
-
 const workDialogQuery = graphql(
   `query WorkDialog($workId: ID!) {
     work(id: $workId) {
       ...WorkArticle
       comments(offset: 0, limit: 128) {
-        ...WorkComment
+        ...Comment
       }
       user {
         iconUrl
@@ -973,5 +850,5 @@ const workDialogQuery = graphql(
       id
     }
   }`,
-  [workArticleFragment, WorkCommentFragment],
+  [workArticleFragment, CommentListItemFragment],
 )
