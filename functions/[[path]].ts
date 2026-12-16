@@ -1058,11 +1058,16 @@ export const onRequest: PagesFunction = async (ctx) => {
   const executeWithTimeout = async (
     request: Promise<Response>,
   ): Promise<Response> => {
+    let timer: ReturnType<typeof setTimeout> | undefined
     const timeoutPromise = new Promise<never>((_, reject) => {
-      setTimeout(() => reject(new Error("Request timeout")), timeoutMs)
+      timer = setTimeout(() => reject(new Error("Request timeout")), timeoutMs)
     })
 
-    return Promise.race([request, timeoutPromise])
+    try {
+      return await Promise.race([request, timeoutPromise])
+    } finally {
+      clearTimeout(timer)
+    }
   }
 
   const renderWithRetry = async (): Promise<Response> => {
@@ -1128,7 +1133,8 @@ export const onRequest: PagesFunction = async (ctx) => {
             JSON.stringify({
               error: "Service temporarily unavailable. Please try again later.",
               code: "TEMPORARY_UNAVAILABLE",
-              details: import.meta.env.DEV ? errorDetails : undefined, // 開発環境でのみ詳細を表示
+              // この関数は Vite を通らず import.meta.env が無い（参照すると TypeError で 503 を返せず、
+              // 「少し混み合っています」の画面にもならずに Worker の例外になっていた）
               timestamp: new Date().toISOString(),
             }),
             {
