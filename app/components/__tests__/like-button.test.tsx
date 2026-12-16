@@ -102,7 +102,8 @@ describe("いいねボタンの状態", () => {
       userId: "viewer",
       serverLiked: true,
     })
-    await waitFor(() => expect(isPressed()).toBe("true"))
+    // ファイルの最初の描画は CI で 1 秒を超えることがある（waitFor の既定の 1 秒で落ちていた）
+    await waitFor(() => expect(isPressed()).toBe("true"), { timeout: 5000 })
     expect(requests).toEqual([["1001"]])
   })
 
