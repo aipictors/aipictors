@@ -109,7 +109,17 @@ export function GenerationChatPage() {
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
-  const [input, setInput] = useState("")
+  // 画像生成のトップ（/generation/home）で書きかけた文章（?text=）から始める。送るのは本人が押してから
+  const [input, setInput] = useState(
+    () => searchParams.get("text")?.slice(0, 500) ?? "",
+  )
+  // 受け取ったら URL から外す（再読み込みで同じ文章が入り直さないように）
+  useEffect(() => {
+    if (!searchParams.has("text")) return
+    const next = new URLSearchParams(searchParams)
+    next.delete("text")
+    setSearchParams(next, { replace: true, preventScrollReset: true })
+  }, [])
   const [source, setSource] = useState<ChatSource | null>(null)
   /** 提案（AI の発言の id）ごとの元の画像 */
   const [messageSources, setMessageSources] = useState<

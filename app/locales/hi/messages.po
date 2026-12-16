@@ -17613,6 +17613,10 @@ msgstr "लॉग इन विफल रहा। कृपया फिर स
 msgid "購入する"
 msgstr "खरीदें"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "うまく言葉にできないときは、AIと相談して作る"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "次の振込に入る"
 msgstr "अगला भुगतान"
@@ -22484,6 +22488,10 @@ msgstr "विवरण और ठीक करने का तरीका"
 msgid "下に引いて更新"
 msgstr "रिफ़्रेश करने के लिए नीचे खींचें"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "いま書いた文章から相談を始めます"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "クッション"
 msgstr "कुशन"
@@ -25193,7 +25201,6 @@ msgstr "{plan} मुफ़्त ट्रायल (ट्रायल के 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "おすすめ"
 msgstr "सुझाया गया"
 
@@ -27397,6 +27404,10 @@ msgstr "Aipictors की कृतियाँ 4 आयु वर्गों �
 #: app/components/market/user-market-strip.tsx
 msgid "{0} 件の商品"
 msgstr "{0} आइटम"
+
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "作りたいイメージを話すと、AIがモデルや設定を選んで作ります"
+msgstr ""
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"
@@ -34944,8 +34955,8 @@ msgid "VRM / glTF / FBX / Blender の 4 形式"
 msgstr "4 फ़ॉर्मेट: VRM, glTF, FBX और Blender"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
-msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
-msgstr "अपने विचार शब्दों में बताएं और AI के साथ मिलकर इमेज बनाएं। आप लाइन आर्ट में रंग भी भर सकते हैं"
+#~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
+#~ msgstr "अपने विचार शब्दों में बताएं और AI के साथ मिलकर इमेज बनाएं। आप लाइन आर्ट में रंग भी भर सकते हैं"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
@@ -38776,7 +38787,6 @@ msgstr "शुरुआत के लिए फ़्री काफ़ी ह�
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "対話で作る"
 msgstr "चैट द्वारा बनाएं"
 

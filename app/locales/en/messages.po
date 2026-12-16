@@ -17620,6 +17620,10 @@ msgstr "Login failed. Please try again."
 msgid "購入する"
 msgstr "Buy"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "うまく言葉にできないときは、AIと相談して作る"
+msgstr "Not sure how to put it? Create it with the AI"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "次の振込に入る"
 msgstr "Next payout"
@@ -22492,6 +22496,10 @@ msgstr "Details & how to fix"
 msgid "下に引いて更新"
 msgstr "Pull down to refresh"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "いま書いた文章から相談を始めます"
+msgstr "Start the conversation from what you wrote"
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "クッション"
 msgstr "Cushion"
@@ -25201,7 +25209,6 @@ msgstr "{plan} free trial ({price}/month after the trial)"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "おすすめ"
 msgstr "Recommended"
 
@@ -27405,6 +27412,10 @@ msgstr "Aipictors works are divided into 4 age classifications. You can choose w
 #: app/components/market/user-market-strip.tsx
 msgid "{0} 件の商品"
 msgstr "{0} items"
+
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "作りたいイメージを話すと、AIがモデルや設定を選んで作ります"
+msgstr "Describe what you want and the AI picks the model and settings for you"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"
@@ -34952,8 +34963,8 @@ msgid "VRM / glTF / FBX / Blender の 4 形式"
 msgstr "4 formats: VRM, glTF, FBX and Blender"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
-msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
-msgstr "Describe your idea in words and create it together with AI. It can also color your line art"
+#~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
+#~ msgstr "Describe your idea in words and create it together with AI. It can also color your line art"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
@@ -38784,7 +38795,6 @@ msgstr "Free is enough to get started. Plans give you more images and more tools
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "対話で作る"
 msgstr "Create by Chat"
 

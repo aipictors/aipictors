@@ -17613,6 +17613,10 @@ msgstr "Не удалось войти. Попробуйте еще раз"
 msgid "購入する"
 msgstr "Купить"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "うまく言葉にできないときは、AIと相談して作る"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "次の振込に入る"
 msgstr "Войдёт в следующую выплату"
@@ -22484,6 +22488,10 @@ msgstr "Детали и как исправить"
 msgid "下に引いて更新"
 msgstr "Потяните вниз для обновления"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "いま書いた文章から相談を始めます"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "クッション"
 msgstr "Подушка"
@@ -25193,7 +25201,6 @@ msgstr "Бесплатный пробный период {plan} (затем {pri
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "おすすめ"
 msgstr "Рекомендуемые"
 
@@ -27397,6 +27404,10 @@ msgstr "Работы на Aipictors разделены на 4 возрастны
 #: app/components/market/user-market-strip.tsx
 msgid "{0} 件の商品"
 msgstr "{0} товаров"
+
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "作りたいイメージを話すと、AIがモデルや設定を選んで作ります"
+msgstr ""
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"
@@ -34944,8 +34955,8 @@ msgid "VRM / glTF / FBX / Blender の 4 形式"
 msgstr "4 формата: VRM, glTF, FBX и Blender"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
-msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
-msgstr "Опишите свою идею словами и создавайте изображения вместе с ИИ. Также можно раскрасить линейный рисунок"
+#~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
+#~ msgstr "Опишите свою идею словами и создавайте изображения вместе с ИИ. Также можно раскрасить линейный рисунок"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
@@ -38776,7 +38787,6 @@ msgstr "Для начала хватит и бесплатного. Тарифы
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "対話で作る"
 msgstr "Создать через чат"
 

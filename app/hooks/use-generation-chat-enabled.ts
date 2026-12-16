@@ -9,7 +9,11 @@ const fetchEnabled = (key: string) => {
   if (cached?.key === key) return cached.promise
   const promise = (async () => {
     try {
-      const headers = await getViewerRequestHeaders()
+      // 未ログインだと getViewerRequestHeaders は「Login required」で投げる。そのときはヘッダーなしで聞く
+      // （サーバーは未ログインでも公開中かを答える。投げたままだと未ログインの人に入口が出なかった）
+      const headers = await getViewerRequestHeaders().catch(
+        () => ({}) as Record<string, string>,
+      )
       const response = await fetch("/api/generation/chat/usage", { headers })
       const json = (await response.json().catch(() => null)) as {
         data?: { enabled?: boolean } | null

@@ -17614,6 +17614,10 @@ msgstr "ไม่สามารถเข้าสู่ระบบได้ �
 msgid "購入する"
 msgstr "ซื้อ"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "うまく言葉にできないときは、AIと相談して作る"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "次の振込に入る"
 msgstr "การจ่ายเงินรอบถัดไป"
@@ -22487,6 +22491,10 @@ msgstr "ดูรายละเอียดและวิธีแก้ไข
 msgid "下に引いて更新"
 msgstr "ดึงลงเพื่อรีเฟรช"
 
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "いま書いた文章から相談を始めます"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "クッション"
 msgstr "เบาะรองนั่ง"
@@ -25196,7 +25204,6 @@ msgstr "ทดลองใช้ {plan} ฟรี (หลังทดลอง {
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "おすすめ"
 msgstr "แนะนำ"
 
@@ -27400,6 +27407,10 @@ msgstr "ผลงานบน Aipictors แบ่งออกเป็น 4 ร�
 #: app/components/market/user-market-strip.tsx
 msgid "{0} 件の商品"
 msgstr "สินค้า {0} ชิ้น"
+
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "作りたいイメージを話すと、AIがモデルや設定を選んで作ります"
+msgstr ""
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "増えたフォロワー"
@@ -34947,8 +34958,8 @@ msgid "VRM / glTF / FBX / Blender の 4 形式"
 msgstr "4 รูปแบบ: VRM, glTF, FBX และ Blender"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
-msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
-msgstr "อธิบายไอเดียของคุณด้วยข้อความ แล้วสร้างไปพร้อมกับ AI ได้เลย สามารถระบายสีภาพวาดเส้นของคุณได้ด้วย"
+#~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
+#~ msgstr "อธิบายไอเดียของคุณด้วยข้อความ แล้วสร้างไปพร้อมกับ AI ได้เลย สามารถระบายสีภาพวาดเส้นของคุณได้ด้วย"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
@@ -38779,7 +38790,6 @@ msgstr "สามารถสร้างฟรีได้ หากสมั�
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
-#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "対話で作る"
 msgstr "สร้างด้วยการแชท"
 

@@ -288,35 +288,6 @@ export function GenerationHomeView(props: Props) {
         <div className="mb-4">
           <GenerationModeSwitch current="text" />
         </div>
-        {chatEnabled && (
-          // 何を描くか決まっていない人向けに、対話で作るを案内する（機能フラグが OFF なら出さない）
-          <Link
-            to="/generation/chat"
-            className="mb-4 flex items-center gap-3 rounded-2xl border border-fuchsia-200 bg-gradient-to-r from-fuchsia-50 to-violet-50 p-3 transition-colors hover:border-fuchsia-300 dark:border-fuchsia-900 dark:from-fuchsia-950/40 dark:to-violet-950/40"
-            data-testid="home-to-chat"
-          >
-            <img
-              src="https://assets.aipictors.com/pictorchanicon.webp"
-              alt=""
-              width={44}
-              height={44}
-              loading="lazy"
-              className="size-11 shrink-0 rounded-full border-2 border-white bg-white object-cover shadow-sm"
-            />
-            <span className="min-w-0 flex-1">
-              <span className="flex items-center gap-1.5 font-semibold text-sm">
-                {tl`対話で作る`}
-                <span className="rounded-full bg-fuchsia-500 px-1.5 py-0.5 text-[10px] text-white">
-                  {tl`おすすめ`}
-                </span>
-              </span>
-              <span className="block text-muted-foreground text-xs">
-                {tl`イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます`}
-              </span>
-            </span>
-            <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
-          </Link>
-        )}
         <h1 className="text-center font-bold text-xl tracking-tight sm:text-2xl">
           {tl`思い浮かべた絵を、文章にするだけ`}
         </h1>
@@ -383,6 +354,38 @@ export function GenerationHomeView(props: Props) {
             </div>
           </div>
         </div>
+        {chatEnabled && (
+          // 言葉にしにくい人向けに、書きかけの文章のまま「対話で作る」へ（上の切り替えにも同じ入口がある）
+          <Link
+            to={
+              prompt.trim() === ""
+                ? "/generation/chat"
+                : `/generation/chat?text=${encodeURIComponent(prompt.trim().slice(0, 500))}`
+            }
+            className="mt-3 flex items-center gap-3 rounded-2xl border border-fuchsia-200 bg-gradient-to-r from-fuchsia-50 to-violet-50 px-3 py-2.5 transition-colors hover:border-fuchsia-300 dark:border-fuchsia-900 dark:from-fuchsia-950/40 dark:to-violet-950/40"
+            data-testid="home-to-chat"
+          >
+            <img
+              src="https://assets.aipictors.com/pictorchanicon.webp"
+              alt=""
+              width={36}
+              height={36}
+              loading="lazy"
+              className="size-9 shrink-0 rounded-full border-2 border-white bg-white object-cover shadow-sm"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-sm">
+                {tl`うまく言葉にできないときは、AIと相談して作る`}
+              </span>
+              <span className="block text-muted-foreground text-xs">
+                {prompt.trim() === ""
+                  ? tl`作りたいイメージを話すと、AIがモデルや設定を選んで作ります`
+                  : tl`いま書いた文章から相談を始めます`}
+              </span>
+            </span>
+            <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+          </Link>
+        )}
         <p className="mt-2 text-center text-muted-foreground text-xs">
           {tl`ログインすると毎日10枚まで無料・インストール不要`}
         </p>
