@@ -1,7 +1,10 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { toast } from "sonner"
-import { getDownloadProxyUrl } from "~/routes/($lang).generation._index/utils/get-download-proxy-url"
+import {
+  getDownloadFetchUrls,
+  getDownloadProxyUrl,
+} from "~/routes/($lang).generation._index/utils/get-download-proxy-url"
 import { addPngParameters } from "~/routes/($lang).generation._index/utils/png-generation-parameters"
 import { fetchPublic } from "~/utils/fetch-public"
 
@@ -202,6 +205,31 @@ async function convertImageBlobToPngBlob(blob: Blob): Promise<Blob> {
   }
 }
 
+/**
+ * 前の URL から順に画像を取る（通信エラー・エラーの応答なら次の URL）。どれもだめなら最後のエラーを投げる
+ */
+export async function fetchImageBlob(
+  urls: string[],
+  fetcher: (url: string) => Promise<Response> = fetchPublic,
+): Promise<Blob> {
+  let lastError: unknown = new Error("画像の URL がありません")
+  for (const url of urls) {
+    try {
+      const response = await fetcher(url)
+      if (!response.ok) {
+        lastError = new Error(
+          `画像を取得できませんでした（${response.status}）`,
+        )
+        continue
+      }
+      return await response.blob()
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw lastError
+}
+
 export const downloadImageFile = async (
   _fileName: string,
   imageUrl: string,
@@ -244,8 +272,7 @@ export const downloadImageFile = async (
         }
       }
 
-      const response = await fetchPublic(downloadUrl)
-      const blob = await response.blob()
+      const blob = await fetchImageBlob(getDownloadFetchUrls(imageUrl, options))
 
       const mime = (blob.type || "").toLowerCase().trim()
 

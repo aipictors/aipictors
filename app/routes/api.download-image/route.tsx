@@ -118,7 +118,3 @@ export async function loader({ request }: LoaderFunctionArgs) {
     headers,
   })
 }
-
-export default function Route() {
-  return null
-}
