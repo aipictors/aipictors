@@ -31853,6 +31853,10 @@ msgstr "팔로우와 북마크로 나중에 다시 볼 수 있어요"
 msgid "公開できませんでした"
 msgstr "공개할 수 없었습니다."
 
+#: app/lib/generation-sampler.ts
+msgid "高速"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "月額"
 msgstr "월액"
@@ -41395,6 +41399,10 @@ msgstr "필터"
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "いつでも設定画面から変えられます。"
 msgstr "설정에서 언제든지 바꿀 수 있어요."
+
+#: app/lib/generation-sampler.ts
+msgid "12回で速く描きます。細かい描き込みは少し控えめになります"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています"

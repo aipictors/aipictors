@@ -186,6 +186,17 @@ export const GENERATION_SETTINGS_PRESETS: GenerationSettingsPreset[] = [
     scheduler: null,
   },
   {
+    // ふつうのモデルを少ない回数で。Illustrious 系で 28 回と見比べてほぼ同じ絵（線・色が少しあっさり）。
+    // 1 枚の GPU 時間は 20 回の約 6 割・28 回の約 4 割（顔の修正も同じ割合で短くなる）
+    id: "fast",
+    label: msg`高速`,
+    description: msg`12回で速く描きます。細かい描き込みは少し控えめになります`,
+    scale: 6,
+    steps: 12,
+    sampler: DEFAULT_GENERATION_SAMPLER,
+    scheduler: null,
+  },
+  {
     id: "turbo",
     label: msg`turbo・lightning 用`,
     description: msg`少ない回数で描く専用モデル（名前に turbo・lightning・DMD などが付くもの）向け`,

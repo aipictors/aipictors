@@ -31853,6 +31853,10 @@ msgstr "बाद में लौटने के लिए फ़ॉलो औ
 msgid "公開できませんでした"
 msgstr "पब्लिश नहीं किया जा सका"
 
+#: app/lib/generation-sampler.ts
+msgid "高速"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "月額"
 msgstr "मासिक"
@@ -41395,6 +41399,10 @@ msgstr "फ़िल्टर"
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "いつでも設定画面から変えられます。"
 msgstr "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।"
+
+#: app/lib/generation-sampler.ts
+msgid "12回で速く描きます。細かい描き込みは少し控えめになります"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "すでに解約手続きは完了しています"
