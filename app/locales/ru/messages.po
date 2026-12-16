@@ -1791,7 +1791,6 @@ msgid "カード登録なしで、今日だけライトプランを無料で試�
 msgstr "Попробуйте тариф Lite сегодня бесплатно — без привязки карты."
 
 #. placeholder {0}: index + 1
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "Изображение {0}"
@@ -6887,8 +6886,8 @@ msgstr "Работы категорий R-18 и R-18G могут публико�
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚目を拡大して確認"
-msgstr "Увеличить {0}-е изображение"
+#~ msgid "{0}枚目を拡大して確認"
+#~ msgstr "Увеличить {0}-е изображение"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」のポーズ（{resultCount} 件）"
@@ -17078,7 +17077,6 @@ msgstr "Переулок"
 msgid "コインで"
 msgstr "За монеты"
 
-#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -17622,8 +17620,8 @@ msgid "プロンプトをコピーしてローカルマシンで生成するこ�
 msgstr "Вы также можете скопировать промпт и сгенерировать локально."
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "画像を押すと拡大して細かい所まで確認できます"
-msgstr "Нажмите на изображение, чтобы увеличить и рассмотреть детали"
+#~ msgid "画像を押すと拡大して細かい所まで確認できます"
+#~ msgstr "Нажмите на изображение, чтобы увеличить и рассмотреть детали"
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "このイベントはまだ開始されていません。\n"
@@ -19765,8 +19763,8 @@ msgstr "Бесконечная прокрутка"
 
 #. placeholder {0}: previews.length
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
-msgstr "На {0} изобр. автоматически наложена цензура. Автоматическое распознавание может ошибаться. Если цензура наложена не там, где нужно, или отсутствует, нажмите «Исправить» и скорректируйте область с помощью кнопки-карандаша на каждом изображении."
+#~ msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
+#~ msgstr "На {0} изобр. автоматически наложена цензура. Автоматическое распознавание может ошибаться. Если цензура наложена не там, где нужно, или отсутствует, нажмите «Исправить» и скорректируйте область с помощью кнопки-карандаша на каждом изображении."
 
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
@@ -24837,7 +24835,6 @@ msgstr "Иллюстрации Pictor-chan можно использовать �
 msgid "プロンプトを日本語で入力することができるようになります"
 msgstr "Вы сможете вводить промпты на японском языке"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "修正する"
 msgstr "Исправить"
@@ -27597,7 +27594,6 @@ msgid "2.5D・セミリアルのAIイラスト"
 msgstr "2.5D и полуреалистичные ИИ-иллюстрации"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "Первые работы новых авторов. Поддержите их лайком!"
@@ -28003,7 +27999,6 @@ msgid "この枠の購入を確認しています。しばらくしても使え�
 msgstr "Подтверждаем покупку этого слота. Если он не появится через некоторое время, пожалуйста, свяжитесь с нами."
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "Первые работы новых авторов"
@@ -28180,7 +28175,6 @@ msgstr "Отменить бронирование смены тарифа и п�
 msgid "更新中"
 msgstr "Обновление"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "このまま投稿する"
 msgstr "Опубликовать как есть"
@@ -50324,8 +50318,8 @@ msgid "虹に染まる九本の尾と狐耳、めぐる狐火"
 msgstr "Радужные девять хвостов и лисьи ушки, с кружащимися лисьими огнями"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "自動でかけたモザイクを確認してください"
-msgstr "Пожалуйста, проверьте автоматическую мозаику"
+#~ msgid "自動でかけたモザイクを確認してください"
+#~ msgstr "Пожалуйста, проверьте автоматическую мозаику"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "マイページの項目"
@@ -50611,9 +50605,9 @@ msgid "指定色を透過"
 msgstr "Сделать указанный цвет прозрачным"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgctxt "Zoom"
-msgid "拡大"
-msgstr "Увеличить"
+#~ msgctxt "Zoom"
+#~ msgid "拡大"
+#~ msgstr "Увеличить"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

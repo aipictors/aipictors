@@ -1791,7 +1791,6 @@ msgid "カード登録なしで、今日だけライトプランを無料で試�
 msgstr "बिना कार्ड रजिस्टर किए, आज के लिए Lite प्लान मुफ़्त में आज़माएं।"
 
 #. placeholder {0}: index + 1
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "इमेज {0}"
@@ -6887,8 +6886,8 @@ msgstr "केवल 18 वर्ष और उससे अधिक आयु 
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚目を拡大して確認"
-msgstr "इमेज {0} को बड़ा करके देखें"
+#~ msgid "{0}枚目を拡大して確認"
+#~ msgstr "इमेज {0} को बड़ा करके देखें"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」のポーズ（{resultCount} 件）"
@@ -17078,7 +17077,6 @@ msgstr "गली"
 msgid "コインで"
 msgstr "कॉइन के साथ"
 
-#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -17622,8 +17620,8 @@ msgid "プロンプトをコピーしてローカルマシンで生成するこ�
 msgstr "आप प्रॉम्प्ट कॉपी करके लोकल मशीन पर भी जनरेट कर सकते हैं।"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "画像を押すと拡大して細かい所まで確認できます"
-msgstr "ज़ूम करके विवरण देखने के लिए इमेज पर टैप करें"
+#~ msgid "画像を押すと拡大して細かい所まで確認できます"
+#~ msgstr "ज़ूम करके विवरण देखने के लिए इमेज पर टैप करें"
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "このイベントはまだ開始されていません。\n"
@@ -19765,8 +19763,8 @@ msgstr "इनफ़िनिट स्क्रॉल"
 
 #. placeholder {0}: previews.length
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
-msgstr "{0} इमेज पर अपने-आप मोज़ेक लगाया गया। अपने-आप होने वाली पहचान गलत हो सकती है। अगर यह गैर-ज़रूरी जगहों को ढकता है या कुछ जगहें छूट जाती हैं, तो \"ठीक करें\" चुनें और पेंसिल बटन से हर इमेज को एडजस्ट करें।"
+#~ msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
+#~ msgstr "{0} इमेज पर अपने-आप मोज़ेक लगाया गया। अपने-आप होने वाली पहचान गलत हो सकती है। अगर यह गैर-ज़रूरी जगहों को ढकता है या कुछ जगहें छूट जाती हैं, तो \"ठीक करें\" चुनें और पेंसिल बटन से हर इमेज को एडजस्ट करें।"
 
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
@@ -24837,7 +24835,6 @@ msgstr "आप लाइसेंस के अंदर फ़ैन आर्�
 msgid "プロンプトを日本語で入力することができるようになります"
 msgstr "आप टेक्स्ट में प्रॉम्प्ट दर्ज कर सकेंगे"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "修正する"
 msgstr "ठीक करें"
@@ -27597,7 +27594,6 @@ msgid "2.5D・セミリアルのAIイラスト"
 msgstr "2.5D और सेमी-रियल AI आर्ट"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "नए क्रिएटर्स की पहली पोस्ट। लाइक करके उनका हौसला बढ़ाएँ"
@@ -28003,7 +27999,6 @@ msgid "この枠の購入を確認しています。しばらくしても使え�
 msgstr "इस स्लॉट की आपकी खरीदारी की पुष्टि की जा रही है। यदि कुछ समय बाद भी यह उपलब्ध नहीं होता है, तो कृपया हमसे संपर्क करें।"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "नए क्रिएटर्स की पहली कृतियाँ"
@@ -28180,7 +28175,6 @@ msgstr "क्या आप प्लान बदलने का रिज़�
 msgid "更新中"
 msgstr "अपडेट हो रहा है"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "このまま投稿する"
 msgstr "जैसा है वैसा पोस्ट करें"
@@ -50324,8 +50318,8 @@ msgid "虹に染まる九本の尾と狐耳、めぐる狐火"
 msgstr "इंद्रधनुषी रंग की नौ पूंछें और लोमड़ी के कान, साथ में घूमती हुई फ़ॉक्सफ़ायर"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "自動でかけたモザイクを確認してください"
-msgstr "कृपया अपने-आप लगा मोज़ेक जाँचें"
+#~ msgid "自動でかけたモザイクを確認してください"
+#~ msgstr "कृपया अपने-आप लगा मोज़ेक जाँचें"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "マイページの項目"
@@ -50611,9 +50605,9 @@ msgid "指定色を透過"
 msgstr "बताए गए रंग को पारदर्शी बनाएँ"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgctxt "Zoom"
-msgid "拡大"
-msgstr "ज़ूम"
+#~ msgctxt "Zoom"
+#~ msgid "拡大"
+#~ msgstr "ज़ूम"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

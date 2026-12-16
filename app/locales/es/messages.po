@@ -1791,7 +1791,6 @@ msgid "カード登録なしで、今日だけライトプランを無料で試�
 msgstr "Prueba el plan Lite gratis por hoy, sin necesidad de tarjeta."
 
 #. placeholder {0}: index + 1
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "Imagen {0}"
@@ -6887,8 +6886,8 @@ msgstr "Solo los usuarios mayores de 18 años pueden publicar obras R-18 y R-18G
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚目を拡大して確認"
-msgstr "Ampliar la imagen {0}"
+#~ msgid "{0}枚目を拡大して確認"
+#~ msgstr "Ampliar la imagen {0}"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」のポーズ（{resultCount} 件）"
@@ -17078,7 +17077,6 @@ msgstr "Callejón"
 msgid "コインで"
 msgstr "Con monedas"
 
-#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -17622,8 +17620,8 @@ msgid "プロンプトをコピーしてローカルマシンで生成するこ�
 msgstr "También puedes copiar el prompt y generar de forma local."
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "画像を押すと拡大して細かい所まで確認できます"
-msgstr "Toca una imagen para ampliarla y revisar los detalles"
+#~ msgid "画像を押すと拡大して細かい所まで確認できます"
+#~ msgstr "Toca una imagen para ampliarla y revisar los detalles"
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "このイベントはまだ開始されていません。\n"
@@ -19765,8 +19763,8 @@ msgstr "Desplazamiento infinito"
 
 #. placeholder {0}: previews.length
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
-msgstr "Se aplicó un mosaico automático a {0} imagen(es). La detección automática puede equivocarse. Si cubre zonas que no lo necesitan o le faltan zonas, elige “Corregir” y ajusta cada imagen con el botón del lápiz."
+#~ msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
+#~ msgstr "Se aplicó un mosaico automático a {0} imagen(es). La detección automática puede equivocarse. Si cubre zonas que no lo necesitan o le faltan zonas, elige “Corregir” y ajusta cada imagen con el botón del lápiz."
 
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
@@ -24837,7 +24835,6 @@ msgstr "Puedes usar las ilustraciones de Pictor-chan en obras derivadas dentro d
 msgid "プロンプトを日本語で入力することができるようになります"
 msgstr "Podrás introducir el prompt en japonés"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "修正する"
 msgstr "Corregir"
@@ -27597,7 +27594,6 @@ msgid "2.5D・セミリアルのAIイラスト"
 msgstr "Arte IA 2.5D y semirrealista"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "Primeras publicaciones de creadores nuevos. Anímalos con un me gusta"
@@ -28003,7 +27999,6 @@ msgid "この枠の購入を確認しています。しばらくしても使え�
 msgstr "Verificando tu compra para este espacio. Si no está disponible después de un tiempo, por favor contáctanos."
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "Primeras obras de creadores nuevos"
@@ -28180,7 +28175,6 @@ msgstr "¿Quieres cancelar la reserva de cambio de plan y continuar con {current
 msgid "更新中"
 msgstr "Actualizando"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "このまま投稿する"
 msgstr "Publicar así"
@@ -50324,8 +50318,8 @@ msgid "虹に染まる九本の尾と狐耳、めぐる狐火"
 msgstr "Nueve colas y orejas de zorro con colores del arcoíris, y fuego fatuo de zorro alrededor"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "自動でかけたモザイクを確認してください"
-msgstr "Revisa el mosaico automático"
+#~ msgid "自動でかけたモザイクを確認してください"
+#~ msgstr "Revisa el mosaico automático"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "マイページの項目"
@@ -50611,9 +50605,9 @@ msgid "指定色を透過"
 msgstr "Hacer transparente el color especificado"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgctxt "Zoom"
-msgid "拡大"
-msgstr "Ampliar"
+#~ msgctxt "Zoom"
+#~ msgid "拡大"
+#~ msgstr "Ampliar"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

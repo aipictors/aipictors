@@ -1791,7 +1791,6 @@ msgid "カード登録なしで、今日だけライトプランを無料で試�
 msgstr "无需绑定银行卡，仅限今日免费试用Lite方案。"
 
 #. placeholder {0}: index + 1
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "第 {0} 张"
@@ -6887,8 +6886,8 @@ msgstr "R-18 及 R-18G 作品仅限 18 岁以上用户发布。"
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚目を拡大して確認"
-msgstr "放大第 {0} 张图片"
+#~ msgid "{0}枚目を拡大して確認"
+#~ msgstr "放大第 {0} 张图片"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」のポーズ（{resultCount} 件）"
@@ -17078,7 +17077,6 @@ msgstr "小巷"
 msgid "コインで"
 msgstr "使用金币"
 
-#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -17622,8 +17620,8 @@ msgid "プロンプトをコピーしてローカルマシンで生成するこ�
 msgstr "也可以复制提示词在本地生成"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "画像を押すと拡大して細かい所まで確認できます"
-msgstr "点击图片即可放大查看细节"
+#~ msgid "画像を押すと拡大して細かい所まで確認できます"
+#~ msgstr "点击图片即可放大查看细节"
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "このイベントはまだ開始されていません。\n"
@@ -19765,8 +19763,8 @@ msgstr "无限滚动"
 
 #. placeholder {0}: previews.length
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
-msgstr "已为 {0} 张图片自动添加马赛克。自动检测可能出错。如果遮挡了不需要的区域或遗漏了某些区域，请选择“修改”，并用铅笔按钮调整每张图片。"
+#~ msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
+#~ msgstr "已为 {0} 张图片自动添加马赛克。自动检测可能出错。如果遮挡了不需要的区域或遗漏了某些区域，请选择“修改”，并用铅笔按钮调整每张图片。"
 
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
@@ -24838,7 +24836,6 @@ msgstr "在授权范围内，可以在同人创作中使用 Pictor-chan。"
 msgid "プロンプトを日本語で入力することができるようになります"
 msgstr "将可以使用日语输入提示词"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "修正する"
 msgstr "修改"
@@ -27598,7 +27595,6 @@ msgid "2.5D・セミリアルのAIイラスト"
 msgstr "2.5D 与半写实 AI 插画"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "新创作者的首次发布。点个赞为他们加油吧"
@@ -28004,7 +28000,6 @@ msgid "この枠の購入を確認しています。しばらくしても使え�
 msgstr "正在确认该槽位的购买信息。如果一段时间后仍无法使用，请联系我们。"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "新创作者的首个作品"
@@ -28181,7 +28176,6 @@ msgstr "确定要取消方案变更预约并继续使用 {currentPassName} 吗�
 msgid "更新中"
 msgstr "更新中"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "このまま投稿する"
 msgstr "直接发布"
@@ -50325,8 +50319,8 @@ msgid "虹に染まる九本の尾と狐耳、めぐる狐火"
 msgstr "彩虹色的九尾与狐耳，以及环绕的狐火"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "自動でかけたモザイクを確認してください"
-msgstr "请检查自动添加的马赛克"
+#~ msgid "自動でかけたモザイクを確認してください"
+#~ msgstr "请检查自动添加的马赛克"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "マイページの項目"
@@ -50612,9 +50606,9 @@ msgid "指定色を透過"
 msgstr "指定颜色透明化"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgctxt "Zoom"
-msgid "拡大"
-msgstr "放大"
+#~ msgctxt "Zoom"
+#~ msgid "拡大"
+#~ msgstr "放大"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

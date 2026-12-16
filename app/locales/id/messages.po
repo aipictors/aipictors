@@ -1791,7 +1791,6 @@ msgid "カード登録なしで、今日だけライトプランを無料で試�
 msgstr "Coba paket Lite secara gratis hanya untuk hari ini, tanpa perlu kartu."
 
 #. placeholder {0}: index + 1
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "Gambar {0}"
@@ -6888,8 +6887,8 @@ msgstr "Hanya pengguna berusia 18 tahun ke atas yang dapat memposting karya R-18
 
 #. placeholder {0}: index + 1
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚目を拡大して確認"
-msgstr "Perbesar gambar ke-{0}"
+#~ msgid "{0}枚目を拡大して確認"
+#~ msgstr "Perbesar gambar ke-{0}"
 
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 msgid "「{query}」のポーズ（{resultCount} 件）"
@@ -17079,7 +17078,6 @@ msgstr "Gang"
 msgid "コインで"
 msgstr "Dengan koin"
 
-#: app/routes/($lang)._main.tags._index/components/tag-action-other.tsx
 #: app/routes/($lang).my._index/components/my-collected-works.tsx
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
@@ -17623,8 +17621,8 @@ msgid "プロンプトをコピーしてローカルマシンで生成するこ�
 msgstr "Anda juga dapat menyalin prompt dan membuatnya di mesin lokal."
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "画像を押すと拡大して細かい所まで確認できます"
-msgstr "Tekan gambar untuk memperbesar dan melihat detailnya"
+#~ msgid "画像を押すと拡大して細かい所まで確認できます"
+#~ msgstr "Tekan gambar untuk memperbesar dan melihat detailnya"
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "このイベントはまだ開始されていません。\n"
@@ -19767,8 +19765,8 @@ msgstr "Gulir tak terbatas"
 
 #. placeholder {0}: previews.length
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
-msgstr "Mosaik otomatis diterapkan pada {0} gambar. Deteksi otomatis bisa salah. Jika mosaik menutupi area yang tidak perlu atau ada area yang terlewat, pilih \"Perbaiki\" dan sesuaikan setiap gambar dengan tombol pensil."
+#~ msgid "{0}枚に自動でモザイクをかけました。自動の検出は誤ることがあります。必要のない所にかかっている・足りない所がある場合は、「修正する」から各画像の鉛筆ボタンで範囲を直してください。"
+#~ msgstr "Mosaik otomatis diterapkan pada {0} gambar. Deteksi otomatis bisa salah. Jika mosaik menutupi area yang tidak perlu atau ada area yang terlewat, pilih \"Perbaiki\" dan sesuaikan setiap gambar dengan tombol pensil."
 
 #: app/utils/leave-survey.ts
 msgid "ChatGPT・Gemini などの画像生成"
@@ -24839,7 +24837,6 @@ msgstr "Ilustrasi Pictor-chan dapat digunakan untuk karya turunan sesuai lisensi
 msgid "プロンプトを日本語で入力することができるようになります"
 msgstr "Anda akan dapat memasukkan prompt dalam bahasa Jepang"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "修正する"
 msgstr "Perbaiki"
@@ -27599,7 +27596,6 @@ msgid "2.5D・セミリアルのAIイラスト"
 msgstr "Ilustrasi AI 2.5D dan Semi-Real"
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "はじめて投稿した人の作品です。いいねで応援しよう"
 msgstr "Karya dari mereka yang pertama kali memposting. Ayo dukung dengan suka"
@@ -28005,7 +28001,6 @@ msgid "この枠の購入を確認しています。しばらくしても使え�
 msgstr "Memverifikasi pembelian Anda untuk slot ini. Jika tidak tersedia setelah beberapa saat, silakan hubungi kami."
 
 #: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
-#: app/routes/($lang)._main._index/components/home-new-users-works-section.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規クリエイターの初投稿作品"
 msgstr "Karya pertama kreator baru"
@@ -28182,7 +28177,6 @@ msgstr "Apakah Anda yakin ingin membatalkan reservasi perubahan paket dan tetap 
 msgid "更新中"
 msgstr "Memperbarui"
 
-#: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "このまま投稿する"
 msgstr "Langsung posting"
@@ -50326,8 +50320,8 @@ msgid "虹に染まる九本の尾と狐耳、めぐる狐火"
 msgstr "Sembilan ekor dan telinga rubah berwarna pelangi, dengan api rubah yang mengelilingi"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgid "自動でかけたモザイクを確認してください"
-msgstr "Silakan periksa mosaik otomatis"
+#~ msgid "自動でかけたモザイクを確認してください"
+#~ msgstr "Silakan periksa mosaik otomatis"
 
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "マイページの項目"
@@ -50613,9 +50607,9 @@ msgid "指定色を透過"
 msgstr "Buat warna yang ditentukan transparan"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
-msgctxt "Zoom"
-msgid "拡大"
-msgstr "Perbesar"
+#~ msgctxt "Zoom"
+#~ msgid "拡大"
+#~ msgstr "Perbesar"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"
