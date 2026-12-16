@@ -26320,6 +26320,10 @@ msgstr "Forte"
 msgid "正座"
 msgstr "Seduto sui talloni"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "生成履歴（作った絵の一覧）"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"
 msgstr "Esempio di stile"
@@ -43164,6 +43168,7 @@ msgctxt "Novels"
 msgid "小説"
 msgstr "Romanzi"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx

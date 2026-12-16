@@ -27,6 +27,7 @@ import { GenerationConfigView } from "~/routes/($lang).generation._index/compone
 import { GenerationStylesSection } from "~/routes/($lang).generation._index/components/config-view/generation-styles-section"
 import { GenerationSettingsPanel } from "~/routes/($lang).generation._index/components/generation-view/generation-settings-panel"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
+import { GenerationTaskListView } from "~/routes/($lang).generation._index/components/task-view/generation-task-list-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationRequestCoinCost } from "~/routes/($lang).generation._index/hooks/use-generation-request-coin-cost"
 import { createBase64FromImageURL } from "~/routes/($lang).generation._index/utils/create-base64-from-image-url"
@@ -109,6 +110,11 @@ export function GenerationChatPage() {
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+  // 生成履歴（生成画面と同じ一覧）。対話の画面から作った絵の一覧を見られなかった
+  const [isResultsOpen, setIsResultsOpen] = useState(false)
+  const [historyRating, setHistoryRating] = useState(-1)
+  const [historyProtect, setHistoryProtect] = useState(-1)
+  const [isHistoryEditMode, setIsHistoryEditMode] = useState(false)
   // 画像生成のトップ（/generation/home）で書きかけた文章（?text=）から始める。送るのは本人が押してから
   const [input, setInput] = useState(
     () => searchParams.get("text")?.slice(0, 500) ?? "",
@@ -597,6 +603,10 @@ export function GenerationChatPage() {
         setIsHistoryOpen(false)
       }}
       onMore={() => void chat.loadSessions(chat.nextBefore)}
+      onOpenResults={() => {
+        setIsHistoryOpen(false)
+        setIsResultsOpen(true)
+      }}
       onDelete={chat.deleteSession}
       onRename={chat.renameSession}
     />
@@ -933,6 +943,32 @@ export function GenerationChatPage() {
           </Sheet>
         </>
       )}
+
+      <Sheet open={isResultsOpen} onOpenChange={setIsResultsOpen}>
+        <SheetContent
+          side="right"
+          className="w-full overflow-y-auto sm:max-w-2xl"
+          data-testid="chat-results-panel"
+        >
+          <SheetHeader>
+            <SheetTitle>{t`生成履歴`}</SheetTitle>
+          </SheetHeader>
+          {/* 生成画面と同じ履歴（生成中カード・結果・操作）をそのまま使う */}
+          {isResultsOpen && (
+            <div className="mt-4">
+              <GenerationTaskListView
+                rating={historyRating}
+                protect={historyProtect}
+                isEditMode={isHistoryEditMode}
+                setRating={setHistoryRating}
+                setProtect={setHistoryProtect}
+                toggleEditMode={setIsHistoryEditMode}
+                currentUserToken={context.config.currentUserToken ?? ""}
+              />
+            </div>
+          )}
+        </SheetContent>
+      </Sheet>
 
       {/* 生成ボタン（生成画面と同じ処理）は隠しておき、「この内容で生成」で押す。
           コイン不足・プレミアムコインの確認・プランの案内・利用規約のダイアログはここから出る */}

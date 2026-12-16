@@ -26318,6 +26318,10 @@ msgstr "Stark"
 msgid "正座"
 msgstr "Sitzend auf den Fersen"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "生成履歴（作った絵の一覧）"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 msgid "スタイル見本"
 msgstr "Stil-Beispiel"
@@ -43162,6 +43166,7 @@ msgctxt "Novels"
 msgid "小説"
 msgstr "Geschichten"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx

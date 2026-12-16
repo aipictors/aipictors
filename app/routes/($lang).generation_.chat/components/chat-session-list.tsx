@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import {
   Clapperboard,
+  ImagesIcon,
   Loader2Icon,
   MessageSquareIcon,
   MoreHorizontalIcon,
@@ -32,6 +33,8 @@ type Props = {
   onNew: () => void
   onOpen: (id: string) => void
   onMore: () => void
+  /** 生成履歴（作った絵の一覧）を開く */
+  onOpenResults: () => void
   onDelete: (id: string) => Promise<boolean>
   onRename: (id: string, title: string) => Promise<boolean>
 }
@@ -63,9 +66,10 @@ export function ChatSessionList(props: Props) {
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 p-3">
+      {/* 横から出るシートでは右上に×が重なるので、そのぶん右を空ける（PC の左の列は×がないので空けない） */}
       <Button
         onClick={props.onNew}
-        className="w-full gap-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white hover:opacity-90"
+        className="w-full gap-1.5 rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white hover:opacity-90 [[role=dialog]_&]:w-[calc(100%-2.5rem)]"
         data-testid="chat-new-session"
       >
         <PlusIcon className="size-4" />
@@ -137,7 +141,7 @@ export function ChatSessionList(props: Props) {
                         <button
                           type="button"
                           aria-label={t`会話のメニュー`}
-                          className="rounded p-1 opacity-60 hover:bg-background hover:opacity-100"
+                          className="rounded p-1.5 opacity-60 hover:bg-background hover:opacity-100"
                         >
                           <MoreHorizontalIcon className="size-4" />
                         </button>
@@ -196,6 +200,15 @@ export function ChatSessionList(props: Props) {
       </div>
 
       <nav className="space-y-0.5 border-t pt-2 text-sm" aria-label={t`ほかの作り方`}>
+        <button
+          type="button"
+          onClick={props.onOpenResults}
+          className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left hover:bg-muted"
+          data-testid="chat-open-results"
+        >
+          <ImagesIcon className="size-4 text-muted-foreground" />
+          {t`生成履歴（作った絵の一覧）`}
+        </button>
         <Link
           to="/generation?mode=advanced"
           className="flex items-center gap-2 rounded-lg px-2 py-2 hover:bg-muted"
