@@ -1121,8 +1121,14 @@ export const onRequest: PagesFunction = async (ctx) => {
           )
         }
 
-        // 最後の試行の場合はエラーを返す
-        if (attempt === maxRetry - 1) {
+        // 最後の試行の場合はエラーを返す。
+        // GET・HEAD 以外は作り直さない（時間切れでも 1 回目の処理は裏で動き続けるので、
+        // 投稿・生成・コインの消費などを 2 回実行してしまう）
+        const method = ctx.request.method
+        if (
+          attempt === maxRetry - 1 ||
+          (method !== "GET" && method !== "HEAD")
+        ) {
           const errorDetails = err instanceof Error ? err.message : String(err)
           console.error(
             `All ${maxRetry} attempts failed. Final error:`,
