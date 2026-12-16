@@ -2441,7 +2441,7 @@ msgstr "Покупайте рамки для аватара или крутит�
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "Не удалось отменить (возможно, процесс уже завершен)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14597,7 +14597,7 @@ msgstr "Ночной неоновый город"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "Генерация продолжится, даже если вы закроете этот экран."
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21577,7 +21577,7 @@ msgstr "Детали вознаграждений авторов от подде
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Вы можете обратиться за помощью без входа в аккаунт. Если войдете, мы сможем дать ответы с учетом статуса вашего аккаунта."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22147,7 +22147,7 @@ msgstr "Комментарий не может быть пустым."
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "Проверьте формат адреса электронной почты"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26621,7 +26621,7 @@ msgstr "Использовать"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "Мы сообщим вам, когда генерация будет завершена."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28301,7 +28301,7 @@ msgstr "Титульная страница"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Если вы войдете в аккаунт, мы сможем ответить с учетом вашего тарифа и баланса монет."
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28610,7 +28610,7 @@ msgstr "Недавно обновленные"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "На вопросы ответит ИИ. Вопросы, которые ИИ не может решить (например, возврат средств или проверка ошибок), будут переданы администрации, и мы ответим вам в этом чате."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30804,7 +30804,7 @@ msgstr "Нет доступных стикеров"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "Сообщим, когда все будет готово"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31826,7 +31826,7 @@ msgstr "Модель, созданная кем-то другим"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "Обычно это занимает около 30 секунд"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35074,7 +35074,7 @@ msgstr "Пожалуйста, укажите автора в описании р
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "Уведомить по завершении"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39565,7 +39565,7 @@ msgstr "Schedule type (способ уменьшения шума)"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "Генерация отменена"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43093,7 +43093,7 @@ msgstr "По состоянию на {asOfText}"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "Ответ придет на эту страницу (в этом браузере). Если укажете адрес электронной почты, мы продублируем ответ на почту"
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44214,7 +44214,7 @@ msgstr "Исправить изображение (50 монет)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "Получать ответы по электронной почте (необязательно)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46862,7 +46862,7 @@ msgstr "Задача отменена"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "Высокая загрузка ({elapsed}с прошло)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49353,7 +49353,7 @@ msgstr "Поддержано на этой неделе"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "Генерация {percent}% · осталось около {remaining}с"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

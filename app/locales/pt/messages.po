@@ -2441,7 +2441,7 @@ msgstr "Compre molduras de avatar ou jogue o gacha de molduras"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "Não foi possível cancelar (pode já ter sido finalizado)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14597,7 +14597,7 @@ msgstr "Cidade de Néon"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "A geração continuará mesmo que você feche esta tela."
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21577,7 +21577,7 @@ msgstr "Detalhes de recompensas para criadores por apoios e pagamentos bancário
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Você pode tirar dúvidas sem estar logado. Se estiver logado, podemos dar respostas baseadas no status da sua conta."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22148,7 +22148,7 @@ msgstr "O comentário não pode estar vazio."
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "Por favor, verifique o formato do endereço de e-mail"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26622,7 +26622,7 @@ msgstr "Usar"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "Notificaremos você quando a geração for concluída."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28302,7 +28302,7 @@ msgstr "Folha de rosto"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Se você estiver logado, podemos dar respostas baseadas no seu plano e saldo de moedas."
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28611,7 +28611,7 @@ msgstr "Atualizados recentemente"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "Uma IA responderá suas dúvidas. Para questões que a IA não possa resolver, como reembolsos ou investigação de erros, nossa equipe operacional verificará e responderá neste chat."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30805,7 +30805,7 @@ msgstr "Nenhuma figurinha utilizável"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "Notificaremos quando terminar"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31827,7 +31827,7 @@ msgstr "Um modelo feito por outra pessoa"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "Geralmente demora cerca de 30 segundos"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35075,7 +35075,7 @@ msgstr "Por favor, dê crédito ao autor na descrição da obra ao usar isto"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "Notificar quando terminar"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39566,7 +39566,7 @@ msgstr "Tipo de schedule"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "Geração cancelada"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43094,7 +43094,7 @@ msgstr "Até {asOfText}"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "A resposta chegará a esta página (neste navegador). Se você inserir um endereço de e-mail, também enviaremos uma notificação por e-mail."
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44215,7 +44215,7 @@ msgstr "Modificar imagem (custa 50 moedas)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "Receber respostas também por e-mail (opcional)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46863,7 +46863,7 @@ msgstr "Tarefa cancelada"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "Servidor congestionado ({elapsed}s decorridos)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49354,7 +49354,7 @@ msgstr "Apoiou nesta semana"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "Gerando {percent}%・restam cerca de {remaining}s"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

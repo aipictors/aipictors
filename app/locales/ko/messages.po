@@ -2441,7 +2441,7 @@ msgstr "아이콘 프레임을 사거나 한정 프레임 가챠를 돌리거나
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "취소할 수 없었습니다(이미 완료되었을 수 있습니다)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14597,7 +14597,7 @@ msgstr "밤의 네온 거리"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "이 화면을 닫아도 생성은 계속됩니다."
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21577,7 +21577,7 @@ msgstr "응원으로 받은 보상 내역 및 은행 계좌 입금"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "로그인하지 않아도 상담할 수 있습니다. 로그인하시면 계정 상황을 고려하여 답변해 드릴 수 있습니다."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22147,7 +22147,7 @@ msgstr "빈 댓글은 작성할 수 없습니다."
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "이메일 주소 형식을 확인해 주세요."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26621,7 +26621,7 @@ msgstr "사용"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "생성이 끝나면 알림으로 알려드립니다."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28301,7 +28301,7 @@ msgstr "표지"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "로그인하시면 플랜 및 코인 상황을 고려하여 답변해 드릴 수 있습니다."
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28610,7 +28610,7 @@ msgstr "최근 업데이트순"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "AI가 답변해 드립니다. 환불이나 오류 조사 등 AI로 해결할 수 없는 문제는 운영진이 확인한 후 이 채팅으로 답변해 드립니다."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30804,7 +30804,7 @@ msgstr "사용 가능한 스티커가 없어요"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "완료되면 알림으로 알려드립니다."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31826,7 +31826,7 @@ msgstr "다른 사람이 만든 모델"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "보통 30초 정도 걸립니다."
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35074,7 +35074,7 @@ msgstr "사용 시 작품 설명 등에 저자 이름을 기재해 주세요"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "완료 시 알림"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39565,7 +39565,7 @@ msgstr "Schedule type(노이즈를 줄이는 방식)"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "생성을 취소했습니다."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43093,7 +43093,7 @@ msgstr "{asOfText} 기준"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "답변은 이 페이지(현재 브라우저)로 도착합니다. 이메일 주소를 입력하시면 이메일로도 안내해 드립니다."
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44214,7 +44214,7 @@ msgstr "이미지 수정(50코인 소비)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "답변을 이메일로도 받기 (선택 사항)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46862,7 +46862,7 @@ msgstr "작업을 취소했어요"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "혼잡합니다({elapsed}초 경과)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49353,7 +49353,7 @@ msgstr "이번 주 응원한"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "생성 중 {percent}%・남은 시간 약 {remaining}초"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

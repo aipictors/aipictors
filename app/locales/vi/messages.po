@@ -2441,7 +2441,7 @@ msgstr "Mua khung ảnh đại diện hoặc quay gacha khung giới hạn"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "Không thể hủy (có thể quá trình đã hoàn tất)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14598,7 +14598,7 @@ msgstr "Phố neon về đêm"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "Quá trình tạo ảnh vẫn tiếp tục ngay cả khi bạn đóng màn hình này."
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21579,7 +21579,7 @@ msgstr "Chi tiết phần thưởng nhận được từ ủng hộ và chuyển
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Bạn có thể gửi yêu cầu hỗ trợ mà không cần đăng nhập. Khi đăng nhập, chúng tôi có thể đưa ra câu trả lời dựa trên trạng thái tài khoản của bạn."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22149,7 +22149,7 @@ msgstr "Bình luận không được để trống."
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "Vui lòng kiểm tra lại định dạng địa chỉ email"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26623,7 +26623,7 @@ msgstr "Sử dụng"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "Chúng tôi sẽ gửi thông báo khi quá trình tạo hoàn tất."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28303,7 +28303,7 @@ msgstr "Trang tiêu đề"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Khi đăng nhập, chúng tôi có thể đưa ra câu trả lời dựa trên gói và số xu của bạn."
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28612,7 +28612,7 @@ msgstr "Cập nhật gần đây"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "AI sẽ giải đáp thắc mắc của bạn. Đối với các vấn đề như hoàn tiền hoặc điều tra lỗi không thể giải quyết bằng AI, đội ngũ vận hành sẽ kiểm tra và phản hồi lại trong cuộc trò chuyện này."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30806,7 +30806,7 @@ msgstr "Không có sticker nào khả dụng"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "Chúng tôi sẽ thông báo cho bạn khi hoàn tất"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31828,7 +31828,7 @@ msgstr "Mô hình do người khác làm"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "Thông thường mất khoảng 30 giây"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35076,7 +35076,7 @@ msgstr "Vui lòng ghi nguồn tác giả trong mô tả tác phẩm khi sử d�
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "Thông báo khi hoàn tất"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39567,7 +39567,7 @@ msgstr "Schedule type (cách giảm nhiễu)"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "Đã hủy quá trình tạo ảnh"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43095,7 +43095,7 @@ msgstr "Tính đến {asOfText}"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "Phản hồi sẽ được gửi đến trang này (trình duyệt này). Nếu bạn nhập địa chỉ email, chúng tôi cũng sẽ thông báo cho bạn qua email."
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44216,7 +44216,7 @@ msgstr "Sửa hình ảnh (tốn 50 xu)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "Nhận phản hồi qua email (tùy chọn)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46864,7 +46864,7 @@ msgstr "Đã hủy tác vụ"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "Đang quá tải ({elapsed} giây đã trôi qua)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49355,7 +49355,7 @@ msgstr "Đã ủng hộ tuần này"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "Đang tạo {percent}%・còn lại khoảng {remaining} giây"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

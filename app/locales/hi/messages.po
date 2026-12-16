@@ -2441,7 +2441,7 @@ msgstr "अवतार फ़्रेम खरीदें या फ़्�
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "रद्द नहीं किया जा सका (शायद यह पहले ही पूरा हो चुका है)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14597,7 +14597,7 @@ msgstr "नियॉन सिटी"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "यदि आप इस स्क्रीन को बंद भी कर देते हैं, तो भी जनरेशन जारी रहेगा।"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21577,7 +21577,7 @@ msgstr "सपोर्ट से मिले आपके क्रिएट�
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "आप लॉग इन किए बिना सलाह ले सकते हैं। लॉग इन करने पर, हम आपके अकाउंट की स्थिति के आधार पर उत्तर दे सकते हैं।"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22147,7 +22147,7 @@ msgstr "कमेंट खाली नहीं हो सकता।"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "कृपया ईमेल एड्रेस का फ़ॉर्मेट चेक करें"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26621,7 +26621,7 @@ msgstr "उपयोग करें"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "जनरेशन पूरा होने पर हम आपको सूचना भेज देंगे।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28301,7 +28301,7 @@ msgstr "शीर्षक पेज"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "लॉग इन करने पर, हम आपके प्लान और कॉइन की स्थिति के आधार पर उत्तर दे सकते हैं"
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28610,7 +28610,7 @@ msgstr "हाल ही में अपडेट किया"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "AI आपके सवालों का जवाब देगा। रिफ़ंड या बग जाँच जैसे मुद्दों के लिए, जिन्हें AI हल नहीं कर सकता, हमारी ऑपरेशन टीम इसकी जाँच करेगी और इस चैट में जवाब देगी।"
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30804,7 +30804,7 @@ msgstr "कोई उपयोग करने योग्य स्टिक�
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "पूरा होने पर हम आपको सूचना भेज देंगे"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31826,7 +31826,7 @@ msgstr "किसी और के द्वारा बनाया गया 
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "इसमें आमतौर पर लगभग 30 सेकंड लगते हैं"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35074,7 +35074,7 @@ msgstr "इसका उपयोग करते समय कृपया क�
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "पूरा होने पर सूचित करें"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39565,7 +39565,7 @@ msgstr "शेड्यूल का प्रकार (नॉइज़ कम 
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "जनरेशन रद्द कर दिया गया"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43093,7 +43093,7 @@ msgstr "{asOfText} के अनुसार"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "जवाब इसी पेज (इस ब्राउज़र) पर मिलेगा। यदि आप ईमेल एड्रेस दर्ज करते हैं, तो हम आपको ईमेल के माध्यम से भी सूचित करेंगे।"
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44214,7 +44214,7 @@ msgstr "इमेज मोडिफ़ाई करें (50 कॉइन ख�
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "जवाब ईमेल पर भी प्राप्त करें (वैकल्पिक)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46862,7 +46862,7 @@ msgstr "टास्क कैंसिल कर दिया गया"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "ट्रैफ़िक अधिक है ({elapsed} सेकंड बीत चुके हैं)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49353,7 +49353,7 @@ msgstr "इस हफ़्ते दिया गया सपोर्ट"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "जनरेट हो रहा है {percent}%・लगभग {remaining} सेकंड शेष"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

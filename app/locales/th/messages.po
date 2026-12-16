@@ -2441,7 +2441,7 @@ msgstr "ซื้อกรอบรูปโปรไฟล์ หรือส�
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "ยกเลิกไม่ได้ (อาจจะเสร็จสิ้นแล้ว)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14598,7 +14598,7 @@ msgstr "เมืองนีออนยามค่ำคืน"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "การสร้างจะดำเนินต่อไปแม้คุณจะปิดหน้าจอนี้"
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21579,7 +21579,7 @@ msgstr "รายละเอียดรางวัลที่ได้รั
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "สามารถสอบถามได้โดยไม่ต้องเข้าสู่ระบบ แต่หากเข้าสู่ระบบ จะสามารถให้คำตอบที่เหมาะสมกับสถานะบัญชีของคุณได้"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22150,7 +22150,7 @@ msgstr "ความคิดเห็นว่างเปล่าไม่ไ
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "โปรดตรวจสอบรูปแบบที่อยู่อีเมลของคุณ"
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26624,7 +26624,7 @@ msgstr "ใช้"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "จะแจ้งเตือนให้ทราบเมื่อการสร้างเสร็จสิ้น"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28304,7 +28304,7 @@ msgstr "หน้าชื่อเรื่อง"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "หากเข้าสู่ระบบ จะสามารถให้คำตอบโดยอิงจากสถานะแพ็กเกจและเหรียญของคุณได้"
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28613,7 +28613,7 @@ msgstr "อัปเดตล่าสุด"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "AI จะเป็นผู้ตอบคำถามของคุณ สำหรับกรณีที่ AI แก้ไขไม่ได้ เช่น การขอคืนเงินหรือการตรวจสอบข้อผิดพลาด ทีมงานจะตรวจสอบและตอบกลับทางแชทนี้"
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30807,7 +30807,7 @@ msgstr "ไม่มีสติกเกอร์ที่ใช้งานไ
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "จะแจ้งเตือนเมื่อเสร็จสิ้น"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31829,7 +31829,7 @@ msgstr "โมเดลที่คนอื่นสร้าง"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "ปกติจะใช้เวลาประมาณ 30 วินาที"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35077,7 +35077,7 @@ msgstr "โปรดให้เครดิตผู้สร้างในค
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "แจ้งเตือนเมื่อเสร็จสิ้น"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39568,7 +39568,7 @@ msgstr "Schedule type (วิธีลดสัญญาณรบกวน)"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "ยกเลิกการสร้างแล้ว"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43096,7 +43096,7 @@ msgstr "ณ {asOfText}"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "คำตอบจะส่งมาที่หน้านี้ (เบราว์เซอร์นี้) หากระบุที่อยู่อีเมลไว้ เราจะแจ้งเตือนทางอีเมลด้วย"
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44217,7 +44217,7 @@ msgstr "แก้ไขรูปภาพ (ใช้ 50 เหรียญ)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "รับการตอบกลับทางอีเมลด้วย (ไม่บังคับ)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46865,7 +46865,7 @@ msgstr "ยกเลิกงานแล้ว"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "ระบบหนาแน่น ({elapsed} วินาทีที่ผ่านไป)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49356,7 +49356,7 @@ msgstr "สนับสนุนสัปดาห์นี้"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "กำลังสร้าง {percent}%・เหลือเวลาประมาณ {remaining} วินาที"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx

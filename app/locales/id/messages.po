@@ -2441,7 +2441,7 @@ msgstr "Beli bingkai avatar atau tarik gacha bingkai terbatas"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "キャンセルできませんでした（もう仕上がっているかもしれません）"
-msgstr ""
+msgstr "Gagal membatalkan (mungkin sudah selesai)"
 
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "前のコマ"
@@ -14598,7 +14598,7 @@ msgstr "Kota Neon Malam"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "この画面を閉じても生成は続きます。"
-msgstr ""
+msgstr "Pembuatan akan terus berlanjut meskipun Anda menutup layar ini."
 
 #: app/routes/($lang).events._index/route.tsx
 #: app/routes/($lang).events.user-events._index/route.tsx
@@ -21579,7 +21579,7 @@ msgstr "Detail hadiah kreator dari dukungan, serta penarikan ke rekening bank An
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインしなくても相談できます。ログインするとアカウントの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Anda dapat berkonsultasi tanpa masuk. Jika Anda masuk, kami dapat memberikan jawaban berdasarkan status akun Anda."
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "投稿ルール"
@@ -22149,7 +22149,7 @@ msgstr "Komentar tidak boleh kosong."
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "メールアドレスの形式を確かめてください"
-msgstr ""
+msgstr "Harap periksa format alamat email Anda."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "本屋"
@@ -26623,7 +26623,7 @@ msgstr "Gunakan"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "生成が終わったら通知でお知らせします。"
-msgstr ""
+msgstr "Kami akan memberi tahu Anda melalui notifikasi setelah pembuatan selesai."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 msgid "ControlNetの手法を選ぶ"
@@ -28303,7 +28303,7 @@ msgstr "Halaman judul"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインすると、プランやコインの状況をふまえてお答えできます"
-msgstr ""
+msgstr "Jika Anda masuk, kami dapat menjawab berdasarkan status paket dan koin Anda."
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 #: app/routes/($lang).generation._index/components/task-view/mobile-pull-to-refresh.tsx
@@ -28612,7 +28612,7 @@ msgstr "Terakhir diperbarui"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "AI がお答えします。返金や不具合の調査など AI で解決できないものは、運営が調べてこのチャットでお返事します。"
-msgstr ""
+msgstr "AI akan menjawab pertanyaan Anda. Untuk masalah seperti pengembalian dana atau investigasi bug yang tidak dapat diselesaikan oleh AI, tim operasional kami akan memeriksanya dan membalas di obrolan ini."
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -30806,7 +30806,7 @@ msgstr "Tidak ada stiker yang dapat digunakan"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知でお知らせします"
-msgstr ""
+msgstr "Kami akan memberi tahu Anda setelah selesai"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "このほか、みんながアップロードした LoRA・チェックポイントも使えます。"
@@ -31828,7 +31828,7 @@ msgstr "Model buatan orang lain"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "ふつうは30秒ほどでできます"
-msgstr ""
+msgstr "Biasanya selesai dalam waktu sekitar 30 detik"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括ダウンロードできます。"
@@ -35076,7 +35076,7 @@ msgstr "Cantumkan nama penulis dalam deskripsi karya saat menggunakan ini"
 
 #: app/components/generation/generation-continue-notice.tsx
 msgid "終わったら通知する"
-msgstr ""
+msgstr "Beri tahu saya saat selesai"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
@@ -39567,7 +39567,7 @@ msgstr "Jenis jadwal (cara mengurangi noise)"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成をキャンセルしました"
-msgstr ""
+msgstr "Pembuatan telah dibatalkan"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment.tsx
 msgid "(設定)"
@@ -43095,7 +43095,7 @@ msgstr "Per {asOfText}"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "お返事はこのページ（このブラウザ）に届きます。メールアドレスを入れると、メールでもお知らせします"
-msgstr ""
+msgstr "Balasan akan dikirim ke halaman ini (browser ini). Jika Anda memasukkan alamat email, kami juga akan memberi tahu Anda melalui email."
 
 #: app/routes/($lang)._main.new.animation/components/post-animation-form-input.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
@@ -44216,7 +44216,7 @@ msgstr "Perbaiki Gambar (Konsumsi 50 koin)"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "返信をメールでも受け取る（任意）"
-msgstr ""
+msgstr "Terima balasan melalui email (opsional)"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgctxt "Work"
@@ -46864,7 +46864,7 @@ msgstr "Tugas dibatalkan"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "混み合っています（{elapsed}秒経過）"
-msgstr ""
+msgstr "Sedang sibuk ({elapsed} detik berlalu)"
 
 #: app/components/market/market-dashboard-products.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
@@ -49355,7 +49355,7 @@ msgstr "Dukungan minggu ini"
 
 #: app/routes/($lang).generation_.chat/components/chat-generating-tile.tsx
 msgid "生成中 {percent}%・あと約{remaining}秒"
-msgstr ""
+msgstr "Sedang membuat {percent}%・sisa sekitar {remaining} detik"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
