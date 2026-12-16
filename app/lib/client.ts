@@ -74,10 +74,17 @@ const isBatchable = (operation: Parameters<typeof getMainDefinition>[0]) => {
   )
 }
 
+/**
+ * 未ログインでもまとめる問い合わせ。一覧のカードごとに 1 件ずつ出るもの
+ * （/models は作者を 1 ページで 19 回＋その事前確認を別々に送っていた）
+ */
+const ALWAYS_BATCHED_OPERATIONS = new Set(["UserModelAuthor"])
+
 // 未ログインの問い合わせは 1 件ずつの結果をサーバーでキャッシュしているのでまとめない
 const httpLink = split(
   (operation) =>
-    Boolean(operation.getContext().headers?.authorization) &&
+    (Boolean(operation.getContext().headers?.authorization) ||
+      ALWAYS_BATCHED_OPERATIONS.has(operation.operationName)) &&
     isBatchable(operation.query),
   batchHttpLink,
   singleHttpLink,
