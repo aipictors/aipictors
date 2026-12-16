@@ -1,5 +1,29 @@
+import { nullable, object, safeParse, string } from "valibot"
 import { config } from "~/config"
-import { object, string, safeParse, nullable } from "valibot"
+
+const UPLOAD_ATTEMPTS = 3
+
+/**
+ * 通信エラー・429・5xx のときだけ、少し待って送り直す（最大 UPLOAD_ATTEMPTS 回）
+ */
+export const fetchWithRetry = async (
+  send: () => Promise<Response>,
+  wait: (ms: number) => Promise<void> = (ms) =>
+    new Promise((resolve) => setTimeout(resolve, ms)),
+): Promise<Response> => {
+  for (let attempt = 1; ; attempt++) {
+    const isLast = attempt >= UPLOAD_ATTEMPTS
+    try {
+      const response = await send()
+      if (isLast || (response.status !== 429 && response.status < 500)) {
+        return response
+      }
+    } catch (error) {
+      if (isLast) throw error
+    }
+    await wait(500 * 3 ** (attempt - 1))
+  }
+}
 
 /**
  * テキストファイルのアップロード（Markdown対応）
@@ -46,15 +70,19 @@ export const uploadTextFile = async (
     // エンドポイント URL にファイル ID をクエリパラメータとして設定
     const endpoint = `${config.uploader.uploadText}?fileid=${fileId}`
 
-    // PUT リクエストを送信してファイルをアップロード
-    const response = await fetch(endpoint, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": mimeType,
-      },
-      body: blob,
-    })
+    // PUT リクエストを送信してファイルをアップロード。
+    // 同じファイル ID への PUT は何度送っても同じ結果なので、通信が切れた・混み合っていたときは少し待って送り直す
+    // （遠い経路の回線では ERR_HTTP2_PROTOCOL_ERROR などで切れることがあり、更新を何度も押し直す必要があった）
+    const response = await fetchWithRetry(() =>
+      fetch(endpoint, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": mimeType,
+        },
+        body: blob,
+      }),
+    )
 
     if (response.ok) {
       const responseData = await response.json()
