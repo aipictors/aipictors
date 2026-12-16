@@ -756,7 +756,12 @@ const installApiBindings = (env: Record<string, unknown>) => {
       .finally(() => {
         const elapsed = Date.now() - startedAt
         if (elapsed >= SLOW_API_LOG_MS) {
-          console.warn("slow api", { method, url: url.split("?")[0], elapsed })
+          console.warn("slow api", {
+            method,
+            url: url.split("?")[0],
+            elapsed,
+            operation: toGraphqlOperationName(init),
+          })
         }
       })
   }) as typeof fetch
@@ -776,6 +781,22 @@ const isGraphqlQueryPost = (method: string, init?: RequestInit): boolean => {
     )
   } catch {
     return false
+  }
+}
+
+/** 遅かった GraphQL の呼び出しがどの操作かを記録する（どこを速くすればよいか分かるように） */
+const toGraphqlOperationName = (init?: RequestInit): string | undefined => {
+  if (typeof init?.body !== "string") return undefined
+  try {
+    const parsed = JSON.parse(init.body) as unknown
+    const first = Array.isArray(parsed) ? parsed[0] : parsed
+    const name = (first as { operationName?: unknown } | null)?.operationName
+    if (typeof name === "string") return name
+    const query = (first as { query?: unknown } | null)?.query
+    if (typeof query !== "string") return undefined
+    return /\b(query|mutation)\s+(\w+)/.exec(query)?.slice(1).join(" ")
+  } catch {
+    return undefined
   }
 }
 
