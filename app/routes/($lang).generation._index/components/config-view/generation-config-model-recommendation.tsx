@@ -166,7 +166,7 @@ export function GenerationConfigModelRecommendation() {
             type="button"
             onClick={() => setIsPromptOpen((open) => !open)}
             aria-expanded={isPromptOpen}
-            className="flex items-center gap-x-1 text-muted-foreground text-xs hover:text-foreground"
+            className="flex min-h-6 items-center gap-x-1 text-muted-foreground text-xs hover:text-foreground"
           >
             <ChevronDownIcon
               className={`h-3.5 w-3.5 transition-transform ${isPromptOpen ? "rotate-180" : ""}`}

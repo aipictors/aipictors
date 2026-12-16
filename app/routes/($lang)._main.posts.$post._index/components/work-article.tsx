@@ -378,7 +378,7 @@ export function WorkArticle(props: Props) {
           {props.work.dailyTheme && (
             <Link
               to={`/themes/${props.work.dailyTheme.dateText.replace(/-/g, "/")}`}
-              className="w-fit text-sm hover:underline"
+              className="inline-flex min-h-6 w-fit items-center gap-1 text-sm hover:underline"
             >
               <span className="text-muted-foreground">{tl`参加お題`}:</span>{" "}
               <span className="font-medium">

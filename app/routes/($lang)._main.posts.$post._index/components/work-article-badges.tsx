@@ -57,7 +57,8 @@ export function WorkArticleBadges(props: {
     props.work.model === "その他"
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    // 印のリンクは押せる高さを 24px に（印そのものは 20〜22px）
+    <div className="flex flex-wrap items-center gap-2 [&>a]:inline-flex [&>a]:min-h-6 [&>a]:items-center">
       {originalJudgment === "ORIGINAL" && (
         <Link to="/fan-works-policy">
           <Badge

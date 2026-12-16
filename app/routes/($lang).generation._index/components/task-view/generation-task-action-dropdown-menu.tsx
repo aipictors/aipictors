@@ -69,6 +69,7 @@ export function GenerationTaskActionDropdownMenu(props: Props) {
         <Button
           variant={"ghost"}
           size={"icon"}
+          className="shrink-0"
           title={t`表示の設定`}
           aria-label={t`表示の設定`}
         >

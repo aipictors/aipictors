@@ -158,7 +158,7 @@ export function PromotionWorkCard(props: {
     </>
   )
   const learnMoreClassName =
-    "mt-auto flex items-center gap-1 font-medium text-pink-600 text-xs dark:text-pink-400"
+    "mt-auto flex min-h-6 items-center gap-1 font-medium text-pink-600 text-xs dark:text-pink-400"
   return (
     <div
       className={cn(!props.isPlain && PROMOTION_FRAME_CLASS, props.className)}

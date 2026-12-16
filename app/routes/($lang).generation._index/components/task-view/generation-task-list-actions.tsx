@@ -303,7 +303,7 @@ export function GenerationTaskListActions(props: Props) {
             onClick={openFullHistory}
             variant="ghost"
             size="icon"
-            className="hidden md:inline-flex"
+            className="hidden shrink-0 md:inline-flex"
             title={t`履歴一覧の全画面モード切替`}
           >
             {state === "HISTORY_LIST_FULL" ? (
@@ -319,7 +319,7 @@ export function GenerationTaskListActions(props: Props) {
             onClick={handleRefresh}
             variant="ghost"
             size="icon"
-            className="hidden md:inline-flex"
+            className="hidden shrink-0 md:inline-flex"
             disabled={isRefreshDisabled}
             title={t`履歴一覧を更新`}
           >

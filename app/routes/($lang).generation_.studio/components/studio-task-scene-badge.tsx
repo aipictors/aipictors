@@ -44,7 +44,7 @@ export function StudioTaskSceneBadge(props: {
       <PopoverTrigger asChild>
         <button
           type="button"
-          className="absolute top-1 left-1 z-10 flex items-center gap-0.5 rounded bg-fuchsia-600 px-1 py-0.5 font-bold text-[10px] text-white shadow"
+          className="absolute top-1 left-1 z-10 flex min-h-6 items-center gap-0.5 rounded bg-fuchsia-600 px-1.5 py-0.5 font-bold text-[10px] text-white shadow"
           aria-label={t`3Dシーンを確認`}
           data-testid="studio-task-scene-badge"
         >
