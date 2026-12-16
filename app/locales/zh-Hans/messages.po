@@ -316,6 +316,10 @@ msgstr "第 {0} 名"
 msgid "プラン変更を受け付けました。"
 msgstr "已受理方案更改。"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料・生成のときだけコイン"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
 msgstr "任何人都可以提议 31 天后至 3 个月内的主题。提前 30 天截止，并在所有提案中采用获赞数最多的一个（票数相同时由 Pictor-chan 选出）。被采纳后，主题页面将会显示你的名字。"
@@ -33421,6 +33425,10 @@ msgstr "1张、金币{0}倍"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "3D で動かす"
 msgstr "以 3D 查看"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "今日は対話で作るが混み合っています。明日また話しかけてください（設定して作る画面はいつも通り使えます）"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedNowAmountJpy}円を決済しました。次回以降は月額{renewalAmountJpy}円です。"

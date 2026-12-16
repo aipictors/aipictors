@@ -47,7 +47,7 @@ export function ChatAssistantAvatar(props: Props) {
           <span className="size-1 animate-bounce rounded-full bg-violet-500" />
         </span>
       )}
-      <style>{`@keyframes chat-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}@keyframes chat-hop{0%{transform:translateY(0)}40%{transform:translateY(-4px)}100%{transform:translateY(0)}}`}</style>
+      <style>{"@keyframes chat-sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}@keyframes chat-hop{0%{transform:translateY(0)}40%{transform:translateY(-4px)}100%{transform:translateY(0)}}"}</style>
     </span>
   )
 }

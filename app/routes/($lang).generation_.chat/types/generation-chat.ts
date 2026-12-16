@@ -83,6 +83,7 @@ export type GenerationChatSessionDetail = {
 export type GenerationChatErrorCode =
   | "login"
   | "limit"
+  | "site_limit"
   | "too_fast"
   | "disabled"
   | "too_long"

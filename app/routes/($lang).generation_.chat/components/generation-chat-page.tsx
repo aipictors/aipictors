@@ -439,6 +439,8 @@ export function GenerationChatPage() {
         return t`ログインすると話しかけられます`
       case "limit":
         return t`今日の会話の回数の上限です。明日また話しかけてください（設定して作る画面はいつも通り使えます）`
+      case "site_limit":
+        return t`今日は対話で作るが混み合っています。明日また話しかけてください（設定して作る画面はいつも通り使えます）`
       case "too_fast":
         return t`少し待ってから送ってください`
       case "disabled":
