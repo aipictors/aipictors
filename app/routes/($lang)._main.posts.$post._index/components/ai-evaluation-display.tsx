@@ -1,5 +1,5 @@
-import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import {
   ChevronDown,
@@ -15,11 +15,6 @@ import {
 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
-import { AutoTranslationToggle } from "~/components/auto-translated-text"
-import { Button } from "~/components/ui/button"
-import { useAutoTranslation } from "~/hooks/use-auto-translation"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { cn } from "~/lib/utils"
 import { AiEvaluationHistorySheet } from "~/components/ai-evaluation/ai-evaluation-history-sheet"
 import {
   AI_EVALUATOR_AVATARS,
@@ -27,6 +22,11 @@ import {
   isAiEvaluatorPersonality,
   toScoreBand,
 } from "~/components/ai-evaluation/ai-evaluation-personas"
+import { AutoTranslationToggle } from "~/components/auto-translated-text"
+import { Button } from "~/components/ui/button"
+import { useAutoTranslation } from "~/hooks/use-auto-translation"
+import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import { cn } from "~/lib/utils"
 import { AiEvaluationRadarChart } from "~/routes/($lang)._main.posts.$post._index/components/ai-evaluation-radar-chart"
 
 type BotEvaluation = {
@@ -168,7 +168,7 @@ function AiEvaluationRetryButton(props: {
       ) : (
         <RotateCcw className="mr-1.5 size-4" />
       )}
-      {t({ message: `やり直す`, context: "Retry" })}
+      {t({ message: "やり直す", context: "Retry" })}
     </Button>
   )
 }

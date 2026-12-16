@@ -275,7 +275,7 @@ function AiEvaluationHistoryList(props: {
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
       {items.length > 0 && average !== null && (
-        <div className="sticky top-0 z-10 -mx-4 flex items-center gap-3 border-b bg-background/95 px-4 py-2 text-xs backdrop-blur">
+        <div className="-mx-4 sticky top-0 z-10 flex items-center gap-3 border-b bg-background/95 px-4 py-2 text-xs backdrop-blur">
           <SparklesIcon className="size-3.5 shrink-0 text-amber-500" />
           <span className="text-muted-foreground">
             {t`直近 ${items.length} 件の平均`}{" "}
@@ -297,11 +297,8 @@ function AiEvaluationHistoryList(props: {
       )}
 
       {loading && items.length === 0 && (
-        <div
-          role="status"
-          aria-label={t`読み込み中`}
-          className="mt-4 space-y-3"
-        >
+        <div aria-busy="true" className="mt-4 space-y-3">
+          <span className="sr-only">{t`読み込み中`}</span>
           {[0, 1, 2, 3].map((index) => (
             <div key={index} className="flex animate-pulse gap-3">
               <div className="size-20 shrink-0 rounded-xl bg-muted" />
