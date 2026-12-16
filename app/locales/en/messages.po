@@ -413,6 +413,10 @@ msgstr "Other"
 msgid "モーションを読み込めませんでした。時間をおいて開き直してください"
 msgstr "Couldn't load motions. Please wait a moment and open it again."
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "対話"
+msgstr "Chat"
+
 #. placeholder {0}: data.q
 #. placeholder {1}: data.totalCount
 #: app/routes/($lang)._main.releases._index/route.tsx
@@ -1135,6 +1139,7 @@ msgstr "Current status"
 msgid "{scheduledChangeDateText} から{scheduledPassName}に切り替わります"
 msgstr "It will switch to {scheduledPassName} on {scheduledChangeDateText}."
 
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
@@ -1233,6 +1238,10 @@ msgstr "Post with a reward"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "ポジティブ（描きたいもの）"
 msgstr "Positive (what to draw)"
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "ほかの作り方"
+msgstr "Other ways to create"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 msgid "片脚を上げて寝る"
@@ -1654,6 +1663,10 @@ msgstr "Image"
 msgid "ぴくたーちゃんラン"
 msgstr "Pictor-chan Run"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "今日の会話の回数の上限です。明日また話しかけてください（設定して作る画面はいつも通り使えます）"
+msgstr "You've reached today's chat limit. Please come back tomorrow (the settings-based generator works as usual)."
+
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 msgid "見に行く・参加する"
 msgstr "View & join"
@@ -1874,6 +1887,10 @@ msgstr "WASD or arrows to walk, Space to jump, Enter at a sign, 1-8 to greet"
 msgid "ウィークリー"
 msgstr "Weekly"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "元の画像が見つかりません。もう一度添付してから送ってください。"
+msgstr "The source image was not found. Please attach it again and send."
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "動画を選択"
@@ -2053,6 +2070,7 @@ msgstr "Swaying aurora around a night-colored ring"
 #: app/components/app/app-mobile-tab-bar.tsx
 #: app/components/genre-works/genre-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-header.tsx
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation._index/components/generation-task-post-confirm-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 #: app/routes/($lang).generation._index/components/in-progress-image-generation-task-result.tsx
@@ -3469,6 +3487,10 @@ msgctxt "meta"
 msgid "プラン一覧（有料リクエスト）"
 msgstr "Request Plans"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "会話が見つかりません"
+msgstr "Conversation not found"
+
 #: app/components/coin-help-content.tsx
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
@@ -3697,6 +3719,10 @@ msgstr "Search the guide"
 msgid "解約を取り消しました。{planName}プランを引き続きご利用いただけます。"
 msgstr "Cancellation undone. Your {planName} plan continues."
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "線画に色を塗る"
+msgstr "Color line art"
+
 #: app/routes/($lang)._main.rankings._index/components/rookie-ranking.tsx
 msgid "ルーキーランキング"
 msgstr "Rookie Rankings"
@@ -3848,6 +3874,10 @@ msgstr "Select"
 msgctxt "server-error"
 msgid "AI応答の生成に失敗しました"
 msgstr "Failed to generate AI response"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "このラフをきれいに仕上げて"
+msgstr "Please finish this rough sketch neatly"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -4565,6 +4595,7 @@ msgctxt "meta"
 msgid "生成機能の利用規約"
 msgstr "Generation Terms of Use"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "いまは生成できません。少し待ってからお試しください。"
@@ -5117,6 +5148,10 @@ msgstr "This history item can't be selected"
 msgid "このユーザーには操作できません"
 msgstr "You cannot interact with this user"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "それより前"
+msgstr "Earlier"
+
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "保護できる生成画像 {favoriteHistories}枚（ほかのプランは56枚）"
 #~ msgstr "Protectable generated images: {favoriteHistories} (other plans: 56)"
@@ -5227,6 +5262,10 @@ msgstr "{liteDailyCoins}–{premiumDailyCoins} free coins every day for support 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインできない・アカウントが別になった"
 msgstr "I can't log in / I ended up with a different account"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "ログインして話しかける"
+msgstr "Log in to chat"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "FANZA の販売作品"
@@ -6094,6 +6133,10 @@ msgstr "Follows only the rough outlines"
 msgid "表示の切り替え"
 msgstr "Change view"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "桜並木の下を歩く制服の男の子"
+msgstr "A boy in a school uniform walking under cherry blossom trees"
+
 #: app/components/model-library/model-library-items.tsx
 msgid "{coins}コイン"
 msgstr "{coins} coins"
@@ -6759,6 +6802,7 @@ msgstr "Black bob hair"
 
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "なし"
@@ -7974,6 +8018,10 @@ msgstr "Prices are per month. Paying yearly saves 2 months. Cancel anytime."
 msgid "スタンプ「{0}」を送信"
 msgstr "Send sticker \"{0}\""
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この絵の"
+msgstr "In this picture, "
+
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-report-dialog.tsx
 #: app/routes/($lang).events.$event._index/components/user-event-report-dialog.tsx
 msgid "通報の理由を選択してください"
@@ -8030,6 +8078,10 @@ msgstr "Search by title, tags, description"
 msgctxt "prompt-keyword"
 msgid "猫"
 msgstr "Cat"
+
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
+msgid "生成に失敗しました"
+msgstr "Generation failed"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "そのまま作品として投稿"
@@ -9151,6 +9203,10 @@ msgstr "Enter a prompt"
 msgid "通年"
 msgstr "All seasons"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "絵・写真を添付（修正・線画化）"
+msgstr "Attach a picture or photo (edit / turn into line art)"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成の使い方、コインの消費、失敗したとき、履歴の保存期間"
 msgstr "How to generate, coin costs, failures and how long history is kept"
@@ -9372,6 +9428,10 @@ msgstr "Folder to add to not found."
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 系のモデル向け"
 msgstr "For turbo / lightning models"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "文が長すぎます"
+msgstr "The message is too long"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを削除しました"
@@ -10751,6 +10811,10 @@ msgstr "Please check your connection and try again."
 msgid "下書きに戻す"
 msgstr "Move to draft"
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "プロンプトを見る"
+msgstr "Show prompt"
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "This week"
 msgid "今週"
@@ -10810,6 +10874,10 @@ msgstr "Create your profile on Aipictors"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "Aipictors（AIピクターズ）は、AIで作ったイラスト・写真・動画・小説を投稿・閲覧できる日本のAI画像投稿サイトです。2022年11月に公開され、70万件以上の作品が投稿され、登録ユーザーは20万人以上です。"
 msgstr "Aipictors is a Japanese AI art posting site where you can post and view AI-generated illustrations, photos, videos, and stories. Launched in November 2022, it features over 700,000 posted works and more than 200,000 registered users."
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "ラフ（仕上げます）"
+msgstr "Rough sketch (will be finished)"
 
 #: app/config.ts
 msgctxt "meta"
@@ -11326,6 +11394,7 @@ msgid "作品を選択解除"
 msgstr "Deselect work"
 
 #: app/components/pictor-run/pictor-run-chat.tsx
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "送る"
 msgstr "Send"
@@ -11503,6 +11572,10 @@ msgstr "This account is a verified Premium plan user"
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
 msgid "ライト1日体験"
 msgstr "Lite day pass"
+
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "この内容には元の画像が要ります。画像を添付するか、生成した絵の「これを元に」を押してから送ってください。"
+msgstr "This needs a source image. Attach an image, or press \"Use this\" on a generated picture before sending."
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "LoRA {loraModels}個まで"
@@ -12088,6 +12161,10 @@ msgstr "Rankings"
 msgctxt "4th anniversary stats"
 msgid "投稿された作品"
 msgstr "Works posted"
+
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
+msgid "これを元に"
+msgstr "Use this"
 
 #: app/components/market/market-work-picker.tsx
 #: app/routes/($lang).my._index/components/works-list-container.tsx
@@ -12763,6 +12840,10 @@ msgstr "Unknown"
 msgid "コイン設定"
 msgstr "Coin settings"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "線画を添付（色を塗る）"
+msgstr "Attach line art (color it)"
+
 #: app/components/style-creators/style-creators-shelf.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "あなたの好みに近い作家"
@@ -12856,6 +12937,10 @@ msgstr "Host your own event"
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "R18 用のヘッダー画像"
 msgstr "R18 header image"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "ベータ"
+msgstr "Beta"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "確認期間中"
@@ -13506,6 +13591,7 @@ msgstr "For FANZA circles, please enter the URL of the circle page on FANZA (dmm
 msgid "例: 座る 腕組み / jump arms up"
 msgstr "e.g. sitting crossed arms / jump arms up"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "生成の準備ができませんでした。もう一度お試しください。"
 msgstr "Generation could not be prepared. Please try again."
@@ -13584,6 +13670,10 @@ msgstr "Past masterpieces"
 #: app/routes/($lang).sellers.$userId/route.tsx
 msgid "商品一覧"
 msgstr "Product list"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "元の絵を元にした修正（画像から生成）はライト以上のプランで使えます"
+msgstr "Editing based on the original picture (image-to-image) is available on the Lite plan or higher"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
@@ -14161,6 +14251,10 @@ msgstr "R18 series"
 msgid "この内容で変更する"
 msgstr "Change plan"
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "この内容で生成"
+msgstr "Generate this"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "Aipictors で生成・投稿・アップロードした画像を動かします。動かしたい動きをプロンプトで指定できます。"
 msgstr "Animate images you generated, posted or uploaded on Aipictors. Describe the motion you want in the prompt."
@@ -14417,6 +14511,12 @@ msgstr "Drawing (2D)"
 #: app/routes/($lang).items/route.tsx
 msgid "キーワード・タグで探す"
 msgstr "Search by keyword or tag"
+
+#. placeholder {0}: coin.imagesPerRequest
+#. placeholder {1}: coin.perImageCoinCost
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "（{0}枚・1枚 {1}）"
+msgstr "({0} images, {1} each)"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -15090,6 +15190,7 @@ msgstr "The model used in the configuration is currently unavailable for generat
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-style-gallery-dialog.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
@@ -15689,6 +15790,10 @@ msgstr "Video generation is currently suspended"
 msgid "年齢制限コンテンツ"
 msgstr "Age-Restricted Content"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "新しい会話"
+msgstr "New chat"
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "この1週間に投稿された作品を、いいねの多い順に並べています（1人1作品）"
 msgstr "Works posted in the last 7 days, by likes (one per creator)"
@@ -15936,6 +16041,10 @@ msgstr "Could not load as safetensors. Please check if the file is corrupted."
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "連携しています…"
 msgstr "Linking…"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "生成した絵（これを元にします）"
+msgstr "Generated picture (used as the source)"
 
 #: app/routes/($lang)._main.generation.nsfw/route.tsx
 msgctxt "meta"
@@ -16388,6 +16497,7 @@ msgid "当サービスについて"
 msgstr "About Aipictors"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 msgid "拡大して見る"
 msgstr "View larger"
 
@@ -16631,6 +16741,10 @@ msgstr "Select file"
 msgid "交換 pt がたまりました！好きな景品（UUR 以外。UR も）と交換できます"
 msgstr "You have enough exchange pt! Exchange them for any prize you like (except UUR; UR included)"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "画像を読み込めませんでした（PNG・JPEG・WebP、20MB まで）"
+msgstr "Couldn't load the image (PNG, JPEG or WebP, up to 20MB)"
+
 #: app/components/user/follow-relation-view.tsx
 msgid "{option}件"
 msgstr "{option}"
@@ -16659,6 +16773,10 @@ msgstr "Generate narrative-style descriptions (Default)"
 #: app/routes/($lang).settings.color/route.tsx
 msgid "グレー"
 msgstr "Gray"
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "モデル・LoRA・細かい設定を自分で選ぶ"
+msgstr "Choose the model, LoRA and detailed settings yourself"
 
 #: app/routes/($lang).generation_.studio/components/studio-recent-results.tsx
 msgid "ログインすると、生成した絵がここに出ます"
@@ -16956,6 +17074,7 @@ msgstr "Download failed"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
@@ -18602,6 +18721,10 @@ msgctxt "prompt-keyword"
 msgid "学校屋上"
 msgstr "School rooftop"
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "今のモデルでは線画・ラフからの生成ができません。SD1.5 か SDXL のモデルを選んでください。"
+msgstr "The current model can't generate from line art or sketches. Please choose an SD1.5 or SDXL model."
+
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "R-18の作品を見られるようにする（18歳以上）"
 msgstr "Enable viewing of R-18 works (18+)"
@@ -18800,6 +18923,7 @@ msgstr "About you"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
@@ -19454,6 +19578,10 @@ msgstr "{0} more premium coins needed (you have {1}). Free coins can't be used"
 msgid "全画像レイヤーに適用"
 msgstr "Apply to all image layers"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "少し待ってから送ってください"
+msgstr "Please wait a moment before sending"
+
 #: app/components/popular-works/popular-works-page.tsx
 msgid "今日のR18人気作品"
 msgstr "Today's popular R18 works"
@@ -19578,6 +19706,11 @@ msgstr "You'll see today's charge before anything changes"
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "金髪ツインテール"
 msgstr "Blonde twin-tails"
+
+#. placeholder {0}: plan.reference.strength
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "画像から生成（変える強さ {0}）"
+msgstr "Image-to-image (change strength {0})"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog.tsx
 msgid "Gemini は1枚の費用が高いので、毎日のフリーコインで作れる枚数に週の枠があります。"
@@ -19789,6 +19922,10 @@ msgstr "Winter snow"
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "生成しない人にも、うれしい特典があります。"
 msgstr "There's plenty here even if you never generate."
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "会話を消しました"
+msgstr "Conversation deleted"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "前後の曲げ"
@@ -20683,6 +20820,7 @@ msgstr "Sunset slope"
 msgid "納期"
 msgstr "Due"
 
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
 msgid "生成中…"
 msgstr "Generating..."
@@ -20871,6 +21009,10 @@ msgstr "AI evaluation can be re-requested up to 3 times per day"
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "ふたり"
 msgstr "Two people"
+
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "使えるモデルが見つかりません。設定からモデルを選んでください。"
+msgstr "No usable model was found. Please choose a model in the settings."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-card.tsx
@@ -21803,6 +21945,10 @@ msgstr "super fast generation"
 msgid "R18 作品検索"
 msgstr "R18 search"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "生成画面へ戻る"
+msgstr "Back to the generator"
+
 #: app/components/images-preview.tsx
 msgid "おわり"
 msgstr "End"
@@ -22280,6 +22426,10 @@ msgctxt "meta"
 msgid "R18 AIフォト一覧"
 msgstr "R18 AI Photos"
 
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
+msgid "生成履歴で確かめる"
+msgstr "Check in generation history"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "18歳以上の方向けのAIイラストのランキングです。毎日の人気作品を、作品とクリエイターの両方で見られます。"
@@ -22391,6 +22541,10 @@ msgstr "For creating assets, stickers, and character sprites"
 #: app/routes/($lang)._main._index/components/home-tag-works-section.tsx
 msgid "今日のお題「{label}」"
 msgstr "Today's theme: {label}"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "AIと話しながら作る"
+msgstr "Create while chatting with AI"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "スタンプ："
@@ -22544,6 +22698,7 @@ msgstr "“3D” here means works posted with the “Real” taste: mainly photo
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).dashboard/route.tsx
 #: app/routes/($lang).favorites/route.tsx
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
 #: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).purchases/route.tsx
@@ -22963,6 +23118,10 @@ msgctxt "prompt-keyword"
 msgid "料理"
 msgstr "Cooking"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "ラフを添付"
+msgstr "Sketch attached"
+
 #: app/routes/($lang)._main.new.settings._index/components/new-user-settings-form.tsx
 msgid "ばっちり！"
 msgstr "Got it!"
@@ -23227,6 +23386,11 @@ msgstr "Original"
 msgid "無料で登録"
 msgstr "Sign up"
 
+#. placeholder {0}: plan.droppedLoras.join(", ")
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "（モデルに合わない・数の上限のため外したもの: {0}）"
+msgstr "(removed because they don't fit the model or exceed the limit: {0})"
+
 #: app/components/model-library/model-library.tsx
 msgid "公式モデルとみんなのモデルをまとめて探せます"
 msgstr "Find official models and community models in one place"
@@ -23448,6 +23612,10 @@ msgstr "Soap bubbles circling a pastel ring"
 msgid "Aipictorsの使い方"
 msgstr "Using Aipictors"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "無題の会話"
+msgstr "Untitled chat"
+
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "次のコマ"
 msgstr "Next frame"
@@ -23610,6 +23778,7 @@ msgstr "View larger"
 msgid "宣伝枠以外（作品の説明やコメントなど）での宣伝は規約違反です"
 msgstr "Promoting outside this slot (in captions, comments, etc.) is against the terms"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 msgid "生成設定"
 msgstr "Settings"
@@ -23786,6 +23955,10 @@ msgstr "Remove characters"
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
 msgid "その他の表示設定"
 msgstr "More options"
+
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "文章から生成"
+msgstr "Generate from text"
 
 #: app/routes/($lang)._main.new.text/route.tsx
 msgid "続きから書く"
@@ -24414,6 +24587,7 @@ msgstr "Drag the layer to move. Rotate at the top right, scale at the bottom rig
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 #: app/routes/($lang).products.$id_.view/route.tsx
@@ -24467,6 +24641,10 @@ msgstr "Other ({sourceBaseModel})"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "振り込まれた〜！みんなありがとう！"
 msgstr "Paid! Thank you, everyone!"
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "まだありません。話しかけると、ここに残ります"
+msgstr "Nothing yet. Your chats will appear here"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "今日はどんなお話を読みましょうか？"
@@ -24949,6 +25127,10 @@ msgstr "Your achievements"
 msgid "衣装とキャラクター"
 msgstr "Costumes and characters"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "ログインすると話しかけられます"
+msgstr "Log in to start chatting"
+
 #: app/routes/($lang).generation_.studio/components/studio-fidelity-chips.tsx
 msgid "忠実"
 msgstr "Faithful"
@@ -24995,6 +25177,7 @@ msgstr "{plan} free trial ({price}/month after the trial)"
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "おすすめ"
 msgstr "Recommended"
 
@@ -25442,6 +25625,7 @@ msgstr "Public (not in new posts)"
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 #: app/routes/($lang)._main.about._index/route.tsx
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
@@ -25754,6 +25938,10 @@ msgstr "Images look rough or blurry"
 msgid "募集リクエスト | Aipictors"
 msgstr "Open requests | Aipictors"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "名前を変える"
+msgstr "Rename"
+
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 msgid "まだ通知はありません"
 msgstr "No notifications yet"
@@ -25816,6 +26004,12 @@ msgstr "Delete cover image"
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "{0}秒まで"
 msgstr "Up to {0} seconds"
+
+#. placeholder {0}: plan.reference.module
+#. placeholder {1}: plan.reference.weight
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "ControlNet（{0}・強さ {1}）"
+msgstr "ControlNet ({0}, strength {1})"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "英語の名前（任意）"
@@ -26689,6 +26883,7 @@ msgstr "New"
 #: app/routes/($lang)._main._index/components/home-notification-lists.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes._index/components/theme-week-strip.tsx
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "今日"
@@ -26861,6 +27056,10 @@ msgstr "Weight 1.0"
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "今日のフリーコインの 1 回（{0} 枚）"
 msgstr "Today's free-coin pull ({0} coins)"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "白髪で赤い目の女の子。夜の街、アニメ風"
+msgstr "A girl with white hair and red eyes. Night city, anime style"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "学習中"
@@ -27331,6 +27530,10 @@ msgstr "Nice"
 msgid "オンにすると、あなたへの推しはフリーコインだけになります（推す画面でプレミアムコインを選べません）。これまでに受け取った分はそのままです。"
 msgstr "When on, others can support you only with free coins (premium coins cannot be chosen). Support you already received stays as is."
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "元の絵を元に修正"
+msgstr "Edit based on the original"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "低画質（軽い）"
 msgstr "Low (faster)"
@@ -27697,6 +27900,10 @@ msgstr "Get {0} free coins."
 msgid "サイバー"
 msgstr "Cyber"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この絵を線画にして"
+msgstr "Turn this picture into line art"
+
 #: app/components/pictor-run/pictor-run-game.client.ts
 msgid "今週の記録を見る"
 msgstr "See this week’s records"
@@ -27790,6 +27997,7 @@ msgstr "Checking images"
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang)._main.premium-coins.policy/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).items/route.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
@@ -28042,6 +28250,10 @@ msgstr "Computer browser"
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "Aipictorsをご利用いただく前に、以下の利用規約をお読みください"
 msgstr "Please read the following terms of service before using Aipictors"
+
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
+msgid "時間がかかっています。"
+msgstr "This is taking a while."
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 msgid "作品はありません"
@@ -29552,6 +29764,7 @@ msgstr "Reason for protection, etc. (visible only to you)"
 
 #: app/components/guides/guide-article-view.tsx
 #: app/components/seo-hubs/seo-hub-view.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
 msgid "ネガティブ"
 msgstr "Negative"
@@ -30021,6 +30234,10 @@ msgstr "{0} premium coins were added. Your balance and history have been refresh
 msgid "人気の場所"
 msgstr "Popular places"
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "もう一度生成"
+msgstr "Generate again"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "今週のピックアップ"
 msgstr "Weekly Pickup"
@@ -30113,6 +30330,7 @@ msgstr "Show with works"
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
@@ -30329,6 +30547,10 @@ msgstr " under “Choose a frame”. Frames stop showing if you cancel."
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "いまは全部リリース済みです！次は何が来るのでしょう？"
 msgstr "Everything is released right now! I wonder what's next?"
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "会話を消す"
+msgstr "Delete chat"
 
 #: app/routes/($lang)._main._index/components/home-ranking-tab-content.tsx
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
@@ -31024,6 +31246,10 @@ msgstr "Can I create R18 (adult) videos?"
 msgid "納品する画像を選んでください"
 msgstr "Please select images to deliver"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "構図から生成（3D）"
+msgstr "Generate from a composition (3D)"
+
 #: app/components/album/public-album-list.tsx
 msgid "お気に入り解除"
 msgstr "Remove favorite"
@@ -31066,6 +31292,10 @@ msgstr "Browse with no ads"
 #: app/routes/($lang).items/route.tsx
 msgid "キーワード"
 msgstr "Keyword"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "元の画像を読み込めませんでした。もう一度お試しください。"
+msgstr "Couldn't load the source image. Please try again."
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "金額"
@@ -31296,6 +31526,10 @@ msgstr "Please enter the theme between 2 and 80 characters."
 msgctxt "server-error"
 msgid "生成メモの削除に失敗しました。"
 msgstr "Failed to delete generation memo."
+
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "バリエーション"
+msgstr "Variation"
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -31879,6 +32113,10 @@ msgstr "Unknown error."
 msgid "使わない月だけ止められますか？"
 msgstr "Can I pause for a month?"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この絵を元に"
+msgstr "Based on this picture, "
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "スタンプの作成に失敗しました。"
@@ -31949,6 +32187,10 @@ msgstr "Being patted"
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "ウェイト"
 msgstr "Weight"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この絵を元にします。どう変えたいか送ってください"
+msgstr "This picture will be the source. Tell me how you want to change it"
 
 #: app/config.ts
 msgctxt "meta"
@@ -33741,6 +33983,10 @@ msgstr "This may be mistaken for child pornography"
 msgid "{maxSizeLabel}以内の画像を貼り付けてください"
 msgstr "Please paste an image under {maxSizeLabel}"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "添付を外す"
+msgstr "Remove attachment"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictorsに投稿されたAI小説の一覧です。AIと一緒に書かれた物語や、AIイラストの挿絵つきの小説を、新着順・人気順で読めます。"
@@ -34297,6 +34543,10 @@ msgstr "Posting and browsing works"
 msgid "かぶりでたまったかけらで景品と交換する"
 msgstr "Exchange shards for a prize"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "線画を添付"
+msgstr "Line art attached"
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "無料の会員登録でログインします。R18の画像生成はログインしている18歳以上の方だけが使えます。"
 msgstr "Sign up for free and log in. NSFW generation is available only to logged-in adults 18+."
@@ -34329,6 +34579,10 @@ msgstr "Post for this theme"
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
 msgid "有効期限"
 msgstr "Expiry"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "対話で作るは、いまお休みしています。設定して作る画面をお使いください"
+msgstr "Create by Chat is currently paused. Please use the settings-based generator"
 
 #: app/routes/($lang)._main.search/components/search-type-tabs.tsx
 msgid "検索する対象"
@@ -34501,6 +34755,10 @@ msgstr "Cylinder"
 msgid "AIウィークリー入賞"
 msgstr "AI Weekly Rank"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "添付した画像"
+msgstr "Attached image"
+
 #. placeholder {0}: Math.round(width * 1000)
 #: app/routes/($lang).generation_.studio/components/studio-toolbar.tsx
 msgid "太さ {0}"
@@ -34637,6 +34895,10 @@ msgstr "For questions and support"
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM / glTF / FBX / Blender の 4 形式"
 msgstr "4 formats: VRM, glTF, FBX and Blender"
+
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
+msgstr "Describe your idea in words and create it together with AI. It can also color your line art"
 
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
@@ -34852,6 +35114,10 @@ msgstr "Inputs and saved draft data were reset"
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "さくら並木"
 msgstr "Cherry Blossom Lane"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
+msgstr "A girl looking back on a beach at sunset, gentle mood"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "文字色"
@@ -36023,6 +36289,10 @@ msgctxt " images"
 msgid "枚"
 msgstr " images"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "こんにちは、ぴくたーちゃんです！どんな絵を作りたいか、ふだんの言葉で教えてください。線画やラフを添付すれば色塗り・仕上げもできます"
+msgstr "Hi, I'm Pictor-chan! Tell me in your own words what kind of picture you want. Attach line art or a sketch and I can color or finish it too"
+
 #: app/routes/($lang).dashboard/route.tsx
 #~ msgid "出品した商品"
 #~ msgstr "My products"
@@ -36247,6 +36517,10 @@ msgstr "Aipictors hosts {worksCount} AI illustrations and images tagged \"{tagLa
 #: app/routes/($lang)._main.plus._index/components/plus-about.tsx
 msgid "{planName}の決済画面へ進みます…"
 msgstr "Taking you to checkout for {planName}…"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+msgstr "Chatting uses no coins. Coins are used only when you confirm a generation"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -36525,6 +36799,10 @@ msgstr "Previous image"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "公式SNS・コミュニティ"
 msgstr "Official social media and community"
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "設定して作る（従来）"
+msgstr "Create with settings (classic)"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -37756,6 +38034,10 @@ msgstr "Remove like"
 msgid "検索する言葉"
 msgstr "Search"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "いまの設定で生成すると"
+msgstr "Generating with the current settings"
+
 #: app/components/home-footer.tsx
 #: app/lib/legal-pages.ts
 msgid "著作権ポリシー"
@@ -38278,6 +38560,10 @@ msgstr "ControlNet"
 msgid "{revisionCount, plural, other {修正{revisionCount}回}}"
 msgstr "{revisionCount, plural, one {{revisionCount} revision} other {{revisionCount} revisions}}"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "読み込んでいます…"
+msgstr "Loading…"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "載せられる画像がありませんでした"
 msgstr "There were no images that could be shown"
@@ -38436,6 +38722,12 @@ msgstr "Owned"
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "無料でも生成できます。プランに加入すると、生成できる枚数と使える機能が増えます。"
 msgstr "Free is enough to get started. Plans give you more images and more tools."
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+#: app/routes/($lang).generation.home/components/generation-home-view.tsx
+msgid "対話で作る"
+msgstr "Create by Chat"
 
 #: app/components/app/app-not-found-page.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
@@ -38795,6 +39087,10 @@ msgstr "Not owned by anyone yet"
 #: app/components/feed-load-error.tsx
 msgid "読み込めませんでした。少し待ってからもう一度お試しください。"
 msgstr "Could not load. Please wait a moment and try again."
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
+msgstr "Delete this chat? (Generated images stay in your generation history)"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -39212,6 +39508,10 @@ msgstr "Generate video"
 msgid "サンプラーに合うものを自動で選びます"
 msgstr "Picks the one that suits the sampler"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "線画（色を塗ります）"
+msgstr "Line art (will be colored)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-scheduler.tsx
 msgid "Schedule type（ノイズの減らし方）"
 msgstr "Schedule type"
@@ -39457,6 +39757,10 @@ msgstr "Browse by AI model"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-model-recommendation.tsx
 msgid "おすすめ設定を使う"
 msgstr "Use recommended settings"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "猫耳のメイドさんが紅茶をいれているところ"
+msgstr "A cat-eared maid pouring tea"
 
 #: app/config.ts
 msgctxt "meta"
@@ -39858,6 +40162,10 @@ msgctxt "Rating"
 msgid "年齢区分"
 msgstr "Rating"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "考え中…"
+msgstr "Thinking…"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "選ぶと 2 人の人物を置いて、姿勢・位置・向きを合わせます（足りなければ人物を足します）"
 msgstr "Select to place two people and align their posture, position, and orientation (a person will be added if necessary)"
@@ -40089,6 +40397,7 @@ msgstr "Yes, in Settings → Account → User ID. Use at least one letter; lette
 msgid "絵柄やこだわりで選んだ、最近アクティブな作家"
 msgstr "Recently active creators selected by style and vision"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "生成ボタンが見つかりません。画面を更新してください。"
@@ -41223,6 +41532,7 @@ msgctxt "server-error"
 msgid "理由を入力してください"
 msgstr "Please enter a reason."
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
@@ -41543,6 +41853,10 @@ msgstr "Lighting & color"
 msgid "受け取り"
 msgstr "Receipt"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この内容では生成できません。設定を確かめてください。"
+msgstr "This can't be generated as is. Please check the settings."
+
 #: app/components/user/follow-relation-view.tsx
 msgctxt "Explore works"
 msgid "作品を見に行く"
@@ -41769,12 +42083,13 @@ msgid "ぴくたーちゃん"
 msgstr "Pictor-chan"
 
 #. placeholder {0}: images.count
+#. placeholder {0}: props.imagesPerRequest
 #. placeholder {0}: row.count
-#. placeholder {0}: spec.dailyImages
 #: app/components/market/market-linked-works.tsx
 #: app/components/market/market-work-viewer.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "{0}枚"
 msgstr "{0}"
@@ -42237,6 +42552,10 @@ msgstr "Your current limit is {0} seconds per video and {1} total seconds per da
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章へ移動"
 msgstr "Jump to section"
+
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "名前を変えられませんでした"
+msgstr "Couldn't rename"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -42823,6 +43142,10 @@ msgstr "Square thumbnails"
 #: app/components/market/market-age-gate.tsx
 msgid "いいえ（全年齢の商品だけ見る）"
 msgstr "No (view only all-ages products)"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この会話はいっぱいです。新しい会話を始めてください"
+msgstr "This chat is full. Please start a new chat"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 msgid "ピンク髪ショート"
@@ -43843,6 +44166,10 @@ msgstr "Work"
 msgid ".safetensors（LoRA・チェックポイント）。ドラッグ＆ドロップもできます"
 msgstr ".safetensors (LoRA / checkpoint). Drag and drop works too"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+msgid "会話のメニュー"
+msgstr "Chat menu"
+
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "操作方法は？"
 msgstr "How do I play?"
@@ -44200,6 +44527,7 @@ msgstr "Storage used this month"
 
 #: app/components/hide-coin-support-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
 #: app/routes/($lang).settings.sticker/components/default-stickers-setting.tsx
@@ -44583,6 +44911,10 @@ msgstr "Request declined"
 msgid "マーケットは、はじまったばかり"
 msgstr "The market has just begun"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "ラフ・落書きを添付（仕上げる）"
+msgstr "Attach a rough sketch or doodle (finish it)"
+
 #: app/routes/($lang)._main._index/components/home-guest-join-card.tsx
 msgid "好きなクリエイターをフォロー"
 msgstr "Follow your favorite creators"
@@ -44927,6 +45259,11 @@ msgctxt "meta"
 msgid "このサイトについて"
 msgstr "About This Site"
 
+#. placeholder {0}: props.remaining
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "今日あと{0}回 · "
+msgstr "{0} left today · "
+
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "ヘッダー画像を変更"
@@ -45010,6 +45347,10 @@ msgstr "Failed to unmute user."
 #: app/components/support-super-chat.tsx
 msgid "プレミアムコイン {0}枚"
 msgstr "{0} premium coins"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "はじめての人におすすめ"
+msgstr "Recommended for beginners"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "Aipictors と過ごす"
@@ -45357,6 +45698,7 @@ msgstr "Aipictors market allows you to buy and sell AI-generated illustrations, 
 
 #: app/components/login-dialog-content.tsx
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "もう一度送る"
 msgstr "Resend"
 
@@ -46240,6 +46582,11 @@ msgstr "View your own review"
 msgid "人気のタグ・押すだけで追加できます"
 msgstr "Popular tags · tap to add"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "会話の履歴"
+msgstr "Chat history"
+
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグについて"
 msgstr "About tags"
@@ -46458,6 +46805,7 @@ msgstr "Task canceled"
 msgid "並べ替え"
 msgstr "Reorder"
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation._index/components/generation-cutout-compare.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "元の画像"
@@ -46817,6 +47165,7 @@ msgstr "Weight"
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 #: app/routes/($lang)._main.settings.completed._index/components/new-settings-completed.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
@@ -47207,6 +47556,10 @@ msgstr "The original model is published on {sourceSite} (author: {sourceCreator}
 msgid "すべての小説"
 msgstr "All novels"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "生成した絵を元に"
+msgstr "Based on a generated picture"
+
 #: app/components/style-creators/style-names.ts
 msgid "レトロ・昭和"
 msgstr "Retro / Showa"
@@ -47380,6 +47733,10 @@ msgstr "Read more"
 msgid "見た目だけを決めます。服・動作・持ち物は②の場面で入ります。空欄ならこのサンプルの女の子です。"
 msgstr "Set appearance only. Clothing, pose, and items will be added in step 2 (Scene). If left blank, the sample girl will be used."
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "この線画に色を塗って"
+msgstr "Please color this line art"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "元の画像が見つかりません"
@@ -47428,6 +47785,10 @@ msgstr "We tried several times, but the AI did not return an evaluation. Some co
 #: app/components/market/market-sell-guide.tsx
 msgid "イラスト集・画像集"
 msgstr "Illustration and image sets"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "考え中"
+msgstr "Thinking"
 
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "全年齢と同じヘッダーを出します"
@@ -47899,6 +48260,7 @@ msgid "大きさ"
 msgstr "Size"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "消せませんでした"
 msgstr "Could not remove it"
 
@@ -47928,6 +48290,10 @@ msgstr "Pick a realistic model"
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "その他成人向けコンテンツ"
 msgstr "Other adult-oriented content"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "うまく返事ができませんでした。もう一度送ってください"
+msgstr "I couldn't reply properly. Please send it again"
 
 #: app/routes/($lang).events.halloween-2024/route.tsx
 msgid "2024年10月19日(土)"
@@ -48026,13 +48392,15 @@ msgstr "Please select an image"
 msgid "タグを外す"
 msgstr "Remove tag"
 
+#. placeholder {0}: coin.requestCoinCost
 #. placeholder {0}: cost.coins
 #. placeholder {0}: freeCoinAmount.toLocaleString()
-#. placeholder {0}: item.cost
 #: app/components/market/market-product-card.tsx
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -48438,8 +48806,13 @@ msgstr "Expand"
 msgid "プレミアムコインで購入"
 msgstr "Pay with Premium Coins"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "作りたい絵や、直したいところを送ってください（例: もっと明るく、背景を夜に）"
+msgstr "Describe the picture you want or what to change (e.g. brighter, make the background night)"
+
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-work-action-dropdown-menu.tsx
 msgid "サイズ"
@@ -48479,6 +48852,11 @@ msgstr "Unauthorized use of automation tools"
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "LoRA の学習は有料プランの方だけ使えます"
 msgstr "LoRA training is available on paid plans only"
+
+#. placeholder {0}: coinSummary.totalBalance
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "残り {0} コイン"
+msgstr "{0} coins left"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "説明欄には条件付きの商用利用の制限（編集していない画像は商用不可など）が書かれていますが、Civitai の設定では生成した画像の販売が認められています。下の「作者が説明欄に書いたルール」を確認してください。"
@@ -48667,6 +49045,10 @@ msgstr "This is this week's featured model. Posts automatically join the \"{even
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "どんな絵柄が作れますか？"
 msgstr "What styles can I make?"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "設定して作る"
+msgstr "Create with settings"
 
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "みんなに公開する"
@@ -50335,6 +50717,11 @@ msgstr "Go to page 1"
 msgid "まとまりから外す"
 msgstr "Remove from group"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "画像を添付"
+msgstr "Attach image"
+
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "管理画面"
 msgstr "Admin"
@@ -51016,6 +51403,10 @@ msgstr "Disallow comments"
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
 msgstr "URL of your original work, profile URL, or user ID"
+
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "ラフから仕上げる"
+msgstr "Finish a sketch"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgctxt "Shown"
@@ -51883,6 +52274,11 @@ msgstr "Likes"
 msgid "予約生成機能"
 msgstr "Scheduled generation"
 
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+#: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
+msgid "線画にする"
+msgstr "Turn into line art"
+
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 #: app/routes/($lang)._main.plus._index/route.tsx
 #: app/routes/($lang).requests._index/route.tsx
@@ -51908,6 +52304,12 @@ msgstr "Scheduled generation"
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "このプロンプトを使う"
 msgstr "Use this prompt"
+
+#. placeholder {0}: props.coins.total
+#. placeholder {1}: props.coins.perImage
+#: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
+msgid "{0}コイン（1枚 {1}）"
+msgstr "{0} coins ({1} each)"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
@@ -52666,6 +53068,10 @@ msgstr "Uploader"
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "画像読み込みに失敗しました"
 msgstr "Failed to load image"
+
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+msgid "ここで変えた設定（モデル・LoRA・枚数・詳細）は、提案の「この内容で生成」に使われます。プロンプトは会話の提案で決まります"
+msgstr "Settings changed here (model, LoRA, number of images, details) are used by \"Generate this\" on a proposal. The prompt comes from the chat proposal"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サンプル"

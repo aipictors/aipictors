@@ -2,15 +2,17 @@ import { useLingui } from "@lingui/react/macro"
 import {
   Clapperboard,
   type LucideIcon,
+  MessagesSquare,
   PenLine,
   PersonStanding,
   Sparkles,
 } from "lucide-react"
+import { useGenerationChatEnabled } from "~/hooks/use-generation-chat-enabled"
 import { useVideoGenerationEnabled } from "~/hooks/use-video-generation-enabled"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 
-type Mode = "text" | "studio" | "video"
+type Mode = "chat" | "text" | "studio" | "video"
 
 type Props = {
   /** いま開いている画面 */
@@ -46,9 +48,22 @@ type Item = {
 export function GenerationModeSwitch(props: Props) {
   const { t } = useLingui()
   const videoEnabled = useVideoGenerationEnabled()
+  // 対話で作る（/generation/chat）は機能フラグが ON のときだけ。止めたら今までの 3 つに戻る
+  const chatEnabled = useGenerationChatEnabled()
   const layout = props.layout ?? "card"
 
   const items: Item[] = [
+    {
+      mode: "chat",
+      to: "/generation/chat",
+      label: t`対話で作る`,
+      shortLabel: t`対話`,
+      caption: t`AIと話しながら作る`,
+      note: t`はじめての人におすすめ`,
+      icon: MessagesSquare,
+      tone: "from-pink-500 to-fuchsia-500",
+      testId: { current: "mode-chat", link: "mode-to-chat" },
+    },
     {
       mode: "text",
       to: "/generation",
@@ -82,7 +97,9 @@ export function GenerationModeSwitch(props: Props) {
     },
   ]
   const visible = items.filter(
-    (item) => item.mode !== "video" || videoEnabled || props.current === "video",
+    (item) =>
+      (item.mode !== "video" || videoEnabled || props.current === "video") &&
+      (item.mode !== "chat" || chatEnabled || props.current === "chat"),
   )
 
   if (layout === "pill") {
@@ -147,7 +164,11 @@ export function GenerationModeSwitch(props: Props) {
       aria-label={t`生成のしかた`}
       className={cn(
         "grid w-full gap-1 rounded-2xl border bg-muted/50 p-1",
-        visible.length === 3 ? "grid-cols-3" : "grid-cols-2",
+        visible.length === 4
+          ? "grid-cols-4"
+          : visible.length === 3
+            ? "grid-cols-3"
+            : "grid-cols-2",
         props.className,
       )}
       data-testid="generation-mode-switch"

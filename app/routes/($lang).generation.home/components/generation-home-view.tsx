@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import { useApolloClient } from "@apollo/client/index"
 import { graphql, type ResultOf } from "gql.tada"
 import {
+  ChevronRightIcon,
   ExternalLinkIcon,
   HeartIcon,
   Loader2Icon,
@@ -21,6 +22,7 @@ import {
   DialogTitle,
 } from "~/components/ui/dialog"
 import { AuthContext } from "~/contexts/auth-context"
+import { useGenerationChatEnabled } from "~/hooks/use-generation-chat-enabled"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { useApplyGenerationEntryPrompt } from "~/routes/($lang).generation._index/hooks/use-generation-auto-submit"
@@ -108,6 +110,7 @@ const isSameFilter = (a: GenerationHomeFilter, b: GenerationHomeFilter) => {
  */
 export function GenerationHomeView(props: Props) {
   const { t: tl, i18n } = useLingui()
+  const chatEnabled = useGenerationChatEnabled()
 
   const authContext = useContext(AuthContext)
 
@@ -285,6 +288,35 @@ export function GenerationHomeView(props: Props) {
         <div className="mb-4">
           <GenerationModeSwitch current="text" />
         </div>
+        {chatEnabled && (
+          // 何を描くか決まっていない人向けに、対話で作るを案内する（機能フラグが OFF なら出さない）
+          <Link
+            to="/generation/chat"
+            className="mb-4 flex items-center gap-3 rounded-2xl border border-fuchsia-200 bg-gradient-to-r from-fuchsia-50 to-violet-50 p-3 transition-colors hover:border-fuchsia-300 dark:border-fuchsia-900 dark:from-fuchsia-950/40 dark:to-violet-950/40"
+            data-testid="home-to-chat"
+          >
+            <img
+              src="https://assets.aipictors.com/pictorchanicon.webp"
+              alt=""
+              width={44}
+              height={44}
+              loading="lazy"
+              className="size-11 shrink-0 rounded-full border-2 border-white bg-white object-cover shadow-sm"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="flex items-center gap-1.5 font-semibold text-sm">
+                {tl`対話で作る`}
+                <span className="rounded-full bg-fuchsia-500 px-1.5 py-0.5 text-[10px] text-white">
+                  {tl`おすすめ`}
+                </span>
+              </span>
+              <span className="block text-muted-foreground text-xs">
+                {tl`イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます`}
+              </span>
+            </span>
+            <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" />
+          </Link>
+        )}
         <h1 className="text-center font-bold text-xl tracking-tight sm:text-2xl">
           {tl`思い浮かべた絵を、文章にするだけ`}
         </h1>

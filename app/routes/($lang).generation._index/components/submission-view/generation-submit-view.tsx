@@ -41,11 +41,11 @@ import { useGenerationFaceFix } from "~/routes/($lang).generation._index/hooks/u
 import { useGenerationNoise } from "~/routes/($lang).generation._index/hooks/use-generation-noise"
 import { useGenerationNoticeConfirm } from "~/routes/($lang).generation._index/hooks/use-generation-notice-confirm"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
+import { useGenerationRequestCoinCost } from "~/routes/($lang).generation._index/hooks/use-generation-request-coin-cost"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { useGenerationTaskMutations } from "~/routes/($lang).generation._index/hooks/use-generation-task-mutations"
 import { useGenerationTransparentBackground } from "~/routes/($lang).generation._index/hooks/use-generation-transparent-background"
 import { useIsEditingTextField } from "~/routes/($lang).generation._index/hooks/use-is-editing-text-field"
-import { useImagesPerRequest } from "~/routes/($lang).generation._index/hooks/use-max-images-per-request"
 import { usePremiumCoinConfirm } from "~/routes/($lang).generation._index/hooks/use-premium-coin-confirm"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 // 追加: 診断ログ
@@ -65,9 +65,6 @@ import {
   savePrefersAdvancedEntry,
 } from "~/routes/($lang).generation._index/utils/generation-simple-entry"
 import {
-  calcBatchGenerationCoinCost,
-  calcGenerationModelCoinCost,
-  isBatchCoinDiscountModel,
   PREMIUM_COIN_GENERATION_DISABLED_SHORTAGE_MESSAGE,
   toGenerationCoinBalance,
 } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
@@ -116,8 +113,6 @@ export function GenerationSubmissionView(props: Props) {
   const [noise] = useGenerationNoise()
 
   const userModelSelection = useUserModelSelection()
-
-  const imagesPerRequestState = useImagesPerRequest()
 
   const queryData = useGenerationQuery()
 
@@ -738,57 +733,13 @@ export function GenerationSubmissionView(props: Props) {
 
   const isExistedPreviousPass = pass?.viewer?.isExistedPreviousPass
 
-  const isLiteOrStandardOrPremium =
-    context.currentPass?.type === "LITE" ||
-    context.currentPass?.type === "STANDARD" ||
-    context.currentPass?.type === "PREMIUM"
-
-  const selectedGenerationType =
-    context.config.i2iImageBase64 &&
-    (isLiteOrStandardOrPremium || context.config.modelType === "GEMINI")
-      ? "IMAGE_TO_IMAGE"
-      : "TEXT_TO_IMAGE"
-
-  const selectedModel = context.imageModels.find((model) => {
-    return model.id === context.config.modelId
-  })
-
-  const selectedModelCoinCost = calcGenerationModelCoinCost({
-    modelKey:
-      selectedModel?.name ?? selectedModel?.id ?? context.config.modelId ?? "",
-    modelType: context.config.modelType,
-    generationType: selectedGenerationType,
-    upscaleSize: context.config.upscaleSize,
-    sizeType: context.config.sizeType,
-    userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel ?? null,
-    steps: context.config.steps,
-  })
-
-  /**
-   * 1 回の生成で作る枚数（上限はサーバーと同じ決まり。利用者が 1〜上限で選べる）
-   */
-  const imagesPerRequest = imagesPerRequestState.count
-
-  // 割引なしの額（生成ボタンに取り消し線で並べる）
-  const regularCoinCost =
-    selectedModelCoinCost *
-    imagesPerRequest *
-    Math.max(1, context.config.generationCount)
-
-  // 2 枚目以降は 2 割引（サーバーと同じ）。生成回数ぶん繰り返す
-  const requestCoinCost =
-    calcBatchGenerationCoinCost({
-      perImageCoinCost: selectedModelCoinCost,
-      imagesPerRequest,
-      isDiscount: isBatchCoinDiscountModel({
-        modelKey:
-          selectedModel?.name ??
-          selectedModel?.id ??
-          context.config.modelId ??
-          "",
-        modelType: context.config.modelType,
-      }),
-    }) * Math.max(1, context.config.generationCount)
+  // コインの計算は「対話で作る」の確認と同じ（use-generation-request-coin-cost）
+  const {
+    perImageCoinCost: selectedModelCoinCost,
+    imagesPerRequest,
+    regularCoinCost,
+    requestCoinCost,
+  } = useGenerationRequestCoinCost()
 
   const isCoinSummaryLoading = authContext.isLoggedIn && coinSummary === null
   const ownedCoinCount =
