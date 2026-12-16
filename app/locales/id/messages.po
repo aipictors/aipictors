@@ -2399,7 +2399,7 @@ msgstr "Memotong {count} orang atau objek yang dipilih dan menjadikannya PNG den
 #: app/components/ui/dialog.tsx
 msgctxt "Close dialog"
 msgid "閉じる"
-msgstr ""
+msgstr "Tutup"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
@@ -20942,7 +20942,7 @@ msgstr "Rambut hitam"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
-msgstr ""
+msgstr "Stiker ini ada di Stiker Saya. Anda dapat menggunakannya dari menu stiker di komentar."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -24084,7 +24084,7 @@ msgstr "Terima kasih telah menggunakan Aipictors. Saat ini layanan tidak tersedi
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに追加すると、コメントで使えます。"
-msgstr ""
+msgstr "Tambahkan ke Stiker Saya agar dapat digunakan di komentar."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25971,7 +25971,7 @@ msgstr "Komisi terbuka | Aipictors"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "スタンプのページを見る"
-msgstr ""
+msgstr "Lihat halaman stiker"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28390,7 +28390,7 @@ msgstr "Jadwal transfer"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告の理由"
-msgstr ""
+msgstr "Alasan pelaporan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -29768,7 +29768,7 @@ msgstr "Komunitas"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "追加できませんでした。しばらくしてから再度お試しください。"
-msgstr ""
+msgstr "Gagal menambahkan stiker. Silakan coba lagi nanti."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -40819,7 +40819,7 @@ msgstr "atau seret dan lepas di sini"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
-msgstr ""
+msgstr "Laporan hanya akan diterima oleh pihak pengelola dan tidak akan diberitahukan kepada pengguna terkait. Komentar yang dilaporkan akan disembunyikan dari layar Anda."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"

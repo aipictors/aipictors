@@ -2399,7 +2399,7 @@ msgstr "선택한 {count}장의 인물이나 사물만 잘라내어 배경이 �
 #: app/components/ui/dialog.tsx
 msgctxt "Close dialog"
 msgid "閉じる"
-msgstr ""
+msgstr "닫기"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
@@ -20940,7 +20940,7 @@ msgstr "검은 머리"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
-msgstr ""
+msgstr "‘마이 스티커’에 추가되었습니다. 댓글의 스티커 버튼에서 사용할 수 있습니다."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -24082,7 +24082,7 @@ msgstr "항상 이용해 주셔서 감사합니다. 현재 시스템 점검 중�
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに追加すると、コメントで使えます。"
-msgstr ""
+msgstr "‘마이 스티커’에 추가하면 댓글에서 사용할 수 있습니다."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25969,7 +25969,7 @@ msgstr "모집 의뢰 | Aipictors"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "スタンプのページを見る"
-msgstr ""
+msgstr "스티커 페이지 보기"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28388,7 +28388,7 @@ msgstr "입금 예정"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告の理由"
-msgstr ""
+msgstr "신고 사유"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -29766,7 +29766,7 @@ msgstr "커뮤니티"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "追加できませんでした。しばらくしてから再度お試しください。"
-msgstr ""
+msgstr "추가할 수 없었습니다. 잠시 후 다시 시도해 주세요."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -40817,7 +40817,7 @@ msgstr "또는 여기에 드래그 앤 드롭"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
-msgstr ""
+msgstr "신고 내용은 운영진에게만 전달되며, 상대방에게는 알리지 않습니다. 신고한 댓글은 내 화면에서 숨겨집니다."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"

@@ -2399,7 +2399,7 @@ msgstr "Klipp ut de {count} valda personerna eller objekten och skapa en PNG med
 #: app/components/ui/dialog.tsx
 msgctxt "Close dialog"
 msgid "閉じる"
-msgstr ""
+msgstr "Stäng"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
@@ -20942,7 +20942,7 @@ msgstr "Svart hår"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
-msgstr ""
+msgstr "Detta klistermärke finns i Mina klistermärken. Du kan använda det via knappen för klistermärken i kommentarer."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -24084,7 +24084,7 @@ msgstr "Tack för att du använder Aipictors. Tjänsten är för närvarande oti
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに追加すると、コメントで使えます。"
-msgstr ""
+msgstr "Lägg till i Mina klistermärken för att använda det i kommentarer."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25971,7 +25971,7 @@ msgstr "Öppna beställningar | Aipictors"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "スタンプのページを見る"
-msgstr ""
+msgstr "Visa sida för klistermärken"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28390,7 +28390,7 @@ msgstr "Planerad"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告の理由"
-msgstr ""
+msgstr "Anledning till anmälan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -29768,7 +29768,7 @@ msgstr "Community"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "追加できませんでした。しばらくしてから再度お試しください。"
-msgstr ""
+msgstr "Det gick inte att lägga till. Försök igen senare."
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -40819,7 +40819,7 @@ msgstr "eller dra och släpp här"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
-msgstr ""
+msgstr "Anmälan går endast till Aipictors-teamet och användaren meddelas inte. Den anmälda kommentaren döljs på din skärm."
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"

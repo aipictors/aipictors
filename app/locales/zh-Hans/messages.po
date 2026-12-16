@@ -2399,7 +2399,7 @@ msgstr "提取选中的{count}个人或物体，将其制作为背景透明的 P
 #: app/components/ui/dialog.tsx
 msgctxt "Close dialog"
 msgid "閉じる"
-msgstr ""
+msgstr "关闭"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
@@ -20940,7 +20940,7 @@ msgstr "黑发"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
-msgstr ""
+msgstr "已加入“我的贴纸”。你可以在评论的贴纸选项中使用它。"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -24083,7 +24083,7 @@ msgstr "感谢你使用 Aipictors。目前正在进行系统维护，暂时无�
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに追加すると、コメントで使えます。"
-msgstr ""
+msgstr "加入“我的贴纸”后，即可在评论中使用。"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25970,7 +25970,7 @@ msgstr "公开约稿 | Aipictors"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "スタンプのページを見る"
-msgstr ""
+msgstr "查看贴纸页面"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28389,7 +28389,7 @@ msgstr "预计汇款"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告の理由"
-msgstr ""
+msgstr "举报原因"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -29767,7 +29767,7 @@ msgstr "社区"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "追加できませんでした。しばらくしてから再度お試しください。"
-msgstr ""
+msgstr "添加失败，请稍后再试。"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -40818,7 +40818,7 @@ msgstr "或拖放至此处"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
-msgstr ""
+msgstr "举报内容仅会发送给管理团队，不会通知对方。被举报的评论将在你的界面中隐藏。"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"

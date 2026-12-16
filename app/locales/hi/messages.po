@@ -2399,7 +2399,7 @@ msgstr "चुने गए {count} लोगों या वस्तुओं
 #: app/components/ui/dialog.tsx
 msgctxt "Close dialog"
 msgid "閉じる"
-msgstr ""
+msgstr "बंद करें"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "体全体"
@@ -20940,7 +20940,7 @@ msgstr "काले बाल"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに入っています。コメントのスタンプから使えます。"
-msgstr ""
+msgstr "यह मेरे स्टिकर में मौजूद है। आप कमेंट में स्टिकर विकल्प से इसका उपयोग कर सकते हैं।"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "上へ"
@@ -24082,7 +24082,7 @@ msgstr "Aipictors का उपयोग करने के लिए धन्
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "マイスタンプに追加すると、コメントで使えます。"
-msgstr ""
+msgstr "कमेंट में उपयोग करने के लिए इसे मेरे स्टिकर में जोड़ें।"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "このタグで詳しく検索"
@@ -25969,7 +25969,7 @@ msgstr "ओपन कमीशन | Aipictors"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "スタンプのページを見る"
-msgstr ""
+msgstr "स्टिकर पेज देखें"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "名前を変える"
@@ -28388,7 +28388,7 @@ msgstr "शेड्यूल किया गया"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告の理由"
-msgstr ""
+msgstr "रिपोर्ट करने का कारण"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "{nextBilling} に自動で再開し、そのときに請求します。すぐに戻りたいときは下からプランを選んでください（休止中の契約は自動で止まり、二重には請求されません）。"
@@ -29766,7 +29766,7 @@ msgstr "कम्युनिटी"
 
 #: app/components/work/sticker-info-dialog.tsx
 msgid "追加できませんでした。しばらくしてから再度お試しください。"
-msgstr ""
+msgstr "स्टिकर नहीं जोड़ा जा सका। कृपया थोड़ी देर बाद फिर प्रयास करें।"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-list-header.tsx
 #: app/routes/($lang)._main.stickers._index/route.tsx
@@ -40817,7 +40817,7 @@ msgstr "या यहाँ ड्रैग और ड्रॉप करें"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 msgid "報告は運営だけに届き、相手には知らせません。報告したコメントはあなたの画面で非表示になります。"
-msgstr ""
+msgstr "रिपोर्ट केवल Aipictors टीम तक पहुँचती है और संबंधित यूज़र को इसकी सूचना नहीं दी जाती है। रिपोर्ट किया गया कमेंट आपकी स्क्रीन से हटा दिया जाएगा।"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "描いてほしくないものを英語で書きます。最初から入っている値は高品質に仕上げるためのものです。"
