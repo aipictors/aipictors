@@ -325,7 +325,7 @@ msgstr "Your plan change has been received."
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "会話は無料・生成のときだけコイン"
-msgstr ""
+msgstr "Chat is free, coins are only for generation"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -33435,7 +33435,7 @@ msgstr "View in 3D"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "今日は対話で作るが混み合っています。明日また話しかけてください（設定して作る画面はいつも通り使えます）"
-msgstr ""
+msgstr "Chat generation is currently busy. Please try again tomorrow (the configuration-based generation screen is available as usual)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "プラン変更が完了しました。{nextPassName}に即時変更し、今回 {chargedNowAmountJpy}円を決済しました。次回以降は月額{renewalAmountJpy}円です。"
