@@ -1,4 +1,19 @@
-import React from "react"
+import {
+  closestCenter,
+  DndContext,
+  type DragEndEvent,
+  MouseSensor,
+  TouchSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core"
+import {
+  rectSortingStrategy,
+  SortableContext,
+  useSortable,
+} from "@dnd-kit/sortable"
+import { CSS } from "@dnd-kit/utilities"
+import type React from "react"
 import type { Tag as TagType } from "~/components/tag/tag-input"
 import { cn } from "~/lib/utils"
 import { Tag, type TagProps } from "~/components/tag/tag"
@@ -10,11 +25,49 @@ export type TagListProps = {
   onSortEnd: (oldIndex: number, newIndex: number) => void
 } & Omit<TagProps, "tagObj">
 
-const _DropTarget: React.FC = () => {
-  return <div className={cn("h-full rounded-md bg-secondary/50")} />
+/**
+ * 並び替えできるタグ 1 つ。ドラッグの id はタグ名（同じ名前のタグは付けられないので重ならない）
+ */
+function SortableTag(props: {
+  tagObj: TagType
+  children: React.ReactNode
+}): React.ReactNode {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: props.tagObj.text })
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        transform: CSS.Translate.toString(transform),
+        transition,
+      }}
+      {...attributes}
+      {...listeners}
+      className={cn(
+        "cursor-grab touch-manipulation select-none rounded-md [-webkit-touch-callout:none]",
+        {
+          "relative z-10 cursor-grabbing opacity-80 shadow-lg ring-2 ring-primary":
+            isDragging,
+        },
+      )}
+    >
+      {props.children}
+    </div>
+  )
 }
 
-export function TagList ({
+/**
+ * タグの一覧。draggable のときは PC はドラッグ、スマートフォンは長押しで並び替えられる
+ * （ふだんはタグの上でもスクロールでき、× を押すと外せる）
+ */
+export function TagList({
   tags,
   customTagRenderer,
   direction,
@@ -22,18 +75,40 @@ export function TagList ({
   onSortEnd,
   ...tagListProps
 }: TagListProps): React.ReactNode {
-  const [draggedTagId, setDraggedTagId] = React.useState<string | null>(null)
-
-  const handleMouseDown = (id: string) => {
-    setDraggedTagId(id)
-  }
-
-  const handleMouseUp = () => {
-    setDraggedTagId(null)
-  }
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 250, tolerance: 6 },
+    }),
+  )
 
   if (tags.length === 0) {
     return null
+  }
+
+  const renderTag = (tagObj: TagType) =>
+    customTagRenderer ? (
+      customTagRenderer(tagObj)
+    ) : (
+      <Tag key={tagObj.id} tagObj={tagObj} {...tagListProps} />
+    )
+
+  const handleDragStart = () => {
+    // 持ち上げたことが分かるように短く震わせる（対応している端末だけ）
+    navigator.vibrate?.(10)
+  }
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event
+    if (over === null || active.id === over.id) {
+      return
+    }
+    const oldIndex = tags.findIndex((tag) => tag.text === active.id)
+    const newIndex = tags.findIndex((tag) => tag.text === over.id)
+    if (oldIndex === -1 || newIndex === -1) {
+      return
+    }
+    onSortEnd(oldIndex, newIndex)
   }
 
   return (
@@ -44,36 +119,27 @@ export function TagList ({
       })}
     >
       {draggable ? (
-        <div className="list flex flex-wrap gap-2">
-          {tags.map((tagObj) => (
-            <div
-              key={tagObj.id}
-              onMouseDown={() => handleMouseDown(tagObj.id)}
-              onMouseLeave={handleMouseUp}
-              className={cn(
-                {
-                  "rounded-md border border-primary border-solid":
-                    draggedTagId === tagObj.id,
-                },
-                "transition-all duration-200 ease-in-out",
-              )}
-            >
-              {customTagRenderer ? (
-                customTagRenderer(tagObj)
-              ) : (
-                <Tag tagObj={tagObj} {...tagListProps} />
-              )}
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext
+            items={tags.map((tag) => tag.text)}
+            strategy={rectSortingStrategy}
+          >
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tagObj) => (
+                <SortableTag key={tagObj.text} tagObj={tagObj}>
+                  {renderTag(tagObj)}
+                </SortableTag>
+              ))}
             </div>
-          ))}
-        </div>
+          </SortableContext>
+        </DndContext>
       ) : (
-        tags.map((tagObj) =>
-          customTagRenderer ? (
-            customTagRenderer(tagObj)
-          ) : (
-            <Tag key={tagObj.id} tagObj={tagObj} {...tagListProps} />
-          ),
-        )
+        tags.map(renderTag)
       )}
     </div>
   )

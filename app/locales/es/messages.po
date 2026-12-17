@@ -39341,6 +39341,10 @@ msgstr "Mencionar"
 msgid "日本語の文章からAIがプロンプトを作ります"
 msgstr "La IA generará un prompt a partir de tu texto en japonés"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
+msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"
 msgstr "Si vendes esta obra en FANZA, ingresa la URL de la página del producto para mostrar un botón en la página de la obra"

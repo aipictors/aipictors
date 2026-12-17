@@ -11,6 +11,7 @@ import { TagList } from "./tag-list"
 import type { tagVariants } from "./tag"
 import { Autocomplete } from "./autocomplete"
 import { cn } from "~/lib/utils"
+import { moveTag } from "./move-tag"
 
 export enum Delimiter {
   Comma = ",",
@@ -41,6 +42,8 @@ export interface TagInputProps
   disabled?: boolean
   onTagAdd?: (tag: string) => void
   onTagRemove?: (tag: string) => void
+  /** タグを並び替えたとき（何番目から何番目へ） */
+  onTagMove?: (oldIndex: number, newIndex: number) => void
   allowDuplicates?: boolean
   validateTag?: (tag: string) => boolean
   delimiter?: Delimiter
@@ -85,6 +88,7 @@ const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
       delimiter = Delimiter.Comma,
       onTagAdd,
       onTagRemove,
+      onTagMove,
       allowDuplicates,
       showCount,
       validateTag,
@@ -202,13 +206,8 @@ const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(
     }
 
     const onSortEnd = (oldIndex: number, newIndex: number) => {
-      setTags((currentTags) => {
-        const newTags = [...currentTags]
-        const [removedTag] = newTags.splice(oldIndex, 1)
-        newTags.splice(newIndex, 0, removedTag)
-
-        return newTags
-      })
+      setTags((currentTags) => moveTag(currentTags, oldIndex, newIndex))
+      onTagMove?.(oldIndex, newIndex)
     }
 
     const handleClearAll = () => {

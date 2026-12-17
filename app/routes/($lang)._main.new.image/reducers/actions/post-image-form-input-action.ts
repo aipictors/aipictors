@@ -4,6 +4,7 @@ import {
   type InferInput,
   instance,
   literal,
+  number,
   null_,
   nullable,
   object,
@@ -74,6 +75,10 @@ export const vPostImageFormInputAction = union([
   object({
     type: literal("REMOVE_TAG"),
     payload: string(),
+  }),
+  object({
+    type: literal("MOVE_TAG"),
+    payload: object({ from: number(), to: number() }),
   }),
   object({
     type: literal("ENABLE_TAG_FEATURE"),

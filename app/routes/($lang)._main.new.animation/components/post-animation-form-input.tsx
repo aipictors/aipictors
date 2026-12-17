@@ -404,6 +404,9 @@ export function PostAnimationFormInput(props: Props) {
         onRemoveTag={(tag) => {
           props.dispatch({ type: "REMOVE_TAG", payload: tag.id })
         }}
+        onMoveTag={(from, to) => {
+          props.dispatch({ type: "MOVE_TAG", payload: { from, to } })
+        }}
       />
       {props.themes && (
         <PostFormItemTheme

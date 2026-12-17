@@ -4,6 +4,7 @@ import {
   nextThemeIdForReservationDate,
   toJstDateString,
 } from "~/utils/post-reservation-theme"
+import { moveTag } from "~/components/tag/move-tag"
 
 export const postImageFormInputReducer = (
   state: PostImageFormInputState,
@@ -40,6 +41,12 @@ export const postImageFormInputReducer = (
       return {
         ...state,
         tags: state.tags.filter((tag) => tag.id !== action.payload),
+      }
+    }
+    case "MOVE_TAG": {
+      return {
+        ...state,
+        tags: moveTag(state.tags, action.payload.from, action.payload.to),
       }
     }
     case "SET_EN_TITLE": {

@@ -39342,6 +39342,10 @@ msgstr "提及"
 msgid "日本語の文章からAIがプロンプトを作ります"
 msgstr "AI会根据日语文本生成提示词"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
+msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"
 msgstr "如果你在 FANZA 上销售此作品，填写商品页面 URL 即可在作品页面显示按钮"

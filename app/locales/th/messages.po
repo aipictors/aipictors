@@ -39344,6 +39344,10 @@ msgstr "เมนชัน"
 msgid "日本語の文章からAIがプロンプトを作ります"
 msgstr "AI จะสร้างพรอมต์จากข้อความภาษาญี่ปุ่น"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
+msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"
 msgstr "หากวางขายผลงานนี้บน FANZA คุณสามารถใส่ URL ของหน้าสินค้าเพื่อให้แสดงปุ่มในหน้าผลงานได้"

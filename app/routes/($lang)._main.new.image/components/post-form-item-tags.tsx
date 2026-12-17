@@ -34,6 +34,8 @@ type Props = {
   recentlyUsedTags: Tag[]
   onAddTag(tag: Tag): void
   onRemoveTag(tag: Tag): void
+  /** タグを並び替えたとき（何番目から何番目へ） */
+  onMoveTag?(from: number, to: number): void
   // タグ自動生成関連のprops
   imageBase64?: string | null
   token?: string | undefined | null
@@ -267,11 +269,18 @@ export function PostFormItemTags(props: Props) {
           onFocus={props.onTagInputFocus}
           onTagAdd={handleTagAdd}
           onTagRemove={handleTagRemove}
+          draggable={props.onMoveTag !== undefined}
+          onTagMove={props.onMoveTag}
           setTags={() => {}}
           autocompleteOptions={formattedWhiteListTags}
           enableAutocomplete={true}
           placeholderWhenFull={t`タグは${MAX_POST_TAGS}個までです`}
         />
+        {props.onMoveTag !== undefined && props.tags.length >= 2 && (
+          <p className="text-muted-foreground text-xs">
+            {t`タグはドラッグ（スマホは長押し）で並び替えられます`}
+          </p>
+        )}
         {suggestions.recentlyUsedTags.length !== 0 && (
           <div className="space-y-2 pt-2">
             <p className="font-bold text-muted-foreground text-xs">

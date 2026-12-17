@@ -183,3 +183,27 @@ describe("ADD_TAG", () => {
     expect(newState.tags[0].text).toBe("美味しい料理祭-4a476e7f")
   })
 })
+
+describe("MOVE_TAG", () => {
+  test("タグを指定した位置へ並び替える", () => {
+    const state = {
+      ...initialState,
+      tags: [
+        { id: "1", text: "ロングヘアー" },
+        { id: "2", text: "笑顔" },
+        { id: "3", text: "ハーフアップ" },
+      ],
+    }
+
+    const newState = postImageFormInputReducer(state, {
+      type: "MOVE_TAG",
+      payload: { from: 2, to: 0 },
+    })
+
+    expect(newState.tags.map((tag) => tag.text)).toEqual([
+      "ハーフアップ",
+      "ロングヘアー",
+      "笑顔",
+    ])
+  })
+})
