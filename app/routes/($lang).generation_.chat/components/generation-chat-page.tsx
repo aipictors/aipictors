@@ -41,6 +41,7 @@ import {
   type ChatComposerSource,
 } from "~/routes/($lang).generation_.chat/components/chat-composer"
 import { ChatProposalCard } from "~/routes/($lang).generation_.chat/components/chat-proposal-card"
+import { ChatQueueLine } from "~/routes/($lang).generation_.chat/components/chat-queue-line"
 import { ChatResultGrid } from "~/routes/($lang).generation_.chat/components/chat-result-grid"
 import { ChatSessionList } from "~/routes/($lang).generation_.chat/components/chat-session-list"
 import { useApplyChatPlan } from "~/routes/($lang).generation_.chat/hooks/use-apply-chat-plan"
@@ -532,6 +533,27 @@ export function GenerationChatPage() {
     return map
   }, [chat.tasks])
 
+  // 順番待ちの列は、まだ仕上がっていない生成がある最後のメッセージの下に 1 つだけ出す
+  const waitCount = context.userStatus?.imageGenerationWaitCount ?? 0
+  const queueMessageId = (() => {
+    if (waitCount <= 0) return null
+    for (let i = chat.messages.length - 1; i >= 0; i--) {
+      const message = chat.messages[i]
+      const tasks = tasksByMessage.get(message.id) ?? []
+      const isWaiting = tasks.some((task) => {
+        const status = results.get(task.nanoid)?.status ?? null
+        return (
+          status !== "DONE" &&
+          status !== "ERROR" &&
+          status !== "CANCELED" &&
+          now - task.createdAt * 1000 <= 8 * 60 * 1000
+        )
+      })
+      if (isWaiting) return message.id
+    }
+    return null
+  })()
+
   const toItems = (tasks: typeof chat.tasks) =>
     tasks.map((task) => ({
       nanoid: task.nanoid,
@@ -691,6 +713,7 @@ export function GenerationChatPage() {
               onOpenSettings={() => setIsSettingsOpen(true)}
             />
           )}
+          {queueMessageId === message.id && <ChatQueueLine count={waitCount} />}
           <ChatResultGrid
             items={toItems(tasks)}
             now={now}

@@ -3692,6 +3692,10 @@ msgstr "Buchansicht"
 msgid "カフェ"
 msgstr "Café"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "約{minutes}分"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "推してもらったコインが、お金になって振り込まれます"
 msgstr "Die durch Unterstützung erhaltenen Münzen werden als Geld auf dein Bankkonto überwiesen"
@@ -8912,6 +8916,10 @@ msgstr "Meiste Aufrufe"
 #: app/lib/legal-pages.ts
 msgid "利用規約・R18 の追加規約とあわせて読んでください。"
 msgstr "Bitte lies diese zusammen mit den Nutzungsbedingungen und den zusätzlichen R18-Bedingungen."
+
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+#~ msgid "人"
+#~ msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "img2img の元画像"
@@ -15817,6 +15825,10 @@ msgstr "Komplette Sammlung"
 msgid "使い方ガイドの目次へ"
 msgstr "Zurück zur Anleitung"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "待ち時間をスキップしませんか？"
+msgstr ""
+
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "画面の上の検索欄の横に出るボタンです。オフにすると出さず、いつも全年齢で表示します（R18のページを開いているときだけは、戻れるように出します）。"
 msgstr "Dies ist die Schaltfläche neben dem Suchfeld oben auf dem Bildschirm. Wenn du sie deaktivierst, wird sie nicht mehr angezeigt und die Seite wird immer im Modus für alle Altersgruppen dargestellt (außer auf der R18-Seite selbst, damit du zurückkehren kannst)."
@@ -17797,6 +17809,7 @@ msgid "解決済み"
 msgstr "Gelöst"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgctxt "people"
 msgid "人"
 msgstr "Personen"
@@ -23374,6 +23387,10 @@ msgstr "Auswählen"
 msgid "センシティブかどうか"
 msgstr "Sind das sensible Inhalte?"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "待ち人数"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "いつ・どんな作品が"
 msgstr "Wann und was"
@@ -28139,6 +28156,7 @@ msgstr "Deine Zahlung war erfolgreich, aber die Aktivierung deines Tarifs dauert
 msgid "参加済み"
 msgstr "Beigetreten"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "プランを確認する"
 msgstr "Meinen Tarif ansehen"
@@ -28966,6 +28984,10 @@ msgstr "Wähle in der Sammlung unten einen Rahmen, den du noch nicht besitzt, um
 msgid "撮り直す"
 msgstr "Erneut aufnehmen"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
 msgid "月額（税込）"
@@ -29579,6 +29601,10 @@ msgstr "Tarifunterschiede, Kündigung, Kartenänderung und Doppelbuchungen"
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "このページをすべて選択"
 msgstr "Alle auswählen"
+
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "推定"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgctxt "Replies"
@@ -39748,6 +39774,10 @@ msgstr "KI-Kunst verkaufen – Dein Einstieg"
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
 msgstr "Kostenlos ausprobieren"
+
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "スタンダード以上なら、待ち時間なしで最優先で生成できます。"
+msgstr ""
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "「#Aipictors + AI VTuberの名前タグ」をつけてX(旧Twitter)に投稿（引用ポストでも可）"

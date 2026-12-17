@@ -3692,6 +3692,10 @@ msgstr "อ่านเหมือนหนังสือ"
 msgid "カフェ"
 msgstr "คาเฟ่"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "約{minutes}分"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "推してもらったコインが、お金になって振り込まれます"
 msgstr "เหรียญที่ได้รับสนับสนุนจะถูกแปลงเป็นเงินและโอนเข้าบัญชี"
@@ -8913,6 +8917,10 @@ msgstr "ยอดเข้าชม"
 #: app/lib/legal-pages.ts
 msgid "利用規約・R18 の追加規約とあわせて読んでください。"
 msgstr "โปรดอ่านร่วมกับข้อกำหนดการใช้งานและข้อกำหนดเพิ่มเติมของ R18"
+
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+#~ msgid "人"
+#~ msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "img2img の元画像"
@@ -15818,6 +15826,10 @@ msgstr "คอลเลกชันสมบูรณ์"
 msgid "使い方ガイドの目次へ"
 msgstr "กลับไปที่คู่มือการใช้งาน"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "待ち時間をスキップしませんか？"
+msgstr ""
+
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "画面の上の検索欄の横に出るボタンです。オフにすると出さず、いつも全年齢で表示します（R18のページを開いているときだけは、戻れるように出します）。"
 msgstr "ปุ่มนี้จะปรากฏถัดจากช่องค้นหาที่ด้านบนของหน้าจอ หากปิดการใช้งาน ปุ่มจะไม่แสดงและจะแสดงผลเป็น \"ทุกวัย\" เสมอ (ยกเว้นเมื่ออยู่ในหน้า R18 ระบบจะแสดงปุ่มเพื่อให้คุณสามารถกลับไปยังหน้าปกติได้)"
@@ -17798,6 +17810,7 @@ msgid "解決済み"
 msgstr "แก้ไขแล้ว"
 
 #: app/routes/($lang).events._index/components/app-event-card.tsx
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgctxt "people"
 msgid "人"
 msgstr "คน"
@@ -23376,6 +23389,10 @@ msgstr "เลือก"
 msgid "センシティブかどうか"
 msgstr "เป็นเนื้อหาละเอียดอ่อนหรือไม่?"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "待ち人数"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "いつ・どんな作品が"
 msgstr "เมื่อไหร่และผลงานแบบไหน"
@@ -28141,6 +28158,7 @@ msgstr "ชำระเงินเรียบร้อยแล้ว ระ�
 msgid "参加済み"
 msgstr "เข้าร่วมแล้ว"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "プランを確認する"
 msgstr "ดูแพ็กเกจ"
@@ -28968,6 +28986,10 @@ msgstr "เลือกกรอบที่ยังไม่มีในคอ
 msgid "撮り直す"
 msgstr "ถ่ายใหม่"
 
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
 msgid "月額（税込）"
@@ -29581,6 +29603,10 @@ msgstr "ความแตกต่างของแพ็กเกจ กา�
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "このページをすべて選択"
 msgstr "เลือกทั้งหมดในหน้านี้"
+
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "推定"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgctxt "Replies"
@@ -39750,6 +39776,10 @@ msgstr "ขายผลงาน AI ครั้งแรก"
 #: app/components/plus-upsell-card.tsx
 msgid "無料で作ってみる"
 msgstr "ทดลองสร้างฟรี"
+
+#: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
+msgid "スタンダード以上なら、待ち時間なしで最優先で生成できます。"
+msgstr ""
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "「#Aipictors + AI VTuberの名前タグ」をつけてX(旧Twitter)に投稿（引用ポストでも可）"
