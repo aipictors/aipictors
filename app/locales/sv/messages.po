@@ -3694,7 +3694,7 @@ msgstr "Kafé"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "約{minutes}分"
-msgstr ""
+msgstr "Cirka {minutes} min"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "推してもらったコインが、お金になって振り込まれます"
@@ -15828,7 +15828,7 @@ msgstr "Tillbaka till guiden"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "待ち時間をスキップしませんか？"
-msgstr ""
+msgstr "Vill du hoppa över väntetiden?"
 
 #: app/routes/($lang).settings.restriction/components/setting-restriction-form.tsx
 msgid "画面の上の検索欄の横に出るボタンです。オフにすると出さず、いつも全年齢で表示します（R18のページを開いているときだけは、戻れるように出します）。"
@@ -23390,7 +23390,7 @@ msgstr "Är detta känsligt innehåll?"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "待ち人数"
-msgstr ""
+msgstr "I kö"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "いつ・どんな作品が"
@@ -28987,7 +28987,7 @@ msgstr "Ta om"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
-msgstr ""
+msgstr "Med ett betalabonnemang genereras dina bilder först utan väntetid."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Monthly price"
@@ -29605,7 +29605,7 @@ msgstr "Markera alla på denna sida"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "推定"
-msgstr ""
+msgstr "Ber."
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 msgctxt "Replies"
@@ -39778,7 +39778,7 @@ msgstr "Prova gratis"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "スタンダード以上なら、待ち時間なしで最優先で生成できます。"
-msgstr ""
+msgstr "Med Standard eller högre får dina bilder högsta prioritet utan väntetid."
 
 #: app/routes/($lang).events.vtuber-valentain-2025/route.tsx
 msgid "「#Aipictors + AI VTuberの名前タグ」をつけてX(旧Twitter)に投稿（引用ポストでも可）"
