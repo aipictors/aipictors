@@ -1850,6 +1850,7 @@ msgstr "एनिमे-स्टाइल का AI आर्ट मुफ़�
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -7170,6 +7171,10 @@ msgstr "हाई-रेज़ / इमेज-टू-इमेज"
 msgid "許容範囲:"
 msgstr "टॉलरेंस:"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "एक बार पब्लिश होने के बाद, यह स्टिकर स्क्वायर में दिखाई देगा और कोई भी इसे जोड़कर इस्तेमाल कर सकेगा।"
@@ -8283,6 +8288,11 @@ msgstr "ट्रिगर वर्ड: {trigger}"
 msgid "Push通知の設定"
 msgstr "पुश नोटिफ़िकेशन सेटिंग्स"
 
+#. placeholder {0}: unsavedAttachedTexts.length
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "今付けているタグを登録（{0}）"
+msgstr ""
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -8650,6 +8660,10 @@ msgstr "विजेता इसे सामान्य इनाम की �
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
 msgstr "अनलिंक नहीं किया जा सका"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "{text}をよく使うタグから外す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -12771,6 +12785,10 @@ msgctxt "meta"
 msgid "R18 AIイラストのお題"
 msgstr "R18 AI इलस्ट्रेशन थीम"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグはこの端末のブラウザに保存されます"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
 msgstr "आपकी पहली पोस्ट"
@@ -14017,6 +14035,7 @@ msgstr "विज्ञापन प्रति माह 40 तक सीम�
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -19304,6 +19323,7 @@ msgid "R18 の表示設定"
 msgstr "R18 डिस्प्ले सेटिंग्स"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 msgid "登録"
@@ -41198,6 +41218,10 @@ msgstr "{rankLabelPrefix} #{rank}"
 msgid "コメントを入力してください"
 msgstr "कृपया कमेंट लिखें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "タグを入力して登録"
+msgstr ""
+
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
 msgstr "लाजवाब"
@@ -47858,6 +47882,10 @@ msgstr "सभी दिखाएँ"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "मार्कडाउन सपोर्टेड है (# हेडिंग, **बोल्ड**, - लिस्ट, [लिंक](https://...))"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "स्विच न करें"
@@ -50383,6 +50411,10 @@ msgstr "रोज़ आसानी से जनरेट करने वा�
 msgid "プロンプトの復元に失敗しました。"
 msgstr "प्रॉम्प्ट रीस्टोर नहीं किया जा सका।"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "登録するタグを入力"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "人気の作品"
@@ -52517,6 +52549,10 @@ msgstr "रोज़ के कॉइन जल्दी खत्म हो ज
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」は{size}あり、{max}を超えているため追加できません。ビットレートや解像度を下げて{max}以下にしてください"
 msgstr "\"{name}\" {size} है, जो {max} से अधिक है। कृपया बिटरेट या रिज़ॉल्यूशन को कम करके {max} से नीचे लाएँ।"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグ"
+msgstr ""
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

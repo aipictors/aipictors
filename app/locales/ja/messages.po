@@ -1850,6 +1850,7 @@ msgstr "アニメ風の AI アートを無料で生成して、好きな人た�
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -7171,6 +7172,10 @@ msgstr "高解像度・画像から生成"
 msgid "許容範囲:"
 msgstr "許容範囲:"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
+msgstr "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8284,6 +8289,11 @@ msgstr "トリガーワード: {trigger}"
 msgid "Push通知の設定"
 msgstr "Push通知の設定"
 
+#. placeholder {0}: unsavedAttachedTexts.length
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "今付けているタグを登録（{0}）"
+msgstr "今付けているタグを登録（{0}）"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -8650,6 +8660,10 @@ msgstr "当てた人はふつうの景品と同じように着けられます。
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
 msgstr "解除できませんでした"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "{text}をよく使うタグから外す"
+msgstr "{text}をよく使うタグから外す"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12771,6 +12785,10 @@ msgctxt "meta"
 msgid "R18 AIイラストのお題"
 msgstr "R18 AIイラストのお題"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグはこの端末のブラウザに保存されます"
+msgstr "よく使うタグはこの端末のブラウザに保存されます"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
 msgstr "はじめての投稿"
@@ -14017,6 +14035,7 @@ msgstr "広告は月40件までです"
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -19305,6 +19324,7 @@ msgid "R18 の表示設定"
 msgstr "R18 の表示設定"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 msgid "登録"
@@ -41199,6 +41219,10 @@ msgstr "{rankLabelPrefix} {rank}位"
 msgid "コメントを入力してください"
 msgstr "コメントを入力してください"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "タグを入力して登録"
+msgstr "タグを入力して登録"
+
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
 msgstr "圧巻"
@@ -47859,6 +47883,10 @@ msgstr "一括表示"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
+msgstr "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "切り替えない"
@@ -50384,6 +50412,10 @@ msgstr "毎日気軽に生成したい方に"
 msgid "プロンプトの復元に失敗しました。"
 msgstr "プロンプトの復元に失敗しました。"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "登録するタグを入力"
+msgstr "登録するタグを入力"
+
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "人気の作品"
@@ -52518,6 +52550,10 @@ msgstr "毎日のコインがすぐなくなる"
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」は{size}あり、{max}を超えているため追加できません。ビットレートや解像度を下げて{max}以下にしてください"
 msgstr "「{name}」は{size}あり、{max}を超えているため追加できません。ビットレートや解像度を下げて{max}以下にしてください"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグ"
+msgstr "よく使うタグ"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

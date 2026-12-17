@@ -1850,6 +1850,7 @@ msgstr "Tạo nghệ thuật AI phong cách anime miễn phí và chia sẻ vớ
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -7171,6 +7172,10 @@ msgstr "Độ phân giải cao / Tạo từ hình ảnh"
 msgid "許容範囲:"
 msgstr "Phạm vi cho phép:"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "Khi công khai, sticker sẽ xuất hiện trong Quảng trường Sticker và ai cũng có thể thêm vào sticker của mình để dùng."
@@ -8284,6 +8289,11 @@ msgstr "Từ khóa kích hoạt: {trigger}"
 msgid "Push通知の設定"
 msgstr "Cài đặt thông báo Push"
 
+#. placeholder {0}: unsavedAttachedTexts.length
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "今付けているタグを登録（{0}）"
+msgstr ""
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -8651,6 +8661,10 @@ msgstr "Người trúng có thể trang bị nó giống như phần thưởng b
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
 msgstr "Không thể hủy liên kết"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "{text}をよく使うタグから外す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -12772,6 +12786,10 @@ msgctxt "meta"
 msgid "R18 AIイラストのお題"
 msgstr "Chủ đề ảnh AI R18"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグはこの端末のブラウザに保存されます"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
 msgstr "Bài đăng đầu tiên"
@@ -14018,6 +14036,7 @@ msgstr "Giới hạn quảng cáo là 40 bài mỗi tháng."
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -19306,6 +19325,7 @@ msgid "R18 の表示設定"
 msgstr "Cài đặt hiển thị R18"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 msgid "登録"
@@ -41200,6 +41220,10 @@ msgstr "{rankLabelPrefix} hạng {rank}"
 msgid "コメントを入力してください"
 msgstr "Vui lòng nhập bình luận"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "タグを入力して登録"
+msgstr ""
+
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
 msgstr "Xuất sắc"
@@ -47860,6 +47884,10 @@ msgstr "Hiển thị tất cả"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "Có thể sử dụng Markdown (# Tiêu đề, **In đậm**, - Danh sách, [Liên kết](https://...))"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "Hủy"
@@ -50385,6 +50413,10 @@ msgstr "Dành cho việc tạo mỗi ngày"
 msgid "プロンプトの復元に失敗しました。"
 msgstr "Không thể khôi phục prompt."
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "登録するタグを入力"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "人気の作品"
@@ -52519,6 +52551,10 @@ msgstr "Xu mỗi ngày hết quá nhanh"
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」は{size}あり、{max}を超えているため追加できません。ビットレートや解像度を下げて{max}以下にしてください"
 msgstr "\"{name}\" có dung lượng {size}, vượt quá {max} nên không thể thêm vào. Vui lòng giảm bitrate hoặc độ phân giải xuống dưới {max}"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグ"
+msgstr ""
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

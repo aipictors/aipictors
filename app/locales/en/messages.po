@@ -1857,6 +1857,7 @@ msgstr "Generate anime-style AI art for free, and share it with people who love 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -7177,6 +7178,10 @@ msgstr "High-res / image to image"
 msgid "許容範囲:"
 msgstr "Tolerance:"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
+msgstr "Save tags you use often, like your character names, and add them with one tap next time"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "Once published, it appears in the Sticker Square and anyone can add and use it."
@@ -8290,6 +8295,11 @@ msgstr "Trigger word: {trigger}"
 msgid "Push通知の設定"
 msgstr "Push notification settings"
 
+#. placeholder {0}: unsavedAttachedTexts.length
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "今付けているタグを登録（{0}）"
+msgstr "Save current tags ({0})"
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -8657,6 +8667,10 @@ msgstr "Winners can equip it just like normal prizes. The winner's name, avatar,
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
 msgstr "Could not unlink"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "{text}をよく使うタグから外す"
+msgstr "Remove {text} from saved tags"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12778,6 +12792,10 @@ msgctxt "meta"
 msgid "R18 AIイラストのお題"
 msgstr "R18 AI Illustration Themes"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグはこの端末のブラウザに保存されます"
+msgstr "Saved tags are stored in this browser on this device"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
 msgstr "Your first post"
@@ -14024,6 +14042,7 @@ msgstr "Ads are limited to 40 per month."
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -19311,6 +19330,7 @@ msgid "R18 の表示設定"
 msgstr "R18 display settings"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 msgid "登録"
@@ -41206,6 +41226,10 @@ msgstr "{rankLabelPrefix} #{rank}"
 msgid "コメントを入力してください"
 msgstr "Please enter a comment"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "タグを入力して登録"
+msgstr "Type a tag to save"
+
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
 msgstr "Outstanding"
@@ -47866,6 +47890,10 @@ msgstr "Show all"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "Markdown is supported (# Heading, **Bold**, - List, [Link](https://...))"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
+msgstr "You can save up to {MAX_SAVED_POST_TAGS} tags"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "Cancel"
@@ -50391,6 +50419,10 @@ msgstr "For everyday creating"
 msgid "プロンプトの復元に失敗しました。"
 msgstr "Couldn't restore the prompt."
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "登録するタグを入力"
+msgstr "Tag to save"
+
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "人気の作品"
@@ -52525,6 +52557,10 @@ msgstr "Daily coins run out quickly"
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」は{size}あり、{max}を超えているため追加できません。ビットレートや解像度を下げて{max}以下にしてください"
 msgstr "\"{name}\" is {size}, which exceeds {max}. Please reduce the bitrate or resolution to under {max}."
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグ"
+msgstr "Saved tags"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

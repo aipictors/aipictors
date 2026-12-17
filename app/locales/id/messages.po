@@ -1850,6 +1850,7 @@ msgstr "Buat art AI bergaya anime secara gratis, dan bagikan kepada orang-orang 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/components/mosaic-editor.tsx
 #: app/components/requests/request-ui.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/components/negative-prompt-view/negative-prompts-dialog-content.tsx
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-composer.tsx
@@ -7171,6 +7172,10 @@ msgstr "Resolusi tinggi / buat dari gambar"
 msgid "許容範囲:"
 msgstr "Toleransi:"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "Setelah dipublikasikan, stiker ini akan muncul di Alun-alun Stiker dan siapa pun dapat menambahkannya ke Stiker Saya untuk digunakan."
@@ -8284,6 +8289,11 @@ msgstr "Kata kunci pemicu: {trigger}"
 msgid "Push通知の設定"
 msgstr "Pengaturan notifikasi push"
 
+#. placeholder {0}: unsavedAttachedTexts.length
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "今付けているタグを登録（{0}）"
+msgstr ""
+
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 #: app/routes/($lang).settings._index/utils/settings-search.ts
@@ -8651,6 +8661,10 @@ msgstr "Pemenang dapat menggunakannya seperti hadiah biasa. Nama, avatar, dan ta
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "解除できませんでした"
 msgstr "Tidak dapat memutuskan tautan"
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "{text}をよく使うタグから外す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -12772,6 +12786,10 @@ msgctxt "meta"
 msgid "R18 AIイラストのお題"
 msgstr "Tema Ilustrasi AI R18"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグはこの端末のブラウザに保存されます"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
 msgstr "Postingan pertama Anda"
@@ -14018,6 +14036,7 @@ msgstr "Iklan dibatasi hingga 40 per bulan."
 #: app/components/model-library/model-library-items.tsx
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -19306,6 +19325,7 @@ msgid "R18 の表示設定"
 msgstr "Pengaturan tampilan R18"
 
 #: app/components/user-models/user-model-pickup-banner.tsx
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
 msgid "登録"
@@ -41200,6 +41220,10 @@ msgstr "{rankLabelPrefix} Peringkat {rank}"
 msgid "コメントを入力してください"
 msgstr "Masukkan komentar"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "タグを入力して登録"
+msgstr ""
+
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
 msgstr "Luar biasa"
@@ -47860,6 +47884,10 @@ msgstr "Tampilkan semua"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "Mendukung Markdown (# Judul, **Tebal**, - Daftar, [Tautan](https://...))"
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
 msgstr "Jangan beralih"
@@ -50385,6 +50413,10 @@ msgstr "Untuk Anda yang ingin membuat dengan santai setiap hari"
 msgid "プロンプトの復元に失敗しました。"
 msgstr "Gagal memulihkan prompt."
 
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "登録するタグを入力"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
 msgid "人気の作品"
@@ -52519,6 +52551,10 @@ msgstr "Koin harian cepat habis"
 #: app/utils/notify-rejected-files.ts
 msgid "「{name}」は{size}あり、{max}を超えているため追加できません。ビットレートや解像度を下げて{max}以下にしてください"
 msgstr "“{name}” berukuran {size}, yang melebihi {max}. Harap kurangi bitrate atau resolusi hingga di bawah {max}."
+
+#: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+msgid "よく使うタグ"
+msgstr ""
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

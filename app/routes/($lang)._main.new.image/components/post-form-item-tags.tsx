@@ -24,6 +24,7 @@ import {
 } from "../utils/ai-generation-usage"
 import { splitPostFormTagSuggestions } from "../utils/post-form-tag-suggestions"
 import { ContentTypeSelector } from "./content-type-selector"
+import { PostFormSavedTags } from "./post-form-saved-tags"
 
 type Props = {
   /** タグ入力欄に初めて触れたときに候補を読み込む */
@@ -281,6 +282,11 @@ export function PostFormItemTags(props: Props) {
             {t`タグはドラッグ（スマホは長押し）で並び替えられます`}
           </p>
         )}
+        <PostFormSavedTags
+          tags={props.tags}
+          isFull={props.tags.length >= MAX_POST_TAGS}
+          onAddTag={handleTagAdd}
+        />
         {suggestions.recentlyUsedTags.length !== 0 && (
           <div className="space-y-2 pt-2">
             <p className="font-bold text-muted-foreground text-xs">
