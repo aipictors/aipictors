@@ -7173,7 +7173,7 @@ msgstr "टॉलरेंस:"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "अपने कैरेक्टर के नाम जैसे अक्सर इस्तेमाल होने वाले टैग सेव करें, ताकि आप अगली बार एक टैप में उन्हें जोड़ सकें"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8291,7 +8291,7 @@ msgstr "पुश नोटिफ़िकेशन सेटिंग्स"
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "वर्तमान टैग सेव करें ({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8663,7 +8663,7 @@ msgstr "अनलिंक नहीं किया जा सका"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "{text} को सेव किए गए टैग से हटाएं"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12787,7 +12787,7 @@ msgstr "R18 AI इलस्ट्रेशन थीम"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "अक्सर उपयोग किए जाने वाले टैग इस डिवाइस के ब्राउज़र में सेव किए जाते हैं"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41220,7 +41220,7 @@ msgstr "कृपया कमेंट लिखें"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "सेव करने के लिए टैग टाइप करें"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47884,7 +47884,7 @@ msgstr "मार्कडाउन सपोर्टेड है (# हेड
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "आप अधिकतम {MAX_SAVED_POST_TAGS} टैग सेव कर सकते हैं"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50413,7 +50413,7 @@ msgstr "प्रॉम्प्ट रीस्टोर नहीं किय
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "सेव करने के लिए टैग दर्ज करें"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52552,7 +52552,7 @@ msgstr "\"{name}\" {size} है, जो {max} से अधिक है। क
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "सेव किए गए टैग"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

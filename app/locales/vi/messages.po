@@ -7174,7 +7174,7 @@ msgstr "Phạm vi cho phép:"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "Bạn có thể đăng ký các thẻ hay dùng như tên nhân vật, lần sau chỉ cần nhấn vào đây để thêm"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8292,7 +8292,7 @@ msgstr "Cài đặt thông báo Push"
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "Đăng ký thẻ đang dùng ({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8664,7 +8664,7 @@ msgstr "Không thể hủy liên kết"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "Xóa {text} khỏi thẻ thường dùng"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12788,7 +12788,7 @@ msgstr "Chủ đề ảnh AI R18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "Các thẻ thường dùng được lưu trong trình duyệt của thiết bị này"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41222,7 +41222,7 @@ msgstr "Vui lòng nhập bình luận"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "Nhập thẻ để đăng ký"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47886,7 +47886,7 @@ msgstr "Có thể sử dụng Markdown (# Tiêu đề, **In đậm**, - Danh sá
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "Bạn chỉ có thể lưu tối đa {MAX_SAVED_POST_TAGS} thẻ"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50415,7 +50415,7 @@ msgstr "Không thể khôi phục prompt."
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "Nhập thẻ muốn đăng ký"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52554,7 +52554,7 @@ msgstr "\"{name}\" có dung lượng {size}, vượt quá {max} nên không th�
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "Thẻ thường dùng"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

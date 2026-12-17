@@ -7173,7 +7173,7 @@ msgstr "Tolerancia:"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "Si registras etiquetas que usas a menudo, como los nombres de tus personajes, podrás añadirlas con solo pulsar aquí la próxima vez"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8291,7 +8291,7 @@ msgstr "Ajustes de notificaciones push"
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "Registrar las etiquetas actuales ({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8663,7 +8663,7 @@ msgstr "No se pudo desvincular"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "Eliminar {text} de las etiquetas frecuentes"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12787,7 +12787,7 @@ msgstr "Temas de ilustraciones IA R18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "Las etiquetas frecuentes se guardan en el navegador de este dispositivo"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41220,7 +41220,7 @@ msgstr "Escribe un comentario"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "Escribe una etiqueta para registrarla"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47884,7 +47884,7 @@ msgstr "Compatible con Markdown (# Título, **Negrita**, - Lista, [Enlace](https
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "El límite de etiquetas frecuentes es de {MAX_SAVED_POST_TAGS}"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50413,7 +50413,7 @@ msgstr "No se pudo restaurar el prompt."
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "Escribe la etiqueta a registrar"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52552,7 +52552,7 @@ msgstr "“{name}” tiene {size} y supera el límite de {max}. Reduce la tasa d
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "Etiquetas frecuentes"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

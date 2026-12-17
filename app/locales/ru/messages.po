@@ -7173,7 +7173,7 @@ msgstr "Допуск:"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "Зарегистрируйте часто используемые теги, например, имена ваших персонажей, чтобы добавлять их в один клик."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8291,7 +8291,7 @@ msgstr "Настройки push-уведомлений"
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "Сохранить текущие теги ({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8663,7 +8663,7 @@ msgstr "Не удалось отвязать"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "Удалить {text} из часто используемых тегов"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12787,7 +12787,7 @@ msgstr "Темы дня ИИ-иллюстраций R18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "Часто используемые теги сохраняются в браузере этого устройства."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41220,7 +41220,7 @@ msgstr "Введите комментарий"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "Введите тег для сохранения"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47884,7 +47884,7 @@ msgstr "Поддерживается Markdown (# Заголовок, **Жирн�
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "Можно сохранить не более {MAX_SAVED_POST_TAGS} тегов."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50413,7 +50413,7 @@ msgstr "Не удалось восстановить промпт."
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "Введите тег для регистрации"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52552,7 +52552,7 @@ msgstr "«{name}» весит {size}, что превышает {max}. Пожа�
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "Часто используемые теги"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

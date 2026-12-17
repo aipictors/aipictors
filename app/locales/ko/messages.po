@@ -7173,7 +7173,7 @@ msgstr "허용 범위:"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "마이 캐릭터 이름 등 자주 사용하는 태그를 등록해 두면, 다음부터는 이곳을 누르는 것만으로 추가할 수 있습니다"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8291,7 +8291,7 @@ msgstr "푸시 알림 설정"
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "현재 설정된 태그를 등록({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8663,7 +8663,7 @@ msgstr "해제하지 못했어요"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "{text}을(를) 자주 사용하는 태그에서 삭제"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12787,7 +12787,7 @@ msgstr "R18 AI 일러스트 주제"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "자주 사용하는 태그는 이 기기의 브라우저에 저장됩니다"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41220,7 +41220,7 @@ msgstr "댓글을 입력해 주세요"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "태그를 입력하여 등록"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47884,7 +47884,7 @@ msgstr "Markdown(# 제목·**굵게**·- 목록·[링크](https://...))을 사�
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "자주 사용하는 태그는 최대 {MAX_SAVED_POST_TAGS}개까지 등록할 수 있습니다"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50413,7 +50413,7 @@ msgstr "프롬프트 복원에 실패했어요."
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "등록할 태그 입력"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52552,7 +52552,7 @@ msgstr "“{name}”은(는) {size}로 {max}를 초과하여 추가할 수 없�
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "자주 사용하는 태그"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

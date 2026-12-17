@@ -7174,7 +7174,7 @@ msgstr "Toleransi:"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "Daftarkan tag yang sering digunakan, seperti nama karakter Anda, agar bisa langsung ditambahkan hanya dengan sekali tekan"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8292,7 +8292,7 @@ msgstr "Pengaturan notifikasi push"
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "Daftarkan tag yang sedang digunakan ({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8664,7 +8664,7 @@ msgstr "Tidak dapat memutuskan tautan"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "Hapus {text} dari tag yang sering digunakan"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12788,7 +12788,7 @@ msgstr "Tema Ilustrasi AI R18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "Tag yang sering digunakan akan disimpan di browser perangkat ini"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41222,7 +41222,7 @@ msgstr "Masukkan komentar"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "Masukkan tag untuk didaftarkan"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47886,7 +47886,7 @@ msgstr "Mendukung Markdown (# Judul, **Tebal**, - Daftar, [Tautan](https://...))
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "Anda dapat menyimpan maksimal {MAX_SAVED_POST_TAGS} tag"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50415,7 +50415,7 @@ msgstr "Gagal memulihkan prompt."
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "Masukkan tag yang akan didaftarkan"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52554,7 +52554,7 @@ msgstr "“{name}” berukuran {size}, yang melebihi {max}. Harap kurangi bitrat
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "Tag yang sering digunakan"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"

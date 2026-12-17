@@ -7174,7 +7174,7 @@ msgstr "ความคลาดเคลื่อนที่ยอมรับ
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
-msgstr ""
+msgstr "ลงทะเบียนแท็กที่ใช้บ่อย เช่น ชื่อตัวละครของคุณ แล้วคุณสามารถเพิ่มแท็กเหล่านั้นได้ด้วยการกดที่นี่ในครั้งต่อไป"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -8292,7 +8292,7 @@ msgstr "ตั้งค่าการแจ้งเตือนแบบพุ
 #. placeholder {0}: unsavedAttachedTexts.length
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "今付けているタグを登録（{0}）"
-msgstr ""
+msgstr "บันทึกแท็กที่กำลังใช้งานอยู่ ({0})"
 
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
@@ -8664,7 +8664,7 @@ msgstr "ไม่สามารถยกเลิกการเชื่อม
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "{text}をよく使うタグから外す"
-msgstr ""
+msgstr "นำ {text} ออกจากแท็กที่ใช้บ่อย"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12788,7 +12788,7 @@ msgstr "หัวข้อภาพวาด AI R18"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグはこの端末のブラウザに保存されます"
-msgstr ""
+msgstr "แท็กที่ใช้บ่อยจะถูกบันทึกไว้ในเบราว์เซอร์ของอุปกรณ์นี้"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての投稿"
@@ -41223,7 +41223,7 @@ msgstr "ใส่ความคิดเห็น"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "タグを入力して登録"
-msgstr ""
+msgstr "พิมพ์แท็กเพื่อลงทะเบียน"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "圧巻"
@@ -47887,7 +47887,7 @@ msgstr "รองรับ Markdown (# หัวข้อ, **ตัวหนา*
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
-msgstr ""
+msgstr "สามารถบันทึกแท็กที่ใช้บ่อยได้สูงสุด {MAX_SAVED_POST_TAGS} รายการ"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-switch-dialog.tsx
 msgid "切り替えない"
@@ -50416,7 +50416,7 @@ msgstr "กู้คืนพรอมต์ไม่สำเร็จ"
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "登録するタグを入力"
-msgstr ""
+msgstr "กรอกแท็กที่ต้องการบันทึก"
 
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
@@ -52555,7 +52555,7 @@ msgstr "“{name}” มีขนาด {size} ซึ่งเกิน {max} �
 
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグ"
-msgstr ""
+msgstr "แท็กที่ใช้บ่อย"
 
 #: app/components/requests/request-ui.tsx
 msgctxt "Delivered"
