@@ -39346,7 +39346,7 @@ msgstr "AI จะสร้างพรอมต์จากข้อความ
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
-msgstr ""
+msgstr "คุณสามารถจัดลำดับแท็กได้โดยการลาก (กดค้างสำหรับมือถือ)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"

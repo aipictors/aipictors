@@ -39343,7 +39343,7 @@ msgstr "AI आपके जापानी टेक्स्ट से प्�
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
-msgstr ""
+msgstr "टैग को फिर से व्यवस्थित करने के लिए ड्रैग करें (मोबाइल पर देर तक दबाएं)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"

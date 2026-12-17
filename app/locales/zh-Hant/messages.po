@@ -39344,7 +39344,7 @@ msgstr "AI 會根據日文文字產生提示詞"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
-msgstr ""
+msgstr "標籤可透過拖曳（手機版為長按）來重新排序"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"

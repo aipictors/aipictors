@@ -39345,7 +39345,7 @@ msgstr "AI sẽ tạo prompt từ văn bản tiếng Nhật của bạn"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
-msgstr ""
+msgstr "Bạn có thể kéo để sắp xếp lại thẻ (nhấn giữ trên thiết bị di động)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"

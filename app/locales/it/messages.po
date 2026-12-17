@@ -39346,7 +39346,7 @@ msgstr "L'IA crea il prompt dal tuo testo in giapponese"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグはドラッグ（スマホは長押し）で並び替えられます"
-msgstr ""
+msgstr "Trascina i tag per riordinarli (tieni premuto da cellulare)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-fanza-link.tsx
 msgid "この作品を FANZA で販売していれば、販売ページの URL を入れると作品のページにボタンを出します"
