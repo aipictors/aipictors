@@ -29,7 +29,11 @@ import {
 } from "~/routes/($lang)._main._index/components/home-works-users-recommended-section"
 import { RECOMMENDED_PER_PAGE } from "~/routes/($lang)._main._index/components/recommended-feed-contents"
 import { buildHomeEventPreviews } from "~/routes/($lang)._main._index/utils/home-event-previews"
-import { toLocaleFromLang } from "~/lib/i18n/locales"
+import { DEFAULT_LOCALE, toLocaleFromLang } from "~/lib/i18n/locales"
+import {
+  fetchReleaseTitleIndex,
+  localizeReleaseTitle,
+} from "~/utils/release-translation"
 import {
   createEmptyReleaseList,
   getRandomHomeCategories,
@@ -137,8 +141,11 @@ const memoizeReleases = async <T>(
 /**
  * トップの上に出すお知らせ（サイトのお知らせ・重要なお知らせ）。全年齢と R18 のトップで共通
  */
-export async function loadHomeReleases(nowMs: number) {
-  const [releaseList, featuredReleaseList, latestImportantRelease] =
+export async function loadHomeReleases(
+  nowMs: number,
+  locale: string = DEFAULT_LOCALE,
+) {
+  const [releaseList, featuredReleaseList, latestImportantRelease, titleIndex] =
     await Promise.all([
       memoizeReleases("list", () => fetchReleaseList({ limit: 4 })).catch(
         (): MicroCmsApiReleaseResponse => ({
@@ -154,22 +161,30 @@ export async function loadHomeReleases(nowMs: number) {
       memoizeReleases("important", () => fetchLatestImportantRelease()).catch(
         (): MicroCmsApiRelease | null => null,
       ),
+      // 日本語以外は、お知らせのタイトルをその言語の版に（R2 の表。なければ「日本語 / English」の英語の部分）
+      fetchReleaseTitleIndex(locale),
     ])
+
+  const toSummary = (release: MicroCmsApiRelease) =>
+    toReleaseSummary({
+      ...release,
+      title: localizeReleaseTitle(release, locale, titleIndex),
+    })
 
   const safeReleaseList =
     releaseList && Array.isArray(releaseList.contents)
-      ? { ...releaseList, contents: releaseList.contents.map(toReleaseSummary) }
+      ? { ...releaseList, contents: releaseList.contents.map(toSummary) }
       : createEmptyReleaseList()
 
   return {
     releaseList: safeReleaseList,
     featuredReleaseList: Array.isArray(featuredReleaseList)
-      ? featuredReleaseList.map(toReleaseSummary)
+      ? featuredReleaseList.map(toSummary)
       : [],
     importantRelease:
       latestImportantRelease &&
       isImportantReleaseVisible(latestImportantRelease, nowMs)
-        ? toReleaseSummary(latestImportantRelease)
+        ? toSummary(latestImportantRelease)
         : null,
   }
 }
@@ -272,7 +287,10 @@ export async function homeLoader(props: LoaderFunctionArgs) {
     request?.catch(() => {})
   }
 
-  const releases = await loadHomeReleases(now.getTime())
+  const releases = await loadHomeReleases(
+    now.getTime(),
+    toLocaleFromLang(props.params.lang),
+  )
 
   const baseLoaderData = createBaseHomeLoaderData({
     awardDateText,

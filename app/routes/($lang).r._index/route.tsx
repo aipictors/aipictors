@@ -208,7 +208,7 @@ export async function loader(props: LoaderFunctionArgs) {
         })
       : null,
     // お知らせは全年齢のトップと同じ（作品ではないので年齢区分は関係ない）
-    loadHomeReleases(now.getTime()),
+    loadHomeReleases(now.getTime(), toLocaleFromLang(props.params.lang)),
     // タグごとの作品も最初の HTML に入れる（拠点のキャッシュを /api/home-tag-works と共有）
     getHomeTagWorks(true).catch((): HomeTagWorksResponse => ({ rows: [] })),
   ])

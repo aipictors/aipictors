@@ -12,6 +12,11 @@ import { ReleaseTagBadge } from "~/components/release-tag-badge"
 import { config, META } from "~/config"
 import { createMeta } from "~/utils/create-meta"
 import { toReleaseCard } from "~/utils/release-card"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
+import {
+  fetchReleaseTitleIndex,
+  localizeReleaseCard,
+} from "~/utils/release-translation"
 import { SearchIcon } from "lucide-react"
 import { ReleaseCardView } from "~/components/release/release-card-view"
 import { PictorChanSays } from "~/components/pictor-chan-says"
@@ -42,16 +47,22 @@ export async function loader(props: LoaderFunctionArgs) {
   const page = Math.max(1, Number(pageParam) || 1)
   const offset = (page - 1) * limit
 
-  const data = await fetchReleaseList({
-    limit,
-    offset,
-    q: qParam,
-    tag: selectedTag,
-  })
+  const locale = toLocaleFromLang(props.params.lang)
+  const [data, titleIndex] = await Promise.all([
+    fetchReleaseList({
+      limit,
+      offset,
+      q: qParam,
+      tag: selectedTag,
+    }),
+    fetchReleaseTitleIndex(locale),
+  ])
 
   return {
     // 一覧には本文全体を入れず、カードに出す分だけにする
-    releases: data.contents.map((release) => toReleaseCard(release)),
+    releases: data.contents.map((release) =>
+      localizeReleaseCard(toReleaseCard(release), locale, titleIndex),
+    ),
     totalCount: data.totalCount,
     page,
     limit,

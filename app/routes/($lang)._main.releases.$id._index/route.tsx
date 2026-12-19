@@ -18,6 +18,13 @@ import type {
 } from "~/types/micro-cms-release-response"
 import { fetchReleaseList } from "~/utils/micro-cms-release"
 import { toReleaseCard } from "~/utils/release-card"
+import { toLocaleFromLang } from "~/lib/i18n/locales"
+import {
+  fetchReleaseTitleIndex,
+  fetchReleaseTranslation,
+  localizeReleaseCard,
+  localizeReleaseTitle,
+} from "~/utils/release-translation"
 
 /** 本文の下に出す「ほかのお知らせ」の件数 */
 const OTHER_RELEASES_COUNT = 6
@@ -32,19 +39,38 @@ export async function loader(props: LoaderFunctionArgs) {
     apiKey: config.cms.microCms.apiKey,
   })
 
-  const [data, list] = await Promise.all([
+  const locale = toLocaleFromLang(props.params.lang)
+
+  const [data, list, translation, titleIndex] = await Promise.all([
     microCmsClient.get<MicroCmsApiReleaseResponse>({
       endpoint: `releases?ids=${encodeURIComponent(props.params.id)}`,
     }),
     fetchReleaseList({ limit: OTHER_RELEASES_COUNT + 1 }),
+    // 日本語以外は、R2 に置いたその言語の版（なければ英語の版）
+    fetchReleaseTranslation(props.params.id, locale),
+    fetchReleaseTitleIndex(locale),
   ])
 
-  const release: MicroCmsApiRelease | undefined = data.contents[0]
+  const original: MicroCmsApiRelease | undefined = data.contents[0]
 
   // 消したお知らせ・間違った URL は 404（そのままだと画面が真っ白になっていた）
-  if (release === undefined) {
+  if (original === undefined) {
     throw new Response(null, { status: 404 })
   }
+
+  const release: MicroCmsApiRelease = translation
+    ? {
+        ...original,
+        title: translation.title,
+        description: translation.description,
+        thumbnail_url: translation.thumbnailUrl
+          ? { url: translation.thumbnailUrl }
+          : original.thumbnail_url,
+      }
+    : {
+        ...original,
+        title: localizeReleaseTitle(original, locale, titleIndex),
+      }
 
   const card = toReleaseCard(release)
 
@@ -65,7 +91,9 @@ export async function loader(props: LoaderFunctionArgs) {
     others: list.contents
       .filter((other) => other.id !== release.id)
       .slice(0, OTHER_RELEASES_COUNT)
-      .map((other) => toReleaseCard(other)),
+      .map((other) =>
+        localizeReleaseCard(toReleaseCard(other), locale, titleIndex),
+      ),
   }
 }
 
