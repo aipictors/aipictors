@@ -40083,7 +40083,7 @@ msgstr "यूज़र को सपोर्ट किया"
 #. placeholder {1}: formatDate(target.createdAt)
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "「{0}」（{1} 登録）"
-msgstr ""
+msgstr "«{0}» ({1} को अपलोड किया गया)"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "込めた思いや、描くときのヒントを書けます。お題ページにも表示されます。"
