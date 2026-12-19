@@ -5,6 +5,8 @@ import {
 } from "~/hooks/use-update-query-params"
 
 const globalWithWindow = globalThis as { window?: unknown }
+// テストの preload が入れた window（DOM）を、終わったら元に戻す
+const originalWindow = globalWithWindow.window
 
 /** location と history だけの window（replaceState で URL と state を書き換える） */
 const installWindow = (url: string, state: unknown) => {
@@ -33,7 +35,7 @@ const installWindow = (url: string, state: unknown) => {
 }
 
 afterEach(() => {
-  delete globalWithWindow.window
+  globalWithWindow.window = originalWindow
 })
 
 test("続けて絞り込みを変えても前の条件が URL に残る", () => {
@@ -66,6 +68,7 @@ test("URL を書き換えてもルーターの履歴の state を消さない", 
 })
 
 test("サーバーでは渡された値を使う", () => {
+  globalWithWindow.window = undefined
   expect(
     getCurrentSearchParams(new URLSearchParams("page=2")).get("page"),
   ).toBe("2")
