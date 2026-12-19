@@ -21,7 +21,13 @@ import { useLocale } from "~/hooks/use-locale"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { COIN_CAMPAIGN, isCoinCampaignActive } from "~/lib/premium-coins"
+import {
+  COIN_CAMPAIGN,
+  calcSalePriceYen,
+  getCoinSaleRate,
+  isCoinCampaignActive,
+  isCoinSaleActive,
+} from "~/lib/premium-coins"
 import { cn } from "~/lib/utils"
 import { LiteDayTrialCard } from "~/routes/($lang).generation._index/components/submission-view/lite-day-trial-card"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
@@ -412,7 +418,9 @@ export function GenerationCoinShortageDialog(props: Props) {
                 }}
                 className="min-h-9 text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
               >
-                {isCoinCampaignActive()
+                {isCoinSaleActive()
+                  ? tl`コインだけ買う（いま${Math.round(getCoinSaleRate(props.passType) * 100)}%OFF・100コイン${lp.price(calcSalePriceYen(80, props.passType))}〜）`
+                  : isCoinCampaignActive()
                   ? lp.isLocalOnly
                     ? tl`コインだけ買う（${coinPrice}〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`
                     : tl`コインだけ買う（80円〜・いま${Math.round(COIN_CAMPAIGN.rate * 100)}%増量）`

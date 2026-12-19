@@ -21,6 +21,7 @@ import {
   HomeFollowUserTabContent,
 } from "~/routes/($lang)._main._index/components/home-follow-tab-contents"
 import { HomeGuestHero } from "~/routes/($lang)._main._index/components/home-guest-hero"
+import { HomeCoinSaleBanner } from "~/routes/($lang)._main._index/components/home-coin-sale-banner"
 import { HomeImportantReleaseBanner } from "~/routes/($lang)._main._index/components/home-important-release-banner"
 import { HomeNewTabContent } from "~/routes/($lang)._main._index/components/home-new-tab-content"
 import { HomeNewcomerReactionsCard } from "~/routes/($lang)._main._index/components/home-newcomer-reactions-card"
@@ -105,6 +106,8 @@ export function HomeIndexPage(props: HomeIndexPageProps = {}) {
       {data.importantRelease && (
         <HomeImportantReleaseBanner release={data.importantRelease} />
       )}
+      {/* 期間限定のコインセール（絵つきの細い帯。期間外は出ない） */}
+      <HomeCoinSaleBanner />
       {isLoggedIn && <HomeNewcomerReactionsCard />}
       {isLoggedIn && <FirstStepsCard variant="inline" />}
 

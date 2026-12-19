@@ -2,7 +2,13 @@ import { useLingui } from "@lingui/react/macro"
 import { CoinIcon } from "~/components/coin-icon"
 import { CoinHelpDialog } from "~/components/coin-help-dialog"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
-import { COIN_CAMPAIGN, isCoinCampaignActive } from "~/lib/premium-coins"
+import { Link } from "~/lib/app/locale-router"
+import {
+  COIN_CAMPAIGN,
+  COIN_SALE,
+  isCoinCampaignActive,
+  isCoinSaleActive,
+} from "~/lib/premium-coins"
 import { Button } from "~/components/ui/button"
 import { Label } from "~/components/ui/label"
 import { Skeleton } from "~/components/ui/skeleton"
@@ -110,6 +116,14 @@ export function CoinBalanceCard(props: Props) {
         </div>
       )}
 
+      {isCoinSaleActive() && (
+        <Link
+          to={COIN_SALE.path}
+          className="block border-t bg-gradient-to-r from-amber-400/15 to-rose-400/10 px-4 py-2 font-bold text-amber-800 text-sm hover:underline md:px-5 dark:text-amber-200"
+        >
+          {tl`${i18n._(COIN_SALE.label)}：1月4日まで、コインの購入が${Math.round(COIN_SALE.rate * 100)}%OFF（プラン加入中はさらに${Math.round(COIN_SALE.memberExtraRate * 100)}%OFF）`}
+        </Link>
+      )}
       {isCoinCampaignActive() && (
         <p className="border-t bg-gradient-to-r from-fuchsia-500/10 to-amber-400/10 px-4 py-2 font-bold text-fuchsia-700 text-sm md:px-5 dark:text-fuchsia-300">
           {tl`${campaignName}：11月20日まで、コインの購入が${campaignPercent}%増量`}

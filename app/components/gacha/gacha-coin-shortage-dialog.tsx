@@ -12,7 +12,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "~/components/ui/dialog"
-import { calcOfferBonusCoins, type PremiumCoinOffer } from "~/lib/premium-coins"
+import {
+  calcOfferBonusCoins,
+  calcSalePriceYen,
+  type PremiumCoinOffer,
+} from "~/lib/premium-coins"
 import { createPremiumCoinCheckoutUrl } from "~/lib/start-premium-coin-checkout"
 import { cn } from "~/lib/utils"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
@@ -103,6 +107,10 @@ export function GachaCoinShortageDialog(props: Props) {
     return coins + bonusCoins + extra.firstPurchase + extra.member
   }
 
+  // 期間限定の値引き（決済のときもサーバーで同じ計算をする）
+  const priceOf = (priceYen: number) =>
+    calcSalePriceYen(priceYen, offer?.passType)
+
   const canDrawSingle =
     props.onDrawSingle !== undefined &&
     props.singleCost !== undefined &&
@@ -151,7 +159,7 @@ export function GachaCoinShortageDialog(props: Props) {
               <PremiumCoinIcon className="size-3.5" />
               <Trans>
                 {totalOf(exact.coins, exact.bonusCoins).toLocaleString()} コイン
-                ・¥{exact.priceYen.toLocaleString()}
+                ・¥{priceOf(exact.priceYen).toLocaleString()}
               </Trans>
             </span>
           </Button>
@@ -197,7 +205,7 @@ export function GachaCoinShortageDialog(props: Props) {
                         </span>
                       )}
                       <span className="mt-0.5 font-semibold text-sm">
-                        ¥{option.priceYen.toLocaleString()}
+                        ¥{priceOf(option.priceYen).toLocaleString()}
                       </span>
                     </button>
                   ))}

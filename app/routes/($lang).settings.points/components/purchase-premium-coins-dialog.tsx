@@ -19,12 +19,16 @@ import {
   BONUS_RATE,
   BONUS_THRESHOLD,
   COIN_CAMPAIGN,
+  COIN_SALE,
   calcBonusCoins,
   calcCampaignBonusCoins,
   calcCustomPriceYen,
   calcOfferBonusCoins,
+  calcSalePriceYen,
   FIRST_PURCHASE_BONUS_MAX,
+  getCoinSaleRate,
   isCoinCampaignActive,
+  isCoinSaleActive,
   MEMBER_BONUS_RATE,
   MIN_CUSTOM_COINS,
   PREMIUM_COIN_PACKAGES,
@@ -170,8 +174,14 @@ export function PurchasePremiumCoinsDialog(props: {
 
   const derivedTotal = derivedCoins + derivedBonus
 
-  const derivedPriceYen =
+  // 期間限定の値引き（プラン加入中は上乗せ。決済のときもサーバーで同じ計算をする）
+  const isSale = isCoinSaleActive()
+  const passType = offer?.passType ?? null
+  const salePercent = Math.round(getCoinSaleRate(passType) * 100)
+  const saleName = i18n._(COIN_SALE.label)
+  const listPriceYen =
     matchedPackage?.priceYen ?? calcCustomPriceYen(coinAmount)
+  const derivedPriceYen = calcSalePriceYen(listPriceYen, passType)
   const derivedPrice = lp.price(derivedPriceYen)
   const per100Price = lp.price(calcCustomPriceYen(100))
 
@@ -234,6 +244,25 @@ export function PurchasePremiumCoinsDialog(props: {
         </DialogHeader>
 
         <div className="space-y-4 px-4 py-4 sm:px-6">
+          {isSale && (
+            <div className="rounded-lg border border-amber-500/50 bg-gradient-to-r from-amber-400/15 to-rose-400/10 px-3 py-2 text-sm">
+              <p className="font-bold text-amber-800 dark:text-amber-200">
+                {tl`${saleName}：いまだけ${salePercent}%OFF`}
+              </p>
+              <p className="text-muted-foreground text-xs">
+                {passType
+                  ? tl`プラン加入中の${Math.round(COIN_SALE.memberExtraRate * 100)}%OFFを含みます。`
+                  : tl`プランに入っていると、さらに${Math.round(COIN_SALE.memberExtraRate * 100)}%OFF。`}{" "}
+                {tl`1月4日 23:59（日本時間）まで。`}{" "}
+                <Link
+                  to={COIN_SALE.path}
+                  className="underline underline-offset-4"
+                >
+                  {tl`くわしく`}
+                </Link>
+              </p>
+            </div>
+          )}
           {isCampaign && (
             <div className="rounded-lg border border-fuchsia-500/40 bg-gradient-to-r from-fuchsia-500/10 to-amber-400/10 px-3 py-2 text-sm">
               <p className="font-bold text-fuchsia-700 dark:text-fuchsia-300">
@@ -311,8 +340,20 @@ export function PurchasePremiumCoinsDialog(props: {
                       </span>
                     )}
                   </span>
-                  <span className="shrink-0 font-semibold tabular-nums">
-                    {lp.price(opt.priceYen)}
+                  <span className="flex shrink-0 flex-col items-end tabular-nums sm:items-start">
+                    {isSale && (
+                      <span className="text-muted-foreground text-xs line-through">
+                        {lp.price(opt.priceYen)}
+                      </span>
+                    )}
+                    <span
+                      className={cn(
+                        "font-semibold",
+                        isSale && "text-rose-600 dark:text-rose-400",
+                      )}
+                    >
+                      {lp.price(calcSalePriceYen(opt.priceYen, passType))}
+                    </span>
                   </span>
                   {isSelected && (
                     <Check className="absolute top-2 right-2 hidden h-4 w-4 text-primary sm:block" />
@@ -373,6 +414,22 @@ export function PurchasePremiumCoinsDialog(props: {
                 )}
               </dd>
             </div>
+            {isSale && (
+              <div className="flex justify-between gap-3">
+                <dt className="text-muted-foreground">{tl`お支払い`}</dt>
+                <dd>
+                  <span className="mr-1.5 text-muted-foreground text-xs line-through">
+                    {lp.price(listPriceYen)}
+                  </span>
+                  <span className="font-semibold text-rose-600 dark:text-rose-400">
+                    {derivedPrice}
+                  </span>
+                  <span className="ml-1 text-rose-600 text-xs dark:text-rose-400">
+                    {tl`（${salePercent}%OFF）`}
+                  </span>
+                </dd>
+              </div>
+            )}
             <div className="flex justify-between gap-3">
               <dt className="text-muted-foreground">{tl`購入後の保有`}</dt>
               <dd>{(props.currentBalance + derivedTotal).toLocaleString()}</dd>

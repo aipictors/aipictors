@@ -669,6 +669,7 @@ msgstr "Không thể cập nhật xu. Vui lòng thử lại sau"
 msgid "広告を更新しました"
 msgstr "Đã cập nhật quảng cáo"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "プレミアムコイン規約・ポリシー"
@@ -985,6 +986,10 @@ msgstr "Tạo sticker"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
 msgstr "Sau khi gộp, phần này sẽ tham gia vào «{0}» với tư cách là «{1}»."
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "コインセールのお知らせを閉じる"
+msgstr "Đóng thông báo ưu đãi xu"
 
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
@@ -1821,6 +1826,10 @@ msgstr "Dùng thử miễn phí gói Lite trong hôm nay — không cần thẻ.
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "Ảnh {0}"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "プラン加入中はさらに{memberPercent}%OFF"
+msgstr "Thành viên gói giảm thêm {memberPercent}%"
 
 #: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
 msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
@@ -2731,6 +2740,10 @@ msgstr "Bỏ tắt tiếng thẻ thất bại."
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "シーン・背景（例: 夕方の教室、窓から光）"
 msgstr "Bối cảnh/Nền (ví dụ: lớp học buổi chiều, ánh sáng từ cửa sổ)"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "好きな枚数（100枚から）を買うときも同じ割合で値引きします。1,000枚以上の10%おまけ、はじめての購入のおまけ、プラン加入中の20%おまけはそのまま付きます。"
+msgstr "Mua số lượng tùy chọn (từ 100 xu) cũng được giảm như vậy. Thưởng 10% khi mua từ 1.000 xu, thưởng mua lần đầu và thưởng 20% cho thành viên gói vẫn được áp dụng."
 
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
@@ -9730,6 +9743,11 @@ msgstr "Tối đa {0}"
 msgid "/月（今は{0}）"
 msgstr "/tháng (hiện tại là {0})"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "Regular price"
+msgid "通常"
+msgstr "Giá thường"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "空色の輪を飛ぶ紙飛行機と雲"
@@ -13409,6 +13427,10 @@ msgstr "Được duyệt trong vòng 24 giờ"
 msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
 msgstr "Không cần thẻ tín dụng. Gói bắt đầu từ {fromPrice}/tháng, giảm nửa giá cho tháng đầu tiên."
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "・1月4日まで"
+msgstr " · đến 4/1"
+
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
 msgid "投稿"
@@ -13921,6 +13943,10 @@ msgstr "Không thể tạo URL. Vui lòng đợi một lát rồi thử lại."
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "生成例{0}"
 msgstr "Ảnh ví dụ {0}"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{saleName}：いまだけ{salePercent}%OFF"
+msgstr "{saleName}: giảm {salePercent}% trong thời gian có hạn"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "{derivedPrice} を Stripe で支払う"
@@ -14525,6 +14551,10 @@ msgstr "Video được ưu tiên chọn. Các hình ảnh đã bị bỏ chọn.
 msgid "この人に描いてほしい…！"
 msgstr "Mình muốn người này vẽ...!"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "このセールは終了しました。ご利用ありがとうございました。"
+msgstr "Chương trình ưu đãi đã kết thúc. Cảm ơn bạn đã tham gia!"
+
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgid "すべての関連作品を表示しました"
 msgstr "Đã hiển thị tất cả tác phẩm liên quan"
@@ -14771,6 +14801,10 @@ msgstr "Khôi phục bằng {planLabel}"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "犬（伏せる）"
 msgstr "Chó (nằm)"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "最大{maxPercent}%OFF"
+msgstr "Giảm đến {maxPercent}%"
 
 #: app/components/style-creators/style-names.ts
 msgid "白黒・線画"
@@ -15095,6 +15129,10 @@ msgstr "Bài đăng công khai đầu tiên hôm nay sẽ nhận {coins} xu mi�
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
 msgstr "Sau khi đăng ký, bạn cũng có thể mời bạn bè"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "（{salePercent}%OFF）"
+msgstr " (giảm {salePercent}%)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -16756,6 +16794,10 @@ msgstr "{0} khung · {1} giây"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "Quảng bá tác phẩm này"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "値引きは決済画面の金額に反映されます。プラン加入中かどうかは購入のときに判定します。"
+msgstr "Phần giảm giá được phản ánh vào số tiền ở trang thanh toán. Tư cách thành viên gói được kiểm tra khi mua."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロンプトは「何を・どんな見た目で・どこで」を短い言葉で並べるのがコツです。日本語で書いても自動で変換されます。"
@@ -18820,6 +18862,10 @@ msgstr "Đã xảy ra lỗi hệ thống nội bộ."
 #: app/components/market/market-product-editor.tsx
 msgid "ファイルを入れる"
 msgstr "Thêm tệp"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プランを見る（さらに{extraPercent}%OFF）"
+msgstr "Xem các gói (giảm thêm {extraPercent}%)"
 
 #: app/components/album/albums-index-page.tsx
 #: app/components/market/market-dashboard-products.tsx
@@ -24178,6 +24224,11 @@ msgstr "Khung xương + Độ sâu. Ổn định nhất."
 msgid "またはクリックして選択（{0} は最大 {1}）"
 msgstr "Hoặc nhấp để chọn ({0} tối đa {1})"
 
+#. placeholder {0}: pkg.bonusCoins.toLocaleString()
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "+{0} おまけ"
+msgstr "+{0} tặng thêm"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏆 今週のランキング"
 msgstr "🏆 Bảng xếp hạng tuần này"
@@ -24667,6 +24718,10 @@ msgstr "Xác minh danh tính chưa hoàn tất. Vui lòng hoàn tất xác minh 
 msgid "期限までに承諾されませんでした。"
 msgstr "Không được chấp nhận trước thời hạn."
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+#~ msgid "プラン加入中はさらに{memberPercent}%OFF・1月4日まで"
+#~ msgstr "Thành viên gói giảm thêm {memberPercent}% · đến 4/1"
+
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんが実績「{highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう"
 msgstr "{name} đã đạt thành tích “{highlightName}”! Hãy sưu tầm huy hiệu bằng cách đăng bài, thích và đăng nhập mỗi ngày"
@@ -24799,6 +24854,10 @@ msgstr "Không có tác phẩm nào trên trang này."
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "規約確認"
 msgstr "Xem điều khoản"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "セール中の値段"
+msgstr "Giá ưu đãi"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "「{newModelName}」を追加"
@@ -25708,6 +25767,10 @@ msgstr "Cài đặt sẽ được lưu trong bộ nhớ cục bộ của trình 
 msgid "好きなキャラや絵柄を覚えたモデルを作れます。無料枠のあとは1回{loraTrainingCoins}コイン（1割引き）"
 msgstr "Tạo mô hình đã học nhân vật hoặc phong cách vẽ bạn yêu thích. Sau khi hết lượt miễn phí, mỗi lần có giá {loraTrainingCoins} xu (giảm 10%)"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "コインを購入する"
+msgstr "Mua xu"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例文"
 msgstr "Ví dụ"
@@ -25794,7 +25857,7 @@ msgid "🤫 条件はナイショにしてね"
 msgstr "🤫 Giữ bí mật về điều kiện nhé"
 
 #. placeholder {0}: totalOf(exact.coins, exact.bonusCoins).toLocaleString()
-#. placeholder {1}: exact.priceYen.toLocaleString()
+#. placeholder {1}: priceOf(exact.priceYen).toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} xu - ¥{1}"
@@ -26231,6 +26294,7 @@ msgstr "Làm cách nào để tham gia sự kiện? Tôi có thể tham gia bằ
 msgid "いいねできませんでした"
 msgstr "Không thể thích"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "購入する枚数"
 msgstr "Số lượng mua"
@@ -26364,6 +26428,11 @@ msgstr "Chọn nhiều mục để cùng tải xuống, đăng hoặc xóa"
 msgid "履歴一覧を更新"
 msgstr "Làm mới danh sách lịch sử"
 
+#. placeholder {0}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "プラン加入中の{0}%OFFを含みます。"
+msgstr "Đã gồm phần giảm thêm {0}% cho thành viên gói."
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "曲げる"
@@ -26432,6 +26501,7 @@ msgid "投稿画面の使用AIに利用者が追加したモデルです。非�
 msgstr "Các mô hình do người dùng thêm vào trên màn hình đăng bài. Nếu ẩn, mô hình sẽ biến mất khỏi danh sách và không thể thêm lại bằng cùng tên. Việc hợp nhất sẽ chuyển các tác phẩm của mô hình đó sang mô hình đích."
 
 #: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "お支払い"
 msgstr "Thanh toán"
 
@@ -27269,6 +27339,10 @@ msgstr "Đặt hàng tác phẩm từ gói của nhà sáng tạo bằng xu. B�
 msgid "ライトを{TRIAL_DAYS}日間無料で試す"
 msgstr "Dùng thử Lite miễn phí {TRIAL_DAYS} ngày"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "1月4日 23:59（日本時間）まで。"
+msgstr "Đến 23:59 ngày 4/1 (giờ Nhật Bản)."
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "{genreLabel}向けのプロンプトにしました"
 msgstr "Đã đặt prompt cho {genreLabel}"
@@ -27641,6 +27715,10 @@ msgstr "hoặc"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "プラン「{0}」"
 msgstr "Gói “{0}”"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "全パック{salePercent}%OFF・プラン加入中はさらに{extraPercent}%OFF"
+msgstr "Mọi gói giảm {salePercent}% · thành viên gói giảm thêm {extraPercent}%"
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM"
@@ -30415,6 +30493,10 @@ msgstr "Nếu đơn đặt hàng bị từ chối, hết hạn hoặc bị hủy
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "モデルを管理"
 msgstr "Quản lý mô hình"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "くわしく"
+msgstr "Chi tiết"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "おいしそうな質感"
@@ -34319,6 +34401,11 @@ msgstr "Hơn 2 năm"
 msgid "18歳以上の方向けの、成人向けのコラムを読めます。"
 msgstr "Đọc các bài viết dành cho người lớn (trên 18 tuổi)."
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "meta"
+msgid "年末年始コインセール：プレミアムコインが最大15%OFF"
+msgstr "Ưu đãi xu cuối năm: xu premium giảm đến 15%"
+
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "{count} 件"
 msgstr "{count} mục"
@@ -35094,6 +35181,11 @@ msgstr "4 định dạng: VRM, glTF, FBX và Blender"
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
 msgstr "Không thể xóa."
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "meta"
+msgid "2026年12月19日〜2027年1月4日、プレミアムコインの購入が全パック10%OFF。プラン加入中はさらに5%OFF（合わせて15%OFF）。"
+msgstr "Từ 19/12/2026 đến 4/1/2027, mọi gói xu premium giảm 10%. Thành viên gói được giảm thêm 5% (tổng 15%)."
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
@@ -36904,6 +36996,10 @@ msgstr "Tôi có thể hủy bất kỳ lúc nào không?"
 msgid "形をほぼ変えずに塗りや画風だけ変えたいとき"
 msgstr "Giữ nguyên hình dạng, chỉ thay đổi màu sắc và phong cách"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "プレミアムコインが最大{maxPercent}%OFF"
+msgstr "Xu premium giảm đến {maxPercent}%"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このバッジは選べません"
@@ -37647,6 +37743,10 @@ msgstr "Không thể lưu. Không đủ dung lượng bộ nhớ trình duyệt 
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "てんしのわ"
 msgstr "Vòng hào quang"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "ウェブ（Stripe）での購入が対象です。"
+msgstr "Áp dụng cho giao dịch mua trên web (Stripe)."
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
@@ -41319,6 +41419,10 @@ msgstr "Hành trình 4 năm"
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "紹介リンクを読み込めませんでした。時間をおいてページを開き直してください。"
 msgstr "Không thể tải liên kết giới thiệu của bạn. Vui lòng mở lại trang sau một lát."
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "セール（{salePercent}%OFF）"
+msgstr "Ưu đãi (giảm {salePercent}%)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "報告した返信です"
@@ -45071,6 +45175,10 @@ msgstr "Tay trái"
 msgid "この日が見送りでも別の日に回せます"
 msgstr "Có thể dời sang ngày khác nếu ngày này bị bỏ qua"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プレミアムコインが最大{memberPercent}%OFF"
+msgstr "Xu premium giảm đến {memberPercent}%"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "このサイトについて"
 msgstr "Giới thiệu trang web này"
@@ -46607,6 +46715,10 @@ msgstr "Để tiếp tục tạm dừng, vui lòng đăng xuất."
 msgid "お気に入り登録に失敗しました"
 msgstr "Thêm vào mục yêu thích thất bại"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "購入したプレミアムコインの有効期限（購入から3か月）や返金の扱いは、通常の購入と同じです。"
+msgstr "Thời hạn (3 tháng kể từ khi mua) và quy định hoàn tiền của xu premium giống như khi mua thông thường."
+
 #: app/components/book-reader/book-reader.tsx
 msgid "大きく"
 msgstr "Lớn hơn"
@@ -48015,6 +48127,13 @@ msgstr "Tìm các tác phẩm có cả thẻ “{tagLabel}” và “{0}”"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"
 msgstr "Đã thử nhiều lần nhưng đánh giá AI không trả về kết quả. Có một số nội dung không thể đánh giá."
+
+#. placeholder {0}: i18n._(COIN_SALE.label)
+#. placeholder {1}: Math.round(COIN_SALE.rate * 100)
+#. placeholder {2}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/coin-balance-card.tsx
+msgid "{0}：1月4日まで、コインの購入が{1}%OFF（プラン加入中はさらに{2}%OFF）"
+msgstr "{0}: giảm {1}% khi mua xu đến 4/1 (thành viên gói giảm thêm {2}%)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #~ msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
@@ -49692,6 +49811,10 @@ msgstr "Dù sở thích của tôi là xem tác phẩm, nhưng tôi cũng chưa 
 msgid "元の画像は残したまま、背景が透明な PNG を作ります"
 msgstr "Tạo ảnh PNG có nền trong suốt mà vẫn giữ lại ảnh gốc"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プラン加入中（{memberPercent}%OFF）"
+msgstr "Thành viên gói (giảm {memberPercent}%)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
 msgid "LoRA は {maxLoraCount} 個まで使えます。どれかを外してから追加してください"
@@ -49714,6 +49837,11 @@ msgstr "{0} series R18 có thể xem tại trang R18"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "Email"
+
+#. placeholder {0}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "プランに入っていると、さらに{0}%OFF。"
+msgstr "Thành viên gói được giảm thêm {0}%."
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "興味なし"
@@ -49944,6 +50072,7 @@ msgctxt "gacha-prize"
 msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
 msgstr "Kỷ niệm 36 tháng đồng hành. Viền đá quý cầu vồng, kèm vòng nguyệt quế vàng và vương miện."
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "Lưu ý"
@@ -50033,6 +50162,10 @@ msgstr "Số lần sử dụng sticker"
 #: app/lib/user-models/generation.ts
 msgid "{minutes}分{secs}秒"
 msgstr "{minutes} phút {secs} giây"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "2026年12月19日〜2027年1月4日 23:59（日本時間）"
+msgstr "19/12/2026 – 23:59 ngày 4/1/2027 (giờ Nhật Bản)"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "区分の目安は R-18 追加規約（https://www.aipictors.com/terms/r18 ）をご覧ください"
@@ -51654,6 +51787,10 @@ msgstr "Không cho phép bình luận"
 msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
 msgstr "URL tác phẩm gốc, URL hồ sơ hoặc ID người dùng"
 
+#: app/lib/premium-coins.ts
+msgid "年末年始コインセール"
+msgstr "Ưu đãi xu cuối năm"
+
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "ラフから仕上げる"
 msgstr "Hoàn thiện từ bản nháp"
@@ -52415,6 +52552,12 @@ msgstr "Yêu cầu đặt hàng {title} đã bị từ chối. Toàn bộ xu đ�
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"
 msgstr "Dành cho bạn"
+
+#. placeholder {0}: Math.round(getCoinSaleRate(props.passType) * 100)
+#. placeholder {1}: lp.price(calcSalePriceYen(80, props.passType))
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（いま{0}%OFF・100コイン{1}〜）"
+msgstr "Chỉ mua xu (đang giảm {0}% · 100 xu từ {1})"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "スタンダード・プレミアムプランで週に1作品使えます"

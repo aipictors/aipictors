@@ -669,6 +669,7 @@ msgstr "ไม่สามารถอัปเดตเหรียญได้
 msgid "広告を更新しました"
 msgstr "อัปเดตโฆษณาแล้ว"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "プレミアムコイン規約・ポリシー"
@@ -985,6 +986,10 @@ msgstr "สร้างสติกเกอร์"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
 msgstr "เมื่อรวมแล้วจะเข้าไปอยู่ในกลุ่ม “{0}” ในฐานะ “{1}”"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "コインセールのお知らせを閉じる"
+msgstr "ปิดประกาศเซลเหรียญ"
 
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
@@ -1821,6 +1826,10 @@ msgstr "ทดลองใช้แพ็กเกจ Lite ฟรีเฉพา
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "รูปภาพที่ {0}"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "プラン加入中はさらに{memberPercent}%OFF"
+msgstr "สมาชิกแพ็กเกจลดเพิ่ม {memberPercent}%"
 
 #: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
 msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
@@ -2731,6 +2740,10 @@ msgstr "การเลิกปิดเสียงแท็กล้มเห
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "シーン・背景（例: 夕方の教室、窓から光）"
 msgstr "ฉาก/พื้นหลัง (เช่น ห้องเรียนตอนเย็น, แสงจากหน้าต่าง)"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "好きな枚数（100枚から）を買うときも同じ割合で値引きします。1,000枚以上の10%おまけ、はじめての購入のおまけ、プラン加入中の20%おまけはそのまま付きます。"
+msgstr "ซื้อจำนวนที่กำหนดเอง (ตั้งแต่ 100 เหรียญ) ก็ได้ส่วนลดเท่ากัน โบนัส 10% เมื่อซื้อ 1,000 เหรียญขึ้นไป โบนัสซื้อครั้งแรก และโบนัส 20% ของสมาชิกแพ็กเกจยังได้รับตามปกติ"
 
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
@@ -9730,6 +9743,11 @@ msgstr "สูงสุด {0}"
 msgid "/月（今は{0}）"
 msgstr "/เดือน (ปัจจุบัน {0})"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "Regular price"
+msgid "通常"
+msgstr "ราคาปกติ"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "空色の輪を飛ぶ紙飛行機と雲"
@@ -13409,6 +13427,10 @@ msgstr "ตรวจสอบแล้วภายใน 24 ชั่วโม�
 msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
 msgstr "ไม่จำเป็นต้องใช้บัตรเครดิต แพ็กเกจเริ่มต้นที่ {fromPrice} ต่อเดือน และลดราคาครึ่งหนึ่งในเดือนแรก"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "・1月4日まで"
+msgstr " · ถึง 4 ม.ค."
+
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
 msgid "投稿"
@@ -13921,6 +13943,10 @@ msgstr "ไม่สามารถสร้าง URL ได้ โปรดร
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "生成例{0}"
 msgstr "ตัวอย่างการสร้าง {0}"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{saleName}：いまだけ{salePercent}%OFF"
+msgstr "{saleName}: ลด {salePercent}% ช่วงเวลาจำกัด"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "{derivedPrice} を Stripe で支払う"
@@ -14525,6 +14551,10 @@ msgstr "เลือกวิดีโอเป็นหลักแล้ว �
 msgid "この人に描いてほしい…！"
 msgstr "อยากให้คนนี้วาดให้จัง…!"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "このセールは終了しました。ご利用ありがとうございました。"
+msgstr "เซลนี้สิ้นสุดแล้ว ขอบคุณที่ร่วมสนุก"
+
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgid "すべての関連作品を表示しました"
 msgstr "แสดงผลงานที่เกี่ยวข้องทั้งหมดแล้ว"
@@ -14771,6 +14801,10 @@ msgstr "กู้คืนด้วย {planLabel}"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "犬（伏せる）"
 msgstr "สุนัข (หมอบ)"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "最大{maxPercent}%OFF"
+msgstr "ลดสูงสุด {maxPercent}%"
 
 #: app/components/style-creators/style-names.ts
 msgid "白黒・線画"
@@ -15095,6 +15129,10 @@ msgstr "โพสต์สาธารณะครั้งแรกของว
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
 msgstr "เมื่อลงทะเบียนแล้ว คุณก็สามารถเชิญเพื่อนได้เช่นกัน"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "（{salePercent}%OFF）"
+msgstr " (ลด {salePercent}%)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -16756,6 +16794,10 @@ msgstr "{0} เฟรม · {1} วินาที"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "โปรโมตผลงานนี้"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "値引きは決済画面の金額に反映されます。プラン加入中かどうかは購入のときに判定します。"
+msgstr "ส่วนลดจะแสดงในยอดเงินที่หน้าชำระเงิน การเป็นสมาชิกแพ็กเกจจะตรวจสอบตอนซื้อ"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロンプトは「何を・どんな見た目で・どこで」を短い言葉で並べるのがコツです。日本語で書いても自動で変換されます。"
@@ -18820,6 +18862,10 @@ msgstr "เกิดข้อผิดพลาดภายในระบบ"
 #: app/components/market/market-product-editor.tsx
 msgid "ファイルを入れる"
 msgstr "เพิ่มไฟล์"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プランを見る（さらに{extraPercent}%OFF）"
+msgstr "ดูแพ็กเกจ (ลดเพิ่ม {extraPercent}%)"
 
 #: app/components/album/albums-index-page.tsx
 #: app/components/market/market-dashboard-products.tsx
@@ -24179,6 +24225,11 @@ msgstr "โครงกระดูก + ความลึก ช่วยใ�
 msgid "またはクリックして選択（{0} は最大 {1}）"
 msgstr "หรือคลิกเพื่อเลือก ({0} สูงสุด {1})"
 
+#. placeholder {0}: pkg.bonusCoins.toLocaleString()
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "+{0} おまけ"
+msgstr "+{0} โบนัส"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏆 今週のランキング"
 msgstr "🏆 อันดับสัปดาห์นี้"
@@ -24668,6 +24719,10 @@ msgstr "การยืนยันตัวตนยังไม่สมบู
 msgid "期限までに承諾されませんでした。"
 msgstr "ไม่ได้รับการตอบรับภายในกำหนดเวลา"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+#~ msgid "プラン加入中はさらに{memberPercent}%OFF・1月4日まで"
+#~ msgstr "สมาชิกแพ็กเกจลดเพิ่ม {memberPercent}% · ถึง 4 ม.ค."
+
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんが実績「{highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう"
 msgstr "{name} ปลดล็อกความสำเร็จ “{highlightName}”! สะสมเหรียญตราจากการโพสต์ กดถูกใจ และเข้าสู่ระบบทุกวัน"
@@ -24800,6 +24855,10 @@ msgstr "ไม่มีผลงานในหน้านี้"
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "規約確認"
 msgstr "ตรวจสอบข้อกำหนด"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "セール中の値段"
+msgstr "ราคาช่วงเซล"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "「{newModelName}」を追加"
@@ -25709,6 +25768,10 @@ msgstr "การตั้งค่าจะถูกบันทึกไว้
 msgid "好きなキャラや絵柄を覚えたモデルを作れます。無料枠のあとは1回{loraTrainingCoins}コイン（1割引き）"
 msgstr "สร้างโมเดลที่จดจำตัวละครหรือลายเส้นที่คุณชอบได้ หลังจากใช้โควตาฟรีแล้วราคา 1 ครั้งคือ {loraTrainingCoins} เหรียญ (ลด 10%)"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "コインを購入する"
+msgstr "ซื้อเหรียญ"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例文"
 msgstr "ตัวอย่าง"
@@ -25795,7 +25858,7 @@ msgid "🤫 条件はナイショにしてね"
 msgstr "🤫 เงื่อนไขเป็นความลับนะ"
 
 #. placeholder {0}: totalOf(exact.coins, exact.bonusCoins).toLocaleString()
-#. placeholder {1}: exact.priceYen.toLocaleString()
+#. placeholder {1}: priceOf(exact.priceYen).toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} เหรียญ ¥{1}"
@@ -26232,6 +26295,7 @@ msgstr "จะเข้าร่วมอีเวนต์ได้อย่า
 msgid "いいねできませんでした"
 msgstr "ไม่สามารถถูกใจได้"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "購入する枚数"
 msgstr "จำนวนที่ต้องการซื้อ"
@@ -26365,6 +26429,11 @@ msgstr "เลือกหลายรายการเพื่อดาวน
 msgid "履歴一覧を更新"
 msgstr "รีเฟรชประวัติ"
 
+#. placeholder {0}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "プラン加入中の{0}%OFFを含みます。"
+msgstr "รวมส่วนลดเพิ่ม {0}% สำหรับสมาชิกแพ็กเกจแล้ว"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "曲げる"
@@ -26433,6 +26502,7 @@ msgid "投稿画面の使用AIに利用者が追加したモデルです。非�
 msgstr "โมเดลที่ผู้ใช้เพิ่มในหน้าโพสต์ หากซ่อน โมเดลจะหายไปจากรายการและไม่สามารถเพิ่มใหม่ด้วยชื่อเดิมได้ การผสานจะย้ายผลงานของโมเดลนั้นไปยังโมเดลเป้าหมาย"
 
 #: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "お支払い"
 msgstr "การชำระเงิน"
 
@@ -27270,6 +27340,10 @@ msgstr "สั่งคอมมิชชันผลงานจากแพ็
 msgid "ライトを{TRIAL_DAYS}日間無料で試す"
 msgstr "ทดลองใช้ Lite ฟรี {TRIAL_DAYS} วัน"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "1月4日 23:59（日本時間）まで。"
+msgstr "ถึง 4 ม.ค. เวลา 23:59 น. (เวลาญี่ปุ่น)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "{genreLabel}向けのプロンプトにしました"
 msgstr "ตั้งค่าพรอมต์สำหรับ {genreLabel} แล้ว"
@@ -27642,6 +27716,10 @@ msgstr "หรือ"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "プラン「{0}」"
 msgstr "แพ็กเกจ “{0}”"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "全パック{salePercent}%OFF・プラン加入中はさらに{extraPercent}%OFF"
+msgstr "ทุกแพ็กลด {salePercent}% · สมาชิกแพ็กเกจลดเพิ่ม {extraPercent}%"
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM"
@@ -30416,6 +30494,10 @@ msgstr "หากถูกปฏิเสธ หมดอายุ หรือ�
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "モデルを管理"
 msgstr "จัดการโมเดล"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "くわしく"
+msgstr "รายละเอียด"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "おいしそうな質感"
@@ -34320,6 +34402,11 @@ msgstr "2 ปีขึ้นไป"
 msgid "18歳以上の方向けの、成人向けのコラムを読めます。"
 msgstr "อ่านคอลัมน์ผู้ใหญ่สำหรับผู้ที่มีอายุ 18 ปีขึ้นไป"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "meta"
+msgid "年末年始コインセール：プレミアムコインが最大15%OFF"
+msgstr "เซลเหรียญส่งท้ายปี: เหรียญพรีเมียมลดสูงสุด 15%"
+
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "{count} 件"
 msgstr "{count} รายการ"
@@ -35095,6 +35182,11 @@ msgstr "4 รูปแบบ: VRM, glTF, FBX และ Blender"
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
 msgstr "ลบไม่สำเร็จ"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "meta"
+msgid "2026年12月19日〜2027年1月4日、プレミアムコインの購入が全パック10%OFF。プラン加入中はさらに5%OFF（合わせて15%OFF）。"
+msgstr "19 ธ.ค. 2026 – 4 ม.ค. 2027 ทุกแพ็กเหรียญพรีเมียมลด 10% สมาชิกแพ็กเกจลดเพิ่มอีก 5% (รวม 15%)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
@@ -36905,6 +36997,10 @@ msgstr "สามารถยกเลิกเมื่อไหร่ก็ไ
 msgid "形をほぼ変えずに塗りや画風だけ変えたいとき"
 msgstr "เมื่อต้องการเปลี่ยนแค่สีและลายเส้นโดยไม่เปลี่ยนรูปทรง"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "プレミアムコインが最大{maxPercent}%OFF"
+msgstr "เหรียญพรีเมียมลดสูงสุด {maxPercent}%"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このバッジは選べません"
@@ -37648,6 +37744,10 @@ msgstr "ไม่สามารถบันทึกได้ เนื่อ�
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "てんしのわ"
 msgstr "วงแหวน"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "ウェブ（Stripe）での購入が対象です。"
+msgstr "ใช้ได้กับการซื้อบนเว็บ (Stripe)"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
@@ -41320,6 +41420,10 @@ msgstr "เส้นทาง 4 ปี"
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "紹介リンクを読み込めませんでした。時間をおいてページを開き直してください。"
 msgstr "ไม่สามารถโหลดลิงก์เชิญได้ กรุณาเปิดหน้านี้ใหม่อีกครั้งในภายหลัง"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "セール（{salePercent}%OFF）"
+msgstr "เซล (ลด {salePercent}%)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "報告した返信です"
@@ -45072,6 +45176,10 @@ msgstr "มือซ้าย"
 msgid "この日が見送りでも別の日に回せます"
 msgstr "สามารถเลื่อนไปวันอื่นได้"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プレミアムコインが最大{memberPercent}%OFF"
+msgstr "เหรียญพรีเมียมลดสูงสุด {memberPercent}%"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "このサイトについて"
 msgstr "เกี่ยวกับเว็บไซต์นี้"
@@ -46608,6 +46716,10 @@ msgstr "หากต้องการระงับต่อไป โปร�
 msgid "お気に入り登録に失敗しました"
 msgstr "ติดตามแท็กล้มเหลว"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "購入したプレミアムコインの有効期限（購入から3か月）や返金の扱いは、通常の購入と同じです。"
+msgstr "อายุการใช้งาน (3 เดือนหลังซื้อ) และเงื่อนไขการคืนเงินของเหรียญพรีเมียมเหมือนการซื้อตามปกติ"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "大きく"
 msgstr "ใหญ่ขึ้น"
@@ -48016,6 +48128,13 @@ msgstr "ค้นหาผลงานที่ติดทั้งแท็ก
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"
 msgstr "ลองหลายครั้งแล้วแต่ AI ไม่คืนค่าการประเมิน เนื้อหาบางส่วนอาจไม่สามารถประเมินได้"
+
+#. placeholder {0}: i18n._(COIN_SALE.label)
+#. placeholder {1}: Math.round(COIN_SALE.rate * 100)
+#. placeholder {2}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/coin-balance-card.tsx
+msgid "{0}：1月4日まで、コインの購入が{1}%OFF（プラン加入中はさらに{2}%OFF）"
+msgstr "{0}: ซื้อเหรียญลด {1}% ถึง 4 ม.ค. (สมาชิกแพ็กเกจลดเพิ่ม {2}%)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #~ msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
@@ -49693,6 +49812,10 @@ msgstr "ถึงฉันจะชอบดูผลงานเป็นงา
 msgid "元の画像は残したまま、背景が透明な PNG を作ります"
 msgstr "สร้างไฟล์ PNG ที่มีพื้นหลังโปร่งใสโดยเก็บรูปภาพต้นฉบับไว้"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プラン加入中（{memberPercent}%OFF）"
+msgstr "สมาชิกแพ็กเกจ (ลด {memberPercent}%)"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
 msgid "LoRA は {maxLoraCount} 個まで使えます。どれかを外してから追加してください"
@@ -49715,6 +49838,11 @@ msgstr "ซีรีส์ R18 {0} รายการดูได้ที่ห
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "อีเมล"
+
+#. placeholder {0}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "プランに入っていると、さらに{0}%OFF。"
+msgstr "สมาชิกแพ็กเกจลดเพิ่มอีก {0}%"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "興味なし"
@@ -49945,6 +50073,7 @@ msgctxt "gacha-prize"
 msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
 msgstr "ฉลองสมาชิกต่อเนื่อง 36 เดือน ขอบอัญมณีสีรุ้ง พร้อมช่อลอเรลทองและมงกุฎ"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "หมายเหตุ"
@@ -50034,6 +50163,10 @@ msgstr "จำนวนครั้งที่ใช้สติกเกอร
 #: app/lib/user-models/generation.ts
 msgid "{minutes}分{secs}秒"
 msgstr "{minutes} นาที {secs} วินาที"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "2026年12月19日〜2027年1月4日 23:59（日本時間）"
+msgstr "19 ธ.ค. 2026 – 4 ม.ค. 2027 เวลา 23:59 น. (เวลาญี่ปุ่น)"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "区分の目安は R-18 追加規約（https://www.aipictors.com/terms/r18 ）をご覧ください"
@@ -51655,6 +51788,10 @@ msgstr "ไม่อนุญาตให้แสดงความคิดเ
 msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
 msgstr "URL ผลงานเดิม, URL โปรไฟล์ หรือไอดีผู้ใช้"
 
+#: app/lib/premium-coins.ts
+msgid "年末年始コインセール"
+msgstr "เซลเหรียญส่งท้ายปี"
+
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "ラフから仕上げる"
 msgstr "ตกแต่งจากภาพร่าง"
@@ -52416,6 +52553,12 @@ msgstr "คอมมิชชัน {title} ถูกปฏิเสธ ระ�
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"
 msgstr "สำหรับคุณ"
+
+#. placeholder {0}: Math.round(getCoinSaleRate(props.passType) * 100)
+#. placeholder {1}: lp.price(calcSalePriceYen(80, props.passType))
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（いま{0}%OFF・100コイン{1}〜）"
+msgstr "ซื้อเฉพาะเหรียญ (ตอนนี้ลด {0}% · 100 เหรียญเริ่มต้น {1})"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "スタンダード・プレミアムプランで週に1作品使えます"

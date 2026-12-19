@@ -669,6 +669,7 @@ msgstr "無法更新金幣，請稍後再試"
 msgid "広告を更新しました"
 msgstr "已更新廣告"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "プレミアムコイン規約・ポリシー"
@@ -985,6 +986,10 @@ msgstr "製作貼圖"
 #: app/components/user-models/user-model-version-fields.tsx
 msgid "まとめると「{0}」のまとまりに「{1}」として入ります。"
 msgstr "合併後，將會以「{1}」加入「{0}」中。"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "コインセールのお知らせを閉じる"
+msgstr "關閉金幣特賣公告"
 
 #: app/components/requests/request-ui.tsx
 msgid "{imageCount, plural, other {{imageCount}枚}}"
@@ -1821,6 +1826,10 @@ msgstr "無需登錄信用卡，今天即可免費試用 Lite 方案。"
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 msgid "{0}枚目"
 msgstr "第 {0} 張"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "プラン加入中はさらに{memberPercent}%OFF"
+msgstr "方案會員再享 {memberPercent}% OFF"
 
 #: app/routes/($lang)._main.new.image/utils/auto-silent-notice.ts
 msgid "短い時間に続けて投稿したため、この作品は「新着非公開」で投稿されました。作品ページやプロフィールには表示され、新着一覧にだけ表示されません。"
@@ -2731,6 +2740,10 @@ msgstr "解除標籤靜音失敗。"
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "シーン・背景（例: 夕方の教室、窓から光）"
 msgstr "場景／背景（例如：傍晚的教室、從窗戶透出的光）"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "好きな枚数（100枚から）を買うときも同じ割合で値引きします。1,000枚以上の10%おまけ、はじめての購入のおまけ、プラン加入中の20%おまけはそのまま付きます。"
+msgstr "自訂數量（100 枚起）也享相同折扣。1,000 枚以上的 10% 加贈、首次購買加贈、方案會員的 20% 加贈照常提供。"
 
 #: app/components/verification-dialog.tsx
 msgid "認証が失敗いたしました。"
@@ -9729,6 +9742,11 @@ msgstr "〜{0}"
 msgid "/月（今は{0}）"
 msgstr "/月（目前 {0}）"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "Regular price"
+msgid "通常"
+msgstr "原價"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "空色の輪を飛ぶ紙飛行機と雲"
@@ -13408,6 +13426,10 @@ msgstr "24 小時內確認"
 msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
 msgstr "無需信用卡。方案每月 {fromPrice} 起，首月半價。"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "・1月4日まで"
+msgstr "・至 1 月 4 日"
+
 #: app/routes/($lang).my.histories/route.tsx
 msgctxt "Posted"
 msgid "投稿"
@@ -13920,6 +13942,10 @@ msgstr "無法產生 URL，請稍候再試。"
 #: app/routes/($lang)._main.plus._index/components/plus-hero.tsx
 msgid "生成例{0}"
 msgstr "範例 {0}"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "{saleName}：いまだけ{salePercent}%OFF"
+msgstr "{saleName}：限時 {salePercent}% OFF"
 
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "{derivedPrice} を Stripe で支払う"
@@ -14524,6 +14550,10 @@ msgstr "已優先選擇影片，圖片已清除。"
 msgid "この人に描いてほしい…！"
 msgstr "好想請這個人幫我畫…！"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "このセールは終了しました。ご利用ありがとうございました。"
+msgstr "本次特賣已結束，感謝您的參與。"
+
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgid "すべての関連作品を表示しました"
 msgstr "已顯示所有相關作品"
@@ -14770,6 +14800,10 @@ msgstr "以 {planLabel} 恢復"
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "犬（伏せる）"
 msgstr "狗（趴下）"
+
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "最大{maxPercent}%OFF"
+msgstr "最高 {maxPercent}% OFF"
 
 #: app/components/style-creators/style-names.ts
 msgid "白黒・線画"
@@ -15094,6 +15128,10 @@ msgstr "今天首次公開投稿可獲得 {coins} 枚免費代幣。"
 #: app/routes/($lang)._main.invite/components/invite-reward-steps.tsx
 msgid "登録したら、あなたも友だちを招待できます"
 msgstr "註冊後，你也可以邀請朋友"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "（{salePercent}%OFF）"
+msgstr "（{salePercent}% OFF）"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -16755,6 +16793,10 @@ msgstr "{0} 幀 ／ {1} 秒"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "この作品を宣伝する"
 msgstr "宣傳此作品"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "値引きは決済画面の金額に反映されます。プラン加入中かどうかは購入のときに判定します。"
+msgstr "折扣會反映在付款畫面的金額中。是否為方案會員將於購買時判定。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "プロンプトは「何を・どんな見た目で・どこで」を短い言葉で並べるのがコツです。日本語で書いても自動で変換されます。"
@@ -18818,6 +18860,10 @@ msgstr "系統內部發生錯誤。"
 #: app/components/market/market-product-editor.tsx
 msgid "ファイルを入れる"
 msgstr "放入檔案"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プランを見る（さらに{extraPercent}%OFF）"
+msgstr "查看方案（再享 {extraPercent}% OFF）"
 
 #: app/components/album/albums-index-page.tsx
 #: app/components/market/market-dashboard-products.tsx
@@ -24177,6 +24223,11 @@ msgstr "骨架＋深度。最不易崩壞"
 msgid "またはクリックして選択（{0} は最大 {1}）"
 msgstr "或點擊選擇（{0} 最大 {1}）"
 
+#. placeholder {0}: pkg.bonusCoins.toLocaleString()
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "+{0} おまけ"
+msgstr "+{0} 加贈"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏆 今週のランキング"
 msgstr "🏆 本週排行榜"
@@ -24666,6 +24717,10 @@ msgstr "尚未完成身分驗證，請完成身分驗證。"
 msgid "期限までに承諾されませんでした。"
 msgstr "未在期限內被接受。"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+#~ msgid "プラン加入中はさらに{memberPercent}%OFF・1月4日まで"
+#~ msgstr "方案會員再享 {memberPercent}% OFF・至 1 月 4 日"
+
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんが実績「{highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう"
 msgstr "{name} 達成了成就「{highlightName}」！透過發布、按讚、每日登入來收集徽章吧"
@@ -24798,6 +24853,10 @@ msgstr "此頁面沒有作品。"
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "規約確認"
 msgstr "確認條款"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "セール中の値段"
+msgstr "特賣價格"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "「{newModelName}」を追加"
@@ -25707,6 +25766,10 @@ msgstr "設定會儲存在瀏覽器的本機儲存空間"
 msgid "好きなキャラや絵柄を覚えたモデルを作れます。無料枠のあとは1回{loraTrainingCoins}コイン（1割引き）"
 msgstr "可以製作學習了喜愛角色或畫風的模型。超過免費額度後每次為{loraTrainingCoins}金幣（9 折）"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "コインを購入する"
+msgstr "購買金幣"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例文"
 msgstr "範例"
@@ -25793,7 +25856,7 @@ msgid "🤫 条件はナイショにしてね"
 msgstr "🤫 達成條件請保密喔"
 
 #. placeholder {0}: totalOf(exact.coins, exact.bonusCoins).toLocaleString()
-#. placeholder {1}: exact.priceYen.toLocaleString()
+#. placeholder {1}: priceOf(exact.priceYen).toLocaleString()
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} 金幣 ／ ¥{1}"
@@ -26230,6 +26293,7 @@ msgstr "如何參加活動？預約發布也能參加嗎？"
 msgid "いいねできませんでした"
 msgstr "無法按讚"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "購入する枚数"
 msgstr "購買數量"
@@ -26363,6 +26427,11 @@ msgstr "可多選後批次下載、發布或刪除"
 msgid "履歴一覧を更新"
 msgstr "重新整理紀錄列表"
 
+#. placeholder {0}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "プラン加入中の{0}%OFFを含みます。"
+msgstr "已含方案會員的 {0}% OFF。"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "曲げる"
@@ -26431,6 +26500,7 @@ msgid "投稿画面の使用AIに利用者が追加したモデルです。非�
 msgstr "這些是使用者在發布頁面的「使用 AI」中新增的模型。隱藏後會從列表中消失，且無法以相同名稱重新新增。合併後，該模型的作品會改為合併目標模型。"
 
 #: app/routes/($lang).requests.new/route.tsx
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
 msgid "お支払い"
 msgstr "付款"
 
@@ -27268,6 +27338,10 @@ msgstr "從創作者的方案中委託作品，可用免費金幣或進階金幣
 msgid "ライトを{TRIAL_DAYS}日間無料で試す"
 msgstr "免費試用 Lite {TRIAL_DAYS} 天"
 
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "1月4日 23:59（日本時間）まで。"
+msgstr "至 1 月 4 日 23:59（日本時間）。"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "{genreLabel}向けのプロンプトにしました"
 msgstr "已設為 {genreLabel} 專用提示詞"
@@ -27640,6 +27714,10 @@ msgstr "或"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "プラン「{0}」"
 msgstr "方案「{0}」"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "全パック{salePercent}%OFF・プラン加入中はさらに{extraPercent}%OFF"
+msgstr "全方案 {salePercent}% OFF・方案會員再享 {extraPercent}% OFF"
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM"
@@ -30414,6 +30492,10 @@ msgstr "被婉拒、逾期，或超過交期而取消時，金幣會全額退還
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "モデルを管理"
 msgstr "管理模型"
+
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "くわしく"
+msgstr "詳情"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "おいしそうな質感"
@@ -34318,6 +34400,11 @@ msgstr "2 年以上"
 msgid "18歳以上の方向けの、成人向けのコラムを読めます。"
 msgstr "閱讀適合 18 歲以上讀者的成人專欄。"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "meta"
+msgid "年末年始コインセール：プレミアムコインが最大15%OFF"
+msgstr "年末年初金幣特賣：進階金幣最高 15% OFF"
+
 #: app/routes/($lang)._main.generation.studio.scenes._index/components/studio-scenes-page.tsx
 msgid "{count} 件"
 msgstr "{count} 件"
@@ -35093,6 +35180,11 @@ msgstr "VRM / glTF / FBX / Blender 4 種格式"
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
 msgstr "刪除失敗。"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgctxt "meta"
+msgid "2026年12月19日〜2027年1月4日、プレミアムコインの購入が全パック10%OFF。プラン加入中はさらに5%OFF（合わせて15%OFF）。"
+msgstr "2026 年 12 月 19 日至 2027 年 1 月 4 日，進階金幣全方案 10% OFF。方案會員再享 5% OFF（合計 15% OFF）。"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ユーザー・プロンプト"
@@ -36903,6 +36995,10 @@ msgstr "可以隨時取消嗎？"
 msgid "形をほぼ変えずに塗りや画風だけ変えたいとき"
 msgstr "想幾乎不改變形狀、只改變上色或畫風時"
 
+#: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
+msgid "プレミアムコインが最大{maxPercent}%OFF"
+msgstr "進階金幣最高 {maxPercent}% OFF"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "このバッジは選べません"
@@ -37646,6 +37742,10 @@ msgstr "無法儲存。瀏覽器儲存空間不足（移除背景圖片有時可
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "てんしのわ"
 msgstr "天使光環"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "ウェブ（Stripe）での購入が対象です。"
+msgstr "適用於網頁（Stripe）購買。"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "🏆 採用しました"
@@ -41318,6 +41418,10 @@ msgstr "4 年來的歷程"
 #: app/routes/($lang)._main.invite/components/invite-link-panel.tsx
 msgid "紹介リンクを読み込めませんでした。時間をおいてページを開き直してください。"
 msgstr "無法載入邀請連結。請稍後重新開啟頁面。"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "セール（{salePercent}%OFF）"
+msgstr "特賣（{salePercent}% OFF）"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "報告した返信です"
@@ -45070,6 +45174,10 @@ msgstr "左手"
 msgid "この日が見送りでも別の日に回せます"
 msgstr "即使這天未採用，也可以改到其他日期"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プレミアムコインが最大{memberPercent}%OFF"
+msgstr "進階金幣最高 {memberPercent}% OFF"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "このサイトについて"
 msgstr "關於本站"
@@ -46606,6 +46714,10 @@ msgstr "若要維持暫停狀態，請登出。"
 msgid "お気に入り登録に失敗しました"
 msgstr "追蹤標籤失敗"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "購入したプレミアムコインの有効期限（購入から3か月）や返金の扱いは、通常の購入と同じです。"
+msgstr "購買的進階金幣有效期限（購買後 3 個月）及退款方式與一般購買相同。"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "大きく"
 msgstr "放大"
@@ -48014,6 +48126,13 @@ msgstr "尋找同時標記為「{tagLabel}」與「{0}」的作品"
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "何度か試しましたが、AIが評価を返しませんでした。内容によっては評価できないことがあります。"
 msgstr "已嘗試多次，但 AI 沒有回傳評價。部分內容可能無法評價。"
+
+#. placeholder {0}: i18n._(COIN_SALE.label)
+#. placeholder {1}: Math.round(COIN_SALE.rate * 100)
+#. placeholder {2}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/coin-balance-card.tsx
+msgid "{0}：1月4日まで、コインの購入が{1}%OFF（プラン加入中はさらに{2}%OFF）"
+msgstr "{0}：至 1 月 4 日，購買金幣 {1}% OFF（方案會員再享 {2}% OFF）"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 #~ msgid "1 枚あたりのコインは、通常 10・高解像度 20・画像から生成 50・Nano Banana 50・Nano Banana 2 100 です。有料プランは 1 回で 4 枚（高解像度と画像から生成は 1 枚）、無料は 1 枚です。"
@@ -49691,6 +49810,10 @@ msgstr "連以瀏覽作品為興趣的我，都沒看過這個頁面！"
 msgid "元の画像は残したまま、背景が透明な PNG を作ります"
 msgstr "保留原始圖片，並製作背景透明的 PNG"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "プラン加入中（{memberPercent}%OFF）"
+msgstr "方案會員（{memberPercent}% OFF）"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 #: app/routes/($lang).generation._index/hooks/use-user-model-selection.ts
 msgid "LoRA は {maxLoraCount} 個まで使えます。どれかを外してから追加してください"
@@ -49713,6 +49836,11 @@ msgstr "另有 {0} 個 R18 系列可在 R18 頁面查看"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "メール"
 msgstr "郵件"
+
+#. placeholder {0}: Math.round(COIN_SALE.memberExtraRate * 100)
+#: app/routes/($lang).settings.points/components/purchase-premium-coins-dialog.tsx
+msgid "プランに入っていると、さらに{0}%OFF。"
+msgstr "加入方案即可再享 {0}% OFF。"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "興味なし"
@@ -49943,6 +50071,7 @@ msgctxt "gacha-prize"
 msgid "継続 36 か月の記念。虹色の宝石のふちに、金の月桂冠と王冠"
 msgstr "連續 36 個月紀念。虹色寶石邊框，配上金月桂冠與王冠"
 
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "ご注意"
 msgstr "注意事項"
@@ -50032,6 +50161,10 @@ msgstr "貼圖使用次數"
 #: app/lib/user-models/generation.ts
 msgid "{minutes}分{secs}秒"
 msgstr "{minutes} 分 {secs} 秒"
+
+#: app/routes/($lang)._main.coin-sale._index/route.tsx
+msgid "2026年12月19日〜2027年1月4日 23:59（日本時間）"
+msgstr "2026 年 12 月 19 日～2027 年 1 月 4 日 23:59（日本時間）"
 
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "区分の目安は R-18 追加規約（https://www.aipictors.com/terms/r18 ）をご覧ください"
@@ -51653,6 +51786,10 @@ msgstr "不允許留言"
 msgid "元のアカウントの作品のURL・プロフィールのURL・ユーザーID"
 msgstr "原本帳號的作品網址、個人檔案網址或使用者 ID"
 
+#: app/lib/premium-coins.ts
+msgid "年末年始コインセール"
+msgstr "年末年初金幣特賣"
+
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "ラフから仕上げる"
 msgstr "草稿完稿"
@@ -52414,6 +52551,12 @@ msgstr "委託{title}已被婉拒，金幣已全額退還"
 #: app/routes/($lang).r._index/route.tsx
 msgid "あなたへのおすすめ"
 msgstr "為你推薦"
+
+#. placeholder {0}: Math.round(getCoinSaleRate(props.passType) * 100)
+#. placeholder {1}: lp.price(calcSalePriceYen(80, props.passType))
+#: app/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog.tsx
+msgid "コインだけ買う（いま{0}%OFF・100コイン{1}〜）"
+msgstr "只購買金幣（現在 {0}% OFF・100 金幣 {1} 起）"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-advertising.tsx
 msgid "スタンダード・プレミアムプランで週に1作品使えます"

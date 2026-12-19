@@ -104,3 +104,44 @@ export const calcCampaignBonusCoins = (coins: number, now = Date.now()) =>
   isCoinCampaignActive(now)
     ? Math.floor(Math.max(0, Math.floor(coins)) * COIN_CAMPAIGN.rate)
     : 0
+
+/**
+ * 期間限定のコインの値引き（払う金額を下げる。おまけの枚数は今までどおり付く）
+ * 年末年始コインセール: 12/19〜1/4（日本時間）は全員 10% 引き、プラン加入中はさらに 5% 引き（合わせて 15% 引き）。
+ * 15% 引きでも 1 枚 0.68 円で、クリエイター報酬（1 枚 0.5 円）を下回らない
+ */
+export const COIN_SALE = {
+  id: "new-year-2027",
+  label: msg`年末年始コインセール`,
+  rate: 0.1,
+  memberExtraRate: 0.05,
+  // 日本時間の 2026/12/19 0:00 〜 2027/1/5 0:00
+  startAt: Date.UTC(2026, 11, 18, 15),
+  endAt: Date.UTC(2027, 0, 4, 15),
+  path: "/coin-sale",
+} as const
+
+export const isCoinSaleActive = (now = Date.now()) =>
+  now >= COIN_SALE.startAt && now < COIN_SALE.endAt
+
+/** 値引きの割合（0〜1）。期間外は 0 */
+export const getCoinSaleRate = (
+  passType: string | null | undefined,
+  now = Date.now(),
+) => {
+  if (!isCoinSaleActive(now)) return 0
+  return COIN_SALE.rate + (passType ? COIN_SALE.memberExtraRate : 0)
+}
+
+/** 値引き後の金額（円未満は切り捨てて、利用者に得な方へ） */
+export const calcSalePriceYen = (
+  priceYen: number,
+  passType: string | null | undefined,
+  now = Date.now(),
+) => {
+  const base = Math.max(0, Math.floor(priceYen))
+  const rate = getCoinSaleRate(passType, now)
+  if (rate <= 0) return base
+  // 0.1 + 0.05 などの小数の誤差で 1 円ずれないよう、百分率の整数で計算する
+  return Math.floor((base * (100 - Math.round(rate * 100))) / 100)
+}
