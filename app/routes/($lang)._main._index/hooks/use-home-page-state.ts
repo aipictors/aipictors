@@ -11,7 +11,10 @@ import type { PhotoAlbumWorkFragment } from "~/components/responsive-photo-works
 import { AuthContext } from "~/contexts/auth-context"
 import { useFollowFeedNewCount } from "~/hooks/use-follow-feed-new-count"
 import { useLocale } from "~/hooks/use-locale"
-import { useUpdateQueryParams } from "~/hooks/use-update-query-params"
+import {
+  getCurrentSearchParams,
+  useUpdateQueryParams,
+} from "~/hooks/use-update-query-params"
 import { useWorkDialogUrl } from "~/hooks/use-work-dialog-url"
 import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
@@ -140,7 +143,7 @@ export function useHomePageState(props: {
 
   const onChangePaginationMode = (isPagination: boolean) => {
     setInternalIsPagination(isPagination)
-    const p = new URLSearchParams(searchParams)
+    const p = getCurrentSearchParams(searchParams)
     p.set("isPagination", isPagination ? "true" : "false")
     updateQueryParams(p)
   }
@@ -220,7 +223,7 @@ export function useHomePageState(props: {
    */
   useEffect(() => {
     if (!isMounted) return
-    const newSearchParams = new URLSearchParams(searchParams)
+    const newSearchParams = getCurrentSearchParams(searchParams)
 
     buildHomeTabSearchParams(newSearchParams, {
       currentTab,
@@ -274,7 +277,7 @@ export function useHomePageState(props: {
    */
   const handleWorkViewChange = (view: string) => {
     setWorkView(view)
-    const newSearchParams = new URLSearchParams(searchParams)
+    const newSearchParams = getCurrentSearchParams(searchParams)
     if (view === "new") {
       newSearchParams.delete("view")
     } else {
@@ -285,7 +288,7 @@ export function useHomePageState(props: {
 
   // workType チェンジ
   const handleWorkTypeChange = (value: string) => {
-    const newSearchParams = new URLSearchParams(searchParams)
+    const newSearchParams = getCurrentSearchParams(searchParams)
 
     if (value === "ALL") {
       newSearchParams.delete("workType")
@@ -304,7 +307,7 @@ export function useHomePageState(props: {
 
   // プロンプト公開有無
   const handlePromptChange = (value: string) => {
-    const newSearchParams = new URLSearchParams(searchParams)
+    const newSearchParams = getCurrentSearchParams(searchParams)
 
     if (value === "ALL") {
       newSearchParams.delete("isPromptPublic")
@@ -320,7 +323,7 @@ export function useHomePageState(props: {
 
   // ソート
   const handleSortTypeChange = (value: string) => {
-    const newSearchParams = new URLSearchParams(searchParams)
+    const newSearchParams = getCurrentSearchParams(searchParams)
 
     if (value === "ALL") {
       newSearchParams.delete("sortType")
@@ -335,7 +338,7 @@ export function useHomePageState(props: {
 
   // 期間指定
   const handleTimeRangeChange = (value: string) => {
-    const newSearchParams = new URLSearchParams(searchParams)
+    const newSearchParams = getCurrentSearchParams(searchParams)
 
     setTimeRange(value)
     if (value === "ALL") {

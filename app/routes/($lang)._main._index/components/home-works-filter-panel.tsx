@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { ArrowDownWideNarrow } from "lucide-react"
 import { Checkbox } from "~/components/ui/checkbox"
+import { getCurrentSearchParams } from "~/hooks/use-update-query-params"
 import {
   Select,
   SelectContent,
@@ -199,7 +200,7 @@ export function HomeWorksFilterPanel(
               onCheckedChange={(checked) => {
                 const newValue = checked === true
                 setIsOneWorkPerUser(newValue)
-                const newSearchParams = new URLSearchParams(searchParams)
+                const newSearchParams = getCurrentSearchParams(searchParams)
                 if (newValue) {
                   newSearchParams.set("isOneWorkPerUser", "true")
                 } else {
