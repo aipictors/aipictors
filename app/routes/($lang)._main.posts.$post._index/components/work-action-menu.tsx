@@ -24,6 +24,12 @@ import { ModerationRatingReportDialog } from "~/routes/($lang)._main.posts.$post
 import { ModerationStyleReportDialog } from "~/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog"
 import { DeleteWorkConfirmDialog } from "~/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog"
 
+/**
+ * メニュー内のダイアログ（z-[90]）より下に出す。ポップオーバーの既定の z-[100] のままだと、
+ * ダイアログを開いてもメニューが手前に残り、幅の狭い画面で入力欄・送信ボタンに重なって送れない
+ */
+export const WORK_ACTION_MENU_CONTENT_CLASS_NAME = "z-[89] w-80"
+
 type Props = {
   onDownload: () => void
   onZipDownload: () => void
@@ -106,7 +112,7 @@ export function WorkActionMenu(props: Props) {
           <MoreHorizontal />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80">
+      <PopoverContent className={WORK_ACTION_MENU_CONTENT_CLASS_NAME}>
         <div className="grid gap-4">
           <div className="grid gap-2">
             <Button
