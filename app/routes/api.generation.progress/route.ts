@@ -5,6 +5,7 @@ import {
   rememberProgressEndpoint,
 } from "~/lib/server/progress-endpoint-memory.server"
 import { getActiveSdEndpoints } from "~/lib/server/sd-endpoints.server"
+import { fetchUntilFound } from "./fetch-until-found"
 import { type SdProgress, toProgressData, WAITING } from "./progress-data"
 
 /**
@@ -26,10 +27,14 @@ const json = (body: unknown, status = 200) =>
     },
   })
 
+/** 全台に聞くときの待ち時間。止まっている・遅いサーバーを最後まで待つと答え全体が遅れる */
+const FAN_OUT_TIMEOUT_MS = 2500
+
 const fetchProgress = async (
   endpoint: string,
   id: string,
   previewId: number,
+  timeoutMs = 4000,
 ): Promise<SdProgress | null> => {
   try {
     const response = await fetch(`${endpoint}/internal/progress`, {
@@ -40,7 +45,7 @@ const fetchProgress = async (
         id_live_preview: previewId,
         live_preview: true,
       }),
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(timeoutMs),
     })
     if (!response.ok) return null
     return (await response.json()) as SdProgress
@@ -84,8 +89,8 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     forgetProgressEndpoint(id)
   }
 
-  const results = await Promise.all(
-    endpoints.map((endpoint) => fetchProgress(endpoint, id, previewId)),
+  const results = await fetchUntilFound(endpoints, (endpoint) =>
+    fetchProgress(endpoint, id, previewId, FAN_OUT_TIMEOUT_MS),
   )
   const found = toProgressData(results)
   if (!found) return json({ error: null, data: WAITING })
