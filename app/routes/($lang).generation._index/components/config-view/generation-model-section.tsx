@@ -341,7 +341,17 @@ export function GenerationModelSection(props: Props) {
     ? t`今週のピックアップモデル ${pickupWeek}: ${pickupModelName}`
     : undefined
 
-  // 最近使った公式モデル（選択中・ピックアップと合わせて 4 列 × 2 段の 8 マスが埋まる数まで）
+  // 選択中・ピックアップと合わせて 4 列 × 2 段の 8 マスが埋まる数まで
+  const recentSlots = pickup && !isPickupSelected ? 6 : 7
+  // 最近使ったみんなのモデル（公式モデルの分も残るよう 4 つまで）
+  const recentUserModels = userModelSelection.recentCheckpoints
+    .filter(
+      (model) =>
+        model.id !== userCheckpoint?.id &&
+        !(pickup && !isPickupSelected && model.id === pickup.model.id),
+    )
+    .slice(0, 4)
+  // 最近使った公式モデル
   const recentModels = context.config.modelIds
     .map((id) => context.imageModels.find((model) => model.id === String(id)))
     .filter(
@@ -350,7 +360,7 @@ export function GenerationModelSection(props: Props) {
         (userCheckpoint !== null || model.id !== context.config.modelId) &&
         (isR18Allowed || !isR18OnlyModelName(model.name)),
     )
-    .slice(0, pickup && !isPickupSelected ? 6 : 7)
+    .slice(0, recentSlots - recentUserModels.length)
 
   return (
     <section className="space-y-2.5">
@@ -482,7 +492,9 @@ export function GenerationModelSection(props: Props) {
       )}
 
       {/* すぐ選べるモデル（選択中・今週のピックアップ・最近） */}
-      {(recentModels.length > 0 || (pickup && !isPickupSelected)) && (
+      {(recentModels.length > 0 ||
+        recentUserModels.length > 0 ||
+        (pickup && !isPickupSelected)) && (
         <ConfigThumbGrid>
           <ConfigThumbTile
             imageUrl={thumbnailUrl}
@@ -523,6 +535,44 @@ export function GenerationModelSection(props: Props) {
               )}
             />
           )}
+          {recentUserModels.map((model) => {
+            // R-18 表示でないときは R-18 / R-18G のサムネイルを出さない
+            const isHidden =
+              model.rating != null &&
+              isSensitiveUserModelRating(model.rating) &&
+              !isR18Allowed
+            const recentModelName = model.name
+            const seconds = getGenerationModelSeconds({
+              modelName: null,
+              modelType: model.baseModel === "SD1.5" ? "SD1" : "SDXL",
+              userCheckpointBaseModel: model.baseModel,
+            })
+            return (
+              <ConfigThumbTile
+                key={`user-${model.id}`}
+                imageUrl={isHidden ? null : model.thumbnailUrl}
+                label={model.name}
+                caption={
+                  seconds !== null ? (
+                    <>
+                      <CoinIcon className="size-3 shrink-0" />
+                      {modelCoinCost(undefined, model.baseModel)}・
+                      {t`約${seconds}秒`}
+                    </>
+                  ) : undefined
+                }
+                title={t`最近: ${recentModelName}`}
+                render={(className, content) => (
+                  <Link
+                    to={`/generation?userModel=${model.id}`}
+                    className={className}
+                  >
+                    {content}
+                  </Link>
+                )}
+              />
+            )
+          })}
           {recentModels.map((model) => {
             const recentModelName = model.displayName ?? model.name
             return (

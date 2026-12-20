@@ -13,8 +13,13 @@ import {
 } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import {
+  pushRecentUserCheckpoint,
+  type RecentUserCheckpoint,
+} from "~/routes/($lang).generation._index/utils/recent-user-checkpoints"
 
 const STORAGE_KEY = "generation.userCheckpoint"
+const RECENT_STORAGE_KEY = "generation.recentUserCheckpoints"
 
 /**
  * 生成画面で「みんなのモデル」を選ぶための操作
@@ -34,6 +39,11 @@ export function useUserModelSelection() {
   const [selection, setSelection] = useLocalStorage<
     (SelectedUserCheckpoint & { anchorModelId: string }) | null
   >(STORAGE_KEY, null, { initializeWithValue: false })
+
+  // 最近使ったみんなのモデル（公式モデルの「最近」と同じ枠に並べる）
+  const [recentCheckpoints, setRecentCheckpoints] = useLocalStorage<
+    RecentUserCheckpoint[]
+  >(RECENT_STORAGE_KEY, [], { initializeWithValue: false })
 
   /**
    * 生成に使う公式モデル（サイズ・コイン計算・バリデーション用）。
@@ -64,6 +74,15 @@ export function useUserModelSelection() {
       recommendedSettings: model.recommendedSettings ?? null,
       anchorModelId,
     })
+    setRecentCheckpoints((previous) =>
+      pushRecentUserCheckpoint(previous, {
+        id: model.id,
+        name: modelDisplayName(model),
+        baseModel: model.baseModel,
+        thumbnailUrl: model.thumbnailUrl,
+        rating: model.rating,
+      }),
+    )
     // 裏で使う公式モデルなので「最近」には入れない。
     // SDXL 系はモデルに入っている VAE（None）を使う: 作者が ComfyUI・A1111 で確かめた色になる。
     // 公式の既定の sdxl_vae だと、別の VAE を入れたモデルは色味が変わる（登録済みの SDXL はすべて VAE 入り）
@@ -135,6 +154,9 @@ export function useUserModelSelection() {
       : null,
     selectCheckpoint,
     clearCheckpoint,
+    recentCheckpoints: Array.isArray(recentCheckpoints)
+      ? recentCheckpoints
+      : [],
     selectedLoraIds,
     toggleLora,
   }
