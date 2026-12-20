@@ -10,10 +10,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { ResizablePanelWithMemory } from "~/components/resizable-panel-with-memory"
-import {
-  ResizableHandle,
-  ResizablePanelGroup,
-} from "~/components/ui/resizable"
+import { ResizableHandle, ResizablePanelGroup } from "~/components/ui/resizable"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
 import { useCoinBalance } from "~/hooks/use-coin-balance"
@@ -32,6 +29,7 @@ import {
   type VideoStageImage,
 } from "~/routes/($lang).video-generation._index/components/video-image-stage"
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
+import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
 import { VideoSettings } from "~/routes/($lang).video-generation._index/components/video-settings"
 import {
@@ -73,7 +71,13 @@ import {
   writeStoredVideoHistoryColumns,
   writeStoredVideoMode,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
+import {
+  type StudioUsage,
+  studioRequest,
+} from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 import { uploadPublicImage } from "~/utils/upload-public-image"
+
+const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
@@ -109,6 +113,9 @@ export function VideoGenerationPage() {
   const auth = useContext(AuthContext)
 
   const [mode, setMode] = useState<VideoMode>("I2V")
+  // 「ストーリー」（長い動画）を開いているか。使える人だけ切り替えに出す
+  const [isStory, setIsStory] = useState(false)
+  const [isStoryEnabled, setIsStoryEnabled] = useState(false)
   const [promptI2V, setPromptI2V] = useState("")
   const [promptT2V, setPromptT2V] = useState("")
   const [durationSec, setDurationSec] = useState<number>(5)
@@ -162,6 +169,36 @@ export function VideoGenerationPage() {
   const tasks: VideoTaskView[] = tasksData?.videoGenerationTasks ?? []
   const active = hasActiveVideoTask(tasks)
 
+  useEffect(() => {
+    void studioRequest<StudioUsage>("usage").then((result) => {
+      setIsStoryEnabled(result.ok && result.data.enabled)
+    })
+    const search = new URLSearchParams(window.location.search)
+    let stored = false
+    try {
+      stored = window.localStorage.getItem(STORY_STORAGE_KEY) === "1"
+    } catch {
+      // 覚えられない環境では毎回「画像から」などで開く
+    }
+    if (
+      search.has("story") ||
+      search.get("mode") === "story" ||
+      (stored && !search.has("imageUrl") && !search.has("mode"))
+    ) {
+      setIsStory(true)
+    }
+  }, [auth.isLoggedIn])
+
+  const onStoryChange = (next: boolean) => {
+    setIsStory(next)
+    try {
+      if (next) window.localStorage.setItem(STORY_STORAGE_KEY, "1")
+      else window.localStorage.removeItem(STORY_STORAGE_KEY)
+    } catch {
+      // 覚えないだけ
+    }
+  }
+
   // 最後に使ったモード・URL の ?mode= / ?imageUrl= で開く（hydration のあとで決める）
   useEffect(() => {
     const parsed = parseVideoSearch(window.location.search)
@@ -190,6 +227,7 @@ export function VideoGenerationPage() {
   const onModeChange = (next: VideoMode) => {
     setMode(next)
     writeStoredVideoMode(next)
+    onStoryChange(false)
   }
 
   // 実行中の動画があるあいだだけ履歴を取り直す
@@ -658,6 +696,11 @@ export function VideoGenerationPage() {
         value={mode}
         onChange={onModeChange}
         disabled={isSubmitting}
+        story={
+          isStoryEnabled
+            ? { selected: false, onSelect: () => onStoryChange(true) }
+            : undefined
+        }
       />
 
       {mode === "I2V" && (
@@ -815,7 +858,11 @@ export function VideoGenerationPage() {
               justCompleted={justCompleted[task.nanoid] === true}
               isAutoPlaying={isTouch && autoPlayNanoid === task.nanoid}
               onVisibleChange={isTouch ? onVisibleChange : undefined}
-              timeLabel={formatVideoTaskTime(task.createdAt, nowMs, i18n.locale)}
+              timeLabel={formatVideoTaskTime(
+                task.createdAt,
+                nowMs,
+                i18n.locale,
+              )}
               isBusy={busyNanoid === task.nanoid}
               onOpen={setOpenNanoid}
               onReuse={(item) => onReuse(item)}
@@ -830,13 +877,30 @@ export function VideoGenerationPage() {
     </section>
   )
 
+  if (isStory && isStoryEnabled) {
+    return (
+      <VideoStudioPanel
+        tabs={
+          <VideoModeTabs
+            value={mode}
+            onChange={onModeChange}
+            story={{ selected: true, onSelect: () => {} }}
+          />
+        }
+      />
+    )
+  }
+
   return (
     <>
       {isDesktop ? (
         // PC: 左に生成フォーム、右に履歴。境目をドラッグして幅を変えられる（幅は覚える）
         <div className="flex h-[calc(100dvh-7.25rem)] min-h-[480px] flex-col gap-2 pt-3 pb-3">
           {suspendedNotice}
-          <ResizablePanelGroup direction="horizontal" className="min-h-0 flex-1">
+          <ResizablePanelGroup
+            direction="horizontal"
+            className="min-h-0 flex-1"
+          >
             <ResizablePanelWithMemory
               id="video-generation-form-column"
               defaultSize={36}
@@ -856,7 +920,10 @@ export function VideoGenerationPage() {
                 </div>
               </div>
             </ResizablePanelWithMemory>
-            <ResizableHandle withHandle className="mx-2 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
+            <ResizableHandle
+              withHandle
+              className="mx-2 after:w-6 data-[panel-group-direction=vertical]:after:h-6"
+            />
             <ResizablePanelWithMemory
               id="video-generation-history-column"
               defaultSize={64}

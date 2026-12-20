@@ -1,0 +1,696 @@
+import { useLingui } from "@lingui/react/macro"
+import {
+  ArrowLeftIcon,
+  DownloadIcon,
+  FilmIcon,
+  ImagesIcon,
+  Loader2Icon,
+  PlusIcon,
+  SendIcon,
+  Trash2Icon,
+  WandSparklesIcon,
+} from "lucide-react"
+import { useCallback, useContext, useEffect, useMemo, useState } from "react"
+import { toast } from "sonner"
+import { Button } from "~/components/ui/button"
+import { Input } from "~/components/ui/input"
+import { AuthContext } from "~/contexts/auth-context"
+import { useCoinBalance } from "~/hooks/use-coin-balance"
+import { Link } from "~/lib/app/locale-router"
+import { cn } from "~/lib/utils"
+import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
+import {
+  StudioNewForm,
+  type StudioNewInput,
+} from "~/routes/($lang).video-generation._index/components/studio/studio-new-form"
+import {
+  StudioSceneCard,
+  type StudioScenePatch,
+} from "~/routes/($lang).video-generation._index/components/studio/studio-scene-card"
+import { useStudioKeyframes } from "~/routes/($lang).video-generation._index/hooks/use-studio-keyframes"
+import { toVideoPostPath } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
+import {
+  isStudioBusy,
+  type StudioProject,
+  type StudioProjectSummary,
+  type StudioScene,
+  type StudioUsage,
+  studioRequest,
+} from "~/routes/($lang).video-generation._index/utils/video-studio-api"
+import {
+  findStudioModel,
+  randomStudioSeed,
+  studioKeyframeCoins,
+  studioSceneSeed,
+} from "~/routes/($lang).video-generation._index/utils/video-studio-keyframe"
+
+const POLL_MS = 5000
+
+type Props = {
+  /** 「画像から」「文章から」「ストーリー」の切り替え（上に出す） */
+  tabs: React.ReactNode
+}
+
+const toAspectRatio = (aspect: string) => aspect.replace(":", " / ")
+
+/**
+ * 動画生成の「ストーリー」: テーマ → 脚本 → シーンごとの絵 → シーンごとの動画 → つなげて 1 本の長い動画
+ */
+export function VideoStudioPanel(props: Props) {
+  const { t, i18n } = useLingui()
+  const auth = useContext(AuthContext)
+  const coin = useCoinBalance()
+  const [usage, setUsage] = useState<StudioUsage | null>(null)
+  const [projects, setProjects] = useState<StudioProjectSummary[]>([])
+  const [project, setProject] = useState<StudioProject | null>(null)
+  const [openId, setOpenId] = useState<string | null>(null)
+  const [isCreating, setIsCreating] = useState(false)
+  const [busy, setBusy] = useState<string | null>(null)
+  const [title, setTitle] = useState("")
+  const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
+
+  const errorMessage = useCallback(
+    (result: { code: string; message: string | null }) =>
+      result.code === "login"
+        ? t`ログインしてください`
+        : (result.message ??
+          t`うまくいきませんでした。少し待ってからもう一度お試しください`),
+    [t],
+  )
+
+  const loadList = useCallback(async () => {
+    const result = await studioRequest<StudioProjectSummary[]>("projects")
+    if (result.ok) setProjects(result.data)
+  }, [])
+
+  useEffect(() => {
+    void studioRequest<StudioUsage>("usage").then((result) => {
+      if (result.ok) setUsage(result.data)
+    })
+    if (!auth.isLoggedIn) return
+    void loadList()
+    // URL の ?story=<id> で開く
+    const id = new URLSearchParams(window.location.search).get("story")
+    if (id) setOpenId(id)
+  }, [auth.isLoggedIn, loadList])
+
+  const open = (id: string | null) => {
+    setOpenId(id)
+    setProject(null)
+    const url = new URL(window.location.href)
+    if (id) url.searchParams.set("story", id)
+    else url.searchParams.delete("story")
+    window.history.replaceState(window.history.state, "", url)
+    if (!id) void loadList()
+  }
+
+  const reload = useCallback(async (id: string) => {
+    const result = await studioRequest<StudioProject>("project", {
+      query: `id=${id}`,
+    })
+    if (result.ok) setProject(result.data)
+    return result
+  }, [])
+
+  useEffect(() => {
+    if (!openId) return
+    void reload(openId).then((result) => {
+      if (!result.ok) {
+        toast(t`作品を開けませんでした`)
+        setOpenId(null)
+      }
+    })
+  }, [openId, reload, t])
+
+  useEffect(() => {
+    if (project) setTitle(project.title)
+  }, [project?.nanoid, project?.title])
+
+  // 動画を作っている・結合しているあいだは取り直す
+  const isRendering =
+    project !== null &&
+    (isStudioBusy(project) ||
+      project.scenes.some((scene) =>
+        ["wait", "generating"].includes(scene.video?.status ?? ""),
+      ))
+  useEffect(() => {
+    if (!project || !isRendering) return
+    const id = setInterval(() => {
+      void reload(project.nanoid).then((result) => {
+        if (
+          result.ok &&
+          result.data.status === "done" &&
+          project.status !== "done"
+        ) {
+          toast(t`長い動画ができました`)
+          coin.refresh()
+        }
+      })
+    }, POLL_MS)
+    return () => clearInterval(id)
+  }, [project, isRendering, reload, t, coin])
+
+  /** API を呼んで、返ってきた作品で画面を更新する */
+  const run = async (
+    key: string,
+    op: string,
+    body: Record<string, unknown>,
+  ): Promise<boolean> => {
+    if (!project) return false
+    setBusy(key)
+    try {
+      const result = await studioRequest<StudioProject>(op, {
+        body: { id: project.nanoid, ...body },
+      })
+      if (result.ok) {
+        setProject(result.data)
+        return true
+      }
+      if (result.code === "VIDEO_COIN_SHORTAGE") setIsCoinDialogOpen(true)
+      toast(errorMessage(result))
+      return false
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const keyframes = useStudioKeyframes({
+    project,
+    onDone: async (sceneId, image) => {
+      if (!project) return
+      const result = await studioRequest<StudioProject>("image", {
+        body: {
+          id: project.nanoid,
+          sceneId,
+          imageUrl: image.url,
+          imageNanoid: image.nanoid,
+        },
+      })
+      if (!result.ok) throw new Error(result.code)
+      setProject(result.data)
+    },
+  })
+
+  const imageCoins = useMemo(() => {
+    if (!project || !keyframes.model) return null
+    return studioKeyframeCoins({
+      model: keyframes.model,
+      genre: project.settings.genre,
+      aspect: project.settings.aspect,
+    })
+  }, [project, keyframes.model])
+
+  const create = async (input: StudioNewInput) => {
+    if (!auth.isLoggedIn) {
+      toast(t`ログインしてください`)
+      return
+    }
+    setIsCreating(true)
+    try {
+      const result = await studioRequest<StudioProject>("create", {
+        body: input,
+      })
+      if (!result.ok) {
+        toast(errorMessage(result))
+        return
+      }
+      setUsage((prev) =>
+        prev ? { ...prev, llmUsedToday: (prev.llmUsedToday ?? 0) + 1 } : prev,
+      )
+      open(result.data.nanoid)
+      setProject(result.data)
+    } finally {
+      setIsCreating(false)
+    }
+  }
+
+  const saveScenes = (scenes: StudioScene[]) =>
+    run("save", "update", {
+      scenes: scenes.map((scene) => ({
+        id: scene.id,
+        summary: scene.summary,
+        cast: scene.cast,
+        imageTags: scene.imageTags,
+        motion: scene.motion,
+        line: scene.line,
+      })),
+    })
+
+  const saveScene = async (sceneId: string, patch: StudioScenePatch) => {
+    if (!project) return
+    await saveScenes(
+      project.scenes.map((scene) =>
+        scene.id === sceneId ? { ...scene, ...patch } : scene,
+      ),
+    )
+  }
+
+  const addScene = async () => {
+    if (!project || !usage) return
+    if (project.scenes.length >= usage.maxScenes) return
+    const last = project.scenes[project.scenes.length - 1]
+    await saveScenes([
+      ...project.scenes,
+      {
+        ...(last ?? ({} as StudioScene)),
+        id: "",
+        summary: t`新しいシーン`,
+        motion: "",
+        line: "",
+        image: null,
+        video: null,
+        needsVideo: false,
+      },
+    ])
+  }
+
+  const draw = async (scene: StudioScene, redraw: boolean) => {
+    if (!project) return
+    const index = project.scenes.findIndex((s) => s.id === scene.id)
+    const seed = redraw
+      ? randomStudioSeed()
+      : studioSceneSeed(project.seed, index)
+    const error = await keyframes.generate(scene, seed)
+    if (error === "coins") setIsCoinDialogOpen(true)
+  }
+
+  const drawAll = async () => {
+    if (!project) return
+    const targets = project.scenes.filter(
+      (scene) => !scene.image && !keyframes.pending[scene.id],
+    )
+    setBusy("drawAll")
+    try {
+      for (const scene of targets) {
+        const index = project.scenes.findIndex((s) => s.id === scene.id)
+        const error = await keyframes.generate(
+          scene,
+          studioSceneSeed(project.seed, index),
+        )
+        if (error === "coins") {
+          setIsCoinDialogOpen(true)
+          break
+        }
+        if (error) break
+      }
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const premiumBalance = coin.balance?.premiumCoinsBalance ?? null
+
+  const render = async (sceneIds?: string[]) => {
+    if (!project) return
+    const coins = sceneIds
+      ? sceneIds.length * project.cost.perScene
+      : project.cost.pending
+    if (premiumBalance !== null && premiumBalance < coins) {
+      setIsCoinDialogOpen(true)
+      return
+    }
+    const ok = await run("render", "render", sceneIds ? { sceneIds } : {})
+    if (ok) {
+      coin.refresh()
+      toast(t`動画を作り始めました。できたシーンから順に表示されます`)
+    }
+  }
+
+  const remove = async () => {
+    if (!project) return
+    if (
+      !window.confirm(
+        t`この作品を削除しますか？（作った動画も見られなくなります）`,
+      )
+    )
+      return
+    const ok = await run("delete", "delete", {})
+    if (ok) open(null)
+  }
+
+  if (usage && !usage.enabled) {
+    return (
+      <div className="flex flex-col gap-4 py-3">
+        {props.tabs}
+        <p className="rounded-2xl border bg-card p-6 text-center text-muted-foreground text-sm">
+          {t`ストーリーから長い動画を作る機能は準備中です`}
+        </p>
+      </div>
+    )
+  }
+
+  // ---- 作品を開いていない: 新しく作る + これまでの作品 ----
+  if (!openId || !project) {
+    return (
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 py-3 pb-24">
+        {props.tabs}
+        {openId && !project ? (
+          <div className="flex justify-center py-16">
+            <Loader2Icon className="size-8 animate-spin text-muted-foreground" />
+          </div>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="rounded-2xl border bg-card p-4">
+              {usage ? (
+                <StudioNewForm
+                  usage={usage}
+                  isSubmitting={isCreating}
+                  imageCoinsFor={(genre, aspect) => {
+                    const model = findStudioModel(genre, keyframes.models)
+                    return model
+                      ? studioKeyframeCoins({ model, genre, aspect })
+                      : null
+                  }}
+                  onSubmit={(input) => void create(input)}
+                />
+              ) : (
+                <Loader2Icon className="mx-auto size-6 animate-spin text-muted-foreground" />
+              )}
+            </div>
+            <div className="flex flex-col gap-2">
+              <p className="font-semibold text-sm">{t`これまでの作品`}</p>
+              {projects.length === 0 ? (
+                <p className="rounded-2xl border border-dashed p-6 text-center text-muted-foreground text-sm">
+                  {t`まだありません`}
+                </p>
+              ) : (
+                <div className="grid grid-cols-2 gap-2">
+                  {projects.map((item) => (
+                    <button
+                      key={item.nanoid}
+                      type="button"
+                      onClick={() => open(item.nanoid)}
+                      className="overflow-hidden rounded-xl border bg-card text-left transition-colors hover:border-violet-400"
+                    >
+                      <div className="aspect-video bg-muted">
+                        {item.thumbUrl && (
+                          <img
+                            src={item.thumbUrl}
+                            alt=""
+                            className="size-full object-cover"
+                            loading="lazy"
+                          />
+                        )}
+                      </div>
+                      <div className="p-2">
+                        <p className="line-clamp-1 font-semibold text-sm">
+                          {item.title}
+                        </p>
+                        <p className="text-muted-foreground text-xs">
+                          {item.status === "done"
+                            ? t`完成`
+                            : item.status === "draft"
+                              ? t`編集中`
+                              : t`作成中`}
+                          {` ・ ${item.sceneCount}`}
+                          {t`シーン`}
+                        </p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // ---- 作品 ----
+  const locked = isStudioBusy(project)
+  const drawingCount = Object.keys(keyframes.pending).length
+  const missingImages = project.scenes.filter((scene) => !scene.image).length
+  const toDraw = project.scenes.filter(
+    (scene) => !scene.image && !keyframes.pending[scene.id],
+  ).length
+  const allVideosDone =
+    project.scenes.length > 0 &&
+    project.scenes.every(
+      (scene) => scene.video?.status === "done" && !scene.video.stale,
+    )
+  const doneCount = project.scenes.filter(
+    (scene) => scene.video?.status === "done" && !scene.video.stale,
+  ).length
+  const step =
+    project.resultUrl && project.status === "done"
+      ? 4
+      : doneCount > 0 || isRendering
+        ? 3
+        : missingImages === 0
+          ? 2
+          : 1
+
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 py-3 pb-24">
+      {props.tabs}
+
+      <div className="flex flex-wrap items-center gap-2">
+        <Button variant="ghost" size="sm" onClick={() => open(null)}>
+          <ArrowLeftIcon className="mr-1 size-4" />
+          {t`一覧`}
+        </Button>
+        <Input
+          value={title}
+          maxLength={60}
+          onChange={(event) => setTitle(event.target.value)}
+          onBlur={() => {
+            if (title.trim() && title !== project.title)
+              void run("save", "update", { title })
+          }}
+          className="h-9 max-w-sm font-bold"
+          aria-label={t`題名`}
+        />
+        <span className="text-muted-foreground text-xs">
+          {project.scenes.length}
+          {t`シーン`} ・ {project.settings.aspect} ・{" "}
+          {project.settings.quality === "pro" ? t`高画質` : t`標準`}
+        </span>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="ml-auto text-muted-foreground"
+          onClick={() => void remove()}
+          disabled={locked}
+        >
+          <Trash2Icon className="mr-1 size-4" />
+          {t`削除`}
+        </Button>
+      </div>
+
+      {/* 手順 */}
+      <ol className="grid grid-cols-4 gap-1 text-center text-xs">
+        {[t`脚本`, t`絵`, t`動画`, t`完成`].map((label, index) => (
+          <li
+            key={label}
+            className={cn(
+              "rounded-full py-1.5",
+              index + 1 <= step
+                ? "bg-gradient-to-r from-fuchsia-500 to-violet-500 font-semibold text-white"
+                : "bg-muted text-muted-foreground",
+            )}
+          >
+            {index + 1}. {label}
+          </li>
+        ))}
+      </ol>
+
+      {project.resultUrl && (
+        <div className="flex flex-col gap-2 rounded-2xl border bg-card p-3">
+          <video
+            src={project.resultUrl}
+            poster={project.thumbUrl ?? undefined}
+            controls
+            playsInline
+            preload="metadata"
+            className="max-h-[70vh] w-full rounded-xl bg-black object-contain"
+            data-testid="studio-result"
+          >
+            <track kind="captions" />
+          </video>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              asChild
+              className="bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white"
+            >
+              <Link to={toVideoPostPath(project.resultUrl)}>
+                <SendIcon className="mr-1 size-4" />
+                {t`作品として投稿`}
+              </Link>
+            </Button>
+            <Button asChild variant="outline">
+              <a
+                href={project.resultUrl}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <DownloadIcon className="mr-1 size-4" />
+                {t`ダウンロード`}
+              </a>
+            </Button>
+            {project.durationSec !== null && (
+              <span className="self-center text-muted-foreground text-xs">
+                {t`${Math.round(project.durationSec)}秒`}
+              </span>
+            )}
+            {project.status !== "done" && (
+              <span className="self-center text-amber-600 text-xs">
+                {t`シーンを直したので、つなぎ直すと新しい動画になります`}
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {project.error && (
+        <p className="rounded-xl border border-destructive/40 bg-destructive/5 p-3 text-destructive text-sm">
+          {project.error}
+        </p>
+      )}
+
+      {/* 次にすること */}
+      <div className="sticky top-14 z-20 flex flex-wrap items-center gap-2 rounded-2xl border bg-background/95 p-3 shadow-sm backdrop-blur">
+        {locked ? (
+          <p className="flex items-center gap-2 text-sm">
+            <Loader2Icon className="size-4 animate-spin" />
+            {project.status === "rendering"
+              ? t`動画を作っています（${doneCount}/${project.scenes.length}）`
+              : t`シーンをつなげています…`}
+          </p>
+        ) : missingImages > 0 ? (
+          <>
+            <Button
+              onClick={() => void drawAll()}
+              disabled={toDraw === 0 || busy === "drawAll" || !keyframes.model}
+              data-testid="studio-draw-all"
+            >
+              <ImagesIcon className="mr-1 size-4" />
+              {drawingCount > 0 && toDraw === 0
+                ? t`絵を作っています（あと ${drawingCount} 枚）`
+                : t`絵をまとめて作る（${toDraw} 枚）`}
+              {imageCoins !== null && toDraw > 0 && (
+                <span className="ml-1 opacity-80">{t`${imageCoins * toDraw} コイン`}</span>
+              )}
+            </Button>
+            <p className="text-muted-foreground text-xs">
+              {t`絵を確かめて、気に入らないシーンは描き直してから動画にします`}
+            </p>
+          </>
+        ) : project.cost.pending > 0 ? (
+          <>
+            <Button
+              className="bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white"
+              onClick={() => void render()}
+              disabled={busy !== null || drawingCount > 0}
+              data-testid="studio-render"
+            >
+              <WandSparklesIcon className="mr-1 size-4" />
+              {t`動画にする（${project.cost.pending} プレミアムコイン）`}
+            </Button>
+            <p className="text-muted-foreground text-xs">
+              {premiumBalance !== null &&
+                t`残り ${premiumBalance} プレミアムコイン`}
+            </p>
+          </>
+        ) : allVideosDone ? (
+          <>
+            <Button
+              onClick={() =>
+                void run("concat", "concat", {
+                  transition: project.settings.transition,
+                })
+              }
+              disabled={
+                busy !== null ||
+                (project.status === "done" && project.resultUrl !== null)
+              }
+              data-testid="studio-concat"
+            >
+              <FilmIcon className="mr-1 size-4" />
+              {project.status === "done"
+                ? t`完成しています`
+                : t`つなげて1本にする（無料）`}
+            </Button>
+            <select
+              value={project.settings.transition}
+              onChange={(event) =>
+                void run("concat", "concat", { transition: event.target.value })
+              }
+              className="h-9 rounded-md border bg-background px-2 text-sm"
+              aria-label={t`シーンのつなぎ`}
+            >
+              <option value="fade">{t`フェードでつなぐ`}</option>
+              <option value="cut">{t`カットでつなぐ`}</option>
+            </select>
+          </>
+        ) : null}
+      </div>
+
+      <div
+        className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        data-testid="studio-scenes"
+      >
+        {project.scenes.map((scene, index) => (
+          <StudioSceneCard
+            key={scene.id}
+            index={index}
+            scene={scene}
+            characters={project.characters}
+            aspectRatio={toAspectRatio(project.settings.aspect)}
+            isDrawing={keyframes.pending[scene.id] !== undefined}
+            drawError={keyframes.errors[scene.id] ?? null}
+            isLocked={locked}
+            isBusy={busy !== null && busy !== "drawAll"}
+            canRemove={project.scenes.length > 1}
+            imageCoins={imageCoins}
+            videoCoins={project.cost.perScene}
+            onSave={(patch) => saveScene(scene.id, patch)}
+            onDraw={(redraw) => void draw(scene, redraw)}
+            onRewrite={async (instruction) => {
+              await run(`rewrite:${scene.id}`, "rewrite", {
+                sceneId: scene.id,
+                instruction,
+              })
+            }}
+            onRerender={() => void render([scene.id])}
+            onRemove={() =>
+              void saveScenes(project.scenes.filter((s) => s.id !== scene.id))
+            }
+          />
+        ))}
+        {usage && project.scenes.length < usage.maxScenes && !locked && (
+          <button
+            type="button"
+            onClick={() => void addScene()}
+            className="flex min-h-40 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed text-muted-foreground text-sm hover:border-violet-400 hover:text-foreground"
+          >
+            <PlusIcon className="size-5" />
+            {t`シーンを足す`}
+          </button>
+        )}
+      </div>
+
+      <p className="text-muted-foreground text-xs">
+        {t`作成日 ${new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)}・動画は全年齢向けの内容だけ作れます`}
+      </p>
+
+      <LazyPurchasePremiumCoinsDialog
+        currentBalance={premiumBalance ?? 0}
+        open={isCoinDialogOpen}
+        onOpenChange={(value) => {
+          setIsCoinDialogOpen(value)
+          if (!value) coin.refresh()
+        }}
+        initialCoinAmount={
+          premiumBalance !== null && project.cost.pending > premiumBalance
+            ? project.cost.pending - premiumBalance
+            : undefined
+        }
+        successPath={`/video-generation?story=${project.nanoid}`}
+        cancelPath={`/video-generation?story=${project.nanoid}`}
+        hideTrigger
+      />
+    </div>
+  )
+}

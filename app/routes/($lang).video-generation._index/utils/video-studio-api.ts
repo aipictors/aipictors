@@ -1,0 +1,146 @@
+import { getViewerRequestHeaders } from "~/lib/viewer-request-headers"
+
+/** 長い動画（ストーリー）の型。サーバー（aipictors-api の lib/video-studio.ts）の返す形 */
+export type StudioAspect =
+  | "16:9"
+  | "3:2"
+  | "4:3"
+  | "1:1"
+  | "3:4"
+  | "2:3"
+  | "9:16"
+export type StudioQuality = "normal" | "pro"
+export type StudioGenre = "illustration" | "semi-real" | "real"
+export type StudioTransition = "fade" | "cut"
+export type StudioStatus =
+  | "draft"
+  | "rendering"
+  | "concat_wait"
+  | "concatenating"
+  | "done"
+  | "error"
+
+export type StudioSettings = {
+  aspect: StudioAspect
+  quality: StudioQuality
+  sceneSec: number
+  genre: StudioGenre
+  transition: StudioTransition
+}
+
+export type StudioCharacter = {
+  id: string
+  name: string
+  look: string
+  tags: string
+}
+
+export type StudioScene = {
+  id: string
+  summary: string
+  cast: string[]
+  imageTags: string
+  /** 登場人物の見た目のタグ + シーンのタグ（品質タグは画面でモデルに合わせて足す） */
+  imagePrompt: string
+  motion: string
+  line: string
+  durationSec: number
+  image: { url: string; nanoid: string | null } | null
+  video: {
+    nanoid: string
+    status: string
+    resultUrl: string | null
+    error: string | null
+    /** 動画を作ったあとに絵を替えた */
+    stale: boolean
+  } | null
+  needsVideo: boolean
+}
+
+export type StudioProject = {
+  nanoid: string
+  title: string
+  theme: string
+  status: StudioStatus
+  settings: StudioSettings
+  characters: StudioCharacter[]
+  scenes: StudioScene[]
+  seed: number
+  cost: { perScene: number; pending: number; total: number }
+  resultUrl: string | null
+  thumbUrl: string | null
+  durationSec: number | null
+  error: string | null
+  createdAt: number
+  updatedAt: number
+}
+
+export type StudioProjectSummary = {
+  id: number
+  nanoid: string
+  title: string
+  status: StudioStatus
+  settings: StudioSettings
+  sceneCount: number
+  resultUrl: string | null
+  thumbUrl: string | null
+  durationSec: number | null
+  createdAt: number
+  updatedAt: number
+}
+
+export type StudioUsage = {
+  enabled: boolean
+  sceneSecs: number[]
+  totalSecs: number[]
+  maxScenes: number
+  coinsPerSec: Record<StudioQuality, number>
+  llmPerDay: number
+  llmUsedToday?: number
+}
+
+export type StudioResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; code: string; message: string | null }
+
+/** /api/video-studio/* を呼ぶ（ログインの確認はサーバー） */
+export const studioRequest = async <T>(
+  op: string,
+  init?: { body?: Record<string, unknown>; query?: string },
+): Promise<StudioResult<T>> => {
+  try {
+    const isPost = init?.body !== undefined
+    const headers = await getViewerRequestHeaders({
+      includeJsonContentType: isPost,
+    })
+    const response = await fetch(
+      `/api/video-studio/${op}${init?.query ? `?${init.query}` : ""}`,
+      {
+        method: isPost ? "POST" : "GET",
+        headers,
+        body: isPost ? JSON.stringify(init?.body) : undefined,
+      },
+    )
+    const json = (await response.json().catch(() => null)) as {
+      error?: string | null
+      code?: string
+      data?: T
+    } | null
+    if (response.ok && json?.data !== undefined && json.data !== null) {
+      return { ok: true, data: json.data }
+    }
+    return {
+      ok: false,
+      code: response.status === 401 ? "login" : (json?.code ?? "FAILED"),
+      message: json?.error ?? null,
+    }
+  } catch {
+    return { ok: false, code: "FAILED", message: null }
+  }
+}
+
+/** 作っている途中（取り直しを続ける）状態 */
+export const isStudioBusy = (project: StudioProject) =>
+  project.status === "rendering" ||
+  project.status === "concat_wait" ||
+  project.status === "concatenating"
