@@ -191,6 +191,11 @@ export function VideoStudioPanel(props: Props) {
     },
   })
 
+  const hasCoinError = Object.values(keyframes.errors).includes("coins")
+  useEffect(() => {
+    if (hasCoinError) setIsCoinDialogOpen(true)
+  }, [hasCoinError])
+
   const imageCoins = useMemo(() => {
     if (!project || !keyframes.model) return null
     return studioKeyframeCoins({
@@ -264,37 +269,25 @@ export function VideoStudioPanel(props: Props) {
     ])
   }
 
-  const draw = async (scene: StudioScene, redraw: boolean) => {
+  const draw = (scene: StudioScene, redraw: boolean) => {
     if (!project) return
     const index = project.scenes.findIndex((s) => s.id === scene.id)
     const seed = redraw
       ? randomStudioSeed()
       : studioSceneSeed(project.seed, index)
-    const error = await keyframes.generate(scene, seed)
-    if (error === "coins") setIsCoinDialogOpen(true)
+    keyframes.generate(scene, seed)
   }
 
-  const drawAll = async () => {
+  const drawAll = () => {
     if (!project) return
-    const targets = project.scenes.filter(
-      (scene) => !scene.image && !keyframes.pending[scene.id],
-    )
-    setBusy("drawAll")
-    try {
-      for (const scene of targets) {
-        const index = project.scenes.findIndex((s) => s.id === scene.id)
-        const error = await keyframes.generate(
-          scene,
-          studioSceneSeed(project.seed, index),
-        )
-        if (error === "coins") {
-          setIsCoinDialogOpen(true)
-          break
-        }
-        if (error) break
-      }
-    } finally {
-      setBusy(null)
+    for (const [index, scene] of project.scenes.entries()) {
+      if (
+        scene.image ||
+        keyframes.pending[scene.id] ||
+        keyframes.queued[scene.id]
+      )
+        continue
+      keyframes.generate(scene, studioSceneSeed(project.seed, index))
     }
   }
 
@@ -419,10 +412,15 @@ export function VideoStudioPanel(props: Props) {
 
   // ---- 作品 ----
   const locked = isStudioBusy(project)
-  const drawingCount = Object.keys(keyframes.pending).length
+  const drawingCount = project.scenes.filter(
+    (scene) => keyframes.pending[scene.id] || keyframes.queued[scene.id],
+  ).length
   const missingImages = project.scenes.filter((scene) => !scene.image).length
   const toDraw = project.scenes.filter(
-    (scene) => !scene.image && !keyframes.pending[scene.id],
+    (scene) =>
+      !scene.image &&
+      !keyframes.pending[scene.id] &&
+      !keyframes.queued[scene.id],
   ).length
   const allVideosDone =
     project.scenes.length > 0 &&
@@ -561,8 +559,8 @@ export function VideoStudioPanel(props: Props) {
         ) : missingImages > 0 ? (
           <>
             <Button
-              onClick={() => void drawAll()}
-              disabled={toDraw === 0 || busy === "drawAll" || !keyframes.model}
+              onClick={drawAll}
+              disabled={toDraw === 0 || !keyframes.model}
               data-testid="studio-draw-all"
             >
               <ImagesIcon className="mr-1 size-4" />
@@ -638,15 +636,18 @@ export function VideoStudioPanel(props: Props) {
             scene={scene}
             characters={project.characters}
             aspectRatio={toAspectRatio(project.settings.aspect)}
-            isDrawing={keyframes.pending[scene.id] !== undefined}
+            isDrawing={
+              keyframes.pending[scene.id] !== undefined ||
+              keyframes.queued[scene.id] === true
+            }
             drawError={keyframes.errors[scene.id] ?? null}
             isLocked={locked}
-            isBusy={busy !== null && busy !== "drawAll"}
+            isBusy={busy !== null}
             canRemove={project.scenes.length > 1}
             imageCoins={imageCoins}
             videoCoins={project.cost.perScene}
             onSave={(patch) => saveScene(scene.id, patch)}
-            onDraw={(redraw) => void draw(scene, redraw)}
+            onDraw={(redraw) => draw(scene, redraw)}
             onRewrite={async (instruction) => {
               await run(`rewrite:${scene.id}`, "rewrite", {
                 sceneId: scene.id,

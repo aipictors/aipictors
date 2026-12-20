@@ -48,6 +48,7 @@ const POLL_MS = 4000
 const GIVE_UP_MS = 10 * 60 * 1000
 
 type Pending = { taskNanoid: string; startedAt: number }
+type QueueItem = { sceneId: string; imagePrompt: string; seed: number }
 
 const storageKey = (projectId: string) =>
   `aipictors.videoStudio.keyframes.${projectId}`
@@ -119,26 +120,54 @@ export function useStudioKeyframes(props: {
     [projectId],
   )
 
-  /** シーンの絵を頼む（seed を変えると別の絵になる）。頼めたら true */
+  /**
+   * 頼む順番待ち。画像生成はプランごとに同時に進められる依頼の数が決まっている（無料は 1）ので、
+   * 1 件ずつ送り、「同時生成数の上限」で断られたら、待っている依頼が終わるか少したってから送り直す
+   */
+  const [queue, setQueue] = useState<QueueItem[]>([])
+  // 送っている途中か（state にすると effect が張り直されて途中の処理と食い違うので ref）
+  const sendingRef = useRef(false)
+  const [tick, setTick] = useState(0)
+
+  useEffect(() => {
+    setQueue([])
+  }, [projectId])
+
+  /** シーンの絵を頼む（seed を変えると別の絵になる）。順番待ちに入れる */
   const generate = useCallback(
-    async (scene: StudioScene, seed: number): Promise<KeyframeError | null> => {
-      const project = props.project
-      if (!project) return "failed"
+    (scene: StudioScene, seed: number): KeyframeError | null => {
+      if (!props.project) return "failed"
       if (!model) return "model"
       setErrors((prev) => {
         const { [scene.id]: _, ...rest } = prev
         return rest
       })
+      setQueue((prev) => [
+        ...prev.filter((item) => item.sceneId !== scene.id),
+        { sceneId: scene.id, imagePrompt: scene.imagePrompt, seed },
+      ])
+      return null
+    },
+    [model, props.project],
+  )
+
+  const pendingCount = Object.keys(pending).length
+  const send = useCallback(
+    async (
+      item: QueueItem,
+      project: StudioProject,
+      chosen: { id: string; name: string; type: string },
+    ) => {
       try {
         const result = await createTask({
           variables: {
             // サイズの種類・生成の種類はサーバーの enum。値は toStudioKeyframeInput で決めている
             input: toStudioKeyframeInput({
-              model,
+              model: chosen,
               genre: project.settings.genre,
               aspect: project.settings.aspect,
-              imagePrompt: scene.imagePrompt,
-              seed,
+              imagePrompt: item.imagePrompt,
+              seed: item.seed,
             }) as never,
           },
         })
@@ -146,20 +175,46 @@ export function useStudioKeyframes(props: {
         if (!nanoid) throw new Error("no nanoid")
         update((prev) => ({
           ...prev,
-          [scene.id]: { taskNanoid: nanoid, startedAt: Date.now() },
+          [item.sceneId]: { taskNanoid: nanoid, startedAt: Date.now() },
         }))
-        return null
+        return "sent" as const
       } catch (error) {
         const message = String((error as Error)?.message ?? "")
+        if (/同時生成数/.test(message)) return "busy" as const
         const kind: KeyframeError = /coin|コイン|足り/i.test(message)
           ? "coins"
           : "failed"
-        setErrors((prev) => ({ ...prev, [scene.id]: kind }))
+        setErrors((prev) => ({ ...prev, [item.sceneId]: kind }))
         return kind
       }
     },
-    [createTask, model, props.project, update],
+    [createTask, update],
   )
+
+  // 順番待ちの先頭を送る。断られたら、待っている依頼が終わるか少したってから送り直す
+  useEffect(() => {
+    const project = props.project
+    const item = queue[0]
+    if (!project || !model || !item || sendingRef.current) return
+    sendingRef.current = true
+    void send(item, project, model).then((outcome) => {
+      if (outcome === "busy") {
+        setTimeout(
+          () => {
+            sendingRef.current = false
+            setTick((value) => value + 1)
+          },
+          pendingCount > 0 ? 4000 : 8000,
+        )
+        return
+      }
+      sendingRef.current = false
+      // コインが足りないときは残りも送らない
+      if (outcome === "coins") setQueue([])
+      else setQueue((prev) => prev.filter((queued) => queued !== item))
+    })
+    // pendingCount・tick が変わったら、断られた依頼を送り直す
+  }, [queue, model, props.project, send, pendingCount, tick])
 
   // 待っている依頼の結果を取りに行く
   const pendingKey = Object.values(pending)
@@ -217,5 +272,6 @@ export function useStudioKeyframes(props: {
     // pending の中身が変わったときだけ張り直す（pendingKey）
   }, [pendingKey, client, update])
 
-  return { models, model, pending, errors, generate }
+  const queued = Object.fromEntries(queue.map((item) => [item.sceneId, true]))
+  return { models, model, pending, queued, errors, generate }
 }
