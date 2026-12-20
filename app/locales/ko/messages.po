@@ -24762,6 +24762,10 @@ msgstr "Standard라면 주 20장 (Nano Banana 2도)"
 msgid "R18向けのモデル"
 msgstr "R18용 모델"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "만들던 대기열은 그대로 남아 있습니다. 해결한 뒤 「이어서 만들기」를 누르면 다시 시작합니다."
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "북마크 적은 순"
@@ -27538,6 +27542,10 @@ msgstr "/plus의 ‘이용 중인 플랜’에 있는 ‘구독 취소’에서 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "해지를 취소하지 못했어요."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "이어서 만들기"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37191,7 +37199,6 @@ msgid "一覧から消す"
 msgstr "목록에서 제거"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "플랜 유지하기"
 
@@ -40388,8 +40395,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "고양이 귀 메이드가 홍차를 따르는 장면"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "만들던 대기열은 그대로 남아 있어요. 해결한 뒤 '계속하기'를 누르면 이어서 만들어요."
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "만들던 대기열은 그대로 남아 있어요. 해결한 뒤 '계속하기'를 누르면 이어서 만들어요."
 
 #: app/config.ts
 msgctxt "meta"
@@ -44477,7 +44484,6 @@ msgstr "다중 계정은 허용되지 않아요. 단, R18용 서브 계정 1개�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "취소"
 
@@ -53560,6 +53566,10 @@ msgstr "콘서트"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "네. 월간 결제라면 해지 화면에서 ‘1개월 일시 중지’를 선택할 수 있어요. 현재 기간이 끝난 뒤 1개월 동안 결제와 플랜이 멈추고, 1개월 후 자동으로 다시 시작돼요. 일시 중지 예약은 이 페이지에서 취소할 수 있어요."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "만들기 중단"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

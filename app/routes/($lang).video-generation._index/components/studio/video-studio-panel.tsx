@@ -704,7 +704,7 @@ export function VideoStudioPanel(props: Props) {
             {keyframes.blocked.message}
           </p>
           <p className="text-muted-foreground text-xs">
-            {t`作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。`}
+            {t`作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。`}
           </p>
           <div className="flex flex-wrap gap-2">
             {keyframes.blocked.kind === "coins" && (
@@ -721,10 +721,10 @@ export function VideoStudioPanel(props: Props) {
               </Button>
             )}
             <Button size="sm" variant="outline" onClick={keyframes.resume}>
-              {t`続ける`}
+              {t`続きから作る`}
             </Button>
             <Button size="sm" variant="ghost" onClick={keyframes.clearQueue}>
-              {t`やめる`}
+              {t`作るのをやめる`}
             </Button>
           </div>
         </div>

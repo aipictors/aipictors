@@ -24762,6 +24762,10 @@ msgstr "Standard: हफ़्ते में 20 तस्वीरें, Nano
 msgid "R18向けのモデル"
 msgstr "R18 के लिए मॉडल"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "बाकी कतार बनी रहती है। ठीक करने के बाद «फिर से शुरू करें» दबाएं।"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "सबसे कम बुकमार्क"
@@ -27538,6 +27542,10 @@ msgstr "/plus पर अपने मौजूदा प्लान के न�
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "हम रद्द करना वापस नहीं ले सके।"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "फिर से शुरू करें"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37191,7 +37199,6 @@ msgid "一覧から消す"
 msgstr "लिस्ट से हटाएँ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "मेरा प्लान जारी रखें"
 
@@ -40388,8 +40395,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "बिल्ली के कानों वाली मेड चाय परोस रही है"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "आपकी कतार में लगे काम जैसे हैं वैसे ही रखे हैं। ठीक करने के बाद \"जारी रखें\" दबाकर आगे बढ़ें।"
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "आपकी कतार में लगे काम जैसे हैं वैसे ही रखे हैं। ठीक करने के बाद \"जारी रखें\" दबाकर आगे बढ़ें।"
 
 #: app/config.ts
 msgctxt "meta"
@@ -44477,7 +44484,6 @@ msgstr "एक से ज़्यादा अकाउंट की अनु�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "रद्द करें"
 
@@ -53560,6 +53566,10 @@ msgstr "कॉन्सर्ट"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "हाँ। अगर आप मासिक प्लान पर हैं, तो रद्द करने के बजाय एक महीने के लिए रोक सकते हैं। मौजूदा अवधि के बाद एक महीने के लिए बिलिंग और फ़ायदे रुक जाते हैं, फिर अपने आप फिर से शुरू हो जाते हैं। आप इस पेज से रोक हटा सकते हैं।"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "बनाना बंद करें"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

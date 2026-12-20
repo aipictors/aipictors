@@ -24763,6 +24763,10 @@ msgstr "Standard 每周 20 张（也可用 Nano Banana 2）"
 msgid "R18向けのモデル"
 msgstr "R18 专用模型"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "未完成的队列会保留。处理好后点击「继续制作」即可恢复。"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "按书签数从少到多"
@@ -27539,6 +27543,10 @@ msgstr "在 /plus 的当前方案下点击“取消订阅”。如果页面显�
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "撤销退订失败。"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "继续制作"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37192,7 +37200,6 @@ msgid "一覧から消す"
 msgstr "从列表中移除"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "保留方案"
 
@@ -40389,8 +40396,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "长着猫耳的女仆正在倒红茶"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "未完成的队列会原样保留。处理好后点击“继续”即可接着生成。"
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "未完成的队列会原样保留。处理好后点击“继续”即可接着生成。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -44478,7 +44485,6 @@ msgstr "禁止拥有多个账号，但可以拥有一个 R18 子账号（子账�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "取消"
 
@@ -53561,6 +53567,10 @@ msgstr "演唱会"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "可以。按月支付的用户可以在取消页面选择“暂停 1 个月”。从当前期间结束起 1 个月内，扣款和方案都会暂停，1 个月后自动恢复。暂停预约可以在本页面撤销。"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "停止制作"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

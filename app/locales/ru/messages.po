@@ -24762,6 +24762,10 @@ msgstr "Standard: 20 изображений в неделю, в том числ�
 msgid "R18向けのモデル"
 msgstr "Модели R18"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "Очередь сохранена. После исправления нажмите «Продолжить»."
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Сначала меньше закладок"
@@ -27538,6 +27542,10 @@ msgstr "Отменить подписку можно через «Отменит
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "Не удалось возобновить подписку."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "Продолжить"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37191,7 +37199,6 @@ msgid "一覧から消す"
 msgstr "Убрать из списка"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "Оставить тариф"
 
@@ -40388,8 +40395,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "Девушка-горничная с кошачьими ушками наливает чай"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "Начатая очередь сохранена. После исправления нажмите «Продолжить», чтобы возобновить."
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "Начатая очередь сохранена. После исправления нажмите «Продолжить», чтобы возобновить."
 
 #: app/config.ts
 msgctxt "meta"
@@ -44477,7 +44484,6 @@ msgstr "Создание нескольких аккаунтов запреще�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "Отмена"
 
@@ -53560,6 +53566,10 @@ msgstr "Концерт"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "Да. При ежемесячном тарифе вместо отмены можно приостановить подписку на месяц. Списания и преимущества останавливаются на месяц после текущего периода, затем автоматически возобновляются. Паузу можно отменить на этой странице."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "Прекратить создание"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

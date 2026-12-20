@@ -24764,6 +24764,10 @@ msgstr "Standard: 20 gambar per minggu, termasuk Nano Banana 2"
 msgid "R18向けのモデル"
 msgstr "Model R18"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "Antrean yang tertunda tetap disimpan. Setelah diperbaiki, tekan “Lanjutkan” untuk meneruskan."
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Markah paling sedikit"
@@ -27540,6 +27544,10 @@ msgstr "Gunakan \"Batalkan langganan\" di bawah paket Anda saat ini pada /plus. 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "Gagal membatalkan pembatalan langganan."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "Lanjutkan"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37193,7 +37201,6 @@ msgid "一覧から消す"
 msgstr "Hapus dari daftar"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "Pertahankan paket"
 
@@ -40390,8 +40397,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "Pelayan bertelinga kucing yang sedang menuangkan teh"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "Antrean yang belum selesai tetap tersimpan. Setelah diperbaiki, tekan \"Lanjutkan\" untuk meneruskan."
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "Antrean yang belum selesai tetap tersimpan. Setelah diperbaiki, tekan \"Lanjutkan\" untuk meneruskan."
 
 #: app/config.ts
 msgctxt "meta"
@@ -44479,7 +44486,6 @@ msgstr "Ketentuan melarang memiliki banyak akun (hanya boleh satu sub-akun R18. 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "Batal"
 
@@ -53562,6 +53568,10 @@ msgstr "Konser"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "Ya. Jika Anda pelanggan bulanan, Anda bisa memilih “Jeda 1 bulan” dari layar pembatalan. Tagihan dan paket akan berhenti selama sebulan setelah periode saat ini berakhir, lalu dilanjutkan otomatis. Penjedaan bisa dibatalkan dari halaman ini."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "Berhenti membuat"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

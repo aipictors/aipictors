@@ -24762,6 +24762,10 @@ msgstr "Standard: 20 imágenes por semana, también con Nano Banana 2"
 msgid "R18向けのモデル"
 msgstr "Modelos NSFW"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "La cola pendiente se conserva. Cuando lo soluciones, pulsa «Reanudar» para continuar."
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Menos marcadores"
@@ -27538,6 +27542,10 @@ msgstr "Usa “Cancelar suscripción” debajo de tu plan actual en /plus. Si la
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "No pudimos deshacer la cancelación."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "Reanudar"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37191,7 +37199,6 @@ msgid "一覧から消す"
 msgstr "Quitar de la lista"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "Conservar mi plan"
 
@@ -40388,8 +40395,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "Una sirvienta con orejas de gato sirviendo té"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "Tu cola pendiente se conserva tal cual. Cuando lo soluciones, pulsa «Continuar» para seguir."
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "Tu cola pendiente se conserva tal cual. Cuando lo soluciones, pulsa «Continuar» para seguir."
 
 #: app/config.ts
 msgctxt "meta"
@@ -44477,7 +44484,6 @@ msgstr "No se permiten varias cuentas, salvo una subcuenta R18 (que no puede usa
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "Cancelar"
 
@@ -53560,6 +53566,10 @@ msgstr "Concierto"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "Sí. Si tienes un plan mensual, puedes pausarlo un mes en lugar de cancelarlo. La facturación y los beneficios se detienen un mes después de tu período actual y luego se reanudan automáticamente. Puedes deshacer la pausa desde esta página."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "Dejar de crear"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

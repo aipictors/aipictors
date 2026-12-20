@@ -24763,6 +24763,10 @@ msgstr "Standard 每週 20 張（也可用 Nano Banana 2）"
 msgid "R18向けのモデル"
 msgstr "R18 專用模型"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "未完成的佇列會保留。處理好後點擊「繼續製作」即可恢復。"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "書籤由少到多"
@@ -27539,6 +27543,10 @@ msgstr "可從 /plus「目前使用的方案」中的「取消訂閱」解約。
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "無法撤銷取消。"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "繼續製作"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37192,7 +37200,6 @@ msgid "一覧から消す"
 msgstr "從列表移除"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "保留我的方案"
 
@@ -40389,8 +40396,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "貓耳女僕正在泡茶的場景"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "未完成的佇列會原樣保留。處理好後點選「繼續」即可接著生成。"
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "未完成的佇列會原樣保留。處理好後點選「繼續」即可接著生成。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -44478,7 +44485,6 @@ msgstr "使用條款禁止擁有多個帳號（僅可建立一個 R18 用子帳�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "取消"
 
@@ -53561,6 +53567,10 @@ msgstr "演唱會"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "可以。月繳方案可在取消畫面選擇「暫停 1 個月」。從目前週期結束起 1 個月，帳單與方案都會暫停，1 個月後自動恢復。暫停的預約可在此頁面取消。"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "停止製作"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

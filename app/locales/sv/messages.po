@@ -24764,6 +24764,10 @@ msgstr "Standard: 20 bilder i veckan, även med Nano Banana 2"
 msgid "R18向けのモデル"
 msgstr "R18-modeller"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "Den väntande kön finns kvar. När det är åtgärdat trycker du på ”Fortsätt”."
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Minst antal bokmärken"
@@ -27540,6 +27544,10 @@ msgstr "Använd ”Avbryt prenumeration” under ditt nuvarande abonnemang på /
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "Vi kunde inte ångra avslutningen."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "Fortsätt"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37193,7 +37201,6 @@ msgid "一覧から消す"
 msgstr "Ta bort från listan"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "Behåll mitt abonnemang"
 
@@ -40390,8 +40397,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "En hembiträde med kattöron som häller upp te"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "Din påbörjade kö ligger kvar som den är. När det är åtgärdat, tryck på ”Fortsätt” för att återuppta."
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "Din påbörjade kö ligger kvar som den är. När det är åtgärdat, tryck på ”Fortsätt” för att återuppta."
 
 #: app/config.ts
 msgctxt "meta"
@@ -44479,7 +44486,6 @@ msgstr "Det är förbjudet enligt användarvillkoren att ha flera konton (du kan
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "Avbryt"
 
@@ -53562,6 +53568,10 @@ msgstr "Konsert"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "Ja. Om du har ett månadsabonnemang kan du pausa i en månad istället för att säga upp det. Debitering och förmåner pausas i en månad efter din nuvarande period och återupptas sedan automatiskt. Du kan ångra pausen från den här sidan."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "Sluta skapa"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

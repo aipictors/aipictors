@@ -24765,6 +24765,10 @@ msgstr "Standard: สัปดาห์ละ 20 ภาพ (รวม Nano Banan
 msgid "R18向けのモデル"
 msgstr "โมเดลสำหรับ R18"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "คิวที่ค้างอยู่ยังเก็บไว้ เมื่อแก้ไขแล้วกด「สร้างต่อ」เพื่อทำต่อ"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "บุ๊กมาร์กน้อยไปมาก"
@@ -27541,6 +27545,10 @@ msgstr "ยกเลิกได้ที่ “ยกเลิกการส�
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "ยกเลิกการยกเลิกไม่สำเร็จ"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "สร้างต่อ"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37194,7 +37202,6 @@ msgid "一覧から消す"
 msgstr "ลบออกจากรายการ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "ใช้แพ็กเกจเดิมต่อ"
 
@@ -40391,8 +40398,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "เมดสาวหูแมวกำลังรินชา"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "คิวที่ค้างอยู่จะยังคงไว้ตามเดิม เมื่อแก้ไขแล้วกด \"ทำต่อ\" เพื่อสร้างต่อ"
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "คิวที่ค้างอยู่จะยังคงไว้ตามเดิม เมื่อแก้ไขแล้วกด \"ทำต่อ\" เพื่อสร้างต่อ"
 
 #: app/config.ts
 msgctxt "meta"
@@ -44480,7 +44487,6 @@ msgstr "ห้ามมีหลายบัญชีตามข้อกำห
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "ยกเลิก"
 
@@ -53563,6 +53569,10 @@ msgstr "คอนเสิร์ต"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "ได้ หากคุณชำระเป็นรายเดือน สามารถเลือก “หยุดพัก 1 เดือน” ได้ที่หน้ายกเลิก การเรียกเก็บเงินและแพ็กเกจจะหยุดลงเป็นเวลา 1 เดือนหลังจากสิ้นสุดรอบบิลปัจจุบัน และจะกลับมาใช้งานอัตโนมัติเมื่อครบกำหนด คุณสามารถยกเลิกการหยุดพักได้จากหน้านี้"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "หยุดสร้าง"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

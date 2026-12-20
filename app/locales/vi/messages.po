@@ -24764,6 +24764,10 @@ msgstr "Standard: 20 ảnh mỗi tuần, cả Nano Banana 2"
 msgid "R18向けのモデル"
 msgstr "Mô hình dành cho R18"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "Hàng chờ vẫn được giữ nguyên. Sau khi khắc phục, nhấn “Tiếp tục tạo” để tiếp tục."
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "Ít dấu trang nhất"
@@ -27540,6 +27544,10 @@ msgstr "Bạn có thể hủy ở mục “Hủy đăng ký” dưới “Gói �
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "Không thể hoàn tác thao tác hủy."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "Tiếp tục tạo"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37193,7 +37201,6 @@ msgid "一覧から消す"
 msgstr "Xóa khỏi danh sách"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "Tiếp tục"
 
@@ -40390,8 +40397,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "Một cô hầu gái có tai mèo đang rót trà"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "Hàng chờ đang làm dở vẫn được giữ nguyên. Sau khi khắc phục, nhấn \"Tiếp tục\" để làm tiếp."
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "Hàng chờ đang làm dở vẫn được giữ nguyên. Sau khi khắc phục, nhấn \"Tiếp tục\" để làm tiếp."
 
 #: app/config.ts
 msgctxt "meta"
@@ -44479,7 +44486,6 @@ msgstr "Việc có nhiều tài khoản bị cấm theo điều khoản sử d�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "Hủy"
 
@@ -53562,6 +53568,10 @@ msgstr "Buổi hòa nhạc"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "Có. Nếu bạn thanh toán theo tháng, bạn có thể chọn “Tạm dừng 1 tháng” từ màn hình hủy gói. Kể từ cuối kỳ hiện tại, việc thanh toán và gói sẽ tạm dừng 1 tháng, sau đó tự động tiếp tục. Bạn có thể hủy lịch tạm dừng ngay trên trang này."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "Dừng tạo"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"

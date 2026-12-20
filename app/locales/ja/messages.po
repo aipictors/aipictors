@@ -24763,6 +24763,10 @@ msgstr "スタンダードなら週20枚（Nano Banana 2 も）"
 msgid "R18向けのモデル"
 msgstr "R18向けのモデル"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+msgstr "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
+
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "ブックマークが少ない順"
 msgstr "ブックマークが少ない順"
@@ -27539,6 +27543,10 @@ msgstr "/plus の「ご利用中のプラン」にある「サブスクをキャ
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約取り消しに失敗しました。"
 msgstr "解約取り消しに失敗しました。"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "続きから作る"
+msgstr "続きから作る"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "実績を集める"
@@ -37192,7 +37200,6 @@ msgid "一覧から消す"
 msgstr "一覧から消す"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "続ける"
 
@@ -40389,8 +40396,8 @@ msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "猫耳のメイドさんが紅茶をいれているところ"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
-msgstr "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+#~ msgstr "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
 
 #: app/config.ts
 msgctxt "meta"
@@ -44478,7 +44485,6 @@ msgstr "複数のアカウントを持つことは規約で禁止されていま
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "やめる"
 
@@ -53561,6 +53567,10 @@ msgstr "コンサート"
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
 msgstr "はい。月払いの方は、解約の画面から「1か月休止」を選べます。今の期間の終わりから1か月、請求もプランも止まり、1か月後に自動で再開します。休止の予約はこのページから取り消せます。"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作るのをやめる"
+msgstr "作るのをやめる"
 
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "おまかせに戻す"
