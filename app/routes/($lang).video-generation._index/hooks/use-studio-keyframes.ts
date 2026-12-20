@@ -148,31 +148,21 @@ export function useStudioKeyframes(props: {
     message: string
   } | null>(null)
   const [canEndFrame, setCanEndFrame] = useState(true)
+  /** 「画像からの生成はサブスク会員だけ」で断られた回数（続けて 2 回で最後の絵をやめる） */
+  const i2iRefusals = useRef(0)
   useEffect(() => {
+    // 以前は 1 回断られただけで 1 日覚えていた（プランの確認が一時的に失敗しただけでも最後の絵が出なくなった）ので消す
     try {
-      const at = Number(
-        window.localStorage.getItem(`${NO_END_FRAME_KEY}.at`) ?? 0,
-      )
-      if (
-        window.localStorage.getItem(NO_END_FRAME_KEY) === "1" &&
-        Date.now() - at < 24 * 60 * 60 * 1000
-      ) {
-        setCanEndFrame(false)
-      }
+      window.localStorage.removeItem(NO_END_FRAME_KEY)
+      window.localStorage.removeItem(`${NO_END_FRAME_KEY}.at`)
     } catch {
-      // 作れる前提のまま
+      // 消せなくても使わない
     }
   }, [])
+  /** 最後の絵・中割り（画像からの生成）を、この画面を開いている間だけやめる */
   const markNoEndFrame = useCallback(() => {
     setCanEndFrame(false)
-    setQueue((prev) => prev.filter((item) => !item.key.endsWith(":end")))
-    try {
-      // プランが変わることがあるので 1 日だけ覚える
-      window.localStorage.setItem(NO_END_FRAME_KEY, "1")
-      window.localStorage.setItem(`${NO_END_FRAME_KEY}.at`, String(Date.now()))
-    } catch {
-      // 覚えないだけ
-    }
+    setQueue((prev) => prev.filter((item) => item.sourceImageUrl === null))
   }, [])
   const onDoneRef = useRef(props.onDone)
   onDoneRef.current = props.onDone
@@ -283,6 +273,7 @@ export function useStudioKeyframes(props: {
         const result = await request(item.sourceImageUrl)
         const nanoid = result.data?.createImageGenerationTask?.nanoid
         if (!nanoid) throw new Error("no nanoid")
+        if (item.sourceImageUrl) i2iRefusals.current = 0
         update((prev) => ({
           ...prev,
           [item.key]: { taskNanoid: nanoid, startedAt: Date.now() },
@@ -294,6 +285,9 @@ export function useStudioKeyframes(props: {
         // 画像からの生成（img2img）はサブスク会員だけ。文章から描くと構図が変わり、動画が途中でカメラを切り替えるので、
         // 最後の絵は作らず最初の絵だけから動かす（以降の最後の絵の依頼もやめる）
         if (item.sourceImageUrl && /i2i|画像修正|画像から/i.test(message)) {
+          // プランの確認が一時的に失敗しても同じ文で断られるので、1 回目は少したってから送り直す
+          i2iRefusals.current += 1
+          if (i2iRefusals.current < 2) return "busy" as const
           markNoEndFrame()
           return "skipped" as const
         }
