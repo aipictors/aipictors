@@ -29,8 +29,8 @@ describe("長い動画のシーンの絵", () => {
       imagePrompt: "1girl, street",
       seed: 5,
     })
-    expect(wide.width).toBe(1344)
-    expect(wide.height).toBe(768)
+    expect("width" in wide && wide.width).toBe(1344)
+    expect("height" in wide && wide.height).toBe(768)
     expect("sizeType" in wide).toBe(false)
     const tall = toStudioKeyframeInput({
       model,
@@ -39,7 +39,7 @@ describe("長い動画のシーンの絵", () => {
       imagePrompt: "1girl",
       seed: 5,
     })
-    expect(tall.sizeType).toBe("SD3_832_1216")
+    expect("sizeType" in tall && tall.sizeType).toBe("SD3_832_1216")
     expect(studioKeyframeSizeType("9:16")).toBe("CUSTOM_768_1344")
   })
 
