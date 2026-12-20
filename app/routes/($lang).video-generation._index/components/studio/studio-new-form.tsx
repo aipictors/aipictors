@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, ScrollTextIcon } from "lucide-react"
 import { useState } from "react"
+import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
@@ -23,6 +24,11 @@ export type StudioNewInput = {
   quality: StudioQuality
   genre: StudioGenre
   transition: StudioTransition
+  /** 音楽ダンス動画（曲に合わせて振り付け、結合で曲を重ねる） */
+  dance: boolean
+  musicFile: File | null
+  bpm: number
+  musicDurationSec: number | null
 }
 
 type Props = {
@@ -95,11 +101,49 @@ export function StudioNewForm(props: Props) {
   const isH3 = engine === "h3" && props.usage.h3Available === true
   const [genre, setGenre] = useState<StudioGenre>("illustration")
   const [transition, setTransition] = useState<StudioTransition>("fade")
+  const [dance, setDance] = useState(false)
+  const [musicFile, setMusicFile] = useState<File | null>(null)
+  const [bpm, setBpm] = useState(120)
+  const [musicSec, setMusicSec] = useState<number | null>(null)
+  const [musicError, setMusicError] = useState<string | null>(null)
+  const [isAnalyzing, setIsAnalyzing] = useState(false)
+
+  const pickMusic = async (file: File | null) => {
+    setMusicFile(null)
+    setMusicError(null)
+    if (!file) return
+    if (file.size > 8 * 1024 * 1024) {
+      setMusicError(t`曲のファイルは 8MB までです`)
+      return
+    }
+    setIsAnalyzing(true)
+    try {
+      const info = await analyzeMusicFile(file)
+      setMusicFile(file)
+      setMusicSec(info.durationSec)
+      if (info.bpm) setBpm(info.bpm)
+    } catch {
+      setMusicError(t`曲を読み込めませんでした（mp3 / m4a / wav / ogg）`)
+    } finally {
+      setIsAnalyzing(false)
+    }
+  }
 
   const totals = props.usage.totalSecs.filter(
     (sec) => sec / sceneSec <= props.usage.maxScenes,
   )
-  const scenes = studioSceneCount(totalSec, sceneSec, props.usage.maxScenes)
+  // ダンス動画は曲の長さ（上限は全体の長さの最大）でシーン数を決める
+  const danceSec =
+    musicSec !== null
+      ? Math.min(Math.max(...props.usage.totalSecs), musicSec)
+      : null
+  const scenes =
+    dance && danceSec !== null
+      ? Math.min(
+          props.usage.maxScenes,
+          Math.max(2, Math.ceil(danceSec / sceneSec)),
+        )
+      : studioSceneCount(totalSec, sceneSec, props.usage.maxScenes)
   // Studio（H3）は最初と最後の絵を固定する作り方で、標準の値段（1 秒 20 コイン）
   const videoCoins =
     scenes *
@@ -174,7 +218,75 @@ export function StudioNewForm(props: Props) {
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
+      <div
+        className="flex flex-col gap-2 rounded-xl border p-3"
+        data-testid="studio-dance"
+      >
+        <label className="flex items-center gap-2 font-semibold text-sm">
+          <input
+            type="checkbox"
+            checked={dance}
+            onChange={(event) => setDance(event.target.checked)}
+            className="size-4 accent-violet-600"
+            data-testid="studio-dance-check"
+          />
+          {t`音楽ダンス動画にする`}
+        </label>
+        <p className="text-muted-foreground text-xs">
+          {t`曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。`}
+        </p>
+        {dance && (
+          <div className="flex flex-col gap-2">
+            <input
+              type="file"
+              accept="audio/mpeg,audio/mp4,audio/aac,audio/x-m4a,audio/wav,audio/x-wav,audio/ogg,.mp3,.m4a,.wav,.ogg"
+              onChange={(event) =>
+                void pickMusic(event.target.files?.[0] ?? null)
+              }
+              className="text-sm"
+              data-testid="studio-music-file"
+            />
+            {isAnalyzing && (
+              <span className="flex items-center gap-1 text-muted-foreground text-xs">
+                <Loader2Icon className="size-3 animate-spin" />
+                {t`曲を調べています…`}
+              </span>
+            )}
+            {musicError && (
+              <span className="text-destructive text-xs">{musicError}</span>
+            )}
+            {musicFile && musicSec !== null && (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span>
+                  {t`${Math.round(musicSec)}秒`}
+                  {danceSec !== null && danceSec < musicSec
+                    ? t`（頭から${danceSec}秒を使います）`
+                    : ""}
+                </span>
+                <label className="flex items-center gap-1">
+                  BPM
+                  <input
+                    type="number"
+                    min={60}
+                    max={200}
+                    value={bpm}
+                    onChange={(event) =>
+                      setBpm(Number(event.target.value) || 120)
+                    }
+                    className="w-16 rounded border bg-background px-1.5 py-0.5"
+                    data-testid="studio-bpm"
+                  />
+                </label>
+                <span className="text-muted-foreground">
+                  {t`（自動で調べた値。違っていたら直してください）`}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div className={cn("flex flex-col gap-1.5", dance && "hidden")}>
         <span className="font-semibold text-sm">{t`全体の長さ`}</span>
         <Chips
           value={totalSec}
@@ -278,7 +390,12 @@ export function StudioNewForm(props: Props) {
       <Button
         size="lg"
         className="bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white"
-        disabled={props.isSubmitting || theme.trim().length < 2 || llmLeft <= 0}
+        disabled={
+          props.isSubmitting ||
+          theme.trim().length < 2 ||
+          llmLeft <= 0 ||
+          (dance && (!musicFile || isAnalyzing))
+        }
         onClick={() =>
           props.onSubmit({
             theme,
@@ -290,6 +407,10 @@ export function StudioNewForm(props: Props) {
             genre,
             transition,
             engine: isH3 ? "h3" : "grok",
+            dance,
+            musicFile: dance ? musicFile : null,
+            bpm,
+            musicDurationSec: musicSec,
           })
         }
         data-testid="studio-create"

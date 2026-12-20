@@ -4124,6 +4124,10 @@ msgctxt "Register account"
 msgid "口座を登録する"
 msgstr "Registrar cuenta bancaria"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "場所"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏃 走行中"
 msgstr "🏃 Corriendo"
@@ -9449,6 +9453,10 @@ msgstr "Tus monedas quedarán retenidas temporalmente. Si no tienes suficientes,
 msgid "ひじ・ひざの向き"
 msgstr "Dirección de codos y rodillas"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲のファイルは 8MB までです"
+msgstr ""
+
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "コインが足りません（AIで構図は1回{0}コイン）"
@@ -9883,6 +9891,10 @@ msgstr "/mes (ahora {0})"
 msgctxt "Regular price"
 msgid "通常"
 msgstr "Precio normal"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "（自動で調べた値。違っていたら直してください）"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -17914,6 +17926,10 @@ msgstr "Mostrar también obras R-18G"
 msgid "順番待ち（あと{0}件）"
 msgstr "En cola ({0} por delante)"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "（頭から{danceSec}秒を使います）"
+msgstr ""
+
 #: app/routes/($lang).auth.handoff/route.tsx
 msgid "ログインできませんでした。もう一度お試しください"
 msgstr "Error al iniciar sesión. Inténtalo de nuevo."
@@ -23093,8 +23109,8 @@ msgid "このページの3Dは、投稿するときにテイスト「リアル�
 msgstr "Aquí, “3D” significa obras publicadas con el estilo “Realista”: principalmente imágenes con IA que parecen fotos, junto con obras de estilo 3DCG."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "絵の指示（英語のタグ）・登場人物"
-msgstr "Instrucción de imagen (etiquetas en inglés) y personajes"
+#~ msgid "絵の指示（英語のタグ）・登場人物"
+#~ msgstr "Instrucción de imagen (etiquetas en inglés) y personajes"
 
 #: app/components/market/market-layout.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
@@ -23202,6 +23218,10 @@ msgstr "Inclinar"
 #: app/components/button/follow-button.tsx
 msgid "{0}さんのフォローを解除しますか？"
 msgstr "¿Dejar de seguir a {0}?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲を調べています…"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
@@ -26598,6 +26618,10 @@ msgstr "Cancelado por el equipo"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 msgid "本当にリセットしますか？"
 msgstr "¿Seguro que quieres restablecer?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "（指定なし）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・ふんわり"
@@ -31024,6 +31048,10 @@ msgstr "{daysLeft, plural, one {Tu plan {planName} termina el {date} (falta {day
 msgid "内容調査"
 msgstr "Investigación"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "音楽ダンス動画にする"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "参考画像（任意）"
@@ -33631,8 +33659,10 @@ msgstr "Retomado en la página {0}"
 msgid "応援が報酬としてたまっていく♪"
 msgstr "¡El apoyo se acumula como recompensas♪!"
 
+#. placeholder {0}: Math.round(musicSec)
 #. placeholder {0}: Math.round(project.durationSec)
 #. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -42054,6 +42084,10 @@ msgstr "Hortensias azules y rosas floreciendo en la esquina y gotas de lluvia ca
 msgid "すごい"
 msgstr "Increíble"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "ダンス"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -43228,6 +43262,10 @@ msgstr "Se desvinculó la cuenta de {0}"
 msgid "モデルを見る"
 msgstr "Ver modelo"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "絵の指示（英語のタグ）・登場人物・場所・持ち物"
+msgstr ""
+
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
 msgstr "Verano"
@@ -43420,6 +43458,10 @@ msgstr "Intercambiar ancho y alto"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "入力ありがとうございます"
 msgstr "Gracias por tu información."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
+msgstr ""
 
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
@@ -46170,6 +46212,10 @@ msgstr "Lineart (Canny)"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会の手続きに進む"
 msgstr "Continuar para eliminar la cuenta"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "持ち物"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "上限に達した場合はプランアップグレードで追加登録数を拡張できます。"
@@ -53357,6 +53403,10 @@ msgstr "Tu cancelación está lista. Puedes seguir usando Lite hasta el {date} y
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "交流イベント"
 msgstr "Evento de la comunidad"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
+msgstr ""
 
 #: app/lib/user-models/constants.ts
 msgid "年齢区分が正しくない"

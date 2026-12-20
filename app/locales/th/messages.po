@@ -4124,6 +4124,10 @@ msgctxt "Register account"
 msgid "口座を登録する"
 msgstr "ลงทะเบียนบัญชีธนาคาร"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "場所"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏃 走行中"
 msgstr "🏃 กำลังวิ่ง"
@@ -9450,6 +9454,10 @@ msgstr "เหรียญจะถูกเก็บไว้ก่อน ห�
 msgid "ひじ・ひざの向き"
 msgstr "ทิศทางข้อศอก/เข่า"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲のファイルは 8MB までです"
+msgstr ""
+
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "コインが足りません（AIで構図は1回{0}コイン）"
@@ -9884,6 +9892,10 @@ msgstr "/เดือน (ปัจจุบัน {0})"
 msgctxt "Regular price"
 msgid "通常"
 msgstr "ราคาปกติ"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "（自動で調べた値。違っていたら直してください）"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -17915,6 +17927,10 @@ msgstr "แสดงผลงาน R-18G ด้วย"
 msgid "順番待ち（あと{0}件）"
 msgstr "อยู่ในคิว (เหลืออีก {0} คิว)"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "（頭から{danceSec}秒を使います）"
+msgstr ""
+
 #: app/routes/($lang).auth.handoff/route.tsx
 msgid "ログインできませんでした。もう一度お試しください"
 msgstr "ไม่สามารถเข้าสู่ระบบได้ กรุณาลองใหม่อีกครั้ง"
@@ -23096,8 +23112,8 @@ msgid "このページの3Dは、投稿するときにテイスト「リアル�
 msgstr "3D ในหน้านี้คือผลงานที่เลือกสไตล์ “สมจริง” ตอนโพสต์ ส่วนใหญ่เป็นภาพถ่าย AI ที่ดูเหมือนภาพจริง และมีผลงานสไตล์ 3DCG รวมอยู่ด้วย"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "絵の指示（英語のタグ）・登場人物"
-msgstr "คำสั่งภาพ (แท็กภาษาอังกฤษ) และตัวละคร"
+#~ msgid "絵の指示（英語のタグ）・登場人物"
+#~ msgstr "คำสั่งภาพ (แท็กภาษาอังกฤษ) และตัวละคร"
 
 #: app/components/market/market-layout.tsx
 #: app/components/model-library/model-library-add-dialog.tsx
@@ -23205,6 +23221,10 @@ msgstr "เอียง"
 #: app/components/button/follow-button.tsx
 msgid "{0}さんのフォローを解除しますか？"
 msgstr "เลิกติดตาม {0} หรือไม่?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲を調べています…"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
@@ -26601,6 +26621,10 @@ msgstr "ยกเลิกโดยทีมงาน"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reset-confirm-dialog.tsx
 msgid "本当にリセットしますか？"
 msgstr "แน่ใจหรือไม่ว่าต้องการรีเซ็ต?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "（指定なし）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・ふんわり"
@@ -31027,6 +31051,10 @@ msgstr "{daysLeft, plural, other {แพ็กเกจ {planName} จะสิ�
 msgid "内容調査"
 msgstr "การตรวจสอบเนื้อหา"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "音楽ダンス動画にする"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "参考画像（任意）"
@@ -33634,8 +33662,10 @@ msgstr "เปิดต่อจากครั้งที่แล้ว (ห�
 msgid "応援が報酬としてたまっていく♪"
 msgstr "การสนับสนุนจะสะสมเป็นรางวัล♪"
 
+#. placeholder {0}: Math.round(musicSec)
 #. placeholder {0}: Math.round(project.durationSec)
 #. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -42057,6 +42087,10 @@ msgstr "ดอกไฮเดรนเยียสีฟ้าและสีช
 msgid "すごい"
 msgstr "สุดยอด"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "ダンス"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
@@ -43231,6 +43265,10 @@ msgstr "ยกเลิกการเชื่อมต่อบัญชี {0
 msgid "モデルを見る"
 msgstr "ดูโมเดล"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "絵の指示（英語のタグ）・登場人物・場所・持ち物"
+msgstr ""
+
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
 msgstr "ฤดูร้อน"
@@ -43423,6 +43461,10 @@ msgstr "สลับความกว้างและความสูง"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "入力ありがとうございます"
 msgstr "ขอบคุณที่กรอกข้อมูล"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
+msgstr ""
 
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
@@ -46173,6 +46215,10 @@ msgstr "ภาพลายเส้น (Canny)"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会の手続きに進む"
 msgstr "ดำเนินการลบบัญชีต่อ"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "持ち物"
+msgstr ""
 
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "上限に達した場合はプランアップグレードで追加登録数を拡張できます。"
@@ -53360,6 +53406,10 @@ msgstr "ดำเนินการยกเลิกเรียบร้อย
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "交流イベント"
 msgstr "อีเวนต์ชุมชน"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
+msgstr ""
 
 #: app/lib/user-models/constants.ts
 msgid "年齢区分が正しくない"

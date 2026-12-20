@@ -292,8 +292,35 @@ export function VideoStudioPanel(props: Props) {
     }
     setIsCreating(true)
     try {
+      // 音楽ダンス動画: 先に曲のファイルを置いて、その URL で作る
+      let music = null
+      if (input.dance && input.musicFile) {
+        const dataBase64 = await fileToBase64(input.musicFile)
+        const uploaded = await studioRequest<{ url: string }>("music", {
+          body: {
+            contentType: input.musicFile.type || "audio/mpeg",
+            dataBase64,
+          },
+        })
+        if (!uploaded.ok) {
+          toast(errorMessage(uploaded))
+          return
+        }
+        music = {
+          url: uploaded.data.url,
+          name: input.musicFile.name,
+          bpm: input.bpm,
+          durationSec: input.musicDurationSec,
+        }
+      }
+      const {
+        musicFile: _file,
+        bpm: _bpm,
+        musicDurationSec: _sec,
+        ...rest
+      } = input
       const result = await studioRequest<StudioProject>("create", {
-        body: input,
+        body: { ...rest, ...(music ? { music } : {}) },
       })
       if (!result.ok) {
         toast(errorMessage(result))
@@ -321,6 +348,8 @@ export function VideoStudioPanel(props: Props) {
         motion: scene.motion,
         line: scene.line,
         motionMode: scene.motionMode,
+        location: scene.location,
+        items: scene.items,
         midFrames: scene.midFrames.map((mid) => ({
           id: mid.id,
           t: mid.t,
@@ -725,6 +754,9 @@ export function VideoStudioPanel(props: Props) {
             : project.settings.quality === "pro"
               ? t`従来モデル・高品質`
               : t`従来モデル・お手軽`}
+          {project.settings.dance && project.music
+            ? ` ・ ${t`ダンス`} ${project.music.bpm}BPM`
+            : ""}
         </span>
         <Button
           variant="ghost"
@@ -985,6 +1017,8 @@ export function VideoStudioPanel(props: Props) {
             index={index}
             scene={scene}
             characters={project.characters}
+            locations={project.locations ?? []}
+            items={project.items ?? []}
             aspectRatio={toAspectRatio(project.settings.aspect)}
             isDrawing={isFrameBusy(scene.id, "start")}
             isDrawingEnd={isFrameBusy(scene.id, "end")}
@@ -1051,3 +1085,13 @@ export function VideoStudioPanel(props: Props) {
     </div>
   )
 }
+
+/** ファイルを base64 にする（曲のアップロード） */
+const fileToBase64 = (file: File) =>
+  new Promise<string>((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () =>
+      resolve(String(reader.result).replace(/^data:[^,]*,/, ""))
+    reader.onerror = () => reject(reader.error)
+    reader.readAsDataURL(file)
+  })

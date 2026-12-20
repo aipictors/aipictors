@@ -30,7 +30,22 @@ export type StudioSettings = {
   sceneSec: number
   genre: StudioGenre
   transition: StudioTransition
+  /** 音楽ダンス動画（曲に合わせて振り付けし、結合で曲を重ねる） */
+  dance?: boolean
+  music?: StudioMusic | null
 }
+
+/** ダンス動画の曲（利用者がアップロードしたもの） */
+export type StudioMusic = {
+  url: string
+  name?: string
+  bpm: number
+  durationSec: number | null
+  startSec?: number
+}
+
+/** 場所・持ち物（全シーンで同じ見た目にする） */
+export type StudioWorldEntry = { id: string; name: string; tags: string }
 
 export type StudioVoice = "eve" | "ara" | "leo" | "rex" | "sal"
 
@@ -73,6 +88,9 @@ export type StudioScene = {
   motionMode: StudioMotionMode
   /** 中割り（最初と最後の間に固定する絵、時刻の順） */
   midFrames: StudioMidFrame[]
+  /** 場所の id（作品の locations）と、映っている持ち物の id（作品の items） */
+  location: string
+  items: string[]
   /** セリフを話す登場人物の id */
   speaker: string
   motion: string
@@ -97,6 +115,9 @@ export type StudioProject = {
   status: StudioStatus
   settings: StudioSettings
   characters: StudioCharacter[]
+  locations: StudioWorldEntry[]
+  items: StudioWorldEntry[]
+  music: StudioMusic | null
   scenes: StudioScene[]
   seed: number
   cost: { perScene: number; pending: number; total: number }

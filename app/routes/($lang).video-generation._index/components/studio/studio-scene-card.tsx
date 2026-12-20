@@ -24,6 +24,7 @@ import {
   type StudioFrameKind,
   type StudioMotionMode,
   type StudioScene,
+  type StudioWorldEntry,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 
 export type StudioScenePatch = Partial<
@@ -37,6 +38,8 @@ export type StudioScenePatch = Partial<
     | "cast"
     | "motionMode"
     | "midFrames"
+    | "location"
+    | "items"
   >
 >
 
@@ -44,6 +47,9 @@ type Props = {
   index: number
   scene: StudioScene
   characters: StudioCharacter[]
+  /** 作品の場所・持ち物（シーンで選ぶ） */
+  locations: StudioWorldEntry[]
+  items: StudioWorldEntry[]
   aspectRatio: string
   isDrawing: boolean
   /** 最後の絵を作っている */
@@ -360,7 +366,7 @@ export function StudioSceneCard(props: Props) {
               isDetailOpen && "rotate-180",
             )}
           />
-          {t`絵の指示（英語のタグ）・登場人物`}
+          {t`絵の指示（英語のタグ）・登場人物・場所・持ち物`}
         </button>
         {isDetailOpen && (
           <div className="flex flex-col gap-2 rounded-xl bg-muted/50 p-2">
@@ -400,6 +406,54 @@ export function StudioSceneCard(props: Props) {
                   }
                 />
               ))}
+            {props.locations.length > 0 && (
+              <label className="flex items-center gap-1.5 text-xs">
+                <span className="shrink-0 text-muted-foreground">{t`場所`}</span>
+                <select
+                  value={scene.location}
+                  onChange={(event) => save({ location: event.target.value })}
+                  className="min-w-0 flex-1 rounded border bg-background px-1.5 py-1"
+                  data-testid="studio-scene-location"
+                >
+                  <option value="">{t`（指定なし）`}</option>
+                  {props.locations.map((place) => (
+                    <option key={place.id} value={place.id}>
+                      {place.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {props.items.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="text-muted-foreground">{t`持ち物`}</span>
+                {props.items.map((item) => {
+                  const on = scene.items.includes(item.id)
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      title={item.tags}
+                      onClick={() =>
+                        save({
+                          items: on
+                            ? scene.items.filter((id) => id !== item.id)
+                            : [...scene.items, item.id],
+                        })
+                      }
+                      className={cn(
+                        "rounded-full border px-2.5 py-0.5",
+                        on
+                          ? "border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      {item.name}
+                    </button>
+                  )
+                })}
+              </div>
+            )}
             {props.characters.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {props.characters.map((character) => {

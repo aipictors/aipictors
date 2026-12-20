@@ -143,6 +143,10 @@ export async function action({
       const { id: _id, userId: _userId, ...rest } = body
       return forward(await post("/projects", rest))
     }
+    if (params.op === "music") {
+      const { id: _id, userId: _userId, ...rest } = body
+      return forward(await post("/music", rest))
+    }
     if (!ID_PATTERN.test(id)) return notFound()
     const { id: _id, userId: _userId, sceneId: _sceneId, ...rest } = body
     switch (params.op) {
