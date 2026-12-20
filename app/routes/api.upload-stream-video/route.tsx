@@ -1,5 +1,6 @@
 import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { verifyUploaderToken } from "~/lib/server/uploader-token.server"
 import { requireViewer } from "~/lib/server/viewer-api-route.server"
 
 /** 動画 1 本の上限（アプリは 32MB まで。余裕を見て 100MB） */
@@ -43,8 +44,12 @@ export async function action({ request, context }: ActionFunctionArgs) {
   }
 
   // トークンを GraphQL で確かめる（Bearer の有無だけでは誰でも Stream に上げられた）
+  // 1.8.0 までのアプリはアップロード用のトークン（viewer.token）を送るので、そちらも確かめる
   const viewer = await requireViewer(request, context)
-  if (viewer instanceof Response) {
+  if (
+    viewer instanceof Response &&
+    !(await verifyUploaderToken(request.headers.get("authorization") ?? ""))
+  ) {
     return viewer
   }
 
