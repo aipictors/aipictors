@@ -205,6 +205,7 @@ export function usePostImageSubmit(props: Props) {
     // 動画は Firebase のログイントークンで送る（viewer.token だと Unauthorized になる）
     const videoToken = await getVideoUploadToken(token)
     return uploadPublicVideo(state.videoFile as File, videoToken, {
+      durationSeconds: state.videoDurationSeconds,
       onProgress: (ratio) => {
         dispatch({
           type: "SET_PROGRESS",

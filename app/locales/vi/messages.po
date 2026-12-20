@@ -9232,6 +9232,12 @@ msgstr "Tìm kiếm hình minh họa AI 2.5D (bán thực), mang chất liệu g
 msgid "修正の回数が残っていません"
 msgstr "Không còn số lần chỉnh sửa"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画は{0}分以下にしてください"
+msgstr "Video phải dài tối đa {0} phút"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Tạo hình ảnh bằng AI"
@@ -11214,6 +11220,15 @@ msgstr "Theo dõi cũ nhất"
 msgid "{totalCount}件"
 msgstr "{totalCount} mục"
 
+#. placeholder {0}: spec.video.maxDurationMinutes
+#. placeholder {0}: video.maxDurationMinutes
+#. placeholder {1}: spec.video.dailyTotalDurationMinutes
+#. placeholder {1}: video.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "{0}分 / {1}分"
+msgstr "{0} phút / {1} phút"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "ハート"
@@ -12831,8 +12846,8 @@ msgstr "Chưa có sản phẩm nào từ nhà sáng tạo bạn theo dõi"
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
-msgstr "Hình ảnh tối đa {0} tấm (dưới {maxImageSizeLabel}/tấm), video MP4 dưới {maxVideoSizeLabel} và tối đa {1} giây. Bạn cũng có thể dán vào."
+#~ msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
+#~ msgstr "Hình ảnh tối đa {0} tấm (dưới {maxImageSizeLabel}/tấm), video MP4 dưới {maxVideoSizeLabel} và tối đa {1} giây. Bạn cũng có thể dán vào."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "同時生成枚数"
@@ -16454,8 +16469,8 @@ msgstr "Dành cho người từ 18 tuổi trở lên"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "動画は{0}秒以下にしてください"
-msgstr "Video phải dưới {0} giây"
+#~ msgid "動画は{0}秒以下にしてください"
+#~ msgstr "Video phải dưới {0} giây"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "R15も表示する"
@@ -24542,6 +24557,12 @@ msgstr "Truyện AI"
 msgid "Xでログインする"
 msgstr "Đăng nhập bằng X"
 
+#. placeholder {0}: config.post.maxImageCount
+#. placeholder {1}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}分まで。貼り付けもできます。"
+msgstr "Ảnh tối đa {maxImageSizeLabel} mỗi ảnh, tối đa {0} ảnh. Video: MP4 tối đa {maxVideoSizeLabel} và {1} phút. Bạn cũng có thể dán."
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Đặc quyền vị trí quảng bá"
@@ -26190,8 +26211,8 @@ msgstr "Xóa ảnh bìa"
 
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "{0}秒まで"
-msgstr "Tối đa {0} giây"
+#~ msgid "{0}秒まで"
+#~ msgstr "Tối đa {0} giây"
 
 #. placeholder {0}: plan.reference.module
 #. placeholder {1}: plan.reference.weight
@@ -33729,8 +33750,8 @@ msgstr "Ui, té rồi...!"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
-msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
-msgstr "Mở rộng giới hạn đăng video lên {0} giây/video, tổng cộng {1} giây/ngày"
+#~ msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
+#~ msgstr "Mở rộng giới hạn đăng video lên {0} giây/video, tổng cộng {1} giây/ngày"
 
 #: app/routes/($lang).generation._index/components/generation-posted-badge.tsx
 msgid "投稿済み"
@@ -40273,6 +40294,12 @@ msgstr "Sử dụng dấu cách để tìm các tác phẩm chứa tất cả c�
 msgid "閲覧"
 msgstr "Lượt xem"
 
+#. placeholder {0}: FREE_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#. placeholder {1}: SUBSCRIBED_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "無料ユーザは1日合計{0}分まで、サブスク加入ユーザは1日合計{1}分まで"
+msgstr "Người dùng miễn phí: tổng cộng tối đa {0} phút mỗi ngày. Người đăng ký: tổng cộng tối đa {1} phút mỗi ngày"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "この Discord アカウントは別の Aipictors アカウントと連携済みです"
 msgstr "Tài khoản Discord này đã liên kết với một tài khoản Aipictors khác"
@@ -41692,8 +41719,8 @@ msgstr "Phần thưởng nhà sáng tạo"
 #. placeholder {1}: video.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "{0}秒 / {1}秒"
-msgstr "{0} giây / {1} giây"
+#~ msgid "{0}秒 / {1}秒"
+#~ msgstr "{0} giây / {1} giây"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "同意する"
@@ -42873,8 +42900,8 @@ msgstr "Đang tạo. Bạn có thể phát tại đây sau khi hoàn tất."
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
-msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
-msgstr "Giới hạn hiện tại của bạn là {0} giây/video và tối đa {1} giây mỗi ngày. Người dùng miễn phí có thể đăng tối đa 30 giây/video và tổng cộng 60 giây/ngày, người dùng trả phí có thể đăng tối đa 60 giây/video và tổng cộng 180 giây/ngày."
+#~ msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
+#~ msgstr "Giới hạn hiện tại của bạn là {0} giây/video và tối đa {1} giây mỗi ngày. Người dùng miễn phí có thể đăng tối đa 30 giây/video và tổng cộng 60 giây/ngày, người dùng trả phí có thể đăng tối đa 60 giây/video và tổng cộng 180 giây/ngày."
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章へ移動"
@@ -46987,6 +47014,11 @@ msgstr "Ví dụ để thêm vào prompt"
 msgid "上の欄にタグを入れて追加すると、そのタグの作品が見えなくなります。"
 msgstr "Thêm thẻ vào ô bên trên để ẩn các tác phẩm có thẻ đó."
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "{0}分まで"
+msgstr "Tối đa {0} phút"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "「更新」を押すと、運営に修正完了が自動で届き、一時非公開も解除されます"
 msgstr "Khi nhấn “Cập nhật”, ban quản trị sẽ tự động nhận được thông báo hoàn thành chỉnh sửa và trạng thái tạm ẩn cũng sẽ được gỡ bỏ"
@@ -48901,8 +48933,8 @@ msgid "変化強め（雰囲気を変えたい時）"
 msgstr "Thay đổi mạnh (khi bạn muốn đổi bầu không khí)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
-msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
-msgstr "Đăng video lên đến {liteVideoSeconds}s mỗi video, {liteVideoDailySeconds}s mỗi ngày ({freeVideoSeconds}s đối với miễn phí)"
+#~ msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
+#~ msgstr "Đăng video lên đến {liteVideoSeconds}s mỗi video, {liteVideoDailySeconds}s mỗi ngày ({freeVideoSeconds}s đối với miễn phí)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お題の提案もできます（採用されると今日のお題になります）。"
@@ -49537,6 +49569,12 @@ msgctxt "4th anniversary stats"
 msgid "直近1年"
 msgstr "1 năm gần nhất"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
+msgid "動画投稿の上限が{0}分/本・1日合計{1}分に拡張"
+msgstr "Giới hạn đăng video được mở rộng lên {0} phút mỗi video và tổng cộng {1} phút mỗi ngày"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロードを開始できませんでした"
 msgstr "Không thể bắt đầu tải xuống"
@@ -49638,8 +49676,8 @@ msgid "適用/更新"
 msgstr "Áp dụng/Cập nhật"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
-msgstr "Người dùng miễn phí: tối đa 60 giây/ngày. Người dùng đăng ký gói: tối đa 180 giây/ngày."
+#~ msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
+#~ msgstr "Người dùng miễn phí: tối đa 60 giây/ngày. Người dùng đăng ký gói: tối đa 180 giây/ngày."
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
@@ -50550,6 +50588,16 @@ msgstr "Bình luận về tác phẩm của bạn"
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
 msgstr "Ứng dụng Aipictors đã ra mắt"
+
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#. placeholder {2}: freeLimits.maxDurationMinutes
+#. placeholder {3}: freeLimits.dailyTotalDurationMinutes
+#. placeholder {4}: subscribedLimits.maxDurationMinutes
+#. placeholder {5}: subscribedLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
+msgid "現在の上限は動画{0}分/本、1日合計{1}分までです。無料ユーザは{2}分/本・1日合計{3}分、サブスク加入ユーザは{4}分/本・1日合計{5}分まで投稿できます。"
+msgstr "Giới hạn hiện tại của bạn là {0} phút mỗi video và tổng cộng {1} phút mỗi ngày. Người dùng miễn phí có thể đăng {2} phút mỗi video ({3} phút mỗi ngày), người đăng ký {4} phút mỗi video ({5} phút mỗi ngày)."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "結果"
@@ -52801,6 +52849,10 @@ msgstr "Đã công khai"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "Giới hạn 500 tệp"
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"
+msgstr "Đăng video tối đa {liteVideoMinutes} phút mỗi video và {liteVideoDailyMinutes} phút mỗi ngày (miễn phí: {freeVideoMinutes} phút)"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"

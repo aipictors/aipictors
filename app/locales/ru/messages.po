@@ -9231,6 +9231,12 @@ msgstr "Найдите 2.5D (полуреалистичные) ИИ-иллюст
 msgid "修正の回数が残っていません"
 msgstr "Попытки исправления закончились"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画は{0}分以下にしてください"
+msgstr "Видео должно быть не длиннее {0} мин"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Сгенерировать изображение с помощью ИИ"
@@ -11213,6 +11219,15 @@ msgstr "Сначала старые подписки"
 msgid "{totalCount}件"
 msgstr "{totalCount} шт."
 
+#. placeholder {0}: spec.video.maxDurationMinutes
+#. placeholder {0}: video.maxDurationMinutes
+#. placeholder {1}: spec.video.dailyTotalDurationMinutes
+#. placeholder {1}: video.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "{0}分 / {1}分"
+msgstr "{0} мин / {1} мин"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "ハート"
@@ -12830,8 +12845,8 @@ msgstr "У авторов, на которых вы подписаны, пока
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
-msgstr "Изображения: до {0} файлов, до {maxImageSizeLabel} каждый. Видео: MP4, до {maxVideoSizeLabel}, не длиннее {1} с. Можно и вставить из буфера."
+#~ msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
+#~ msgstr "Изображения: до {0} файлов, до {maxImageSizeLabel} каждый. Видео: MP4, до {maxVideoSizeLabel}, не длиннее {1} с. Можно и вставить из буфера."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "同時生成枚数"
@@ -16453,8 +16468,8 @@ msgstr "Только для лиц старше 18 лет"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "動画は{0}秒以下にしてください"
-msgstr "Видео должно быть не длиннее {0} с"
+#~ msgid "動画は{0}秒以下にしてください"
+#~ msgstr "Видео должно быть не длиннее {0} с"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "R15も表示する"
@@ -24540,6 +24555,12 @@ msgstr "ИИ-рассказ"
 msgid "Xでログインする"
 msgstr "Войти через X"
 
+#. placeholder {0}: config.post.maxImageCount
+#. placeholder {1}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}分まで。貼り付けもできます。"
+msgstr "Изображения — до {maxImageSizeLabel} каждое, не более {0} шт. Видео — MP4 до {maxVideoSizeLabel} и до {1} мин. Можно также вставить."
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Привилегия рекламного места"
@@ -26188,8 +26209,8 @@ msgstr "Удалить обложку"
 
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "{0}秒まで"
-msgstr "До {0} сек."
+#~ msgid "{0}秒まで"
+#~ msgstr "До {0} сек."
 
 #. placeholder {0}: plan.reference.module
 #. placeholder {1}: plan.reference.weight
@@ -33727,8 +33748,8 @@ msgstr "Ой, я споткнулась!"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
-msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
-msgstr "Лимит видео увеличен до {0} с на видео и {1} с в сумме за день"
+#~ msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
+#~ msgstr "Лимит видео увеличен до {0} с на видео и {1} с в сумме за день"
 
 #: app/routes/($lang).generation._index/components/generation-posted-badge.tsx
 msgid "投稿済み"
@@ -40271,6 +40292,12 @@ msgstr "Разделяйте слова пробелами, чтобы найт�
 msgid "閲覧"
 msgstr "Просмотры"
 
+#. placeholder {0}: FREE_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#. placeholder {1}: SUBSCRIBED_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "無料ユーザは1日合計{0}分まで、サブスク加入ユーザは1日合計{1}分まで"
+msgstr "Бесплатно — до {0} мин в день суммарно, с подпиской — до {1} мин в день суммарно"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "この Discord アカウントは別の Aipictors アカウントと連携済みです"
 msgstr "Этот аккаунт Discord уже привязан к другому аккаунту Aipictors"
@@ -41690,8 +41717,8 @@ msgstr "Вознаграждение авторов"
 #. placeholder {1}: video.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "{0}秒 / {1}秒"
-msgstr "{0} с / {1} с"
+#~ msgid "{0}秒 / {1}秒"
+#~ msgstr "{0} с / {1} с"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "同意する"
@@ -42871,8 +42898,8 @@ msgstr "Идет генерация. Как только видео будет �
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
-msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
-msgstr "Ваш текущий лимит составляет {0} секунд на видео и {1} секунд в день суммарно. Бесплатные пользователи могут публиковать видео до 30 секунд (в сумме до 60 секунд в день), а подписчики — до 60 секунд на видео (в сумме до 180 секунд в день)."
+#~ msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
+#~ msgstr "Ваш текущий лимит составляет {0} секунд на видео и {1} секунд в день суммарно. Бесплатные пользователи могут публиковать видео до 30 секунд (в сумме до 60 секунд в день), а подписчики — до 60 секунд на видео (в сумме до 180 секунд в день)."
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章へ移動"
@@ -46985,6 +47012,11 @@ msgstr "Пример для добавления в промпт"
 msgid "上の欄にタグを入れて追加すると、そのタグの作品が見えなくなります。"
 msgstr "Добавьте тег выше, чтобы скрыть работы с этим тегом."
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "{0}分まで"
+msgstr "До {0} мин"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "「更新」を押すと、運営に修正完了が自動で届き、一時非公開も解除されます"
 msgstr "При нажатии «Обновить» администрация автоматически уведомляется об исправлении, и временное скрытие отменяется"
@@ -48899,8 +48931,8 @@ msgid "変化強め（雰囲気を変えたい時）"
 msgstr "Сильные изменения (если хотите изменить атмосферу)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
-msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
-msgstr "Публикуйте видео до {liteVideoSeconds} сек каждое, до {liteVideoDailySeconds} сек в день (на бесплатном тарифе {freeVideoSeconds} сек)"
+#~ msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
+#~ msgstr "Публикуйте видео до {liteVideoSeconds} сек каждое, до {liteVideoDailySeconds} сек в день (на бесплатном тарифе {freeVideoSeconds} сек)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お題の提案もできます（採用されると今日のお題になります）。"
@@ -49535,6 +49567,12 @@ msgctxt "4th anniversary stats"
 msgid "直近1年"
 msgstr "Последние 12 месяцев"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
+msgid "動画投稿の上限が{0}分/本・1日合計{1}分に拡張"
+msgstr "Лимит видео увеличен до {0} мин на ролик и {1} мин в день суммарно"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロードを開始できませんでした"
 msgstr "Не удалось начать скачивание"
@@ -49636,8 +49674,8 @@ msgid "適用/更新"
 msgstr "Применить/Обновить"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
-msgstr "Бесплатные пользователи: до 60 сек/день. Пользователи с подпиской: до 180 сек/день."
+#~ msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
+#~ msgstr "Бесплатные пользователи: до 60 сек/день. Пользователи с подпиской: до 180 сек/день."
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
@@ -50548,6 +50586,16 @@ msgstr "Комментарии к вашим работам"
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
 msgstr "Появилось приложение Aipictors"
+
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#. placeholder {2}: freeLimits.maxDurationMinutes
+#. placeholder {3}: freeLimits.dailyTotalDurationMinutes
+#. placeholder {4}: subscribedLimits.maxDurationMinutes
+#. placeholder {5}: subscribedLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
+msgid "現在の上限は動画{0}分/本、1日合計{1}分までです。無料ユーザは{2}分/本・1日合計{3}分、サブスク加入ユーザは{4}分/本・1日合計{5}分まで投稿できます。"
+msgstr "Ваш текущий лимит — {0} мин на ролик и {1} мин в день суммарно. Бесплатные пользователи могут публиковать ролики до {2} мин ({3} мин в день), подписчики — до {4} мин ({5} мин в день)."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "結果"
@@ -52799,6 +52847,10 @@ msgstr "Опубликовано"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "Лимит 500 файлов"
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"
+msgstr "Публикуйте видео до {liteVideoMinutes} мин каждое и до {liteVideoDailyMinutes} мин в день (бесплатно — {freeVideoMinutes} мин)"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"

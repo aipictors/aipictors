@@ -34,9 +34,9 @@ export function PlusPersonaBenefits() {
   const premiumDailyImages = premium.dailyImages
   const standardLoraModels = standard.loraModels
   const premiumModelSlots = premium.modelSlots
-  const liteVideoSeconds = lite.video.maxDurationSeconds
-  const liteVideoDailySeconds = lite.video.dailyTotalDurationSeconds
-  const freeVideoSeconds = free.video.maxDurationSeconds
+  const liteVideoMinutes = lite.video.maxDurationMinutes
+  const liteVideoDailyMinutes = lite.video.dailyTotalDurationMinutes
+  const freeVideoMinutes = free.video.maxDurationMinutes
   const liteDailyCoins = toMoneyNumberText(lite.dailyFreeCoins)
   const premiumDailyCoins = toMoneyNumberText(premium.dailyFreeCoins)
   const dailyGachaPulls = toDailyGachaPulls(lite.dailyFreeCoins)
@@ -78,7 +78,7 @@ export function PlusPersonaBenefits() {
       points: [
         tl`スタンダード以上は毎週1作品、トップの「おすすめ作品」の先頭に PR の印付きで7日間`,
         tl`名前の横に認証マーク`,
-        tl`動画は1本${liteVideoSeconds}秒・1日${liteVideoDailySeconds}秒まで投稿できる（無料は${freeVideoSeconds}秒）`,
+        tl`動画は1本${liteVideoMinutes}分・1日${liteVideoDailyMinutes}分まで投稿できる（無料は${freeVideoMinutes}分）`,
         tl`生成した画像をそのまま投稿。保存期間も最大2年に`,
       ],
     },

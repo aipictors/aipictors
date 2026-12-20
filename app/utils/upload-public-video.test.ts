@@ -53,8 +53,10 @@ const installFakeXhr = (behaviors: Behavior[]) => {
 }
 
 const originalXhr = globalThis.XMLHttpRequest
+const originalFetch = globalThis.fetch
 afterEach(() => {
   globalThis.XMLHttpRequest = originalXhr
+  globalThis.fetch = originalFetch
 })
 
 describe("uploadPublicVideo", () => {
@@ -86,6 +88,84 @@ describe("uploadPublicVideo", () => {
       uploadPublicVideo(new Blob([new Uint8Array(10)]), "token"),
     ).rejects.toThrow("bad")
     expect(sent.length).toBe(2)
+  })
+
+  test("長さが分かっていれば Stream に直接送る（アップロード先をもらってから送る）", async () => {
+    const sent = installFakeXhr(["ok"])
+    const requests: string[] = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      requests.push(`${String(input)} ${String(init?.body)}`)
+      return new Response(
+        JSON.stringify({
+          error: null,
+          data: {
+            uid: "d1",
+            uploadURL: "https://upload.videodelivery.net/d1",
+            url: "https://iframe.videodelivery.net/d1",
+          },
+        }),
+        { status: 200 },
+      )
+    }) as unknown as typeof fetch
+    const result = await uploadPublicVideo(
+      new Blob([new Uint8Array(10)], { type: "video/mp4" }),
+      "token",
+      { durationSeconds: 200 },
+    )
+    expect(result).toEqual({ uid: "d1", url: "https://iframe.videodelivery.net/d1" })
+    expect(requests).toEqual([
+      '/api/stream-direct-upload {"sizeBytes":10,"durationSeconds":200}',
+    ])
+    expect(sent.length).toBe(1)
+  })
+
+  test("直接送るときに途中で切れたら、アップロード先をもらい直して 1 回だけ送り直す", async () => {
+    const sent = installFakeXhr(["network-error", "ok"])
+    let count = 0
+    globalThis.fetch = (async () => {
+      count += 1
+      return new Response(
+        JSON.stringify({
+          error: null,
+          data: {
+            uid: `d${count}`,
+            uploadURL: `https://upload.videodelivery.net/d${count}`,
+            url: `https://iframe.videodelivery.net/d${count}`,
+          },
+        }),
+        { status: 200 },
+      )
+    }) as unknown as typeof fetch
+    const result = await uploadPublicVideo(new Blob([new Uint8Array(10)]), "token", {
+      durationSeconds: 30,
+    })
+    expect(result.uid).toBe("d2")
+    expect(count).toBe(2)
+    expect(sent.length).toBe(2)
+  })
+
+  test("回数・長さの上限で断られたら、その理由で止める（Worker 経由で送り直さない）", async () => {
+    const sent = installFakeXhr(["ok"])
+    globalThis.fetch = (async () =>
+      new Response(
+        JSON.stringify({ error: "本日の動画のアップロードは5回までです", data: null }),
+        { status: 429 },
+      )) as unknown as typeof fetch
+    await expect(
+      uploadPublicVideo(new Blob([new Uint8Array(10)]), "token", { durationSeconds: 30 }),
+    ).rejects.toThrow("5回まで")
+    expect(sent.length).toBe(0)
+  })
+
+  test("アップロード先をもらえない（API の不調）ときは Worker を通して送る", async () => {
+    const sent = installFakeXhr(["ok"])
+    globalThis.fetch = (async () =>
+      new Response("{}", { status: 502 })) as unknown as typeof fetch
+    const result = await uploadPublicVideo(new Blob([new Uint8Array(10)]), "token", {
+      durationSeconds: 30,
+    })
+    expect(result.uid).toBe("u1")
+    expect(sent.length).toBe(1)
   })
 
   test("ログインしていなければ送らない", async () => {

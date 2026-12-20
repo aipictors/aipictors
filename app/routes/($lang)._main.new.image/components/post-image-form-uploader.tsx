@@ -326,7 +326,7 @@ export function PostImageFormUploader(props: Props) {
         ) {
           reject(
             new Error(
-              tl`動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
+              tl`動画は${videoUploadLimits.maxDurationMinutes}分以下にしてください`,
             ),
           )
           return
@@ -547,7 +547,7 @@ export function PostImageFormUploader(props: Props) {
               </button>
             </div>
             <p className="text-muted-foreground text-xs leading-5">
-              {tl`画像は1枚${maxImageSizeLabel}以内で最大${config.post.maxImageCount}枚、動画はMP4で${maxVideoSizeLabel}以内・${videoUploadLimits.maxDurationSeconds}秒まで。貼り付けもできます。`}
+              {tl`画像は1枚${maxImageSizeLabel}以内で最大${config.post.maxImageCount}枚、動画はMP4で${maxVideoSizeLabel}以内・${videoUploadLimits.maxDurationMinutes}分まで。貼り付けもできます。`}
             </p>
           </div>
         </div>

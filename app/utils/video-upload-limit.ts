@@ -12,15 +12,25 @@ const isSubscribedVideoUploader = (
   return passType === "LITE" || passType === "STANDARD" || passType === "PREMIUM"
 }
 
+/** 無料 3 分/本・1 日合計 6 分、サブスク 5 分/本・1 日合計 15 分（サーバーの video-upload-limits.ts と同じ） */
 export const getVideoUploadLimits = (passType: VideoUploadPassType) => {
   const isSubscribed = isSubscribedVideoUploader(passType)
+  const maxDurationSeconds = isSubscribed ? 300 : 180
+  const dailyTotalDurationSeconds = isSubscribed ? 900 : 360
 
   return {
     isSubscribed,
-    maxDurationSeconds: isSubscribed ? 60 : 30,
-    dailyTotalDurationSeconds: isSubscribed ? 180 : 60,
+    maxDurationSeconds,
+    dailyTotalDurationSeconds,
+    /** 表示用（上限はどれも分単位） */
+    maxDurationMinutes: maxDurationSeconds / 60,
+    dailyTotalDurationMinutes: dailyTotalDurationSeconds / 60,
   }
 }
+
+export const FREE_VIDEO_UPLOAD_LIMITS = getVideoUploadLimits(null)
+
+export const SUBSCRIBED_VIDEO_UPLOAD_LIMITS = getVideoUploadLimits("LITE")
 /**
  * 「30秒」で書き出した動画でもファイル上は 30.03 秒のように少し長くなることが多いので、上限と長さの数え方に 1 秒の余裕を持たせる
  */

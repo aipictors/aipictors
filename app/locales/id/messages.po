@@ -9232,6 +9232,12 @@ msgstr "Temukan ilustrasi AI 2.5D (semi-realis) antara anime dan fotorealis. Jel
 msgid "修正の回数が残っていません"
 msgstr "Tidak ada sisa revisi"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画は{0}分以下にしてください"
+msgstr "Video harus berdurasi {0} menit atau kurang"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "Buat gambar dengan AI"
@@ -11214,6 +11220,15 @@ msgstr "Ikuti terlama"
 msgid "{totalCount}件"
 msgstr "{totalCount} item"
 
+#. placeholder {0}: spec.video.maxDurationMinutes
+#. placeholder {0}: video.maxDurationMinutes
+#. placeholder {1}: spec.video.dailyTotalDurationMinutes
+#. placeholder {1}: video.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "{0}分 / {1}分"
+msgstr "{0} mnt / {1} mnt"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "ハート"
@@ -12831,8 +12846,8 @@ msgstr "Belum ada produk dari kreator yang Anda ikuti"
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
-msgstr "Gambar: maksimal {0} file dengan ukuran per file {maxImageSizeLabel}. Video: MP4, hingga {maxVideoSizeLabel} & {1} detik. Bisa juga ditempel."
+#~ msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
+#~ msgstr "Gambar: maksimal {0} file dengan ukuran per file {maxImageSizeLabel}. Video: MP4, hingga {maxVideoSizeLabel} & {1} detik. Bisa juga ditempel."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "同時生成枚数"
@@ -16454,8 +16469,8 @@ msgstr "Hanya untuk usia 18+"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "動画は{0}秒以下にしてください"
-msgstr "Video tidak boleh lebih dari {0} detik"
+#~ msgid "動画は{0}秒以下にしてください"
+#~ msgstr "Video tidak boleh lebih dari {0} detik"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "R15も表示する"
@@ -24542,6 +24557,12 @@ msgstr "Novel AI"
 msgid "Xでログインする"
 msgstr "Masuk dengan X"
 
+#. placeholder {0}: config.post.maxImageCount
+#. placeholder {1}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}分まで。貼り付けもできます。"
+msgstr "Gambar maks. {maxImageSizeLabel} per gambar, hingga {0} gambar. Video: MP4 maks. {maxVideoSizeLabel} dan {1} menit. Bisa juga ditempel."
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "Keuntungan slot promosi"
@@ -26190,8 +26211,8 @@ msgstr "Hapus gambar sampul"
 
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "{0}秒まで"
-msgstr "Hingga {0} detik"
+#~ msgid "{0}秒まで"
+#~ msgstr "Hingga {0} detik"
 
 #. placeholder {0}: plan.reference.module
 #. placeholder {1}: plan.reference.weight
@@ -33729,8 +33750,8 @@ msgstr "Ups, aku tersandung!"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
-msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
-msgstr "Batas postingan video bertambah jadi {0} detik/video dan total {1} detik/hari"
+#~ msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
+#~ msgstr "Batas postingan video bertambah jadi {0} detik/video dan total {1} detik/hari"
 
 #: app/routes/($lang).generation._index/components/generation-posted-badge.tsx
 msgid "投稿済み"
@@ -40273,6 +40294,12 @@ msgstr "Pisahkan kata dengan spasi untuk menemukan karya yang mengandung semua k
 msgid "閲覧"
 msgstr "Dilihat"
 
+#. placeholder {0}: FREE_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#. placeholder {1}: SUBSCRIBED_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "無料ユーザは1日合計{0}分まで、サブスク加入ユーザは1日合計{1}分まで"
+msgstr "Pengguna gratis: total hingga {0} menit per hari. Pelanggan: total hingga {1} menit per hari"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "この Discord アカウントは別の Aipictors アカウントと連携済みです"
 msgstr "Akun Discord ini sudah tertaut dengan akun Aipictors lain"
@@ -41692,8 +41719,8 @@ msgstr "Hadiah kreator"
 #. placeholder {1}: video.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "{0}秒 / {1}秒"
-msgstr "{0} detik / {1} detik"
+#~ msgid "{0}秒 / {1}秒"
+#~ msgstr "{0} detik / {1} detik"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "同意する"
@@ -42873,8 +42900,8 @@ msgstr "Sedang dibuat. Anda dapat memutarnya di sini setelah selesai."
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
-msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
-msgstr "Batas Anda saat ini adalah {0} detik per video dan total {1} detik per hari. Pengguna gratis dapat memposting hingga 30 detik per video dan total 60 detik per hari, sementara pengguna berlangganan dapat memposting hingga 60 detik per video dan total 180 detik per hari."
+#~ msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
+#~ msgstr "Batas Anda saat ini adalah {0} detik per video dan total {1} detik per hari. Pengguna gratis dapat memposting hingga 30 detik per video dan total 60 detik per hari, sementara pengguna berlangganan dapat memposting hingga 60 detik per video dan total 180 detik per hari."
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章へ移動"
@@ -46987,6 +47014,11 @@ msgstr "Contoh untuk ditambahkan ke prompt"
 msgid "上の欄にタグを入れて追加すると、そのタグの作品が見えなくなります。"
 msgstr "Tambahkan tag di atas untuk menyembunyikan karya dengan tag tersebut."
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "{0}分まで"
+msgstr "Hingga {0} menit"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "「更新」を押すと、運営に修正完了が自動で届き、一時非公開も解除されます"
 msgstr "Saat Anda menekan “Perbarui”, admin akan otomatis diberi tahu bahwa perbaikan selesai, dan status privat sementara akan dicabut"
@@ -48901,8 +48933,8 @@ msgid "変化強め（雰囲気を変えたい時）"
 msgstr "Perubahan lebih kuat (saat ingin nuansa baru)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
-msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
-msgstr "Bisa posting video hingga {liteVideoSeconds} detik/video, {liteVideoDailySeconds} detik/hari (Gratis {freeVideoSeconds} detik)"
+#~ msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
+#~ msgstr "Bisa posting video hingga {liteVideoSeconds} detik/video, {liteVideoDailySeconds} detik/hari (Gratis {freeVideoSeconds} detik)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お題の提案もできます（採用されると今日のお題になります）。"
@@ -49537,6 +49569,12 @@ msgctxt "4th anniversary stats"
 msgid "直近1年"
 msgstr "12 bulan terakhir"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
+msgid "動画投稿の上限が{0}分/本・1日合計{1}分に拡張"
+msgstr "Batas unggah video diperluas menjadi {0} menit per video dan total {1} menit per hari"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロードを開始できませんでした"
 msgstr "Gagal memulai pengunduhan"
@@ -49638,8 +49676,8 @@ msgid "適用/更新"
 msgstr "Terapkan/Perbarui"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
-msgstr "Pengguna gratis hingga 60 detik/hari. Pengguna berlangganan hingga 180 detik/hari."
+#~ msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
+#~ msgstr "Pengguna gratis hingga 60 detik/hari. Pengguna berlangganan hingga 180 detik/hari."
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
@@ -50550,6 +50588,16 @@ msgstr "Komentar pada karya Anda"
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
 msgstr "Aplikasi Aipictors Telah Hadir"
+
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#. placeholder {2}: freeLimits.maxDurationMinutes
+#. placeholder {3}: freeLimits.dailyTotalDurationMinutes
+#. placeholder {4}: subscribedLimits.maxDurationMinutes
+#. placeholder {5}: subscribedLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
+msgid "現在の上限は動画{0}分/本、1日合計{1}分までです。無料ユーザは{2}分/本・1日合計{3}分、サブスク加入ユーザは{4}分/本・1日合計{5}分まで投稿できます。"
+msgstr "Batas Anda saat ini adalah {0} menit per video dan total {1} menit per hari. Pengguna gratis dapat memposting {2} menit per video ({3} menit per hari), pelanggan {4} menit per video ({5} menit per hari)."
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "結果"
@@ -52801,6 +52849,10 @@ msgstr "Telah dipublikasikan"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "Batas 500 file"
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"
+msgstr "Posting video hingga {liteVideoMinutes} menit per video dan {liteVideoDailyMinutes} menit per hari (gratis: {freeVideoMinutes} menit)"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"

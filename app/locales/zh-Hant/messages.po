@@ -9231,6 +9231,12 @@ msgstr "可從本週熱門作品或標籤中尋找介於動畫與寫實之間質
 msgid "修正の回数が残っていません"
 msgstr "已沒有剩餘的修改次數"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "動画は{0}分以下にしてください"
+msgstr "影片長度請在 {0} 分鐘以內"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "AI で画像を生成する"
 msgstr "用 AI 生成圖片"
@@ -11213,6 +11219,15 @@ msgstr "最早追蹤"
 msgid "{totalCount}件"
 msgstr "{totalCount} 件"
 
+#. placeholder {0}: spec.video.maxDurationMinutes
+#. placeholder {0}: video.maxDurationMinutes
+#. placeholder {1}: spec.video.dailyTotalDurationMinutes
+#. placeholder {1}: video.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "{0}分 / {1}分"
+msgstr "{0} 分鐘 / {1} 分鐘"
+
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "ハート"
@@ -12830,8 +12845,8 @@ msgstr "尚未有追蹤中創作者的商品"
 #. placeholder {0}: config.post.maxImageCount
 #. placeholder {1}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
-msgstr "圖片：最多 {0} 張，每張 {maxImageSizeLabel} 以內。影片：MP4，{maxVideoSizeLabel} 以內、{1} 秒以內。也可以直接貼上。"
+#~ msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}秒まで。貼り付けもできます。"
+#~ msgstr "圖片：最多 {0} 張，每張 {maxImageSizeLabel} 以內。影片：MP4，{maxVideoSizeLabel} 以內、{1} 秒以內。也可以直接貼上。"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "同時生成枚数"
@@ -16453,8 +16468,8 @@ msgstr "僅限 18 歲以上"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
-msgid "動画は{0}秒以下にしてください"
-msgstr "影片長度須在 {0} 秒以內"
+#~ msgid "動画は{0}秒以下にしてください"
+#~ msgstr "影片長度須在 {0} 秒以內"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "R15も表示する"
@@ -24541,6 +24556,12 @@ msgstr "AI 小說"
 msgid "Xでログインする"
 msgstr "使用 X 登入"
 
+#. placeholder {0}: config.post.maxImageCount
+#. placeholder {1}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "画像は1枚{maxImageSizeLabel}以内で最大{0}枚、動画はMP4で{maxVideoSizeLabel}以内・{1}分まで。貼り付けもできます。"
+msgstr "圖片每張 {maxImageSizeLabel} 以內，最多 {0} 張；影片為 MP4，{maxVideoSizeLabel} 以內、{1} 分鐘以內。也可以直接貼上。"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "宣伝枠の特典"
 msgstr "宣傳欄位權益"
@@ -26189,8 +26210,8 @@ msgstr "刪除封面圖片"
 
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "{0}秒まで"
-msgstr "最長 {0} 秒"
+#~ msgid "{0}秒まで"
+#~ msgstr "最長 {0} 秒"
 
 #. placeholder {0}: plan.reference.module
 #. placeholder {1}: plan.reference.weight
@@ -33728,8 +33749,8 @@ msgstr "哎呀，跌倒了！"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
-msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
-msgstr "影片發布上限擴充為每支 {0} 秒、每日合計 {1} 秒"
+#~ msgid "動画投稿の上限が{0}秒/本・1日合計{1}秒に拡張"
+#~ msgstr "影片發布上限擴充為每支 {0} 秒、每日合計 {1} 秒"
 
 #: app/routes/($lang).generation._index/components/generation-posted-badge.tsx
 msgid "投稿済み"
@@ -40272,6 +40293,12 @@ msgstr "以空白鍵區隔，即可搜尋包含所有詞彙的作品"
 msgid "閲覧"
 msgstr "瀏覽"
 
+#. placeholder {0}: FREE_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#. placeholder {1}: SUBSCRIBED_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "無料ユーザは1日合計{0}分まで、サブスク加入ユーザは1日合計{1}分まで"
+msgstr "免費使用者每天合計最多 {0} 分鐘，訂閱使用者每天合計最多 {1} 分鐘"
+
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "この Discord アカウントは別の Aipictors アカウントと連携済みです"
 msgstr "這個 Discord 帳號已與其他 Aipictors 帳號綁定"
@@ -41691,8 +41718,8 @@ msgstr "收益領取"
 #. placeholder {1}: video.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
-msgid "{0}秒 / {1}秒"
-msgstr "{0} 秒／{1} 秒"
+#~ msgid "{0}秒 / {1}秒"
+#~ msgstr "{0} 秒／{1} 秒"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-terms-button.tsx
 msgid "同意する"
@@ -42872,8 +42899,8 @@ msgstr "生成中。完成後即可在此播放"
 #. placeholder {0}: videoUploadLimits.maxDurationSeconds
 #. placeholder {1}: videoUploadLimits.dailyTotalDurationSeconds
 #: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
-msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
-msgstr "你目前的上限為每部影片 {0} 秒、每天合計 {1} 秒。免費使用者每部最長 30 秒、每天合計 60 秒；訂閱使用者每部最長 60 秒、每天合計 180 秒。"
+#~ msgid "現在の上限は動画{0}秒/本、1日合計{1}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。"
+#~ msgstr "你目前的上限為每部影片 {0} 秒、每天合計 {1} 秒。免費使用者每部最長 30 秒、每天合計 60 秒；訂閱使用者每部最長 60 秒、每天合計 180 秒。"
 
 #: app/routes/($lang)._main.help._index/components/help-faq-page.tsx
 msgid "章へ移動"
@@ -46986,6 +47013,11 @@ msgstr "加入提示詞的範例"
 msgid "上の欄にタグを入れて追加すると、そのタグの作品が見えなくなります。"
 msgstr "在上方欄位輸入並新增標籤後，就不會再看到含有該標籤的作品。"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
+msgid "{0}分まで"
+msgstr "最多 {0} 分鐘"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "「更新」を押すと、運営に修正完了が自動で届き、一時非公開も解除されます"
 msgstr "按下「更新」後，系統會自動通知營運團隊已完成修正，並解除暫時不公開狀態"
@@ -48900,8 +48932,8 @@ msgid "変化強め（雰囲気を変えたい時）"
 msgstr "較強變化（想改變氛圍時）"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
-msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
-msgstr "影片每部最長 {liteVideoSeconds} 秒，每天最多可發布 {liteVideoDailySeconds} 秒（免費為 {freeVideoSeconds} 秒）"
+#~ msgid "動画は1本{liteVideoSeconds}秒・1日{liteVideoDailySeconds}秒まで投稿できる（無料は{freeVideoSeconds}秒）"
+#~ msgstr "影片每部最長 {liteVideoSeconds} 秒，每天最多可發布 {liteVideoDailySeconds} 秒（免費為 {freeVideoSeconds} 秒）"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お題の提案もできます（採用されると今日のお題になります）。"
@@ -49536,6 +49568,12 @@ msgctxt "4th anniversary stats"
 msgid "直近1年"
 msgstr "最近1年"
 
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.plus._index/components/pass-benefit-list.tsx
+msgid "動画投稿の上限が{0}分/本・1日合計{1}分に拡張"
+msgstr "影片投稿上限提升至每部 {0} 分鐘、每天合計 {1} 分鐘"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-download-section.tsx
 msgid "ダウンロードを開始できませんでした"
 msgstr "無法開始下載"
@@ -49637,8 +49675,8 @@ msgid "適用/更新"
 msgstr "套用/更新"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
-msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
-msgstr "免費使用者每天合計最多 60 秒，訂閱使用者每天合計最多 180 秒"
+#~ msgid "無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで"
+#~ msgstr "免費使用者每天合計最多 60 秒，訂閱使用者每天合計最多 180 秒"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
@@ -50549,6 +50587,16 @@ msgstr "對您作品的留言"
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
 msgstr "Aipictors App 登場"
+
+#. placeholder {0}: videoUploadLimits.maxDurationMinutes
+#. placeholder {1}: videoUploadLimits.dailyTotalDurationMinutes
+#. placeholder {2}: freeLimits.maxDurationMinutes
+#. placeholder {3}: freeLimits.dailyTotalDurationMinutes
+#. placeholder {4}: subscribedLimits.maxDurationMinutes
+#. placeholder {5}: subscribedLimits.dailyTotalDurationMinutes
+#: app/routes/($lang)._main.new.image/components/post-image-form-input.tsx
+msgid "現在の上限は動画{0}分/本、1日合計{1}分までです。無料ユーザは{2}分/本・1日合計{3}分、サブスク加入ユーザは{4}分/本・1日合計{5}分まで投稿できます。"
+msgstr "目前的上限為每部影片 {0} 分鐘、每天合計 {1} 分鐘。免費使用者可投稿每部 {2} 分鐘（每天合計 {3} 分鐘），訂閱使用者可投稿每部 {4} 分鐘（每天合計 {5} 分鐘）。"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "結果"
@@ -52800,6 +52848,10 @@ msgstr "已公開"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "檔案上限為 500 個"
+
+#: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
+msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"
+msgstr "影片每部最長 {liteVideoMinutes} 分鐘、每天最多 {liteVideoDailyMinutes} 分鐘（免費為 {freeVideoMinutes} 分鐘）"
 
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"

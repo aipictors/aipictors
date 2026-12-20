@@ -380,6 +380,7 @@ export default function EditImage() {
               state.videoFile as File,
               await getVideoUploadToken(viewer?.viewer?.token),
               {
+                durationSeconds: videoDurationSeconds,
                 onProgress: (ratio) => {
                   dispatch({
                     type: "SET_PROGRESS",

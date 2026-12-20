@@ -15,7 +15,7 @@ export function PassBenefitList(props: Props) {
       <li>{t`広告の非表示`}</li>
       <li>{t`認証マークの表示`}</li>
       <li>
-        {t`動画投稿の上限が${videoUploadLimits.maxDurationSeconds}秒/本・1日合計${videoUploadLimits.dailyTotalDurationSeconds}秒に拡張`}
+        {t`動画投稿の上限が${videoUploadLimits.maxDurationMinutes}分/本・1日合計${videoUploadLimits.dailyTotalDurationMinutes}分に拡張`}
       </li>
     </ul>
   )

@@ -115,7 +115,7 @@ export function HelpQuickFacts() {
       label: tl`動画（1 本 / 1 日合計）`,
       value: (plan) => {
         const video = getPlanSpec(plan).video
-        return tl`${video.maxDurationSeconds}秒 / ${video.dailyTotalDurationSeconds}秒`
+        return tl`${video.maxDurationMinutes}分 / ${video.dailyTotalDurationMinutes}分`
       },
     },
     {

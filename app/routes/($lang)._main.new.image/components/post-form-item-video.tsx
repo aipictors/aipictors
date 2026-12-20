@@ -14,8 +14,10 @@ import {
 import { formatFileSize, MAX_VIDEO_FILE_SIZE_BYTES } from "~/utils/file-size"
 import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
 import {
+  FREE_VIDEO_UPLOAD_LIMITS,
   getVideoUploadLimits,
   isVideoDurationWithinLimit,
+  SUBSCRIBED_VIDEO_UPLOAD_LIMITS,
   toVideoDurationSeconds,
   type VideoUploadPassType,
 } from "~/utils/video-upload-limit"
@@ -142,7 +144,7 @@ export function PostFormItemVideo(props: Props) {
               )
             ) {
               toast(
-                tl`動画は${videoUploadLimits.maxDurationSeconds}秒以下にしてください`,
+                tl`動画は${videoUploadLimits.maxDurationMinutes}分以下にしてください`,
               )
               return
             }
@@ -224,10 +226,10 @@ export function PostFormItemVideo(props: Props) {
                 {tl`MP4・${maxSizeLabel}まで`}
               </p>
               <p className="text-center text-sm">
-                {tl`${videoUploadLimits.maxDurationSeconds}秒まで`}
+                {tl`${videoUploadLimits.maxDurationMinutes}分まで`}
               </p>
               <p className="text-center text-xs text-zinc-300">
-                {tl`無料ユーザは1日合計60秒まで、サブスク加入ユーザは1日合計180秒まで`}
+                {tl`無料ユーザは1日合計${FREE_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes}分まで、サブスク加入ユーザは1日合計${SUBSCRIBED_VIDEO_UPLOAD_LIMITS.dailyTotalDurationMinutes}分まで`}
               </p>
             </div>
           </>

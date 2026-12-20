@@ -197,7 +197,7 @@ export function PlusComparisonTable() {
     {
       label: tl`動画投稿（1本 / 1日合計）`,
       value: (spec) =>
-        tl`${spec.video.maxDurationSeconds}秒 / ${spec.video.dailyTotalDurationSeconds}秒`,
+        tl`${spec.video.maxDurationMinutes}分 / ${spec.video.dailyTotalDurationMinutes}分`,
     },
     {
       label: tl`シリーズに入れられる作品`,

@@ -35,7 +35,11 @@ import {
   jstDateTimeToWallClockUnixSeconds,
   toJstWallClockUnixSeconds,
 } from "~/utils/jst-date"
-import { getVideoUploadLimits } from "~/utils/video-upload-limit"
+import {
+  FREE_VIDEO_UPLOAD_LIMITS,
+  getVideoUploadLimits,
+  SUBSCRIBED_VIDEO_UPLOAD_LIMITS,
+} from "~/utils/video-upload-limit"
 
 // AI評価セクション用のprops型
 type AiEvaluationProps = {
@@ -139,6 +143,8 @@ export function PostImageFormInput(props: Props) {
   const videoUploadLimits = getVideoUploadLimits(
     props.currentPass?.type ?? null,
   )
+  const freeLimits = FREE_VIDEO_UPLOAD_LIMITS
+  const subscribedLimits = SUBSCRIBED_VIDEO_UPLOAD_LIMITS
   const jstDate = getJSTDate()
   const reservationDate = props.state.reservationDate || jstDate
   const [isUserEventsVisible, setIsUserEventsVisible] = useState(false)
@@ -314,7 +320,7 @@ export function PostImageFormInput(props: Props) {
             {t`動画投稿の上限`}
           </p>
           <p className="mt-2 text-emerald-800 dark:text-emerald-200">
-            {t`現在の上限は動画${videoUploadLimits.maxDurationSeconds}秒/本、1日合計${videoUploadLimits.dailyTotalDurationSeconds}秒までです。無料ユーザは30秒/本・1日合計60秒、サブスク加入ユーザは60秒/本・1日合計180秒まで投稿できます。`}
+            {t`現在の上限は動画${videoUploadLimits.maxDurationMinutes}分/本、1日合計${videoUploadLimits.dailyTotalDurationMinutes}分までです。無料ユーザは${freeLimits.maxDurationMinutes}分/本・1日合計${freeLimits.dailyTotalDurationMinutes}分、サブスク加入ユーザは${subscribedLimits.maxDurationMinutes}分/本・1日合計${subscribedLimits.dailyTotalDurationMinutes}分まで投稿できます。`}
           </p>
         </div>
       )}
