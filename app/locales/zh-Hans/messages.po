@@ -4126,7 +4126,7 @@ msgstr "登记账户"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "場所"
-msgstr ""
+msgstr "地点"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏃 走行中"
@@ -9455,7 +9455,7 @@ msgstr "肘部与膝盖朝向"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルは 8MB までです"
-msgstr ""
+msgstr "音频文件上限为 8MB"
 
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -9894,7 +9894,7 @@ msgstr "原价"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（自動で調べた値。違っていたら直してください）"
-msgstr ""
+msgstr "（自动识别的值。如有错误请更正）"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -17928,7 +17928,7 @@ msgstr "排队中（还剩{0}个）"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（頭から{danceSec}秒を使います）"
-msgstr ""
+msgstr "（使用前 {danceSec} 秒）"
 
 #: app/routes/($lang).auth.handoff/route.tsx
 msgid "ログインできませんでした。もう一度お試しください"
@@ -23222,7 +23222,7 @@ msgstr "要取消关注 {0} 吗？"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を調べています…"
-msgstr ""
+msgstr "正在分析歌曲……"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
@@ -26622,7 +26622,7 @@ msgstr "确定要重置吗？"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "（指定なし）"
-msgstr ""
+msgstr "（未指定）"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・ふんわり"
@@ -31051,7 +31051,7 @@ msgstr "调查"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "音楽ダンス動画にする"
-msgstr ""
+msgstr "制作音乐舞蹈视频"
 
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
@@ -42087,7 +42087,7 @@ msgstr "太棒了"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "ダンス"
-msgstr ""
+msgstr "舞蹈"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -43265,7 +43265,7 @@ msgstr "查看模型"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "絵の指示（英語のタグ）・登場人物・場所・持ち物"
-msgstr ""
+msgstr "画面提示词（英文标签）、登场人物、地点、持有物"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
@@ -43462,7 +43462,7 @@ msgstr "感谢你的输入。"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
-msgstr ""
+msgstr "上传歌曲后，我们将识别其 BPM，根据节拍编排舞蹈与运镜，并为视频配上音乐（无对话）。请仅使用您拥有版权的歌曲。"
 
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
@@ -46216,7 +46216,7 @@ msgstr "继续注销账号"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "持ち物"
-msgstr ""
+msgstr "持有物"
 
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "上限に達した場合はプランアップグレードで追加登録数を拡張できます。"
@@ -53407,7 +53407,7 @@ msgstr "交流活动"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
-msgstr ""
+msgstr "无法读取歌曲文件（仅支持 mp3 / m4a / wav / ogg）"
 
 #: app/lib/user-models/constants.ts
 msgid "年齢区分が正しくない"

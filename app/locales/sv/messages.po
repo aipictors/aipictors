@@ -4126,7 +4126,7 @@ msgstr "Registrera konto"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "場所"
-msgstr ""
+msgstr "Plats"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏃 走行中"
@@ -9456,7 +9456,7 @@ msgstr "Armbågs-/knäriktning"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルは 8MB までです"
-msgstr ""
+msgstr "Låtfiler får vara max 8 MB"
 
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -9895,7 +9895,7 @@ msgstr "Ordinarie pris"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（自動で調べた値。違っていたら直してください）"
-msgstr ""
+msgstr "(automatiskt detekterat värde; korrigera om det är fel)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -17929,7 +17929,7 @@ msgstr "I kö ({0} före)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（頭から{danceSec}秒を使います）"
-msgstr ""
+msgstr "(använder de första {danceSec} sekunderna)"
 
 #: app/routes/($lang).auth.handoff/route.tsx
 msgid "ログインできませんでした。もう一度お試しください"
@@ -23223,7 +23223,7 @@ msgstr "Sluta följa {0}?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を調べています…"
-msgstr ""
+msgstr "Analyserar låten…"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
@@ -26623,7 +26623,7 @@ msgstr "Är du säker på att du vill återställa?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "（指定なし）"
-msgstr ""
+msgstr "(inget)"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・ふんわり"
@@ -31052,7 +31052,7 @@ msgstr "Granskning"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "音楽ダンス動画にする"
-msgstr ""
+msgstr "Skapa musikdansvideo"
 
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
@@ -42088,7 +42088,7 @@ msgstr "Fantastiskt"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "ダンス"
-msgstr ""
+msgstr "Dans"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -43266,7 +43266,7 @@ msgstr "Visa modell"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "絵の指示（英語のタグ）・登場人物・場所・持ち物"
-msgstr ""
+msgstr "Bildprompt (engelska taggar), karaktärer, plats, föremål"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
@@ -43463,7 +43463,7 @@ msgstr "Tack för att du fyllde i informationen"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
-msgstr ""
+msgstr "Bifoga en låt: vi detekterar dess BPM, skriver koreografi och kamerarörelser efter takten, och lägger låten över den färdiga videon (ingen dialog). Använd endast låtar du har rättigheter till."
 
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
@@ -46217,7 +46217,7 @@ msgstr "Fortsätt för att radera mitt konto"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "持ち物"
-msgstr ""
+msgstr "Föremål"
 
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "上限に達した場合はプランアップグレードで追加登録数を拡張できます。"
@@ -53408,7 +53408,7 @@ msgstr "Community-evenemang"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
-msgstr ""
+msgstr "Kunde inte läsa låten (mp3 / m4a / wav / ogg)"
 
 #: app/lib/user-models/constants.ts
 msgid "年齢区分が正しくない"

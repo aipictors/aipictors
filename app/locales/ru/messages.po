@@ -4126,7 +4126,7 @@ msgstr "Зарегистрировать счет"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "場所"
-msgstr ""
+msgstr "Место"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏃 走行中"
@@ -9455,7 +9455,7 @@ msgstr "Направление локтей и коленей"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルは 8MB までです"
-msgstr ""
+msgstr "Файлы песен могут быть размером до 8 МБ"
 
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -9894,7 +9894,7 @@ msgstr "Обычная цена"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（自動で調べた値。違っていたら直してください）"
-msgstr ""
+msgstr "(определено автоматически; исправьте, если неверно)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -17928,7 +17928,7 @@ msgstr "В очереди (осталось {0})"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（頭から{danceSec}秒を使います）"
-msgstr ""
+msgstr "(используются первые {danceSec} с.)"
 
 #: app/routes/($lang).auth.handoff/route.tsx
 msgid "ログインできませんでした。もう一度お試しください"
@@ -23221,7 +23221,7 @@ msgstr "Отписаться от {0}?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を調べています…"
-msgstr ""
+msgstr "Анализ песни…"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
@@ -26621,7 +26621,7 @@ msgstr "Вы действительно хотите сбросить?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "（指定なし）"
-msgstr ""
+msgstr "(не указано)"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・ふんわり"
@@ -31050,7 +31050,7 @@ msgstr "Проверка содержимого"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "音楽ダンス動画にする"
-msgstr ""
+msgstr "Создать музыкальное танцевальное видео"
 
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
@@ -42086,7 +42086,7 @@ msgstr "Потрясающе"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "ダンス"
-msgstr ""
+msgstr "Танец"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -43264,7 +43264,7 @@ msgstr "Посмотреть модель"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "絵の指示（英語のタグ）・登場人物・場所・持ち物"
-msgstr ""
+msgstr "Промпт для изображения (теги на английском), персонажи, место, предметы"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
@@ -43461,7 +43461,7 @@ msgstr "Спасибо за информацию"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
-msgstr ""
+msgstr "Прикрепите файл песни: мы определим BPM, создадим хореографию и движения камеры в такт, а затем наложим музыку на готовое видео (без диалогов). Используйте только те композиции, на которые у вас есть права."
 
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
@@ -46215,7 +46215,7 @@ msgstr "Перейти к удалению аккаунта"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "持ち物"
-msgstr ""
+msgstr "Предметы"
 
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "上限に達した場合はプランアップグレードで追加登録数を拡張できます。"
@@ -53406,7 +53406,7 @@ msgstr "Событие сообщества"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
-msgstr ""
+msgstr "Не удалось прочитать песню (mp3 / m4a / wav / ogg)"
 
 #: app/lib/user-models/constants.ts
 msgid "年齢区分が正しくない"

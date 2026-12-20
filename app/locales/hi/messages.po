@@ -4126,7 +4126,7 @@ msgstr "अकाउंट रजिस्टर करें"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "場所"
-msgstr ""
+msgstr "स्थान"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "🏃 走行中"
@@ -9455,7 +9455,7 @@ msgstr "कोहनी/घुटने की दिशा"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルは 8MB までです"
-msgstr ""
+msgstr "सॉन्ग फ़ाइल 8MB तक हो सकती है"
 
 #. placeholder {0}: usage.costCoins
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
@@ -9894,7 +9894,7 @@ msgstr "सामान्य कीमत"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（自動で調べた値。違っていたら直してください）"
-msgstr ""
+msgstr "(स्वचालित रूप से पता लगाया गया मान। यदि गलत हो तो कृपया इसे ठीक करें)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -17928,7 +17928,7 @@ msgstr "कतार में ({0} आगे हैं)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（頭から{danceSec}秒を使います）"
-msgstr ""
+msgstr "(शुरुआत के {danceSec} सेकंड का उपयोग करता है)"
 
 #: app/routes/($lang).auth.handoff/route.tsx
 msgid "ログインできませんでした。もう一度お試しください"
@@ -23221,7 +23221,7 @@ msgstr "{0} को अनफ़ॉलो करें?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を調べています…"
-msgstr ""
+msgstr "सॉन्ग का विश्लेषण किया जा रहा है…"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "実写に見える作品で、児童ポルノと認定される恐れのある内容が含まれている"
@@ -26621,7 +26621,7 @@ msgstr "क्या आप वाकई रीसेट करना चाह�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "（指定なし）"
-msgstr ""
+msgstr "(कोई नहीं)"
 
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
 msgid "浮遊・ふんわり"
@@ -31050,7 +31050,7 @@ msgstr "जाँच"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "音楽ダンス動画にする"
-msgstr ""
+msgstr "म्यूज़िक डांस वीडियो बनाएं"
 
 #: app/routes/($lang).requests.new/route.tsx
 #: app/routes/($lang).requests.open.new/route.tsx
@@ -42086,7 +42086,7 @@ msgstr "अद्भुत"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "ダンス"
-msgstr ""
+msgstr "डांस"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
@@ -43264,7 +43264,7 @@ msgstr "मॉडल देखें"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "絵の指示（英語のタグ）・登場人物・場所・持ち物"
-msgstr ""
+msgstr "इमेज प्रॉम्प्ट (इंग्लिश टैग), पात्र, स्थान, वस्तुएं"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "夏"
@@ -43461,7 +43461,7 @@ msgstr "जानकारी दर्ज करने के लिए धन�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
-msgstr ""
+msgstr "एक सॉन्ग फ़ाइल जोड़ें: हम इसके BPM का पता लगाएंगे, बीट पर कोरियोग्राफ़ी और कैमरा मूव्स के साथ स्क्रिप्ट लिखेंगे, और अंत में सॉन्ग को वीडियो के ऊपर जोड़ देंगे (कोई डायलॉग नहीं)। कृपया केवल वही सॉन्ग उपयोग करें जिसके अधिकार आपके पास हैं।"
 
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
@@ -46215,7 +46215,7 @@ msgstr "अकाउंट डिलीट करने के लिए आग�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "持ち物"
-msgstr ""
+msgstr "वस्तुएं"
 
 #: app/routes/($lang).my._index/components/album-work-limit-upgrade-dialog.tsx
 msgid "上限に達した場合はプランアップグレードで追加登録数を拡張できます。"
@@ -53406,7 +53406,7 @@ msgstr "कम्युनिटी इवेंट"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
-msgstr ""
+msgstr "सॉन्ग फ़ाइल लोड नहीं हो सकी (mp3 / m4a / wav / ogg)"
 
 #: app/lib/user-models/constants.ts
 msgid "年齢区分が正しくない"
