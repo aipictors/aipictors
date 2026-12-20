@@ -28,7 +28,8 @@ export function GenerationTaskRatingSelect(props: Props) {
       defaultValue={props.defaultValue?.toString()}
     >
       <SelectTrigger
-        className="h-9 w-auto gap-1"
+        // スマホは履歴の操作を 1 行に収めるため ▼ を省いて詰める（押すと選択肢が開くのは同じ）
+        className="h-9 w-auto gap-1 px-2 md:px-3 [&>svg:last-child]:hidden md:[&>svg:last-child]:block"
         title={t`お気に入り（星の数）で絞る`}
         aria-label={t`お気に入り（星の数）で絞る`}
       >

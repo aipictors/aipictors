@@ -216,17 +216,19 @@ export function GenerationTaskListActions(props: Props) {
   }
 
   return (
-    // スマホでも 1 列に収める（折り返さない。スマホではスライダーを出さず ◀ 列数 ▶ だけにする）
-    <div className="flex min-h-9 items-center gap-2 px-2 pb-2 md:px-4">
+    // スマホでも 1 列に収める（スマホではスライダーを出さず ◀ 列数 ▶ だけ、「選択」はアイコンだけ）。
+    // 右の列数の部品は縮まないので、入りきらない狭い画面では左の「古い順」などに重ならないよう次の行へ折り返す
+    <div className="flex min-h-9 flex-wrap items-center gap-x-1 gap-y-2 px-2 pb-2 md:flex-nowrap md:gap-2 md:px-4">
       <Button
         title={t`複数選んで、まとめてダウンロード・投稿・削除できます`}
+        aria-label={t`選択`}
         onClick={props.onToggleEditMode}
         variant="outline"
         size="sm"
-        className="shrink-0 gap-1"
+        className="size-8 shrink-0 gap-1 px-0 md:w-auto md:px-3"
       >
         <SquareCheckIcon className="size-4" />
-        {t`選択`}
+        <span className="hidden md:inline">{t`選択`}</span>
       </Button>
       <GenerationTaskRatingSelect
         defaultValue={props.rating}
@@ -287,7 +289,7 @@ export function GenerationTaskListActions(props: Props) {
           }}
         />
       )}
-      <div className="ml-auto flex min-w-0 flex-1 items-center justify-end gap-1">
+      <div className="ml-auto flex shrink-0 items-center justify-end gap-1 md:min-w-0 md:flex-1 md:shrink">
         {/* サムネイルサイズ（スライダー ＋ ◀ 1 2 3 4 ▶） */}
         <GenerationThumbnailColumnsButtons
           thumbnailSize={props.thumbnailSize}

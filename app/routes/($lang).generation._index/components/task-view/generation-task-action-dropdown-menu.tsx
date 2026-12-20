@@ -69,7 +69,8 @@ export function GenerationTaskActionDropdownMenu(props: Props) {
         <Button
           variant={"ghost"}
           size={"icon"}
-          className="shrink-0"
+          // スマホは履歴の操作が 1 行に収まるよう少し小さく（押せる大きさは 32px）
+          className="size-8 shrink-0 md:size-10"
           title={t`表示の設定`}
           aria-label={t`表示の設定`}
         >

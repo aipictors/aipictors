@@ -18,6 +18,10 @@ import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use
 import { useProtectedGenerationResults } from "~/routes/($lang).generation._index/hooks/use-protected-generation-results"
 import type { TaskContentPositionType } from "~/routes/($lang).generation._index/types/task-content-position-type"
 import type { TaskListThumbnailType } from "~/routes/($lang).generation._index/types/task-list-thumbnail-type"
+import {
+  readHistoryOldestFirst,
+  writeHistoryOldestFirst,
+} from "~/routes/($lang).generation._index/utils/generation-history-order"
 import { toRetentionLockedTaskIds } from "~/routes/($lang).generation._index/utils/generation-retention"
 
 type Props = {
@@ -47,8 +51,15 @@ export function GenerationTaskListView(props: Props) {
 
   const [hidedTaskIds, setHidedTaskIds] = useState<string[]>([])
 
-  // 古い順（いちばん古い履歴から、新しい順と同じページ数までさかのぼれる。サーバーは同じ索引を逆から読むだけ）
+  // 古い順（いちばん古い履歴から、新しい順と同じページ数までさかのぼれる。サーバーは同じ索引を逆から読むだけ）。
+  // 画像を開いて戻ると一覧が作り直され、ページ番号は残るのに並びだけ新しい順に戻っていたので、sessionStorage に覚える
   const [isOldestFirst, setIsOldestFirst] = useState(false)
+
+  useEffect(() => {
+    if (readHistoryOldestFirst()) {
+      setIsOldestFirst(true)
+    }
+  }, [])
 
   const page = context.config.page ?? 0
 
@@ -194,6 +205,7 @@ export function GenerationTaskListView(props: Props) {
 
   const onChangeOldestFirst = (value: boolean) => {
     setIsOldestFirst(value)
+    writeHistoryOldestFirst(value)
     setSelectedTaskIds([])
     setPage(0)
   }
