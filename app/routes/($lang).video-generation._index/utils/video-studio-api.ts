@@ -28,11 +28,15 @@ export type StudioSettings = {
   transition: StudioTransition
 }
 
+export type StudioVoice = "eve" | "ara" | "leo" | "rex" | "sal"
+
 export type StudioCharacter = {
   id: string
   name: string
   look: string
   tags: string
+  /** 話す声（高品質のセリフに使う） */
+  voice?: StudioVoice
 }
 
 export type StudioScene = {
@@ -42,6 +46,12 @@ export type StudioScene = {
   imageTags: string
   /** 登場人物の見た目のタグ + シーンのタグ（品質タグは画面でモデルに合わせて足す） */
   imagePrompt: string
+  /** 最後の絵（高品質で、最初の絵から描き直す）のタグとプロンプト */
+  endImageTags: string
+  endImagePrompt: string
+  endImage: { url: string; nanoid: string | null } | null
+  /** セリフを話す登場人物の id */
+  speaker: string
   motion: string
   line: string
   durationSec: number
@@ -95,6 +105,7 @@ export type StudioUsage = {
   totalSecs: number[]
   maxScenes: number
   coinsPerSec: Record<StudioQuality, number>
+  voices?: StudioVoice[]
   llmPerDay: number
   llmUsedToday?: number
 }
@@ -138,6 +149,12 @@ export const studioRequest = async <T>(
     return { ok: false, code: "FAILED", message: null }
   }
 }
+
+export type StudioFrameKind = "start" | "end"
+
+/** 高品質は最初と最後の絵を使う */
+export const usesEndFrame = (project: { settings: StudioSettings }) =>
+  project.settings.quality === "pro"
 
 /** 作っている途中（取り直しを続ける）状態 */
 export const isStudioBusy = (project: StudioProject) =>

@@ -6,6 +6,7 @@ import {
   toStudioKeyframeInput,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-keyframe"
 import type {
+  StudioFrameKind,
   StudioProject,
   StudioScene,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
@@ -48,7 +49,23 @@ const POLL_MS = 4000
 const GIVE_UP_MS = 10 * 60 * 1000
 
 type Pending = { taskNanoid: string; startedAt: number }
-type QueueItem = { sceneId: string; imagePrompt: string; seed: number }
+/** key = シーンの id（最初の絵）か「id:end」（最後の絵） */
+type QueueItem = {
+  key: string
+  imagePrompt: string
+  seed: number
+  /** 最後の絵は最初の絵から描き直す */
+  sourceImageUrl: string | null
+}
+
+/** 絵の順番待ち・待ちの key（最初の絵 = シーンの id、最後の絵 = id:end） */
+export const frameKeyOf = (sceneId: string, kind: StudioFrameKind) =>
+  kind === "end" ? `${sceneId}:end` : sceneId
+
+const parseFrameKey = (key: string) =>
+  key.endsWith(":end")
+    ? { sceneId: key.slice(0, -4), kind: "end" as const }
+    : { sceneId: key, kind: "start" as const }
 
 const storageKey = (projectId: string) =>
   `aipictors.videoStudio.keyframes.${projectId}`
@@ -106,6 +123,7 @@ export function useStudioKeyframes(props: {
   onDone: (
     sceneId: string,
     image: { url: string; nanoid: string },
+    kind: StudioFrameKind,
   ) => Promise<void>
 }) {
   const client = useApolloClient()
@@ -159,18 +177,33 @@ export function useStudioKeyframes(props: {
     setBlocked(null)
   }, [projectId])
 
-  /** シーンの絵を頼む（seed を変えると別の絵になる）。順番待ちに入れる */
+  /**
+   * シーンの絵を頼む（seed を変えると別の絵になる）。順番待ちに入れる。
+   * kind = "end" は最後の絵: 最初の絵（sourceImageUrl）から描き直す
+   */
   const generate = useCallback(
-    (scene: StudioScene, seed: number): KeyframeError | null => {
+    (
+      scene: StudioScene,
+      seed: number,
+      kind: StudioFrameKind = "start",
+      sourceImageUrl: string | null = null,
+    ): KeyframeError | null => {
       if (!props.project) return "failed"
       if (!model) return "model"
+      const key = frameKeyOf(scene.id, kind)
       setErrors((prev) => {
-        const { [scene.id]: _, ...rest } = prev
+        const { [key]: _, ...rest } = prev
         return rest
       })
       setQueue((prev) => [
-        ...prev.filter((item) => item.sceneId !== scene.id),
-        { sceneId: scene.id, imagePrompt: scene.imagePrompt, seed },
+        ...prev.filter((item) => item.key !== key),
+        {
+          key,
+          imagePrompt:
+            kind === "end" ? scene.endImagePrompt : scene.imagePrompt,
+          seed,
+          sourceImageUrl: kind === "end" ? sourceImageUrl : null,
+        },
       ])
       return null
     },
@@ -184,8 +217,8 @@ export function useStudioKeyframes(props: {
       project: StudioProject,
       chosen: { id: string; name: string; type: string },
     ) => {
-      try {
-        const result = await createTask({
+      const request = (sourceImageUrl: string | null) =>
+        createTask({
           variables: {
             // サイズの種類・生成の種類はサーバーの enum。値は toStudioKeyframeInput で決めている
             input: toStudioKeyframeInput({
@@ -194,14 +227,23 @@ export function useStudioKeyframes(props: {
               aspect: project.settings.aspect,
               imagePrompt: item.imagePrompt,
               seed: item.seed,
+              sourceImageUrl,
             }) as never,
           },
+        })
+      try {
+        // 画像からの生成（img2img）はプランで使えないことがある。そのときは同じ Seed で文章から描く（構図は近くなる）
+        const result = await request(item.sourceImageUrl).catch((error) => {
+          const message = String((error as Error)?.message ?? "")
+          if (!item.sourceImageUrl || !/i2i|画像修正|画像から/i.test(message))
+            throw error
+          return request(null)
         })
         const nanoid = result.data?.createImageGenerationTask?.nanoid
         if (!nanoid) throw new Error("no nanoid")
         update((prev) => ({
           ...prev,
-          [item.sceneId]: { taskNanoid: nanoid, startedAt: Date.now() },
+          [item.key]: { taskNanoid: nanoid, startedAt: Date.now() },
         }))
         return "sent" as const
       } catch (error) {
@@ -209,7 +251,7 @@ export function useStudioKeyframes(props: {
         if (/同時生成数/.test(message)) return "busy" as const
         const kind = toKeyframeError(message)
         if (kind === "failed") {
-          setErrors((prev) => ({ ...prev, [item.sceneId]: kind }))
+          setErrors((prev) => ({ ...prev, [item.key]: kind }))
         } else {
           // コイン・設定・本人確認は直せば続けられるので、順番待ちは残して止める
           setBlocked({ kind, message: message.replace(/^.*?Error:\s*/, "") })
@@ -278,29 +320,34 @@ export function useStudioKeyframes(props: {
         .catch(() => null)
       if (stopped || !result) return
       const results = result.data?.viewer?.imageGenerationResults ?? []
-      for (const [sceneId, p] of entries) {
+      for (const [key, p] of entries) {
+        const { sceneId, kind } = parseFrameKey(key)
         const found = results.find((r) => r.nanoid === p.taskNanoid)
         if (found?.status === "DONE" && found.imageUrl) {
           update((prev) => {
-            const { [sceneId]: _, ...rest } = prev
+            const { [key]: _, ...rest } = prev
             return rest
           })
           await onDoneRef
-            .current(sceneId, { url: found.imageUrl, nanoid: p.taskNanoid })
+            .current(
+              sceneId,
+              { url: found.imageUrl, nanoid: p.taskNanoid },
+              kind,
+            )
             .catch(() => {
-              setErrors((prev) => ({ ...prev, [sceneId]: "failed" }))
+              setErrors((prev) => ({ ...prev, [key]: "failed" }))
             })
           continue
         }
         const failed = found?.status === "ERROR" || found?.status === "CANCELED"
         if (failed || Date.now() - p.startedAt > GIVE_UP_MS) {
           update((prev) => {
-            const { [sceneId]: _, ...rest } = prev
+            const { [key]: _, ...rest } = prev
             return rest
           })
           setErrors((prev) => ({
             ...prev,
-            [sceneId]: failed ? "failed" : "timeout",
+            [key]: failed ? "failed" : "timeout",
           }))
         }
       }
@@ -314,7 +361,9 @@ export function useStudioKeyframes(props: {
     // pending の中身が変わったときだけ張り直す（pendingKey）
   }, [pendingKey, client, update])
 
-  const queued = Object.fromEntries(queue.map((item) => [item.sceneId, true]))
+  const queued: Record<string, boolean> = Object.fromEntries(
+    queue.map((item) => [item.key, true]),
+  )
   return {
     models,
     model,

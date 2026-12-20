@@ -80,6 +80,22 @@ export function StudioCharacters(props: Props) {
                 aria-label={t`名前`}
                 className="h-8 max-w-60 font-semibold text-sm"
               />
+              <select
+                value={character.voice ?? "eve"}
+                onChange={(event) =>
+                  edit(character.id, {
+                    voice: event.target.value as StudioCharacter["voice"],
+                  })
+                }
+                aria-label={t`声`}
+                className="h-8 max-w-60 rounded-md border bg-background px-2 text-xs"
+              >
+                <option value="eve">{t`声: 明るい女性`}</option>
+                <option value="ara">{t`声: 落ち着いた女性`}</option>
+                <option value="sal">{t`声: やわらかい・子ども`}</option>
+                <option value="leo">{t`声: 若い男性`}</option>
+                <option value="rex">{t`声: 大人の男性`}</option>
+              </select>
               <Textarea
                 value={character.tags}
                 rows={2}

@@ -10,7 +10,14 @@ import {
   Trash2Icon,
   WandSparklesIcon,
 } from "lucide-react"
-import { useCallback, useContext, useEffect, useMemo, useState } from "react"
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -28,10 +35,14 @@ import {
   StudioSceneCard,
   type StudioScenePatch,
 } from "~/routes/($lang).video-generation._index/components/studio/studio-scene-card"
-import { useStudioKeyframes } from "~/routes/($lang).video-generation._index/hooks/use-studio-keyframes"
+import {
+  frameKeyOf,
+  useStudioKeyframes,
+} from "~/routes/($lang).video-generation._index/hooks/use-studio-keyframes"
 import { toVideoPostPath } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
   isStudioBusy,
+  usesEndFrame,
   type StudioProject,
   type StudioProjectSummary,
   type StudioScene,
@@ -218,20 +229,44 @@ export function VideoStudioPanel(props: Props) {
 
   const keyframes = useStudioKeyframes({
     project,
-    onDone: async (sceneId, image) => {
+    onDone: async (sceneId, image, kind) => {
       if (!project) return
       const result = await studioRequest<StudioProject>("image", {
         body: {
           id: project.nanoid,
           sceneId,
+          kind,
           imageUrl: image.url,
           imageNanoid: image.nanoid,
         },
       })
       if (!result.ok) throw new Error(result.code)
       setProject(result.data)
+      // 高品質: 最初の絵ができたら、続けてその絵から最後の絵を描く
+      if (kind === "start" && usesEndFrame(result.data)) {
+        const index = result.data.scenes.findIndex((s) => s.id === sceneId)
+        const scene = result.data.scenes[index]
+        if (scene) {
+          keyframesRef.current?.generate(
+            scene,
+            studioSceneSeed(result.data.seed, index) + 1,
+            "end",
+            image.url,
+          )
+        }
+      }
     },
   })
+
+  const keyframesRef = useRef(keyframes)
+  keyframesRef.current = keyframes
+  /** その絵を作っている（順番待ち・生成中） */
+  const isFrameBusy = (sceneId: string, kind: "start" | "end") => {
+    const key = frameKeyOf(sceneId, kind)
+    return (
+      keyframes.pending[key] !== undefined || keyframes.queued[key] === true
+    )
+  }
 
   const imageCoins = useMemo(() => {
     if (!project || !keyframes.model) return null
@@ -273,6 +308,8 @@ export function VideoStudioPanel(props: Props) {
         summary: scene.summary,
         cast: scene.cast,
         imageTags: scene.imageTags,
+        endImageTags: scene.endImageTags,
+        speaker: scene.speaker,
         motion: scene.motion,
         line: scene.line,
       })),
@@ -300,18 +337,28 @@ export function VideoStudioPanel(props: Props) {
         motion: "",
         line: "",
         image: null,
+        endImage: null,
         video: null,
         needsVideo: false,
       },
     ])
   }
 
-  const draw = (scene: StudioScene, redraw: boolean) => {
+  /** 最初の絵（高品質は、できたら最後の絵も続けて描く）か、最後の絵だけを描く */
+  const draw = (
+    scene: StudioScene,
+    redraw: boolean,
+    kind: "start" | "end" = "start",
+  ) => {
     if (!project) return
     const index = project.scenes.findIndex((s) => s.id === scene.id)
     const seed = redraw
       ? randomStudioSeed()
-      : studioSceneSeed(project.seed, index)
+      : studioSceneSeed(project.seed, index) + (kind === "end" ? 1 : 0)
+    if (kind === "end") {
+      if (scene.image) keyframes.generate(scene, seed, "end", scene.image.url)
+      return
+    }
     keyframes.generate(scene, seed)
   }
 
@@ -330,17 +377,41 @@ export function VideoStudioPanel(props: Props) {
     setIsCoinDialogOpen(true)
   }
 
-  /** まだ絵がないシーンの絵を順番待ちに入れる */
+  /** まだ作っていない絵の枚数（高品質は最後の絵も数える。最初の絵がまだなら最後の絵もあとで要る） */
+  const countMissingFrames = () => {
+    if (!project) return 0
+    const withEnd = usesEndFrame(project)
+    let count = 0
+    for (const scene of project.scenes) {
+      if (!scene.image && !isFrameBusy(scene.id, "start"))
+        count += withEnd ? 2 : 1
+      else if (
+        withEnd &&
+        !scene.endImage &&
+        !isFrameBusy(scene.id, "end") &&
+        !isFrameBusy(scene.id, "start")
+      )
+        count += 1
+    }
+    return count
+  }
+
+  /** まだ絵がないシーンの絵を順番待ちに入れる（最後の絵は最初の絵ができたあとに自動で入る） */
   const queueMissingImages = () => {
     if (!project) return
+    const withEnd = usesEndFrame(project)
     for (const [index, scene] of project.scenes.entries()) {
-      if (
-        scene.image ||
-        keyframes.pending[scene.id] ||
-        keyframes.queued[scene.id]
-      )
-        continue
-      keyframes.generate(scene, studioSceneSeed(project.seed, index))
+      if (isFrameBusy(scene.id, "start")) continue
+      if (!scene.image) {
+        keyframes.generate(scene, studioSceneSeed(project.seed, index))
+      } else if (withEnd && !scene.endImage && !isFrameBusy(scene.id, "end")) {
+        keyframes.generate(
+          scene,
+          studioSceneSeed(project.seed, index) + 1,
+          "end",
+          scene.image.url,
+        )
+      }
     }
   }
 
@@ -353,13 +424,7 @@ export function VideoStudioPanel(props: Props) {
 
   const drawAll = () => {
     if (!project) return
-    const count = project.scenes.filter(
-      (scene) =>
-        !scene.image &&
-        !keyframes.pending[scene.id] &&
-        !keyframes.queued[scene.id],
-    ).length
-    const shortage = imageShortage(count)
+    const shortage = imageShortage(countMissingFrames())
     if (shortage > 0) {
       openPurchase(shortage, "drawAll")
       return
@@ -370,16 +435,17 @@ export function VideoStudioPanel(props: Props) {
   /** 全部の絵を描き直す（登場人物の見た目を直したあとなど。Seed は作品で決まったまま＋ずらす） */
   const redrawAll = () => {
     if (!project) return
-    const count = project.scenes.filter(
-      (scene) => !keyframes.pending[scene.id] && !keyframes.queued[scene.id],
-    ).length
+    const perScene = usesEndFrame(project) ? 2 : 1
+    const count =
+      project.scenes.filter((scene) => !isFrameBusy(scene.id, "start")).length *
+      perScene
     const shortage = imageShortage(count)
     if (shortage > 0) {
       openPurchase(shortage, null)
       return
     }
     for (const scene of project.scenes) {
-      if (keyframes.pending[scene.id] || keyframes.queued[scene.id]) continue
+      if (isFrameBusy(scene.id, "start")) continue
       keyframes.generate(scene, randomStudioSeed())
     }
   }
@@ -522,16 +588,19 @@ export function VideoStudioPanel(props: Props) {
 
   // ---- 作品 ----
   const locked = isStudioBusy(project)
-  const drawingCount = project.scenes.filter(
-    (scene) => keyframes.pending[scene.id] || keyframes.queued[scene.id],
+  const withEnd = usesEndFrame(project)
+  const drawingCount = project.scenes.reduce(
+    (sum, scene) =>
+      sum +
+      (isFrameBusy(scene.id, "start") ? 1 : 0) +
+      (isFrameBusy(scene.id, "end") ? 1 : 0),
+    0,
+  )
+  // 絵が揃っていないシーン（高品質は最後の絵も要る）
+  const missingImages = project.scenes.filter(
+    (scene) => !scene.image || (withEnd && !scene.endImage),
   ).length
-  const missingImages = project.scenes.filter((scene) => !scene.image).length
-  const toDraw = project.scenes.filter(
-    (scene) =>
-      !scene.image &&
-      !keyframes.pending[scene.id] &&
-      !keyframes.queued[scene.id],
-  ).length
+  const toDraw = countMissingFrames()
   // これから要るコイン（絵 = フリー→プレミアム、動画 = プレミアムだけ）
   const imageNeed =
     imageCoins === null ? 0 : imageCoins * (toDraw + drawingCount)
@@ -847,11 +916,14 @@ export function VideoStudioPanel(props: Props) {
             scene={scene}
             characters={project.characters}
             aspectRatio={toAspectRatio(project.settings.aspect)}
-            isDrawing={
-              keyframes.pending[scene.id] !== undefined ||
-              keyframes.queued[scene.id] === true
+            isDrawing={isFrameBusy(scene.id, "start")}
+            isDrawingEnd={isFrameBusy(scene.id, "end")}
+            usesEndFrame={withEnd}
+            drawError={
+              keyframes.errors[scene.id] ??
+              keyframes.errors[frameKeyOf(scene.id, "end")] ??
+              null
             }
-            drawError={keyframes.errors[scene.id] ?? null}
             isLocked={locked}
             isBusy={busy !== null}
             canRemove={project.scenes.length > 1}
@@ -859,6 +931,7 @@ export function VideoStudioPanel(props: Props) {
             videoCoins={project.cost.perScene}
             onSave={(patch) => saveScene(scene.id, patch)}
             onDraw={(redraw) => draw(scene, redraw)}
+            onDrawEnd={(redraw) => draw(scene, redraw, "end")}
             onRewrite={async (instruction) => {
               await run(`rewrite:${scene.id}`, "rewrite", {
                 sceneId: scene.id,

@@ -86,7 +86,7 @@ export function StudioNewForm(props: Props) {
   const [totalSec, setTotalSec] = useState(60)
   const [sceneSec, setSceneSec] = useState(5)
   const [aspect, setAspect] = useState<StudioAspect>("16:9")
-  const [quality, setQuality] = useState<StudioQuality>("normal")
+  const [quality, setQuality] = useState<StudioQuality>("pro")
   const [genre, setGenre] = useState<StudioGenre>("illustration")
   const [transition, setTransition] = useState<StudioTransition>("fade")
 
@@ -96,6 +96,8 @@ export function StudioNewForm(props: Props) {
   const scenes = studioSceneCount(totalSec, sceneSec, props.usage.maxScenes)
   const videoCoins = scenes * sceneSec * (props.usage.coinsPerSec[quality] ?? 0)
   const imageCoins = props.imageCoinsFor(genre, aspect)
+  // 高品質は 1 シーンに最初と最後の 2 枚
+  const frames = quality === "pro" ? scenes * 2 : scenes
   const llmLeft = Math.max(
     0,
     props.usage.llmPerDay - (props.usage.llmUsedToday ?? 0),
@@ -182,11 +184,11 @@ export function StudioNewForm(props: Props) {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="font-semibold text-sm">{t`画風`}</span>
+        <span className="font-semibold text-sm">{t`テイスト`}</span>
         <Chips
           value={genre}
           items={[
-            { value: "illustration", label: t`イラスト` },
+            { value: "illustration", label: t`アニメ` },
             { value: "semi-real", label: t`セミリアル` },
             { value: "real", label: t`リアル` },
           ]}
@@ -196,15 +198,20 @@ export function StudioNewForm(props: Props) {
 
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1.5">
-          <span className="font-semibold text-sm">{t`動画の画質`}</span>
+          <span className="font-semibold text-sm">{t`動画の品質`}</span>
           <Chips
             value={quality}
             items={[
-              { value: "normal", label: t`標準` },
-              { value: "pro", label: t`高画質` },
+              { value: "pro", label: t`高品質（おすすめ）` },
+              { value: "normal", label: t`お手軽` },
             ]}
             onChange={setQuality}
           />
+          <span className="text-muted-foreground text-xs">
+            {quality === "pro"
+              ? t`最初と最後の絵を決めて間を動かすので、崩れにくく声も自然です`
+              : t`最初の絵1枚から動かします。安いぶん動きが崩れることがあります`}
+          </span>
         </div>
         <div className="flex flex-col gap-1.5">
           <span className="font-semibold text-sm">{t`シーンのつなぎ`}</span>
@@ -228,7 +235,7 @@ export function StudioNewForm(props: Props) {
           <li>{t`脚本: 無料（今日あと ${llmLeft} 回）`}</li>
           <li>
             {imageCoins !== null
-              ? t`絵: 1枚 ${imageCoins} コイン × ${scenes} 枚（いつもの画像生成と同じ）`
+              ? t`絵: 1枚 ${imageCoins} コイン × ${frames} 枚（いつもの画像生成と同じ）`
               : t`絵: いつもの画像生成と同じコイン`}
           </li>
           <li>{t`動画: ${videoCoins} プレミアムコイン（${scenes} シーン × ${sceneSec}秒）`}</li>

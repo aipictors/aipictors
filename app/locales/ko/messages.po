@@ -1332,6 +1332,10 @@ msgstr "내 이름"
 msgid "フォローを解除しました"
 msgstr "팔로우를 취소했어요"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "高品質（おすすめ）"
+msgstr "고품질 (추천)"
+
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "伝説級"
 msgstr "전설"
@@ -1383,6 +1387,10 @@ msgstr "새 R18 AI 포토·3D 작품"
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "3Dシーンを確認"
 msgstr "3D 장면 확인"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初の絵1枚から動かします。安いぶん動きが崩れることがあります"
+msgstr "첫 그림 한 장으로 움직입니다. 저렴한 대신 움직임이 흐트러질 수 있습니다"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "アニメ系・リアル系など、作りたい絵柄に合うモデルを選びます。LoRA を足して画風やキャラクターを寄せることもできます。"
@@ -2497,6 +2505,10 @@ msgstr "Aipictors 4주년 기념제"
 #: app/routes/($lang)._main.milestones/route.tsx
 msgid "開発予定"
 msgstr "개발 예정"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "アニメ"
+msgstr "애니메"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の閲覧・生成・投稿は18歳以上の方だけです。"
@@ -7395,6 +7407,10 @@ msgstr "정말 삭제할까요?"
 msgid "ここ3日の新しい作品から、フォローやいいねに合わせて選んでいます。いいね・フォロー・お気に入りタグを増やすほど、あなた向けになります"
 msgstr "최근 3일간의 새 작품 중에서 팔로우와 좋아요를 바탕으로 골랐어요. 좋아요·팔로우·즐겨찾는 태그를 늘릴수록 더 나에게 맞춰져요"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "お手軽"
+msgstr "간편"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "かわいくできた♪"
 msgstr "귀엽다♪"
@@ -7931,6 +7947,10 @@ msgstr "어깨 연동(팔을 올리면 어깨도 살짝 올라감)"
 #: app/routes/($lang).generation._index/hooks/use-restore-user-checkpoint.ts
 msgid "使われたモデルを読み込めませんでした。削除された可能性があります"
 msgstr "사용된 모델을 불러올 수 없었습니다. 삭제되었을 가능성이 있습니다."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後の絵"
+msgstr "마지막 그림"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
@@ -13946,7 +13966,6 @@ msgstr "크리에이터 보상 (현금화)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -14248,7 +14267,6 @@ msgid "そのまま使ってください（改変したものを公開しない�
 msgstr "그대로 사용해주세요(수정본을 공유하지 마세요)"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -17894,7 +17912,6 @@ msgstr "새 URL:"
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/utils/work/to-style-text.ts
 msgid "イラスト"
 msgstr "일러스트"
@@ -19704,6 +19721,10 @@ msgstr "썸네일 없음"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"
 msgstr "와, 이런 작품도 있구나!"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後の絵の指示"
+msgstr "마지막 그림 지시"
 
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "お支払いは Stripe の決済画面でのクレジットカード決済です"
@@ -23518,8 +23539,8 @@ msgid "今週のピックアップモデル {pickupWeek}: {pickupModelName}"
 msgstr "이번 주 픽업 모델 {pickupWeek}: {pickupModelName}"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "動画の画質"
-msgstr "동영상 화질"
+#~ msgid "動画の画質"
+#~ msgstr "동영상 화질"
 
 #. placeholder {0}: Math.floor(props.ownedCoinCount / 10)
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
@@ -24621,6 +24642,10 @@ msgstr "로그인하여 가챠를 뽑아보세요"
 #: app/components/market/market-product-editor.tsx
 msgid "R-18 を出品するには、出品者の設定で18歳以上であることを確認してください。"
 msgstr "R-18 상품을 판매하려면 판매자 설정에서 18세 이상임을 확인해 주세요."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "声"
+msgstr "목소리"
 
 #: app/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog.tsx
 msgid "その後 ¥480/月（税込）"
@@ -28777,6 +28802,10 @@ msgstr "즐겨찾기한 시리즈 목록을 보려면 로그인이 필요해요.
 msgid "例: イベント用に10枚作った。新しいモデルが来たらまた入りたい"
 msgstr "예: 이벤트용으로 10장 만들었다. 새 모델이 나오면 다시 가입하고 싶다"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "声: 明るい女性"
+msgstr "목소리: 밝은 여성"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "2025年（7〜12月）"
@@ -29063,6 +29092,10 @@ msgstr "{date} 주제 ‘{theme}’에 올라온 AI 일러스트 {count}건. Aip
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "画像から生成は1枚ずつ"
 msgstr "이미지로 생성은 1장씩"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "動画の品質"
+msgstr "영상 품질"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "よーし、描くぞ！"
@@ -31375,7 +31408,6 @@ msgstr "2개월 무료"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-styles-section.tsx
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "画風"
 msgstr "그림체"
 
@@ -33616,6 +33648,10 @@ msgstr "연 ¥{yearlyPrice}(세금 포함) 일괄 결제{yearlyUsd}"
 msgid "画像の保存の準備ができました"
 msgstr "이미지를 저장할 준비가 되었습니다."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "絵: 1枚 {imageCoins} コイン × {frames} 枚（いつもの画像生成と同じ）"
+msgstr "그림: 1장 {imageCoins} 코인 × {frames}장 (평소 이미지 생성과 동일)"
+
 #: app/components/home-footer.tsx
 msgid "ランキング一覧"
 msgstr "모든 랭킹"
@@ -34171,6 +34207,10 @@ msgstr "부유: 손 뻗기"
 msgctxt "server-error"
 msgid "操作するコイン数を指定してください。"
 msgstr "사용할 코인 개수를 지정해 주세요."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後の絵の指示（英語のタグ）"
+msgstr "마지막 그림 지시 (영어 태그)"
 
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 msgctxt "Previous"
@@ -34827,12 +34867,17 @@ msgstr "직접 쓰기 (16자)"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "テイスト"
 msgstr "취향"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "出る場所"
 msgstr "노출되는 위치"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "声: やわらかい・子ども"
+msgstr "목소리: 부드러운 어린이"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 msgid "保護した画像だけを表示する（{protectedCount}/{maxProtectedCount}枚）"
@@ -35960,8 +36005,8 @@ msgid "シリーズの順"
 msgstr "시리즈 순"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "絵: 1枚 {imageCoins} コイン × {scenes} 枚（いつもの画像生成と同じ）"
-msgstr "이미지: 1장 {imageCoins}코인 × {scenes}장 (평소 이미지 생성과 동일)"
+#~ msgid "絵: 1枚 {imageCoins} コイン × {scenes} 枚（いつもの画像生成と同じ）"
+#~ msgstr "이미지: 1장 {imageCoins}코인 × {scenes}장 (평소 이미지 생성과 동일)"
 
 #: app/utils/leave-survey.ts
 msgid "料金・コインが合わない"
@@ -38867,6 +38912,10 @@ msgstr "플랜 전용"
 #: app/components/rating-illustrations.tsx
 msgid "水着・下着・露出の多い衣装など、軽い性的表現"
 msgstr "수영복·속옷·노출이 많은 의상 등 가벼운 성적 표현"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後の絵を描き直す"
+msgstr "마지막 그림 다시 그리기"
 
 #: app/components/home-footer.tsx
 msgid "タグをさがす"
@@ -43425,6 +43474,10 @@ msgstr "무제"
 msgid "選択"
 msgstr "선택"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "声: 落ち着いた女性"
+msgstr "목소리: 차분한 여성"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "あとの役（右側の名前）"
 msgstr "두 번째 역할(오른쪽 이름)"
@@ -44460,6 +44513,10 @@ msgstr "스티커 미리보기"
 #~ msgid "ユーザー ID・パスワード・SNS の紐付け・退会"
 #~ msgstr "사용자 ID·비밀번호·SNS 연동·탈퇴"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "声: 大人の男性"
+msgstr "목소리: 성인 남성"
+
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "無料の会員登録で、みんなのモデルを使って生成できます。"
 msgstr "무료로 가입하면 커뮤니티 모델로 생성할 수 있어요."
@@ -44593,6 +44650,10 @@ msgstr "다른 화면에서 뽑기 중입니다. 잠시 기다린 후 다시 시
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "Enter で送信・Shift+Enter で改行。パスワードやカード番号は書かないでください"
 msgstr "Enter로 전송·Shift+Enter로 줄바꿈. 비밀번호나 카드 번호는 적지 마세요"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後の絵を作る"
+msgstr "마지막 그림 만들기"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "フリーコインをもらおう。"
@@ -45090,6 +45151,10 @@ msgstr "R18을 포함한 주제는 민감한 콘텐츠 목록에만 표시돼요
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 msgid "該当する履歴はありません"
 msgstr "해당하는 내역이 없어요"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "声: 若い男性"
+msgstr "목소리: 젊은 남성"
 
 #: app/components/model-library/model-library-upload-panel.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
@@ -52398,6 +52463,10 @@ msgstr "스티커 추가"
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 msgid "先頭6文字を入力"
 msgstr "앞 6자리 입력"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初と最後の絵を決めて間を動かすので、崩れにくく声も自然です"
+msgstr "처음과 마지막 그림을 정하고 그 사이를 움직이므로 흐트러지기 어렵고 목소리도 자연스럽습니다"
 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "すべての作家"

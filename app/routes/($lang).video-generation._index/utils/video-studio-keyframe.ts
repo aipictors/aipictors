@@ -42,11 +42,39 @@ export const studioKeyframeSizeType = (aspect: StudioAspect) => {
 const modelVae = (modelType: string) =>
   modelType === "SDXL" ? "sdxl_vae" : "vae-ft-mse-840000-ema-pruned"
 
-/** 画風から使うモデルを選ぶ（登録されていなければ null） */
+/** アニメは Anima（登録されていれば）。名前は DiT の登録名 anima.safetensors */
+const isAnima = (model: ImageModel) => /^anima\.safetensors/i.test(model.name)
+
+/** Anima のおすすめ設定（生成サーバーの DIT_MODELS の範囲: 20〜50 段・CFG 3〜6） */
+const ANIMA_SETTINGS = {
+  steps: 30,
+  scale: 4.5,
+  sampler: "Euler a",
+  scheduler: null,
+  clipSkip: 2,
+  vae: "",
+  qualityPrompt: "masterpiece, best quality, score_8, anime",
+  negativePrompt:
+    "worst quality, low quality, score_1, score_2, score_3, nsfw, blurry, bad anatomy, bad hands, extra fingers, watermark, text",
+}
+
+/** テイストから使うモデルを選ぶ（アニメは Anima があれば Anima。登録されていなければ null） */
 export const findStudioModel = <T extends ImageModel>(
   genre: StudioGenre,
   models: T[],
-) => findRepresentativeModel(genre, models)
+) => {
+  if (genre === "illustration") {
+    const anima = models.find(isAnima)
+    if (anima) return anima
+  }
+  return findRepresentativeModel(genre, models)
+}
+
+const studioSettings = (genre: StudioGenre, model: ImageModel) =>
+  isAnima(model) ? ANIMA_SETTINGS : settingsForRepresentative(genre, model.name)
+
+/** 最後の絵を最初の絵から描き直すときの変化の強さ（人物・背景を残してポーズと表情を変える） */
+export const STUDIO_END_FRAME_DENOISE = 0.6
 
 /** シーンの絵の生成の入力（CreateImageGenerationTaskInput） */
 export const toStudioKeyframeInput = (props: {
@@ -56,8 +84,11 @@ export const toStudioKeyframeInput = (props: {
   /** 登場人物の見た目のタグ + シーンのタグ */
   imagePrompt: string
   seed: number
+  /** 最後の絵: 最初の絵から描き直す（img2img）。無ければ文章から */
+  sourceImageUrl?: string | null
 }) => {
-  const settings = settingsForRepresentative(props.genre, props.model.name)
+  const settings = studioSettings(props.genre, props.model)
+  const isImageToImage = Boolean(props.sourceImageUrl)
   return {
     count: 1,
     model: props.model.name,
@@ -72,8 +103,13 @@ export const toStudioKeyframeInput = (props: {
     scheduler: settings.scheduler,
     clipSkip: settings.clipSkip,
     isPromptGenerationEnabled: false,
-    type: "TEXT_TO_IMAGE" as const,
-    t2tImageUrl: "",
+    type: isImageToImage
+      ? ("IMAGE_TO_IMAGE" as const)
+      : ("TEXT_TO_IMAGE" as const),
+    t2tImageUrl: props.sourceImageUrl ?? "",
+    ...(isImageToImage
+      ? { t2tDenoisingStrengthSize: String(STUDIO_END_FRAME_DENOISE) }
+      : {}),
     controlNetImageUrl: null,
     ...STUDIO_KEYFRAME_SIZES[props.aspect],
   }
@@ -91,7 +127,7 @@ export const studioKeyframeCoins = (props: {
     generationType: "TEXT_TO_IMAGE",
     upscaleSize: null,
     sizeType: studioKeyframeSizeType(props.aspect),
-    steps: settingsForRepresentative(props.genre, props.model.name).steps,
+    steps: studioSettings(props.genre, props.model).steps,
   })
 
 /** シーンの絵の Seed（同じ作品は近い Seed で絵柄をそろえる。描き直しはランダム） */

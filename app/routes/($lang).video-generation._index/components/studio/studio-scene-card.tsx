@@ -20,7 +20,10 @@ import type {
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 
 export type StudioScenePatch = Partial<
-  Pick<StudioScene, "summary" | "motion" | "line" | "imageTags" | "cast">
+  Pick<
+    StudioScene,
+    "summary" | "motion" | "line" | "imageTags" | "endImageTags" | "cast"
+  >
 >
 
 type Props = {
@@ -29,6 +32,10 @@ type Props = {
   characters: StudioCharacter[]
   aspectRatio: string
   isDrawing: boolean
+  /** 最後の絵を作っている */
+  isDrawingEnd: boolean
+  /** 高品質（最初と最後の絵を使う） */
+  usesEndFrame: boolean
   drawError: KeyframeError | null
   /** 作品全体が動画を作っている・結合している（直せるが、絵や動画は頼めない） */
   isLocked: boolean
@@ -38,6 +45,7 @@ type Props = {
   videoCoins: number
   onSave: (patch: StudioScenePatch) => Promise<void>
   onDraw: (redraw: boolean) => void
+  onDrawEnd: (redraw: boolean) => void
   onRewrite: (instruction: string) => Promise<void>
   onRerender: () => void
   onRemove: () => void
@@ -56,6 +64,7 @@ export function StudioSceneCard(props: Props) {
   const [motion, setMotion] = useState(scene.motion)
   const [line, setLine] = useState(scene.line)
   const [imageTags, setImageTags] = useState(scene.imageTags)
+  const [endImageTags, setEndImageTags] = useState(scene.endImageTags)
   const [isDetailOpen, setIsDetailOpen] = useState(false)
   const [instruction, setInstruction] = useState("")
   const [isRewriteOpen, setIsRewriteOpen] = useState(false)
@@ -67,7 +76,14 @@ export function StudioSceneCard(props: Props) {
     setMotion(scene.motion)
     setLine(scene.line)
     setImageTags(scene.imageTags)
-  }, [scene.summary, scene.motion, scene.line, scene.imageTags])
+    setEndImageTags(scene.endImageTags)
+  }, [
+    scene.summary,
+    scene.motion,
+    scene.line,
+    scene.imageTags,
+    scene.endImageTags,
+  ])
 
   const save = (patch: StudioScenePatch) => {
     const changed = Object.entries(patch).some(
@@ -151,6 +167,45 @@ export function StudioSceneCard(props: Props) {
         )}
       </div>
 
+      {props.usesEndFrame && (
+        <div className="flex items-center gap-2 border-b bg-muted/40 px-3 py-2 text-xs">
+          <span className="text-muted-foreground">{t`最後の絵`}</span>
+          <div
+            className="relative h-12 overflow-hidden rounded bg-muted"
+            style={{ aspectRatio: props.aspectRatio }}
+          >
+            {scene.endImage ? (
+              <img
+                src={scene.endImage.url}
+                alt=""
+                className="size-full object-cover"
+                loading="lazy"
+              />
+            ) : null}
+            {props.isDrawingEnd && (
+              <div className="absolute inset-0 flex items-center justify-center bg-black/45">
+                <Loader2Icon className="size-4 animate-spin text-white" />
+              </div>
+            )}
+          </div>
+          <Button
+            size="sm"
+            variant="ghost"
+            className="ml-auto h-7 px-2 text-xs"
+            disabled={
+              !scene.image ||
+              props.isDrawing ||
+              props.isDrawingEnd ||
+              props.isLocked ||
+              props.isBusy
+            }
+            onClick={() => props.onDrawEnd(scene.endImage !== null)}
+          >
+            {scene.endImage ? t`最後の絵を描き直す` : t`最後の絵を作る`}
+          </Button>
+        </div>
+      )}
+
       <div className="flex flex-col gap-2 p-3">
         <Textarea
           value={summary}
@@ -204,6 +259,18 @@ export function StudioSceneCard(props: Props) {
               aria-label={t`絵の指示`}
               className="min-h-0 resize-none font-mono text-xs"
             />
+            {props.usesEndFrame && (
+              <Textarea
+                value={endImageTags}
+                rows={2}
+                maxLength={600}
+                onChange={(event) => setEndImageTags(event.target.value)}
+                onBlur={() => save({ endImageTags })}
+                placeholder={t`最後の絵の指示（英語のタグ）`}
+                aria-label={t`最後の絵の指示`}
+                className="min-h-0 resize-none font-mono text-xs"
+              />
+            )}
             {props.characters.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {props.characters.map((character) => {
