@@ -2540,7 +2540,7 @@ msgstr "Der Autor erlaubt den Verkauf von generierten Bildern."
 #. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}の指示（英語のタグ）・{1}秒"
-msgstr ""
+msgstr "Zwischenbild {0} Anweisung (englische Tags) · {1}s"
 
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
@@ -3371,7 +3371,7 @@ msgstr "{targetPlan} holen"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
-msgstr ""
+msgstr "Stabil"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
@@ -3785,7 +3785,7 @@ msgstr "Generierung ist langsam oder die Wartezeit ist lang"
 #. placeholder {0}: i + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}"
-msgstr ""
+msgstr "Zwischenbild {0}"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -7438,7 +7438,7 @@ msgstr "Aus den neuen Werken der letzten 3 Tage, basierend auf deinen Followern 
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "まだ生成した画像がありません"
-msgstr ""
+msgstr "Noch keine generierten Bilder vorhanden"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
@@ -9102,7 +9102,7 @@ msgstr "Gesamter Zeitraum (seit Juli 2025)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "ぬるぬる"
-msgstr ""
+msgstr "Flüssig"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -14903,7 +14903,7 @@ msgstr "Höchste Like-Anzahl"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "作画風"
-msgstr ""
+msgstr "Handgezeichnet"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
@@ -17168,7 +17168,7 @@ msgstr "Kostenpflichtige Tarife"
 #. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "「{0}」に使う画像を選ぶ"
-msgstr ""
+msgstr "Bild für „{0}“ auswählen"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18933,7 +18933,7 @@ msgstr "Schwarz"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最後"
-msgstr ""
+msgstr "Letztes"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22377,7 +22377,7 @@ msgstr "Handgezeichneter Bleistiftring mit einem kleinen Bleistift"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "今までに生成した画像から選びます（コインはかかりません）"
-msgstr ""
+msgstr "Wähle aus bisher generierten Bildern (kostet keine Münzen)"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27605,7 +27605,7 @@ msgstr "{0} „{1}“ erhalten✨"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初"
-msgstr ""
+msgstr "Erstes"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
@@ -32744,7 +32744,7 @@ msgstr "Kann ich einen Monat pausieren?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割りも固定してなめらかに（ダンス向け）"
-msgstr ""
+msgstr "Fixiert auch Zwischenbilder für flüssige Bewegungen (ideal für Tanz)"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38357,7 +38357,7 @@ msgstr "Mit Farbe gemalter Ring und Pinsel, winkende Pictor-chan"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "この中割りを消す"
-msgstr ""
+msgstr "Dieses Zwischenbild löschen"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
@@ -38456,7 +38456,7 @@ msgstr "Eine Liste von {count} {category}-Posen (Seite {page}). Wende jede Pose 
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "原画で止めて間は2コマ打ち（手描き風）"
-msgstr ""
+msgstr "Hält Schlüsselposen fest, Zwischenbilder im 2-Frame-Takt (handgezeichnet)"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -46652,7 +46652,7 @@ msgstr "Erstelle Videos aus Bildern. Die entstandenen Videos können als Werk ve
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り"
-msgstr ""
+msgstr "Zwischenbild"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50158,7 +50158,7 @@ msgstr "Schreibe hier deinen Text."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初と最後だけ固定。崩れにくい"
-msgstr ""
+msgstr "Nur erstes und letztes Bild fixiert. Am stabilsten"
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

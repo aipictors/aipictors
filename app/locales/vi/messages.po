@@ -2540,7 +2540,7 @@ msgstr "Tác giả cho phép bán hình ảnh được tạo"
 #. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}の指示（英語のタグ）・{1}秒"
-msgstr ""
+msgstr "Prompt chèn {0} (thẻ tiếng Anh) · {1} giây"
 
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
@@ -3371,7 +3371,7 @@ msgstr "Đăng ký {targetPlan}"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
-msgstr ""
+msgstr "Ổn định"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
@@ -3785,7 +3785,7 @@ msgstr "Tạo chậm hoặc thời gian chờ lâu"
 #. placeholder {0}: i + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}"
-msgstr ""
+msgstr "Chèn {0}"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -7439,7 +7439,7 @@ msgstr "Được chọn lọc từ các tác phẩm mới trong 3 ngày qua dự
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "まだ生成した画像がありません"
-msgstr ""
+msgstr "Chưa có ảnh nào được tạo"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
@@ -9103,7 +9103,7 @@ msgstr "Toàn bộ thời gian được ghi nhận (từ tháng 7/2025)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "ぬるぬる"
-msgstr ""
+msgstr "Mượt mà"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -14904,7 +14904,7 @@ msgstr "Lượt thích cao nhất"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "作画風"
-msgstr ""
+msgstr "Phong cách vẽ tay"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
@@ -17169,7 +17169,7 @@ msgstr "Về gói trả phí"
 #. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "「{0}」に使う画像を選ぶ"
-msgstr ""
+msgstr "Chọn ảnh dùng cho \"{0}\""
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18935,7 +18935,7 @@ msgstr "Vạch đen"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最後"
-msgstr ""
+msgstr "Cuối"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22379,7 +22379,7 @@ msgstr "Vòng vẽ tay bằng bút chì và chiếc bút chì nhỏ"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "今までに生成した画像から選びます（コインはかかりません）"
-msgstr ""
+msgstr "Chọn từ ảnh bạn đã tạo trước đây (không tốn xu)"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27606,7 +27606,7 @@ msgstr "Đã nhận {0} “{1}”✨"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初"
-msgstr ""
+msgstr "Đầu"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
@@ -32745,7 +32745,7 @@ msgstr "Tôi có thể tạm dừng vào tháng không sử dụng không?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割りも固定してなめらかに（ダンス向け）"
-msgstr ""
+msgstr "Ghim cả phần chèn để chuyển động mượt hơn (hợp cho nhảy)"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38358,7 +38358,7 @@ msgstr "Vòng tròn vẽ bằng màu nước và cọ, Pictor-chan đang vẫy t
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "この中割りを消す"
-msgstr ""
+msgstr "Xóa phần chèn này"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
@@ -38457,7 +38457,7 @@ msgstr "Danh sách {count} dáng {category} (trang {page}). Bạn có thể áp 
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "原画で止めて間は2コマ打ち（手描き風）"
-msgstr ""
+msgstr "Giữ nguyên hình gốc, chèn mỗi 2 khung hình (phong cách vẽ tay)"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -46653,7 +46653,7 @@ msgstr "Bạn có thể tạo video từ hình ảnh. Video tạo ra có thể �
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り"
-msgstr ""
+msgstr "Chèn"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50159,7 +50159,7 @@ msgstr "Viết nội dung ở đây. Có thể dùng dấu cách toàn phần đ
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初と最後だけ固定。崩れにくい"
-msgstr ""
+msgstr "Chỉ ghim đầu và cuối. Ít bị vỡ hình"
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

@@ -2540,7 +2540,7 @@ msgstr "लेखक जनरेट की गई इमेज की बिक
 #. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}の指示（英語のタグ）・{1}秒"
-msgstr ""
+msgstr "इन-बिटवीन {0} प्रॉम्प्ट (इंग्लिश टैग) · {1} सेकंड"
 
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
@@ -3371,7 +3371,7 @@ msgstr "{targetPlan} प्राप्त करें"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
-msgstr ""
+msgstr "स्थिर"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
@@ -3785,7 +3785,7 @@ msgstr "जनरेशन धीमा है या इंतज़ार ल�
 #. placeholder {0}: i + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}"
-msgstr ""
+msgstr "इन-बिटवीन {0}"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -7438,7 +7438,7 @@ msgstr "आपके फ़ॉलो और लाइक के आधार प
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "まだ生成した画像がありません"
-msgstr ""
+msgstr "अभी तक कोई जनरेट की गई इमेज नहीं है"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
@@ -9102,7 +9102,7 @@ msgstr "सभी रिकॉर्ड (जुलाई 2025 से)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "ぬるぬる"
-msgstr ""
+msgstr "स्मूद"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -14903,7 +14903,7 @@ msgstr "सबसे ज़्यादा लाइक"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "作画風"
-msgstr ""
+msgstr "हैंड-ड्रॉन"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
@@ -17168,7 +17168,7 @@ msgstr "पेड प्लान"
 #. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "「{0}」に使う画像を選ぶ"
-msgstr ""
+msgstr "\"{0}\" के लिए इमेज चुनें"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18933,7 +18933,7 @@ msgstr "काला"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最後"
-msgstr ""
+msgstr "अंतिम"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22377,7 +22377,7 @@ msgstr "हाथ से बनी पेंसिल रिंग और एक
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "今までに生成した画像から選びます（コインはかかりません）"
-msgstr ""
+msgstr "पहले जनरेट की गई इमेजेस में से चुनें (कॉइन नहीं लगेंगे)"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27604,7 +27604,7 @@ msgstr "{0} “{1}” मिला✨"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初"
-msgstr ""
+msgstr "शुरुआत"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
@@ -32743,7 +32743,7 @@ msgstr "क्या मैं एक महीने के लिए रोक
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割りも固定してなめらかに（ダンス向け）"
-msgstr ""
+msgstr "फ्लुइड मोशन के लिए इन-बिटवीन्स को भी पिन करें (डांस के लिए बेहतरीन)"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38356,7 +38356,7 @@ msgstr "पेंट की गई रिंग और ब्रश, हाथ �
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "この中割りを消す"
-msgstr ""
+msgstr "इस इन-बिटवीन को हटाएं"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
@@ -38455,7 +38455,7 @@ msgstr "{count} {category} पोज़ की सूची (पेज {page})�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "原画で止めて間は2コマ打ち（手描き風）"
-msgstr ""
+msgstr "की-पोज़ पर होल्ड, इन-बिटवीन्स टूज़ पर (हैंड-ड्रॉन फील)"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -46651,7 +46651,7 @@ msgstr "इमेज से वीडियो बनाएँ। बनाई �
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り"
-msgstr ""
+msgstr "इन-बिटवीन"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50157,7 +50157,7 @@ msgstr "यहाँ टेक्स्ट लिखें।"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初と最後だけ固定。崩れにくい"
-msgstr ""
+msgstr "सिर्फ शुरुआत और अंत को पिन करें। सबसे स्थिर"
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

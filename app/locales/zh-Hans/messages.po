@@ -2540,7 +2540,7 @@ msgstr "作者允许销售生成的图片"
 #. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}の指示（英語のタグ）・{1}秒"
-msgstr ""
+msgstr "补帧{0}的提示词（英文标签）、{1}秒"
 
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
@@ -3371,7 +3371,7 @@ msgstr "登录并订阅{targetPlan}"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
-msgstr ""
+msgstr "稳定"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
@@ -3785,7 +3785,7 @@ msgstr "生成速度慢、等待时间长"
 #. placeholder {0}: i + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}"
-msgstr ""
+msgstr "补帧{0}"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -7438,7 +7438,7 @@ msgstr "根据你的关注和点赞，从过去 3 天的作品中挑选"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "まだ生成した画像がありません"
-msgstr ""
+msgstr "还没有生成过图片"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
@@ -9102,7 +9102,7 @@ msgstr "有记录的全部期间（2025年7月起）"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "ぬるぬる"
-msgstr ""
+msgstr "丝滑"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -14903,7 +14903,7 @@ msgstr "最高点赞数"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "作画風"
-msgstr ""
+msgstr "手绘风"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
@@ -17168,7 +17168,7 @@ msgstr "付费方案"
 #. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "「{0}」に使う画像を選ぶ"
-msgstr ""
+msgstr "选择用于“{0}”的图片"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18933,7 +18933,7 @@ msgstr "黑色"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最後"
-msgstr ""
+msgstr "末尾"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22377,7 +22377,7 @@ msgstr "铅笔手绘之环与小铅笔"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "今までに生成した画像から選びます（コインはかかりません）"
-msgstr ""
+msgstr "从以往生成的图片中选择（不消耗金币）"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27605,7 +27605,7 @@ msgstr "抽到了 {0}“{1}”✨"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初"
-msgstr ""
+msgstr "开头"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
@@ -32744,7 +32744,7 @@ msgstr "可以只暂停不用的月份吗？"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割りも固定してなめらかに（ダンス向け）"
-msgstr ""
+msgstr "固定补帧以实现平滑过渡（适用于舞蹈类）"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38357,7 +38357,7 @@ msgstr "颜料画的圆环与画笔，挥手的Pictor-chan"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "この中割りを消す"
-msgstr ""
+msgstr "删除此补帧"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
@@ -38456,7 +38456,7 @@ msgstr "{category} 姿势 {count} 种列表（第 {page} 页）。您可以将�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "原画で止めて間は2コマ打ち（手描き風）"
-msgstr ""
+msgstr "定格原画，中间帧为二拍一（手绘风）"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -46652,7 +46652,7 @@ msgstr "可以通过图片制作视频。制作出的视频可以作为作品发
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り"
-msgstr ""
+msgstr "补帧"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50158,7 +50158,7 @@ msgstr "在这里输入正文。"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初と最後だけ固定。崩れにくい"
-msgstr ""
+msgstr "仅固定开头与末尾，不易崩坏"
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

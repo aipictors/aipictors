@@ -2540,7 +2540,7 @@ msgstr "O autor permite a venda de imagens geradas"
 #. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}の指示（英語のタグ）・{1}秒"
-msgstr ""
+msgstr "Instruções para o intervalo {0} (tags em inglês) · {1}s"
 
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
@@ -3371,7 +3371,7 @@ msgstr "Entrar e obter o {targetPlan}"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
-msgstr ""
+msgstr "Estável"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
@@ -3785,7 +3785,7 @@ msgstr "Geração lenta ou longa espera"
 #. placeholder {0}: i + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り{0}"
-msgstr ""
+msgstr "Intervalo {0}"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -7438,7 +7438,7 @@ msgstr "Selecionadas dos últimos 3 dias com base em quem você segue e suas cur
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "まだ生成した画像がありません"
-msgstr ""
+msgstr "Nenhuma imagem gerada ainda"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
@@ -9102,7 +9102,7 @@ msgstr "Todo o período (desde jul de 2025)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "ぬるぬる"
-msgstr ""
+msgstr "Suave"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -14903,7 +14903,7 @@ msgstr "Mais curtidas"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "作画風"
-msgstr ""
+msgstr "Estilo desenho à mão"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
@@ -17168,7 +17168,7 @@ msgstr "Planos pagos"
 #. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "「{0}」に使う画像を選ぶ"
-msgstr ""
+msgstr "Escolher uma imagem para “{0}”"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18933,7 +18933,7 @@ msgstr "Preto"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最後"
-msgstr ""
+msgstr "Última"
 
 #: app/config.ts
 msgctxt "meta"
@@ -22377,7 +22377,7 @@ msgstr "Anel desenhado à mão com um lápis pequeno"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "今までに生成した画像から選びます（コインはかかりません）"
-msgstr ""
+msgstr "Escolha entre as imagens geradas anteriormente (não custa moedas)"
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27605,7 +27605,7 @@ msgstr "Consegui {0} “{1}”✨"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初"
-msgstr ""
+msgstr "Primeira"
 
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
@@ -32744,7 +32744,7 @@ msgstr "Posso pausar por um mês?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割りも固定してなめらかに（ダンス向け）"
-msgstr ""
+msgstr "Fixa também os intervalos para um movimento fluido (ideal para dança)"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38357,7 +38357,7 @@ msgstr "Anel pintado e pincel, Pictor-chan acenando"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "この中割りを消す"
-msgstr ""
+msgstr "Remover este intervalo"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
@@ -38456,7 +38456,7 @@ msgstr "Uma lista de {count} poses de {category} (página {page}). Aplique qualq
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "原画で止めて間は2コマ打ち（手描き風）"
-msgstr ""
+msgstr "Mantém poses-chave, intervalos em dois quadros (estilo desenho à mão)"
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -46652,7 +46652,7 @@ msgstr "Crie vídeos a partir de imagens. O vídeo resultante pode ser publicado
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "中割り"
-msgstr ""
+msgstr "Intervalo"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50158,7 +50158,7 @@ msgstr "Escreva o texto aqui."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "最初と最後だけ固定。崩れにくい"
-msgstr ""
+msgstr "Fixa apenas a primeira e a última. Mais estável"
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
