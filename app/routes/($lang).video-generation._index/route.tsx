@@ -1,10 +1,8 @@
-import { useLingui } from "@lingui/react/macro"
 import type { HeadersFunction, MetaFunction } from "@remix-run/cloudflare"
 import { AppMobileTabBar } from "~/components/app/app-mobile-tab-bar"
 import { SidebarProvider } from "~/components/sidebar-provider"
 import { META } from "~/config"
-import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
-import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
+import { GenerationStudioFrame } from "~/routes/($lang).generation._index/components/generation-studio-frame"
 import { VideoGenerationSeoSection } from "~/routes/($lang).video-generation._index/components/video-generation-seo-section"
 import { VideoGenerationPage } from "~/routes/($lang).video-generation._index/components/video-generation-page"
 import { createMeta } from "~/utils/create-meta"
@@ -22,23 +20,18 @@ export const headers: HeadersFunction = () => ({
  * 動画生成
  */
 export default function VideoGenerationRoute() {
-  const { t } = useLingui()
-
   return (
     <SidebarProvider>
-      <HomeHeader
-        alwaysShowTitle={true}
-        showPcSheetMenu={true}
-        title={t`Aipictors動画生成`}
-      />
-      <div className="container max-w-none px-4">
-        {/* 画像生成・3Dスタジオと同じ切り替え（テキスト／構図／動画）を上に出す */}
-        <div className="mx-auto w-full max-w-3xl pt-3">
-          <GenerationModeSwitch current="video" isCompact />
+      {/* 生成機能の共通の枠（ヘッダー・PC の左メニュー・スマホの切り替え）。マイプロジェクト = ストーリーの作品一覧 */}
+      <GenerationStudioFrame
+        current="video"
+        projectsTo="/video-generation?mode=story#studio-projects"
+      >
+        <div className="container max-w-none px-4">
+          <VideoGenerationPage />
+          <VideoGenerationSeoSection />
         </div>
-        <VideoGenerationPage />
-        <VideoGenerationSeoSection />
-      </div>
+      </GenerationStudioFrame>
       <AppMobileTabBar />
     </SidebarProvider>
   )

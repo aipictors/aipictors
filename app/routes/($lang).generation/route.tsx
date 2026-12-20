@@ -1,4 +1,3 @@
-import { useLingui } from "@lingui/react/macro"
 import { isApolloError } from "@apollo/client/errors"
 import {
   type HeadersFunction,
@@ -18,8 +17,8 @@ import {
   readMaintenanceFlag,
   toPublicMaintenanceFlag,
 } from "~/lib/maintenance-mode"
-import HomeHeader from "~/routes/($lang)._main._index/components/home-header"
 import { GenerationConfigProvider } from "~/routes/($lang).generation._index/components/generation-config-provider"
+import { GenerationStudioFrame } from "~/routes/($lang).generation._index/components/generation-studio-frame"
 import {
   GenerationQueryContextQuery,
   GenerationQueryProvider,
@@ -85,8 +84,6 @@ export function HydrateFallback() {
 }
 
 export default function GenerationLayout() {
-  const { t } = useLingui()
-
   const data = useLoaderData<typeof loader>()
 
   // ログイン状態の確認（Firebase の初期化）を待たずに画面を出す。
@@ -95,23 +92,25 @@ export default function GenerationLayout() {
 
   return (
     <SidebarProvider>
-      <HomeHeader
-        alwaysShowTitle={true}
-        showPcSheetMenu={true}
-        title={t`Aipictors画像生成`}
-      />
-      <GenerationNoticeProvider initialMaintenance={data.generationMaintenance}>
-        <GenerationMaintenanceBanner />
-        <Suspense fallback={<AppLoadingPage />}>
-          <GenerationQueryProvider generationQueryContext={data.data}>
-            <GenerationConfigProvider>
-              <div className="container max-w-none px-4">
-                <Outlet />
-              </div>
-            </GenerationConfigProvider>
-          </GenerationQueryProvider>
-        </Suspense>
-      </GenerationNoticeProvider>
+      <GenerationStudioFrame
+        current="text"
+        projectsTo="/generation/studio/scenes"
+      >
+        <GenerationNoticeProvider
+          initialMaintenance={data.generationMaintenance}
+        >
+          <GenerationMaintenanceBanner />
+          <Suspense fallback={<AppLoadingPage />}>
+            <GenerationQueryProvider generationQueryContext={data.data}>
+              <GenerationConfigProvider>
+                <div className="container max-w-none px-4">
+                  <Outlet />
+                </div>
+              </GenerationConfigProvider>
+            </GenerationQueryProvider>
+          </Suspense>
+        </GenerationNoticeProvider>
+      </GenerationStudioFrame>
       {/* スマホの下のタブ。送信欄（generation-submit-view）はタブの上に出す */}
       <AppMobileTabBar />
     </SidebarProvider>

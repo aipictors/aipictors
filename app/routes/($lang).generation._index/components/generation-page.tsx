@@ -1,4 +1,3 @@
-import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { useQuery } from "@apollo/client/index"
 import { PrefetchPageLinks, useLocation } from "@remix-run/react"
 import { graphql } from "gql.tada"
@@ -175,16 +174,7 @@ export function GenerationPage(props: Props) {
         <>
           <GenerationUserModelFromUrl />
           <GenerationStyleFromUrl />
-          {props.withEntry ? (
-            // スマホは下の入力カードと同じ横幅（外側 px-4 ＋ px-3）、PC は真ん中に説明つきで
-            <div className="px-3 pt-1 pb-1 md:flex md:flex-col md:items-center md:px-0">
-              <GenerationModeSwitch
-                current="text"
-                isCompact
-                className="md:max-w-3xl"
-              />
-            </div>
-          ) : null}
+          {/* 生成のしかたの切り替えは共通の枠（GenerationStudioFrame）に出す */}
           {/* 決済のあと: プランで使えるようになった機能を選んだ状態にする（?perk=） */}
           <GenerationPerkFromUrl />
           {/* 契約から 3 日たっても生成していない人に一度だけ（トーストなので配置は変えない） */}

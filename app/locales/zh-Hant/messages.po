@@ -320,6 +320,10 @@ msgstr "第 {0} 名"
 msgid "プラン変更を受け付けました。"
 msgstr "已受理你的方案變更。"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "脚本を作成"
+msgstr ""
+
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "会話は無料・生成のときだけコイン"
 msgstr "對話免費，僅在生成時需要金幣"
@@ -993,6 +997,10 @@ msgstr "④ 位置與大小"
 msgid "スタンプを作る"
 msgstr "製作貼圖"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "ホームへ戻る"
+msgstr ""
+
 #. placeholder {0}: target.name
 #. placeholder {1}: joinName.trim() || "?"
 #: app/components/user-models/user-model-version-fields.tsx
@@ -1567,8 +1575,8 @@ msgid "変形"
 msgstr "變形"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "脚本を作る（無料）"
-msgstr "生成腳本（免費）"
+#~ msgid "脚本を作る（無料）"
+#~ msgstr "生成腳本（免費）"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-creator.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
@@ -3192,8 +3200,8 @@ msgstr "{n} 天後"
 
 #. placeholder {0}: sec / 60
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "{0}分"
-msgstr "{0}分鐘"
+#~ msgid "{0}分"
+#~ msgstr "{0}分鐘"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "一括選択"
@@ -4089,6 +4097,10 @@ msgstr "開啟公開頁面"
 msgid "注目タグの作品"
 msgstr "熱門標籤的作品"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "星が降る夜、少女と黒猫が不思議な街を旅する"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "画像・小説・動画の投稿、年齢区分、予約投稿、編集とシリーズ"
 msgstr "發布圖片、小說與影片、年齡分級、預約發布、編輯與系列"
@@ -4142,8 +4154,8 @@ msgid "新しいログインパスワード"
 msgstr "新的登入密碼"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "これまでの作品"
-msgstr "以往的作品"
+#~ msgid "これまでの作品"
+#~ msgstr "以往的作品"
 
 #: app/lib/market/market-api.ts
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
@@ -4581,7 +4593,7 @@ msgstr "評分類型"
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).r.users.$user._index/route.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画"
 msgstr "影片"
 
@@ -6216,11 +6228,15 @@ msgstr "移除無效的 LoRA，以目前模型生成"
 msgid "コインを買って続ける"
 msgstr "購買金幣並繼續"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "まずは脚本を作成しましょう"
+msgstr ""
+
 #. placeholder {0}: Math.floor(sec / 60)
 #. placeholder {1}: sec % 60
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "{0}分{1}秒"
-msgstr "{0}分{1}秒"
+#~ msgid "{0}分{1}秒"
+#~ msgstr "{0}分{1}秒"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ありがとうございます！"
@@ -6913,6 +6929,10 @@ msgstr "全部（ZIP）"
 msgid "月ごとの投稿数"
 msgstr "每月發布數"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "横長"
+msgstr ""
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しの受け取り（受け取り拒否）"
 msgstr "應援收取（拒收）"
@@ -7277,6 +7297,10 @@ msgstr "R18 AI 插畫"
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "高解像度・画像から生成"
 msgstr "高解析度、以圖生圖"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "1シーン{sceneSec}秒"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "許容範囲:"
@@ -8716,6 +8740,10 @@ msgstr "Deltamon"
 msgid "運営が停止中"
 msgstr "營運中斷"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "脚本は無料（今日あと {llmLeft} 回）・動画は {videoCoins} プレミアムコインの目安"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページが開かれた回数です。一覧にサムネイルが出ただけでは増えません。投稿した本人が自分の作品を開いた分と、検索エンジンなどの巡回は数えません。"
 msgstr "瀏覽數是作品頁面被開啟的次數。只在列表中顯示縮圖不會增加。發布者本人開啟自己的作品，以及搜尋引擎等的爬蟲都不計入。"
@@ -9828,6 +9856,10 @@ msgstr "{coins} 枚金幣、最佳 {best} m"
 #: app/components/page/login-page.tsx
 msgid "ここから先はログインが必要です"
 msgstr "請登入以繼續"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "Shorts向け"
+msgstr ""
 
 #. placeholder {0}: toDateTimeText(props.imageAnalysisRequestAvailableAt)
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
@@ -11938,6 +11970,10 @@ msgstr "圖片：與一般圖片生成相同的金幣"
 msgid "ポーズだけ守る"
 msgstr "僅套用姿勢"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "対話生成"
+msgstr ""
+
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "何回でも引けます"
 msgstr "抽取次數無上限"
@@ -12342,6 +12378,10 @@ msgctxt "prompt-keyword"
 msgid "春"
 msgstr "春天"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "ストーリーボード"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した累計ランキングです。"
 msgstr "以免費金幣 1pt／進階金幣 10pt 換算的累計排行榜。"
@@ -12474,6 +12514,10 @@ msgstr "細線圓環"
 msgctxt "prompt-keyword"
 msgid "星"
 msgstr "星星"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "{scenes}シーン予定"
+msgstr ""
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "All time"
@@ -12843,6 +12887,7 @@ msgid "この画像は読み込めませんでした。画像を保存してか�
 msgstr "無法讀取此圖片。請先儲存圖片後再拖放"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "詳細設定"
 msgstr "進階設定"
 
@@ -15289,6 +15334,10 @@ msgstr "找不到符合「{query}」的姿勢"
 msgid "LoRAモデル"
 msgstr "LoRA 模型"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "動画の長さ"
+msgstr ""
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "返金による差し引き"
 msgstr "因退款扣除"
@@ -17497,6 +17546,10 @@ msgstr "還沒有加入書籤的作品"
 msgid "モデルページを見る"
 msgstr "查看模型頁面"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "3D構図"
+msgstr ""
+
 #: app/components/user/follow-relation-view.tsx
 msgid "条件に合うユーザーはいません"
 msgstr "沒有符合條件的使用者"
@@ -17572,6 +17625,10 @@ msgstr "免費期間"
 #: app/routes/($lang)._main.comments.new._index/components/new-comment-card.tsx
 msgid "(コメント内容なし)"
 msgstr "（無留言內容）"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "ストーリー動画"
+msgstr ""
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "24時間"
@@ -17988,6 +18045,7 @@ msgstr "新的 URL："
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/utils/work/to-style-text.ts
 msgid "イラスト"
 msgstr "插畫"
@@ -18565,8 +18623,8 @@ msgid "妖精"
 msgstr "妖精"
 
 #: app/routes/($lang).video-generation._index/route.tsx
-msgid "Aipictors動画生成"
-msgstr "Aipictors 影片生成"
+#~ msgid "Aipictors動画生成"
+#~ msgstr "Aipictors 影片生成"
 
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "ブロックしているため依頼できません"
@@ -24708,8 +24766,8 @@ msgid "推薦を取り消しました"
 msgstr "已取消推薦"
 
 #: app/routes/($lang).generation/route.tsx
-msgid "Aipictors画像生成"
-msgstr "Aipictors 圖片生成"
+#~ msgid "Aipictors画像生成"
+#~ msgstr "Aipictors 圖片生成"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "支払い方法は？"
@@ -24972,8 +25030,8 @@ msgid "クリエイター報酬規約"
 msgstr "創作者獎勵條款"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "つなげる: 無料"
-msgstr "連接：免費"
+#~ msgid "つなげる: 無料"
+#~ msgstr "連接：免費"
 
 #: app/routes/($lang).video-generation._index/components/video-price-panel.tsx
 msgid "{coins}コイン（プレミアムコイン）"
@@ -25751,6 +25809,10 @@ msgctxt "server-error"
 msgid "アニメーションのアイコン・ヘッダーは Aipictors+（有料プラン）の特典です。静止画を選ぶか、プランに加入してからお試しください。"
 msgstr "動態頭像與標頭為 Aipictors+（付費方案）的專屬福利。請選擇靜態圖片，或訂閱方案後再嘗試。"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "ロボットの少年がはじめて海を見に行く一日"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "アニメ風"
 msgstr "動畫風格"
@@ -25959,8 +26021,8 @@ msgid "順番待ちの動画が多すぎます。完成してからもう一度�
 msgstr "排隊中的影片太多了。請等完成後再試一次。"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "絵"
-msgstr "圖片"
+#~ msgid "絵"
+#~ msgstr "圖片"
 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "ゴールド以上の実績を達成すると、お祝いのチャンネルに投稿します"
@@ -28845,8 +28907,8 @@ msgid "時間がかかっています。"
 msgstr "正在處理中。"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "どんな動画？（テーマ・あらすじ）"
-msgstr "想做什麼樣的影片？（主題・故事大綱）"
+#~ msgid "どんな動画？（テーマ・あらすじ）"
+#~ msgstr "想做什麼樣的影片？（主題・故事大綱）"
 
 #: app/routes/($lang)._main.themes._index/components/theme-container.tsx
 msgid "作品はありません"
@@ -29095,6 +29157,11 @@ msgstr "眼睛"
 #: app/routes/($lang).products.$id/route.tsx
 msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
 msgstr "包含 {0} 件 Aipictors 作品。購買後即可於此市集專屬頁面查看所有圖片。"
+
+#: app/routes/($lang)._main._index/components/home-header.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "マイプロジェクト"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "不具合・エラーで使えなかった"
@@ -30142,6 +30209,10 @@ msgstr "作品頁面會自動顯示所使用的模型名稱、作者名稱及連
 msgid "描いてほしい絵を"
 msgstr "把想請人畫的圖"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "3D構図生成"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "上限を増やす"
 msgstr "提高上限"
@@ -30556,6 +30627,10 @@ msgstr "機械少女"
 msgctxt "Notices"
 msgid "運営からのお知らせ"
 msgstr "營運團隊通知"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "夏祭りの夜、迷子の狐の子を神社まで送り届ける"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込先は日本の銀行口座（円）だけです"
@@ -31146,6 +31221,10 @@ msgstr "無法上架的物品"
 msgid "追加できませんでした"
 msgstr "無法加入"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "ここに映像が表示されます"
+msgstr ""
+
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "当日の0時から投稿できます。今のうちに作っておきましょう！"
 msgstr "當天 0 點起即可發布。趁現在先做好準備吧！"
@@ -31380,6 +31459,10 @@ msgstr "100 枚 80 日圓起。1,000 枚以上加贈 10%{coinUsd}"
 #: app/routes/($lang).generation.home/utils/home-works-where.ts
 msgid "和服"
 msgstr "和服"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "YouTube向け"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
@@ -32589,8 +32672,8 @@ msgid "名前を設定する"
 msgstr "設定你的名稱"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "ストーリーから長い動画を作る"
-msgstr "透過故事製作長影片"
+#~ msgid "ストーリーから長い動画を作る"
+#~ msgstr "透過故事製作長影片"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -32604,8 +32687,8 @@ msgid "毎日{0}フリーコインで、1日{1}枚まで無料で生成できま
 msgstr "每天 {0} 免費金幣，每天最多可免費生成 {1} 張。"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "テーマを書くと AI が脚本（シーン分け）を作ります。シーンごとに絵を作って確かめてから、まとめて動画にしてつなげます。"
-msgstr "寫下主題，AI會生成腳本（場景劃分）。為每個場景生成圖片並確認後，再統一製作成影片並連接。"
+#~ msgid "テーマを書くと AI が脚本（シーン分け）を作ります。シーンごとに絵を作って確かめてから、まとめて動画にしてつなげます。"
+#~ msgstr "寫下主題，AI會生成腳本（場景劃分）。為每個場景生成圖片並確認後，再統一製作成影片並連接。"
 
 #: app/routes/($lang)._main.privacy/route.tsx
 msgid "プライバシー保護への取り組み"
@@ -33577,11 +33660,13 @@ msgstr "重新載入"
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-scene-menu.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "シーン"
 msgstr "場景"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -33616,7 +33701,7 @@ msgstr "建立免費帳號，享受更多 Aipictors 功能"
 msgid "暴力的な表現"
 msgstr "暴力內容"
 
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本"
 msgstr "腳本"
 
@@ -35161,6 +35246,10 @@ msgstr "耗時較長，請再試一次"
 #: app/routes/($lang)._main.search/components/search-query-summary.tsx
 msgid "かつ"
 msgstr "且"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "縦長"
+msgstr ""
 
 #: app/lib/achievements/achievement-share.ts
 msgid "Aipictorsの実績 {unlockedCount}/{totalCount} を達成！実績レベル Lv.{level}🏅\n"
@@ -39072,6 +39161,10 @@ msgctxt "prompt-keyword"
 msgid "Tシャツ"
 msgstr "T恤"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "アイデアから脚本・シーン・動画を作成します。"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "AI 評價設為不公開"
@@ -40016,6 +40109,10 @@ msgstr "左右"
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
 msgstr "圖片即將刪除"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "テキスト生成"
+msgstr ""
 
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
@@ -41162,6 +41259,10 @@ msgstr "貢獻者列表頁面頂端"
 msgctxt "Posts"
 msgid "投稿"
 msgstr "發布"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "おまかせで考える"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "1 日 4 回（日本時間 3 時・9 時・15 時・21 時）にまとめて学習します"
@@ -42310,8 +42411,8 @@ msgid "{0}から見ています（{1}°）"
 msgstr "正從 {0} 觀看（{1}°）"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "全体の長さ"
-msgstr "總長度"
+#~ msgid "全体の長さ"
+#~ msgstr "總長度"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "年齢区分は 全年齢・R15・R18・R18G から選びます。迷ったら厳しいほうを選んでください。"
@@ -44179,6 +44280,10 @@ msgstr "作品更新失敗"
 msgid "今月、特典の対象になった紹介: {0} / {1} 人"
 msgstr "本月列入獎勵的邀請：{0} / {1} 人"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "アスペクト比"
+msgstr ""
+
 #: app/components/rating-illustrations.tsx
 msgid "いまの設定だと、一覧にはこう出ます"
 msgstr "目前的設定下，清單顯示如下"
@@ -45773,7 +45878,6 @@ msgstr "金幣數為標準的 2 倍／每次 1 張"
 msgid "お題・イベントへの参加のしかたと、イベントの作り方"
 msgstr "參加主題與活動的方式，以及建立活動的方式"
 
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "縦横"
 msgstr "橫直"
@@ -48396,6 +48500,10 @@ msgstr "綠色"
 msgid "思いついたお題を気軽に送ってみましょう。"
 msgstr "想到什麼主題，就輕鬆提出來吧。"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "ほかの縦横"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #: app/routes/($lang).events._index/components/app-event-card.tsx
 #: app/routes/($lang).events._index/route.tsx
@@ -50059,6 +50167,10 @@ msgctxt "meta"
 msgid "Aipictorsの年齢区分（全年齢・R-15・R-18・R-18G）ごとの内容の目安、作品が出る場所と見られる人、迷ったときの決め方、投稿するときに気をつけることをまとめました。"
 msgstr "整理了 Aipictors 各年齡分級（全年齡、R-15、R-18、R-18G）的內容標準、作品顯示位置與可觀看者、猶豫時的選擇方式，以及發布作品時的注意事項。"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "テーマ・あらすじ"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
 msgstr "已列在廣場上，任何人都能加入並使用。"
@@ -50346,6 +50458,10 @@ msgstr "綜合排行榜"
 msgid "差し引かれるお金はありますか？"
 msgstr "會扣除哪些費用嗎？"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "雨の日に傘を忘れた女の子が、黒猫に連れられて不思議な喫茶店にたどり着く"
+msgstr ""
+
 #: app/components/coin-help-content.tsx
 msgid "推された累計と交換"
 msgstr "累計獲得的應援與兌換"
@@ -50379,6 +50495,7 @@ msgstr "使用進階金幣（隨時）"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-size.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "正方形"
 msgstr "正方形"
 
@@ -51179,6 +51296,10 @@ msgstr "最近發布中經常使用的標籤"
 msgid "あなたの作品へのコメント"
 msgstr "對您作品的留言"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "雪の朝、ひとりの魔法使い見習いが初めての魔法に挑戦する"
+msgstr ""
+
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
 msgstr "Aipictors App 登場"
@@ -51925,6 +52046,10 @@ msgstr "週年"
 #: app/components/market/market-sell-guide.tsx
 msgid "年齢区分を偽ったもの・説明と中身が違うもの"
 msgstr "偽造年齡分級，或說明與實際內容不符的物品"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "SNS向け"
+msgstr ""
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgctxt "Thanks"
@@ -53428,6 +53553,10 @@ msgstr "年齡分級不正確"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの提案を見るにはログインが必要です"
 msgstr "需要登入才能查看你的提案"
+
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
+msgid "Aipictors Studio"
+msgstr ""
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告一覧"

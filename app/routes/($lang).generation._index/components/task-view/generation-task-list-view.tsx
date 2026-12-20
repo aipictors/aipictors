@@ -408,6 +408,8 @@ export function GenerationTaskListView(props: Props) {
 
   return (
     <GenerationViewCard>
+      {/* 共通の左メニューの「履歴」の行き先 */}
+      <span id="generation-history" className="block scroll-mt-24" />
       <GenerationTaskListActions
         showHistoryExpandButton={true}
         rating={props.rating}

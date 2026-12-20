@@ -3,6 +3,8 @@ import { useLingui } from "@lingui/react/macro"
 import { useLocation, useNavigation, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
+  ArrowLeftIcon,
+  FolderIcon,
   ImagePlusIcon,
   Loader2Icon,
   MenuIcon,
@@ -87,6 +89,13 @@ type Props = {
   showPcSheetMenu?: boolean // PC版でもシートメニューを表示するかどうか
   /** PC版のロゴはサイドバー側に固定で出す（ヘッダーのロゴは場所だけ取る） */
   hasSidebarBrand?: boolean
+  /**
+   * studio: 生成機能の共通ヘッダー（戻る・Aipictors Studio・マイプロジェクト・通知・アイコンだけ）。
+   * 検索・表示の切り替え・生成/投稿・メニューは出さない
+   */
+  variant?: "default" | "studio"
+  /** studio のときの「マイプロジェクト」の行き先（無ければ出さない） */
+  projectsTo?: string
 }
 
 function HomeHeader(props: Props) {
@@ -395,83 +404,33 @@ function HomeHeader(props: Props) {
     timestamp: new Date().toISOString(),
   })
 
+  const isStudio = props.variant === "studio"
+
   return (
-    <AppHeader isSmallLeftPadding={isSpecialPage} isBrandAligned={hasOwnBrand}>
-      <div
-        className={cn(
-          // 左（メニュー・ロゴ）は縮めない。縮むと 320px で右の切り替えの下に隠れて押せなかった
-          "flex shrink-0 items-center gap-x-0.5",
-          hasOwnBrand ? "md:gap-x-1" : "md:gap-x-2",
-          // スマホで検索を開いている間は左（メニュー・ロゴ）ごと外す。中身が隠れても枠と間隔が残り、戻るボタンが右へずれていた
-          isSearchFormOpen && "max-md:hidden",
-          props.alwaysShowTitle ? "" : "lg:hidden",
-        )}
-      >
-        {/* Mobile menu - show on mobile, and on PC only if showPcSheetMenu is true */}
-        <div className="hidden w-8 md:hidden" />
-
-        <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label={t`メニュー`}
-              className={cn(
-                "icon-motion",
-                props.showPcSheetMenu
-                  ? "size-9 rounded-lg hover:bg-muted md:size-10" // PC版でも表示（Buttonのinline-flexを潰さない）
-                  : "size-10 md:hidden", // PC版では非表示
-                // スマホで検索を開いている間は戻るボタンだけにする（並ぶと左右の余白がそろわず、320px では重なっていた）
-                isSearchFormOpen && "max-md:hidden",
-              )}
-            >
-              <MenuIcon className="size-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent
-            className={cn(
-              "w-[216px] max-w-[216px] overflow-x-hidden p-0",
-              isGenerationPage ? "" : "",
-            )}
-            side="left"
+    <AppHeader
+      isSmallLeftPadding={isSpecialPage || isStudio}
+      isBrandAligned={hasOwnBrand && !isStudio}
+      isSolid={isStudio}
+    >
+      {isStudio ? (
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hidden size-10 rounded-full md:inline-flex"
+            aria-label={t`ホームへ戻る`}
+            onClick={() => handleNavigate("/")}
           >
-            <ScrollArea
-              className="h-full overflow-x-hidden p-4"
-              // ロゴ・項目・下のリンクなど、どれを押しても閉じる（同じページの項目を押したときも）
-              onClickCapture={closeMenuOnNavigate(close)}
-            >
-              <Suspense fallback={null}>
-                <HomeMenuRouteList onClickMenuItem={close} />
-              </Suspense>
-            </ScrollArea>
-          </SheetContent>
-        </Sheet>
-
-        {/* スマホは左上にロゴのアイコンだけ（ホームへ）。文字は右の切り替え・検索の幅を取るので出さない */}
-        {!isSearchFormOpen && (
+            <ArrowLeftIcon className="size-5" />
+          </Button>
+          <span
+            aria-hidden
+            className="mx-2 hidden h-7 w-px bg-border md:block"
+          />
           <Link
-            to={getSensitiveLink("/")}
-            onClick={() => setSearchText("")}
-            aria-label={t`ホーム`}
-            // 420px 未満は出さない（ホームは画面下のタブとメニューから行ける）。言語の切り替えをヘッダーに残すため、ロゴのほうを外す。
-            // 右の部品は左へはみ出して重なるので、英語・ログイン中（通知とアイコンが並ぶ）でも入る幅で切る
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg max-[419px]:hidden md:hidden"
-          >
-            <img
-              src="/icon.svg"
-              className="size-7 rounded-full"
-              alt=""
-              width={28}
-              height={28}
-            />
-          </Link>
-        )}
-        {/* 画像生成画面のロゴ。サイドバーのロゴ（home-route-list）と同じ大きさ・同じ位置にする */}
-        {hasOwnBrand && (
-          <Link
-            to={getSensitiveLink("/")}
-            onClick={() => setSearchText("")}
-            className="hidden h-10 shrink-0 items-center gap-2 rounded-lg px-2 transition-colors hover:bg-muted md:flex"
+            to="/generation"
+            className="flex h-10 items-center gap-2 rounded-lg pr-2"
+            data-testid="studio-header-brand"
           >
             {navigation.state === "loading" ? (
               <Loader2Icon className="size-8 animate-spin" />
@@ -480,60 +439,171 @@ function HomeHeader(props: Props) {
                 src="/icon.svg"
                 className="size-8 rounded-full"
                 alt=""
-                width={40}
-                height={40}
+                width={32}
+                height={32}
               />
             )}
-            {/* 長いタイトルなので、幅が狭いと検索欄が右のボタンに重なる */}
-            <span className="hidden whitespace-nowrap font-bold text-xl lg:inline">
-              {title}
+            <span className="whitespace-nowrap font-bold text-[19px] tracking-tight md:text-xl">
+              Aipictors Studio
             </span>
-            <PlanLogoBadge className="hidden lg:inline" />
           </Link>
-        )}
+        </div>
+      ) : (
         <div
           className={cn(
-            "hidden items-center md:ml-12",
-            !hasOwnBrand && "md:flex",
+            // 左（メニュー・ロゴ）は縮めない。縮むと 320px で右の切り替えの下に隠れて押せなかった
+            "flex shrink-0 items-center gap-x-0.5",
+            hasOwnBrand ? "md:gap-x-1" : "md:gap-x-2",
+            // スマホで検索を開いている間は左（メニュー・ロゴ）ごと外す。中身が隠れても枠と間隔が残り、戻るボタンが右へずれていた
+            isSearchFormOpen && "max-md:hidden",
+            props.alwaysShowTitle ? "" : "lg:hidden",
           )}
         >
-          {/* サイドバーのロゴがあるページでは、同じ幅の余白だけ取る */}
-          {isSpecialPage && (
-            <Button
-              variant="ghost"
+          {/* Mobile menu - show on mobile, and on PC only if showPcSheetMenu is true */}
+          <div className="hidden w-8 md:hidden" />
+
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={t`メニュー`}
+                className={cn(
+                  "icon-motion",
+                  props.showPcSheetMenu
+                    ? "size-9 rounded-lg hover:bg-muted md:size-10" // PC版でも表示（Buttonのinline-flexを潰さない）
+                    : "size-10 md:hidden", // PC版では非表示
+                  // スマホで検索を開いている間は戻るボタンだけにする（並ぶと左右の余白がそろわず、320px では重なっていた）
+                  isSearchFormOpen && "max-md:hidden",
+                )}
+              >
+                <MenuIcon className="size-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
               className={cn(
-                "hidden shrink-0 items-center space-x-2 pl-4 md:flex",
-                props.hasSidebarBrand && "md:invisible",
+                "w-[216px] max-w-[216px] overflow-x-hidden p-0",
+                isGenerationPage ? "" : "",
               )}
-              onClick={() => handleNavigate("/")}
+              side="left"
+            >
+              <ScrollArea
+                className="h-full overflow-x-hidden p-4"
+                // ロゴ・項目・下のリンクなど、どれを押しても閉じる（同じページの項目を押したときも）
+                onClickCapture={closeMenuOnNavigate(close)}
+              >
+                <Suspense fallback={null}>
+                  <HomeMenuRouteList onClickMenuItem={close} />
+                </Suspense>
+              </ScrollArea>
+            </SheetContent>
+          </Sheet>
+
+          {/* スマホは左上にロゴのアイコンだけ（ホームへ）。文字は右の切り替え・検索の幅を取るので出さない */}
+          {!isSearchFormOpen && (
+            <Link
+              to={getSensitiveLink("/")}
+              onClick={() => setSearchText("")}
+              aria-label={t`ホーム`}
+              // 420px 未満は出さない（ホームは画面下のタブとメニューから行ける）。言語の切り替えをヘッダーに残すため、ロゴのほうを外す。
+              // 右の部品は左へはみ出して重なるので、英語・ログイン中（通知とアイコンが並ぶ）でも入る幅で切る
+              className="flex size-10 shrink-0 items-center justify-center rounded-lg max-[419px]:hidden md:hidden"
+            >
+              <img
+                src="/icon.svg"
+                className="size-7 rounded-full"
+                alt=""
+                width={28}
+                height={28}
+              />
+            </Link>
+          )}
+          {/* 画像生成画面のロゴ。サイドバーのロゴ（home-route-list）と同じ大きさ・同じ位置にする */}
+          {hasOwnBrand && (
+            <Link
+              to={getSensitiveLink("/")}
+              onClick={() => setSearchText("")}
+              className="hidden h-10 shrink-0 items-center gap-2 rounded-lg px-2 transition-colors hover:bg-muted md:flex"
             >
               {navigation.state === "loading" ? (
-                <div className="flex size-8 items-center justify-center">
-                  <Loader2Icon className="size-8 animate-spin" />
-                </div>
+                <Loader2Icon className="size-8 animate-spin" />
               ) : (
                 <img
                   src="/icon.svg"
-                  className="size-8 shrink-0 rounded-full"
+                  className="size-8 rounded-full"
                   alt=""
                   width={40}
                   height={40}
                 />
               )}
-              <div className="flex items-center">
-                <span className="whitespace-nowrap font-bold text-xl">
-                  {title}
-                </span>
-                {/* 見えない控え（hasSidebarBrand）ではプランの印を出さない。プランが届いてから幅が増え、検索欄が右へずれていた */}
-                {!props.hasSidebarBrand && <PlanLogoBadge className="ml-1" />}
-              </div>
-            </Button>
+              {/* 長いタイトルなので、幅が狭いと検索欄が右のボタンに重なる */}
+              <span className="hidden whitespace-nowrap font-bold text-xl lg:inline">
+                {title}
+              </span>
+              <PlanLogoBadge className="hidden lg:inline" />
+            </Link>
           )}
+          <div
+            className={cn(
+              "hidden items-center md:ml-12",
+              !hasOwnBrand && "md:flex",
+            )}
+          >
+            {/* サイドバーのロゴがあるページでは、同じ幅の余白だけ取る */}
+            {isSpecialPage && (
+              <Button
+                variant="ghost"
+                className={cn(
+                  "hidden shrink-0 items-center space-x-2 pl-4 md:flex",
+                  props.hasSidebarBrand && "md:invisible",
+                )}
+                onClick={() => handleNavigate("/")}
+              >
+                {navigation.state === "loading" ? (
+                  <div className="flex size-8 items-center justify-center">
+                    <Loader2Icon className="size-8 animate-spin" />
+                  </div>
+                ) : (
+                  <img
+                    src="/icon.svg"
+                    className="size-8 shrink-0 rounded-full"
+                    alt=""
+                    width={40}
+                    height={40}
+                  />
+                )}
+                <div className="flex items-center">
+                  <span className="whitespace-nowrap font-bold text-xl">
+                    {title}
+                  </span>
+                  {/* 見えない控え（hasSidebarBrand）ではプランの印を出さない。プランが届いてから幅が増え、検索欄が右へずれていた */}
+                  {!props.hasSidebarBrand && <PlanLogoBadge className="ml-1" />}
+                </div>
+              </Button>
+            )}
+          </div>
         </div>
-      </div>
+      )}
       <div className="flex min-w-0 flex-1 items-center justify-end gap-1 md:gap-2">
+        {isStudio && props.projectsTo && (
+          <Button
+            asChild
+            variant="outline"
+            className="hidden h-10 gap-2 rounded-xl px-4 font-semibold md:inline-flex"
+          >
+            <Link to={props.projectsTo} data-testid="studio-header-projects">
+              <FolderIcon className="size-4" />
+              {t`マイプロジェクト`}
+            </Link>
+          </Button>
+        )}
         {/* 検索バーは YouTube のように空いている幅の真ん中に置く */}
-        <div className="hidden min-w-0 flex-1 items-center justify-center px-2 md:flex lg:px-6">
+        <div
+          className={cn(
+            "hidden min-w-0 flex-1 items-center justify-center px-2 lg:px-6",
+            !isStudio && "md:flex",
+          )}
+        >
           <div className="flex w-full min-w-0 max-w-[640px] items-center">
             {/* 検索ページの欄と同じ候補（タグ・最近の検索）を出す。検索ページの中は小さい表示だけにして、検索欄を 1 つにする */}
             <div className="w-full min-w-0" data-header-search="pc">
@@ -549,7 +619,7 @@ function HomeHeader(props: Props) {
             </div>
           </div>
         </div>
-        {isSearchFormOpen ? (
+        {isStudio ? null : isSearchFormOpen ? (
           // 戻る・入力欄・検索を同じ間隔で並べる。アイコンは 40px のボタンの真ん中に置き、間隔はヘッダーの左右の余白と同じ
           // （12px、360px 未満は 8px）にして、画面の端から矢印までと矢印から入力欄までの見た目の余白をそろえる
           <div className="flex w-full min-w-0 items-center gap-3 max-[359px]:gap-2 md:hidden">
@@ -657,7 +727,7 @@ function HomeHeader(props: Props) {
         )}
         {/* 言語の切り替え（日本語が読めない人が最初に探す地球のアイコン。ログインの有無に関係なく出す） */}
         {/* スマホでも常に出す（日本語が読めない人が最初に探す）。360px 未満は少し小さくして入れる */}
-        {!isSearchFormOpen && (
+        {!isSearchFormOpen && !isStudio && (
           <LocaleSwitcherIconButton className="max-[359px]:size-8" />
         )}
         {/* お知らせアイコンとプロフィールアイコン */}

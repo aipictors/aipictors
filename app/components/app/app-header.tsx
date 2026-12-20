@@ -8,6 +8,8 @@ type Props = Readonly<{
   isSmallLeftPadding?: boolean
   /** 三本線をサイドバーのあるページ（home-route-list の left-7）と同じ位置に置く */
   isBrandAligned?: boolean
+  /** PC でも背景と下の線を付ける（生成機能の共通ヘッダー） */
+  isSolid?: boolean
 }>
 
 export function AppHeader(props: Props): React.ReactNode {
@@ -37,6 +39,8 @@ export function AppHeader(props: Props): React.ReactNode {
             "flex w-full min-w-0 flex-wrap items-center justify-between gap-2 bg-background/95 px-3 py-2 max-[359px]:gap-1 max-[359px]:px-2 backdrop-blur-md md:flex-nowrap md:gap-4 md:bg-transparent md:px-4 md:py-4 md:backdrop-blur-none",
             "pl-3",
             leftPaddingClass,
+            props.isSolid &&
+              "border-b md:h-[72px] md:bg-background/95 md:py-0 md:backdrop-blur-md",
           )}
         >
           {props.children}

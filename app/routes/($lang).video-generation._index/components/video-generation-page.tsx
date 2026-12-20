@@ -826,6 +826,7 @@ export function VideoGenerationPage() {
   const history = (
     <section
       ref={historyRef}
+      id="generation-history"
       className="flex min-h-0 scroll-mt-32 flex-col md:scroll-mt-0"
       data-testid="video-history"
     >

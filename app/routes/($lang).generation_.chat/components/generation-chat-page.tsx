@@ -1,3 +1,4 @@
+import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import {
@@ -8,7 +9,14 @@ import {
   SlidersHorizontalIcon,
   XIcon,
 } from "lucide-react"
-import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
+import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { toast } from "sonner"
 import { useMediaQuery } from "usehooks-ts"
 import text from "~/assets/terms.md?raw"
@@ -132,9 +140,9 @@ export function GenerationChatPage() {
   const [messageSources, setMessageSources] = useState<
     Record<number, ChatSource>
   >({})
-  const [generatingMessageId, setGeneratingMessageId] = useState<
-    number | null
-  >(null)
+  const [generatingMessageId, setGeneratingMessageId] = useState<number | null>(
+    null,
+  )
   const [pendingSubmit, setPendingSubmit] = useState<PendingSubmit | null>(null)
   const [submitTarget, setSubmitTarget] = useState<HTMLDivElement | null>(null)
   /** 送った発言への返事に提案があれば、そのまま生成する（送ったときの最後の返事・元の画像） */
@@ -280,11 +288,15 @@ export function GenerationChatPage() {
     dataUrl: null,
     thumbnail:
       toResizedImageUrl(
-        normalizeGenerativeFileUrl(result.thumbnailUrl || result.imageUrl || ""),
+        normalizeGenerativeFileUrl(
+          result.thumbnailUrl || result.imageUrl || "",
+        ),
         160,
       ) ?? "",
     aspectRatio:
-      result.width > 0 && result.height > 0 ? result.width / result.height : null,
+      result.width > 0 && result.height > 0
+        ? result.width / result.height
+        : null,
     nanoid: result.nanoid,
     imageUrl: result.imageUrl,
     prompt: result.prompt,
@@ -312,7 +324,10 @@ export function GenerationChatPage() {
     return toChatAspect(size.width / size.height)
   })()
 
-  const sendText = async (value: string, overrideSource?: ChatSource | null) => {
+  const sendText = async (
+    value: string,
+    overrideSource?: ChatSource | null,
+  ) => {
     const usedSource = overrideSource === undefined ? source : overrideSource
     // 返事に提案があれば、そのまま生成する（送った時点の最後の返事より新しいものだけ）
     autoGenerateRef.current = {
@@ -477,7 +492,11 @@ export function GenerationChatPage() {
     autoGenerateRef.current = null
     if (lastAssistant.intent !== "propose" || !lastAssistant.proposal) return
     if (!authContext.isLoggedIn) return
-    void onGenerateRef.current(lastAssistant, lastAssistant.proposal, auto.source)
+    void onGenerateRef.current(
+      lastAssistant,
+      lastAssistant.proposal,
+      auto.source,
+    )
   }, [lastAssistant, authContext.isLoggedIn])
 
   const errorText = (code: GenerationChatErrorCode): string => {
@@ -673,7 +692,13 @@ export function GenerationChatPage() {
     return (
       <div key={message.id} className="flex items-start gap-2">
         <ChatAssistantAvatar
-          state={isLast ? (assistantState === "idle" ? "talking" : assistantState) : "idle"}
+          state={
+            isLast
+              ? assistantState === "idle"
+                ? "talking"
+                : assistantState
+              : "idle"
+          }
           size="sm"
         />
         <div className="min-w-0 flex-1">
@@ -702,14 +727,22 @@ export function GenerationChatPage() {
               isGenerating={generatingMessageId === message.id}
               isDisabled={
                 !authContext.isLoggedIn ||
-                (generatingMessageId !== null && generatingMessageId !== message.id)
+                (generatingMessageId !== null &&
+                  generatingMessageId !== message.id)
               }
               disabledReason={
-                typeof plan !== "string" && plan.reference.kind === "i2i" && !isLitePlus
+                typeof plan !== "string" &&
+                plan.reference.kind === "i2i" &&
+                !isLitePlus
                   ? t`元の絵を元にした修正（画像から生成）はライト以上のプランで使えます`
                   : null
               }
-              onGenerate={() => void onGenerate(message, message.proposal as GenerationChatProposal)}
+              onGenerate={() =>
+                void onGenerate(
+                  message,
+                  message.proposal as GenerationChatProposal,
+                )
+              }
               onOpenSettings={() => setIsSettingsOpen(true)}
             />
           )}
@@ -785,8 +818,13 @@ export function GenerationChatPage() {
           </button>
         )}
         <h1 className="flex min-w-0 flex-1 items-center gap-1.5 truncate font-semibold text-sm">
-          <ChatAssistantAvatar state={assistantState} size="sm" className="md:hidden" />
-          <span className="truncate">{t`対話で作る`}</span>
+          <span className="sr-only">{t`対話で作る`}</span>
+          {/* 生成機能の共通の切り替え（対話生成 ▾） */}
+          <GenerationModeSwitch
+            current="chat"
+            layout="dropdown"
+            className="h-9 gap-2 px-3 text-sm"
+          />
           <span className="rounded-full bg-violet-100 px-1.5 py-0.5 font-semibold text-[10px] text-violet-700 dark:bg-violet-950 dark:text-violet-200">
             {t`ベータ`}
           </span>
@@ -812,6 +850,15 @@ export function GenerationChatPage() {
       </header>
 
       <div className="flex min-h-0 flex-1">
+        {isDesktop && (
+          <aside className="shrink-0 border-r bg-background/80">
+            <GenerationModeSwitch
+              current="chat"
+              layout="rail"
+              historyHref="/generation#generation-history"
+            />
+          </aside>
+        )}
         {isDesktop && (
           <aside className="w-64 shrink-0 border-r bg-background/60">
             {sessionList}
@@ -868,7 +915,9 @@ export function GenerationChatPage() {
                     </div>
                   ) : (
                     <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 p-2 text-amber-900 text-xs dark:bg-amber-950 dark:text-amber-100">
-                      <span className="flex-1">{errorText(chat.pending.error)}</span>
+                      <span className="flex-1">
+                        {errorText(chat.pending.error)}
+                      </span>
                       {chat.pending.error === "failed" && (
                         <Button
                           size="sm"

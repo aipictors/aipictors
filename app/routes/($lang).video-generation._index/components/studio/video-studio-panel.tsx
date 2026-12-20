@@ -9,6 +9,7 @@ import {
   SendIcon,
   Trash2Icon,
   WandSparklesIcon,
+  FolderIcon,
 } from "lucide-react"
 import {
   useCallback,
@@ -29,6 +30,7 @@ import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points
 import { StudioCharacters } from "~/routes/($lang).video-generation._index/components/studio/studio-characters"
 import {
   StudioNewForm,
+  StudioSteps,
   type StudioNewInput,
 } from "~/routes/($lang).video-generation._index/components/studio/studio-new-form"
 import {
@@ -605,75 +607,79 @@ export function VideoStudioPanel(props: Props) {
   // ---- 作品を開いていない: 新しく作る + これまでの作品 ----
   if (!openId || !project) {
     return (
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 py-3 pb-24">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 py-3 pb-24">
         {props.tabs}
         {openId && !project ? (
           <div className="flex justify-center py-16">
             <Loader2Icon className="size-8 animate-spin text-muted-foreground" />
           </div>
-        ) : (
-          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-            <div className="rounded-2xl border bg-card p-4">
-              {usage ? (
-                <StudioNewForm
-                  usage={usage}
-                  isSubmitting={isCreating}
-                  imageCoinsFor={(genre, aspect) => {
-                    const model = findStudioModel(genre, keyframes.models)
-                    return model
-                      ? studioKeyframeCoins({ model, genre, aspect })
-                      : null
-                  }}
-                  onSubmit={(input) => void create(input)}
-                />
-              ) : (
-                <Loader2Icon className="mx-auto size-6 animate-spin text-muted-foreground" />
-              )}
-            </div>
-            <div className="flex flex-col gap-2">
-              <p className="font-semibold text-sm">{t`これまでの作品`}</p>
-              {projects.length === 0 ? (
-                <p className="rounded-2xl border border-dashed p-6 text-center text-muted-foreground text-sm">
-                  {t`まだありません`}
+        ) : usage ? (
+          <StudioNewForm
+            usage={usage}
+            isSubmitting={isCreating}
+            imageCoinsFor={(genre, aspect) => {
+              const model = findStudioModel(genre, keyframes.models)
+              return model
+                ? studioKeyframeCoins({ model, genre, aspect })
+                : null
+            }}
+            onSubmit={(input) => void create(input)}
+            aside={
+              <div
+                id="studio-projects"
+                className="flex scroll-mt-24 flex-col gap-2 border-t pt-4"
+              >
+                <p className="flex items-center gap-1.5 font-bold">
+                  <FolderIcon className="size-4 text-violet-600" />
+                  {t`マイプロジェクト`}
                 </p>
-              ) : (
-                <div className="grid grid-cols-2 gap-2">
-                  {projects.map((item) => (
-                    <button
-                      key={item.nanoid}
-                      type="button"
-                      onClick={() => open(item.nanoid)}
-                      className="overflow-hidden rounded-xl border bg-card text-left transition-colors hover:border-violet-400"
-                    >
-                      <div className="aspect-video bg-muted">
-                        {item.thumbUrl && (
-                          <img
-                            src={item.thumbUrl}
-                            alt=""
-                            className="size-full object-cover"
-                            loading="lazy"
-                          />
-                        )}
-                      </div>
-                      <div className="p-2">
-                        <p className="line-clamp-1 font-semibold text-sm">
-                          {item.title}
-                        </p>
-                        <p className="text-muted-foreground text-xs">
-                          {item.status === "done"
-                            ? t`完成`
-                            : item.status === "draft"
-                              ? t`編集中`
-                              : t`作成中`}
-                          {` ・ ${item.sceneCount}`}
-                          {t`シーン`}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+                {projects.length === 0 ? (
+                  <p className="rounded-2xl border border-dashed p-6 text-center text-muted-foreground text-sm">
+                    {t`まだありません`}
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {projects.map((item) => (
+                      <button
+                        key={item.nanoid}
+                        type="button"
+                        onClick={() => open(item.nanoid)}
+                        className="overflow-hidden rounded-xl border bg-card text-left transition-colors hover:border-violet-400"
+                      >
+                        <div className="aspect-video bg-muted">
+                          {item.thumbUrl && (
+                            <img
+                              src={item.thumbUrl}
+                              alt=""
+                              className="size-full object-cover"
+                              loading="lazy"
+                            />
+                          )}
+                        </div>
+                        <div className="p-2">
+                          <p className="line-clamp-1 font-semibold text-sm">
+                            {item.title}
+                          </p>
+                          <p className="text-muted-foreground text-xs">
+                            {item.status === "done"
+                              ? t`完成`
+                              : item.status === "draft"
+                                ? t`編集中`
+                                : t`作成中`}
+                            {` ・ ${item.sceneCount}`}
+                            {t`シーン`}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            }
+          />
+        ) : (
+          <div className="flex justify-center py-16">
+            <Loader2Icon className="size-6 animate-spin text-muted-foreground" />
           </div>
         )}
       </div>
@@ -771,22 +777,8 @@ export function VideoStudioPanel(props: Props) {
         </Button>
       </div>
 
-      {/* 手順 */}
-      <ol className="grid grid-cols-4 gap-1 text-center text-xs">
-        {[t`脚本`, t`絵`, t`動画`, t`完成`].map((label, index) => (
-          <li
-            key={label}
-            className={cn(
-              "rounded-full py-1.5",
-              index + 1 <= step
-                ? "bg-gradient-to-r from-fuchsia-500 to-violet-500 font-semibold text-white"
-                : "bg-muted text-muted-foreground",
-            )}
-          >
-            {index + 1}. {label}
-          </li>
-        ))}
-      </ol>
+      {/* 手順（01 脚本 › 02 シーン › 03 動画。完成したら全部にチェック） */}
+      <StudioSteps current={step} />
 
       {project.resultUrl && (
         <div className="flex flex-col gap-2 rounded-2xl border bg-card p-3">

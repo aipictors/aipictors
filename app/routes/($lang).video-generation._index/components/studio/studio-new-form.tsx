@@ -1,6 +1,21 @@
 import { useLingui } from "@lingui/react/macro"
-import { Loader2Icon, ScrollTextIcon } from "lucide-react"
-import { useState } from "react"
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ClapperboardIcon,
+  ClockIcon,
+  DicesIcon,
+  FilmIcon,
+  ImageIcon,
+  LayersIcon,
+  Loader2Icon,
+  NotebookPenIcon,
+  RectangleHorizontalIcon,
+  Settings2Icon,
+  SparklesIcon,
+} from "lucide-react"
+import { type ReactNode, useState } from "react"
 import { useContentMode } from "~/hooks/use-content-mode"
 import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import { Button } from "~/components/ui/button"
@@ -40,6 +55,8 @@ type Props = {
   /** 1 枚の絵のコイン（画風・縦横で変わる。モデルが分からなければ null） */
   imageCoinsFor: (genre: StudioGenre, aspect: StudioAspect) => number | null
   onSubmit: (input: StudioNewInput) => void
+  /** 右の列の下に出すもの（これまでの作品） */
+  aside?: ReactNode
 }
 
 const ASPECTS: StudioAspect[] = [
@@ -135,6 +152,7 @@ export function StudioNewForm(props: Props) {
       setIsAnalyzing(false)
     }
   }
+  const [isDetailOpen, setIsDetailOpen] = useState(false)
 
   const totals = props.usage.totalSecs.filter(
     (sec) => sec / sceneSec <= props.usage.maxScenes,
@@ -163,303 +181,562 @@ export function StudioNewForm(props: Props) {
     0,
     props.usage.llmPerDay - (props.usage.llmUsedToday ?? 0),
   )
-  const formatSec = (sec: number) =>
-    sec < 60
-      ? t`${sec}秒`
-      : sec % 60 === 0
-        ? t`${sec / 60}分`
-        : t`${Math.floor(sec / 60)}分${sec % 60}秒`
+  const mainAspects: { value: StudioAspect; label: string; hint: string }[] = [
+    { value: "16:9", label: t`横長`, hint: t`YouTube向け` },
+    { value: "9:16", label: t`縦長`, hint: t`Shorts向け` },
+    { value: "1:1", label: t`正方形`, hint: t`SNS向け` },
+  ]
+  const otherAspects = ASPECTS.filter(
+    (value) => !mainAspects.some((item) => item.value === value),
+  )
+  const themeExamples = [
+    t`星が降る夜、少女と黒猫が不思議な街を旅する`,
+    t`雨の日に傘を忘れた女の子が、黒猫に連れられて不思議な喫茶店にたどり着く`,
+    t`夏祭りの夜、迷子の狐の子を神社まで送り届ける`,
+    t`ロボットの少年がはじめて海を見に行く一日`,
+    t`雪の朝、ひとりの魔法使い見習いが初めての魔法に挑戦する`,
+  ]
+  const isReady = theme.trim().length >= 2 && llmLeft > 0
 
   return (
-    <div className="flex flex-col gap-4" data-testid="studio-new-form">
-      <div className="rounded-2xl bg-gradient-to-br from-fuchsia-500/10 to-violet-500/10 p-4">
-        <p className="font-bold text-base">{t`ストーリーから長い動画を作る`}</p>
-        <p className="mt-1 text-muted-foreground text-sm">
-          {t`テーマを書くと AI が脚本（シーン分け）を作ります。シーンごとに絵を作って確かめてから、まとめて動画にしてつなげます。`}
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="studio-theme" className="font-semibold text-sm">
-          {t`どんな動画？（テーマ・あらすじ）`}
-        </label>
-        <Textarea
-          id="studio-theme"
-          value={theme}
-          rows={4}
-          maxLength={1000}
-          onChange={(event) => setTheme(event.target.value)}
-          placeholder={t`例: 雨の日に傘を忘れた女の子が、黒猫に連れられて不思議な喫茶店にたどり着く`}
-          data-testid="studio-theme"
-        />
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="studio-characters" className="font-semibold text-sm">
-          {t`登場人物（任意・1人1行）`}
-        </label>
-        <Textarea
-          id="studio-characters"
-          value={characters}
-          rows={2}
-          maxLength={600}
-          onChange={(event) => setCharacters(event.target.value)}
-          placeholder={t`例: ミオ 銀髪ロングの女子高生、青い瞳、紺のブレザー`}
-        />
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <span className="font-semibold text-sm">{t`1シーンの長さ`}</span>
-        <Chips
-          value={sceneSec}
-          items={props.usage.sceneSecs.map((sec) => ({
-            value: sec,
-            label: t`${sec}秒`,
-          }))}
-          onChange={(value) => {
-            setSceneSec(value)
-            if (totalSec / value > props.usage.maxScenes) {
-              setTotalSec(value * props.usage.maxScenes)
-            }
-          }}
-        />
-      </div>
-
-      {canNsfw && (
-        <label
-          className="flex items-center justify-between gap-3 rounded-xl border border-rose-300/60 bg-rose-50/60 p-3 dark:bg-rose-950/30"
-          data-testid="studio-nsfw"
-        >
-          <span className="flex flex-col">
-            <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
-            <span className="text-muted-foreground text-xs">
-              {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります`}
+    <div
+      className="grid gap-4 lg:grid-cols-[minmax(0,400px)_minmax(0,1fr)]"
+      data-testid="studio-new-form"
+    >
+      {/* 左: 入力 */}
+      <section className="flex flex-col gap-5 rounded-3xl border bg-card p-4 shadow-sm md:p-5">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-100 via-fuchsia-50 to-violet-50 p-4 dark:from-violet-950/70 dark:via-fuchsia-950/40 dark:to-violet-950/40">
+          <div className="flex items-center gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-violet-600 shadow-sm dark:bg-violet-900 dark:text-violet-100">
+              <ClapperboardIcon className="size-6" />
             </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={nsfw}
-            onChange={(event) => {
-              if (
-                event.target.checked &&
-                !window.confirm(t`18歳以上の方だけが使えます。18歳以上ですか？`)
-              ) {
-                return
-              }
-              setNsfw(event.target.checked)
-            }}
-            className="size-5 accent-rose-600"
-            data-testid="studio-nsfw-toggle"
+            <div className="min-w-0">
+              <p className="font-bold text-lg leading-tight">{t`ストーリー動画`}</p>
+              <p className="mt-0.5 text-muted-foreground text-xs">
+                {t`アイデアから脚本・シーン・動画を作成します。`}
+              </p>
+            </div>
+          </div>
+          <FilmIcon
+            aria-hidden
+            className="-right-3 -bottom-4 absolute size-20 rotate-[-18deg] text-violet-300/40"
           />
-        </label>
-      )}
+        </div>
 
-      <div
-        className="flex flex-col gap-2 rounded-xl border p-3"
-        data-testid="studio-dance"
-      >
-        <label className="flex items-center gap-2 font-semibold text-sm">
-          <input
-            type="checkbox"
-            checked={dance}
-            onChange={(event) => setDance(event.target.checked)}
-            className="size-4 accent-violet-600"
-            data-testid="studio-dance-check"
-          />
-          {t`音楽ダンス動画にする`}
-        </label>
-        <p className="text-muted-foreground text-xs">
-          {t`曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。`}
-        </p>
-        {dance && (
-          <div className="flex flex-col gap-2">
-            <input
-              type="file"
-              accept="audio/mpeg,audio/mp4,audio/aac,audio/x-m4a,audio/wav,audio/x-wav,audio/ogg,.mp3,.m4a,.wav,.ogg"
-              onChange={(event) =>
-                void pickMusic(event.target.files?.[0] ?? null)
-              }
-              className="text-sm"
-              data-testid="studio-music-file"
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="studio-theme"
+              className="flex items-center gap-1.5 font-bold text-sm"
+            >
+              <NotebookPenIcon className="size-4 text-violet-600" />
+              {t`テーマ・あらすじ`}
+            </label>
+            <button
+              type="button"
+              onClick={() => {
+                const others = themeExamples.filter((item) => item !== theme)
+                setTheme(
+                  others[Math.floor(Math.random() * others.length)] ?? theme,
+                )
+              }}
+              className="flex items-center gap-1 rounded-lg border px-2.5 py-1 font-semibold text-violet-700 text-xs transition-colors hover:bg-violet-50 dark:text-violet-200 dark:hover:bg-violet-950"
+              data-testid="studio-theme-random"
+            >
+              <DicesIcon className="size-3.5" />
+              {t`おまかせで考える`}
+            </button>
+          </div>
+          <div className="relative">
+            <Textarea
+              id="studio-theme"
+              value={theme}
+              rows={4}
+              maxLength={1000}
+              onChange={(event) => setTheme(event.target.value)}
+              placeholder={t`例: 雨の日に傘を忘れた女の子が、黒猫に連れられて不思議な喫茶店にたどり着く`}
+              className="resize-none rounded-xl pb-6"
+              data-testid="studio-theme"
             />
-            {isAnalyzing && (
-              <span className="flex items-center gap-1 text-muted-foreground text-xs">
-                <Loader2Icon className="size-3 animate-spin" />
-                {t`曲を調べています…`}
+            <span className="pointer-events-none absolute right-3 bottom-2 text-muted-foreground text-xs">
+              {theme.length} / 1000
+            </span>
+          </div>
+        </div>
+
+        <div className={cn("flex flex-col gap-2", dance && "hidden")}>
+          <span className="flex items-center gap-1.5 font-bold text-sm">
+            <ClockIcon className="size-4 text-violet-600" />
+            {t`動画の長さ`}
+          </span>
+          <div className="grid grid-cols-4 gap-2" data-testid="studio-total">
+            {totals.map((sec) => {
+              const selected = sec === totalSec
+              return (
+                <button
+                  key={sec}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setTotalSec(sec)}
+                  className={cn(
+                    "flex h-10 items-center justify-center gap-1 rounded-xl border font-semibold text-sm transition-colors",
+                    selected
+                      ? "border-transparent bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow-sm"
+                      : "bg-background text-muted-foreground hover:text-foreground",
+                  )}
+                >
+                  {selected && <CheckIcon className="size-3.5" />}
+                  {t`${sec}秒`}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <span className="flex items-center gap-1.5 font-bold text-sm">
+            <RectangleHorizontalIcon className="size-4 text-violet-600" />
+            {t`アスペクト比`}
+          </span>
+          <div className="grid grid-cols-3 gap-2">
+            {mainAspects.map((item) => {
+              const selected = item.value === aspect
+              const [w, h] = item.value.split(":").map(Number)
+              return (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setAspect(item.value)}
+                  className={cn(
+                    "relative flex flex-col items-center gap-1 rounded-2xl border px-1 py-3 transition-colors",
+                    selected
+                      ? "border-violet-500 bg-violet-50 ring-1 ring-violet-500 dark:bg-violet-950/50"
+                      : "bg-background hover:border-violet-300",
+                  )}
+                >
+                  {selected && (
+                    <span className="absolute top-1.5 right-1.5 flex size-5 items-center justify-center rounded-full bg-violet-600 text-white">
+                      <CheckIcon className="size-3" />
+                    </span>
+                  )}
+                  <span className="flex h-8 items-center">
+                    <span
+                      aria-hidden
+                      className="rounded-[4px] border-2 border-current text-muted-foreground"
+                      style={{
+                        width: (w / Math.max(w, h)) * 30,
+                        height: (h / Math.max(w, h)) * 30,
+                      }}
+                    />
+                  </span>
+                  <span className="font-bold text-sm">{item.value}</span>
+                  <span className="text-center text-[10px] text-muted-foreground leading-tight">
+                    {item.label}
+                    <br className="sm:hidden" />
+                    <span className="max-sm:hidden">（</span>
+                    {item.hint}
+                    <span className="max-sm:hidden">）</span>
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {canNsfw && (
+          <label
+            className="flex items-center justify-between gap-3 rounded-xl border border-rose-300/60 bg-rose-50/60 p-3 dark:bg-rose-950/30"
+            data-testid="studio-nsfw"
+          >
+            <span className="flex flex-col">
+              <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
+              <span className="text-muted-foreground text-xs">
+                {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります`}
               </span>
-            )}
-            {musicError && (
-              <span className="text-destructive text-xs">{musicError}</span>
-            )}
-            {musicFile && musicSec !== null && (
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span>
-                  {t`${Math.round(musicSec)}秒`}
-                  {danceSec !== null && danceSec < musicSec
-                    ? t`（頭から${danceSec}秒を使います）`
-                    : ""}
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={nsfw}
+              onChange={(event) => {
+                if (
+                  event.target.checked &&
+                  !window.confirm(
+                    t`18歳以上の方だけが使えます。18歳以上ですか？`,
+                  )
+                ) {
+                  return
+                }
+                setNsfw(event.target.checked)
+              }}
+              className="size-5 accent-rose-600"
+              data-testid="studio-nsfw-toggle"
+            />
+          </label>
+        )}
+
+        <div
+          className="flex flex-col gap-2 rounded-xl border p-3"
+          data-testid="studio-dance"
+        >
+          <label className="flex items-center gap-2 font-semibold text-sm">
+            <input
+              type="checkbox"
+              checked={dance}
+              onChange={(event) => setDance(event.target.checked)}
+              className="size-4 accent-violet-600"
+              data-testid="studio-dance-check"
+            />
+            {t`音楽ダンス動画にする`}
+          </label>
+          <p className="text-muted-foreground text-xs">
+            {t`曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。`}
+          </p>
+          {dance && (
+            <div className="flex flex-col gap-2">
+              <input
+                type="file"
+                accept="audio/mpeg,audio/mp4,audio/aac,audio/x-m4a,audio/wav,audio/x-wav,audio/ogg,.mp3,.m4a,.wav,.ogg"
+                onChange={(event) =>
+                  void pickMusic(event.target.files?.[0] ?? null)
+                }
+                className="text-sm"
+                data-testid="studio-music-file"
+              />
+              {isAnalyzing && (
+                <span className="flex items-center gap-1 text-muted-foreground text-xs">
+                  <Loader2Icon className="size-3 animate-spin" />
+                  {t`曲を調べています…`}
                 </span>
-                <label className="flex items-center gap-1">
-                  BPM
-                  <input
-                    type="number"
-                    min={60}
-                    max={200}
-                    value={bpm}
-                    onChange={(event) =>
-                      setBpm(Number(event.target.value) || 120)
-                    }
-                    className="w-16 rounded border bg-background px-1.5 py-0.5"
-                    data-testid="studio-bpm"
-                  />
-                </label>
-                <span className="text-muted-foreground">
-                  {t`（自動で調べた値。違っていたら直してください）`}
+              )}
+              {musicError && (
+                <span className="text-destructive text-xs">{musicError}</span>
+              )}
+              {musicFile && musicSec !== null && (
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <span>
+                    {t`${Math.round(musicSec)}秒`}
+                    {danceSec !== null && danceSec < musicSec
+                      ? t`（頭から${danceSec}秒を使います）`
+                      : ""}
+                  </span>
+                  <label className="flex items-center gap-1">
+                    BPM
+                    <input
+                      type="number"
+                      min={60}
+                      max={200}
+                      value={bpm}
+                      onChange={(event) =>
+                        setBpm(Number(event.target.value) || 120)
+                      }
+                      className="w-16 rounded border bg-background px-1.5 py-0.5"
+                      data-testid="studio-bpm"
+                    />
+                  </label>
+                  <span className="text-muted-foreground">
+                    {t`（自動で調べた値。違っていたら直してください）`}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <details
+          className="group rounded-xl border-t pt-1"
+          open={isDetailOpen}
+          onToggle={(event) => setIsDetailOpen(event.currentTarget.open)}
+        >
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 py-2 font-bold text-sm [&::-webkit-details-marker]:hidden">
+            <Settings2Icon className="size-4 text-violet-600" />
+            {t`詳細設定`}
+            <span className="ml-1 truncate font-normal text-muted-foreground text-xs">
+              {genre === "illustration"
+                ? t`アニメ`
+                : genre === "real"
+                  ? t`リアル`
+                  : t`セミリアル`}
+              {" ・ "}
+              {t`1シーン${sceneSec}秒`}
+            </span>
+            <ChevronDownIcon className="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="flex flex-col gap-4 pt-2 pb-1">
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="studio-characters"
+                className="font-semibold text-sm"
+              >
+                {t`登場人物（任意・1人1行）`}
+              </label>
+              <Textarea
+                id="studio-characters"
+                value={characters}
+                rows={2}
+                maxLength={600}
+                onChange={(event) => setCharacters(event.target.value)}
+                placeholder={t`例: ミオ 銀髪ロングの女子高生、青い瞳、紺のブレザー`}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="font-semibold text-sm">{t`テイスト`}</span>
+              <Chips
+                value={genre}
+                items={[
+                  { value: "illustration", label: t`アニメ` },
+                  { value: "semi-real", label: t`セミリアル` },
+                  { value: "real", label: t`リアル` },
+                ]}
+                onChange={setGenre}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="font-semibold text-sm">{t`1シーンの長さ`}</span>
+              <Chips
+                value={sceneSec}
+                items={props.usage.sceneSecs.map((sec) => ({
+                  value: sec,
+                  label: t`${sec}秒`,
+                }))}
+                onChange={(value) => {
+                  setSceneSec(value)
+                  if (totalSec / value > props.usage.maxScenes) {
+                    setTotalSec(value * props.usage.maxScenes)
+                  }
+                }}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="font-semibold text-sm">{t`ほかの縦横`}</span>
+              <Chips
+                value={aspect}
+                items={otherAspects.map((value) => ({ value, label: value }))}
+                onChange={setAspect}
+              />
+            </div>
+
+            {props.usage.h3Available && (
+              <div className="flex flex-col gap-1.5">
+                <span className="font-semibold text-sm">{t`モデル`}</span>
+                <Chips
+                  value={engine}
+                  items={[
+                    { value: "h3", label: t`Studio（標準）` },
+                    { value: "grok", label: t`従来モデル` },
+                  ]}
+                  onChange={setEngine}
+                />
+                <span className="text-muted-foreground text-xs">
+                  {isH3
+                    ? t`最初と最後の絵の間を自然に動かします。Powered by MiniMax H3`
+                    : t`従来モデルは出来上がりが速い代わりに、動きが崩れることがあります`}
                 </span>
               </div>
             )}
+
+            <div className={cn("flex flex-col gap-1.5", isH3 && "hidden")}>
+              <span className="font-semibold text-sm">{t`動画の品質`}</span>
+              <Chips
+                value={quality}
+                items={[
+                  { value: "pro", label: t`高品質（おすすめ）` },
+                  { value: "normal", label: t`お手軽` },
+                ]}
+                onChange={setQuality}
+              />
+              <span className="text-muted-foreground text-xs">
+                {quality === "pro"
+                  ? t`最初と最後の絵を決めて間を動かすので、崩れにくく声も自然です`
+                  : t`最初の絵1枚から動かします。安いぶん動きが崩れることがあります`}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <span className="font-semibold text-sm">{t`シーンのつなぎ`}</span>
+              <Chips
+                value={transition}
+                items={[
+                  { value: "fade", label: t`フェード` },
+                  { value: "cut", label: t`カット` },
+                ]}
+                onChange={setTransition}
+              />
+            </div>
+            <div
+              className="rounded-xl bg-muted/50 p-3 text-xs"
+              data-testid="studio-estimate"
+            >
+              <p className="font-semibold text-sm">{t`目安（${scenes} シーン）`}</p>
+              <ul className="mt-1 space-y-0.5 text-muted-foreground">
+                <li>{t`脚本: 無料（今日あと ${llmLeft} 回）`}</li>
+                <li>
+                  {imageCoins !== null
+                    ? t`絵: 1枚 ${imageCoins} コイン × ${frames} 枚（いつもの画像生成と同じ）`
+                    : t`絵: いつもの画像生成と同じコイン`}
+                </li>
+                <li>{t`動画: ${videoCoins} プレミアムコイン（${scenes} シーン × ${sceneSec}秒）`}</li>
+              </ul>
+              <p className="mt-1 text-muted-foreground">
+                {t`コインは絵や動画を作るときにだけ使います。失敗したシーンのコインは返却されます。`}
+              </p>
+            </div>
           </div>
-        )}
-      </div>
+        </details>
 
-      <div className={cn("flex flex-col gap-1.5", dance && "hidden")}>
-        <span className="font-semibold text-sm">{t`全体の長さ`}</span>
-        <Chips
-          value={totalSec}
-          items={totals.map((sec) => ({ value: sec, label: formatSec(sec) }))}
-          onChange={setTotalSec}
-          testId="studio-total"
-        />
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <span className="font-semibold text-sm">{t`縦横`}</span>
-        <Chips
-          value={aspect}
-          items={ASPECTS.map((value) => ({ value, label: value }))}
-          onChange={setAspect}
-        />
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <span className="font-semibold text-sm">{t`テイスト`}</span>
-        <Chips
-          value={genre}
-          items={[
-            { value: "illustration", label: t`アニメ` },
-            { value: "semi-real", label: t`セミリアル` },
-            { value: "real", label: t`リアル` },
-          ]}
-          onChange={setGenre}
-        />
-      </div>
-
-      {props.usage.h3Available && (
-        <div className="flex flex-col gap-1.5">
-          <span className="font-semibold text-sm">{t`モデル`}</span>
-          <Chips
-            value={engine}
-            items={[
-              { value: "h3", label: t`Studio（標準）` },
-              { value: "grok", label: t`従来モデル` },
-            ]}
-            onChange={setEngine}
-          />
-          <span className="text-muted-foreground text-xs">
-            {isH3
-              ? t`最初と最後の絵の間を自然に動かします。Powered by MiniMax H3`
-              : t`従来モデルは出来上がりが速い代わりに、動きが崩れることがあります`}
-          </span>
-        </div>
-      )}
-
-      <div className="grid grid-cols-2 gap-3">
-        <div className={cn("flex flex-col gap-1.5", isH3 && "hidden")}>
-          <span className="font-semibold text-sm">{t`動画の品質`}</span>
-          <Chips
-            value={quality}
-            items={[
-              { value: "pro", label: t`高品質（おすすめ）` },
-              { value: "normal", label: t`お手軽` },
-            ]}
-            onChange={setQuality}
-          />
-          <span className="text-muted-foreground text-xs">
-            {quality === "pro"
-              ? t`最初と最後の絵を決めて間を動かすので、崩れにくく声も自然です`
-              : t`最初の絵1枚から動かします。安いぶん動きが崩れることがあります`}
-          </span>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <span className="font-semibold text-sm">{t`シーンのつなぎ`}</span>
-          <Chips
-            value={transition}
-            items={[
-              { value: "fade", label: t`フェード` },
-              { value: "cut", label: t`カット` },
-            ]}
-            onChange={setTransition}
-          />
-        </div>
-      </div>
-
-      <div
-        className="rounded-xl border bg-muted/40 p-3 text-sm"
-        data-testid="studio-estimate"
-      >
-        <p className="font-semibold">{t`目安（${scenes} シーン）`}</p>
-        <ul className="mt-1 space-y-0.5 text-muted-foreground">
-          <li>{t`脚本: 無料（今日あと ${llmLeft} 回）`}</li>
-          <li>
-            {imageCoins !== null
-              ? t`絵: 1枚 ${imageCoins} コイン × ${frames} 枚（いつもの画像生成と同じ）`
-              : t`絵: いつもの画像生成と同じコイン`}
-          </li>
-          <li>{t`動画: ${videoCoins} プレミアムコイン（${scenes} シーン × ${sceneSec}秒）`}</li>
-          <li>{t`つなげる: 無料`}</li>
-        </ul>
-        <p className="mt-1 text-muted-foreground text-xs">
-          {t`コインは絵や動画を作るときにだけ使います。失敗したシーンのコインは返却されます。`}
+        <Button
+          size="lg"
+          className="h-12 rounded-xl bg-gradient-to-r from-violet-500 to-violet-700 font-bold text-base text-white shadow-md"
+          disabled={
+            props.isSubmitting ||
+            !isReady ||
+            (dance && (!musicFile || isAnalyzing))
+          }
+          onClick={() =>
+            props.onSubmit({
+              theme,
+              characters,
+              totalSec,
+              sceneSec,
+              aspect,
+              quality,
+              genre,
+              transition,
+              engine: isH3 ? "h3" : "grok",
+              dance,
+              musicFile: dance ? musicFile : null,
+              bpm,
+              musicDurationSec: musicSec,
+              nsfw: canNsfw && nsfw,
+            })
+          }
+          data-testid="studio-create"
+        >
+          {props.isSubmitting ? (
+            <Loader2Icon className="mr-2 size-5 animate-spin" />
+          ) : (
+            <SparklesIcon className="mr-2 size-5" />
+          )}
+          {props.isSubmitting ? t`脚本を作っています…` : t`脚本を作成`}
+        </Button>
+        <p className="-mt-2 text-center text-muted-foreground text-xs">
+          {t`脚本は無料（今日あと ${llmLeft} 回）・動画は ${videoCoins} プレミアムコインの目安`}
         </p>
-      </div>
+      </section>
 
-      <Button
-        size="lg"
-        className="bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white"
-        disabled={
-          props.isSubmitting ||
-          theme.trim().length < 2 ||
-          llmLeft <= 0 ||
-          (dance && (!musicFile || isAnalyzing))
-        }
-        onClick={() =>
-          props.onSubmit({
-            theme,
-            characters,
-            totalSec,
-            sceneSec,
-            aspect,
-            quality,
-            genre,
-            transition,
-            engine: isH3 ? "h3" : "grok",
-            dance,
-            musicFile: dance ? musicFile : null,
-            bpm,
-            musicDurationSec: musicSec,
-            nsfw: canNsfw && nsfw,
-          })
-        }
-        data-testid="studio-create"
-      >
-        {props.isSubmitting ? (
-          <Loader2Icon className="mr-2 size-5 animate-spin" />
-        ) : (
-          <ScrollTextIcon className="mr-2 size-5" />
-        )}
-        {props.isSubmitting ? t`脚本を作っています…` : t`脚本を作る（無料）`}
-      </Button>
+      {/* 右: 手順・映像の場所・ストーリーボード */}
+      <section className="flex min-w-0 flex-col gap-4 rounded-3xl border bg-card p-4 shadow-sm md:p-5">
+        <StudioSteps current={1} />
+        <div className="relative flex aspect-video max-h-[420px] w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(ellipse_at_top,#4c3a8f_0%,#2a2152_45%,#1b1535_100%)] text-white">
+          <span
+            aria-hidden
+            className="absolute inset-0 opacity-70"
+            style={{
+              backgroundImage:
+                "radial-gradient(1px 1px at 12% 20%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 30% 8%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 55% 25%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 72% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 20% 45%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 64% 40%, #fff 50%, transparent 51%)",
+            }}
+          />
+          <span
+            aria-hidden
+            className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#120d26] to-transparent"
+          />
+          <ClapperboardIcon
+            className="relative size-12 text-violet-100"
+            strokeWidth={1.5}
+          />
+          <p className="relative mt-3 font-bold text-lg md:text-xl">{t`ここに映像が表示されます`}</p>
+          <p className="relative mt-1 text-sm text-violet-100/80">{t`まずは脚本を作成しましょう`}</p>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2 border-b pb-2">
+            <span className="flex items-center gap-1.5 font-bold">
+              <FilmIcon className="size-4 text-violet-600" />
+              {t`ストーリーボード`}
+            </span>
+            <span className="flex items-center gap-1 rounded-lg border px-2.5 py-1 font-semibold text-xs">
+              <LayersIcon className="size-3.5" />
+              {t`${scenes}シーン予定`}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {Array.from({ length: Math.min(4, scenes) }, (_, index) => (
+              <div
+                key={index}
+                className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed bg-muted/30 text-muted-foreground"
+              >
+                <ImageIcon className="size-6" strokeWidth={1.5} />
+                <span className="font-semibold text-sm">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {props.aside}
+      </section>
     </div>
+  )
+}
+
+/**
+ * 長い動画の手順（01 脚本 › 02 シーン › 03 動画）。current = いまの手順、4 = 全部できた
+ */
+export function StudioSteps(props: { current: number }) {
+  const { t } = useLingui()
+  const steps = [t`脚本`, t`シーン`, t`動画`]
+  return (
+    <ol
+      className="flex items-center justify-center gap-1 sm:gap-3"
+      data-testid="studio-steps"
+    >
+      {steps.map((label, index) => {
+        const step = index + 1
+        const isCurrent = step === props.current
+        const isDone = step < props.current
+        return (
+          <li key={label} className="flex items-center gap-1 sm:gap-3">
+            {index > 0 && (
+              <ChevronRightIcon
+                aria-hidden
+                className="size-4 text-muted-foreground"
+              />
+            )}
+            <span
+              aria-current={isCurrent ? "step" : undefined}
+              className={cn(
+                "flex items-center gap-2 rounded-full py-1 pr-4 pl-1 font-semibold text-sm",
+                isCurrent
+                  ? "bg-gradient-to-r from-violet-500 to-violet-600 text-white shadow-sm"
+                  : "text-muted-foreground",
+              )}
+            >
+              <span
+                className={cn(
+                  "flex size-7 items-center justify-center rounded-full text-xs",
+                  isCurrent
+                    ? "bg-white/20 ring-1 ring-white/60"
+                    : isDone
+                      ? "bg-violet-100 text-violet-700 dark:bg-violet-900 dark:text-violet-100"
+                      : "bg-muted",
+                )}
+              >
+                {isDone ? (
+                  <CheckIcon className="size-3.5" />
+                ) : (
+                  String(step).padStart(2, "0")
+                )}
+              </span>
+              {label}
+            </span>
+          </li>
+        )
+      })}
+    </ol>
   )
 }

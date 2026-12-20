@@ -72,18 +72,21 @@ export function VideoModeTabs(props: Props) {
               else props.onChange(item.value)
             }}
             className={cn(
-              "flex min-h-14 items-center justify-center gap-2.5 rounded-xl px-2 py-2 text-left transition-all disabled:opacity-60",
+              // スマホは縦に並べ（アイコンの下に名前）、説明は出さない。横に並べると 3 つでは名前が途中で折り返していた
+              "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-all disabled:opacity-60 sm:flex-row sm:gap-2.5 sm:px-2 sm:text-left",
               selected
                 ? "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow-md"
                 : "text-muted-foreground hover:bg-background hover:text-foreground",
             )}
           >
-            <item.icon className="size-6 shrink-0" />
+            <item.icon className="size-5 shrink-0 sm:size-6" />
             <span className="flex flex-col leading-tight">
-              <span className="font-bold text-base">{item.label}</span>
+              <span className="whitespace-nowrap font-bold text-sm sm:text-base">
+                {item.label}
+              </span>
               <span
                 className={cn(
-                  "text-xs",
+                  "hidden text-xs sm:block",
                   selected ? "text-white/85" : "text-muted-foreground",
                 )}
               >
