@@ -73,8 +73,8 @@ export const findStudioModel = <T extends ImageModel>(
 const studioSettings = (genre: StudioGenre, model: ImageModel) =>
   isAnima(model) ? ANIMA_SETTINGS : settingsForRepresentative(genre, model.name)
 
-/** 最後の絵を最初の絵から描き直すときの変化の強さ（人物・背景を残してポーズと表情を変える） */
-export const STUDIO_END_FRAME_DENOISE = 0.6
+/** 最後の絵を最初の絵から描き直すときの変化の強さ（人物・背景・構図を残してポーズと表情を変える。0.6 だと構図まで変わることがあった） */
+export const STUDIO_END_FRAME_DENOISE = 0.5
 
 /** シーンの絵の生成の入力（CreateImageGenerationTaskInput） */
 export const toStudioKeyframeInput = (props: {
