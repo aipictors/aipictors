@@ -53,7 +53,10 @@ const forward = async (response: Response) =>
 const unauthorized = () =>
   toJsonResponse({ error: "Unauthorized", code: "login", data: null }, 401)
 /** Cloudflare の国（ヘッダーが無いときは request.cf）。Studio（MiniMax H3）はライセンスで使えない国がある */
-const countryOf = (request: Request) =>
+// Remix の request には cf が付かず、cf-ipcountry も来ないことがある（本番で空だった）ので、まず context.cloudflare.cf を見る
+const countryOf = (request: Request, context: unknown) =>
+  (context as { cloudflare?: { cf?: { country?: string } } }).cloudflare?.cf
+    ?.country ??
   request.headers.get("cf-ipcountry") ??
   (request as Request & { cf?: { country?: string } }).cf?.country ??
   ""
@@ -66,7 +69,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
   const headers = getInternalHeaders(context)
   const viewer = await findViewer(request, context)
   // Studio（MiniMax H3）はライセンスで使えない国があるので、Cloudflare が付ける国を渡す
-  const country = countryOf(request)
+  const country = countryOf(request, context)
   try {
     if (params.op === "usage") {
       // 未ログインでも入口を出すかだけは答える
@@ -130,7 +133,7 @@ export async function action({
       body: JSON.stringify({
         ...payload,
         userId: viewer.userId,
-        country: countryOf(request),
+        country: countryOf(request, context),
       }),
     })
   const id = typeof body.id === "string" ? body.id : ""
