@@ -45,6 +45,8 @@ const StudioKeyframeResultsQuery = graphql(
 )
 
 const POLL_MS = 4000
+/** 画像からの生成を使えなかった（最後の絵を作らない）ことを覚えるキー */
+const NO_END_FRAME_KEY = "aipictors.videoStudio.noEndFrame"
 /** これより長く結果が出なければ失敗として、もう一度押せるようにする */
 const GIVE_UP_MS = 10 * 60 * 1000
 
@@ -135,6 +137,33 @@ export function useStudioKeyframes(props: {
     kind: KeyframeError
     message: string
   } | null>(null)
+  const [canEndFrame, setCanEndFrame] = useState(true)
+  useEffect(() => {
+    try {
+      const at = Number(
+        window.localStorage.getItem(`${NO_END_FRAME_KEY}.at`) ?? 0,
+      )
+      if (
+        window.localStorage.getItem(NO_END_FRAME_KEY) === "1" &&
+        Date.now() - at < 24 * 60 * 60 * 1000
+      ) {
+        setCanEndFrame(false)
+      }
+    } catch {
+      // 作れる前提のまま
+    }
+  }, [])
+  const markNoEndFrame = useCallback(() => {
+    setCanEndFrame(false)
+    setQueue((prev) => prev.filter((item) => !item.key.endsWith(":end")))
+    try {
+      // プランが変わることがあるので 1 日だけ覚える
+      window.localStorage.setItem(NO_END_FRAME_KEY, "1")
+      window.localStorage.setItem(`${NO_END_FRAME_KEY}.at`, String(Date.now()))
+    } catch {
+      // 覚えないだけ
+    }
+  }, [])
   const onDoneRef = useRef(props.onDone)
   onDoneRef.current = props.onDone
 
@@ -232,13 +261,7 @@ export function useStudioKeyframes(props: {
           },
         })
       try {
-        // 画像からの生成（img2img）はプランで使えないことがある。そのときは同じ Seed で文章から描く（構図は近くなる）
-        const result = await request(item.sourceImageUrl).catch((error) => {
-          const message = String((error as Error)?.message ?? "")
-          if (!item.sourceImageUrl || !/i2i|画像修正|画像から/i.test(message))
-            throw error
-          return request(null)
-        })
+        const result = await request(item.sourceImageUrl)
         const nanoid = result.data?.createImageGenerationTask?.nanoid
         if (!nanoid) throw new Error("no nanoid")
         update((prev) => ({
@@ -249,6 +272,12 @@ export function useStudioKeyframes(props: {
       } catch (error) {
         const message = String((error as Error)?.message ?? "")
         if (/同時生成数/.test(message)) return "busy" as const
+        // 画像からの生成（img2img）はサブスク会員だけ。文章から描くと構図が変わり、動画が途中でカメラを切り替えるので、
+        // 最後の絵は作らず最初の絵だけから動かす（以降の最後の絵の依頼もやめる）
+        if (item.sourceImageUrl && /i2i|画像修正|画像から/i.test(message)) {
+          markNoEndFrame()
+          return "skipped" as const
+        }
         const kind = toKeyframeError(message)
         if (kind === "failed") {
           setErrors((prev) => ({ ...prev, [item.key]: kind }))
@@ -259,7 +288,7 @@ export function useStudioKeyframes(props: {
         return kind
       }
     },
-    [createTask, update],
+    [createTask, update, markNoEndFrame],
   )
 
   // 順番待ちの先頭を送る。断られたら、待っている依頼が終わるか少したってから送り直す
@@ -371,6 +400,8 @@ export function useStudioKeyframes(props: {
     queued,
     errors,
     blocked,
+    /** 最後の絵を作れるか（画像からの生成を使えるプラン） */
+    canEndFrame,
     generate,
     resume,
     clearQueue,

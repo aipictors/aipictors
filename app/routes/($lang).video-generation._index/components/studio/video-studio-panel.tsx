@@ -243,7 +243,11 @@ export function VideoStudioPanel(props: Props) {
       if (!result.ok) throw new Error(result.code)
       setProject(result.data)
       // 高品質: 最初の絵ができたら、続けてその絵から最後の絵を描く
-      if (kind === "start" && usesEndFrame(result.data)) {
+      if (
+        kind === "start" &&
+        usesEndFrame(result.data) &&
+        keyframesRef.current?.canEndFrame
+      ) {
         const index = result.data.scenes.findIndex((s) => s.id === sceneId)
         const scene = result.data.scenes[index]
         if (scene) {
@@ -380,7 +384,8 @@ export function VideoStudioPanel(props: Props) {
   /** まだ作っていない絵の枚数（高品質は最後の絵も数える。最初の絵がまだなら最後の絵もあとで要る） */
   const countMissingFrames = () => {
     if (!project) return 0
-    const withEnd = usesEndFrame(project)
+    // 最後の絵は画像からの生成（サブスク会員）を使えるときだけ。使えなければ最初の絵だけから動かす
+    const withEnd = usesEndFrame(project) && keyframes.canEndFrame
     let count = 0
     for (const scene of project.scenes) {
       if (!scene.image && !isFrameBusy(scene.id, "start"))
@@ -399,7 +404,8 @@ export function VideoStudioPanel(props: Props) {
   /** まだ絵がないシーンの絵を順番待ちに入れる（最後の絵は最初の絵ができたあとに自動で入る） */
   const queueMissingImages = () => {
     if (!project) return
-    const withEnd = usesEndFrame(project)
+    // 最後の絵は画像からの生成（サブスク会員）を使えるときだけ。使えなければ最初の絵だけから動かす
+    const withEnd = usesEndFrame(project) && keyframes.canEndFrame
     for (const [index, scene] of project.scenes.entries()) {
       if (isFrameBusy(scene.id, "start")) continue
       if (!scene.image) {
@@ -435,7 +441,7 @@ export function VideoStudioPanel(props: Props) {
   /** 全部の絵を描き直す（登場人物の見た目を直したあとなど。Seed は作品で決まったまま＋ずらす） */
   const redrawAll = () => {
     if (!project) return
-    const perScene = usesEndFrame(project) ? 2 : 1
+    const perScene = usesEndFrame(project) && keyframes.canEndFrame ? 2 : 1
     const count =
       project.scenes.filter((scene) => !isFrameBusy(scene.id, "start")).length *
       perScene
@@ -588,7 +594,8 @@ export function VideoStudioPanel(props: Props) {
 
   // ---- 作品 ----
   const locked = isStudioBusy(project)
-  const withEnd = usesEndFrame(project)
+  // 最後の絵は画像からの生成（サブスク会員）を使えるときだけ。使えなければ最初の絵だけから動かす
+  const withEnd = usesEndFrame(project) && keyframes.canEndFrame
   const drawingCount = project.scenes.reduce(
     (sum, scene) =>
       sum +
