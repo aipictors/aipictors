@@ -42,6 +42,9 @@ import {
 import { toVideoPostPath } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
   isStudioBusy,
+  midIdOf,
+  STUDIO_MAX_MIDS,
+  type StudioFrameKind,
   usesEndFrame,
   type StudioProject,
   type StudioProjectSummary,
@@ -235,7 +238,8 @@ export function VideoStudioPanel(props: Props) {
         body: {
           id: project.nanoid,
           sceneId,
-          kind,
+          kind: kind.startsWith("mid:") ? "mid" : kind,
+          midId: midIdOf(kind),
           imageUrl: image.url,
           imageNanoid: image.nanoid,
         },
@@ -265,7 +269,7 @@ export function VideoStudioPanel(props: Props) {
   const keyframesRef = useRef(keyframes)
   keyframesRef.current = keyframes
   /** その絵を作っている（順番待ち・生成中） */
-  const isFrameBusy = (sceneId: string, kind: "start" | "end") => {
+  const isFrameBusy = (sceneId: string, kind: StudioFrameKind) => {
     const key = frameKeyOf(sceneId, kind)
     return (
       keyframes.pending[key] !== undefined || keyframes.queued[key] === true
@@ -316,6 +320,12 @@ export function VideoStudioPanel(props: Props) {
         speaker: scene.speaker,
         motion: scene.motion,
         line: scene.line,
+        motionMode: scene.motionMode,
+        midFrames: scene.midFrames.map((mid) => ({
+          id: mid.id,
+          t: mid.t,
+          tags: mid.tags,
+        })),
       })),
     })
 
@@ -342,25 +352,74 @@ export function VideoStudioPanel(props: Props) {
         line: "",
         image: null,
         endImage: null,
+        midFrames: [],
         video: null,
         needsVideo: false,
       },
     ])
   }
 
+  /** 中割りを 1 枚足す（いちばん空いている時刻に）。堅実のままなら ぬるぬる にする（堅実は中割りを使わない） */
+  const addMid = async (scene: StudioScene) => {
+    if (scene.midFrames.length >= STUDIO_MAX_MIDS) return
+    const points = [0, ...scene.midFrames.map((mid) => mid.t), 1]
+    let best = { gap: 0, t: 0.5 }
+    for (let i = 1; i < points.length; i++) {
+      const gap = points[i] - points[i - 1]
+      if (gap > best.gap) best = { gap, t: (points[i] + points[i - 1]) / 2 }
+    }
+    await saveScene(scene.id, {
+      motionMode: scene.motionMode === "steady" ? "smooth" : scene.motionMode,
+      midFrames: [
+        ...scene.midFrames,
+        {
+          id: "",
+          t: Math.round(best.t * 100) / 100,
+          tags: "",
+          prompt: "",
+          image: null,
+        },
+      ],
+    })
+  }
+
+  /** 生成履歴から選んだ絵をコマに付ける */
+  const pickFrame = async (
+    scene: StudioScene,
+    kind: StudioFrameKind,
+    image: { url: string; nanoid: string | null },
+  ) => {
+    if (!project) return
+    await run(`pick:${scene.id}`, "image", {
+      sceneId: scene.id,
+      kind: kind === "start" ? "start" : kind === "end" ? "end" : "mid",
+      midId: midIdOf(kind),
+      source: "pick",
+      imageUrl: image.url,
+      imageNanoid: image.nanoid,
+    })
+  }
+
   /** 最初の絵（高品質は、できたら最後の絵も続けて描く）か、最後の絵だけを描く */
   const draw = (
     scene: StudioScene,
     redraw: boolean,
-    kind: "start" | "end" = "start",
+    kind: StudioFrameKind = "start",
   ) => {
     if (!project) return
     const index = project.scenes.findIndex((s) => s.id === scene.id)
+    const offset =
+      kind === "end"
+        ? 1
+        : kind === "start"
+          ? 0
+          : 2 + scene.midFrames.findIndex((mid) => `mid:${mid.id}` === kind)
     const seed = redraw
       ? randomStudioSeed()
-      : studioSceneSeed(project.seed, index) + (kind === "end" ? 1 : 0)
-    if (kind === "end") {
-      if (scene.image) keyframes.generate(scene, seed, "end", scene.image.url)
+      : studioSceneSeed(project.seed, index) + offset
+    if (kind !== "start") {
+      // 最後の絵・中割りは最初の絵から描き直す
+      if (scene.image) keyframes.generate(scene, seed, kind, scene.image.url)
       return
     }
     keyframes.generate(scene, seed)
@@ -929,7 +988,9 @@ export function VideoStudioPanel(props: Props) {
             aspectRatio={toAspectRatio(project.settings.aspect)}
             isDrawing={isFrameBusy(scene.id, "start")}
             isDrawingEnd={isFrameBusy(scene.id, "end")}
+            isFrameBusy={(kind) => isFrameBusy(scene.id, kind)}
             usesEndFrame={withEnd}
+            usesModes={project.settings.engine === "h3" && withEnd}
             drawError={
               keyframes.errors[scene.id] ??
               keyframes.errors[frameKeyOf(scene.id, "end")] ??
@@ -943,6 +1004,9 @@ export function VideoStudioPanel(props: Props) {
             onSave={(patch) => saveScene(scene.id, patch)}
             onDraw={(redraw) => draw(scene, redraw)}
             onDrawEnd={(redraw) => draw(scene, redraw, "end")}
+            onDrawFrame={(kind, redraw) => draw(scene, redraw, kind)}
+            onPickFrame={(kind, image) => void pickFrame(scene, kind, image)}
+            onAddMid={() => void addMid(scene)}
             onRewrite={async (instruction) => {
               await run(`rewrite:${scene.id}`, "rewrite", {
                 sceneId: scene.id,

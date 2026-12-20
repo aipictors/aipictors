@@ -75,6 +75,8 @@ const studioSettings = (genre: StudioGenre, model: ImageModel) =>
 
 /** 最後の絵を最初の絵から描き直すときの変化の強さ（人物・背景・構図を残してポーズと表情を変える。0.6 だと構図まで変わることがあった） */
 export const STUDIO_END_FRAME_DENOISE = 0.5
+/** 中割りの描き直しの強さ（最初の絵と最後の絵の間の姿。最後の絵より弱く） */
+export const STUDIO_MID_FRAME_DENOISE = 0.4
 
 /** シーンの絵の生成の入力（CreateImageGenerationTaskInput） */
 export const toStudioKeyframeInput = (props: {
@@ -86,6 +88,8 @@ export const toStudioKeyframeInput = (props: {
   seed: number
   /** 最後の絵: 最初の絵から描き直す（img2img）。無ければ文章から */
   sourceImageUrl?: string | null
+  /** 描き直しの強さ（無ければ最後の絵と同じ） */
+  denoise?: number
 }) => {
   const settings = studioSettings(props.genre, props.model)
   const isImageToImage = Boolean(props.sourceImageUrl)
@@ -108,7 +112,11 @@ export const toStudioKeyframeInput = (props: {
       : ("TEXT_TO_IMAGE" as const),
     t2tImageUrl: props.sourceImageUrl ?? "",
     ...(isImageToImage
-      ? { t2tDenoisingStrengthSize: String(STUDIO_END_FRAME_DENOISE) }
+      ? {
+          t2tDenoisingStrengthSize: String(
+            props.denoise ?? STUDIO_END_FRAME_DENOISE,
+          ),
+        }
       : {}),
     controlNetImageUrl: null,
     ...STUDIO_KEYFRAME_SIZES[props.aspect],

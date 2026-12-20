@@ -43,6 +43,21 @@ export type StudioCharacter = {
   voice?: StudioVoice
 }
 
+export type StudioMotionMode = "steady" | "smooth" | "anime"
+
+/** 中割り。t = シーンの中の時刻（0.1〜0.9） */
+export type StudioMidFrame = {
+  id: string
+  t: number
+  tags: string
+  /** 登場人物の見た目のタグ + この瞬間のタグ */
+  prompt: string
+  image: { url: string; nanoid: string | null; picked?: boolean } | null
+}
+
+/** 1 シーンの中割りの上限（サーバーと同じ） */
+export const STUDIO_MAX_MIDS = 3
+
 export type StudioScene = {
   id: string
   summary: string
@@ -54,6 +69,10 @@ export type StudioScene = {
   endImageTags: string
   endImagePrompt: string
   endImage: { url: string; nanoid: string | null } | null
+  /** 動きのモード（Studio（H3）のとき）: 堅実 / ぬるぬる / 作画風 */
+  motionMode: StudioMotionMode
+  /** 中割り（最初と最後の間に固定する絵、時刻の順） */
+  midFrames: StudioMidFrame[]
   /** セリフを話す登場人物の id */
   speaker: string
   motion: string
@@ -156,7 +175,11 @@ export const studioRequest = async <T>(
   }
 }
 
-export type StudioFrameKind = "start" | "end"
+/** 絵の種類: 最初・最後・中割り（mid:<中割りの id>） */
+export type StudioFrameKind = "start" | "end" | `mid:${string}`
+
+export const midIdOf = (kind: StudioFrameKind) =>
+  kind.startsWith("mid:") ? kind.slice(4) : null
 
 /** 高品質は最初と最後の絵を使う */
 export const usesEndFrame = (project: { settings: StudioSettings }) =>

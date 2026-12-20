@@ -1,7 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import {
   ChevronDownIcon,
+  FolderOpenIcon,
   ImageIcon,
+  PlusIcon,
+  XIcon,
   Loader2Icon,
   RefreshCwIcon,
   SparklesIcon,
@@ -13,16 +16,27 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
+import { StudioImagePickerDialog } from "~/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog"
 import type { KeyframeError } from "~/routes/($lang).video-generation._index/hooks/use-studio-keyframes"
-import type {
-  StudioCharacter,
-  StudioScene,
+import {
+  STUDIO_MAX_MIDS,
+  type StudioCharacter,
+  type StudioFrameKind,
+  type StudioMotionMode,
+  type StudioScene,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 
 export type StudioScenePatch = Partial<
   Pick<
     StudioScene,
-    "summary" | "motion" | "line" | "imageTags" | "endImageTags" | "cast"
+    | "summary"
+    | "motion"
+    | "line"
+    | "imageTags"
+    | "endImageTags"
+    | "cast"
+    | "motionMode"
+    | "midFrames"
   >
 >
 
@@ -34,8 +48,12 @@ type Props = {
   isDrawing: boolean
   /** 最後の絵を作っている */
   isDrawingEnd: boolean
+  /** そのコマを作っている（順番待ち・生成中） */
+  isFrameBusy: (kind: StudioFrameKind) => boolean
   /** 高品質（最初と最後の絵を使う） */
   usesEndFrame: boolean
+  /** 動きのモード・中割りを使える（Studio（H3）で最後の絵を使うとき） */
+  usesModes: boolean
   drawError: KeyframeError | null
   /** 作品全体が動画を作っている・結合している（直せるが、絵や動画は頼めない） */
   isLocked: boolean
@@ -46,6 +64,12 @@ type Props = {
   onSave: (patch: StudioScenePatch) => Promise<void>
   onDraw: (redraw: boolean) => void
   onDrawEnd: (redraw: boolean) => void
+  onDrawFrame: (kind: StudioFrameKind, redraw: boolean) => void
+  onPickFrame: (
+    kind: StudioFrameKind,
+    image: { url: string; nanoid: string | null },
+  ) => void
+  onAddMid: () => void
   onRewrite: (instruction: string) => Promise<void>
   onRerender: () => void
   onRemove: () => void
@@ -69,6 +93,8 @@ export function StudioSceneCard(props: Props) {
   const [instruction, setInstruction] = useState("")
   const [isRewriteOpen, setIsRewriteOpen] = useState(false)
   const [isRewriting, setIsRewriting] = useState(false)
+  /** 生成履歴から選ぶコマ（開いていなければ null） */
+  const [pickKind, setPickKind] = useState<StudioFrameKind | null>(null)
 
   // AI の書き直しなどでサーバーの内容が変わったら入れ直す
   useEffect(() => {
@@ -119,6 +145,43 @@ export function StudioSceneCard(props: Props) {
             ? t`絵を作れませんでした`
             : null
 
+  const modes: { value: StudioMotionMode; label: string; hint: string }[] = [
+    {
+      value: "steady",
+      label: t`堅実`,
+      hint: t`最初と最後だけ固定。崩れにくい`,
+    },
+    {
+      value: "smooth",
+      label: t`ぬるぬる`,
+      hint: t`中割りも固定してなめらかに（ダンス向け）`,
+    },
+    {
+      value: "anime",
+      label: t`作画風`,
+      hint: t`原画で止めて間は2コマ打ち（手描き風）`,
+    },
+  ]
+  // 堅実では中割りを使わない（薄く表示）
+  const midsUnused = !props.usesModes || scene.motionMode === "steady"
+  const frames: {
+    kind: StudioFrameKind
+    label: string
+    imageUrl: string | null
+    midId?: string
+    isUnused?: boolean
+  }[] = [
+    { kind: "start", label: t`最初`, imageUrl: scene.image?.url ?? null },
+    ...scene.midFrames.map((mid, i) => ({
+      kind: `mid:${mid.id}` as StudioFrameKind,
+      label: t`中割り${i + 1}`,
+      imageUrl: mid.image?.url ?? null,
+      midId: mid.id,
+      isUnused: midsUnused,
+    })),
+    { kind: "end", label: t`最後`, imageUrl: scene.endImage?.url ?? null },
+  ]
+
   return (
     <div
       className="flex flex-col overflow-hidden rounded-2xl border bg-card"
@@ -168,43 +231,94 @@ export function StudioSceneCard(props: Props) {
       </div>
 
       {props.usesEndFrame && (
-        <div className="flex items-center gap-2 border-b bg-muted/40 px-3 py-2 text-xs">
-          <span className="text-muted-foreground">{t`最後の絵`}</span>
+        <div className="flex flex-col gap-2 border-b bg-muted/40 px-3 py-2 text-xs">
+          {props.usesModes && (
+            <div
+              className="flex flex-wrap items-center gap-1"
+              data-testid="studio-motion-mode"
+            >
+              {modes.map((mode) => (
+                <button
+                  key={mode.value}
+                  type="button"
+                  title={mode.hint}
+                  aria-pressed={scene.motionMode === mode.value}
+                  disabled={props.isLocked || props.isBusy}
+                  onClick={() => save({ motionMode: mode.value })}
+                  className={cn(
+                    "rounded-full border px-2.5 py-0.5",
+                    scene.motionMode === mode.value
+                      ? "border-transparent bg-violet-600 font-semibold text-white"
+                      : "bg-background text-muted-foreground",
+                  )}
+                >
+                  {mode.label}
+                </button>
+              ))}
+              <span className="ml-1 text-[11px] text-muted-foreground">
+                {modes.find((mode) => mode.value === scene.motionMode)?.hint}
+              </span>
+            </div>
+          )}
+          {/* コマ: 最初・中割り（時刻の順）・最後。それぞれ描くか生成履歴から選ぶ */}
           <div
-            className="relative h-12 overflow-hidden rounded bg-muted"
-            style={{ aspectRatio: props.aspectRatio }}
+            className="flex items-stretch gap-1.5 overflow-x-auto pb-1"
+            data-testid="studio-frames"
           >
-            {scene.endImage ? (
-              <img
-                src={scene.endImage.url}
-                alt=""
-                className="size-full object-cover"
-                loading="lazy"
+            {frames.map((frame) => (
+              <FrameTile
+                key={frame.kind}
+                label={frame.label}
+                imageUrl={frame.imageUrl}
+                aspectRatio={props.aspectRatio}
+                isBusy={props.isFrameBusy(frame.kind)}
+                isDimmed={frame.isUnused}
+                canDraw={
+                  frame.kind === "start" ||
+                  (scene.image !== null && !props.isFrameBusy("start"))
+                }
+                isDisabled={props.isLocked || props.isBusy}
+                onDraw={() =>
+                  props.onDrawFrame(frame.kind, frame.imageUrl !== null)
+                }
+                onPick={() => setPickKind(frame.kind)}
+                onRemove={
+                  frame.midId
+                    ? () =>
+                        save({
+                          midFrames: scene.midFrames.filter(
+                            (m) => m.id !== frame.midId,
+                          ),
+                        })
+                    : undefined
+                }
               />
-            ) : null}
-            {props.isDrawingEnd && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/45">
-                <Loader2Icon className="size-4 animate-spin text-white" />
-              </div>
+            ))}
+            {props.usesModes && scene.midFrames.length < STUDIO_MAX_MIDS && (
+              <button
+                type="button"
+                onClick={props.onAddMid}
+                disabled={props.isLocked || props.isBusy || !scene.image}
+                className="flex w-14 shrink-0 flex-col items-center justify-center gap-0.5 rounded-lg border-2 border-dashed text-[10px] text-muted-foreground hover:border-violet-400 hover:text-violet-600 disabled:opacity-50"
+                data-testid="studio-add-mid"
+              >
+                <PlusIcon className="size-4" />
+                {t`中割り`}
+              </button>
             )}
           </div>
-          <Button
-            size="sm"
-            variant="ghost"
-            className="ml-auto h-7 px-2 text-xs"
-            disabled={
-              !scene.image ||
-              props.isDrawing ||
-              props.isDrawingEnd ||
-              props.isLocked ||
-              props.isBusy
-            }
-            onClick={() => props.onDrawEnd(scene.endImage !== null)}
-          >
-            {scene.endImage ? t`最後の絵を描き直す` : t`最後の絵を作る`}
-          </Button>
         </div>
       )}
+      <StudioImagePickerDialog
+        isOpen={pickKind !== null}
+        onOpenChange={(open) => {
+          if (!open) setPickKind(null)
+        }}
+        title={t`「${frames.find((f) => f.kind === pickKind)?.label ?? ""}」に使う画像を選ぶ`}
+        onPick={(image) => {
+          if (pickKind) props.onPickFrame(pickKind, image)
+        }}
+      />
 
       <div className="flex flex-col gap-2 p-3">
         <Textarea
@@ -271,6 +385,21 @@ export function StudioSceneCard(props: Props) {
                 className="min-h-0 resize-none font-mono text-xs"
               />
             )}
+            {props.usesModes &&
+              scene.midFrames.map((mid, i) => (
+                <MidTagsInput
+                  key={mid.id}
+                  label={t`中割り${i + 1}の指示（英語のタグ）・${Math.round(mid.t * scene.durationSec * 10) / 10}秒`}
+                  value={mid.tags}
+                  onSave={(tags) =>
+                    save({
+                      midFrames: scene.midFrames.map((m) =>
+                        m.id === mid.id ? { ...m, tags } : m,
+                      ),
+                    })
+                  }
+                />
+              ))}
             {props.characters.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {props.characters.map((character) => {
@@ -390,5 +519,111 @@ export function StudioSceneCard(props: Props) {
         </div>
       </div>
     </div>
+  )
+}
+
+/** コマ 1 枚（サムネ・描く・生成履歴から選ぶ・中割りは消す） */
+function FrameTile(props: {
+  label: string
+  imageUrl: string | null
+  aspectRatio: string
+  isBusy: boolean
+  isDimmed?: boolean
+  canDraw: boolean
+  isDisabled: boolean
+  onDraw: () => void
+  onPick: () => void
+  onRemove?: () => void
+}) {
+  const { t } = useLingui()
+  return (
+    <div
+      className={cn(
+        "flex w-24 shrink-0 flex-col gap-1",
+        props.isDimmed && "opacity-50",
+      )}
+    >
+      <div
+        className="relative overflow-hidden rounded-lg bg-muted"
+        style={{ aspectRatio: props.aspectRatio }}
+      >
+        {props.imageUrl ? (
+          <img
+            src={props.imageUrl}
+            alt=""
+            className="size-full object-cover"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex size-full items-center justify-center text-muted-foreground">
+            <ImageIcon className="size-4 opacity-40" />
+          </div>
+        )}
+        {props.isBusy && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/45">
+            <Loader2Icon className="size-4 animate-spin text-white" />
+          </div>
+        )}
+        <span className="absolute bottom-0.5 left-0.5 rounded bg-black/60 px-1 text-[10px] text-white">
+          {props.label}
+        </span>
+        {props.onRemove && (
+          <button
+            type="button"
+            onClick={props.onRemove}
+            disabled={props.isDisabled}
+            aria-label={t`この中割りを消す`}
+            className="absolute top-0.5 right-0.5 rounded-full bg-black/60 p-0.5 text-white"
+          >
+            <XIcon className="size-3" />
+          </button>
+        )}
+      </div>
+      <div className="flex gap-1">
+        <button
+          type="button"
+          onClick={props.onDraw}
+          disabled={props.isDisabled || props.isBusy || !props.canDraw}
+          className="flex flex-1 items-center justify-center rounded border bg-background py-0.5 text-[10px] disabled:opacity-50"
+          title={props.imageUrl ? t`描き直す` : t`絵を作る`}
+        >
+          {props.imageUrl ? <RefreshCwIcon className="size-3" /> : t`描く`}
+        </button>
+        <button
+          type="button"
+          onClick={props.onPick}
+          disabled={props.isDisabled || props.isBusy}
+          className="flex flex-1 items-center justify-center rounded border bg-background py-0.5 disabled:opacity-50"
+          title={t`生成履歴から選ぶ`}
+          aria-label={t`生成履歴から選ぶ`}
+        >
+          <FolderOpenIcon className="size-3" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/** 中割りの指示（英語のタグ） */
+function MidTagsInput(props: {
+  label: string
+  value: string
+  onSave: (value: string) => void
+}) {
+  const [value, setValue] = useState(props.value)
+  useEffect(() => setValue(props.value), [props.value])
+  return (
+    <Textarea
+      value={value}
+      rows={2}
+      maxLength={600}
+      onChange={(event) => setValue(event.target.value)}
+      onBlur={() => {
+        if (value !== props.value) props.onSave(value)
+      }}
+      placeholder={props.label}
+      aria-label={props.label}
+      className="min-h-0 resize-none font-mono text-xs"
+    />
   )
 }

@@ -2536,6 +2536,12 @@ msgstr "So sánh các gói (có thanh toán năm)"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "Tác giả cho phép bán hình ảnh được tạo"
 
+#. placeholder {0}: i + 1
+#. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り{0}の指示（英語のタグ）・{1}秒"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
 msgstr "Tạo lại ảnh thu nhỏ từ video mới"
@@ -3363,6 +3369,10 @@ msgstr "Có âm thanh"
 msgid "ログインして登録する{targetPlan}"
 msgstr "Đăng ký {targetPlan}"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "堅実"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
 msgstr "Mở menu"
@@ -3771,6 +3781,11 @@ msgstr "Thêm các từ chỉ phong cách hoặc màu sắc như “anime style�
 #: app/utils/leave-survey.ts
 msgid "生成が遅い・待ち時間が長い"
 msgstr "Tạo chậm hoặc thời gian chờ lâu"
+
+#. placeholder {0}: i + 1
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り{0}"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -6296,6 +6311,7 @@ msgstr "Sự lựa chọn phổ biến. Thành phẩm mượt mà"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "描く"
 msgstr "Vẽ"
 
@@ -7421,6 +7437,10 @@ msgstr "Bạn có chắc chắn muốn xóa không?"
 msgid "ここ3日の新しい作品から、フォローやいいねに合わせて選んでいます。いいね・フォロー・お気に入りタグを増やすほど、あなた向けになります"
 msgstr "Được chọn lọc từ các tác phẩm mới trong 3 ngày qua dựa trên lượt theo dõi và thích của bạn. Càng thích, theo dõi hoặc thêm thẻ yêu thích, hệ thống càng đề xuất phù hợp với bạn hơn"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+msgid "まだ生成した画像がありません"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
 msgstr "Nhanh gọn"
@@ -7963,8 +7983,8 @@ msgid "使われたモデルを読み込めませんでした。削除された�
 msgstr "Không thể tải mô hình đã sử dụng. Có khả năng nó đã bị xóa."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵"
-msgstr "Ảnh cuối"
+#~ msgid "最後の絵"
+#~ msgstr "Ảnh cuối"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
@@ -9080,6 +9100,10 @@ msgstr "Đã xác nhận giao dịch mua thành công."
 msgctxt "4th anniversary stats"
 msgid "記録のある全期間（2025年7月〜）"
 msgstr "Toàn bộ thời gian được ghi nhận (từ tháng 7/2025)"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "ぬるぬる"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -11761,6 +11785,7 @@ msgstr "Bạn có thể làm gì với Aipictors+"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "生成履歴から選ぶ"
 msgstr "Chọn từ lịch sử tạo"
 
@@ -14877,6 +14902,10 @@ msgstr "Mỗi đơn đặt hàng được thanh toán bằng xu miễn phí ho�
 msgid "最高いいね数"
 msgstr "Lượt thích cao nhất"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "作画風"
+msgstr ""
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
 msgstr "Đã áp dụng các đề xuất"
@@ -15459,6 +15488,7 @@ msgstr "Mô hình được sử dụng trong cấu hình hiện không thể dù
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "もっと見る"
 msgstr "Xem thêm"
 
@@ -17135,6 +17165,11 @@ msgstr "Thêm {total}"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
 msgstr "Về gói trả phí"
+
+#. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "「{0}」に使う画像を選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18897,6 +18932,10 @@ msgstr "Không thể hủy gói."
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "黒線"
 msgstr "Vạch đen"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -22337,6 +22376,10 @@ msgstr "Nam giới trưởng thành"
 msgctxt "gacha-prize"
 msgid "えんぴつで描いた手描きの輪と、小さなえんぴつ"
 msgstr "Vòng vẽ tay bằng bút chì và chiếc bút chì nhỏ"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+msgid "今までに生成した画像から選びます（コインはかかりません）"
+msgstr ""
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27561,6 +27604,10 @@ msgstr "Đây là phản hồi bị ẩn (hoặc chứa nội dung nhạy cảm)
 msgid "{0}「{1}」が出た✨"
 msgstr "Đã nhận {0} “{1}”✨"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最初"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
 msgid "フリーコイン"
@@ -32695,6 +32742,10 @@ msgstr "Lỗi không xác định."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "Tôi có thể tạm dừng vào tháng không sử dụng không?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割りも固定してなめらかに（ダンス向け）"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38305,6 +38356,10 @@ msgctxt "gacha-prize"
 msgid "絵の具で描いた輪と筆、手をふるぴくたーちゃん"
 msgstr "Vòng tròn vẽ bằng màu nước và cọ, Pictor-chan đang vẫy tay"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "この中割りを消す"
+msgstr ""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
 msgid "R18作品を見られるようにする（18歳以上）"
@@ -38399,6 +38454,10 @@ msgstr "Trang của Pictor-chan"
 msgctxt "meta"
 msgid "{category}のポーズ{count}種類の一覧（{page}ページ目）。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
 msgstr "Danh sách {count} dáng {category} (trang {page}). Bạn có thể áp dụng dáng yêu thích cho nhân vật trong Studio 3D để dùng làm bố cục cho tranh AI. Kèm theo các thẻ bạn có thể thêm vào prompt."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "原画で止めて間は2コマ打ち（手描き風）"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -38945,8 +39004,8 @@ msgid "水着・下着・露出の多い衣装など、軽い性的表現"
 msgstr "Các miêu tả tình dục nhẹ nhàng như đồ bơi, đồ lót hoặc trang phục hở hang"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵を描き直す"
-msgstr "Vẽ lại ảnh cuối"
+#~ msgid "最後の絵を描き直す"
+#~ msgstr "Vẽ lại ảnh cuối"
 
 #: app/components/home-footer.tsx
 msgid "タグをさがす"
@@ -44695,8 +44754,8 @@ msgid "Enter で送信・Shift+Enter で改行。パスワードやカード番�
 msgstr "Nhấn Enter để gửi, Shift+Enter để xuống dòng. Vui lòng không viết mật khẩu hoặc số thẻ."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵を作る"
-msgstr "Tạo ảnh cuối"
+#~ msgid "最後の絵を作る"
+#~ msgstr "Tạo ảnh cuối"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "フリーコインをもらおう。"
@@ -46591,6 +46650,10 @@ msgstr "Hiển thị trên trang người bán của bạn. Phiên bản tiếng
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "画像から動画を作れます。できた動画は作品として投稿できます。"
 msgstr "Bạn có thể tạo video từ hình ảnh. Video tạo ra có thể được đăng làm tác phẩm."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50093,6 +50156,10 @@ msgstr "{0} lượt xem"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "Viết nội dung ở đây. Có thể dùng dấu cách toàn phần để thụt đầu dòng"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最初と最後だけ固定。崩れにくい"
+msgstr ""
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

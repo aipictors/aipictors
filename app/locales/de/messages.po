@@ -2536,6 +2536,12 @@ msgstr "Tarife vergleichen (auch jährlich)"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "Der Autor erlaubt den Verkauf von generierten Bildern."
 
+#. placeholder {0}: i + 1
+#. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り{0}の指示（英語のタグ）・{1}秒"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
 msgstr "Vorschaubild aus dem neuen Video neu erstellen"
@@ -3363,6 +3369,10 @@ msgstr "Mit Ton"
 msgid "ログインして登録する{targetPlan}"
 msgstr "{targetPlan} holen"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "堅実"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
 msgstr "Menü öffnen"
@@ -3771,6 +3781,11 @@ msgstr "Begriffe wie „anime style“ oder „pastel colors“ bringen dich nä
 #: app/utils/leave-survey.ts
 msgid "生成が遅い・待ち時間が長い"
 msgstr "Generierung ist langsam oder die Wartezeit ist lang"
+
+#. placeholder {0}: i + 1
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り{0}"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -6296,6 +6311,7 @@ msgstr "Der Standard. Glattes Finish"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "描く"
 msgstr "Zeichnen"
 
@@ -7420,6 +7436,10 @@ msgstr "Möchtest du dies wirklich löschen?"
 msgid "ここ3日の新しい作品から、フォローやいいねに合わせて選んでいます。いいね・フォロー・お気に入りタグを増やすほど、あなた向けになります"
 msgstr "Aus den neuen Werken der letzten 3 Tage, basierend auf deinen Followern und Likes ausgewählt. Je mehr du likest, folgst und Tags favorisierst, desto personalisierter wird es."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+msgid "まだ生成した画像がありません"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
 msgstr "Schnell"
@@ -7962,8 +7982,8 @@ msgid "使われたモデルを読み込めませんでした。削除された�
 msgstr "Das verwendete Modell konnte nicht geladen werden. Möglicherweise wurde es gelöscht."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵"
-msgstr "Letztes Bild"
+#~ msgid "最後の絵"
+#~ msgstr "Letztes Bild"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
@@ -9079,6 +9099,10 @@ msgstr "Kauf abgeschlossen."
 msgctxt "4th anniversary stats"
 msgid "記録のある全期間（2025年7月〜）"
 msgstr "Gesamter Zeitraum (seit Juli 2025)"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "ぬるぬる"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -11760,6 +11784,7 @@ msgstr "Das bietet Aipictors+"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "生成履歴から選ぶ"
 msgstr "Aus generierten Bildern wählen"
 
@@ -14876,6 +14901,10 @@ msgstr "Ein Auftrag wird entweder mit Gratis-Münzen oder Premium-Münzen bezahl
 msgid "最高いいね数"
 msgstr "Höchste Like-Anzahl"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "作画風"
+msgstr ""
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
 msgstr "Textvorschläge übernommen"
@@ -15458,6 +15487,7 @@ msgstr "Das für die Konfiguration verwendete Modell kann aktuell nicht für die
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "もっと見る"
 msgstr "Mehr anzeigen"
 
@@ -17134,6 +17164,11 @@ msgstr "{total} hinzufügen"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
 msgstr "Kostenpflichtige Tarife"
+
+#. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "「{0}」に使う画像を選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18895,6 +18930,10 @@ msgstr "Dein Tarif konnte nicht gekündigt werden."
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "黒線"
 msgstr "Schwarz"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -22335,6 +22374,10 @@ msgstr "Erwachsener Mann"
 msgctxt "gacha-prize"
 msgid "えんぴつで描いた手描きの輪と、小さなえんぴつ"
 msgstr "Handgezeichneter Bleistiftring mit einem kleinen Bleistift"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+msgid "今までに生成した画像から選びます（コインはかかりません）"
+msgstr ""
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27560,6 +27603,10 @@ msgstr "Dies ist eine sensible Antwort"
 msgid "{0}「{1}」が出た✨"
 msgstr "{0} „{1}“ erhalten✨"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最初"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
 msgid "フリーコイン"
@@ -32694,6 +32741,10 @@ msgstr "Unbekannter Fehler."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "Kann ich einen Monat pausieren?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割りも固定してなめらかに（ダンス向け）"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38304,6 +38355,10 @@ msgctxt "gacha-prize"
 msgid "絵の具で描いた輪と筆、手をふるぴくたーちゃん"
 msgstr "Mit Farbe gemalter Ring und Pinsel, winkende Pictor-chan"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "この中割りを消す"
+msgstr ""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
 msgid "R18作品を見られるようにする（18歳以上）"
@@ -38398,6 +38453,10 @@ msgstr "Seite von Pictor-chan"
 msgctxt "meta"
 msgid "{category}のポーズ{count}種類の一覧（{page}ページ目）。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
 msgstr "Eine Liste von {count} {category}-Posen (Seite {page}). Wende jede Pose auf eine Figur im 3D-Studio an und nutze sie für deine KI-Illustrationskomposition. Inklusive Tags, die du deinem Prompt hinzufügen kannst."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "原画で止めて間は2コマ打ち（手描き風）"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -38944,8 +39003,8 @@ msgid "水着・下着・露出の多い衣装など、軽い性的表現"
 msgstr "Leichte sexuelle Darstellungen wie Badebekleidung, Unterwäsche oder freizügige Kleidung."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵を描き直す"
-msgstr "Letztes Bild neu zeichnen"
+#~ msgid "最後の絵を描き直す"
+#~ msgstr "Letztes Bild neu zeichnen"
 
 #: app/components/home-footer.tsx
 msgid "タグをさがす"
@@ -44694,8 +44753,8 @@ msgid "Enter で送信・Shift+Enter で改行。パスワードやカード番�
 msgstr "Enter zum Senden, Shift+Enter für Zeilenumbruch. Keine Passwörter oder Kartennummern schreiben."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵を作る"
-msgstr "Letztes Bild erstellen"
+#~ msgid "最後の絵を作る"
+#~ msgstr "Letztes Bild erstellen"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "フリーコインをもらおう。"
@@ -46590,6 +46649,10 @@ msgstr "Erscheint auf deiner Verkäuferseite. Die englische Version wird Nutzern
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "画像から動画を作れます。できた動画は作品として投稿できます。"
 msgstr "Erstelle Videos aus Bildern. Die entstandenen Videos können als Werk veröffentlicht werden."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50092,6 +50155,10 @@ msgstr "{0} Aufrufe"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "Schreibe hier deinen Text."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最初と最後だけ固定。崩れにくい"
+msgstr ""
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

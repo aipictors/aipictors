@@ -2536,6 +2536,12 @@ msgstr "플랜 비교(연간 결제 있음)"
 msgid "生成した画像の販売は、作者が認めています"
 msgstr "생성한 이미지의 판매를 제작자가 허용하고 있습니다"
 
+#. placeholder {0}: i + 1
+#. placeholder {1}: Math.round(mid.t * scene.durationSec * 10) / 10
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り{0}の指示（英語のタグ）・{1}秒"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader.tsx
 msgid "サムネイルを新しい動画から作り直す"
 msgstr "새 동영상으로 썸네일 다시 만들기"
@@ -3363,6 +3369,10 @@ msgstr "소리 포함"
 msgid "ログインして登録する{targetPlan}"
 msgstr "로그인하고 가입하기{targetPlan}"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "堅実"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "メニューを開く"
 msgstr "메뉴 펼치기"
@@ -3771,6 +3781,11 @@ msgstr "“anime style”, “pastel colors”처럼 그림체나 색을 나타�
 #: app/utils/leave-survey.ts
 msgid "生成が遅い・待ち時間が長い"
 msgstr "생성이 느리다·대기 시간이 길다"
+
+#. placeholder {0}: i + 1
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り{0}"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "はしる"
@@ -6296,6 +6311,7 @@ msgstr "기본 선택. 매끄러운 마무리"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "描く"
 msgstr "그리기"
 
@@ -7420,6 +7436,10 @@ msgstr "정말 삭제할까요?"
 msgid "ここ3日の新しい作品から、フォローやいいねに合わせて選んでいます。いいね・フォロー・お気に入りタグを増やすほど、あなた向けになります"
 msgstr "최근 3일간의 새 작품 중에서 팔로우와 좋아요를 바탕으로 골랐어요. 좋아요·팔로우·즐겨찾는 태그를 늘릴수록 더 나에게 맞춰져요"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+msgid "まだ生成した画像がありません"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "お手軽"
 msgstr "간편"
@@ -7962,8 +7982,8 @@ msgid "使われたモデルを読み込めませんでした。削除された�
 msgstr "사용된 모델을 불러올 수 없었습니다. 삭제되었을 가능성이 있습니다."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵"
-msgstr "마지막 그림"
+#~ msgid "最後の絵"
+#~ msgstr "마지막 그림"
 
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Show the All ages / R18 switch in the header"
@@ -9079,6 +9099,10 @@ msgstr "구매 완료를 확인했어요."
 msgctxt "4th anniversary stats"
 msgid "記録のある全期間（2025年7月〜）"
 msgstr "기록이 있는 전체 기간(2025년 7월~)"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "ぬるぬる"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "通報の理由を書いてください（権利の侵害・規約違反など）"
@@ -11760,6 +11784,7 @@ msgstr "Aipictors+에서 가능한 것"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 #: app/routes/($lang)._main.new.image/components/post-text-form-uploader.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/edit-image-form-uploader.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "生成履歴から選ぶ"
 msgstr "생성 기록에서 선택"
 
@@ -14876,6 +14901,10 @@ msgstr "하나의 의뢰는 무료 코인이나 프리미엄 코인 중 한 가�
 msgid "最高いいね数"
 msgstr "최고 좋아요 수"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "作画風"
+msgstr ""
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "文面候補を反映しました"
 msgstr "문구 후보를 적용했어요"
@@ -15458,6 +15487,7 @@ msgstr "구성에서 사용된 모델은 현재 생성에 사용할 수 없습�
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
 msgid "もっと見る"
 msgstr "더 보기"
 
@@ -17134,6 +17164,11 @@ msgstr "{total}개 입력"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "有料プランについて"
 msgstr "유료 플랜"
+
+#. placeholder {0}: frames.find((f) => f.kind === pickKind)?.label ?? ""
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "「{0}」に使う画像を選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 #: app/routes/($lang).dashboard/route.tsx
@@ -18895,6 +18930,10 @@ msgstr "플랜을 해지하지 못했어요."
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "黒線"
 msgstr "검은색"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最後"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -22335,6 +22374,10 @@ msgstr "성인 남성"
 msgctxt "gacha-prize"
 msgid "えんぴつで描いた手描きの輪と、小さなえんぴつ"
 msgstr "연필로 그린 손그림 고리와 작은 연필"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+msgid "今までに生成した画像から選びます（コインはかかりません）"
+msgstr ""
 
 #: app/routes/($lang).settings.color/route.tsx
 #: app/utils/image-filter-utils.ts
@@ -27559,6 +27602,10 @@ msgstr "숨김(또는 민감한 콘텐츠) 답글이에요"
 msgid "{0}「{1}」が出た✨"
 msgstr "{0} ‘{1}’이(가) 나왔어요✨"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最初"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgctxt "Free Coins"
 msgid "フリーコイン"
@@ -32693,6 +32740,10 @@ msgstr "알 수 없는 에러예요."
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "使わない月だけ止められますか？"
 msgstr "사용하지 않는 달만 멈출 수 있나요?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割りも固定してなめらかに（ダンス向け）"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "この絵を元に"
@@ -38303,6 +38354,10 @@ msgctxt "gacha-prize"
 msgid "絵の具で描いた輪と筆、手をふるぴくたーちゃん"
 msgstr "물감으로 그린 고리와 붓, 손을 흔드는 Pictor-chan"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "この中割りを消す"
+msgstr ""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
 msgid "R18作品を見られるようにする（18歳以上）"
@@ -38397,6 +38452,10 @@ msgstr "Pictor-chan 페이지"
 msgctxt "meta"
 msgid "{category}のポーズ{count}種類の一覧（{page}ページ目）。気に入ったポーズはそのまま3Dスタジオの人物に当ててAIイラストの構図に使えます。プロンプトに足せるタグ付き。"
 msgstr "{category} 포즈 {count}종류 목록 ({page}페이지). 마음에 드는 포즈는 3D 스튜디오 인물에 적용해 AI 일러스트 구도로 활용할 수 있습니다. 프롬프트에 추가할 수 있는 태그 포함."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "原画で止めて間は2コマ打ち（手描き風）"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/recommended-feed-contents.tsx
 msgid "お気に入りタグの新着"
@@ -38943,8 +39002,8 @@ msgid "水着・下着・露出の多い衣装など、軽い性的表現"
 msgstr "수영복·속옷·노출이 많은 의상 등 가벼운 성적 표현"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵を描き直す"
-msgstr "마지막 그림 다시 그리기"
+#~ msgid "最後の絵を描き直す"
+#~ msgstr "마지막 그림 다시 그리기"
 
 #: app/components/home-footer.tsx
 msgid "タグをさがす"
@@ -44693,8 +44752,8 @@ msgid "Enter で送信・Shift+Enter で改行。パスワードやカード番�
 msgstr "Enter로 전송·Shift+Enter로 줄바꿈. 비밀번호나 카드 번호는 적지 마세요"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
-msgid "最後の絵を作る"
-msgstr "마지막 그림 만들기"
+#~ msgid "最後の絵を作る"
+#~ msgstr "마지막 그림 만들기"
 
 #: app/routes/($lang)._main.invite/components/invite-page.tsx
 msgid "フリーコインをもらおう。"
@@ -46589,6 +46648,10 @@ msgstr "판매자 페이지에 표시됩니다. 영어 버전은 다른 언어�
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "画像から動画を作れます。できた動画は作品として投稿できます。"
 msgstr "이미지로 동영상을 만드실 수 있습니다. 완성된 동영상은 작품으로 게시하실 수 있습니다."
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "中割り"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-list.tsx
 msgid "タイトル、説明、プロンプトで検索"
@@ -50091,6 +50154,10 @@ msgstr "{0}회 조회"
 #: app/routes/($lang)._main.new.image/components/text-editor.tsx
 msgid "ここに本文を書きます。字下げは全角スペースで入れられます"
 msgstr "여기에 본문을 써 주세요. 들여쓰기는 전각 공백으로 할 수 있어요"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+msgid "最初と最後だけ固定。崩れにくい"
+msgstr ""
 
 #. placeholder {0}: days / 365
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import {
   findStudioModel,
   toStudioKeyframeInput,
+  STUDIO_MID_FRAME_DENOISE,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-keyframe"
 import type {
   StudioFrameKind,
@@ -56,18 +57,27 @@ type QueueItem = {
   key: string
   imagePrompt: string
   seed: number
-  /** 最後の絵は最初の絵から描き直す */
+  /** 最後の絵・中割りは最初の絵から描き直す */
   sourceImageUrl: string | null
+  /** 描き直しの強さ（中割りは最後の絵より弱くして、最初の絵との間の姿にする） */
+  denoise?: number
 }
 
 /** 絵の順番待ち・待ちの key（最初の絵 = シーンの id、最後の絵 = id:end） */
 export const frameKeyOf = (sceneId: string, kind: StudioFrameKind) =>
-  kind === "end" ? `${sceneId}:end` : sceneId
+  kind === "start" ? sceneId : `${sceneId}:${kind}`
 
-const parseFrameKey = (key: string) =>
-  key.endsWith(":end")
-    ? { sceneId: key.slice(0, -4), kind: "end" as const }
-    : { sceneId: key, kind: "start" as const }
+/** key = 「id」「id:end」「id:mid:<中割りの id>」 */
+const parseFrameKey = (
+  key: string,
+): { sceneId: string; kind: StudioFrameKind } => {
+  const at = key.indexOf(":")
+  if (at < 0) return { sceneId: key, kind: "start" }
+  return {
+    sceneId: key.slice(0, at),
+    kind: key.slice(at + 1) as StudioFrameKind,
+  }
+}
 
 const storageKey = (projectId: string) =>
   `aipictors.videoStudio.keyframes.${projectId}`
@@ -224,14 +234,22 @@ export function useStudioKeyframes(props: {
         const { [key]: _, ...rest } = prev
         return rest
       })
+      const mid = kind.startsWith("mid:")
+        ? scene.midFrames.find((m) => `mid:${m.id}` === kind)
+        : null
       setQueue((prev) => [
         ...prev.filter((item) => item.key !== key),
         {
           key,
           imagePrompt:
-            kind === "end" ? scene.endImagePrompt : scene.imagePrompt,
+            kind === "end"
+              ? scene.endImagePrompt
+              : mid
+                ? mid.prompt
+                : scene.imagePrompt,
           seed,
-          sourceImageUrl: kind === "end" ? sourceImageUrl : null,
+          sourceImageUrl: kind === "start" ? null : sourceImageUrl,
+          denoise: mid ? STUDIO_MID_FRAME_DENOISE : undefined,
         },
       ])
       return null
@@ -257,6 +275,7 @@ export function useStudioKeyframes(props: {
               imagePrompt: item.imagePrompt,
               seed: item.seed,
               sourceImageUrl,
+              denoise: item.denoise,
             }) as never,
           },
         })
