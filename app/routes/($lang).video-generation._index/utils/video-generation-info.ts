@@ -40,7 +40,8 @@ export const toVideoGenerationInfo = (
   if (!Number.isInteger(durationSec) || durationSec < 1 || durationSec > 60) {
     return null
   }
-  const prompt = typeof v.prompt === "string" ? v.prompt.slice(0, MAX_PROMPT) : ""
+  const prompt =
+    typeof v.prompt === "string" ? v.prompt.slice(0, MAX_PROMPT) : ""
   const referenceImageUrl =
     typeof v.referenceImageUrl === "string" &&
     isAipictorsImageUrl(v.referenceImageUrl)
@@ -70,7 +71,8 @@ export const decodeVideoGenerationInfo = (value: string | null) => {
 }
 
 const aspectLabel = (aspect: VideoAspect) =>
-  VIDEO_ASPECT_OPTIONS.find((option) => option.value === aspect)?.label ?? aspect
+  VIDEO_ASPECT_OPTIONS.find((option) => option.value === aspect)?.label ??
+  aspect
 
 const QUALITY_LABEL: Record<VideoQuality, string> = {
   NORMAL: "標準",

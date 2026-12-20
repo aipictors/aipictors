@@ -654,7 +654,11 @@ export function VideoStudioPanel(props: Props) {
         <span className="text-muted-foreground text-xs">
           {project.scenes.length}
           {t`シーン`} ・ {project.settings.aspect} ・{" "}
-          {project.settings.quality === "pro" ? t`高画質` : t`標準`}
+          {project.settings.engine === "h3"
+            ? t`Studio（MiniMax H3）`
+            : project.settings.quality === "pro"
+              ? t`従来モデル・高品質`
+              : t`従来モデル・お手軽`}
         </span>
         <Button
           variant="ghost"

@@ -160,10 +160,7 @@ export function VideoGenerationSeoSection() {
     >
       <AppJsonLdScript jsonLd={[webApplication, faqPage, breadcrumb]} />
 
-      <h2
-        id="video-generation-about-heading"
-        className="font-bold text-xl"
-      >
+      <h2 id="video-generation-about-heading" className="font-bold text-xl">
         {t`AI動画生成（画像から・文章から）`}
       </h2>
 

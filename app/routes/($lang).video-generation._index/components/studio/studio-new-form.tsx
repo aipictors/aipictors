@@ -6,6 +6,7 @@ import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import type {
   StudioAspect,
+  StudioEngine,
   StudioGenre,
   StudioQuality,
   StudioTransition,
@@ -13,6 +14,7 @@ import type {
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 
 export type StudioNewInput = {
+  engine: StudioEngine
   theme: string
   characters: string
   totalSec: number
@@ -87,6 +89,10 @@ export function StudioNewForm(props: Props) {
   const [sceneSec, setSceneSec] = useState(5)
   const [aspect, setAspect] = useState<StudioAspect>("16:9")
   const [quality, setQuality] = useState<StudioQuality>("pro")
+  const [engine, setEngine] = useState<StudioEngine>(
+    props.usage.h3Available ? "h3" : "grok",
+  )
+  const isH3 = engine === "h3" && props.usage.h3Available === true
   const [genre, setGenre] = useState<StudioGenre>("illustration")
   const [transition, setTransition] = useState<StudioTransition>("fade")
 
@@ -94,10 +100,14 @@ export function StudioNewForm(props: Props) {
     (sec) => sec / sceneSec <= props.usage.maxScenes,
   )
   const scenes = studioSceneCount(totalSec, sceneSec, props.usage.maxScenes)
-  const videoCoins = scenes * sceneSec * (props.usage.coinsPerSec[quality] ?? 0)
+  // Studio（H3）は最初と最後の絵を固定する作り方で、標準の値段（1 秒 20 コイン）
+  const videoCoins =
+    scenes *
+    sceneSec *
+    (props.usage.coinsPerSec[isH3 ? "normal" : quality] ?? 0)
   const imageCoins = props.imageCoinsFor(genre, aspect)
   // 高品質は 1 シーンに最初と最後の 2 枚
-  const frames = quality === "pro" ? scenes * 2 : scenes
+  const frames = isH3 || quality === "pro" ? scenes * 2 : scenes
   const llmLeft = Math.max(
     0,
     props.usage.llmPerDay - (props.usage.llmUsedToday ?? 0),
@@ -196,8 +206,27 @@ export function StudioNewForm(props: Props) {
         />
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
+      {props.usage.h3Available && (
         <div className="flex flex-col gap-1.5">
+          <span className="font-semibold text-sm">{t`モデル`}</span>
+          <Chips
+            value={engine}
+            items={[
+              { value: "h3", label: t`Studio（標準）` },
+              { value: "grok", label: t`従来モデル` },
+            ]}
+            onChange={setEngine}
+          />
+          <span className="text-muted-foreground text-xs">
+            {isH3
+              ? t`最初と最後の絵の間を自然に動かします。Powered by MiniMax H3`
+              : t`従来モデルは出来上がりが速い代わりに、動きが崩れることがあります`}
+          </span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-2 gap-3">
+        <div className={cn("flex flex-col gap-1.5", isH3 && "hidden")}>
           <span className="font-semibold text-sm">{t`動画の品質`}</span>
           <Chips
             value={quality}
@@ -260,6 +289,7 @@ export function StudioNewForm(props: Props) {
             quality,
             genre,
             transition,
+            engine: isH3 ? "h3" : "grok",
           })
         }
         data-testid="studio-create"

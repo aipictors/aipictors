@@ -205,7 +205,9 @@ export const readStoredVideoHistoryColumns = (
 ): number | null => {
   try {
     const value = Number(
-      window.localStorage.getItem(`${VIDEO_HISTORY_COLUMNS_STORAGE_KEY}.${device}`),
+      window.localStorage.getItem(
+        `${VIDEO_HISTORY_COLUMNS_STORAGE_KEY}.${device}`,
+      ),
     )
     return Number.isInteger(value) && value >= 1 && value <= 9 ? value : null
   } catch {

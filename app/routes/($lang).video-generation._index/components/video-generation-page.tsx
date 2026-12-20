@@ -31,7 +31,10 @@ import {
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
 import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
-import { VideoSettings } from "~/routes/($lang).video-generation._index/components/video-settings"
+import {
+  type VideoEngine,
+  VideoSettings,
+} from "~/routes/($lang).video-generation._index/components/video-settings"
 import {
   VideoTaskCard,
   type VideoTaskView,
@@ -78,6 +81,7 @@ import {
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
 const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
+const ENGINE_STORAGE_KEY = "aipictors.videoGeneration.engine"
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
@@ -120,6 +124,8 @@ export function VideoGenerationPage() {
   const [promptT2V, setPromptT2V] = useState("")
   const [durationSec, setDurationSec] = useState<number>(5)
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
+  // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
+  const [engine, setEngineState] = useState<VideoEngine>("h3")
   const [aspect, setAspect] = useState<VideoAspect>("LANDSCAPE")
   const [wantsFree, setWantsFree] = useState(true)
   const [image, setImage] = useState<PickedImage | null>(null)
@@ -223,6 +229,25 @@ export function VideoGenerationPage() {
       .catch(() => toast(t`画像を読み込めませんでした`))
       .finally(() => setIsImageLoading(false))
   }, [t])
+
+  const setEngine = (next: VideoEngine) => {
+    setEngineState(next)
+    try {
+      window.localStorage.setItem(ENGINE_STORAGE_KEY, next)
+    } catch {
+      // 覚えないだけ
+    }
+  }
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(ENGINE_STORAGE_KEY) === "grok") {
+        setEngineState("grok")
+      }
+    } catch {
+      // 標準のまま
+    }
+  }, [])
 
   const onModeChange = (next: VideoMode) => {
     setMode(next)
@@ -404,6 +429,7 @@ export function VideoGenerationPage() {
             prompt: prompt.trim(),
             startImageUrl,
             useFreeSlot: plan?.notFreeReason === null ? wantsFree : undefined,
+            engine: config?.h3Available ? engine : "grok",
           },
         },
       })
@@ -760,6 +786,15 @@ export function VideoGenerationPage() {
         quality={quality}
         onQualityChange={setQuality}
         maxSecPro={maxSecPro}
+        engine={
+          config?.h3Available
+            ? {
+                value: engine,
+                onChange: setEngine,
+                applies: mode === "I2V" && quality === "NORMAL",
+              }
+            : null
+        }
       />
 
       {plan !== null && config !== null && (

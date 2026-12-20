@@ -24,7 +24,10 @@ describe("video-generation-info", () => {
     )
     expect(
       decodeVideoGenerationInfo(
-        JSON.stringify({ ...i2v, referenceImageUrl: "https://evil.test/a.png" }),
+        JSON.stringify({
+          ...i2v,
+          referenceImageUrl: "https://evil.test/a.png",
+        }),
       )?.referenceImageUrl,
     ).toBeNull()
     expect(
@@ -40,7 +43,13 @@ describe("video-generation-info", () => {
       "Aipictors 動画生成（画像から・5秒・1:1・標準）\n参照画像: https://files.aipictors.com/ref.webp",
     )
     expect(parseVideoGenerationParams(text, i2v.prompt)).toEqual(i2v)
-    const t2v = { ...i2v, mode: "T2V" as const, aspect: "PORTRAIT_2_3" as const, quality: "PRO" as const, referenceImageUrl: null }
+    const t2v = {
+      ...i2v,
+      mode: "T2V" as const,
+      aspect: "PORTRAIT_2_3" as const,
+      quality: "PRO" as const,
+      referenceImageUrl: null,
+    }
     expect(
       parseVideoGenerationParams(formatVideoGenerationParams(t2v), t2v.prompt),
     ).toEqual(t2v)

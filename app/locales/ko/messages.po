@@ -921,6 +921,10 @@ msgstr "링크·연락처"
 msgid "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。"
 msgstr "올해 밸런타인데이는 AI VTuber와 함께 즐겨요! Aipictors에서는 AI 기술을 활용한 VTuber들이 여러분께 ‘달콤한’ 시간을 선사해요."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "従来モデル"
+msgstr "기존 모델"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "すべてが該当する場合は、作品を削除してください"
 msgstr "모두 해당하는 경우, 작품을 삭제해 주세요"
@@ -4635,6 +4639,11 @@ msgstr "PC·스마트폰 사이즈별로 맞춘 세트"
 msgid "かっこいい"
 msgstr "멋짐"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio（標準）"
+msgstr "Studio (표준)"
+
 #: app/components/genre-works/genre-works-page.tsx
 msgid "テイストの切り替え"
 msgstr "테이스트 전환"
@@ -5358,6 +5367,10 @@ msgstr "머리카락 색"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フリーコインとプレミアムコインの違いは？"
 msgstr "무료 코인과 프리미엄 코인의 차이는?"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "従来モデル・お手軽"
+msgstr "기존 모델 · 간편"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9603,6 +9616,10 @@ msgctxt "server-error"
 msgid "他のアクセス状態から下書きには変更できません。"
 msgstr "다른 접근 상태에서 임시저장으로 변경할 수 없습니다."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
+msgstr "첫 번째와 마지막 그림 사이를 자연스럽게 움직입니다. Powered by MiniMax H3"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
 msgstr "(Escape)"
@@ -11103,6 +11120,10 @@ msgstr "첫 작품을 막 게시한 사람들"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で見る"
 msgstr "Civitai에서 보기"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "従来モデルは出来上がりが速い代わりに、動きが崩れることがあります"
+msgstr "기존 모델은 결과물이 빨리 나오는 대신 움직임이 무너질 수 있습니다"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
@@ -13966,7 +13987,6 @@ msgstr "크리에이터 보상 (현금화)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -14267,7 +14287,6 @@ msgid "そのまま使ってください（改変したものを公開しない�
 msgstr "그대로 사용해주세요(수정본을 공유하지 마세요)"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -17343,6 +17362,8 @@ msgstr "다운로드에 실패했어요"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-work-list-actions.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "モデル"
 msgstr "모델"
 
@@ -24775,6 +24796,10 @@ msgstr "홍보 슬롯 혜택"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "프롬프트나 사용한 모델, LoRA 이름도 URL을 연 사람에게 보입니다."
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（MiniMax H3）"
+msgstr "Studio (MiniMax H3)"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から {monthlyPrice}/月"
 msgstr "두 번째 달부터 {monthlyPrice}/월"
@@ -26843,6 +26868,10 @@ msgstr "{0} 소개"
 #: app/lib/market/market-api.ts
 msgid "18歳未満の方は換金できません"
 msgstr "18세 미만은 환전할 수 없습니다."
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio は絵柄を保ったまま自然に動かします（数分かかります）。Powered by MiniMax H3"
+msgstr "Studio는 그림체를 유지한 채 자연스럽게 움직입니다(몇 분 소요). Powered by MiniMax H3"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
@@ -39381,6 +39410,10 @@ msgstr "색상을 선택하지 않으면 일반적인 흰색 빛이 됩니다"
 msgid "募集を取り下げる"
 msgstr "모집 철회"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "文章から・高画質は従来モデルで作ります"
+msgstr "텍스트로 만들기와 고화질은 기존 모델로 생성합니다"
+
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "購入済み"
@@ -41398,6 +41431,10 @@ msgstr "이미지 생성으로 돌아가기"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
 msgstr "뮤트하거나 차단한 상대의 플랜과 공개 모집은 목록에 표시되지 않습니다. 차단 관계가 있는 상대에게는 의뢰도 제안도 할 수 없습니다."
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "従来モデルは出来上がりが速い（1分ほど）代わりに、動きが崩れることがあります"
+msgstr "기존 모델은 결과물이 빨리 나오는(약 1분) 대신 움직임이 무너질 수 있습니다"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
@@ -43758,6 +43795,10 @@ msgstr "사용자가 공개한 LoRA·체크포인트예요"
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 msgid "シリーズは、作品をまとめて順番に見られるようにしたものです"
 msgstr "시리즈는 작품을 모아서 순서대로 볼 수 있게 한 거예요"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "従来モデル（速い）"
+msgstr "기존 모델 (빠름)"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コイン情報の読み込みに失敗しました"
@@ -53651,6 +53692,10 @@ msgstr "모든 작품 보기"
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "レモンのシャツ"
 msgstr "레몬 셔츠"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "従来モデル・高品質"
+msgstr "기존 모델 · 고품질"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx

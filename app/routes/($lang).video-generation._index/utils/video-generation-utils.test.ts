@@ -138,7 +138,9 @@ describe("video-generation-utils", () => {
 
   test("parseVideoSearch: 参照生成のプロンプト・長さ・画質・縦横", () => {
     expect(
-      parseVideoSearch("?mode=t2v&prompt=%E7%8C%AB&sec=10&quality=pro&aspect=2%3A3"),
+      parseVideoSearch(
+        "?mode=t2v&prompt=%E7%8C%AB&sec=10&quality=pro&aspect=2%3A3",
+      ),
     ).toEqual({
       mode: "T2V",
       imageUrl: null,

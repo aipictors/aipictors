@@ -59,10 +59,14 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
   const base = `${getApiBaseUrl(context)}/internal/video-studio`
   const headers = getInternalHeaders(context)
   const viewer = await findViewer(request, context)
+  // Studio（MiniMax H3）はライセンスで使えない国があるので、Cloudflare が付ける国を渡す
+  const country = request.headers.get("cf-ipcountry") ?? ""
   try {
     if (params.op === "usage") {
       // 未ログインでも入口を出すかだけは答える
-      const query = viewer ? `?userId=${encodeURIComponent(viewer.userId)}` : ""
+      const query = viewer
+        ? `?userId=${encodeURIComponent(viewer.userId)}&country=${encodeURIComponent(country)}`
+        : ""
       return forward(await fetch(`${base}/usage${query}`, { headers }))
     }
     if (!viewer) return unauthorized()
@@ -116,8 +120,12 @@ export async function action({
     fetch(`${base}${path}`, {
       method: "POST",
       headers,
-      // userId は端末から来た値を使わず、確かめた本人のもの
-      body: JSON.stringify({ ...payload, userId: viewer.userId }),
+      // userId・国は端末から来た値を使わず、確かめた本人・Cloudflare の判定のもの
+      body: JSON.stringify({
+        ...payload,
+        userId: viewer.userId,
+        country: request.headers.get("cf-ipcountry") ?? "",
+      }),
     })
   const id = typeof body.id === "string" ? body.id : ""
   const sceneId = typeof body.sceneId === "string" ? body.sceneId : ""

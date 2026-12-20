@@ -18,6 +18,7 @@ export const VideoGenerationTaskFields = graphql(
     resultUrl
     thumbUrl
     startImageUrl
+    engine
     error
     createdAt
   }`,
@@ -42,6 +43,7 @@ export const VideoGenerationConfigQuery = graphql(
       freeUsedThisMonth
       freeLeftThisMonth
       suspendedUntil
+      h3Available
       costs {
         quality
         durationSec

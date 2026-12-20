@@ -58,7 +58,16 @@ type Props = {
   quality: VideoQuality
   onQualityChange: (quality: VideoQuality) => void
   maxSecPro: number
+  /** 動画のエンジン（Studio（MiniMax H3）を使える人だけ選べる） */
+  engine?: {
+    value: VideoEngine
+    onChange: (engine: VideoEngine) => void
+    /** いまの作り方・画質で H3 が使われるか（文章から・高画質は従来モデル） */
+    applies: boolean
+  } | null
 }
+
+export type VideoEngine = "h3" | "grok"
 
 /**
  * 縦横・長さ・画質。どちらの作り方でも同じ
@@ -68,6 +77,39 @@ export function VideoSettings(props: Props) {
   const maxSecPro = props.maxSecPro
   return (
     <div className="flex flex-col gap-4">
+      {props.engine && (
+        <Field
+          label={t`モデル`}
+          testId="video-engine"
+          note={
+            <p className="text-muted-foreground text-xs">
+              {props.engine.value === "grok"
+                ? t`従来モデルは出来上がりが速い（1分ほど）代わりに、動きが崩れることがあります`
+                : props.engine.applies
+                  ? t`Studio は絵柄を保ったまま自然に動かします（数分かかります）。Powered by MiniMax H3`
+                  : t`文章から・高画質は従来モデルで作ります`}
+            </p>
+          }
+        >
+          <button
+            type="button"
+            aria-pressed={props.engine.value === "h3"}
+            onClick={() => props.engine?.onChange("h3")}
+            className={chipClass(props.engine.value === "h3")}
+          >
+            {t`Studio（標準）`}
+            <span className="ml-1 text-xs opacity-80">MiniMax H3</span>
+          </button>
+          <button
+            type="button"
+            aria-pressed={props.engine.value === "grok"}
+            onClick={() => props.engine?.onChange("grok")}
+            className={chipClass(props.engine.value === "grok")}
+          >
+            {t`従来モデル（速い）`}
+          </button>
+        </Field>
+      )}
       {props.isImageMode ? (
         <div className="flex flex-col gap-1.5" data-testid="video-aspect">
           <span className="font-semibold text-sm">{t`縦横`}</span>

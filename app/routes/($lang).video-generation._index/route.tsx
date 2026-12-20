@@ -10,11 +10,7 @@ import { VideoGenerationPage } from "~/routes/($lang).video-generation._index/co
 import { createMeta } from "~/utils/create-meta"
 
 export const meta: MetaFunction = (props) => {
-  return createMeta(
-    META.VIDEO_GENERATION,
-    undefined,
-    props.params.lang,
-  )
+  return createMeta(META.VIDEO_GENERATION, undefined, props.params.lang)
 }
 
 // ログイン状態ごとの画面なので拠点にキャッシュさせない

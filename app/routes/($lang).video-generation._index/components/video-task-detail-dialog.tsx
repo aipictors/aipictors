@@ -100,7 +100,8 @@ export function VideoTaskDetailDialog(props: Props) {
                   {isActiveVideoStatus(task.status)
                     ? t`生成中です。完成したらここで再生できます`
                     : task.status === "ERROR"
-                      ? task.error || t`生成に失敗しました。コインは返却されます。`
+                      ? task.error ||
+                        t`生成に失敗しました。コインは返却されます。`
                       : t`キャンセルしました`}
                 </div>
               )}

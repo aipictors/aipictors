@@ -20,7 +20,11 @@ export type StudioStatus =
   | "done"
   | "error"
 
+export type StudioEngine = "h3" | "grok"
+
 export type StudioSettings = {
+  /** 動画のエンジン（"h3" = Studio（MiniMax H3）・標準 / "grok" = 従来モデル） */
+  engine?: StudioEngine
   aspect: StudioAspect
   quality: StudioQuality
   sceneSec: number
@@ -106,6 +110,8 @@ export type StudioUsage = {
   maxScenes: number
   coinsPerSec: Record<StudioQuality, number>
   voices?: StudioVoice[]
+  /** Studio（MiniMax H3）を使えるか */
+  h3Available?: boolean
   llmPerDay: number
   llmUsedToday?: number
 }
@@ -154,7 +160,7 @@ export type StudioFrameKind = "start" | "end"
 
 /** 高品質は最初と最後の絵を使う */
 export const usesEndFrame = (project: { settings: StudioSettings }) =>
-  project.settings.quality === "pro"
+  project.settings.engine === "h3" || project.settings.quality === "pro"
 
 /** 作っている途中（取り直しを続ける）状態 */
 export const isStudioBusy = (project: StudioProject) =>

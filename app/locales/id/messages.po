@@ -921,6 +921,10 @@ msgstr "Tautan & Kontak"
 msgid "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。"
 msgstr "Mari rayakan Valentine tahun ini bersama AI VTuber! Di Aipictors, VTuber bertenaga AI akan menghadirkan momen \"manis\" untuk Anda."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "従来モデル"
+msgstr "Model klasik"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "すべてが該当する場合は、作品を削除してください"
 msgstr "Jika semua sesuai, silakan hapus karya"
@@ -4635,6 +4639,11 @@ msgstr "Set yang disesuaikan untuk ukuran PC dan ponsel"
 msgid "かっこいい"
 msgstr "Keren"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio（標準）"
+msgstr "Studio (standar)"
+
 #: app/components/genre-works/genre-works-page.tsx
 msgid "テイストの切り替え"
 msgstr "Ganti gaya"
@@ -5358,6 +5367,10 @@ msgstr "Warna rambut"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フリーコインとプレミアムコインの違いは？"
 msgstr "Apa perbedaan koin gratis dan koin premium?"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "従来モデル・お手軽"
+msgstr "Model klasik · Mudah"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9604,6 +9617,10 @@ msgctxt "server-error"
 msgid "他のアクセス状態から下書きには変更できません。"
 msgstr "Tidak dapat mengubah ke draf dari status akses lain."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
+msgstr "Menggerakkan secara alami di antara gambar pertama dan terakhir. Powered by MiniMax H3"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
 msgstr "(Escape)"
@@ -11104,6 +11121,10 @@ msgstr "Orang yang baru pertama kali memposting karya"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で見る"
 msgstr "Lihat di Civitai"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "従来モデルは出来上がりが速い代わりに、動きが崩れることがあります"
+msgstr "Model klasik selesai lebih cepat, tetapi gerakan bisa berantakan"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
@@ -13967,7 +13988,6 @@ msgstr "Hadiah kreator (cairkan uang)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -14268,7 +14288,6 @@ msgid "そのまま使ってください（改変したものを公開しない�
 msgstr "Silakan gunakan apa adanya (jangan bagikan hasil modifikasi)"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -17344,6 +17363,8 @@ msgstr "Gagal mengunduh"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-work-list-actions.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "モデル"
 msgstr "Model"
 
@@ -24777,6 +24798,10 @@ msgstr "Keuntungan slot promosi"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "Prompt serta nama model atau LoRA yang digunakan juga akan terlihat oleh siapa pun yang membuka URL tersebut."
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（MiniMax H3）"
+msgstr "Studio (MiniMax H3)"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から {monthlyPrice}/月"
 msgstr "{monthlyPrice}/bulan mulai bulan kedua"
@@ -26845,6 +26870,10 @@ msgstr "Tentang {0}"
 #: app/lib/market/market-api.ts
 msgid "18歳未満の方は換金できません"
 msgstr "Pengguna di bawah 18 tahun tidak dapat mencairkan pendapatan"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio は絵柄を保ったまま自然に動かします（数分かかります）。Powered by MiniMax H3"
+msgstr "Studio menganimasikan secara alami sambil mempertahankan gaya gambar (butuh beberapa menit). Powered by MiniMax H3"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
@@ -39383,6 +39412,10 @@ msgstr "Menggunakan cahaya putih standar jika tidak ada warna yang dipilih"
 msgid "募集を取り下げる"
 msgstr "Batalkan komisi"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "文章から・高画質は従来モデルで作ります"
+msgstr "Teks ke video dan kualitas tinggi dibuat dengan model klasik"
+
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "購入済み"
@@ -41400,6 +41433,10 @@ msgstr "Kembali ke pembuatan gambar"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
 msgstr "Paket dan open call dari pengguna yang kamu bisukan atau blokir tidak muncul di daftar. Kamu tidak bisa mengirim permintaan atau proposal ke pengguna yang memiliki hubungan blokir denganmu."
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "従来モデルは出来上がりが速い（1分ほど）代わりに、動きが崩れることがあります"
+msgstr "Model klasik selesai cepat (sekitar 1 menit), tetapi gerakan bisa berantakan"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
@@ -43760,6 +43797,10 @@ msgstr "LoRA dan checkpoint yang dipublikasikan oleh pengguna"
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 msgid "シリーズは、作品をまとめて順番に見られるようにしたものです"
 msgstr "Seri mengelompokkan karya agar dapat dilihat secara berurutan"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "従来モデル（速い）"
+msgstr "Model klasik (cepat)"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コイン情報の読み込みに失敗しました"
@@ -53653,6 +53694,10 @@ msgstr "Lihat semua karya"
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "レモンのシャツ"
 msgstr "Kaus lemon"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "従来モデル・高品質"
+msgstr "Model klasik · Kualitas tinggi"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx

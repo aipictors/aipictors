@@ -921,6 +921,10 @@ msgstr "Liên kết & Liên hệ"
 msgid "今年のバレンタインは、AI VTuberと一緒に盛り上がりましょう！Aipictorsでは、AI技術を活用したVTuberたちが、皆さんに“甘い”時間をお届けします。"
 msgstr "Lễ Tình nhân năm nay, hãy cùng chung vui với AI VTuber! Tại Aipictors, các VTuber sử dụng công nghệ AI sẽ mang đến cho các bạn một khoảng thời gian “ngọt ngào”."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "従来モデル"
+msgstr "Mô hình cũ"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "すべてが該当する場合は、作品を削除してください"
 msgstr "Nếu tất cả đều bị ảnh hưởng, vui lòng xóa tác phẩm"
@@ -4635,6 +4639,11 @@ msgstr "Các bộ được căn chỉnh kích thước cho PC và điện thoạ
 msgid "かっこいい"
 msgstr "Ngầu"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio（標準）"
+msgstr "Studio (tiêu chuẩn)"
+
 #: app/components/genre-works/genre-works-page.tsx
 msgid "テイストの切り替え"
 msgstr "Đổi phong cách"
@@ -5358,6 +5367,10 @@ msgstr "Màu tóc"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "フリーコインとプレミアムコインの違いは？"
 msgstr "Sự khác biệt giữa xu miễn phí và xu premium là gì?"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "従来モデル・お手軽"
+msgstr "Mô hình cũ · Đơn giản"
 
 #: app/config.ts
 msgctxt "meta"
@@ -9604,6 +9617,10 @@ msgctxt "server-error"
 msgid "他のアクセス状態から下書きには変更できません。"
 msgstr "Không thể chuyển sang bản nháp từ trạng thái truy cập khác."
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
+msgstr "Chuyển động tự nhiên giữa bức tranh đầu và cuối. Powered by MiniMax H3"
+
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
 msgstr "(Escape)"
@@ -11104,6 +11121,10 @@ msgstr "Những người lần đầu đăng tác phẩm"
 #: app/components/model-library/model-library-import-dialog.tsx
 msgid "Civitai で見る"
 msgstr "Xem trên Civitai"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "従来モデルは出来上がりが速い代わりに、動きが崩れることがあります"
+msgstr "Mô hình cũ cho kết quả nhanh hơn nhưng chuyển động có thể bị hỏng"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "R18 の内容"
@@ -13967,7 +13988,6 @@ msgstr "Phần thưởng nhà sáng tạo (rút tiền)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -14268,7 +14288,6 @@ msgid "そのまま使ってください（改変したものを公開しない�
 msgstr "Vui lòng sử dụng nguyên trạng (không chia sẻ các bản chỉnh sửa)"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
@@ -17344,6 +17363,8 @@ msgstr "Tải xuống thất bại"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-work-list-actions.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "モデル"
 msgstr "Mô hình"
 
@@ -24777,6 +24798,10 @@ msgstr "Đặc quyền vị trí quảng bá"
 msgid "プロンプトや使ったモデル・LoRAの名前も、URLを開いた人に見えます"
 msgstr "Prompt và tên của các mô hình hoặc LoRA đã sử dụng sẽ hiển thị cho những người mở URL này."
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（MiniMax H3）"
+msgstr "Studio (MiniMax H3)"
+
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "2か月目から {monthlyPrice}/月"
 msgstr "{monthlyPrice}/tháng từ tháng thứ hai"
@@ -26845,6 +26870,10 @@ msgstr "Về {0}"
 #: app/lib/market/market-api.ts
 msgid "18歳未満の方は換金できません"
 msgstr "Người dùng dưới 18 tuổi không thể quy đổi doanh thu"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio は絵柄を保ったまま自然に動かします（数分かかります）。Powered by MiniMax H3"
+msgstr "Studio tạo chuyển động tự nhiên mà vẫn giữ phong cách tranh (mất vài phút). Powered by MiniMax H3"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
@@ -39383,6 +39412,10 @@ msgstr "Sử dụng ánh sáng trắng thông thường nếu không chọn màu
 msgid "募集を取り下げる"
 msgstr "Hủy đặt hàng"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "文章から・高画質は従来モデルで作ります"
+msgstr "Tạo từ văn bản và chất lượng cao dùng mô hình cũ"
+
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "購入済み"
@@ -41400,6 +41433,10 @@ msgstr "Quay lại tạo ảnh"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ミュート・ブロックしている相手のプランや募集は、一覧に出ません。ブロックの関係がある相手には、依頼も提案もできません。"
 msgstr "Gói và tin tuyển mở của người dùng bạn đã tắt tiếng hoặc chặn sẽ không hiện trong danh sách. Bạn không thể gửi yêu cầu hay đề xuất cho người dùng có quan hệ chặn với bạn."
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "従来モデルは出来上がりが速い（1分ほど）代わりに、動きが崩れることがあります"
+msgstr "Mô hình cũ cho kết quả nhanh (khoảng 1 phút) nhưng chuyển động có thể bị hỏng"
 
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャの達人"
@@ -43760,6 +43797,10 @@ msgstr "LoRA và Checkpoint được người dùng công khai"
 #: app/routes/($lang)._main.users.$user.albums/components/user-album-list.tsx
 msgid "シリーズは、作品をまとめて順番に見られるようにしたものです"
 msgstr "Series gom các tác phẩm lại để có thể xem theo thứ tự"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "従来モデル（速い）"
+msgstr "Mô hình cũ (nhanh)"
 
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "コイン情報の読み込みに失敗しました"
@@ -53653,6 +53694,10 @@ msgstr "Xem tất cả tác phẩm"
 #: app/components/pictor-run/pictor-run-wardrobe.ts
 msgid "レモンのシャツ"
 msgstr "Áo hình quả chanh"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "従来モデル・高品質"
+msgstr "Mô hình cũ · Chất lượng cao"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
