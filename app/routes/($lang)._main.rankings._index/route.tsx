@@ -12,6 +12,10 @@ import { config, META } from "~/config"
 import { useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import { fetchSupportPeriodRanking } from "~/lib/server/support-rankings.server"
+import {
+  DailyNoThemeToggle,
+  isDailyNoThemeUrl,
+} from "~/routes/($lang)._main.rankings._index/components/daily-no-theme-toggle"
 import { RankingHeader } from "~/routes/($lang)._main.rankings._index/components/ranking-header"
 import { RankingUserList } from "~/routes/($lang)._main.rankings._index/components/ranking-user-list"
 import {
@@ -122,6 +126,9 @@ export async function loader(props: LoaderFunctionArgs) {
         year,
         month,
         day,
+        ...(isDailyNoThemeUrl(props.request.url)
+          ? { type: "DAILY_NO_THEME" as const }
+          : {}),
       },
     }
 
@@ -263,13 +270,16 @@ export default function Rankings() {
               day={data.day}
             />
           ) : (
-            <RankingWorkList
-              year={data.year}
-              month={data.month}
-              day={data.day}
-              awards={data.workAwards?.data.workAwards ?? []}
-              weekIndex={null}
-            />
+            <>
+              {isDaily && <DailyNoThemeToggle />}
+              <RankingWorkList
+                year={data.year}
+                month={data.month}
+                day={data.day}
+                awards={data.workAwards?.data.workAwards ?? []}
+                weekIndex={null}
+              />
+            </>
           )}
         </div>
       )}
