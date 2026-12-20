@@ -52,6 +52,12 @@ const forward = async (response: Response) =>
 
 const unauthorized = () =>
   toJsonResponse({ error: "Unauthorized", code: "login", data: null }, 401)
+/** Cloudflare の国（ヘッダーが無いときは request.cf）。Studio（MiniMax H3）はライセンスで使えない国がある */
+const countryOf = (request: Request) =>
+  request.headers.get("cf-ipcountry") ??
+  (request as Request & { cf?: { country?: string } }).cf?.country ??
+  ""
+
 const notFound = () =>
   toJsonResponse({ error: "Not found", code: "NOT_FOUND", data: null }, 404)
 
@@ -60,7 +66,7 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
   const headers = getInternalHeaders(context)
   const viewer = await findViewer(request, context)
   // Studio（MiniMax H3）はライセンスで使えない国があるので、Cloudflare が付ける国を渡す
-  const country = request.headers.get("cf-ipcountry") ?? ""
+  const country = countryOf(request)
   try {
     if (params.op === "usage") {
       // 未ログインでも入口を出すかだけは答える
@@ -124,7 +130,7 @@ export async function action({
       body: JSON.stringify({
         ...payload,
         userId: viewer.userId,
-        country: request.headers.get("cf-ipcountry") ?? "",
+        country: countryOf(request),
       }),
     })
   const id = typeof body.id === "string" ? body.id : ""
