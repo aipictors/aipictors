@@ -15419,6 +15419,10 @@ msgstr "How to decide the classification and precautions"
 msgid "プロフィールを見る"
 msgstr "View profile"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Receive comments"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Ring finger"

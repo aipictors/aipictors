@@ -15412,6 +15412,10 @@ msgstr "Como decidir a classificação e precauções"
 msgid "プロフィールを見る"
 msgstr "Ver perfil"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Receber comentários"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Dedo anelar"

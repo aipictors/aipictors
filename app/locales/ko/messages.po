@@ -15412,6 +15412,10 @@ msgstr "구분 정하는 방법 및 주의사항"
 msgid "プロフィールを見る"
 msgstr "프로필 보기"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "댓글 받기"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "약지"

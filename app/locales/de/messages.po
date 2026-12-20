@@ -15412,6 +15412,10 @@ msgstr "Festlegung der Einstufung und wichtige Hinweise"
 msgid "プロフィールを見る"
 msgstr "Profil ansehen"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Kommentare erhalten"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Ringfinger"

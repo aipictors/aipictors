@@ -15412,6 +15412,10 @@ msgstr "分級決定方式與注意事項"
 msgid "プロフィールを見る"
 msgstr "查看個人檔案"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "獲得留言"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "無名指"

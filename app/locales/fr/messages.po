@@ -15413,6 +15413,10 @@ msgstr "Comment définir la catégorie et précautions"
 msgid "プロフィールを見る"
 msgstr "Voir le profil"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Recevoir des commentaires"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Annulaire"

@@ -15413,6 +15413,10 @@ msgstr "Cách quyết định phân loại và những điều cần lưu ý"
 msgid "プロフィールを見る"
 msgstr "Xem hồ sơ"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Nhận cảm nhận"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Ngón đeo nhẫn"

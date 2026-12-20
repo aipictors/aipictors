@@ -15412,6 +15412,10 @@ msgstr "वर्गीकरण कैसे तय करें और सा�
 msgid "プロフィールを見る"
 msgstr "प्रोफ़ाइल देखें"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "कमेंट पाएँ"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "अनामिका (रिंग फिंगर)"

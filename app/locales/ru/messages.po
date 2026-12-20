@@ -15412,6 +15412,10 @@ msgstr "Как выбрать категорию и что нужно учиты
 msgid "プロフィールを見る"
 msgstr "Смотреть профиль"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Получить комментарий"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Безымянный палец"

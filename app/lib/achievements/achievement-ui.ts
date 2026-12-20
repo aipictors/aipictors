@@ -96,6 +96,7 @@ export const ACHIEVEMENT_SERIES_LABELS: Record<string, MessageDescriptor> = {
   series: msg`シリーズを作る`,
   "stickers-created": msg`スタンプを作る`,
   "bookmarks-received": msg`ブックマークされる`,
+  "comments-received": msg`感想をもらう`,
   "post-days": msg`投稿した日を増やす`,
   "post-streak": msg`毎日投稿を続ける`,
   "achievements-unlocked": msg`実績を集める`,

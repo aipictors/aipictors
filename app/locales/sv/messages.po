@@ -15413,6 +15413,10 @@ msgstr "Hur man fastställer kategori och försiktighetsåtgärder"
 msgid "プロフィールを見る"
 msgstr "Visa profil"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Få kommentarer"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Ringfinger"

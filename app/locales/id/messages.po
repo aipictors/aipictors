@@ -15413,6 +15413,10 @@ msgstr "Cara menentukan klasifikasi dan tindakan pencegahan"
 msgid "プロフィールを見る"
 msgstr "Lihat profil"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Mendapat komentar"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Jari manis"

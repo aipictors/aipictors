@@ -15413,6 +15413,10 @@ msgstr "วิธีตัดสินใจเลือกการจำแน
 msgid "プロフィールを見る"
 msgstr "ดูโปรไฟล์"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "ได้รับความคิดเห็น"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "นิ้วนาง"

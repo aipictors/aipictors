@@ -15413,6 +15413,10 @@ msgstr "Come decidere la fascia d’età e precauzioni"
 msgid "プロフィールを見る"
 msgstr "Visualizza profilo"
 
+#: app/lib/achievements/achievement-ui.ts
+msgid "感想をもらう"
+msgstr "Ricevi commenti"
+
 #: app/routes/($lang).generation_.studio/utils/studio-hand-pose.ts
 msgid "薬指"
 msgstr "Anulare"
