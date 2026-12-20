@@ -6168,6 +6168,10 @@ msgstr "검색어 지우기"
 msgid "効かない LoRA を外して、今のモデルで生成する"
 msgstr "적용되지 않는 LoRA를 빼고 현재 모델로 생성"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "コインを買って続ける"
+msgstr "코인을 구매하고 계속하기"
+
 #. placeholder {0}: Math.floor(sec / 60)
 #. placeholder {1}: sec % 60
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
@@ -6373,6 +6377,10 @@ msgstr "텍스트 입력"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "ログイン用のメールアドレス"
 msgstr "로그인용 이메일 주소"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "これから: 絵 {imageNeed} コイン ＋ 動画 {videoNeed} プレミアムコイン"
+msgstr "앞으로: 그림 {imageNeed} 코인 + 동영상 {videoNeed} 프리미엄 코인"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "予約タスクを削除しました"
@@ -9123,6 +9131,10 @@ msgstr "요약"
 msgid "後背位"
 msgstr "후배위"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "見た目のタグ"
+msgstr "외모 태그"
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "確認できませんでした"
 msgstr "확인하지 못했어요"
@@ -9771,6 +9783,7 @@ msgstr "2개월째부터 {litePrice}/월(세금 포함) {usd}"
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 msgid "名前"
 msgstr "이름"
 
@@ -10273,6 +10286,10 @@ msgstr "오늘의 게시 보너스: 아직 받지 않음"
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
 msgstr "‘{0}’ 입력란에 넣기"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "手持ち: フリー {freeBalance}・プレミアム {premiumBalance}"
+msgstr "보유: 무료 {freeBalance} · 프리미엄 {premiumBalance}"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
@@ -13839,6 +13856,10 @@ msgstr "상품 목록"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "元の絵を元にした修正（画像から生成）はライト以上のプランで使えます"
 msgstr "그림을 바탕으로 한 수정(이미지 생성)은 Lite 이상의 플랜에서 사용할 수 있습니다."
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "「生成にプレミアムコインを使わない」設定のため、絵の作成を一時停止しています"
+msgstr "'생성에 프리미엄 코인을 사용하지 않음' 설정 때문에 그림 생성을 일시 중지했어요"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
@@ -18634,6 +18655,11 @@ msgstr "사용자 ID 분석에 실패했습니다."
 msgid "記念祭"
 msgstr "기념 축제"
 
+#. placeholder {0}: props.redraw.count
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "全部の絵を描き直す（{0} 枚）"
+msgstr "모든 그림 다시 그리기 ({0}장)"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）を運営が変更しました"
 msgstr "연령 등급(전체 이용가·R15·R18·R18G)을 운영진이 변경했어요"
@@ -19929,6 +19955,10 @@ msgstr "Aipictors에서 생성"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "作品ページに宣伝の帯と関連リンクへのボタン、一覧のサムネイルに PR のしるしが付きます"
 msgstr "작품 페이지에 홍보 배너와 관련 링크 버튼이, 목록의 썸네일에 PR 표시가 붙어요"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "ここに書いた英語のタグが、その人物が出るすべてのシーンの絵に入ります。髪や服の色は先に書くと混ざりにくくなります（例: (dark blue hair:1.3)）。"
+msgstr "여기에 쓴 영어 태그가 이 인물이 나오는 모든 장면의 그림에 들어갑니다. 머리와 옷 색을 먼저 쓰면 색이 덜 섞입니다(예: (dark blue hair:1.3))."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。"
@@ -23748,6 +23778,10 @@ msgctxt "meta"
 msgid "ユーザのマイページ"
 msgstr "사용자 마이페이지"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "最後まで作れます"
+msgstr "끝까지 만들 수 있어요"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
 msgstr "드래그 취소"
@@ -24932,6 +24966,7 @@ msgstr "레이어를 드래그해서 이동하세요. 오른쪽 위에서 회전
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).products.$id/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 msgid "保存"
 msgstr "저장"
 
@@ -26065,6 +26100,10 @@ msgstr "이 이미지 교체"
 msgctxt "prompt-keyword"
 msgid "手の崩れ予防"
 msgstr "손 뭉개짐 방지"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "足りない {totalShortage} プレミアムコインを先に買う"
+msgstr "부족한 {totalShortage} 프리미엄 코인을 먼저 구매하기"
 
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "1. 気に入ったスタンプを選ぶ"
@@ -32614,6 +32653,7 @@ msgstr "근육"
 #: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} コイン"
 msgstr "{0}코인"
@@ -37151,6 +37191,7 @@ msgid "一覧から消す"
 msgstr "목록에서 제거"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "플랜 유지하기"
 
@@ -40346,6 +40387,10 @@ msgstr "추천 설정 사용"
 msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "고양이 귀 메이드가 홍차를 따르는 장면"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+msgstr "만들던 대기열은 그대로 남아 있어요. 해결한 뒤 '계속하기'를 누르면 이어서 만들어요."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "プラン（出品メニュー）の作成とリクエストの受付"
@@ -41005,6 +41050,10 @@ msgstr "오늘의 주제: {themeName}"
 #: app/components/mosaic-editor.tsx
 msgid "{0} か所にモザイクをかけました。足りない所は塗り足してください"
 msgstr "{0}곳에 모자이크를 적용했어요. 부족한 곳은 더 칠해 주세요"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "絵の作成を一時停止しています"
+msgstr "그림 생성을 일시 중지했어요"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランに関し、規約違反に反する行為又は該当する恐れのある行為が確認された場合は特典を停止することがあります。AIイラスト生成で規約違反が発覚した場合はAIイラスト生成機能の停止となる場合がございます。詳細は当サービスの規約（"
@@ -44428,6 +44477,7 @@ msgstr "다중 계정은 허용되지 않아요. 단, R18용 서브 계정 1개�
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "취소"
 
@@ -46156,6 +46206,10 @@ msgstr "자동 생성(태그 포함)"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "所得税（源泉徴収）"
 msgstr "소득세(원천징수)"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "登場人物の見た目"
+msgstr "등장인물의 외모"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・ロゴの改変、色の変更は避けてください"
@@ -53238,6 +53292,10 @@ msgstr "보통 1분 정도 걸립니다. 완료되면 이 화면에서 알려드
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"
 msgstr "크게 바꾸기"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "コインが足りないため、絵の作成を一時停止しています"
+msgstr "코인이 부족해서 그림 생성을 일시 중지했어요"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "月で"

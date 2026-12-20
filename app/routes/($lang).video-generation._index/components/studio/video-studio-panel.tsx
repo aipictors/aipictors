@@ -19,6 +19,7 @@ import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
+import { StudioCharacters } from "~/routes/($lang).video-generation._index/components/studio/studio-characters"
 import {
   StudioNewForm,
   type StudioNewInput,
@@ -46,6 +47,43 @@ import {
 
 const POLL_MS = 5000
 
+/** 購入（ストアのページへ移る）から戻ったあとに続ける操作 */
+type StudioResumeAction = "drawAll" | "render" | "keyframes"
+const RESUME_KEY = "aipictors.videoStudio.resume"
+
+const writeResume = (value: { id: string; action: StudioResumeAction }) => {
+  try {
+    window.sessionStorage.setItem(
+      RESUME_KEY,
+      JSON.stringify({ ...value, at: Date.now() }),
+    )
+  } catch {
+    // 覚えられないときは、戻ってからもう一度押してもらう
+  }
+}
+
+const readResume = (): { id: string; action: StudioResumeAction } | null => {
+  try {
+    const value = JSON.parse(
+      window.sessionStorage.getItem(RESUME_KEY) ?? "null",
+    )
+    // 古い控え（30 分より前）は使わない
+    if (!value || Date.now() - Number(value.at ?? 0) > 30 * 60 * 1000)
+      return null
+    return value
+  } catch {
+    return null
+  }
+}
+
+const clearResume = () => {
+  try {
+    window.sessionStorage.removeItem(RESUME_KEY)
+  } catch {
+    // 何もしない
+  }
+}
+
 type Props = {
   /** 「画像から」「文章から」「ストーリー」の切り替え（上に出す） */
   tabs: React.ReactNode
@@ -68,6 +106,10 @@ export function VideoStudioPanel(props: Props) {
   const [busy, setBusy] = useState<string | null>(null)
   const [title, setTitle] = useState("")
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
+  // 購入画面に出す不足分（プレミアムコイン）
+  const [purchaseAmount, setPurchaseAmount] = useState<number | undefined>(
+    undefined,
+  )
 
   const errorMessage = useCallback(
     (result: { code: string; message: string | null }) =>
@@ -166,7 +208,7 @@ export function VideoStudioPanel(props: Props) {
         setProject(result.data)
         return true
       }
-      if (result.code === "VIDEO_COIN_SHORTAGE") setIsCoinDialogOpen(true)
+      if (result.code === "VIDEO_COIN_SHORTAGE") openPurchase(undefined, null)
       toast(errorMessage(result))
       return false
     } finally {
@@ -190,11 +232,6 @@ export function VideoStudioPanel(props: Props) {
       setProject(result.data)
     },
   })
-
-  const hasCoinError = Object.values(keyframes.errors).includes("coins")
-  useEffect(() => {
-    if (hasCoinError) setIsCoinDialogOpen(true)
-  }, [hasCoinError])
 
   const imageCoins = useMemo(() => {
     if (!project || !keyframes.model) return null
@@ -278,7 +315,23 @@ export function VideoStudioPanel(props: Props) {
     keyframes.generate(scene, seed)
   }
 
-  const drawAll = () => {
+  const freeBalance = coin.balance?.freeCoinsBalance ?? null
+  const premiumBalance = coin.balance?.premiumCoinsBalance ?? null
+
+  /** 不足分の購入画面を出す。買ったあと（戻ってきたあと）に続ける操作を控える */
+  const openPurchase = (
+    amount: number | undefined,
+    action: StudioResumeAction | null,
+  ) => {
+    if (project && action) writeResume({ id: project.nanoid, action })
+    setPurchaseAmount(
+      amount !== undefined && amount > 0 ? Math.ceil(amount) : undefined,
+    )
+    setIsCoinDialogOpen(true)
+  }
+
+  /** まだ絵がないシーンの絵を順番待ちに入れる */
+  const queueMissingImages = () => {
     if (!project) return
     for (const [index, scene] of project.scenes.entries()) {
       if (
@@ -291,7 +344,45 @@ export function VideoStudioPanel(props: Props) {
     }
   }
 
-  const premiumBalance = coin.balance?.premiumCoinsBalance ?? null
+  /** 絵の不足コイン（絵はフリーコインから先に使い、足りない分はプレミアムコイン） */
+  const imageShortage = (count: number) => {
+    if (imageCoins === null || freeBalance === null || premiumBalance === null)
+      return 0
+    return Math.max(0, imageCoins * count - freeBalance - premiumBalance)
+  }
+
+  const drawAll = () => {
+    if (!project) return
+    const count = project.scenes.filter(
+      (scene) =>
+        !scene.image &&
+        !keyframes.pending[scene.id] &&
+        !keyframes.queued[scene.id],
+    ).length
+    const shortage = imageShortage(count)
+    if (shortage > 0) {
+      openPurchase(shortage, "drawAll")
+      return
+    }
+    queueMissingImages()
+  }
+
+  /** 全部の絵を描き直す（登場人物の見た目を直したあとなど。Seed は作品で決まったまま＋ずらす） */
+  const redrawAll = () => {
+    if (!project) return
+    const count = project.scenes.filter(
+      (scene) => !keyframes.pending[scene.id] && !keyframes.queued[scene.id],
+    ).length
+    const shortage = imageShortage(count)
+    if (shortage > 0) {
+      openPurchase(shortage, null)
+      return
+    }
+    for (const scene of project.scenes) {
+      if (keyframes.pending[scene.id] || keyframes.queued[scene.id]) continue
+      keyframes.generate(scene, randomStudioSeed())
+    }
+  }
 
   const render = async (sceneIds?: string[]) => {
     if (!project) return
@@ -299,7 +390,7 @@ export function VideoStudioPanel(props: Props) {
       ? sceneIds.length * project.cost.perScene
       : project.cost.pending
     if (premiumBalance !== null && premiumBalance < coins) {
-      setIsCoinDialogOpen(true)
+      openPurchase(coins - premiumBalance, sceneIds ? null : "render")
       return
     }
     const ok = await run("render", "render", sceneIds ? { sceneIds } : {})
@@ -308,6 +399,25 @@ export function VideoStudioPanel(props: Props) {
       toast(t`動画を作り始めました。できたシーンから順に表示されます`)
     }
   }
+
+  // 購入から戻ってきた・購入画面を閉じたあと、残高が足りていれば控えた操作を続ける
+  const balanceKey = `${freeBalance}:${premiumBalance}`
+  useEffect(() => {
+    if (
+      !project ||
+      freeBalance === null ||
+      premiumBalance === null ||
+      isCoinDialogOpen
+    )
+      return
+    const resume = readResume()
+    if (!resume || resume.id !== project.nanoid) return
+    clearResume()
+    if (resume.action === "drawAll") drawAll()
+    if (resume.action === "render") void render()
+    if (resume.action === "keyframes") keyframes.resume()
+    // 残高・作品が変わったときだけ見る
+  }, [project?.nanoid, balanceKey, isCoinDialogOpen])
 
   const remove = async () => {
     if (!project) return
@@ -422,6 +532,19 @@ export function VideoStudioPanel(props: Props) {
       !keyframes.pending[scene.id] &&
       !keyframes.queued[scene.id],
   ).length
+  // これから要るコイン（絵 = フリー→プレミアム、動画 = プレミアムだけ）
+  const imageNeed =
+    imageCoins === null ? 0 : imageCoins * (toDraw + drawingCount)
+  const videoNeed =
+    project.cost.perScene *
+    project.scenes.filter(
+      (scene) =>
+        !(scene.video?.status === "done" && !scene.video.stale) &&
+        !["wait", "generating"].includes(scene.video?.status ?? ""),
+    ).length
+  const premiumNeed = videoNeed + Math.max(0, imageNeed - (freeBalance ?? 0))
+  const totalShortage =
+    premiumBalance === null ? 0 : Math.max(0, premiumNeed - premiumBalance)
   const allVideosDone =
     project.scenes.length > 0 &&
     project.scenes.every(
@@ -545,6 +668,94 @@ export function VideoStudioPanel(props: Props) {
         <p className="rounded-xl border border-destructive/40 bg-destructive/5 p-3 text-destructive text-sm">
           {project.error}
         </p>
+      )}
+
+      <StudioCharacters
+        characters={project.characters}
+        disabled={locked || busy !== null}
+        redraw={
+          project.scenes.some((scene) => scene.image)
+            ? {
+                count: project.scenes.length,
+                coins:
+                  imageCoins === null
+                    ? null
+                    : imageCoins * project.scenes.length,
+              }
+            : null
+        }
+        onSave={(characters) => run("save", "update", { characters })}
+        onRedrawAll={redrawAll}
+      />
+
+      {keyframes.blocked && (
+        <div
+          className="flex flex-col gap-2 rounded-xl border border-amber-400/60 bg-amber-50 p-3 text-sm dark:bg-amber-950/30"
+          data-testid="studio-blocked"
+        >
+          <p className="font-semibold">
+            {keyframes.blocked.kind === "coins"
+              ? t`コインが足りないため、絵の作成を一時停止しています`
+              : keyframes.blocked.kind === "freeOnly"
+                ? t`「生成にプレミアムコインを使わない」設定のため、絵の作成を一時停止しています`
+                : t`絵の作成を一時停止しています`}
+          </p>
+          <p className="text-muted-foreground text-xs">
+            {keyframes.blocked.message}
+          </p>
+          <p className="text-muted-foreground text-xs">
+            {t`作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。`}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {keyframes.blocked.kind === "coins" && (
+              <Button
+                size="sm"
+                onClick={() =>
+                  openPurchase(
+                    Math.max(imageShortage(drawingCount), imageCoins ?? 0),
+                    "keyframes",
+                  )
+                }
+              >
+                {t`コインを買って続ける`}
+              </Button>
+            )}
+            <Button size="sm" variant="outline" onClick={keyframes.resume}>
+              {t`続ける`}
+            </Button>
+            <Button size="sm" variant="ghost" onClick={keyframes.clearQueue}>
+              {t`やめる`}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {!locked && (imageNeed > 0 || videoNeed > 0) && (
+        <div
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border bg-muted/40 px-3 py-2 text-xs"
+          data-testid="studio-cost"
+        >
+          <span>
+            {t`これから: 絵 ${imageNeed} コイン ＋ 動画 ${videoNeed} プレミアムコイン`}
+          </span>
+          {freeBalance !== null && premiumBalance !== null && (
+            <span className="text-muted-foreground">
+              {t`手持ち: フリー ${freeBalance}・プレミアム ${premiumBalance}`}
+            </span>
+          )}
+          {totalShortage > 0 ? (
+            <Button
+              size="sm"
+              variant="outline"
+              className="h-7"
+              onClick={() => openPurchase(totalShortage, null)}
+            >
+              {t`足りない ${totalShortage} プレミアムコインを先に買う`}
+            </Button>
+          ) : (
+            <span className="text-emerald-600">{t`最後まで作れます`}</span>
+          )}
+        </div>
       )}
 
       {/* 次にすること */}
@@ -681,13 +892,10 @@ export function VideoStudioPanel(props: Props) {
         open={isCoinDialogOpen}
         onOpenChange={(value) => {
           setIsCoinDialogOpen(value)
+          // 閉じたら残高を取り直す（足りていれば控えた操作が続く）
           if (!value) coin.refresh()
         }}
-        initialCoinAmount={
-          premiumBalance !== null && project.cost.pending > premiumBalance
-            ? project.cost.pending - premiumBalance
-            : undefined
-        }
+        initialCoinAmount={purchaseAmount}
         successPath={`/video-generation?story=${project.nanoid}`}
         cancelPath={`/video-generation?story=${project.nanoid}`}
         hideTrigger

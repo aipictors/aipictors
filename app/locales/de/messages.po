@@ -6168,6 +6168,10 @@ msgstr "Suche löschen"
 msgid "効かない LoRA を外して、今のモデルで生成する"
 msgstr "Diese LoRAs entfernen und mit diesem Modell generieren"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "コインを買って続ける"
+msgstr "Münzen kaufen und fortfahren"
+
 #. placeholder {0}: Math.floor(sec / 60)
 #. placeholder {1}: sec % 60
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
@@ -6373,6 +6377,10 @@ msgstr "Text eingeben"
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "ログイン用のメールアドレス"
 msgstr "Anmelde-E-Mail"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "これから: 絵 {imageNeed} コイン ＋ 動画 {videoNeed} プレミアムコイン"
+msgstr "Als Nächstes: Bilder {imageNeed} Münzen + Video {videoNeed} Premium-Münzen"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 msgid "予約タスクを削除しました"
@@ -9123,6 +9131,10 @@ msgstr "Kurz gefasst"
 msgid "後背位"
 msgstr "Hündchenstellung"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "見た目のタグ"
+msgstr "Aussehen-Tags"
+
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "確認できませんでした"
 msgstr "Prüfung fehlgeschlagen"
@@ -9771,6 +9783,7 @@ msgstr "ab dem 2. Monat {litePrice}/Monat (inkl. MwSt.) {usd}"
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 msgid "名前"
 msgstr "Name"
 
@@ -10273,6 +10286,10 @@ msgstr "Heutiger Beitragsbonus: Noch nicht erhalten"
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{0}」を入力欄に入れる"
 msgstr "„{0}“ verwenden"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "手持ち: フリー {freeBalance}・プレミアム {premiumBalance}"
+msgstr "Vorhanden: Gratis {freeBalance} · Premium {premiumBalance}"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "退会する前に、理由を教えてください"
@@ -13839,6 +13856,10 @@ msgstr "Produktliste"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "元の絵を元にした修正（画像から生成）はライト以上のプランで使えます"
 msgstr "Bearbeitungen basierend auf dem Originalbild (Bild-zu-Bild) sind ab dem Lite-Tarif verfügbar"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "「生成にプレミアムコインを使わない」設定のため、絵の作成を一時停止しています"
+msgstr "Die Bilderstellung ist pausiert, da „Keine Premium-Münzen für Generierung verwenden“ aktiviert ist"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "画像修正タスクの作成に失敗しました"
@@ -18634,6 +18655,11 @@ msgstr "Die Analyse der Nutzer-ID ist fehlgeschlagen."
 msgid "記念祭"
 msgstr "Jubiläum"
 
+#. placeholder {0}: props.redraw.count
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "全部の絵を描き直す（{0} 枚）"
+msgstr "Alle Bilder neu zeichnen ({0})"
+
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "年齢区分（全年齢・R-15・R-18・R-18G）を運営が変更しました"
 msgstr "Das Team hat die Altersfreigabe (für alle Altersgruppen, R15, R18, R18G) geändert"
@@ -19929,6 +19955,10 @@ msgstr "Auf Aipictors generiert"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "作品ページに宣伝の帯と関連リンクへのボタン、一覧のサムネイルに PR のしるしが付きます"
 msgstr "Deine Werk-Seite erhält ein Werbebanner sowie einen Link-Button, und Vorschaubilder bekommen eine PR-Markierung"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "ここに書いた英語のタグが、その人物が出るすべてのシーンの絵に入ります。髪や服の色は先に書くと混ざりにくくなります（例: (dark blue hair:1.3)）。"
+msgstr "Diese englischen Tags werden in jedes Szenenbild eingefügt, in dem die Figur vorkommt. Haar- und Kleidungsfarben zuerst schreiben, damit sie sich nicht vermischen (z. B. (dark blue hair:1.3))."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "公式モデルに加えて、みんながアップロードしたモデルでも生成できます。"
@@ -23749,6 +23779,10 @@ msgctxt "meta"
 msgid "ユーザのマイページ"
 msgstr "Nutzerseite"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "最後まで作れます"
+msgstr "Reicht bis zum Ende"
+
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
 msgstr "Ziehen rückgängig machen"
@@ -24933,6 +24967,7 @@ msgstr "Ebene zum Bewegen ziehen. Oben rechts drehen, unten rechts skalieren."
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).products.$id/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 msgid "保存"
 msgstr "Speichern"
 
@@ -26066,6 +26101,10 @@ msgstr "Dieses Bild ersetzen"
 msgctxt "prompt-keyword"
 msgid "手の崩れ予防"
 msgstr "Hand-Verformung verhindern"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "足りない {totalShortage} プレミアムコインを先に買う"
+msgstr "Zuerst die fehlenden {totalShortage} Premium-Münzen kaufen"
 
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "1. 気に入ったスタンプを選ぶ"
@@ -32615,6 +32654,7 @@ msgstr "Muskulatur"
 #: app/components/market/market-dashboard-products.tsx
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} コイン"
 msgstr "{0} Münzen"
@@ -37152,6 +37192,7 @@ msgid "一覧から消す"
 msgstr "Aus der Liste entfernen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "続ける"
 msgstr "Tarif behalten"
 
@@ -40347,6 +40388,10 @@ msgstr "Empfohlene Einstellungen verwenden"
 msgid "猫耳のメイドさんが紅茶をいれているところ"
 msgstr "Ein Dienstmädchen mit Katzenohren, das Tee einschenkt"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作りかけの順番待ちはそのまま残っています。直したら「続ける」で続きから作ります。"
+msgstr "Deine wartenden Aufträge bleiben erhalten. Behebe das Problem und klicke auf „Fortfahren“, um weiterzumachen."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "プラン（出品メニュー）の作成とリクエストの受付"
@@ -41006,6 +41051,10 @@ msgstr "Heutiges Tagesthema „{themeName}“"
 #: app/components/mosaic-editor.tsx
 msgid "{0} か所にモザイクをかけました。足りない所は塗り足してください"
 msgstr "Mosaik auf {0} Bereich(e) angewendet. Male bei Bedarf weitere Stellen aus"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "絵の作成を一時停止しています"
+msgstr "Die Bilderstellung ist pausiert"
 
 #: app/routes/($lang)._main.plus._index/components/plus-note-list.tsx
 msgid "本プランに関し、規約違反に反する行為又は該当する恐れのある行為が確認された場合は特典を停止することがあります。AIイラスト生成で規約違反が発覚した場合はAIイラスト生成機能の停止となる場合がございます。詳細は当サービスの規約（"
@@ -44429,6 +44478,7 @@ msgstr "Das Besitzen mehrerer Konten ist durch die Nutzungsbedingungen verboten 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "やめる"
 msgstr "Abbrechen"
 
@@ -46157,6 +46207,10 @@ msgstr "Automatisch generieren (inkl. Tags)"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "所得税（源泉徴収）"
 msgstr "Quellensteuer"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+msgid "登場人物の見た目"
+msgstr "Aussehen der Figuren"
 
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "・ロゴの改変、色の変更は避けてください"
@@ -53239,6 +53293,10 @@ msgstr "Es dauert normalerweise etwa eine Minute. Sobald es fertig ist, benachri
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 msgid "大きく変える"
 msgstr "Mehr verändern"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "コインが足りないため、絵の作成を一時停止しています"
+msgstr "Die Bilderstellung ist pausiert, da die Münzen nicht reichen"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "月で"

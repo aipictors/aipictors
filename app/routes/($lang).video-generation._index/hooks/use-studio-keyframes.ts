@@ -75,7 +75,27 @@ const writePending = (projectId: string, value: Record<string, Pending>) => {
   }
 }
 
-export type KeyframeError = "model" | "coins" | "failed" | "timeout"
+/**
+ * 絵を作れなかった理由。coins = コイン不足・端末の無料の上限（プレミアムコインで続けられる）、
+ * freeOnly = 「生成にプレミアムコインを使わない」設定でフリーコインが足りない、verify = 本人確認が要る
+ */
+export type KeyframeError =
+  | "model"
+  | "coins"
+  | "freeOnly"
+  | "verify"
+  | "failed"
+  | "timeout"
+
+/** 画像生成の断りの文から理由を決める（サーバーの文言に合わせる） */
+export const toKeyframeError = (message: string): KeyframeError => {
+  if (/プレミアムコインを使わない|フリーコインが足りません/.test(message))
+    return "freeOnly"
+  if (/本人確認|お試し生成/.test(message)) return "verify"
+  if (/コイン|coin|足り|1つの端末|別のアカウントで無料/i.test(message))
+    return "coins"
+  return "failed"
+}
 
 /**
  * シーンの絵を今までの画像生成で作り、できたらシーンに結び付ける（onDone）。
@@ -92,6 +112,11 @@ export function useStudioKeyframes(props: {
   const projectId = props.project?.nanoid ?? null
   const [pending, setPending] = useState<Record<string, Pending>>({})
   const [errors, setErrors] = useState<Record<string, KeyframeError>>({})
+  // 断られたときのサーバーの文（画面にそのまま出す）
+  const [blocked, setBlocked] = useState<{
+    kind: KeyframeError
+    message: string
+  } | null>(null)
   const onDoneRef = useRef(props.onDone)
   onDoneRef.current = props.onDone
 
@@ -131,6 +156,7 @@ export function useStudioKeyframes(props: {
 
   useEffect(() => {
     setQueue([])
+    setBlocked(null)
   }, [projectId])
 
   /** シーンの絵を頼む（seed を変えると別の絵になる）。順番待ちに入れる */
@@ -181,10 +207,13 @@ export function useStudioKeyframes(props: {
       } catch (error) {
         const message = String((error as Error)?.message ?? "")
         if (/同時生成数/.test(message)) return "busy" as const
-        const kind: KeyframeError = /coin|コイン|足り/i.test(message)
-          ? "coins"
-          : "failed"
-        setErrors((prev) => ({ ...prev, [item.sceneId]: kind }))
+        const kind = toKeyframeError(message)
+        if (kind === "failed") {
+          setErrors((prev) => ({ ...prev, [item.sceneId]: kind }))
+        } else {
+          // コイン・設定・本人確認は直せば続けられるので、順番待ちは残して止める
+          setBlocked({ kind, message: message.replace(/^.*?Error:\s*/, "") })
+        }
         return kind
       }
     },
@@ -195,7 +224,7 @@ export function useStudioKeyframes(props: {
   useEffect(() => {
     const project = props.project
     const item = queue[0]
-    if (!project || !model || !item || sendingRef.current) return
+    if (!project || !model || !item || sendingRef.current || blocked) return
     sendingRef.current = true
     void send(item, project, model).then((outcome) => {
       if (outcome === "busy") {
@@ -209,12 +238,25 @@ export function useStudioKeyframes(props: {
         return
       }
       sendingRef.current = false
-      // コインが足りないときは残りも送らない
-      if (outcome === "coins") setQueue([])
-      else setQueue((prev) => prev.filter((queued) => queued !== item))
+      // 止めた（コイン・設定・本人確認）ときは順番待ちに残して、resume で続きから送る
+      if (outcome === "sent" || outcome === "failed") {
+        setQueue((prev) => prev.filter((queued) => queued !== item))
+      }
     })
     // pendingCount・tick が変わったら、断られた依頼を送り直す
-  }, [queue, model, props.project, send, pendingCount, tick])
+  }, [queue, model, props.project, send, pendingCount, tick, blocked])
+
+  /** コインを足した・設定を直したあと、止めた順番待ちを続きから送る */
+  const resume = useCallback(() => {
+    setBlocked(null)
+    setTick((value) => value + 1)
+  }, [])
+
+  /** 止めた順番待ちを取り消す */
+  const clearQueue = useCallback(() => {
+    setBlocked(null)
+    setQueue([])
+  }, [])
 
   // 待っている依頼の結果を取りに行く
   const pendingKey = Object.values(pending)
@@ -273,5 +315,15 @@ export function useStudioKeyframes(props: {
   }, [pendingKey, client, update])
 
   const queued = Object.fromEntries(queue.map((item) => [item.sceneId, true]))
-  return { models, model, pending, queued, errors, generate }
+  return {
+    models,
+    model,
+    pending,
+    queued,
+    errors,
+    blocked,
+    generate,
+    resume,
+    clearQueue,
+  }
 }
