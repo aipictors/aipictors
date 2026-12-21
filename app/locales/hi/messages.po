@@ -5709,6 +5709,10 @@ msgstr "नौ पूँछ वाली सफ़ेद लोमड़ी"
 msgid "シンプル"
 msgstr "सिंपल"
 
+#: app/routes/($lang).my.events/route.tsx
+msgid "下書きを削除しますか？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
 msgstr "डिटेल्स"
@@ -9291,6 +9295,10 @@ msgstr "बायाँ घुटना"
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "自分の写真を使う"
 msgstr "अपनी इमेज का उपयोग करें"
+
+#: app/routes/($lang).my.events/route.tsx
+msgid "下書きを削除しました"
+msgstr ""
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14430,6 +14438,10 @@ msgstr "केवल सीरीज़ डिलीट की जाएगी�
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "ポイント付きで受け取ったコメントはまだありません。"
 msgstr "अभी तक सपोर्ट के साथ कोई कमेंट नहीं मिला है।"
+
+#: app/routes/($lang).my.events/route.tsx
+msgid "この下書きは元に戻せません。"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20048,6 +20060,10 @@ msgstr "तारों भरा आकाश"
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "サムネイルなし"
 msgstr "कोई थंबनेल नहीं"
+
+#: app/routes/($lang).my.events/route.tsx
+msgid "下書きを削除"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"
@@ -28650,6 +28666,7 @@ msgstr "एक साथ चलने वाले जनरेशन"
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 #: app/routes/($lang).my._index/components/albums-list.tsx
 #: app/routes/($lang).my._index/components/folders-list.tsx
+#: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
@@ -40557,6 +40574,7 @@ msgstr "लिंक कॉपी करें"
 #: app/routes/($lang).my._index/components/my-collection-card.tsx
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
+#: app/routes/($lang).my.events/route.tsx
 msgid "削除する"
 msgstr "डिलीट करें"
 

@@ -4426,6 +4426,9 @@ type Mutation {
   """ユーザーイベントの公開状態を更新する"""
   updateUserEventStatus(input: UpdateUserEventStatusInput!): UserEventNode
 
+  """自分のユーザーイベントの下書きを削除する"""
+  deleteUserEvent(input: DeleteUserEventInput!): Boolean!
+
   """ユーザのプロフィールを作成する"""
   updateUserProfile(input: UpdateUserProfileInput!): UserNode!
 
@@ -6767,6 +6770,10 @@ input UpdateUserEventInput {
   thumbnailImageUrl: String
   title: String!
   visibilityType: String!
+}
+
+input DeleteUserEventInput {
+  slug: String!
 }
 
 input UpdateUserEventStatusInput {

@@ -25,6 +25,7 @@ import {
   StarIcon,
   TrophyIcon,
   UsersIcon,
+  Trash2Icon,
 } from "lucide-react"
 import { useContext, useState } from "react"
 import { toast } from "sonner"
@@ -142,6 +143,8 @@ const toDateText = (seconds: number) => {
 
 type PendingAction = {
   event: MyEvent
+  /** 下書きを削除する（公開状態の変更ではない） */
+  isDelete?: boolean
   visibilityType: VisibilityType
   forceEnd: boolean
   title: string
@@ -181,6 +184,11 @@ export default function MyEventsRoute() {
     UpdateStatusVars
   >(updateUserEventStatusMutation as never)
 
+  const [deleteEvent, { loading: isDeleting }] = useMutation<
+    { deleteUserEvent: boolean },
+    { input: { slug: string } }
+  >(deleteUserEventMutation as never)
+
   const events = data?.userEvents
 
   const countOf = (target: Phase) =>
@@ -199,6 +207,19 @@ export default function MyEventsRoute() {
 
   const onConfirm = async () => {
     if (pending === null) return
+    if (pending.isDelete) {
+      try {
+        await deleteEvent({
+          variables: { input: { slug: pending.event.slug } },
+        })
+        toast(tl`下書きを削除しました`)
+        void refetch()
+      } catch {
+        toast.error(tl`削除できませんでした`)
+      }
+      setPending(null)
+      return
+    }
     try {
       await updateStatus({
         variables: {
@@ -434,6 +455,26 @@ export default function MyEventsRoute() {
                           })}
                         </DropdownMenuItem>
                       )}
+                      {event.visibilityType === "DRAFT" && (
+                        <DropdownMenuItem
+                          className="text-destructive focus:text-destructive"
+                          data-testid="my-event-delete-draft"
+                          onSelect={() =>
+                            setPending({
+                              event,
+                              isDelete: true,
+                              visibilityType: "DRAFT",
+                              forceEnd: false,
+                              title: tl`下書きを削除しますか？`,
+                              description: tl`この下書きは元に戻せません。`,
+                              label: tl`削除する`,
+                            })
+                          }
+                        >
+                          <Trash2Icon className="mr-2 size-4" />
+                          {tl`下書きを削除`}
+                        </DropdownMenuItem>
+                      )}
                       {canEnd && (
                         <DropdownMenuItem
                           className="text-destructive focus:text-destructive"
@@ -513,7 +554,7 @@ export default function MyEventsRoute() {
           <AlertDialogFooter>
             <AlertDialogCancel>{tl`キャンセル`}</AlertDialogCancel>
             <AlertDialogAction
-              disabled={isUpdating}
+              disabled={isUpdating || isDeleting}
               onClick={() => void onConfirm()}
             >
               {pending?.label}
@@ -544,6 +585,12 @@ const myEventsQuery = graphql(
       favoriteCount
       rankingEnabled
     }
+  }`,
+)
+
+const deleteUserEventMutation = graphql(
+  `mutation DeleteUserEvent($input: DeleteUserEventInput!) {
+    deleteUserEvent(input: $input)
   }`,
 )
 
