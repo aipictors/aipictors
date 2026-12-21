@@ -19923,7 +19923,7 @@ msgstr "Đăng ký học bằng hạn mức miễn phí (còn {freeLeft} lần t
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "性的な内容は NSFW モードをオンにすると作れます"
-msgstr ""
+msgstr "Bạn có thể tạo nội dung nhạy cảm bằng cách bật chế độ NSFW"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -25012,7 +25012,7 @@ msgstr "Mô hình dành cho R18"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
-msgstr ""
+msgstr "Sẽ tạo video dành cho người lớn. Nhân vật phải là người trưởng thành và được tạo với chất lượng tiêu chuẩn Studio (không thể sử dụng hạn mức miễn phí)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40543,7 +40543,7 @@ msgstr "Đây là những bình luận vừa được đăng trên tác phẩm. 
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
-msgstr ""
+msgstr "Vui lòng đảm bảo nhân vật chỉ là người trưởng thành. Không được tạo nội dung gợi nhớ đến trẻ em hoặc nội dung không có sự đồng thuận"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
@@ -45336,7 +45336,7 @@ msgstr "Tác giả hình ảnh AI phong cách {style} (R18)"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW の動画は標準画質だけです"
-msgstr ""
+msgstr "Video NSFW chỉ có sẵn ở chất lượng tiêu chuẩn"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"

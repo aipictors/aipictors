@@ -19921,7 +19921,7 @@ msgstr "使用免費額度申請學習（本月剩餘 {freeLeft} 次）"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "性的な内容は NSFW モードをオンにすると作れます"
-msgstr ""
+msgstr "開啟 NSFW 模式即可生成敏感內容"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -25011,7 +25011,7 @@ msgstr "R18 專用模型"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
-msgstr ""
+msgstr "將生成成人向影片。登場人物必須為成人，且使用 Studio 標準畫質製作（無法使用免費額度）"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40542,7 +40542,7 @@ msgstr "剛發布在作品上的留言。點擊縮圖即可跳到該留言。"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
-msgstr ""
+msgstr "請確保登場人物均為成人。禁止生成涉及兒童或未經同意的內容"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
@@ -45335,7 +45335,7 @@ msgstr "{style} 的 AI 插圖創作者（R18）"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW の動画は標準画質だけです"
-msgstr ""
+msgstr "NSFW 影片僅支援標準畫質"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
