@@ -292,12 +292,13 @@ export function VideoGenerationPage() {
     }
   }, [])
 
-  const setNsfw = (next: boolean) => {
+  /** 切り替えたら true（18 歳以上の確認でやめたら false） */
+  const setNsfw = (next: boolean): boolean => {
     if (
       next &&
       !window.confirm(t`18歳以上の方だけが使えます。18歳以上ですか？`)
     ) {
-      return
+      return false
     }
     setNsfwState(next)
     if (next) setQuality("NORMAL")
@@ -307,6 +308,7 @@ export function VideoGenerationPage() {
     } catch {
       // 覚えないだけ
     }
+    return true
   }
 
   useEffect(() => {
@@ -682,6 +684,27 @@ export function VideoGenerationPage() {
     requestAnimationFrame(() =>
       formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }),
     )
+  }
+
+  /**
+   * R18 の画像で全年齢向けの確認に止まった動画を、NSFW（18 歳以上）モードで作り直す。
+   * 18 歳以上の確認（setNsfw）を挟み、同じ内容をフォームに入れるまで。押して作るのは本人
+   */
+  const onRetryNsfw = (task: VideoTaskView) => {
+    if (
+      !window.confirm(
+        t`この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？`,
+      )
+    ) {
+      return
+    }
+    // 画質などを戻す onReuse のあとに NSFW（標準画質）へ切り替える
+    onReuse(task, true)
+    if (!isNsfw && !setNsfw(true)) {
+      toast(
+        t`NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました`,
+      )
+    }
   }
 
   if (auth.isLoading) {
@@ -1065,6 +1088,9 @@ export function VideoGenerationPage() {
                 isBusy={busyNanoid === item.task.nanoid}
                 onOpen={setOpenNanoid}
                 onReuse={(reused) => onReuse(reused)}
+                onRetryNsfw={
+                  config?.nsfwAvailable === true ? onRetryNsfw : undefined
+                }
                 onPost={onPost}
                 onCopyPrompt={(copied) => void onCopyPrompt(copied)}
                 onCancel={onCancel}
@@ -1150,6 +1176,7 @@ export function VideoGenerationPage() {
               : null
           }
           onReuse={onReuse}
+          onRetryNsfw={config?.nsfwAvailable === true ? onRetryNsfw : undefined}
           onPost={onPost}
           onCopyPrompt={(item) => void onCopyPrompt(item)}
           onDelete={(nanoid) => {
@@ -1275,6 +1302,7 @@ export function VideoGenerationPage() {
             : null
         }
         onReuse={onReuse}
+        onRetryNsfw={config?.nsfwAvailable === true ? onRetryNsfw : undefined}
         onPost={onPost}
         onCopyPrompt={(item) => void onCopyPrompt(item)}
         onDelete={(nanoid) => {

@@ -26,6 +26,7 @@ import type {
 import {
   isActiveVideoStatus,
   isAipictorsImageUrl,
+  isNsfwRetryTask,
   VIDEO_ASPECT_OPTIONS,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 
@@ -37,6 +38,8 @@ type Props = Omit<VideoTaskActions, "onOpen" | "onReuse" | "onCancel"> & {
   onNext: (() => void) | null
   /** 同じ内容でもう一度（withImage: 元画像も入れる） */
   onReuse: (task: VideoTaskView, withImage: boolean) => void
+  /** R18 の画像で止まった動画を、確認のうえ NSFW モードで作り直す（NSFW を使えるときだけ渡す） */
+  onRetryNsfw?: (task: VideoTaskView) => void
 }
 
 /**
@@ -198,6 +201,15 @@ export function VideoTaskDetailDialog(props: Props) {
               )}
 
               <div className="mt-auto flex flex-col gap-2">
+                {props.onRetryNsfw && isNsfwRetryTask(task) && (
+                  <Button
+                    onClick={() => props.onRetryNsfw?.(task)}
+                    className="bg-rose-600 text-white hover:bg-rose-700"
+                    data-testid="video-detail-retry-nsfw"
+                  >
+                    {t`NSFW（18歳以上）モードで作り直す`}
+                  </Button>
+                )}
                 <Button
                   onClick={() => props.onReuse(task, true)}
                   className="bg-gradient-to-r from-fuchsia-500 via-violet-500 to-sky-500 text-white hover:opacity-90"

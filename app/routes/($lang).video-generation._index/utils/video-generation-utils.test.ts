@@ -6,6 +6,7 @@ import {
   formatVideoTaskTime,
   hasActiveVideoTask,
   isAipictorsImageUrl,
+  isNsfwRetryTask,
   isSafeVideoUrl,
   isVideoDurationAllowed,
   parseVideoSearch,
@@ -225,5 +226,22 @@ describe("video-generation-utils", () => {
     expect(formatVideoTaskTime(today, now, "ja")).toBe("09:05")
     expect(formatVideoTaskTime(lastWeek, now, "ja")).toContain("11/30")
     expect(formatVideoTaskTime(0, now, "ja")).toBe("")
+  })
+})
+
+describe("isNsfwRetryTask", () => {
+  test("R18 の画像で止まった失敗だけ、NSFW で作り直せる", () => {
+    const error =
+      "R18の画像のため、このモードでは作れません。NSFW（18歳以上）モードで作り直せます（コインは返却しました）"
+    expect(isNsfwRetryTask({ status: "ERROR", error })).toBe(true)
+    expect(isNsfwRetryTask({ status: "DONE", error })).toBe(false)
+    expect(
+      isNsfwRetryTask({
+        status: "ERROR",
+        error:
+          "動画にできるのは全年齢向けの画像だけです（コインは返却しました）",
+      }),
+    ).toBe(false)
+    expect(isNsfwRetryTask({ status: "ERROR", error: null })).toBe(false)
   })
 })

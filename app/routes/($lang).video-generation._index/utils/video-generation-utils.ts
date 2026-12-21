@@ -350,3 +350,16 @@ export const formatVideoTaskTime = (
     minute: "2-digit",
   })
 }
+
+/**
+ * 全年齢向けの確認で止まったが、NSFW（18 歳以上）モードなら作れる画像のエラー文の先頭
+ * （aipictors-api の VIDEO_NSFW_RETRY_ERROR。文言を変えるときは両方直す）
+ */
+export const NSFW_RETRY_ERROR_MARK = "R18の画像のため"
+
+export const isNsfwRetryTask = (task: {
+  status: string
+  error: string | null
+}) =>
+  task.status === "ERROR" &&
+  (task.error ?? "").startsWith(NSFW_RETRY_ERROR_MARK)

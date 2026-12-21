@@ -78,3 +78,34 @@ test("押すと詳細を開き、「もう一度」で同じ内容を渡す", ()
   expect(opened).toEqual(["abc"])
   expect(reused).toEqual(["abc"])
 })
+
+const nsfwRetryTask: VideoTaskView = {
+  ...task,
+  status: "ERROR",
+  resultUrl: null,
+  thumbUrl: null,
+  error:
+    "R18の画像のため、このモードでは作れません。NSFW（18歳以上）モードで作り直せます（コインは返却しました）",
+}
+
+test("R18の画像で止まった動画には、NSFW を使えるときだけ「NSFWで作り直す」を出す", () => {
+  const retried: string[] = []
+  const withNsfw = renderCard({
+    task: nsfwRetryTask,
+    onRetryNsfw: (item) => retried.push(item.nanoid),
+  })
+  fireEvent.click(withNsfw.getByTestId("video-retry-nsfw-button"))
+  expect(retried).toEqual(["abc"])
+  cleanup()
+
+  const without = renderCard({ task: nsfwRetryTask })
+  expect(without.queryByTestId("video-retry-nsfw-button")).toBeNull()
+  cleanup()
+
+  // ほかの失敗には出さない
+  const other = renderCard({
+    task: { ...nsfwRetryTask, error: "生成に失敗しました" },
+    onRetryNsfw: () => {},
+  })
+  expect(other.queryByTestId("video-retry-nsfw-button")).toBeNull()
+})
