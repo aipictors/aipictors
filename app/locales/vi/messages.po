@@ -148,7 +148,7 @@ msgstr "Sửa ghi chú"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
-msgstr ""
+msgstr "Tác giả đã ngừng công khai sticker này. Những người dùng đã thêm nó vào sticker của mình vẫn có thể tiếp tục sử dụng trong bình luận."
 
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -7031,7 +7031,7 @@ msgstr "Bật"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
-msgstr ""
+msgstr "Đây là sticker đã bị tác giả ngừng công khai. Nếu bạn gỡ bỏ, bạn sẽ không thể thêm lại được nữa."
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
@@ -8694,7 +8694,7 @@ msgstr "Tạo thử ảnh AI chân thực như ảnh chụp"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを編集しました"
-msgstr ""
+msgstr "Đã chỉnh sửa sticker"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -23668,7 +23668,7 @@ msgstr "Bạn gặp khó khăn? Hãy thử hỏi qua trò chuyện nhé!"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像・タイトルなどを編集"
-msgstr ""
+msgstr "Chỉnh sửa hình ảnh, tiêu đề, v.v."
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
@@ -39268,7 +39268,7 @@ msgstr "Biến ý tưởng thành kịch bản, các cảnh và video."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
-msgstr ""
+msgstr "Đây là sticker đã ngừng công khai. Tác giả đã ngừng công khai nó, nhưng vì bạn đã thêm vào sticker của mình nên bạn vẫn có thể sử dụng trong bình luận."
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
@@ -40508,7 +40508,7 @@ msgstr "Vui lòng đợi..."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
-msgstr ""
+msgstr "Khi thay đổi hình ảnh, sticker của những người đã thêm cũng sẽ tự động cập nhật. Các sticker đã dùng trong bình luận sẽ giữ nguyên hình ảnh tại thời điểm sử dụng. Bạn được phép chỉnh sửa tối đa {STICKER_EDIT_DAILY_LIMIT} lần mỗi ngày (giờ Nhật Bản) cho mỗi sticker."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
@@ -41444,7 +41444,7 @@ msgstr "Không tìm thấy nút Tạo. Vui lòng làm mới trang."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像の変更を取り消す"
-msgstr ""
+msgstr "Hủy thay đổi hình ảnh"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -44017,7 +44017,7 @@ msgstr "Có thể đăng video miễn phí tối đa 30 giây/video, tổng 60 g
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "編集できませんでした"
-msgstr ""
+msgstr "Không thể chỉnh sửa"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
@@ -45473,7 +45473,7 @@ msgstr "Phân loại khung"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "非公開済みのスタンプです"
-msgstr ""
+msgstr "Đây là sticker đã ngừng công khai"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46307,7 +46307,7 @@ msgstr "Quá trình tạo video thất bại."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
-msgstr ""
+msgstr "Đây là sticker đã ngừng công khai."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52666,7 +52666,7 @@ msgstr "Nhà sáng tạo này chỉ nhận đặt hàng bằng xu premium."
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "非公開済み"
-msgstr ""
+msgstr "Đã ngừng công khai"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"

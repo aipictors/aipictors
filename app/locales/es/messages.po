@@ -148,7 +148,7 @@ msgstr "Editar nota"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
-msgstr ""
+msgstr "El autor ha dejado de publicar este sticker. Las personas que ya lo hayan añadido a sus stickers podrán seguir usándolo en los comentarios."
 
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -7030,7 +7030,7 @@ msgstr "Activar"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
-msgstr ""
+msgstr "Este sticker ha sido retirado por el autor. Si lo eliminas, no podrás volver a añadirlo."
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
@@ -8693,7 +8693,7 @@ msgstr "Crea una imagen con IA que parezca foto"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを編集しました"
-msgstr ""
+msgstr "Sticker editado"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -23666,7 +23666,7 @@ msgstr "¿Necesitas ayuda? ¡Pregunta en el chat!"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像・タイトルなどを編集"
-msgstr ""
+msgstr "Editar imagen, título, etc."
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
@@ -39266,7 +39266,7 @@ msgstr "Convierte una idea en un guion, escenas y un video."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
-msgstr ""
+msgstr "Este sticker no está publicado. El autor ha dejado de publicarlo, pero como ya lo has añadido a tus stickers, puedes seguir usándolo en los comentarios."
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
@@ -40506,7 +40506,7 @@ msgstr "Por favor, espera..."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
-msgstr ""
+msgstr "Al cambiar la imagen, el sticker se actualizará automáticamente para quienes lo hayan añadido. Los stickers ya utilizados en comentarios conservarán la imagen original. Puedes editar cada sticker hasta {STICKER_EDIT_DAILY_LIMIT} vez/veces al día (hora de Japón)."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
@@ -41442,7 +41442,7 @@ msgstr "No se encontró el botón de Generar. Por favor, actualiza la página."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像の変更を取り消す"
-msgstr ""
+msgstr "Cancelar cambio de imagen"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -44015,7 +44015,7 @@ msgstr "Videos: hasta 30 segundos cada uno y 60 segundos al día gratis, o 60 se
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "編集できませんでした"
-msgstr ""
+msgstr "No se pudo editar"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
@@ -45471,7 +45471,7 @@ msgstr "Categorías de marcos"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "非公開済みのスタンプです"
-msgstr ""
+msgstr "Este sticker no está publicado"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46305,7 +46305,7 @@ msgstr "Error en el procesamiento de la generación de video."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
-msgstr ""
+msgstr "Este sticker no está publicado."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52664,7 +52664,7 @@ msgstr "Este creador solo acepta monedas premium."
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "非公開済み"
-msgstr ""
+msgstr "No publicado"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"

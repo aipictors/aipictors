@@ -148,7 +148,7 @@ msgstr "비고 편집"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
-msgstr ""
+msgstr "작가가 이 스티커의 공개를 중단했습니다. 이미 마이 스티커에 추가한 사용자는 계속해서 댓글에 사용할 수 있습니다."
 
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -7030,7 +7030,7 @@ msgstr "켜기"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
-msgstr ""
+msgstr "작가가 공개를 중단한 스티커입니다. 삭제하면 다시 추가할 수 없습니다."
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
@@ -8693,7 +8693,7 @@ msgstr "사진 같은 AI 이미지 만들어 보기"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを編集しました"
-msgstr ""
+msgstr "스티커를 수정했습니다"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -23666,7 +23666,7 @@ msgstr "도움이 필요하신가요? 채팅으로 물어보세요!"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像・タイトルなどを編集"
-msgstr ""
+msgstr "이미지, 제목 등을 수정"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
@@ -39266,7 +39266,7 @@ msgstr "아이디어에서 스크립트·장면·동영상을 만듭니다."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
-msgstr ""
+msgstr "공개가 중단된 스티커입니다. 작가가 공개를 중단했으나 이미 마이 스티커에 추가되어 있으므로 계속해서 댓글에 사용할 수 있습니다."
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
@@ -40506,7 +40506,7 @@ msgstr "잠시 기다려 주세요..."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
-msgstr ""
+msgstr "이미지를 변경하면 추가한 사용자의 스티커도 자동으로 새 이미지로 바뀝니다. 이미 댓글 등에 사용된 스티커는 사용 당시의 이미지를 그대로 유지합니다. 수정은 스티커 1개당 하루(일본 시간 기준) {STICKER_EDIT_DAILY_LIMIT}회까지 가능합니다."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
@@ -41442,7 +41442,7 @@ msgstr "생성 버튼을 찾을 수 없어요. 화면을 새로고침해 주세�
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像の変更を取り消す"
-msgstr ""
+msgstr "이미지 변경 취소"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -44015,7 +44015,7 @@ msgstr "동영상은 무료로 1개당 30초, 하루 합계 60초까지, 유료 
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "編集できませんでした"
-msgstr ""
+msgstr "수정하지 못했습니다"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
@@ -45471,7 +45471,7 @@ msgstr "프레임 분류"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "非公開済みのスタンプです"
-msgstr ""
+msgstr "공개가 중단된 스티커입니다"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46305,7 +46305,7 @@ msgstr "동영상 생성 처리 중 오류가 발생했습니다."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
-msgstr ""
+msgstr "공개가 중단된 스티커입니다."
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52664,7 +52664,7 @@ msgstr "이 크리에이터는 프리미엄 코인으로만 의뢰를 받아요.
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "非公開済み"
-msgstr ""
+msgstr "공개 중단됨"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"

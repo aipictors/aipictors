@@ -148,7 +148,7 @@ msgstr "नोट संपादित करें"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
-msgstr ""
+msgstr "इस स्टिकर को लेखक ने प्रकाशित करना बंद कर दिया है। जिन यूज़र्स ने इसे पहले ही अपने स्टिकर में जोड़ लिया है, वे कमेंट में इसका इस्तेमाल जारी रख सकते हैं।"
 
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
@@ -7030,7 +7030,7 @@ msgstr "चालू करें"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
-msgstr ""
+msgstr "यह एक ऐसा स्टिकर है जिसे लेखक ने प्रकाशित करना बंद कर दिया है। यदि आप इसे हटाते हैं, तो आप इसे दोबारा नहीं जोड़ पाएंगे।"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
@@ -8693,7 +8693,7 @@ msgstr "फ़ोटो जैसी AI इमेज बनाएँ"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプを編集しました"
-msgstr ""
+msgstr "स्टिकर को एडिट कर दिया गया है"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -23666,7 +23666,7 @@ msgstr "क्या कोई समस्या है? चैट में �
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像・タイトルなどを編集"
-msgstr ""
+msgstr "इमेज, टाइटल आदि एडिट करें"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
@@ -39266,7 +39266,7 @@ msgstr "आईडिया से स्क्रिप्ट, सीन और 
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
-msgstr ""
+msgstr "यह एक अनपब्लिश किया गया स्टिकर है। लेखक ने इसे प्रकाशित करना बंद कर दिया है, लेकिन चूंकि आपने इसे अपने स्टिकर में जोड़ लिया है, आप कमेंट में इसका इस्तेमाल जारी रख सकते हैं।"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
@@ -40506,7 +40506,7 @@ msgstr "कृपया प्रतीक्षा करें..."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
-msgstr ""
+msgstr "इमेज बदलने पर, इसे जोड़ने वाले लोगों के स्टिकर भी अपने आप अपडेट हो जाएंगे। कमेंट आदि में पहले से इस्तेमाल किए जा चुके स्टिकर, इस्तेमाल के समय की इमेज के साथ ही रहेंगे। हर स्टिकर को प्रति दिन (JST) अधिकतम {STICKER_EDIT_DAILY_LIMIT} बार एडिट किया जा सकता है।"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
@@ -41442,7 +41442,7 @@ msgstr "जनरेट बटन नहीं मिला। कृपया �
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像の変更を取り消す"
-msgstr ""
+msgstr "इमेज में किया गया बदलाव रद्द करें"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -44015,7 +44015,7 @@ msgstr "वीडियो: फ़्री में हर एक 30 सेक
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "編集できませんでした"
-msgstr ""
+msgstr "एडिट नहीं हो सका"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
@@ -45471,7 +45471,7 @@ msgstr "फ़्रेम की कैटेगरी"
 
 #: app/routes/($lang)._main.stickers.$sticker/route.tsx
 msgid "非公開済みのスタンプです"
-msgstr ""
+msgstr "यह एक अनपब्लिश किया गया स्टिकर है"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46305,7 +46305,7 @@ msgstr "वीडियो जनरेशन की प्रक्रिया
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
-msgstr ""
+msgstr "यह एक अनपब्लिश किया गया स्टिकर है।"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52664,7 +52664,7 @@ msgstr "यह क्रिएटर केवल प्रीमियम क�
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "非公開済み"
-msgstr ""
+msgstr "अनपब्लिश किया गया"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"
