@@ -26907,6 +26907,10 @@ msgstr "आप ज़्यादा से ज़्यादा {limit} LoRA �
 msgid "テスト通知を送りました。数秒たっても届かないときは、下の「通知が届かないとき」をご確認ください。"
 msgstr "टेस्ट सूचना भेज दी गई है। अगर यह कुछ सेकंड में नहीं मिलती, तो नीचे “सूचनाएँ नहीं मिल रही हैं?” देखें।"
 
+#: app/components/login-dialog-content.tsx
+msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts

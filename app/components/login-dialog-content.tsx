@@ -1,7 +1,6 @@
-import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
+import { useLingui } from "@lingui/react/macro"
 import { RiGoogleFill, RiTwitterXFill } from "@remixicon/react"
-import { Link } from "~/lib/app/locale-router"
 import {
   GoogleAuthProvider,
   getAuth,
@@ -19,7 +18,7 @@ import {
   Loader2Icon,
   MailCheckIcon,
 } from "lucide-react"
-import { Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { LineLoggedInButton } from "~/components/button/line-logged-in-button"
 import { LineLoggedInWithUrlButton } from "~/components/line-logged-in-with-url-button"
@@ -27,6 +26,7 @@ import { PasswordLoginForm } from "~/components/password-login-form"
 import { SocialLoginButton } from "~/components/social-login-button"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { FormLogin } from "~/types/form-login"
 import {
@@ -59,6 +59,7 @@ export function LoginDialogContent(): React.ReactNode {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   /** パスワードで入れなかった（ID の勘違い・SNS で作ったアカウントのことが多いので、復旧ページを案内する） */
   const [isPasswordFailed, setIsPasswordFailed] = useState(false)
+  const passwordErrorRef = useRef<HTMLDivElement>(null)
   const [isInApp, setIsInApp] = useState(false)
   const [lastMethod, setLastMethod] = useState<LoginMethod | null>(null)
   const [isPasswordOpen, setIsPasswordOpen] = useState(false)
@@ -78,6 +79,15 @@ export function LoginDialogContent(): React.ReactNode {
     if (last === "password") setIsPasswordOpen(true)
   }, [])
 
+  // パスワードのエラーが出たら、その場所まで送る（ログインボタンの下）
+  useEffect(() => {
+    if (!errorMessage || !isPasswordFailed) return
+    passwordErrorRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    })
+  }, [errorMessage, isPasswordFailed])
+
   useEffect(() => {
     if (resendSeconds <= 0) return
     const timer = setTimeout(() => setResendSeconds((s) => s - 1), 1000)
@@ -88,20 +98,30 @@ export function LoginDialogContent(): React.ReactNode {
     setErrorMessage(null)
     setIsPasswordFailed(false)
     try {
-      const result = await mutation({
-        variables: {
-          input: {
-            login: form.login,
-            password: form.password,
+      // 返事が来ないとずっとくるくるしたままになるので、20 秒で止めて知らせる
+      const result = await withTimeout(
+        mutation({
+          variables: {
+            input: {
+              login: form.login,
+              password: form.password,
+            },
           },
-        },
-      })
+        }),
+        LOGIN_TIMEOUT_MS,
+        t`通信に時間がかかっています。電波の良いところで、もう一度お試しください。`,
+      )
       const token = result.data?.loginWithPassword.token ?? null
       if (token === null) {
         setErrorMessage(t`ログインに失敗しました。`)
+        setIsPasswordFailed(true)
         return
       }
-      await signInWithCustomToken(getAuth(), token)
+      await withTimeout(
+        signInWithCustomToken(getAuth(), token),
+        LOGIN_TIMEOUT_MS,
+        t`通信に時間がかかっています。電波の良いところで、もう一度お試しください。`,
+      )
       writeLastLoginMethod("password")
       toast(t`ログインしました。`)
     } catch (error) {
@@ -151,6 +171,29 @@ export function LoginDialogContent(): React.ReactNode {
   const badgeFor = (method: LoginMethod) =>
     lastMethod === method ? <LastUsedBadge /> : undefined
 
+  const errorAlert = errorMessage ? (
+    <div
+      role="alert"
+      className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm leading-relaxed"
+    >
+      <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
+      <div className="min-w-0 space-y-1">
+        <p className="break-words">{errorMessage}</p>
+        {isPasswordFailed && (
+          <p className="text-muted-foreground text-xs">
+            {t`GoogleやXなどで作ったアカウントにはパスワードがありません。`}
+            <Link
+              to="/account/recovery"
+              className="ml-1 font-medium text-foreground underline"
+            >
+              {t`元のアカウントを探す`}
+            </Link>
+          </p>
+        )}
+      </div>
+    </div>
+  ) : null
+
   return (
     <div className="space-y-4">
       {/* ログインと新規登録が同じボタンなので、前と違う方法を選ぶと黙って別のアカウントができる。先にそれを伝える */}
@@ -187,28 +230,8 @@ export function LoginDialogContent(): React.ReactNode {
         </div>
       )}
 
-      {errorMessage && (
-        <div
-          role="alert"
-          className="flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm leading-relaxed"
-        >
-          <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
-          <div className="min-w-0 space-y-1">
-            <p className="break-words">{errorMessage}</p>
-            {isPasswordFailed && (
-              <p className="text-muted-foreground text-xs">
-                {t`GoogleやXなどで作ったアカウントにはパスワードがありません。`}
-                <Link
-                  to="/account/recovery"
-                  className="ml-1 font-medium text-foreground underline"
-                >
-                  {t`元のアカウントを探す`}
-                </Link>
-              </p>
-            )}
-          </div>
-        </div>
-      )}
+      {/* パスワードのエラーはパスワードの欄の下に出す（上に出すと、スマホでは画面の外で何も起きないように見えていた） */}
+      {errorMessage && !isPasswordFailed && errorAlert}
 
       <div className="flex flex-col gap-2">
         <SocialLoginButton
@@ -341,6 +364,11 @@ export function LoginDialogContent(): React.ReactNode {
         {isPasswordOpen && (
           <div className="pt-2">
             <PasswordLoginForm onSubmit={onLogin} isLoading={isLoading} />
+            {errorMessage && isPasswordFailed && (
+              <div ref={passwordErrorRef} className="pt-3">
+                {errorAlert}
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -364,7 +392,7 @@ export function LoginDialogContent(): React.ReactNode {
       <p className="text-center text-[11px] text-muted-foreground leading-relaxed">
         {t`続けると`}
         <Link to="/terms" target="_blank" className="underline">
-          {t({ message: `利用規約`, context: "Terms" })}
+          {t({ message: "利用規約", context: "Terms" })}
         </Link>
         {t`と`}
         <Link to="/privacy" target="_blank" className="underline">
@@ -389,3 +417,23 @@ const sendEmailAuthLinkMutationDocument = gql`
     sendEmailAuthLink(input: $input)
   }
 `
+
+const LOGIN_TIMEOUT_MS = 20_000
+
+/**
+ * ms 以内に終わらなければ message のエラーにする（元の処理は止まらないが、画面は待たせない）
+ */
+const withTimeout = <T,>(promise: Promise<T>, ms: number, message: string) =>
+  new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), ms)
+    promise.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
+  })

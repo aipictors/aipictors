@@ -26908,6 +26908,10 @@ msgstr "Você pode usar até {limit} LoRAs. Remova um antes de adicionar outro"
 msgid "テスト通知を送りました。数秒たっても届かないときは、下の「通知が届かないとき」をご確認ください。"
 msgstr "Notificação de teste enviada. Se não chegar em alguns segundos, veja “Não está recebendo notificações?” abaixo."
 
+#: app/components/login-dialog-content.tsx
+msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
 #: app/routes/($lang).generation._index/utils/scene-3d.ts
