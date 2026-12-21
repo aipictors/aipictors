@@ -13358,7 +13358,7 @@ msgstr "dan kumpulkan dari semua orang"
 #. placeholder {0}: project.sceneCount
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "{0}シーン"
-msgstr ""
+msgstr "{0} adegan"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
@@ -15845,7 +15845,7 @@ msgstr "Pulihkan"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "無題のストーリー"
-msgstr ""
+msgstr "Cerita tanpa judul"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -52699,7 +52699,7 @@ msgstr "Model menentukan sebagian besar tampilan. Mulailah dengan mencoba prompt
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "うまくいかなかったシーンがあります"
-msgstr ""
+msgstr "Ada adegan yang gagal"
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

@@ -15844,7 +15844,7 @@ msgstr "Восстановить"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "無題のストーリー"
-msgstr ""
+msgstr "История без названия"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -52697,7 +52697,7 @@ msgstr "Модель определяет большую часть стиля. 
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "うまくいかなかったシーンがあります"
-msgstr ""
+msgstr "Некоторые сцены не удалось сгенерировать"
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

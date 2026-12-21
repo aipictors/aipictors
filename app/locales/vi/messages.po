@@ -13358,7 +13358,7 @@ msgstr "Hãy mở nhận từ mọi người"
 #. placeholder {0}: project.sceneCount
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "{0}シーン"
-msgstr ""
+msgstr "{0} cảnh"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
@@ -15845,7 +15845,7 @@ msgstr "Khôi phục"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "無題のストーリー"
-msgstr ""
+msgstr "Câu chuyện chưa đặt tên"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -52699,7 +52699,7 @@ msgstr "Mô hình sẽ quyết định phần lớn phong cách. Hãy thử bắ
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "うまくいかなかったシーンがあります"
-msgstr ""
+msgstr "Có cảnh đã tạo không thành công"
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

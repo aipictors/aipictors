@@ -13358,7 +13358,7 @@ msgstr "Ouvrir les commandes à tous"
 #. placeholder {0}: project.sceneCount
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "{0}シーン"
-msgstr ""
+msgstr "{0} scènes"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
@@ -15845,7 +15845,7 @@ msgstr "Restaurer"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "無題のストーリー"
-msgstr ""
+msgstr "Histoire sans titre"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -52699,7 +52699,7 @@ msgstr "Le modèle détermine l'essentiel du rendu. Commencez par essayer un pro
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "うまくいかなかったシーンがあります"
-msgstr ""
+msgstr "Certaines scènes ont échoué"
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

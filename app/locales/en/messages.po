@@ -13364,7 +13364,7 @@ msgstr "and let everyone submit"
 #. placeholder {0}: project.sceneCount
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "{0}シーン"
-msgstr ""
+msgstr "{0} scenes"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
@@ -15851,7 +15851,7 @@ msgstr "Restore"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "無題のストーリー"
-msgstr ""
+msgstr "Untitled story"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -52705,7 +52705,7 @@ msgstr "The model decides most of the look. Start by trying a prompt."
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "うまくいかなかったシーンがあります"
-msgstr ""
+msgstr "There are scenes that failed"
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

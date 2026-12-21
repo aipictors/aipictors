@@ -13357,7 +13357,7 @@ msgstr "向大家徵稿吧"
 #. placeholder {0}: project.sceneCount
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "{0}シーン"
-msgstr ""
+msgstr "{0} 個場景"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
@@ -15844,7 +15844,7 @@ msgstr "恢復"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "無題のストーリー"
-msgstr ""
+msgstr "未命名故事"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -52698,7 +52698,7 @@ msgstr "畫風大多取決於模型。先從試一個提示詞開始吧。"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 msgid "うまくいかなかったシーンがあります"
-msgstr ""
+msgstr "有場景生成失敗"
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"
