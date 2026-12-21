@@ -21232,7 +21232,7 @@ msgstr "{plan} 1개월 패스 {price} (자동 갱신 없음)"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "Aipictors 메인으로 돌아가기"
 
 #: app/config.ts
 msgctxt "meta"

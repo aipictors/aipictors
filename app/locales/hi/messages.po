@@ -21232,7 +21232,7 @@ msgstr "{plan} 1 महीने का पास {price} (ऑटो-रिन�
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "Aipictors होम पर वापस जाएँ"
 
 #: app/config.ts
 msgctxt "meta"

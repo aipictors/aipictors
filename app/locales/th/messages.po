@@ -21234,7 +21234,7 @@ msgstr "พาส {plan} 1 เดือน {price} (ไม่ต่ออาย�
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "กลับสู่หน้าหลัก Aipictors"
 
 #: app/config.ts
 msgctxt "meta"

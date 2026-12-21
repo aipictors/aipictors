@@ -21232,7 +21232,7 @@ msgstr "Passe de 1 mês {plan} {price} (sem renovação automática)"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "Voltar à página inicial do Aipictors"
 
 #: app/config.ts
 msgctxt "meta"

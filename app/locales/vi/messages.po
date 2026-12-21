@@ -21234,7 +21234,7 @@ msgstr "Gói {plan} 1 tháng {price} (không tự động gia hạn)"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "Về trang chủ Aipictors"
 
 #: app/config.ts
 msgctxt "meta"

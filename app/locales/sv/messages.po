@@ -21234,7 +21234,7 @@ msgstr "{plan} 1-månadspass {price} (ingen automatisk förnyelse)"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "Tillbaka till startsidan för Aipictors"
 
 #: app/config.ts
 msgctxt "meta"

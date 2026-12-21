@@ -21232,7 +21232,7 @@ msgstr "{plan} 1个月通行证 {price}（不自动续费）"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "Aipictors のトップへ"
-msgstr ""
+msgstr "返回 Aipictors 首页"
 
 #: app/config.ts
 msgctxt "meta"
