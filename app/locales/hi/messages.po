@@ -21230,6 +21230,10 @@ msgstr "{0} लाइक"
 msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "{plan} 1 महीने का पास {price} (ऑटो-रिन्यूअल नहीं)"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "Aipictors のトップへ"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictorsのアカウントと関連データを削除する手順と、削除されるデータ、残るデータを説明します。"
@@ -49768,6 +49772,7 @@ msgid "ディープブルー"
 msgstr "डीप ब्लू"
 
 #: app/components/market/market-layout.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "Aipictors トップへ"
 msgstr "Aipictors टॉप पर जाएं"
 

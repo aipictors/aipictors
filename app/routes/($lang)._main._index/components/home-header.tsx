@@ -433,8 +433,10 @@ function HomeHeader(props: Props) {
             aria-hidden
             className="mx-2 hidden h-7 w-px bg-border md:block"
           />
+          {/* ロゴは Aipictors のトップへ（生成の画面からトップに戻る道がなく分かりにくかった） */}
           <Link
-            to="/generation"
+            to="/"
+            title={t`Aipictors のトップへ`}
             className="flex h-10 items-center gap-2 rounded-lg pr-1"
             data-testid="studio-header-brand"
           >

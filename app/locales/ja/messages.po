@@ -21231,6 +21231,10 @@ msgstr "いいね {0}"
 msgid "{plan}の1か月パス {price}（自動更新なし）"
 msgstr "{plan}の1か月パス {price}（自動更新なし）"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "Aipictors のトップへ"
+msgstr "Aipictors のトップへ"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictorsのアカウントと関連データを削除する手順と、削除されるデータ、残るデータを説明します。"
@@ -49769,6 +49773,7 @@ msgid "ディープブルー"
 msgstr "ディープブルー"
 
 #: app/components/market/market-layout.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "Aipictors トップへ"
 msgstr "Aipictors トップへ"
 

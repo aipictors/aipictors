@@ -7,6 +7,7 @@ import {
   ClockIcon,
   FolderIcon,
   HistoryIcon,
+  HomeIcon,
   ImageIcon,
   type LucideIcon,
   MessageSquareMore,
@@ -188,6 +189,8 @@ export function GenerationModeSwitch(props: Props) {
       icon: LucideIcon
       isAnchor?: boolean
     }[] = [
+      // 生成の画面から Aipictors のトップへ戻る
+      { key: "home", href: "/", label: t`Aipictors トップへ`, icon: HomeIcon },
       ...(props.projectsTo
         ? [
             {
