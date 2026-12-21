@@ -17,7 +17,7 @@ const base = (
     opts.joined === false
       ? null
       : ({ payoutReady: opts.payoutReady ?? false } as never),
-  config: { minYen: 3000 },
+  config: { minYen: 1000 },
   balances: {
     holdingYen: balances.holdingYen ?? 0,
     availableYen: balances.availableYen ?? 0,
@@ -31,13 +31,13 @@ const base = (
 describe("isPayoutAccountRequired", () => {
   test("振込の最低額に届くまでは口座の登録を求めない", () => {
     expect(isPayoutAccountRequired(base({}))).toBe(false)
-    expect(isPayoutAccountRequired(base({ holdingYen: 2999 }))).toBe(false)
+    expect(isPayoutAccountRequired(base({ holdingYen: 999 }))).toBe(false)
   })
 
   test("確認期間中も含めて最低額に届いたら登録を求める", () => {
-    expect(isPayoutAccountRequired(base({ holdingYen: 3000 }))).toBe(true)
+    expect(isPayoutAccountRequired(base({ holdingYen: 1000 }))).toBe(true)
     expect(
-      isPayoutAccountRequired(base({ holdingYen: 1000, availableYen: 2000 })),
+      isPayoutAccountRequired(base({ holdingYen: 400, availableYen: 600 })),
     ).toBe(true)
   })
 

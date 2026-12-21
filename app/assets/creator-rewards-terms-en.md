@@ -26,8 +26,8 @@ These terms set out the conditions of the "Creator Rewards" program (the "Progra
 
 1. Rewards are held for 7 days from the support and then become available.
 2. On the 10th and 25th of each month we close the rewards that became available by the previous day and transfer them to your Stripe account. Payout to your bank follows Stripe's process.
-3. The minimum payout is ¥3,000 (smaller amounts carry over); the maximum is ¥100,000 per month across both closings (the excess carries over). For 30 days after your Stripe verification is completed, each payout is limited to ¥30,000 (the excess carries over).
-4. A ¥500 fee is deducted per payout.
+3. The minimum payout is ¥1,000 (smaller amounts carry over); the maximum is ¥100,000 per month across both closings (the excess carries over). For 30 days after your Stripe verification is completed, each payout is limited to ¥30,000 (the excess carries over).
+4. A ¥250 fee is deducted per payout.
 5. For individuals (including sole proprietors) we withhold 10.21% income tax under Japanese law. No withholding applies to corporations. Rewards include consumption tax.
 6. We review first payouts, suspicious cases and other cases as needed before paying, which may delay payment.
 7. Rewards are recorded even before you register a bank account and are paid at the first closing after registration.
@@ -60,3 +60,5 @@ We may change these terms in accordance with the Civil Code provisions on standa
 Established: November 16, 2026 (amended the same day: 7-day holding, closings on the 10th and 25th, and a per-payout limit for the first 30 days)
 
 Amended: November 27, 2026 (effective December 15, 2026). As supports are now limited to supports to users, eligible supports changed from "supports through all-ages works" to "supports to the participant (excluding participants who publish R18 / R18G works)". Rewards recorded before the effective date, including those on hold, are paid under the previous conditions.
+
+Amended: December 21, 2026 (effective the same day). The minimum payout changed from ¥3,000 to ¥1,000 and the payout fee from ¥500 to ¥250. As this change is in participants' favor, no new consent is required. The new conditions apply to rewards already recorded.
