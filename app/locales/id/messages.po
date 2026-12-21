@@ -26911,7 +26911,7 @@ msgstr "Notifikasi tes dikirim. Jika tidak tiba dalam beberapa detik, lihat “T
 
 #: app/components/login-dialog-content.tsx
 msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
-msgstr ""
+msgstr "Koneksi membutuhkan waktu lama. Silakan coba lagi di tempat dengan sinyal yang lebih baik."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts

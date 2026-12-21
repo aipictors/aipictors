@@ -26910,7 +26910,7 @@ msgstr "Test-Benachrichtigung gesendet. Wenn sie nach einigen Sekunden nicht ank
 
 #: app/components/login-dialog-content.tsx
 msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
-msgstr ""
+msgstr "Die Verbindung dauert zu lange. Bitte versuche es erneut an einem Ort mit besserem Empfang."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts

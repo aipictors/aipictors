@@ -26917,7 +26917,7 @@ msgstr "Test notification sent. If it does not arrive in a few seconds, see “N
 
 #: app/components/login-dialog-content.tsx
 msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
-msgstr ""
+msgstr "Communication is taking a while. Please try again in an area with a better connection."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts

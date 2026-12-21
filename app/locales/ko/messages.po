@@ -26909,7 +26909,7 @@ msgstr "테스트 알림을 보냈어요. 몇 초가 지나도 도착하지 않�
 
 #: app/components/login-dialog-content.tsx
 msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
-msgstr ""
+msgstr "통신이 지연되고 있습니다. 네트워크 상태가 좋은 곳에서 다시 시도해 주세요."
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts

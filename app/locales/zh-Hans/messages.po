@@ -26910,7 +26910,7 @@ msgstr "已发送测试通知。如果几秒后仍未收到，请查看下方的
 
 #: app/components/login-dialog-content.tsx
 msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
-msgstr ""
+msgstr "通信耗时较长。请在网络信号良好的环境下，再次尝试。"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts

@@ -26912,7 +26912,7 @@ msgstr "ส่งการแจ้งเตือนทดสอบแล้ว
 
 #: app/components/login-dialog-content.tsx
 msgid "通信に時間がかかっています。電波の良いところで、もう一度お試しください。"
-msgstr ""
+msgstr "การเชื่อมต่อใช้เวลานานเกินไป โปรดลองใหม่อีกครั้งในบริเวณที่มีสัญญาณอินเทอร์เน็ตเสถียร"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-pose-presets.ts
