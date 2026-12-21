@@ -113,7 +113,10 @@ export function GenerationView(props: Props) {
           <ResizablePanelGroup direction="horizontal">
             <ResizablePanelWithMemory
               id="generation-settings-column"
-              className="flex min-w-[360px] flex-col"
+              className="flex flex-col"
+              // 幅は CSS の min-w でなく % で縛る（CSS の最低幅と食い違うと、左メニューぶん狭い画面でつまみが動かなくなる）
+              minSize={35}
+              maxSize={80}
             >
               <Suspense fallback={<AppLoadingPage />}>
                 {props.settings}
@@ -125,7 +128,9 @@ export function GenerationView(props: Props) {
             />
             <ResizablePanelWithMemory
               id="generation-results-column"
-              className="flex flex-col gap-y-2 lg:min-w-80"
+              className="flex flex-col gap-y-2"
+              minSize={20}
+              maxSize={70}
             >
               <Suspense fallback={<AppLoadingPage />}>
                 {isMainPreview ? (

@@ -32,7 +32,9 @@ export function GenerationStudioFrame(props: Props) {
   const { t } = useLingui()
   const [isCollapsed, setIsCollapsed] = useState(false)
   useEffect(() => {
-    setIsCollapsed(window.localStorage.getItem(COLLAPSED_KEY) === "1")
+    const saved = window.localStorage.getItem(COLLAPSED_KEY)
+    // 覚えた設定がなければ、画面が狭いとき（左メニューで入力欄が狭くなる幅）はアイコンだけにする
+    setIsCollapsed(saved === null ? window.innerWidth < 1400 : saved === "1")
   }, [])
   const toggle = () => {
     setIsCollapsed((value) => {
