@@ -1,8 +1,6 @@
-import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { useLingui } from "@lingui/react/macro"
 import { useSearchParams } from "@remix-run/react"
 import {
-  ArrowLeftIcon,
   CoinsIcon,
   HistoryIcon,
   RotateCwIcon,
@@ -33,11 +31,13 @@ import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationConfigView } from "~/routes/($lang).generation._index/components/config-view/generation-config-view"
 import { GenerationStylesSection } from "~/routes/($lang).generation._index/components/config-view/generation-styles-section"
+import { GenerationModeSwitch } from "~/routes/($lang).generation._index/components/generation-mode-switch"
 import { GenerationSettingsPanel } from "~/routes/($lang).generation._index/components/generation-view/generation-settings-panel"
 import { GenerationSubmissionView } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-view"
 import { GenerationTaskListView } from "~/routes/($lang).generation._index/components/task-view/generation-task-list-view"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationRequestCoinCost } from "~/routes/($lang).generation._index/hooks/use-generation-request-coin-cost"
+import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 import { createBase64FromImageURL } from "~/routes/($lang).generation._index/utils/create-base64-from-image-url"
 import { useGenerationCoinSummaryValue } from "~/routes/($lang).generation._index/utils/generation-coin-store"
 import {
@@ -75,7 +75,6 @@ import {
 import { readChatSourceImage } from "~/routes/($lang).generation_.chat/utils/chat-source-image"
 import { normalizeGenerativeFileUrl } from "~/utils/normalize-generative-file-url"
 import { toResizedImageUrl } from "~/utils/resized-image-url"
-import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
 
 /** 発言に添えた元の画像（線画・ラフ・画像は端末の中だけ。生成結果は nanoid で生成履歴から読み直せる） */
 type ChatSource = {
@@ -793,20 +792,13 @@ export function GenerationChatPage() {
 
   return (
     <div
-      className="flex h-dvh flex-col bg-gradient-to-b from-violet-50/60 to-background dark:from-violet-950/20"
+      className="flex h-full flex-col bg-gradient-to-b from-violet-50/60 to-background dark:from-violet-950/20"
       style={{ paddingBottom: keyboardInset }}
       data-testid="generation-chat-page"
     >
       <header className="flex h-12 shrink-0 items-center gap-1 border-b bg-background/80 px-2 backdrop-blur">
-        {isDesktop ? (
-          <Link
-            to="/generation"
-            className="flex items-center gap-1 rounded-full px-2 py-1 text-muted-foreground text-sm hover:bg-muted"
-            aria-label={t`生成画面へ戻る`}
-          >
-            <ArrowLeftIcon className="size-4" />
-          </Link>
-        ) : (
+        {/* PC は左のメニュー（共通の枠）に履歴がある。スマホは会話の履歴をここから開く */}
+        {!isDesktop && (
           <button
             type="button"
             onClick={() => setIsHistoryOpen(true)}
@@ -819,18 +811,21 @@ export function GenerationChatPage() {
         )}
         <h1 className="flex min-w-0 flex-1 items-center gap-1.5 truncate font-semibold text-sm">
           <span className="sr-only">{t`対話で作る`}</span>
-          {/* 生成機能の共通の切り替え（対話生成 ▾） */}
+          {/* スマホは生成機能の共通の切り替え（対話生成 ▾）。PC は左のメニューで切り替えるので名前だけ */}
           <GenerationModeSwitch
             current="chat"
             layout="dropdown"
-            className="h-9 gap-2 px-3 text-sm"
+            className="h-9 gap-2 px-3 text-sm md:hidden"
           />
+          <span className="hidden px-2 font-bold text-base md:inline">
+            {t`対話生成`}
+          </span>
           <span className="rounded-full bg-violet-100 px-1.5 py-0.5 font-semibold text-[10px] text-violet-700 dark:bg-violet-950 dark:text-violet-200">
             {t`ベータ`}
           </span>
         </h1>
         {coinSummary && (
-          <span className="hidden items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs sm:flex">
+          <span className="flex items-center gap-1 rounded-full bg-muted px-2 py-1 text-xs md:hidden">
             <CoinsIcon className="size-3.5 text-amber-500" />
             {coinSummary.totalBalance}
           </span>
@@ -850,15 +845,6 @@ export function GenerationChatPage() {
       </header>
 
       <div className="flex min-h-0 flex-1">
-        {isDesktop && (
-          <aside className="shrink-0 border-r bg-background/80">
-            <GenerationModeSwitch
-              current="chat"
-              layout="rail"
-              historyHref="/generation#generation-history"
-            />
-          </aside>
-        )}
         {isDesktop && (
           <aside className="w-64 shrink-0 border-r bg-background/60">
             {sessionList}

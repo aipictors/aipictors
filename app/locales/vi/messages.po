@@ -998,8 +998,8 @@ msgid "スタンプを作る"
 msgstr "Tạo sticker"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
-msgid "ホームへ戻る"
-msgstr ""
+#~ msgid "ホームへ戻る"
+#~ msgstr ""
 
 #. placeholder {0}: target.name
 #. placeholder {1}: joinName.trim() || "?"
@@ -8674,6 +8674,10 @@ msgctxt "Bookmarks"
 msgid "しおり"
 msgstr "Dấu trang"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "ポーズ・構図から作る"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Tạo thử ảnh AI chân thực như ảnh chụp"
@@ -11971,6 +11975,7 @@ msgstr "Ảnh: số xu giống như tạo ảnh thông thường"
 msgid "ポーズだけ守る"
 msgstr "Chỉ giữ theo tư thế"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "対話生成"
 msgstr ""
@@ -16315,6 +16320,10 @@ msgstr "Giảm thời gian chờ, tạo được nhiều ảnh hơn"
 msgid "いいねした作品"
 msgstr "Tác phẩm đã thích"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "メニューを開く・閉じる"
+msgstr ""
+
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #~ msgid "・継続{0}日目"
@@ -18483,6 +18492,7 @@ msgstr "Đăng bài & Giao lưu"
 msgid "このコマを読み込めませんでした。別のコマでお試しください"
 msgstr "Không thể tải khung hình này. Vui lòng thử khung hình khác"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
 msgstr "Cách sử dụng"
@@ -18769,6 +18779,7 @@ msgstr "Nữ cổ động viên"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
@@ -22419,8 +22430,8 @@ msgid "R18 作品検索"
 msgstr "Tìm kiếm tác phẩm R18"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
-msgid "生成画面へ戻る"
-msgstr "Trở về màn hình tạo ảnh"
+#~ msgid "生成画面へ戻る"
+#~ msgstr "Trở về màn hình tạo ảnh"
 
 #: app/components/images-preview.tsx
 msgid "おわり"
@@ -23954,6 +23965,10 @@ msgstr "Trang người dùng"
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "最後まで作れます"
 msgstr "Đủ để tạo đến cuối"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "画像や文章から動画を作る"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
@@ -26209,6 +26224,7 @@ msgstr "Công khai (không nằm trong mục mới)"
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "動画生成"
@@ -27096,6 +27112,10 @@ msgstr "Độ xiên (X)"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, other {{deliveryDays} ngày sau khi chấp nhận}}"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "AIと会話しながら作る"
+msgstr ""
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "このイベントに参加する（投稿する）"
@@ -29159,7 +29179,7 @@ msgstr "Mắt"
 msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
 msgstr "Bao gồm {0} tác phẩm Aipictors. Sau khi mua, bạn có thể xem tất cả hình ảnh trên trang riêng trong Chợ."
 
-#: app/routes/($lang)._main._index/components/home-header.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "マイプロジェクト"
 msgstr ""
@@ -40107,6 +40127,10 @@ msgstr "Bạn có thể đăng tranh AI, ảnh AI và truyện AI"
 msgid "左右"
 msgstr "Trái phải"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "プロンプトから画像を生成"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
 msgstr "Sắp xóa hình ảnh"
@@ -44069,6 +44093,7 @@ msgstr "Truyện"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "生成履歴"
@@ -48232,6 +48257,7 @@ msgstr "Trọng số"
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
@@ -50133,6 +50159,10 @@ msgstr "Đặc quyền của gói: Luôn tặng thêm {0}%"
 #: app/lib/achievements/achievement-ui.ts
 msgid "お題に参加する"
 msgstr "Tham gia chủ đề hôm nay"
+
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "残りのコイン（無料コイン＋プレミアムコイン）"
+msgstr ""
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "今週のピックアップモデルです。投稿するとお題「{eventTag}」に自動で参加し、いいねの数で今週のランキングに入ります（<0>参加作品とランキング</0>）"

@@ -21,6 +21,7 @@ import {
   GenerationQueryContextQuery,
   GenerationQueryProvider,
 } from "~/routes/($lang).generation._index/components/generation-query-provider"
+import { GenerationStudioFrame } from "~/routes/($lang).generation._index/components/generation-studio-frame"
 import {
   GenerationMaintenanceBanner,
   GenerationNoticeProvider,
@@ -104,7 +105,15 @@ export default function GenerationChatRoute() {
         <Suspense fallback={<AppLoadingPage />}>
           <GenerationQueryProvider generationQueryContext={data.data}>
             <GenerationConfigProvider>
-              <GenerationChatPage />
+              {/* 生成機能の共通の枠（ヘッダー・PC の左メニュー）。スマホの「対話生成 ▾」は会話の上のバーに出す */}
+              <GenerationStudioFrame
+                current="chat"
+                isFullHeight={true}
+                hideMobileSwitch={true}
+                historyHref="/generation#generation-history"
+              >
+                <GenerationChatPage />
+              </GenerationStudioFrame>
             </GenerationConfigProvider>
           </GenerationQueryProvider>
         </Suspense>

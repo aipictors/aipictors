@@ -998,8 +998,8 @@ msgid "スタンプを作る"
 msgstr "स्टिकर बनाएँ"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
-msgid "ホームへ戻る"
-msgstr ""
+#~ msgid "ホームへ戻る"
+#~ msgstr ""
 
 #. placeholder {0}: target.name
 #. placeholder {1}: joinName.trim() || "?"
@@ -8673,6 +8673,10 @@ msgctxt "Bookmarks"
 msgid "しおり"
 msgstr "बुकमार्क"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "ポーズ・構図から作る"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "फ़ोटो जैसी AI इमेज बनाएँ"
@@ -11970,6 +11974,7 @@ msgstr "इमेज: सामान्य इमेज जनरेशन ज�
 msgid "ポーズだけ守る"
 msgstr "केवल पोज़ का पालन करें"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "対話生成"
 msgstr ""
@@ -16314,6 +16319,10 @@ msgstr "कम इंतज़ार, कहीं ज़्यादा इम�
 msgid "いいねした作品"
 msgstr "लाइक की गई कृतियाँ"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "メニューを開く・閉じる"
+msgstr ""
+
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #~ msgid "・継続{0}日目"
@@ -18481,6 +18490,7 @@ msgstr "शेयर करें और जुड़ें"
 msgid "このコマを読み込めませんでした。別のコマでお試しください"
 msgstr "यह फ़्रेम लोड नहीं हो सका। कृपया दूसरा फ़्रेम आज़माएँ"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
 msgstr "इस्तेमाल कैसे करें"
@@ -18767,6 +18777,7 @@ msgstr "चीयरलीडर"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
@@ -22417,8 +22428,8 @@ msgid "R18 作品検索"
 msgstr "R18 कृतियाँ खोजें"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
-msgid "生成画面へ戻る"
-msgstr "जनरेटर पर वापस जाएं"
+#~ msgid "生成画面へ戻る"
+#~ msgstr "जनरेटर पर वापस जाएं"
 
 #: app/components/images-preview.tsx
 msgid "おわり"
@@ -23952,6 +23963,10 @@ msgstr "यूज़र पेज"
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "最後まで作れます"
 msgstr "अंत तक बनाने के लिए पर्याप्त है"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "画像や文章から動画を作る"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
@@ -26207,6 +26222,7 @@ msgstr "पब्लिक (नई पोस्ट में शामिल न
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "動画生成"
@@ -27094,6 +27110,10 @@ msgstr "स्क्यू (X)"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, one {स्वीकृति से {deliveryDays} दिन} other {स्वीकृति से {deliveryDays} दिन}}"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "AIと会話しながら作る"
+msgstr ""
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "このイベントに参加する（投稿する）"
@@ -29157,7 +29177,7 @@ msgstr "आंखें"
 msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
 msgstr "{0} Aipictors पोस्ट शामिल हैं। खरीदने के बाद आप मार्केट के एक समर्पित पेज पर सभी इमेज देख सकते हैं।"
 
-#: app/routes/($lang)._main._index/components/home-header.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "マイプロジェクト"
 msgstr ""
@@ -40105,6 +40125,10 @@ msgstr "AI इलस्ट्रेशन, AI फ़ोटो और AI कह�
 msgid "左右"
 msgstr "बाएँ-दाएँ"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "プロンプトから画像を生成"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
 msgstr "इमेज जल्द ही हटा दी जाएगी"
@@ -44067,6 +44091,7 @@ msgstr "कहानी"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "生成履歴"
@@ -48230,6 +48255,7 @@ msgstr "वेट"
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
@@ -50131,6 +50157,10 @@ msgstr "प्लान लाभ: हर खरीदारी पर {0}% ब�
 #: app/lib/achievements/achievement-ui.ts
 msgid "お題に参加する"
 msgstr "आज की थीम में हिस्सा लें"
+
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "残りのコイン（無料コイン＋プレミアムコイン）"
+msgstr ""
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "今週のピックアップモデルです。投稿するとお題「{eventTag}」に自動で参加し、いいねの数で今週のランキングに入ります（<0>参加作品とランキング</0>）"

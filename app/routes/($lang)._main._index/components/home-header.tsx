@@ -3,8 +3,8 @@ import { useLingui } from "@lingui/react/macro"
 import { useLocation, useNavigation, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
 import {
-  ArrowLeftIcon,
-  FolderIcon,
+  CircleHelpIcon,
+  CoinsIcon,
   ImagePlusIcon,
   Loader2Icon,
   MenuIcon,
@@ -26,6 +26,7 @@ import { Button } from "~/components/ui/button"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { Sheet, SheetContent, SheetTrigger } from "~/components/ui/sheet"
 import { AuthContext } from "~/contexts/auth-context"
+import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { useContentMode } from "~/hooks/use-content-mode"
 import {
   useGenerationDoneBadge,
@@ -90,12 +91,14 @@ type Props = {
   /** PC版のロゴはサイドバー側に固定で出す（ヘッダーのロゴは場所だけ取る） */
   hasSidebarBrand?: boolean
   /**
-   * studio: 生成機能の共通ヘッダー（戻る・Aipictors Studio・マイプロジェクト・通知・アイコンだけ）。
+   * studio: 生成機能の共通ヘッダー（≡・Aipictors Studio｜画像生成・コイン・通知・ヘルプ・アイコンだけ）。
    * 検索・表示の切り替え・生成/投稿・メニューは出さない
    */
   variant?: "default" | "studio"
-  /** studio のときの「マイプロジェクト」の行き先（無ければ出さない） */
-  projectsTo?: string
+  /** studio のときロゴの右に出す今の機能の名前（画像生成・動画生成） */
+  studioSection?: string
+  /** studio のとき PC の ≡ で左のメニューを開く・閉じる */
+  onToggleStudioSidebar?: () => void
 }
 
 function HomeHeader(props: Props) {
@@ -413,23 +416,26 @@ function HomeHeader(props: Props) {
       isSolid={isStudio}
     >
       {isStudio ? (
-        <div className="flex shrink-0 items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="hidden size-10 rounded-full md:inline-flex"
-            aria-label={t`ホームへ戻る`}
-            onClick={() => handleNavigate("/")}
-          >
-            <ArrowLeftIcon className="size-5" />
-          </Button>
+        <div className="flex min-w-0 shrink-0 items-center gap-1">
+          {props.onToggleStudioSidebar && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="hidden size-10 rounded-full md:inline-flex"
+              aria-label={t`メニューを開く・閉じる`}
+              onClick={props.onToggleStudioSidebar}
+              data-testid="studio-header-menu"
+            >
+              <MenuIcon className="size-5" />
+            </Button>
+          )}
           <span
             aria-hidden
             className="mx-2 hidden h-7 w-px bg-border md:block"
           />
           <Link
             to="/generation"
-            className="flex h-10 items-center gap-2 rounded-lg pr-2"
+            className="flex h-10 items-center gap-2 rounded-lg pr-1"
             data-testid="studio-header-brand"
           >
             {navigation.state === "loading" ? (
@@ -447,6 +453,17 @@ function HomeHeader(props: Props) {
               Aipictors Studio
             </span>
           </Link>
+          {props.studioSection && (
+            <>
+              <span
+                aria-hidden
+                className="mx-3 hidden h-6 w-px bg-border md:block"
+              />
+              <span className="hidden whitespace-nowrap text-muted-foreground text-sm md:block">
+                {props.studioSection}
+              </span>
+            </>
+          )}
         </div>
       ) : (
         <div
@@ -585,18 +602,7 @@ function HomeHeader(props: Props) {
         </div>
       )}
       <div className="flex min-w-0 flex-1 items-center justify-end gap-1 md:gap-2">
-        {isStudio && props.projectsTo && (
-          <Button
-            asChild
-            variant="outline"
-            className="hidden h-10 gap-2 rounded-xl px-4 font-semibold md:inline-flex"
-          >
-            <Link to={props.projectsTo} data-testid="studio-header-projects">
-              <FolderIcon className="size-4" />
-              {t`マイプロジェクト`}
-            </Link>
-          </Button>
-        )}
+        {isStudio && authContext.isLoggedIn && <StudioCoinPill />}
         {/* 検索バーは YouTube のように空いている幅の真ん中に置く */}
         <div
           className={cn(
@@ -730,6 +736,22 @@ function HomeHeader(props: Props) {
         {!isSearchFormOpen && !isStudio && (
           <LocaleSwitcherIconButton className="max-[359px]:size-8" />
         )}
+        {isStudio && (
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            className="hidden size-10 rounded-full md:inline-flex"
+          >
+            <Link
+              to="/help/generation"
+              aria-label={t`使い方`}
+              data-testid="studio-header-help"
+            >
+              <CircleHelpIcon className="size-[22px]" />
+            </Link>
+          </Button>
+        )}
         {/* お知らせアイコンとプロフィールアイコン */}
         {!isSearchFormOpen &&
           (authContext.isLoading ? (
@@ -794,6 +816,28 @@ function HomeHeader(props: Props) {
         />
       </div>
     </AppHeader>
+  )
+}
+
+/**
+ * 生成機能の共通ヘッダーのコイン残高（無料コイン＋プレミアムコイン）
+ */
+function StudioCoinPill() {
+  const { t } = useLingui()
+  const { balance } = useCoinBalance()
+  if (!balance) return null
+  const total = balance.freeCoinsBalance + balance.premiumCoinsBalance
+  return (
+    <span
+      className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border bg-background pr-3.5 pl-1.5 font-semibold text-sm tabular-nums shadow-sm max-md:hidden"
+      title={t`残りのコイン（無料コイン＋プレミアムコイン）`}
+      data-testid="studio-header-coins"
+    >
+      <span className="flex size-6 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-white">
+        <CoinsIcon className="size-3.5" strokeWidth={2.4} />
+      </span>
+      {total.toLocaleString()}
+    </span>
   )
 }
 

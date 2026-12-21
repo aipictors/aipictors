@@ -998,8 +998,8 @@ msgid "スタンプを作る"
 msgstr "製作貼圖"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
-msgid "ホームへ戻る"
-msgstr ""
+#~ msgid "ホームへ戻る"
+#~ msgstr ""
 
 #. placeholder {0}: target.name
 #. placeholder {1}: joinName.trim() || "?"
@@ -8673,6 +8673,10 @@ msgctxt "Bookmarks"
 msgid "しおり"
 msgstr "書籤"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "ポーズ・構図から作る"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "製作像照片的 AI 圖片"
@@ -11970,6 +11974,7 @@ msgstr "圖片：與一般圖片生成相同的金幣"
 msgid "ポーズだけ守る"
 msgstr "僅套用姿勢"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "対話生成"
 msgstr ""
@@ -16314,6 +16319,10 @@ msgstr "等待時間減少，可生成的張數增加"
 msgid "いいねした作品"
 msgstr "按讚的作品"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "メニューを開く・閉じる"
+msgstr ""
+
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #~ msgid "・継続{0}日目"
@@ -18481,6 +18490,7 @@ msgstr "發布與交流"
 msgid "このコマを読み込めませんでした。別のコマでお試しください"
 msgstr "無法讀取此影格。請嘗試其他影格"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
 msgstr "你的使用方式"
@@ -18767,6 +18777,7 @@ msgstr "啦啦隊"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
@@ -22417,8 +22428,8 @@ msgid "R18 作品検索"
 msgstr "R18 作品搜尋"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
-msgid "生成画面へ戻る"
-msgstr "返回生成畫面"
+#~ msgid "生成画面へ戻る"
+#~ msgstr "返回生成畫面"
 
 #: app/components/images-preview.tsx
 msgid "おわり"
@@ -23953,6 +23964,10 @@ msgstr "使用者的個人首頁"
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "最後まで作れます"
 msgstr "足夠生成到最後"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "画像や文章から動画を作る"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
@@ -26208,6 +26223,7 @@ msgstr "公開（不在最新發表中）"
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "動画生成"
@@ -27095,6 +27111,10 @@ msgstr "傾斜（X）"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, other {接受後 {deliveryDays} 天}}"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "AIと会話しながら作る"
+msgstr ""
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "このイベントに参加する（投稿する）"
@@ -29158,7 +29178,7 @@ msgstr "眼睛"
 msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
 msgstr "包含 {0} 件 Aipictors 作品。購買後即可於此市集專屬頁面查看所有圖片。"
 
-#: app/routes/($lang)._main._index/components/home-header.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "マイプロジェクト"
 msgstr ""
@@ -40106,6 +40126,10 @@ msgstr "可以發布 AI 插畫、AI 照片與 AI 小說"
 msgid "左右"
 msgstr "左右"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "プロンプトから画像を生成"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
 msgstr "圖片即將刪除"
@@ -44068,6 +44092,7 @@ msgstr "小說"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "生成履歴"
@@ -48231,6 +48256,7 @@ msgstr "Weight"
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
@@ -50132,6 +50158,10 @@ msgstr "方案會員福利：隨時加贈 {0}%"
 #: app/lib/achievements/achievement-ui.ts
 msgid "お題に参加する"
 msgstr "參加每日主題"
+
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "残りのコイン（無料コイン＋プレミアムコイン）"
+msgstr ""
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "今週のピックアップモデルです。投稿するとお題「{eventTag}」に自動で参加し、いいねの数で今週のランキングに入ります（<0>参加作品とランキング</0>）"

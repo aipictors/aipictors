@@ -16,11 +16,11 @@ import {
   SparklesIcon,
 } from "lucide-react"
 import { type ReactNode, useState } from "react"
-import { useContentMode } from "~/hooks/use-content-mode"
-import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
+import { useContentMode } from "~/hooks/use-content-mode"
 import { cn } from "~/lib/utils"
+import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import type {
   StudioAspect,
   StudioEngine,
@@ -358,6 +358,7 @@ export function StudioNewForm(props: Props) {
             <input
               type="checkbox"
               role="switch"
+              aria-checked={nsfw}
               checked={nsfw}
               onChange={(event) => {
                 if (
@@ -664,15 +665,15 @@ export function StudioNewForm(props: Props) {
             </span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {Array.from({ length: Math.min(4, scenes) }, (_, index) => (
+            {Array.from({ length: Math.min(4, scenes) }, (_, index) =>
+              String(index + 1).padStart(2, "0"),
+            ).map((label) => (
               <div
-                key={index}
+                key={label}
                 className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed bg-muted/30 text-muted-foreground"
               >
                 <ImageIcon className="size-6" strokeWidth={1.5} />
-                <span className="font-semibold text-sm">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span className="font-semibold text-sm">{label}</span>
               </div>
             ))}
           </div>

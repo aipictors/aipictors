@@ -998,8 +998,8 @@ msgid "スタンプを作る"
 msgstr "Crea stickers"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
-msgid "ホームへ戻る"
-msgstr ""
+#~ msgid "ホームへ戻る"
+#~ msgstr ""
 
 #. placeholder {0}: target.name
 #. placeholder {1}: joinName.trim() || "?"
@@ -8673,6 +8673,10 @@ msgctxt "Bookmarks"
 msgid "しおり"
 msgstr "Marcadores"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "ポーズ・構図から作る"
+msgstr ""
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Crea una imagen con IA que parezca foto"
@@ -11970,6 +11974,7 @@ msgstr "Imagen: las mismas monedas que la generación de imágenes normal"
 msgid "ポーズだけ守る"
 msgstr "Seguir solo la pose"
 
+#: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "対話生成"
 msgstr ""
@@ -16314,6 +16319,10 @@ msgstr "Menos espera, muchas más imágenes"
 msgid "いいねした作品"
 msgstr "Obras que te gustan"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "メニューを開く・閉じる"
+msgstr ""
+
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #~ msgid "・継続{0}日目"
@@ -18481,6 +18490,7 @@ msgstr "Comparte y conecta"
 msgid "このコマを読み込めませんでした。別のコマでお試しください"
 msgstr "No se pudo cargar este fotograma. Por favor, intenta con otro"
 
+#: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "使い方"
 msgstr "Cómo lo usas"
@@ -18767,6 +18777,7 @@ msgstr "Animadora"
 #: app/routes/($lang)._main.generation.poses._index/route.tsx
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
@@ -22417,8 +22428,8 @@ msgid "R18 作品検索"
 msgstr "Búsqueda R18"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
-msgid "生成画面へ戻る"
-msgstr "Volver a la pantalla de generación"
+#~ msgid "生成画面へ戻る"
+#~ msgstr "Volver a la pantalla de generación"
 
 #: app/components/images-preview.tsx
 msgid "おわり"
@@ -23952,6 +23963,10 @@ msgstr "Página de usuario"
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "最後まで作れます"
 msgstr "Alcanza para terminar"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "画像や文章から動画を作る"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
@@ -26207,6 +26222,7 @@ msgstr "Público (no aparece en novedades)"
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+#: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "動画生成"
@@ -27094,6 +27110,10 @@ msgstr "Inclinación (X)"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "{deliveryDays, plural, other {承諾から {deliveryDays} 日}}"
 msgstr "{deliveryDays, plural, one {{deliveryDays} día tras la aceptación} other {{deliveryDays} días tras la aceptación}}"
+
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "AIと会話しながら作る"
+msgstr ""
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "このイベントに参加する（投稿する）"
@@ -29157,7 +29177,7 @@ msgstr "Ojos"
 msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
 msgstr "Incluye {0} obras de Aipictors. Tras la compra, podrás ver todas las imágenes en una página dedicada dentro del mercado."
 
-#: app/routes/($lang)._main._index/components/home-header.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "マイプロジェクト"
 msgstr ""
@@ -40105,6 +40125,10 @@ msgstr "Publicar ilustraciones de IA, fotos IA y relatos de IA"
 msgid "左右"
 msgstr "X"
 
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
+msgid "プロンプトから画像を生成"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
 msgstr "Se eliminará pronto"
@@ -44067,6 +44091,7 @@ msgstr "Relatos"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-top-bar.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-sidebar-recent-history.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "生成履歴"
@@ -48230,6 +48255,7 @@ msgstr "Weight"
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-memo-saving-contents.tsx
+#: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-settings-panel.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
@@ -50131,6 +50157,10 @@ msgstr "Beneficio del plan: {0}% extra siempre"
 #: app/lib/achievements/achievement-ui.ts
 msgid "お題に参加する"
 msgstr "Participa en los temas del día"
+
+#: app/routes/($lang)._main._index/components/home-header.tsx
+msgid "残りのコイン（無料コイン＋プレミアムコイン）"
+msgstr ""
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "今週のピックアップモデルです。投稿するとお題「{eventTag}」に自動で参加し、いいねの数で今週のランキングに入ります（<0>参加作品とランキング</0>）"

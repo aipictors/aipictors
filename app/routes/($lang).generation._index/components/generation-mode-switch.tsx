@@ -4,6 +4,8 @@ import {
   CheckIcon,
   ChevronDownIcon,
   Clapperboard,
+  ClockIcon,
+  FolderIcon,
   HistoryIcon,
   ImageIcon,
   type LucideIcon,
@@ -11,6 +13,7 @@ import {
   MessagesSquare,
   PenLine,
   PersonStanding,
+  Settings,
   Sparkles,
 } from "lucide-react"
 import {
@@ -36,8 +39,13 @@ type Props = {
    * pill: 3Dスタジオの上のバーのような狭い場所用の、丸い小さな切り替え
    * dropdown: 「対話生成 ▾」の丸いボタンから選ぶ（スマホの共通ヘッダーの下・狭いバー用）
    * rail: PC の左の縦のメニュー（動画・イラスト・3D構図・対話生成・履歴）
+   * sidebar: PC の左のメニュー（デザインどおり、名前と説明・下にマイプロジェクト・生成履歴・設定）。isCollapsed でアイコンだけ
    */
-  layout?: "card" | "pill" | "dropdown" | "rail"
+  layout?: "card" | "pill" | "dropdown" | "rail" | "sidebar"
+  /** sidebar をアイコンだけにする（ヘッダーの ≡ で切り替え） */
+  isCollapsed?: boolean
+  /** sidebar の「マイプロジェクト」の行き先 */
+  projectsTo?: string
   /** rail の「履歴」の行き先（その画面の生成履歴。無い画面は画像生成の履歴へ） */
   historyHref?: string
   className?: string
@@ -59,6 +67,8 @@ type Item = {
   railIcon: LucideIcon
   /** 共通ヘッダーのアイコンの色 */
   menuTone: string
+  /** PC の左のメニューの説明 */
+  sideCaption: string
   /** アイコンの下地のグラデーション（3 つで色を分けて見分けやすくする） */
   tone: string
   testId: { current: string; link: string }
@@ -90,6 +100,7 @@ export function GenerationModeSwitch(props: Props) {
       menuIcon: MessageSquareMore,
       railIcon: Sparkles,
       menuTone: "text-violet-600 dark:text-violet-300",
+      sideCaption: t`AIと会話しながら作る`,
       tone: "from-pink-500 to-fuchsia-500",
       testId: { current: "mode-chat", link: "mode-to-chat" },
     },
@@ -105,6 +116,7 @@ export function GenerationModeSwitch(props: Props) {
       menuIcon: PenLine,
       railIcon: ImageIcon,
       menuTone: "text-violet-600 dark:text-violet-300",
+      sideCaption: t`プロンプトから画像を生成`,
       tone: "from-fuchsia-500 to-violet-500",
       testId: { current: "mode-text", link: "studio-to-text" },
     },
@@ -121,6 +133,7 @@ export function GenerationModeSwitch(props: Props) {
       menuIcon: Box,
       railIcon: Box,
       menuTone: "text-sky-600 dark:text-sky-300",
+      sideCaption: t`ポーズ・構図から作る`,
       tone: "from-sky-500 to-indigo-500",
       testId: { current: "mode-studio", link: "text-to-studio" },
     },
@@ -136,6 +149,7 @@ export function GenerationModeSwitch(props: Props) {
       menuIcon: Clapperboard,
       railIcon: Clapperboard,
       menuTone: "text-orange-500 dark:text-orange-300",
+      sideCaption: t`画像や文章から動画を作る`,
       tone: "from-amber-400 to-rose-500",
       testId: { current: "mode-video", link: "mode-to-video" },
     },
@@ -153,6 +167,152 @@ export function GenerationModeSwitch(props: Props) {
         current={props.current}
         className={props.className}
       />
+    )
+  }
+
+  if (layout === "sidebar") {
+    // デザインの並び（対話生成・テキスト生成・3D構図生成・動画生成）
+    const isCollapsed = props.isCollapsed === true
+    const linkClass = (isCurrent: boolean) =>
+      cn(
+        "group relative flex items-center gap-3 rounded-xl transition-colors",
+        isCollapsed ? "size-12 justify-center" : "px-3 py-2.5",
+        isCurrent
+          ? "bg-violet-100/80 text-violet-700 dark:bg-violet-900/50 dark:text-violet-100"
+          : "text-foreground/80 hover:bg-muted hover:text-foreground",
+      )
+    const footer: {
+      key: string
+      href: string
+      label: string
+      icon: LucideIcon
+      isAnchor?: boolean
+    }[] = [
+      ...(props.projectsTo
+        ? [
+            {
+              key: "projects",
+              href: props.projectsTo,
+              label: t`マイプロジェクト`,
+              icon: FolderIcon,
+            },
+          ]
+        : []),
+      {
+        key: "history",
+        href: props.historyHref ?? "#generation-history",
+        label: t`生成履歴`,
+        icon: ClockIcon,
+        isAnchor: true,
+      },
+      { key: "settings", href: "/settings", label: t`設定`, icon: Settings },
+    ]
+    return (
+      <nav
+        aria-label={t`生成のしかた`}
+        className={cn(
+          "flex h-full flex-col gap-1 py-4",
+          isCollapsed ? "w-[72px] items-center px-2" : "w-[232px] px-3",
+          props.className,
+        )}
+        data-testid="generation-mode-switch"
+      >
+        {visible.map((item) => {
+          const isCurrent = item.mode === props.current
+          // 対話は吹き出し 2 つ、ほかはスマホのプルダウンと同じアイコン
+          const Icon = item.mode === "chat" ? item.icon : item.menuIcon
+          const inner = (
+            <>
+              {isCurrent && !isCollapsed && (
+                <span
+                  aria-hidden
+                  className="-translate-y-1/2 absolute top-1/2 left-0 h-8 w-1 rounded-r-full bg-violet-600"
+                />
+              )}
+              <Icon
+                className={cn(
+                  "size-6 shrink-0",
+                  isCurrent
+                    ? "text-violet-600 dark:text-violet-300"
+                    : "text-foreground/70",
+                )}
+                strokeWidth={1.8}
+              />
+              {!isCollapsed && (
+                <span className="min-w-0">
+                  <span className="block truncate font-bold text-[15px] leading-tight">
+                    {item.menuLabel}
+                  </span>
+                  <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+                    {item.sideCaption}
+                  </span>
+                </span>
+              )}
+            </>
+          )
+          return isCurrent ? (
+            <span
+              key={item.mode}
+              aria-current="page"
+              title={isCollapsed ? item.menuLabel : undefined}
+              className={linkClass(true)}
+              data-testid={item.testId.current}
+            >
+              {inner}
+            </span>
+          ) : (
+            <Link
+              key={item.mode}
+              to={item.to}
+              prefetch="intent"
+              title={isCollapsed ? item.menuLabel : undefined}
+              className={linkClass(false)}
+              data-testid={item.testId.link}
+            >
+              {inner}
+            </Link>
+          )
+        })}
+        <div className="flex-1" />
+        <span
+          aria-hidden
+          className={cn("my-2 h-px bg-border", isCollapsed ? "w-10" : "mx-2")}
+        />
+        {footer.map((entry) => {
+          const Icon = entry.icon
+          const className = cn(
+            "flex items-center gap-3 rounded-xl text-foreground/80 text-sm transition-colors hover:bg-muted hover:text-foreground",
+            isCollapsed ? "size-12 justify-center" : "px-3 py-2.5",
+          )
+          const inner = (
+            <>
+              <Icon className="size-5 shrink-0" strokeWidth={1.8} />
+              {!isCollapsed && <span className="truncate">{entry.label}</span>}
+            </>
+          )
+          return entry.isAnchor || entry.href.includes("#") ? (
+            <a
+              key={entry.key}
+              href={entry.href}
+              title={isCollapsed ? entry.label : undefined}
+              className={className}
+              data-testid={`studio-side-${entry.key}`}
+            >
+              {inner}
+            </a>
+          ) : (
+            <Link
+              key={entry.key}
+              to={entry.href}
+              title={isCollapsed ? entry.label : undefined}
+              className={className}
+              data-testid={`studio-side-${entry.key}`}
+            >
+              {inner}
+            </Link>
+          )
+        })}
+      </nav>
     )
   }
 
