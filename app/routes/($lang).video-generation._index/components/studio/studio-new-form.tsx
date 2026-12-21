@@ -119,7 +119,7 @@ export function StudioNewForm(props: Props) {
   const [theme, setTheme] = useState("")
   const [characters, setCharacters] = useState("")
   const [totalSec, setTotalSec] = useState(60)
-  const [sceneSec, setSceneSec] = useState(5)
+  const [sceneSecChoice, setSceneSec] = useState(5)
   const [aspect, setAspect] = useState<StudioAspect>("16:9")
   const [quality, setQuality] = useState<StudioQuality>("pro")
   const [engine, setEngine] = useState<StudioEngine>(
@@ -134,6 +134,8 @@ export function StudioNewForm(props: Props) {
   // シーンをつなげるは Studio（標準）を選んでいて、使える人だけ
   const canSeamless = props.usage.seamlessAvailable === true && isH3
   const seamless = canSeamless && seamlessOn
+  // つなげるときは 1 シーン 5 秒に固定（続きの窓は 5 秒だけ。10 秒の窓は GPU が時間切れになる）
+  const sceneSec = seamless ? 5 : sceneSecChoice
   // NSFW のトグルは全年齢の表示のときも出す（押すと 18 歳以上かを確かめる）
   const canNsfw = props.usage.nsfwAvailable === true
   const [musicFile, setMusicFile] = useState<File | null>(null)
@@ -430,7 +432,7 @@ export function StudioNewForm(props: Props) {
                 {t`シーンをつなげる`}
               </span>
               <span className="text-muted-foreground text-xs">
-                {t`つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります`}
+                {t`つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります。1シーンは5秒になります`}
               </span>
               {seamless && (
                 <span
@@ -611,7 +613,7 @@ export function StudioNewForm(props: Props) {
               <span className="font-semibold text-sm">{t`1シーンの長さ`}</span>
               <Chips
                 value={sceneSec}
-                items={props.usage.sceneSecs.map((sec) => ({
+                items={(seamless ? [5] : props.usage.sceneSecs).map((sec) => ({
                   value: sec,
                   label: t`${sec}秒`,
                 }))}
