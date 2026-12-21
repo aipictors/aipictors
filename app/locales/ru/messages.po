@@ -14225,6 +14225,7 @@ msgstr "Вознаграждение авторов (вывод средств)"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -14539,6 +14540,7 @@ msgstr "Отображение работ R18"
 msgid "そのまま使ってください（改変したものを公開しない）"
 msgstr "Пожалуйста, используйте как есть (не публикуйте измененные версии)"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -19174,6 +19176,10 @@ msgstr "Свадьба"
 msgid "オリジナルのAIイラスト"
 msgstr "Оригинальные ИИ-иллюстрации"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "音声がAAC以外の動画"
+msgstr "Видео с аудио не в формате AAC"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひざ"
 msgstr "Правое колено"
@@ -20296,6 +20302,10 @@ msgstr "{overallScore} бал."
 msgctxt "prompt-keyword"
 msgid "城"
 msgstr "Замок"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "この形式の動画"
+msgstr "Видео в этом формате"
 
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -26124,6 +26134,10 @@ msgstr "Шрифт при добавлении"
 msgid "ドラッグしてシリーズの順序を変更できます。"
 msgstr "Перетащите, чтобы изменить порядок серий."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "高画質で投稿（元の画質のまま）"
+msgstr "Опубликовать в высоком качестве (исходном)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "Подписаться"
@@ -28055,6 +28069,11 @@ msgstr "Нет уведомлений"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "Здесь отображаются слова для размещенных персонажей, объектов и фона"
+
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "{reason}。今回は通常の画質で投稿します"
+msgstr "{reason}. Публикуем в обычном качестве."
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
@@ -32817,6 +32836,11 @@ msgstr "Удалено"
 msgid "冬"
 msgstr "Зима"
 
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "高画質で送れなかったため、通常の画質で投稿します"
+msgstr "Не удалось загрузить в высоком качестве, поэтому публикуем в обычном"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "困ったら通報・お問い合わせ"
 msgstr "Жалобы и поддержка"
@@ -35572,6 +35596,10 @@ msgstr "{0} поз из motion capture. После выбора части те�
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
 msgstr "Создать URL для открытия генерации с теми же параметрами."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "作品ページでは、再生できる端末・回線ならアップロードしたファイルのまま（変換なし）で再生します。一覧や回線が遅いときは変換した標準画質（最大1080p）になります。長辺{maxLongSide}px・平均{maxMbps}Mbpsまで。1日{dailyLimit}本まで（無料{freeLimit}本・サブスク{subscribedLimit}本）"
+msgstr "На странице работы видео воспроизводится в исходном файле (без конвертации), если устройство и сеть это позволяют. В списках или при медленном соединении видео отображается в стандартном качестве (до 1080p). Макс. {maxLongSide} пкс по длинной стороне, средний битрейт {maxMbps} Мбит/с. До {dailyLimit} видео в день (бесплатно: {freeLimit}, подписка: {subscribedLimit})."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -40676,6 +40704,7 @@ msgstr "Ежедневный рейтинг для взрослых (18+), в к
 msgid "Aipictors+ でコインを増やす"
 msgstr "Получить больше монет с Aipictors+"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "画質"
 msgstr "Качество"
@@ -41071,6 +41100,10 @@ msgstr "Слова-триггеры<0>Необязательно, через з�
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除に失敗しました"
 msgstr "Не удалось удалить"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "H.264以外の動画"
+msgstr "Видео не в формате H.264"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見られる人"
@@ -44083,6 +44116,10 @@ msgstr "Посмотреть тарифы"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "Опубликованные работы с тегом «{0}» участвуют в рейтинге этой недели."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "10bitなどの動画"
+msgstr "Видео 10-bit и аналогичные"
 
 #: app/lib/market/market-api.ts
 msgid "価格が変わりました。画面を更新してください"
@@ -47695,6 +47732,10 @@ msgstr "Перейти"
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）"
 msgstr "Предотвращает ошибочное распознавание щупалец как гениталий (включается автоматически, если в тегах или промпте есть щупальца)"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "{reason}は高画質（元の画質のまま）では投稿できないため、標準画質（変換・最大1080p）で投稿されます"
+msgstr "{reason} невозможно опубликовать в высоком качестве (исходном), поэтому публикация будет выполнена в стандартном качестве (конвертировано, макс. 1080p)"
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "views"

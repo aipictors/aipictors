@@ -14226,6 +14226,7 @@ msgstr "Phần thưởng nhà sáng tạo (rút tiền)"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -14540,6 +14541,7 @@ msgstr "Hiển thị tác phẩm R18"
 msgid "そのまま使ってください（改変したものを公開しない）"
 msgstr "Vui lòng sử dụng nguyên trạng (không chia sẻ các bản chỉnh sửa)"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -19176,6 +19178,10 @@ msgstr "Đám cưới"
 msgid "オリジナルのAIイラスト"
 msgstr "Hình minh họa AI nguyên bản"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "音声がAAC以外の動画"
+msgstr "Video có âm thanh không phải AAC"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひざ"
 msgstr "Đầu gối phải"
@@ -20298,6 +20304,10 @@ msgstr "{overallScore} điểm"
 msgctxt "prompt-keyword"
 msgid "城"
 msgstr "Lâu đài"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "この形式の動画"
+msgstr "Video định dạng này"
 
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -26126,6 +26136,10 @@ msgstr "Phông chữ khi thêm"
 msgid "ドラッグしてシリーズの順序を変更できます。"
 msgstr "Kéo để thay đổi thứ tự của series."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "高画質で投稿（元の画質のまま）"
+msgstr "Đăng chất lượng cao (giữ nguyên chất lượng gốc)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "Đăng ký"
@@ -28057,6 +28071,11 @@ msgstr "Không có thông báo"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "Các từ ngữ về nhân vật, vật thể và nền đã đặt sẽ được liệt kê ở đây"
+
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "{reason}。今回は通常の画質で投稿します"
+msgstr "{reason}. Lần này sẽ đăng với chất lượng tiêu chuẩn."
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
@@ -32819,6 +32838,11 @@ msgstr "Đã xóa"
 msgid "冬"
 msgstr "Mùa đông"
 
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "高画質で送れなかったため、通常の画質で投稿します"
+msgstr "Không thể tải lên chất lượng cao, sẽ đăng với chất lượng tiêu chuẩn."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "困ったら通報・お問い合わせ"
 msgstr "Báo cáo / Liên hệ nếu gặp sự cố"
@@ -35574,6 +35598,10 @@ msgstr "{0} tư thế tạo từ motion capture. Sau khi chọn vẫn có thể 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
 msgstr "Tạo một URL cho phép mở với cấu hình tương tự như lần tạo này."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "作品ページでは、再生できる端末・回線ならアップロードしたファイルのまま（変換なし）で再生します。一覧や回線が遅いときは変換した標準画質（最大1080p）になります。長辺{maxLongSide}px・平均{maxMbps}Mbpsまで。1日{dailyLimit}本まで（無料{freeLimit}本・サブスク{subscribedLimit}本）"
+msgstr "Trên trang tác phẩm, video sẽ được phát ở định dạng gốc (không chuyển đổi) nếu thiết bị và đường truyền hỗ trợ. Trong danh sách hoặc khi mạng chậm, video sẽ hiển thị ở chất lượng tiêu chuẩn (tối đa 1080p). Tối đa {maxLongSide}px cạnh dài và {maxMbps}Mbps trung bình. Tối đa {dailyLimit} video mỗi ngày (người dùng miễn phí: {freeLimit}, đăng ký: {subscribedLimit})."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -40678,6 +40706,7 @@ msgstr "Bảng xếp hạng hàng ngày dành cho người dùng 18 tuổi trở
 msgid "Aipictors+ でコインを増やす"
 msgstr "Tăng xu bằng Aipictors+"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "画質"
 msgstr "Chất lượng"
@@ -41073,6 +41102,10 @@ msgstr "Từ kích hoạt<0>Tùy chọn, cách nhau bằng dấu phẩy</0>"
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除に失敗しました"
 msgstr "Xóa thất bại"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "H.264以外の動画"
+msgstr "Video không phải định dạng H.264"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見られる人"
@@ -44085,6 +44118,10 @@ msgstr "Tìm gói"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "Đăng bài với thẻ “{0}” để tham gia bảng xếp hạng tuần này."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "10bitなどの動画"
+msgstr "Video 10-bit hoặc tương đương"
 
 #: app/lib/market/market-api.ts
 msgid "価格が変わりました。画面を更新してください"
@@ -47697,6 +47734,10 @@ msgstr "Đi"
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）"
 msgstr "Tránh nhận nhầm xúc tu thành bộ phận sinh dục (tự động bật nếu thẻ hoặc prompt có đề cập xúc tu)"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "{reason}は高画質（元の画質のまま）では投稿できないため、標準画質（変換・最大1080p）で投稿されます"
+msgstr "{reason} không thể đăng ở chất lượng cao (giữ nguyên gốc), nên sẽ được đăng ở chất lượng tiêu chuẩn (đã chuyển đổi, tối đa 1080p)."
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "views"

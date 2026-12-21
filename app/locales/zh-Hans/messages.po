@@ -14225,6 +14225,7 @@ msgstr "创作者奖励（提现）"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -14539,6 +14540,7 @@ msgstr "显示 R18 作品"
 msgid "そのまま使ってください（改変したものを公開しない）"
 msgstr "请直接使用（请勿发布修改后的版本）"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -19174,6 +19176,10 @@ msgstr "婚礼"
 msgid "オリジナルのAIイラスト"
 msgstr "原创 AI 插画"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "音声がAAC以外の動画"
+msgstr "音频非 AAC 的视频"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひざ"
 msgstr "右膝"
@@ -20296,6 +20302,10 @@ msgstr "{overallScore}分"
 msgctxt "prompt-keyword"
 msgid "城"
 msgstr "城堡"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "この形式の動画"
+msgstr "此格式的视频"
 
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -26125,6 +26135,10 @@ msgstr "添加时字体"
 msgid "ドラッグしてシリーズの順序を変更できます。"
 msgstr "可以通过拖拽更改系列顺序。"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "高画質で投稿（元の画質のまま）"
+msgstr "以高画质发布（保持原始画质）"
+
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "订阅"
@@ -28056,6 +28070,11 @@ msgstr "没有通知"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "已放置的人物、物品和背景词汇将在此处列出"
+
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "{reason}。今回は通常の画質で投稿します"
+msgstr "{reason}。此次将以标准画质发布"
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
@@ -32818,6 +32837,11 @@ msgstr "已删除"
 msgid "冬"
 msgstr "冬"
 
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "高画質で送れなかったため、通常の画質で投稿します"
+msgstr "无法以高画质发送，将以标准画质发布"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "困ったら通報・お問い合わせ"
 msgstr "遇到问题请举报或联系我们"
@@ -35573,6 +35597,10 @@ msgstr "由动作捕捉制作的 {0} 种姿势。选择后仍可弯曲身体部�
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
 msgstr "生成一个可以以与本次生成相同配置打开的 URL"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "作品ページでは、再生できる端末・回線ならアップロードしたファイルのまま（変換なし）で再生します。一覧や回線が遅いときは変換した標準画質（最大1080p）になります。長辺{maxLongSide}px・平均{maxMbps}Mbpsまで。1日{dailyLimit}本まで（無料{freeLimit}本・サブスク{subscribedLimit}本）"
+msgstr "在作品页面，若设备和网络支持，视频将以原始文件（不经转换）播放。在列表页或网络环境较差时，将显示为转换后的标准画质（最高 1080p）。长边限制为 {maxLongSide}px，平均码率上限为 {maxMbps}Mbps。每天最多可发布 {dailyLimit} 个视频（免费用户 {freeLimit} 个，订阅用户 {subscribedLimit} 个）"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -40677,6 +40705,7 @@ msgstr "仅限新创作者和从未进入常规排行榜的创作者参加的每
 msgid "Aipictors+ でコインを増やす"
 msgstr "通过Aipictors+获取更多金币"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "画質"
 msgstr "画质"
@@ -41072,6 +41101,10 @@ msgstr "触发词<0>选填，逗号分隔</0>"
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除に失敗しました"
 msgstr "删除失败"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "H.264以外の動画"
+msgstr "H.264 以外的视频"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見られる人"
@@ -44084,6 +44117,10 @@ msgstr "浏览方案"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr " 带上标签“{0}”发布即可参加本周排行榜。"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "10bitなどの動画"
+msgstr "10bit 等视频"
 
 #: app/lib/market/market-api.ts
 msgid "価格が変わりました。画面を更新してください"
@@ -47696,6 +47733,10 @@ msgstr "跳转"
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）"
 msgstr "防止触手被误认为生殖器（标签或提示词中提到触手时会自动开启）"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "{reason}は高画質（元の画質のまま）では投稿できないため、標準画質（変換・最大1080p）で投稿されます"
+msgstr "由于 {reason} 无法以高画质（保持原始画质）发布，因此将以标准画质（转换后，最高 1080p）发布"
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "views"

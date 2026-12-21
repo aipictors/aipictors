@@ -14226,6 +14226,7 @@ msgstr "Hadiah kreator (cairkan uang)"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -14540,6 +14541,7 @@ msgstr "Tampilkan karya R18"
 msgid "そのまま使ってください（改変したものを公開しない）"
 msgstr "Silakan gunakan apa adanya (jangan bagikan hasil modifikasi)"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -19176,6 +19178,10 @@ msgstr "Pernikahan"
 msgid "オリジナルのAIイラスト"
 msgstr "Ilustrasi AI orisinal"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "音声がAAC以外の動画"
+msgstr "Video dengan audio selain AAC"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひざ"
 msgstr "Lutut kanan"
@@ -20298,6 +20304,10 @@ msgstr "{overallScore} poin"
 msgctxt "prompt-keyword"
 msgid "城"
 msgstr "Kastel"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "この形式の動画"
+msgstr "Video dalam format ini"
 
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -26126,6 +26136,10 @@ msgstr "Fon saat ditambahkan"
 msgid "ドラッグしてシリーズの順序を変更できます。"
 msgstr "Seret untuk mengubah urutan seri."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "高画質で投稿（元の画質のまま）"
+msgstr "Posting dalam kualitas tinggi (kualitas asli)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "Berlangganan"
@@ -28057,6 +28071,11 @@ msgstr "Tidak ada pemberitahuan"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "Kata untuk orang, objek, dan latar belakang yang diletakkan akan muncul di sini"
+
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "{reason}。今回は通常の画質で投稿します"
+msgstr "{reason}. Kali ini akan diposting dengan kualitas standar."
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
@@ -32819,6 +32838,11 @@ msgstr "Dihapus"
 msgid "冬"
 msgstr "Musim Dingin"
 
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "高画質で送れなかったため、通常の画質で投稿します"
+msgstr "Tidak dapat mengirim dalam kualitas tinggi, maka akan diposting dalam kualitas standar."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "困ったら通報・お問い合わせ"
 msgstr "Lapor atau hubungi jika ada masalah"
@@ -35574,6 +35598,10 @@ msgstr "{0} pose dari motion capture. Setelah memilih, bagian tubuh masih bisa d
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
 msgstr "Menerbitkan URL yang memungkinkan pembukaan dengan konfigurasi yang sama seperti pembuatan ini."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "作品ページでは、再生できる端末・回線ならアップロードしたファイルのまま（変換なし）で再生します。一覧や回線が遅いときは変換した標準画質（最大1080p）になります。長辺{maxLongSide}px・平均{maxMbps}Mbpsまで。1日{dailyLimit}本まで（無料{freeLimit}本・サブスク{subscribedLimit}本）"
+msgstr "Pada halaman karya, video akan diputar menggunakan file yang diunggah (tanpa konversi) jika perangkat dan jaringan mendukung. Di daftar atau saat jaringan lambat, video akan ditampilkan dalam kualitas standar (maksimal 1080p). Hingga sisi terpanjang {maxLongSide}px dan rata-rata {maxMbps}Mbps. Maksimal {dailyLimit} video per hari (pengguna gratis {freeLimit}, pelanggan {subscribedLimit})."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -40678,6 +40706,7 @@ msgstr "Peringkat harian untuk 18 tahun ke atas bagi kreator baru dan kreator ya
 msgid "Aipictors+ でコインを増やす"
 msgstr "Dapatkan lebih banyak koin dengan Aipictors+"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "画質"
 msgstr "Kualitas"
@@ -41073,6 +41102,10 @@ msgstr "Kata pemicu<0>Opsional, dipisahkan koma</0>"
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除に失敗しました"
 msgstr "Gagal menghapus"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "H.264以外の動画"
+msgstr "Video selain H.264"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見られる人"
@@ -44085,6 +44118,10 @@ msgstr "Jelajahi paket"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "Postingan mengikuti peringkat minggu ini dengan tag \"{0}\"."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "10bitなどの動画"
+msgstr "Video 10bit atau sejenisnya"
 
 #: app/lib/market/market-api.ts
 msgid "価格が変わりました。画面を更新してください"
@@ -47697,6 +47734,10 @@ msgstr "Pergi"
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）"
 msgstr "Mencegah tentakel disalahartikan sebagai alat kelamin (aktif otomatis saat tag atau prompt menyebutkan tentakel)"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "{reason}は高画質（元の画質のまま）では投稿できないため、標準画質（変換・最大1080p）で投稿されます"
+msgstr "{reason} tidak dapat diposting dalam kualitas tinggi (asli), sehingga akan diposting dalam kualitas standar (dikonversi, maksimal 1080p)."
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "views"

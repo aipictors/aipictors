@@ -14225,6 +14225,7 @@ msgstr "क्रिएटर रिवॉर्ड (कैश आउट)"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -14539,6 +14540,7 @@ msgstr "R18 कृतियाँ दिखाएँ"
 msgid "そのまま使ってください（改変したものを公開しない）"
 msgstr "कृपया जैसा है वैसा ही इस्तेमाल करें (संशोधित वर्जन को शेयर न करें)"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -19174,6 +19176,10 @@ msgstr "शादी"
 msgid "オリジナルのAIイラスト"
 msgstr "ओरिजिनल AI इलस्ट्रेशन"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "音声がAAC以外の動画"
+msgstr "AAC के अलावा अन्य ऑडियो वाली वीडियो"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひざ"
 msgstr "दायां घुटना"
@@ -20296,6 +20302,10 @@ msgstr "{overallScore} अंक"
 msgctxt "prompt-keyword"
 msgid "城"
 msgstr "किला"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "この形式の動画"
+msgstr "इस फॉर्मेट में वीडियो"
 
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -26124,6 +26134,10 @@ msgstr "जोड़ते समय फ़ॉन्ट"
 msgid "ドラッグしてシリーズの順序を変更できます。"
 msgstr "सीरीज़ का क्रम बदलने के लिए ड्रैग करें।"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "高画質で投稿（元の画質のまま）"
+msgstr "हाई क्वालिटी में पोस्ट करें (ओरिजिनल क्वालिटी)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "सब्सक्राइब करें"
@@ -28055,6 +28069,11 @@ msgstr "कोई सूचना नहीं है"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "रखे गए पात्र, वस्तुएं और बैकग्राउंड के शब्द यहाँ दिखाई देंगे"
+
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "{reason}。今回は通常の画質で投稿します"
+msgstr "{reason}। इस बार सामान्य क्वालिटी में पोस्ट की जा रही है"
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
@@ -32817,6 +32836,11 @@ msgstr "डिलीट किया गया"
 msgid "冬"
 msgstr "सर्दी"
 
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "高画質で送れなかったため、通常の画質で投稿します"
+msgstr "हाई क्वालिटी में अपलोड न हो पाने के कारण, सामान्य क्वालिटी में पोस्ट की जा रही है"
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "困ったら通報・お問い合わせ"
 msgstr "कुछ गड़बड़ हो तो रिपोर्ट करें या हमसे संपर्क करें"
@@ -35572,6 +35596,10 @@ msgstr "मोशन कैप्चर से बने {0} पोज़। च
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
 msgstr "एक URL जेनरेट करें जिससे इसी जनरेशन की कॉन्फ़िगरेशन के साथ इसे खोला जा सके।"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "作品ページでは、再生できる端末・回線ならアップロードしたファイルのまま（変換なし）で再生します。一覧や回線が遅いときは変換した標準画質（最大1080p）になります。長辺{maxLongSide}px・平均{maxMbps}Mbpsまで。1日{dailyLimit}本まで（無料{freeLimit}本・サブスク{subscribedLimit}本）"
+msgstr "कृति पेज पर, यदि डिवाइस और कनेक्शन सपोर्ट करते हैं, तो वीडियो ओरिजिनल फाइल (बिना किसी बदलाव) में चलेगी। लिस्ट में या धीमे कनेक्शन पर, यह मानक क्वालिटी (अधिकतम 1080p) में दिखाई देगी। अधिकतम {maxLongSide}px लंबाई और {maxMbps}Mbps औसत तक। प्रतिदिन {dailyLimit} वीडियो तक (फ़्री यूज़र: {freeLimit}, सब्सक्राइबर: {subscribedLimit})"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -40676,6 +40704,7 @@ msgstr "सिर्फ़ नए क्रिएटर्स और उन क�
 msgid "Aipictors+ でコインを増やす"
 msgstr "Aipictors+ के साथ और कॉइन पाएँ"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "画質"
 msgstr "क्वालिटी"
@@ -41071,6 +41100,10 @@ msgstr "ट्रिगर वर्ड्स<0>वैकल्पिक, अल
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除に失敗しました"
 msgstr "डिलीट नहीं किया जा सका"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "H.264以外の動画"
+msgstr "H.264 के अलावा अन्य वीडियो"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見られる人"
@@ -44083,6 +44116,10 @@ msgstr "प्लान देखें"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "टैग \"{0}\" के साथ पोस्ट करने पर आपकी कृति इस हफ़्ते की रैंकिंग में शामिल होगी।"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "10bitなどの動画"
+msgstr "10bit जैसी वीडियो"
 
 #: app/lib/market/market-api.ts
 msgid "価格が変わりました。画面を更新してください"
@@ -47695,6 +47732,10 @@ msgstr "जाएँ"
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）"
 msgstr "टेंटेकल को जननांग समझे जाने से रोकता है (टैग या प्रॉम्प्ट में टेंटेकल का ज़िक्र होने पर अपने-आप चालू हो जाता है)"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "{reason}は高画質（元の画質のまま）では投稿できないため、標準画質（変換・最大1080p）で投稿されます"
+msgstr "{reason} को हाई क्वालिटी (ओरिजिनल क्वालिटी) में पोस्ट नहीं किया जा सकता, इसलिए इसे सामान्य क्वालिटी (कन्वर्ट की गई, अधिकतम 1080p) में पोस्ट किया जाएगा"
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "views"

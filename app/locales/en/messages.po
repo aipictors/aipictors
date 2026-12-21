@@ -14232,6 +14232,7 @@ msgstr "Creator rewards (cash out)"
 
 #: app/lib/generation-sampler.ts
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-sort-menu.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
@@ -14546,6 +14547,7 @@ msgstr "Show R18 works"
 msgid "そのまま使ってください（改変したものを公開しない）"
 msgstr "Please use as is (do not share modifications)"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-action-dropdown-menu.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -19181,6 +19183,10 @@ msgstr "Wedding"
 msgid "オリジナルのAIイラスト"
 msgstr "Original AI illustrations"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "音声がAAC以外の動画"
+msgstr "Video with non-AAC audio"
+
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "右ひざ"
 msgstr "Right knee"
@@ -20303,6 +20309,10 @@ msgstr "{overallScore} pts"
 msgctxt "prompt-keyword"
 msgid "城"
 msgstr "Castle"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "この形式の動画"
+msgstr "Video in this format"
 
 #: app/components/support-button.tsx
 msgid "フリーコインは 1 coin = 1pt、プレミアムコインは 1 coin = 10pt として反映されます。"
@@ -26132,6 +26142,10 @@ msgstr "Font on add"
 msgid "ドラッグしてシリーズの順序を変更できます。"
 msgstr "Drag to change the order of series."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "高画質で投稿（元の画質のまま）"
+msgstr "Post in high quality (original quality)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "登録する"
 msgstr "Subscribe"
@@ -28063,6 +28077,11 @@ msgstr "No notices"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "置いた人物・物・背景の言葉がここに並びます"
 msgstr "The words for placed people, objects, and backgrounds are listed here"
+
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "{reason}。今回は通常の画質で投稿します"
+msgstr "{reason}. Proceeding with standard quality."
 
 #: app/components/model-library/model-library-detail-panel.tsx
 #: app/components/model-library/model-library-selected-bar.tsx
@@ -32825,6 +32844,11 @@ msgstr "Deleted"
 msgid "冬"
 msgstr "Winter"
 
+#: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
+#: app/routes/($lang)._main.posts.$post.animation.edit._index/route.tsx
+msgid "高画質で送れなかったため、通常の画質で投稿します"
+msgstr "Could not upload in high quality; proceeding with standard quality."
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "困ったら通報・お問い合わせ"
 msgstr "Report or contact us if something's wrong"
@@ -35580,6 +35604,10 @@ msgstr "{0} poses made from motion capture. You can still bend body parts after 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "この生成と同じ構成で開けるURLを発行します"
 msgstr "Generate a URL that allows opening with the same configuration as this generation."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "作品ページでは、再生できる端末・回線ならアップロードしたファイルのまま（変換なし）で再生します。一覧や回線が遅いときは変換した標準画質（最大1080p）になります。長辺{maxLongSide}px・平均{maxMbps}Mbpsまで。1日{dailyLimit}本まで（無料{freeLimit}本・サブスク{subscribedLimit}本）"
+msgstr "On the work page, videos will play in their original format (no conversion) if the device and connection support it. In lists or on slow connections, they will be shown in standard quality (up to 1080p). Max {maxLongSide}px on the long side and {maxMbps}Mbps average. Up to {dailyLimit} videos per day (free users: {freeLimit}, subscribers: {subscribedLimit})."
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "人の骨格（体・手・顔の向き）だけをまねる"
@@ -40684,6 +40712,7 @@ msgstr "A daily adult ranking only for new creators and creators who have never 
 msgid "Aipictors+ でコインを増やす"
 msgstr "Get more coins with Aipictors+"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "画質"
 msgstr "Quality"
@@ -41079,6 +41108,10 @@ msgstr "Trigger words<0>Optional, comma-separated</0>"
 #: app/components/user-models/user-model-delete-dialog.tsx
 msgid "削除に失敗しました"
 msgstr "Couldn't delete"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "H.264以外の動画"
+msgstr "Video other than H.264"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見られる人"
@@ -44091,6 +44124,10 @@ msgstr "Browse plans"
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr " Posts join this week's ranking with the tag \"{0}\"."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "10bitなどの動画"
+msgstr "10-bit or similar video"
 
 #: app/lib/market/market-api.ts
 msgid "価格が変わりました。画面を更新してください"
@@ -47703,6 +47740,10 @@ msgstr "Go"
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "触手を性器と見間違えないようにします（タグ・プロンプトに触手があると自動でオン）"
 msgstr "Keeps tentacles from being mistaken for genitals (turns on automatically when tags or the prompt mention tentacles)"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
+msgid "{reason}は高画質（元の画質のまま）では投稿できないため、標準画質（変換・最大1080p）で投稿されます"
+msgstr "{reason} cannot be posted in high quality (original), so it will be posted in standard quality (converted, max 1080p)."
 
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgctxt "views"
