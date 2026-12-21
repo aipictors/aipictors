@@ -6601,7 +6601,7 @@ msgstr "Sticker-Galerie"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Mache daraus ein Video für Erwachsene. Die Figuren sind ausschließlich Erwachsene und werden mit Studio (Standard) erstellt. Durch das Einschalten bestätigst du, dass du mindestens 18 Jahre alt bist und alle Figuren Erwachsene (20 Jahre oder älter) sind."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29970,7 +29970,7 @@ msgstr "Flügel"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Mache daraus ein Video für Erwachsene. Die Figuren sind ausschließlich Erwachsene und werden mit der Standardqualität von Studio erstellt (kostenloses Kontingent nicht nutzbar). Als R18 o. ä. eingestufte Bilder oder Texte werden auch bei ausgeschalteter Option automatisch in diesem Modus erstellt. Durch das Einschalten bestätigst du, dass du mindestens 18 Jahre alt bist und alle Figuren Erwachsene (20 Jahre oder älter) sind."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

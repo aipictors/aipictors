@@ -6601,7 +6601,7 @@ msgstr "貼圖廣場"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "設定為成人影片。登場人物皆為成年人，並使用 Studio（標準）製作。開啟此選項，即代表您已年滿 18 歲，且同意影片中的登場人物皆為成年人（20 歲以上）。"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29970,7 +29970,7 @@ msgstr "翅膀"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "設定為成人影片。登場人物皆為成年人，並使用 Studio 標準畫質製作（無法使用免費額度）。若圖片或文字被判定為 R18 等內容，即使未開啟此選項，系統也會自動以該模式製作。開啟此選項，即代表您已年滿 18 歲，且同意影片中的登場人物皆為成年人（20 歲以上）。"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

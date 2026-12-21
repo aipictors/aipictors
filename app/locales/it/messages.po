@@ -6601,7 +6601,7 @@ msgstr "Galleria sticker"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Imposta il video come contenuto per adulti. I personaggi sono solo adulti e creati con Studio (Standard). Attivando questa opzione, confermi di avere almeno 18 anni e che tutti i personaggi sono adulti (dai 20 anni in su)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29972,7 +29972,7 @@ msgstr "Ali"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Imposta il video come contenuto per adulti. I personaggi sono solo adulti e creati con la qualità standard di Studio (non è possibile utilizzare il piano gratuito). Le immagini o i testi classificati come R18 verranno creati automaticamente in questa modalità anche se l'opzione è disattivata. Attivando questa opzione, confermi di avere almeno 18 anni e che tutti i personaggi sono adulti (dai 20 anni in su)."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

@@ -6601,7 +6601,7 @@ msgstr "스티커 갤러리"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이어야 하며, ‘Studio(표준)’로 생성합니다. 이 기능을 켜면 만 18세 이상이며, 등장인물이 모두 성인(만 20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29969,7 +29969,7 @@ msgstr "날개"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이어야 하며, ‘Studio’의 표준 화질로 생성합니다(무료 할당량 사용 불가). R18 등으로 판단된 이미지나 문장은 기능을 끄더라도 자동으로 이 모드로 생성됩니다. 이 기능을 켜면 만 18세 이상이며, 등장인물이 모두 성인(만 20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

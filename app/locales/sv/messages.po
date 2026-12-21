@@ -6601,7 +6601,7 @@ msgstr "Galleri för klistermärken"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Gör videon för vuxna. Karaktärerna är endast vuxna och skapas med Studio (Standard). Genom att aktivera detta godkänner du att du är 18 år eller äldre och att alla karaktärer är vuxna (20 år eller äldre)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29971,7 +29971,7 @@ msgstr "Vingar"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Gör videon för vuxna. Karaktärerna är endast vuxna och skapas med Studios standardkvalitet (gratisutrymme kan inte användas). Bilder eller texter som bedöms som R18 skapas automatiskt i detta läge även om inställningen är avstängd. Genom att aktivera detta godkänner du att du är 18 år eller äldre och att alla karaktärer är vuxna (20 år eller äldre)."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

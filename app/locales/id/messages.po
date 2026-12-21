@@ -6601,7 +6601,7 @@ msgstr "Galeri stiker"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Jadikan video ini untuk dewasa. Karakter hanya orang dewasa dan dibuat menggunakan Studio (Standar). Dengan mengaktifkannya, Anda setuju bahwa Anda berusia 18 tahun ke atas dan semua karakter adalah orang dewasa (20 tahun ke atas)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29971,7 +29971,7 @@ msgstr "Sayap"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Jadikan video ini untuk dewasa. Karakter hanya orang dewasa dan dibuat menggunakan kualitas standar Studio (kuota gratis tidak dapat digunakan). Gambar atau teks yang dinilai R18 akan otomatis dibuat dalam mode ini meskipun dalam keadaan mati. Dengan mengaktifkannya, Anda setuju bahwa Anda berusia 18 tahun ke atas dan semua karakter adalah orang dewasa (20 tahun ke atas)."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

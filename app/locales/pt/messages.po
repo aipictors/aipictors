@@ -6601,7 +6601,7 @@ msgstr "Galeria de figurinhas"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Definir como vídeo para adultos. Os personagens são apenas adultos e criados usando Studio (Standard). Ao ativar, você concorda que tem 18 anos ou mais e que todos os personagens são adultos (20 anos ou mais)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29970,7 +29970,7 @@ msgstr "Asas"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Definir como vídeo para adultos. Os personagens são apenas adultos e criados usando a qualidade padrão do Studio (não é possível usar a cota gratuita). Imagens ou textos considerados R18 serão criados automaticamente neste modo, mesmo que a opção esteja desativada. Ao ativar, você concorda que tem 18 anos ou mais e que todos os personagens são adultos (20 anos ou mais)."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"

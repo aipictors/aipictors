@@ -6601,7 +6601,7 @@ msgstr "Galerie de stickers"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Faire de cette vidéo un contenu pour adultes. Les personnages sont uniquement des adultes et créés avec Studio (Standard). En activant cette option, vous acceptez d'avoir au moins 18 ans et que tous les personnages soient des adultes (20 ans ou plus)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -29971,7 +29971,7 @@ msgstr "Ailes"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Faire de cette vidéo un contenu pour adultes. Les personnages sont uniquement des adultes et créés avec la qualité standard de Studio (le quota gratuit ne peut pas être utilisé). Les images ou textes jugés R18 seront automatiquement créés dans ce mode même si l'option est désactivée. En activant cette option, vous acceptez d'avoir au moins 18 ans et que tous les personnages soient des adultes (20 ans ou plus)."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
