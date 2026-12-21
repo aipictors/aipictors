@@ -5808,7 +5808,7 @@ msgstr "No se pudo verificar la información de compra de App Store."
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "画像・文章から作る"
-msgstr ""
+msgstr "Crear a partir de imágenes/texto"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
@@ -7364,7 +7364,7 @@ msgstr "Página {0}"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する（付けると、その画像から動画を作ります）"
-msgstr ""
+msgstr "Referenciar una imagen (si se añade, el video se creará a partir de dicha imagen)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
@@ -9480,7 +9480,7 @@ msgstr "Todas las temporadas"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "参照する画像を変える"
-msgstr ""
+msgstr "Cambiar imagen de referencia"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "絵・写真を添付（修正・線画化）"
@@ -11617,7 +11617,7 @@ msgstr "No se pudo intercambiar"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "参照する画像"
-msgstr ""
+msgstr "Imagen de referencia"
 
 #: app/utils/leave-survey.ts
 msgid "500円くらい"
@@ -14265,7 +14265,7 @@ msgstr "Se reportó el comentario y se ocultó en tu pantalla. Gracias."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "絵柄や質感を指示に足します。「指定しない」なら何も足しません"
-msgstr ""
+msgstr "Añade estilo o textura a tus instrucciones. Si se selecciona “No especificar”, no se añadirá nada."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
@@ -14538,7 +14538,7 @@ msgstr "Buscar en la página de búsqueda"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "絵柄や質感を選びます。ストーリーは絵を作るので、選ばないときはアニメで作ります"
-msgstr ""
+msgstr "Selecciona un estilo o textura. Como las historias crean imágenes, se generarán en estilo anime si no se selecciona nada."
 
 #: app/components/viewer-rating-toggle.tsx
 msgid "R-15作品を表示中（押すと隠します）"
@@ -21241,7 +21241,7 @@ msgstr "Abrir el generador"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動きの指示（任意）。例: 髪が風でゆれる、カメラがゆっくり近づく"
-msgstr ""
+msgstr "Instrucciones de movimiento (opcional). Ej.: el cabello ondea con el viento, la cámara se acerca lentamente."
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "画像生成。"
@@ -23924,7 +23924,7 @@ msgstr "Tema"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例: 夕焼けの海辺を歩く猫。左の「画像」から、参照する画像を付けることもできます"
-msgstr ""
+msgstr "Ej.: un gato caminando por la playa al atardecer. También puedes añadir una imagen de referencia usando el botón “Imagen” a la izquierda."
 
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
@@ -45377,7 +45377,7 @@ msgstr "Aún no hay registros"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "参照する画像を外す"
-msgstr ""
+msgstr "Eliminar imagen de referencia"
 
 #: app/components/verification-dialog.tsx
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
@@ -48680,7 +48680,7 @@ msgstr "Error al marcar el comentario como me gusta."
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する"
-msgstr ""
+msgstr "Referenciar una imagen"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"

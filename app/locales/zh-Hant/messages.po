@@ -5808,7 +5808,7 @@ msgstr "無法驗證 App Store 購買資訊。"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "画像・文章から作る"
-msgstr ""
+msgstr "從圖片或文字建立"
 
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
@@ -7364,7 +7364,7 @@ msgstr "第 {0} 頁"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する（付けると、その画像から動画を作ります）"
-msgstr ""
+msgstr "參考圖片（若加上圖片，將會根據該圖片製作影片）"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
@@ -9480,7 +9480,7 @@ msgstr "全年"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "参照する画像を変える"
-msgstr ""
+msgstr "更換參考圖片"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "絵・写真を添付（修正・線画化）"
@@ -11617,7 +11617,7 @@ msgstr "無法交換"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "参照する画像"
-msgstr ""
+msgstr "參考圖片"
 
 #: app/utils/leave-survey.ts
 msgid "500円くらい"
@@ -14265,7 +14265,7 @@ msgstr "已檢舉此留言，並已在你的畫面中隱藏。感謝你的協助
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "絵柄や質感を指示に足します。「指定しない」なら何も足しません"
-msgstr ""
+msgstr "將畫風或質感加入指令中。若設為「不指定」，則不會加入任何內容"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
@@ -14538,7 +14538,7 @@ msgstr "在搜尋頁面尋找"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "絵柄や質感を選びます。ストーリーは絵を作るので、選ばないときはアニメで作ります"
-msgstr ""
+msgstr "選擇畫風或質感。由於故事功能會進行繪圖，若未選擇，將以動畫風格製作"
 
 #: app/components/viewer-rating-toggle.tsx
 msgid "R-15作品を表示中（押すと隠します）"
@@ -21241,7 +21241,7 @@ msgstr "開啟生成器"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動きの指示（任意）。例: 髪が風でゆれる、カメラがゆっくり近づく"
-msgstr ""
+msgstr "動作指示（選填）。例如：頭髮在風中飄動、鏡頭緩慢拉近"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "画像生成。"
@@ -23925,7 +23925,7 @@ msgstr "主題"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "例: 夕焼けの海辺を歩く猫。左の「画像」から、参照する画像を付けることもできます"
-msgstr ""
+msgstr "例如：一隻貓在夕陽下的海邊散步。你也可以從左側的「圖片」功能加入參考圖片"
 
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
@@ -45378,7 +45378,7 @@ msgstr "沒有紀錄"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "参照する画像を外す"
-msgstr ""
+msgstr "移除參考圖片"
 
 #: app/components/verification-dialog.tsx
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
@@ -48681,7 +48681,7 @@ msgstr "留言按讚失敗。"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する"
-msgstr ""
+msgstr "參考圖片"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
