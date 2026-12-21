@@ -35231,7 +35231,7 @@ msgstr "廣角校正"
 
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "全年齢向け（Studio）で作り直す"
-msgstr ""
+msgstr "使用全年齡（Studio）重新生成"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
@@ -54626,7 +54626,7 @@ msgstr "超過交期前無法取消"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全年齢向けで作り直す"
-msgstr ""
+msgstr "使用全年齡重新生成"
 
 #: app/config.ts
 msgctxt "meta"

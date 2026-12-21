@@ -35238,7 +35238,7 @@ msgstr "Wide Angle Correction"
 
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "全年齢向け（Studio）で作り直す"
-msgstr ""
+msgstr "Remake for all ages (Studio)"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
@@ -54633,7 +54633,7 @@ msgstr "You cannot cancel until the due date has passed"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全年齢向けで作り直す"
-msgstr ""
+msgstr "Remake for all ages"
 
 #: app/config.ts
 msgctxt "meta"

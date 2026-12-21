@@ -35230,7 +35230,7 @@ msgstr "वाइड एंगल करेक्शन"
 
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "全年齢向け（Studio）で作り直す"
-msgstr ""
+msgstr "सभी उम्र के लिए (Studio) दोबारा बनाएं"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
@@ -54625,7 +54625,7 @@ msgstr "नियत तिथि बीतने तक आप कैंसि�
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全年齢向けで作り直す"
-msgstr ""
+msgstr "सभी उम्र के लिए दोबारा बनाएं"
 
 #: app/config.ts
 msgctxt "meta"

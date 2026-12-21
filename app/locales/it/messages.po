@@ -35233,7 +35233,7 @@ msgstr "Correzione grandangolo"
 
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "全年齢向け（Studio）で作り直す"
-msgstr ""
+msgstr "Ricrea per tutte le età (Studio)"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
@@ -54628,7 +54628,7 @@ msgstr "Non puoi annullare finché non è passata la data di consegna"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全年齢向けで作り直す"
-msgstr ""
+msgstr "Ricrea per tutte le età"
 
 #: app/config.ts
 msgctxt "meta"

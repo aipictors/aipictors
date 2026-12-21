@@ -35230,7 +35230,7 @@ msgstr "광각 보정"
 
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "全年齢向け（Studio）で作り直す"
-msgstr ""
+msgstr "전체 이용가(Studio)로 다시 만들기"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
@@ -54625,7 +54625,7 @@ msgstr "납기일이 지나기 전에는 취소할 수 없어요"
 
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "全年齢向けで作り直す"
-msgstr ""
+msgstr "전체 이용가로 다시 만들기"
 
 #: app/config.ts
 msgctxt "meta"
