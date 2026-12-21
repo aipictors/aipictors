@@ -5723,7 +5723,7 @@ msgstr "此訊息已收回"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けのサムネイルのぼかし"
-msgstr ""
+msgstr "模糊成人內容縮圖"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
@@ -13812,7 +13812,7 @@ msgstr "無需信用卡。方案每月 {fromPrice} 起，首月半價。"
 
 #: app/routes/($lang).video-generation._index/components/video-blur-overlay.tsx
 msgid "ぼかし中"
-msgstr ""
+msgstr "模糊處理中"
 
 #: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
 msgid "・1月4日まで"
@@ -50298,7 +50298,7 @@ msgstr "舉辦企劃 →"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向け（NSFW）の動画のサムネイルをぼかします"
-msgstr ""
+msgstr "模糊成人內容（NSFW）的影片縮圖"
 
 #: app/config.ts
 msgctxt "meta"

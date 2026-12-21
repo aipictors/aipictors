@@ -5723,7 +5723,7 @@ msgstr "Diese Nachricht wurde zurückgerufen"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けのサムネイルのぼかし"
-msgstr ""
+msgstr "NSFW-Vorschaubilder weichzeichnen"
 
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
@@ -13812,7 +13812,7 @@ msgstr "Keine Kreditkarte erforderlich. Tarife ab {fromPrice}/Monat, der erste M
 
 #: app/routes/($lang).video-generation._index/components/video-blur-overlay.tsx
 msgid "ぼかし中"
-msgstr ""
+msgstr "Weichzeichnen läuft"
 
 #: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
 msgid "・1月4日まで"
@@ -50298,7 +50298,7 @@ msgstr "Event erstellen →"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向け（NSFW）の動画のサムネイルをぼかします"
-msgstr ""
+msgstr "Vorschaubilder für sensible (NSFW) Videos weichzeichnen"
 
 #: app/config.ts
 msgctxt "meta"
