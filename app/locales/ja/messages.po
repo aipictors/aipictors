@@ -11260,6 +11260,10 @@ msgctxt "Disabled"
 msgid "停止中"
 msgstr "停止中"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
+msgstr "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
+
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品一覧"
@@ -17588,6 +17592,10 @@ msgstr "個人情報の取り扱いについては、プライバシーポリシ
 msgid "プロンプト通りにならない"
 msgstr "プロンプト通りにならない"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "生成した画像がここに並びます"
+msgstr "生成した画像がここに並びます"
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
 msgstr "この通知を一覧から消しますか？（コメント自体は消えません）"
@@ -18779,7 +18787,6 @@ msgstr "チアガール"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
-#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
 msgstr "画像生成"
@@ -37680,8 +37687,8 @@ msgid "公式SNS・コミュニティ"
 msgstr "公式SNS・コミュニティ"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
-msgid "設定して作る（従来）"
-msgstr "設定して作る（従来）"
+#~ msgid "設定して作る（従来）"
+#~ msgstr "設定して作る（従来）"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -50171,6 +50178,7 @@ msgstr "今週のピックアップモデルです。投稿するとお題「{ev
 msgid "どんな絵柄が作れますか？"
 msgstr "どんな絵柄が作れますか？"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "設定して作る"
 msgstr "設定して作る"

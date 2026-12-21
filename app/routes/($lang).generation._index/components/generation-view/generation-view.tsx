@@ -103,12 +103,13 @@ export function GenerationView(props: Props) {
   if (props.settings) {
     const isMainPreview = mainPreviewStates.includes(String(state))
     return (
-      <div className="flex flex-col space-y-2 md:h-[calc(100vh-72px)]">
+      // 上下に少し余白を取り、下のリンクまで画面の高さに収める（main が h-full だとリンクが画面の下にはみ出していた）
+      <div className="flex flex-col space-y-2 md:h-[calc(100dvh-72px)] md:pt-4 md:pb-2">
         <GenerationAnnouncementBanner />
         <MemberThanksBanner />
         <PlanEndingNotice variant="banner" />
         <NewMemberGuide />
-        <main className="flex h-full min-h-0 flex-col gap-4 overflow-hidden md:flex-row">
+        <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-hidden md:flex-row">
           <ResizablePanelGroup direction="horizontal">
             <ResizablePanelWithMemory
               id="generation-settings-column"
@@ -118,7 +119,10 @@ export function GenerationView(props: Props) {
                 {props.settings}
               </Suspense>
             </ResizablePanelWithMemory>
-            <ResizableHandle withHandle className="mr-3 ml-3 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
+            <ResizableHandle
+              withHandle
+              className="mr-3 ml-3 after:w-6 data-[panel-group-direction=vertical]:after:h-6"
+            />
             <ResizablePanelWithMemory
               id="generation-results-column"
               className="flex flex-col gap-y-2 lg:min-w-80"
@@ -155,14 +159,20 @@ export function GenerationView(props: Props) {
           >
             <Suspense fallback={<AppLoadingPage />}>{props.menu}</Suspense>
           </ResizablePanelWithMemory>
-          <ResizableHandle withHandle className="mr-4 ml-4 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
+          <ResizableHandle
+            withHandle
+            className="mr-4 ml-4 after:w-6 data-[panel-group-direction=vertical]:after:h-6"
+          />
           <ResizablePanelWithMemory
             id="generation-header-main"
             className="flex flex-col"
           >
             <Suspense fallback={<AppLoadingPage />}>{props.main}</Suspense>
           </ResizablePanelWithMemory>
-          <ResizableHandle withHandle className="mr-4 ml-4 after:w-6 data-[panel-group-direction=vertical]:after:h-6" />
+          <ResizableHandle
+            withHandle
+            className="mr-4 ml-4 after:w-6 data-[panel-group-direction=vertical]:after:h-6"
+          />
           <ResizablePanelWithMemory
             id="generation-aside-header-aside"
             className="flex flex-col gap-y-2 lg:min-w-80 xl:min-w-80"

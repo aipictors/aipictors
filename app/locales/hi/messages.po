@@ -11260,6 +11260,10 @@ msgctxt "Disabled"
 msgid "停止中"
 msgstr "डिसेबल्ड"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品一覧"
@@ -17588,6 +17592,10 @@ msgstr "जानकारी के प्रबंधन के लिए, क
 msgid "プロンプト通りにならない"
 msgstr "रिज़ल्ट मेरे प्रॉम्प्ट के अनुसार नहीं थे"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "生成した画像がここに並びます"
+msgstr ""
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
 msgstr "यह सूचना लिस्ट से हटाएँ? (कमेंट खुद बना रहेगा।)"
@@ -18778,7 +18786,6 @@ msgstr "चीयरलीडर"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
-#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
 msgstr "इमेज जनरेशन"
@@ -37679,8 +37686,8 @@ msgid "公式SNS・コミュニティ"
 msgstr "आधिकारिक सोशल मीडिया और कम्युनिटी"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
-msgid "設定して作る（従来）"
-msgstr "सेटिंग्स के साथ बनाएं (क्लासिक)"
+#~ msgid "設定して作る（従来）"
+#~ msgstr "सेटिंग्स के साथ बनाएं (क्लासिक)"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -50170,6 +50177,7 @@ msgstr "यह इस हफ़्ते का पिकअप मॉडल ह
 msgid "どんな絵柄が作れますか？"
 msgstr "आप किस तरह की स्टाइल बना सकते हैं?"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "設定して作る"
 msgstr "सेटिंग्स के साथ बनाएं"

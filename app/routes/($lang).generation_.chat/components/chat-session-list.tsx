@@ -168,9 +168,7 @@ export function ChatSessionList(props: Props) {
                             }
                             const ok = await props.onDelete(session.id)
                             toast(
-                              ok
-                                ? t`会話を消しました`
-                                : t`消せませんでした`,
+                              ok ? t`会話を消しました` : t`消せませんでした`,
                             )
                           }}
                         >
@@ -199,7 +197,10 @@ export function ChatSessionList(props: Props) {
         )}
       </div>
 
-      <nav className="space-y-0.5 border-t pt-2 text-sm" aria-label={t`ほかの作り方`}>
+      <nav
+        className="space-y-0.5 border-t pt-2 text-sm"
+        aria-label={t`ほかの作り方`}
+      >
         <button
           type="button"
           onClick={props.onOpenResults}
@@ -216,7 +217,7 @@ export function ChatSessionList(props: Props) {
         >
           <SlidersHorizontalIcon className="size-4 text-muted-foreground" />
           <span className="min-w-0">
-            <span className="block">{t`設定して作る（従来）`}</span>
+            <span className="block">{t`設定して作る`}</span>
             <span className="block text-[11px] text-muted-foreground">
               {t`モデル・LoRA・細かい設定を自分で選ぶ`}
             </span>

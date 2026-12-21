@@ -11260,6 +11260,10 @@ msgctxt "Disabled"
 msgid "停止中"
 msgstr "Отключено"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品一覧"
@@ -17588,6 +17592,10 @@ msgstr "Информацию об обработке персональных д
 msgid "プロンプト通りにならない"
 msgstr "Результат не соответствует промпту"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "生成した画像がここに並びます"
+msgstr ""
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
 msgstr "Убрать это уведомление из списка? (Сам комментарий останется.)"
@@ -18778,7 +18786,6 @@ msgstr "Чирлидерша"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
-#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
 msgstr "Генерация изображений"
@@ -37679,8 +37686,8 @@ msgid "公式SNS・コミュニティ"
 msgstr "Официальные соцсети и сообщество"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
-msgid "設定して作る（従来）"
-msgstr "Создать с настройками (классический режим)"
+#~ msgid "設定して作る（従来）"
+#~ msgstr "Создать с настройками (классический режим)"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -50170,6 +50177,7 @@ msgstr "Это избранная модель недели. Публикаци�
 msgid "どんな絵柄が作れますか？"
 msgstr "Какие стили можно создавать?"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "設定して作る"
 msgstr "Создать с настройками"

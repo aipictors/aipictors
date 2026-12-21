@@ -11260,6 +11260,10 @@ msgctxt "Disabled"
 msgid "停止中"
 msgstr "已停用"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品一覧"
@@ -17588,6 +17592,10 @@ msgstr "關於個人資料的處理，請參閱隱私權政策"
 msgid "プロンプト通りにならない"
 msgstr "結果不符合提示詞"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "生成した画像がここに並びます"
+msgstr ""
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
 msgstr "要從列表移除此通知嗎？（留言本身會保留。）"
@@ -18778,7 +18786,6 @@ msgstr "啦啦隊"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
-#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
 msgstr "圖片生成"
@@ -37680,8 +37687,8 @@ msgid "公式SNS・コミュニティ"
 msgstr "官方社群與社群平台"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
-msgid "設定して作る（従来）"
-msgstr "設定並生成（傳統）"
+#~ msgid "設定して作る（従来）"
+#~ msgstr "設定並生成（傳統）"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -50171,6 +50178,7 @@ msgstr "這是本週的精選模型。發布即可自動參加主題「{eventTag
 msgid "どんな絵柄が作れますか？"
 msgstr "可以生成哪些畫風？"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "設定して作る"
 msgstr "設定並生成"

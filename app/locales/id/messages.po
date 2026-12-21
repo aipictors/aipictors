@@ -11261,6 +11261,10 @@ msgctxt "Disabled"
 msgid "停止中"
 msgstr "Dinonaktifkan"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "作品一覧"
@@ -17589,6 +17593,10 @@ msgstr "Untuk penanganan informasi pribadi, silakan periksa Kebijakan Privasi ka
 msgid "プロンプト通りにならない"
 msgstr "Hasil tidak sesuai prompt"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
+msgid "生成した画像がここに並びます"
+msgstr ""
+
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
 msgstr "Hapus notifikasi ini dari daftar? (Komentar tidak ikut terhapus)"
@@ -18780,7 +18788,6 @@ msgstr "Pemandu sorak"
 #: app/routes/($lang)._main.generation.poses.$category/route.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 #: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
-#: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成"
 msgstr "Pembuatan gambar"
@@ -37681,8 +37688,8 @@ msgid "公式SNS・コミュニティ"
 msgstr "SNS dan komunitas resmi"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
-msgid "設定して作る（従来）"
-msgstr "Buat dengan pengaturan (klasik)"
+#~ msgid "設定して作る（従来）"
+#~ msgstr "Buat dengan pengaturan (klasik)"
 
 #: app/components/plus-entry-notice.tsx
 msgid "見る"
@@ -50172,6 +50179,7 @@ msgstr "Ini adalah model pilihan minggu ini. Postingan akan otomatis mengikuti t
 msgid "どんな絵柄が作れますか？"
 msgstr "Gaya apa saja yang bisa saya buat?"
 
+#: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "設定して作る"
 msgstr "Buat dengan pengaturan"

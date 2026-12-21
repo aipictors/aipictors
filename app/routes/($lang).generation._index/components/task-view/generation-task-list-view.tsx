@@ -1,8 +1,13 @@
 import { useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
-import { ArrowUpNarrowWideIcon, LockKeyholeIcon } from "lucide-react"
+import {
+  ArrowUpNarrowWideIcon,
+  ImagesIcon,
+  LockKeyholeIcon,
+} from "lucide-react"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
+import { LoginDialogButton } from "~/components/login-dialog-button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { GenerationViewCard } from "~/routes/($lang).generation._index/components/generation-view-card"
@@ -405,6 +410,28 @@ export function GenerationTaskListView(props: Props) {
       stopAutoRefresh()
     }
   }, [stopAutoRefresh])
+
+  // 未ログインのときは操作ボタンだけの空の一覧ではなく、ここに何が出るかとログインの案内を出す
+  if (authContext.isNotLoggedIn) {
+    return (
+      <GenerationViewCard>
+        <span id="generation-history" className="block scroll-mt-24" />
+        <div
+          className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center"
+          data-testid="generation-history-logged-out"
+        >
+          <span className="flex size-16 items-center justify-center rounded-2xl bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-300">
+            <ImagesIcon className="size-8" strokeWidth={1.6} />
+          </span>
+          <p className="font-bold text-base">{t`生成した画像がここに並びます`}</p>
+          <p className="max-w-xs text-muted-foreground text-sm">
+            {t`ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます`}
+          </p>
+          <LoginDialogButton className="mt-1 h-10 rounded-full px-6" />
+        </div>
+      </GenerationViewCard>
+    )
+  }
 
   return (
     <GenerationViewCard>

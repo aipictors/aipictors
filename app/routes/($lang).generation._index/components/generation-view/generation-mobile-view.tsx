@@ -1,4 +1,3 @@
-import { useLoyaltyStatus } from "~/lib/loyalty-perks"
 import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftIcon,
@@ -10,8 +9,7 @@ import {
   ShoppingCartIcon,
   SparklesIcon,
 } from "lucide-react"
-import { shouldOpenGenerationHistoryNow } from "~/hooks/use-generation-done"
-import { Suspense, useEffect, useState } from "react"
+import { Suspense, useContext, useEffect, useState } from "react"
 import { appPillTabClassName } from "~/components/app/app-pill-tab"
 import { CoinIcon } from "~/components/coin-icon"
 import {
@@ -32,7 +30,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
+import { AuthContext } from "~/contexts/auth-context"
+import { shouldOpenGenerationHistoryNow } from "~/hooks/use-generation-done"
 import { Link } from "~/lib/app/locale-router"
+import { useLoyaltyStatus } from "~/lib/loyalty-perks"
 import { cn } from "~/lib/utils"
 import { GenerationAnnouncementBanner } from "~/routes/($lang).generation._index/components/generation-announcement-banner"
 import { GenerationConfigContext } from "~/routes/($lang).generation._index/contexts/generation-config-context"
@@ -261,45 +262,49 @@ function GenerationMobileHeader(props: {
 
   const planLabel = usePlanLabel()
 
+  const authContext = useContext(AuthContext)
+
+  // 見出し（画像生成）は共通の枠の「テキスト生成 ▾」と重なるので出さず、プラン・コイン・その他を 1 行にまとめる。
+  // 未ログインのときはプランもコインも無い（読み込み中の表示が出たままになっていた）ので行ごと出さない
+  const isLoggedIn = authContext.isLoggedIn
+  if (!isLoggedIn) return null
   return (
-    <div className="flex items-center gap-2 px-4 pt-2 pb-3">
-      {/* 幅の狭いスマホでは飾りのアイコンを出さない。コイン残高が届くとボタンが広がり、見出しが 2 行に折り返して下が 25px ずれていた（CLS） */}
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-[#0170C8] via-[#6D5DF6] to-[#FF5C8A] text-white max-[429px]:hidden">
-        <SparklesIcon className="size-5" />
-      </span>
+    <div className="flex items-center gap-2 px-4 pt-1 pb-3">
       <div className="min-w-0 flex-1">
-        <h1 className="truncate font-black text-xl leading-tight tracking-tight">
-          {t`画像生成`}
-        </h1>
-        <p className="truncate font-semibold text-muted-foreground text-xs">
-          {planLabel}
-        </p>
-      </div>
-      <button
-        type="button"
-        onClick={props.onOpenCoins}
-        aria-label={t`コイン`}
-        className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-linear-to-br from-amber-400 to-orange-500 px-3.5 font-black text-sm text-white shadow-[0_4px_12px_rgba(245,158,11,0.35)] active:scale-95"
-      >
-        {coinSummary === null ? (
-          <>
-            <CoinIcon className="size-4" />
-            <span className="h-3 w-7 animate-pulse rounded bg-white/40" />
-          </>
-        ) : (
-          <>
-            {/* フリーとプレミアムは価値が違うので分けて出す */}
-            <CoinIcon className="size-4" />
-            <span className="tabular-nums">
-              {coinSummary.freeBalance.toLocaleString()}
-            </span>
-            <PremiumCoinIcon className="ml-1 size-4" />
-            <span className="tabular-nums">
-              {coinSummary.premiumBalance.toLocaleString()}
-            </span>
-          </>
+        {isLoggedIn && (
+          <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full bg-violet-100 px-2.5 py-1 font-semibold text-violet-700 text-xs dark:bg-violet-950 dark:text-violet-200">
+            <SparklesIcon className="size-3.5 shrink-0" />
+            <span className="truncate">{planLabel}</span>
+          </span>
         )}
-      </button>
+      </div>
+      {isLoggedIn && (
+        <button
+          type="button"
+          onClick={props.onOpenCoins}
+          aria-label={t`コイン`}
+          className="flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-linear-to-br from-amber-400 to-orange-500 px-3.5 font-black text-sm text-white shadow-[0_4px_12px_rgba(245,158,11,0.35)] active:scale-95"
+        >
+          {coinSummary === null ? (
+            <>
+              <CoinIcon className="size-4" />
+              <span className="h-3 w-7 animate-pulse rounded bg-white/40" />
+            </>
+          ) : (
+            <>
+              {/* フリーとプレミアムは価値が違うので分けて出す */}
+              <CoinIcon className="size-4" />
+              <span className="tabular-nums">
+                {coinSummary.freeBalance.toLocaleString()}
+              </span>
+              <PremiumCoinIcon className="ml-1 size-4" />
+              <span className="tabular-nums">
+                {coinSummary.premiumBalance.toLocaleString()}
+              </span>
+            </>
+          )}
+        </button>
+      )}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <button
@@ -325,7 +330,7 @@ function GenerationMobileHeader(props: {
             <Link to="/generation/about">
               <InfoIcon className="mr-2 size-4" />
               {t({
-                message: `生成機能について`,
+                message: "生成機能について",
                 context: "About image generation",
               })}
             </Link>
