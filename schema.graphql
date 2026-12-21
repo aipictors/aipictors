@@ -2149,6 +2149,30 @@ type DrawGachaPayload {
   state: GachaViewerState!
 }
 
+"""スタンプの編集（作成時と同じ項目を差し替える。1 スタンプ 1 日（日本時間）3 回まで）"""
+input EditStickerInput {
+  """公開状態（指定しなければ今のまま）"""
+  accessType: StickerAccessType
+
+  """カテゴリ（タグ）"""
+  categories: [String!]
+
+  """ジャンル"""
+  genre: StickerGenre
+
+  """新しい画像 URL。送ったコメントのスタンプは送った時の画像のまま、持っている人の画像は新しくなる"""
+  imageUrl: String
+
+  """編集するスタンプ（自分で作ったもの）"""
+  stickerId: ID!
+
+  """タイトル"""
+  title: String
+
+  """タイトル（英語表記）。空文字で消す"""
+  titleEn: String
+}
+
 type EmailLoginResult {
   isNew: Boolean!
   token: String!
@@ -4102,6 +4126,11 @@ type Mutation {
 
   """交換 pt かかけらで、まだ持っていない景品をもらう"""
   exchangeGachaPrize(input: ExchangeGachaPrizeInput!): GachaViewerState!
+
+  """
+  スタンプを編集する（画像・名前など作成時と同じ項目。1 スタンプ 1 日（日本時間）3 回まで。持っている人は自動で新しい見た目になり、送ったコメントは送った時のまま）
+  """
+  editSticker(input: EditStickerInput!): StickerNode!
 
   """タグをフォローする"""
   followTag(input: FollowTagInput!): Boolean!

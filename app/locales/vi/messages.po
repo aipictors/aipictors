@@ -146,6 +146,10 @@ msgstr "ID người dùng phải chứa chữ cái, chỉ được dùng chữ c
 msgid "備考を編集"
 msgstr "Sửa ghi chú"
 
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
+msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
+msgstr ""
+
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "最近アクティブ"
@@ -4393,6 +4397,7 @@ msgid "ただし、不適切な内容や他者を傷つける表現での使用�
 msgstr "Tuy nhiên, vui lòng không sử dụng cho nội dung không phù hợp hoặc gây tổn thương người khác"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変更"
 msgstr "Đổi hình ảnh"
 
@@ -7024,6 +7029,10 @@ msgstr "Thành tích đặt hàng"
 msgid "オンにする"
 msgstr "Bật"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
+msgstr ""
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "Bạn có thể chọn nhiều mục để xóa hàng loạt."
@@ -7188,6 +7197,7 @@ msgstr "Cơ bản"
 msgid "ユーザーID または 登録メールアドレス"
 msgstr "ID người dùng hoặc địa chỉ email đã đăng ký"
 
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Khám phá Quảng trường Sticker"
@@ -8681,6 +8691,10 @@ msgstr "Tạo từ tư thế/bố cục"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Tạo thử ảnh AI chân thực như ảnh chụp"
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "スタンプを編集しました"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -10684,6 +10698,7 @@ msgstr "Có một số thẻ không thể thêm. Bạn có thể thêm chúng sa
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像のアップロードに失敗しました"
 msgstr "Tải hình ảnh lên thất bại"
 
@@ -11815,8 +11830,8 @@ msgid "見つめ合う"
 msgstr "Nhìn nhau"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトルを変更"
-msgstr "Thay đổi tiêu đề"
+#~ msgid "タイトルを変更"
+#~ msgstr "Thay đổi tiêu đề"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -23651,6 +23666,10 @@ msgstr "Ảnh này được dùng trên thẻ sự kiện và banner ngang trang
 msgid "お困りごとですか？チャットで聞いてみてくださいね！"
 msgstr "Bạn gặp khó khăn? Hãy thử hỏi qua trò chuyện nhé!"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像・タイトルなどを編集"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
 msgstr "· vuốt trái phải để chuyển"
@@ -24714,7 +24733,6 @@ msgstr "User Agent"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
-#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgctxt "Saved"
 msgid "保存しました"
 msgstr "Đã lưu"
@@ -34574,8 +34592,8 @@ msgid "丸テーブル"
 msgstr "Bàn tròn"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトル・タグを編集"
-msgstr "Chỉnh sửa tiêu đề và thẻ"
+#~ msgid "タイトル・タグを編集"
+#~ msgstr "Chỉnh sửa tiêu đề và thẻ"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "R18 の募集です"
@@ -37780,8 +37798,8 @@ msgid "もらった支援"
 msgstr "Hỗ trợ đã nhận"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトルを変更しました"
-msgstr "Đã đổi tiêu đề"
+#~ msgid "タイトルを変更しました"
+#~ msgstr "Đã đổi tiêu đề"
 
 #: app/components/creator-reward-badge.tsx
 msgid "報酬 {amount}（{status}）"
@@ -39248,6 +39266,10 @@ msgstr "Áo phông"
 msgid "アイデアから脚本・シーン・動画を作成します。"
 msgstr "Biến ý tưởng thành kịch bản, các cảnh và video."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "Đánh giá AI đang để ở chế độ riêng tư"
@@ -40484,6 +40506,10 @@ msgstr "· Viết dọc"
 msgid "少々お待ちください..."
 msgstr "Vui lòng đợi..."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
 msgstr "Tạo video"
@@ -41415,6 +41441,10 @@ msgstr "Tác giả hoạt động gần đây được chọn lọc theo phong c
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "生成ボタンが見つかりません。画面を更新してください。"
 msgstr "Không tìm thấy nút Tạo. Vui lòng làm mới trang."
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像の変更を取り消す"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -43985,6 +44015,10 @@ msgstr "Tác phẩm đã bị xóa"
 msgid "動画は無料で 1 本 30 秒・1 日合計 60 秒、有料プランで 1 本 60 秒・1 日合計 180 秒まで投稿できます。"
 msgstr "Có thể đăng video miễn phí tối đa 30 giây/video, tổng 60 giây/ngày; gói trả phí tối đa 60 giây/video, tổng 180 giây/ngày."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "編集できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
 msgstr "Tạo tài khoản miễn phí và nhanh chóng"
@@ -44859,6 +44893,7 @@ msgid "R-18G"
 msgstr "R-18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプのプレビュー"
 msgstr "Xem trước sticker"
 
@@ -45435,6 +45470,10 @@ msgstr "Bình luận từ người đã tắt tiếng sẽ bị ẩn (bạn có 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "枠の分類"
 msgstr "Phân loại khung"
+
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
+msgid "非公開済みのスタンプです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46265,6 +46304,10 @@ msgstr "Quá trình tạo video thất bại."
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Khung tiêu đề “Vương miện sao đồng hành”"
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "非公開済みのスタンプです。"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52620,6 +52663,10 @@ msgstr "Khi nào tôi được thanh toán?"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "このクリエイターはプレミアムコインのみで受け付けています。"
 msgstr "Nhà sáng tạo này chỉ nhận đặt hàng bằng xu premium."
+
+#: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
+msgid "非公開済み"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"

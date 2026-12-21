@@ -146,6 +146,10 @@ msgstr "L'ID utilisateur doit contenir des lettres et ne peut utiliser que a-z, 
 msgid "備考を編集"
 msgstr "Modifier la note"
 
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
+msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
+msgstr ""
+
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "最近アクティブ"
@@ -4393,6 +4397,7 @@ msgid "ただし、不適切な内容や他者を傷つける表現での使用�
 msgstr "Cependant, veuillez éviter de l'utiliser pour du contenu inapproprié ou des expressions pouvant nuire à autrui"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変更"
 msgstr "Changer l'image"
 
@@ -7024,6 +7029,10 @@ msgstr "Succès des commandes"
 msgid "オンにする"
 msgstr "Activer"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
+msgstr ""
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "Vous pouvez supprimer plusieurs éléments sélectionnés en une seule fois."
@@ -7188,6 +7197,7 @@ msgstr "Bases"
 msgid "ユーザーID または 登録メールアドレス"
 msgstr "Identifiant utilisateur ou adresse e-mail enregistrée"
 
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Parcourir la Place des stickers"
@@ -8681,6 +8691,10 @@ msgstr "Créer à partir d'une pose/composition"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Créer une image IA semblable à une photo"
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "スタンプを編集しました"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -10684,6 +10698,7 @@ msgstr "Certains n'ont pas pu être ajoutés. Vous pourrez les ajouter plus tard
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像のアップロードに失敗しました"
 msgstr "Échec de l'importation de l'image"
 
@@ -11815,8 +11830,8 @@ msgid "見つめ合う"
 msgstr "Se regarder"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトルを変更"
-msgstr "Modifier le titre"
+#~ msgid "タイトルを変更"
+#~ msgstr "Modifier le titre"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -23651,6 +23666,10 @@ msgstr "Cette image est utilisée sur les cartes d'événements et le carrousel 
 msgid "お困りごとですか？チャットで聞いてみてくださいね！"
 msgstr "Besoin d'aide ? N'hésitez pas à demander dans le chat !"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像・タイトルなどを編集"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
 msgstr "· balayer pour changer"
@@ -24714,7 +24733,6 @@ msgstr "Agent utilisateur"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
-#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgctxt "Saved"
 msgid "保存しました"
 msgstr "Enregistré"
@@ -34574,8 +34592,8 @@ msgid "丸テーブル"
 msgstr "Table ronde"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトル・タグを編集"
-msgstr "Modifier le titre et les tags"
+#~ msgid "タイトル・タグを編集"
+#~ msgstr "Modifier le titre et les tags"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "R18 の募集です"
@@ -37780,8 +37798,8 @@ msgid "もらった支援"
 msgstr "Soutiens reçus"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトルを変更しました"
-msgstr "Titre mis à jour"
+#~ msgid "タイトルを変更しました"
+#~ msgstr "Titre mis à jour"
 
 #: app/components/creator-reward-badge.tsx
 msgid "報酬 {amount}（{status}）"
@@ -39248,6 +39266,10 @@ msgstr "T-shirt"
 msgid "アイデアから脚本・シーン・動画を作成します。"
 msgstr "Transformez une idée en scénario, en scènes et en vidéo."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "L'évaluation IA est définie sur privée"
@@ -40484,6 +40506,10 @@ msgstr " · vertical"
 msgid "少々お待ちください..."
 msgstr "Veuillez patienter..."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
 msgstr "Générer la vidéo"
@@ -41415,6 +41441,10 @@ msgstr "Créateurs récemment actifs sélectionnés par style et vision"
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "生成ボタンが見つかりません。画面を更新してください。"
 msgstr "Bouton de génération introuvable. Veuillez rafraîchir la page."
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像の変更を取り消す"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -43985,6 +44015,10 @@ msgstr "Œuvre supprimée"
 msgid "動画は無料で 1 本 30 秒・1 日合計 60 秒、有料プランで 1 本 60 秒・1 日合計 180 秒まで投稿できます。"
 msgstr "Vous pouvez publier des vidéos : gratuitement jusqu'à 30 secondes par vidéo (60 s/jour max), ou avec une offre payante jusqu'à 60 secondes par vidéo (180 s/jour max)."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "編集できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
 msgstr "La création de compte est gratuite et rapide"
@@ -44859,6 +44893,7 @@ msgid "R-18G"
 msgstr "R18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプのプレビュー"
 msgstr "Aperçu du sticker"
 
@@ -45435,6 +45470,10 @@ msgstr "Les commentaires des utilisateurs masqués ne seront plus affichés (vou
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "枠の分類"
 msgstr "Catégories de cadres"
+
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
+msgid "非公開済みのスタンプです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46265,6 +46304,10 @@ msgstr "Le traitement de la génération de vidéo a échoué."
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Cadre d'en-tête « Couronne d'étoiles de la fidélité »"
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "非公開済みのスタンプです。"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52620,6 +52663,10 @@ msgstr "Quand serai-je payé ?"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "このクリエイターはプレミアムコインのみで受け付けています。"
 msgstr "Ce créateur n'accepte que les pièces premium."
+
+#: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
+msgid "非公開済み"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"

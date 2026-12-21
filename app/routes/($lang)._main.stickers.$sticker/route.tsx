@@ -26,7 +26,7 @@ const RELATED_STICKERS_COUNT = 14
 const SITE_URL = "https://www.aipictors.com"
 
 export const meta: MetaFunction<typeof loader> = (props) => {
-  if (!props.data) {
+  if (!props.data || props.data.sticker === null) {
     return createMeta(META.STICKERS, undefined, props.params.lang)
   }
   const { sticker } = props.data
@@ -55,13 +55,21 @@ export async function loader(props: LoaderFunctionArgs) {
 
   const sticker = stickerResp.data.sticker
 
-  if (
-    sticker === null ||
-    sticker === undefined ||
-    sticker.accessType !== "PUBLIC" ||
-    // 削除したスタンプも id では取れてしまうので、ページを出さない
-    sticker.isDeleted
-  ) {
+  if (sticker === null || sticker === undefined) {
+    throw new Response(null, { status: 404 })
+  }
+
+  // 作者が削除したスタンプ: 中身は出さず「非公開済みのスタンプです」と知らせる（持っている人はコメントで使い続けられる）
+  if (sticker.isDeleted) {
+    return {
+      isDeleted: true as const,
+      sticker: null,
+      creatorStickers: [],
+      stickers: [],
+    }
+  }
+
+  if (sticker.accessType !== "PUBLIC") {
     throw new Response(null, { status: 404 })
   }
 
@@ -93,6 +101,7 @@ export async function loader(props: LoaderFunctionArgs) {
       .slice(0, RELATED_STICKERS_COUNT)
 
   return {
+    isDeleted: false as const,
     sticker,
     creatorStickers: excludeSelf(creatorStickersResp.data.stickers),
     stickers: excludeSelf(popularStickersResp.data.stickers),
@@ -112,6 +121,24 @@ export default function Sticker() {
   const { t } = useLingui()
 
   const { sticker } = data
+
+  if (data.isDeleted || sticker === null) {
+    return (
+      <div className="flex flex-col items-center gap-4 py-16 text-center">
+        <h1 className="font-bold text-xl">{t`非公開済みのスタンプです`}</h1>
+        <p className="max-w-md text-muted-foreground text-sm leading-6">
+          {t`このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。`}
+        </p>
+        <Link
+          to="/stickers"
+          className="rounded-full bg-primary px-6 py-2 font-bold text-primary-foreground text-sm"
+        >
+          {t`スタンプ広場を見る`}
+        </Link>
+      </div>
+    )
+  }
+
   const pageUrl = `${SITE_URL}/stickers/${sticker.id}`
 
   const imageJsonLd: WithContext<ImageObject> = {

@@ -146,6 +146,10 @@ msgstr "ID pengguna harus mengandung huruf dan hanya boleh menggunakan alfanumer
 msgid "備考を編集"
 msgstr "Edit catatan"
 
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
+msgid "このスタンプは作者が公開をやめました。すでにマイスタンプに追加している人は、引き続きコメントで使えます。"
+msgstr ""
+
 #: app/components/style-creators/style-creator-card.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "最近アクティブ"
@@ -4393,6 +4397,7 @@ msgid "ただし、不適切な内容や他者を傷つける表現での使用�
 msgstr "Namun, mohon jangan gunakan untuk konten yang tidak pantas atau yang merugikan pihak lain"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像を変更"
 msgstr "Ubah gambar"
 
@@ -7024,6 +7029,10 @@ msgstr "Pencapaian komisi"
 msgid "オンにする"
 msgstr "Aktifkan"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "作者が公開をやめたスタンプです。外すと、もう一度追加することはできません。"
+msgstr ""
+
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "複数選択して一括削除できます。"
 msgstr "Anda dapat memilih beberapa item dan menghapusnya sekaligus."
@@ -7188,6 +7197,7 @@ msgstr "Dasar"
 msgid "ユーザーID または 登録メールアドレス"
 msgstr "ID Pengguna atau alamat email yang terdaftar"
 
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "スタンプ広場を見る"
 msgstr "Jelajahi Alun-alun Stiker"
@@ -8681,6 +8691,10 @@ msgstr "Buat dari pose/komposisi"
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
 msgstr "Buat gambar AI seperti foto"
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "スタンプを編集しました"
+msgstr ""
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "取り消しました。無料枠を戻しました"
@@ -10684,6 +10698,7 @@ msgstr "Beberapa tidak dapat ditambahkan. Anda dapat menambahkannya nanti."
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "画像のアップロードに失敗しました"
 msgstr "Gagal mengunggah gambar"
 
@@ -11815,8 +11830,8 @@ msgid "見つめ合う"
 msgstr "Saling menatap"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトルを変更"
-msgstr "Ubah judul"
+#~ msgid "タイトルを変更"
+#~ msgstr "Ubah judul"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
@@ -23651,6 +23666,10 @@ msgstr "Gambar ini digunakan pada kartu daftar event dan korsel di Beranda. Kare
 msgid "お困りごとですか？チャットで聞いてみてくださいね！"
 msgstr "Ada masalah? Coba tanyakan di obrolan!"
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像・タイトルなどを編集"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "・左右にスワイプで切り替え"
 msgstr "· usap untuk beralih"
@@ -24714,7 +24733,6 @@ msgstr "User Agent"
 
 #: app/routes/($lang).requests.my-plans/route.tsx
 #: app/routes/($lang).settings.muted.users/components/mute-setting.tsx
-#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgctxt "Saved"
 msgid "保存しました"
 msgstr "Tersimpan"
@@ -34574,8 +34592,8 @@ msgid "丸テーブル"
 msgstr "Meja bundar"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトル・タグを編集"
-msgstr "Edit judul dan tag"
+#~ msgid "タイトル・タグを編集"
+#~ msgstr "Edit judul dan tag"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "R18 の募集です"
@@ -37780,8 +37798,8 @@ msgid "もらった支援"
 msgstr "Dukungan diterima"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
-msgid "タイトルを変更しました"
-msgstr "Judul diperbarui"
+#~ msgid "タイトルを変更しました"
+#~ msgstr "Judul diperbarui"
 
 #: app/components/creator-reward-badge.tsx
 msgid "報酬 {amount}（{status}）"
@@ -39248,6 +39266,10 @@ msgstr "Kaos"
 msgid "アイデアから脚本・シーン・動画を作成します。"
 msgstr "Ubah ide menjadi naskah, adegan, dan video."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "非公開済みのスタンプです。作者が公開をやめましたが、マイスタンプに追加済みなので引き続きコメントで使えます。"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
 msgstr "Penilaian AI diatur ke privat"
@@ -40484,6 +40506,10 @@ msgstr " · vertikal"
 msgid "少々お待ちください..."
 msgstr "Harap tunggu..."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像を変えると、追加している人のスタンプも自動で新しくなります。すでにコメントなどに使ったスタンプは、使った時の画像のままです。編集は 1 つのスタンプにつき 1 日（日本時間）{STICKER_EDIT_DAILY_LIMIT} 回までです。"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "動画を生成"
 msgstr "Buat video"
@@ -41415,6 +41441,10 @@ msgstr "Kreator yang aktif baru-baru ini, dipilih berdasarkan gaya dan visi"
 #: app/routes/($lang).generation._index/utils/request-generation-submit.ts
 msgid "生成ボタンが見つかりません。画面を更新してください。"
 msgstr "Tombol Buat tidak ditemukan. Harap segarkan halaman."
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "画像の変更を取り消す"
+msgstr ""
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -43985,6 +44015,10 @@ msgstr "Karya yang dihapus"
 msgid "動画は無料で 1 本 30 秒・1 日合計 60 秒、有料プランで 1 本 60 秒・1 日合計 180 秒まで投稿できます。"
 msgstr "Video: maksimal 30 detik/video dan 60 detik/hari untuk pengguna gratis, atau 60 detik/video dan 180 detik/hari untuk paket berbayar."
 
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "編集できませんでした"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "アカウント作成は無料・すぐ終わる"
 msgstr "Pendaftaran gratis dan cepat"
@@ -44859,6 +44893,7 @@ msgid "R-18G"
 msgstr "R-18G"
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "スタンプのプレビュー"
 msgstr "Pratinjau stiker"
 
@@ -45435,6 +45470,10 @@ msgstr "Komentar dari pengguna yang dibisukan tidak akan ditampilkan (Anda bisa 
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "枠の分類"
 msgstr "Kategori bingkai"
+
+#: app/routes/($lang)._main.stickers.$sticker/route.tsx
+msgid "非公開済みのスタンプです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 msgid "使える人"
@@ -46265,6 +46304,10 @@ msgstr "Pemrosesan pembuatan video gagal."
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Bingkai header \"Star Crown of Loyalty\""
+
+#: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+msgid "非公開済みのスタンプです。"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
@@ -52620,6 +52663,10 @@ msgstr "Kapan saya dibayar?"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "このクリエイターはプレミアムコインのみで受け付けています。"
 msgstr "Kreator ini hanya menerima koin premium."
+
+#: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
+msgid "非公開済み"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-zoom-viewer.tsx
 msgid "、← → で切り替え"

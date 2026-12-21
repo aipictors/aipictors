@@ -426,7 +426,12 @@ export function MyStickersList() {
                     <LockIcon className="size-3" />
                   </span>
                 )}
-                {!sticker.isUsable && (
+                {sticker.isDeleted && (
+                  <span className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-center gap-1 rounded-full bg-background/90 px-2 py-0.5 font-medium text-[11px] text-muted-foreground">
+                    <span className="truncate">{tl`非公開済み`}</span>
+                  </span>
+                )}
+                {!sticker.isDeleted && !sticker.isUsable && (
                   <span className="absolute inset-x-1.5 bottom-1.5 flex items-center justify-center gap-1 rounded-full bg-background/90 px-2 py-0.5 font-medium text-[11px] text-muted-foreground">
                     <LockIcon className="size-3 shrink-0" />
                     <span className="truncate">
