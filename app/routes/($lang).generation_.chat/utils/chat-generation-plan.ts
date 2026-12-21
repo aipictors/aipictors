@@ -74,7 +74,7 @@ export type ChatGenerationPlanError =
   | "controlnet_unsupported"
 
 /**
- * 対話で選べるモデル（SD1.5・SDXL のイラスト・セミリアル。DiT・Gemini・FLUX・R18 向けは外す）。
+ * 対話で選べるモデル（SD1.5・SDXL。DiT・Gemini・FLUX は外す。R18 向けのモデルも選べる）。
  * Gemini・MOSS などコインが何倍もかかるモデルを AI が選ばないようにする
  */
 export const isChatSelectableModel = (model: {
@@ -84,9 +84,12 @@ export const isChatSelectableModel = (model: {
 }): boolean => {
   if (model.type !== "SD1" && model.type !== "SDXL") return false
   if (findDitModelLabel(model.name) !== null) return false
-  if (/R18/i.test(model.displayName)) return false
   return true
 }
+
+/** R18（成人向け）向けのモデルか（名前に R18 が入る）。対話の最初のモデルには選ばない */
+export const isR18Model = (model: { displayName: string }): boolean =>
+  /R18/i.test(model.displayName)
 
 const sd1IllustrationSettings: RepresentativeSettings = {
   sizeType: "SD1_512_768",
@@ -136,9 +139,14 @@ export const findChatBaseModel = (
   return (
     findRepresentativeModel("illustration", models) ??
     models.find(
-      (model) => model.type === "SDXL" && isChatSelectableModel(model),
+      (model) =>
+        model.type === "SDXL" &&
+        isChatSelectableModel(model) &&
+        !isR18Model(model),
     ) ??
-    models.find(isChatSelectableModel) ??
+    models.find(
+      (model) => isChatSelectableModel(model) && !isR18Model(model),
+    ) ??
     null
   )
 }

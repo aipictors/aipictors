@@ -92,11 +92,12 @@ const base = {
 }
 
 describe("対話で選べるモデル", () => {
-  test("SD1.5・SDXL のふつうのモデルだけ（Gemini・DiT・R18・FLUX は外す）", () => {
+  test("SD1.5・SDXL のモデル（Gemini・DiT・FLUX は外す。R18 向けも選べる）", () => {
     expect(models.filter(isChatSelectableModel).map((m) => m.id)).toEqual([
       "788",
       "720",
       "1",
+      "791",
     ])
   })
 
@@ -270,12 +271,11 @@ describe("AI に渡す一覧", () => {
     category: "ILLUSTRATION_GIRL",
     style: "ILLUSTRATION",
   }))
-  test("モデルは対話で選べるものだけ", () => {
-    expect(toChatCatalogModels(sources).map((m) => m.id)).toEqual([
-      "788",
-      "720",
-      "1",
-    ])
+  test("モデルは対話で選べるものだけ（R18 向けは印を付けて渡す）", () => {
+    const catalog = toChatCatalogModels(sources)
+    expect(catalog.map((m) => m.id)).toEqual(["788", "720", "1", "791"])
+    expect(catalog.find((m) => m.id === "791")?.note).toContain("R18")
+    expect(catalog.find((m) => m.id === "788")?.note).not.toContain("R18")
   })
   test("LoRA は今のモデルで効くものだけ（Gemini なら無し）", () => {
     const loraSources = [

@@ -6,6 +6,7 @@ import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-
 import {
   findChatKeepModel,
   isChatSelectableModel,
+  isR18Model,
 } from "~/routes/($lang).generation_.chat/utils/chat-generation-plan"
 
 /**
@@ -48,6 +49,10 @@ export const toChatCatalogModels = (models: ModelSource[]) =>
     name: model.displayName || model.name,
     note: [
       model.type === "SD1" ? "SD1.5" : "SDXL",
+      // AI が成人向けの依頼で選べるように印を付ける
+      isR18Model(model)
+        ? "R18 / adult-specialized, good for explicit content"
+        : "",
       styleNote[model.style] ?? "",
       categoryNote[model.category] ?? "",
     ]
@@ -74,7 +79,10 @@ export const toChatCatalogLoras = (props: {
     .filter((lora) => officialLoraFamily(lora.name) === family)
     .map((lora) => ({
       name: lora.name,
-      note: [lora.genre, (lora.description ?? "").replace(/になります[。１-９0-9]*$/, "")]
+      note: [
+        lora.genre,
+        (lora.description ?? "").replace(/になります[。１-９0-9]*$/, ""),
+      ]
         .filter((part) => part && part.trim() !== "")
         .join(" ")
         .slice(0, 36),
