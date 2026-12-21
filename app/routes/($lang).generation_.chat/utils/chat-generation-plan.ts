@@ -14,10 +14,10 @@ import {
   isBatchCoinDiscountModel,
 } from "~/routes/($lang).generation._index/utils/generation-submit-coin"
 import {
+  findRepresentativeModel,
   REPRESENTATIVE_MODELS,
   type RepresentativeGenre,
   type RepresentativeSettings,
-  findRepresentativeModel,
   settingsForRepresentative,
 } from "~/routes/($lang).generation._index/utils/representative-models"
 import type {
@@ -135,7 +135,9 @@ export const findChatBaseModel = (
   if (current && isChatSelectableModel(current)) return current
   return (
     findRepresentativeModel("illustration", models) ??
-    models.find((model) => model.type === "SDXL" && isChatSelectableModel(model)) ??
+    models.find(
+      (model) => model.type === "SDXL" && isChatSelectableModel(model),
+    ) ??
     models.find(isChatSelectableModel) ??
     null
   )
@@ -248,7 +250,12 @@ const findReference = (
       kind: "controlnet",
       module,
       model,
-      weight: mode === "sketch_to_image" ? 0.85 : mode === "image_to_lineart" ? 0.9 : 1,
+      weight:
+        mode === "sketch_to_image"
+          ? 0.85
+          : mode === "image_to_lineart"
+            ? 0.9
+            : 1,
     }
   }
   return { kind: "none" }
@@ -288,9 +295,7 @@ export const buildChatGenerationPlan = (props: {
   if (chosen === null) return "no_model"
 
   const mode: GenerationChatMode =
-    isImageMode(proposal.mode) && !props.hasSourceImage
-      ? "text"
-      : proposal.mode
+    isImageMode(proposal.mode) && !props.hasSourceImage ? "text" : proposal.mode
   if (isImageMode(proposal.mode) && !props.hasSourceImage) {
     return "needs_image"
   }
@@ -346,8 +351,11 @@ export const buildChatGenerationPlan = (props: {
   const loraTags = loras.map((lora) => `<lora:${lora.name}:${lora.weight}>`)
   const promptText = [body, ...loraTags].join(" ").trim()
 
+  // 成人向け（R18）の提案はおすすめ設定のネガティブから nsfw を外す（入ったままだと脱いだ絵・行為の絵にならない）
   const negativeBase = addNegativePrompt(
-    settings.negativePrompt,
+    proposal.nsfw === true
+      ? removeNsfwTag(settings.negativePrompt)
+      : settings.negativePrompt,
     proposal.negativePrompt,
   )
   const negativePromptText =
@@ -364,7 +372,10 @@ export const buildChatGenerationPlan = (props: {
       modelType: chosen.type,
       currentSizeType: props.currentSizeType,
       defaultSizeType: settings.sizeType,
-      sourceAspectRatio: mode === "text" || mode === "variation" ? null : props.sourceAspectRatio,
+      sourceAspectRatio:
+        mode === "text" || mode === "variation"
+          ? null
+          : props.sourceAspectRatio,
     }),
     promptText,
     negativePromptText,
@@ -401,7 +412,9 @@ export const estimateChatPlanCoins = (props: {
     steps: plan.isModelChanged ? plan.settings.steps : props.currentSteps,
   })
   const count =
-    plan.reference.kind === "controlnet" ? 1 : Math.max(1, props.generationCount)
+    plan.reference.kind === "controlnet"
+      ? 1
+      : Math.max(1, props.generationCount)
   const total =
     calcBatchGenerationCoinCost({
       perImageCoinCost: perImage,
@@ -413,3 +426,11 @@ export const estimateChatPlanCoins = (props: {
     }) * count
   return { perImage, total }
 }
+
+/** ネガティブプロンプトから nsfw のタグだけを外す */
+export const removeNsfwTag = (negative: string): string =>
+  negative
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter((tag) => tag !== "" && !/^\(?nsfw(:[\d.]+)?\)?$/i.test(tag))
+    .join(", ")

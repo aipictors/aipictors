@@ -25,6 +25,8 @@ export type GenerationChatProposal = {
   /** 画像から生成のときの変える強さ（0.2〜0.85） */
   strength: number
   changes: string[]
+  /** 成人向け（R18）の絵か（ネガティブの nsfw を外して作る。古い答えには無い） */
+  nsfw?: boolean
 }
 
 /** 発言に添えた画像の種類（中身はサーバーに残さない） */

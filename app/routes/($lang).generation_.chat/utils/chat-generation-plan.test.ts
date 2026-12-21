@@ -5,6 +5,7 @@ import {
   estimateChatPlanCoins,
   findChatKeepModel,
   isChatSelectableModel,
+  removeNsfwTag,
   toChatAspect,
 } from "~/routes/($lang).generation_.chat/utils/chat-generation-plan"
 import { findBatchSiblings } from "~/routes/($lang).generation_.chat/utils/chat-result-siblings"
@@ -14,13 +15,48 @@ import {
 } from "~/routes/($lang).generation_.chat/utils/generation-chat-catalog"
 
 const models = [
-  { id: "788", name: "pieBlueberry_v2.safetensors [0c251b4dca]", displayName: "Pie Blueberry v2", type: "SDXL" },
-  { id: "720", name: "linenillustrious_v10.safetensors [819e09b7d8]", displayName: "linenillustrious", type: "SDXL" },
-  { id: "1", name: "ProfiteroleMix.safetensors [e56958149c]", displayName: "ProfiteroleMix", type: "SD1" },
-  { id: "728", name: "GeminiNanoBanana", displayName: "GeminiNanoBanana", type: "GEMINI" },
-  { id: "733", name: "moss_image.safetensors", displayName: "MOSS Image", type: "SDXL" },
-  { id: "791", name: "unholyDesireMix_v9.safetensors [799831ee75]", displayName: "Unholy Desire Mix v9 (R18)", type: "SDXL" },
-  { id: "706", name: "flux.1 schnell", displayName: "flux.1 schnell", type: "FLUX" },
+  {
+    id: "788",
+    name: "pieBlueberry_v2.safetensors [0c251b4dca]",
+    displayName: "Pie Blueberry v2",
+    type: "SDXL",
+  },
+  {
+    id: "720",
+    name: "linenillustrious_v10.safetensors [819e09b7d8]",
+    displayName: "linenillustrious",
+    type: "SDXL",
+  },
+  {
+    id: "1",
+    name: "ProfiteroleMix.safetensors [e56958149c]",
+    displayName: "ProfiteroleMix",
+    type: "SD1",
+  },
+  {
+    id: "728",
+    name: "GeminiNanoBanana",
+    displayName: "GeminiNanoBanana",
+    type: "GEMINI",
+  },
+  {
+    id: "733",
+    name: "moss_image.safetensors",
+    displayName: "MOSS Image",
+    type: "SDXL",
+  },
+  {
+    id: "791",
+    name: "unholyDesireMix_v9.safetensors [799831ee75]",
+    displayName: "Unholy Desire Mix v9 (R18)",
+    type: "SDXL",
+  },
+  {
+    id: "706",
+    name: "flux.1 schnell",
+    displayName: "flux.1 schnell",
+    type: "FLUX",
+  },
 ]
 
 const loras = [
@@ -30,7 +66,9 @@ const loras = [
   { name: "deltamon_beta", triggerWord: null },
 ]
 
-const proposal = (overrides: Partial<GenerationChatProposal> = {}): GenerationChatProposal => ({
+const proposal = (
+  overrides: Partial<GenerationChatProposal> = {},
+): GenerationChatProposal => ({
   mode: "text",
   title: "白髪の女の子",
   prompt: "1girl, white hair, red eyes, night city",
@@ -55,7 +93,11 @@ const base = {
 
 describe("対話で選べるモデル", () => {
   test("SD1.5・SDXL のふつうのモデルだけ（Gemini・DiT・R18・FLUX は外す）", () => {
-    expect(models.filter(isChatSelectableModel).map((m) => m.id)).toEqual(["788", "720", "1"])
+    expect(models.filter(isChatSelectableModel).map((m) => m.id)).toEqual([
+      "788",
+      "720",
+      "1",
+    ])
   })
 
   test("今のモデルのまま: 設定で選んだモデルを使う。FLUX だけはイラストの代表モデルに代える", () => {
@@ -79,13 +121,19 @@ describe("提案を設定にする", () => {
   })
 
   test("モデルを変えるときはそのモデルのおすすめの設定を使う。知らないモデル・選べないモデルは使わない", () => {
-    let plan = buildChatGenerationPlan({ ...base, proposal: proposal({ modelId: "1", aspect: "portrait" }) })
+    let plan = buildChatGenerationPlan({
+      ...base,
+      proposal: proposal({ modelId: "1", aspect: "portrait" }),
+    })
     if (typeof plan === "string") throw new Error(plan)
     expect(plan.model.id).toBe("1")
     expect(plan.isModelChanged).toBe(true)
     expect(plan.sizeType).toBe("SD1_512_768")
     expect(plan.settings.steps).toBe(25)
-    plan = buildChatGenerationPlan({ ...base, proposal: proposal({ modelId: "728" }) })
+    plan = buildChatGenerationPlan({
+      ...base,
+      proposal: proposal({ modelId: "728" }),
+    })
     if (typeof plan === "string") throw new Error(plan)
     expect(plan.model.id).toBe("720")
   })
@@ -139,10 +187,20 @@ describe("提案を設定にする", () => {
   })
 
   test("ラフから: scribble。絵から線画: 線画のタグと色を消すネガティブ", () => {
-    let plan = buildChatGenerationPlan({ ...base, hasSourceImage: true, proposal: proposal({ mode: "sketch_to_image" }) })
+    let plan = buildChatGenerationPlan({
+      ...base,
+      hasSourceImage: true,
+      proposal: proposal({ mode: "sketch_to_image" }),
+    })
     if (typeof plan === "string") throw new Error(plan)
-    expect(plan.reference.kind === "controlnet" && plan.reference.module).toBe("scribble_pidinet")
-    plan = buildChatGenerationPlan({ ...base, hasSourceImage: true, proposal: proposal({ mode: "image_to_lineart" }) })
+    expect(plan.reference.kind === "controlnet" && plan.reference.module).toBe(
+      "scribble_pidinet",
+    )
+    plan = buildChatGenerationPlan({
+      ...base,
+      hasSourceImage: true,
+      proposal: proposal({ mode: "image_to_lineart" }),
+    })
     if (typeof plan === "string") throw new Error(plan)
     expect(plan.promptText).toContain("lineart, monochrome")
     expect(plan.negativePromptText).toContain("colorful")
@@ -159,7 +217,12 @@ describe("提案を設定にする", () => {
   })
 
   test("画像が要るモードで画像が無ければ作らない。Gemini では線画から作れない", () => {
-    expect(buildChatGenerationPlan({ ...base, proposal: proposal({ mode: "lineart_to_image" }) })).toBe("needs_image")
+    expect(
+      buildChatGenerationPlan({
+        ...base,
+        proposal: proposal({ mode: "lineart_to_image" }),
+      }),
+    ).toBe("needs_image")
     expect(
       buildChatGenerationPlan({
         ...base,
@@ -202,22 +265,48 @@ describe("提案を設定にする", () => {
 })
 
 describe("AI に渡す一覧", () => {
-  const sources = models.map((m) => ({ ...m, category: "ILLUSTRATION_GIRL", style: "ILLUSTRATION" }))
+  const sources = models.map((m) => ({
+    ...m,
+    category: "ILLUSTRATION_GIRL",
+    style: "ILLUSTRATION",
+  }))
   test("モデルは対話で選べるものだけ", () => {
-    expect(toChatCatalogModels(sources).map((m) => m.id)).toEqual(["788", "720", "1"])
+    expect(toChatCatalogModels(sources).map((m) => m.id)).toEqual([
+      "788",
+      "720",
+      "1",
+    ])
   })
   test("LoRA は今のモデルで効くものだけ（Gemini なら無し）", () => {
     const loraSources = [
       { name: "flat1", description: "フラットな絵になります１", genre: "絵柄" },
-      { name: "pictorchan_ilxl20", description: "ぴくたーちゃん", genre: "キャラクター" },
+      {
+        name: "pictorchan_ilxl20",
+        description: "ぴくたーちゃん",
+        genre: "キャラクター",
+      },
     ]
-    expect(toChatCatalogLoras({ loras: loraSources, models: sources, currentModelId: "1" })).toEqual([
-      { name: "flat1", note: "絵柄 フラットな絵" },
-    ])
-    expect(toChatCatalogLoras({ loras: loraSources, models: sources, currentModelId: "720" }).map((l) => l.name)).toEqual([
-      "pictorchan_ilxl20",
-    ])
-    expect(toChatCatalogLoras({ loras: loraSources, models: sources, currentModelId: "728" })).toEqual([])
+    expect(
+      toChatCatalogLoras({
+        loras: loraSources,
+        models: sources,
+        currentModelId: "1",
+      }),
+    ).toEqual([{ name: "flat1", note: "絵柄 フラットな絵" }])
+    expect(
+      toChatCatalogLoras({
+        loras: loraSources,
+        models: sources,
+        currentModelId: "720",
+      }).map((l) => l.name),
+    ).toEqual(["pictorchan_ilxl20"])
+    expect(
+      toChatCatalogLoras({
+        loras: loraSources,
+        models: sources,
+        currentModelId: "728",
+      }),
+    ).toEqual([])
   })
 })
 
@@ -232,6 +321,17 @@ describe("1 回の依頼の 2 枚目から", () => {
       { nanoid: "e", prompt: "p", seed: 150, modelId: "720" },
       { nanoid: "f", prompt: "p", seed: 102, modelId: "1" },
     ]
-    expect(findBatchSiblings({ main, recent, known: new Set(["a", "c"]) })).toEqual(["b"])
+    expect(
+      findBatchSiblings({ main, recent, known: new Set(["a", "c"]) }),
+    ).toEqual(["b"])
+  })
+})
+
+describe("成人向け（R18）の提案", () => {
+  test("ネガティブから nsfw のタグだけを外す", () => {
+    expect(
+      removeNsfwTag("nsfw, worst quality, low quality, (nsfw:1.2), bad hands"),
+    ).toBe("worst quality, low quality, bad hands")
+    expect(removeNsfwTag("worst quality")).toBe("worst quality")
   })
 })
