@@ -310,13 +310,18 @@ export default function MyEventsRoute() {
           const current = toPhase(event)
           const canEnd = current === "ONGOING" || current === "UPCOMING"
           const isPublic = event.visibilityType === "PUBLIC"
+          // 下書きは詳細ページが 404 になるため、編集画面へ案内する
+          const eventPath =
+            event.visibilityType === "DRAFT"
+              ? `/events/${event.slug}/edit`
+              : `/events/${event.slug}`
           return (
             <li
               key={event.id}
               className="flex gap-3 rounded-xl border p-3 md:gap-4"
             >
               <Link
-                to={`/events/${event.slug}`}
+                to={eventPath}
                 className="block size-20 shrink-0 overflow-hidden rounded-lg bg-muted md:size-28"
               >
                 <img
@@ -342,7 +347,7 @@ export default function MyEventsRoute() {
                       {i18n._(PHASES[current].label)}
                     </span>
                     <Link
-                      to={`/events/${event.slug}`}
+                      to={eventPath}
                       className="break-words align-middle font-medium text-sm hover:underline md:text-base"
                     >
                       {event.title}
