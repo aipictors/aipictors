@@ -55,6 +55,7 @@ type MyEventsPreviewQueryData = {
     title: string
     mainTag: string
     status: string
+    visibilityType: string
     startAt: number
     endAt: number
     entryCount: number
@@ -479,14 +480,21 @@ export function DashboardHomeContents() {
             {myEvents.data?.userEvents.map((event) => (
               <Link
                 key={event.id}
-                to={`/events/${event.slug}`}
+                to={
+                  event.visibilityType === "DRAFT"
+                    ? `/events/${event.slug}/edit`
+                    : `/events/${event.slug}`
+                }
                 className="space-y-2 rounded-2xl border bg-card p-4 transition-colors hover:bg-muted/50"
               >
                 <div className="flex items-start justify-between gap-2">
                   <p className="line-clamp-2 font-medium text-sm">
                     {event.title}
                   </p>
-                  <EventStatus status={event.status} />
+                  <EventStatus
+                    status={event.status}
+                    visibilityType={event.visibilityType}
+                  />
                 </div>
                 <p className="text-muted-foreground text-xs">
                   #{event.mainTag}
@@ -830,14 +838,16 @@ function ModelCard(props: { model: UserModel }) {
   )
 }
 
-function EventStatus(props: { status: string }) {
+function EventStatus(props: { status: string; visibilityType: string }) {
   const { t } = useLingui()
   const [label, className] =
-    props.status === "ONGOING"
-      ? [t`開催中`, "bg-red-500/15 text-red-600 dark:text-red-400"]
-      : props.status === "UPCOMING"
-        ? [t`開催予定`, "bg-sky-500/15 text-sky-600 dark:text-sky-400"]
-        : [t`終了`, "bg-muted text-muted-foreground"]
+    props.visibilityType === "DRAFT"
+      ? [t`下書き`, "bg-amber-500/15 text-amber-700 dark:text-amber-300"]
+      : props.status === "ONGOING"
+        ? [t`開催中`, "bg-red-500/15 text-red-600 dark:text-red-400"]
+        : props.status === "UPCOMING"
+          ? [t`開催予定`, "bg-sky-500/15 text-sky-600 dark:text-sky-400"]
+          : [t`終了`, "bg-muted text-muted-foreground"]
   return (
     <span
       className={cn(
@@ -933,6 +943,7 @@ const myEventsPreviewQuery = graphql(
       title
       mainTag
       status
+      visibilityType
       startAt
       endAt
       entryCount
