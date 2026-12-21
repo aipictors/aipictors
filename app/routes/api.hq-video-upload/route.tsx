@@ -43,6 +43,10 @@ type FilesBucket = {
     },
   ): Promise<{ key: string; uploadId: string }>
   resumeMultipartUpload(key: string, uploadId: string): MultipartUpload
+  head(key: string): Promise<{
+    size: number
+    customMetadata?: Record<string, string>
+  } | null>
   put(
     key: string,
     value: string,
@@ -117,7 +121,7 @@ export async function action({ request, context }: ActionFunctionArgs) {
         contentType: "video/mp4",
         cacheControl: "public, max-age=31536000, immutable",
       },
-      // 送り終えたときに読む（complete が返すオブジェクトに付いてくる）
+      // 送り終えたときに head で読む（幅・高さ・長さを高画質の情報に書く）
       customMetadata: {
         userId: viewer.userId,
         width: String(hqRequest.width),
@@ -246,7 +250,9 @@ export async function action({ request, context }: ActionFunctionArgs) {
       await bucket.delete(key).catch(() => undefined)
       return toJsonResponse({ error: "Stream copy failed", data: null }, 502)
     }
-    const meta = object.customMetadata ?? {}
+    // complete が返すオブジェクトには customMetadata が付かないので読み直す
+    const stored = await bucket.head(key).catch(() => null)
+    const meta = stored?.customMetadata ?? object.customMetadata ?? {}
     const info = toHqVideoInfo({
       key,
       width: Number(meta.width),
