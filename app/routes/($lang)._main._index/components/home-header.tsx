@@ -409,6 +409,46 @@ function HomeHeader(props: Props) {
 
   const isStudio = props.variant === "studio"
 
+  // R18・生成・投稿のボタン（トップのヘッダーと同じ。生成機能のヘッダーにも同じものを並べる）
+  const pcHeaderActions = (
+    <div className="hidden shrink-0 items-center gap-2 md:flex">
+      <HomeHeaderContentToggle />
+      <div className="flex items-center gap-1.5">
+        <Button
+          variant="ghost"
+          className="icon-motion relative h-9 gap-1.5 rounded-full px-3.5 text-muted-foreground hover:text-foreground"
+          data-testid="header-generation-button"
+          onClick={() => {
+            if (generationDone.count > 0) generationDone.open()
+            handleNavigate(
+              generationDone.count > 0 ? generationDone.path : "/generation",
+            )
+          }}
+        >
+          <WandSparklesIcon className="size-4" />
+          {t`生成`}
+          {generationDone.count > 0 ? (
+            <span
+              role="status"
+              aria-label={t`生成が完了しました`}
+              data-testid="generation-done-badge"
+              className="absolute top-1 right-1 size-2.5 rounded-full bg-red-500 ring-2 ring-background"
+            />
+          ) : null}
+        </Button>
+        <Button
+          // 未ログインのときはログインボタンを主役にする
+          variant={authContext.isLoggedIn ? "default" : "secondary"}
+          className="icon-motion h-9 gap-1.5 rounded-full px-4 shadow-sm"
+          onClick={() => handleNavigate("/new/image")}
+        >
+          <ImagePlusIcon className="size-4" />
+          {t`投稿`}
+        </Button>
+      </div>
+    </div>
+  )
+
   return (
     <AppHeader
       isSmallLeftPadding={isSpecialPage || isStudio}
@@ -627,7 +667,9 @@ function HomeHeader(props: Props) {
             </div>
           </div>
         </div>
-        {isStudio ? null : isSearchFormOpen ? (
+        {isStudio ? (
+          pcHeaderActions
+        ) : isSearchFormOpen ? (
           // 戻る・入力欄・検索を同じ間隔で並べる。アイコンは 40px のボタンの真ん中に置き、間隔はヘッダーの左右の余白と同じ
           // （12px、360px 未満は 8px）にして、画面の端から矢印までと矢印から入力欄までの見た目の余白をそろえる
           <div className="flex w-full min-w-0 items-center gap-3 max-[359px]:gap-2 md:hidden">
@@ -665,44 +707,7 @@ function HomeHeader(props: Props) {
         ) : (
           <>
             {/* 生成と投稿は分けて並べる（「作成」の中にまとめると投稿の入口が見つけにくかった） */}
-            <div className="hidden shrink-0 items-center gap-2 md:flex">
-              <HomeHeaderContentToggle />
-              <div className="flex items-center gap-1.5">
-                <Button
-                  variant="ghost"
-                  className="icon-motion relative h-9 gap-1.5 rounded-full px-3.5 text-muted-foreground hover:text-foreground"
-                  data-testid="header-generation-button"
-                  onClick={() => {
-                    if (generationDone.count > 0) generationDone.open()
-                    handleNavigate(
-                      generationDone.count > 0
-                        ? generationDone.path
-                        : "/generation",
-                    )
-                  }}
-                >
-                  <WandSparklesIcon className="size-4" />
-                  {t`生成`}
-                  {generationDone.count > 0 ? (
-                    <span
-                      role="status"
-                      aria-label={t`生成が完了しました`}
-                      data-testid="generation-done-badge"
-                      className="absolute top-1 right-1 size-2.5 rounded-full bg-red-500 ring-2 ring-background"
-                    />
-                  ) : null}
-                </Button>
-                <Button
-                  // 未ログインのときはログインボタンを主役にする
-                  variant={authContext.isLoggedIn ? "default" : "secondary"}
-                  className="icon-motion h-9 gap-1.5 rounded-full px-4 shadow-sm"
-                  onClick={() => handleNavigate("/new/image")}
-                >
-                  <ImagePlusIcon className="size-4" />
-                  {t`投稿`}
-                </Button>
-              </div>
-            </div>
+            {pcHeaderActions}
             <div className="flex shrink-0 items-center gap-1 md:hidden">
               <HomeHeaderContentToggle />
               <Button
@@ -735,8 +740,10 @@ function HomeHeader(props: Props) {
         )}
         {/* 言語の切り替え（日本語が読めない人が最初に探す地球のアイコン。ログインの有無に関係なく出す） */}
         {/* スマホでも常に出す（日本語が読めない人が最初に探す）。360px 未満は少し小さくして入れる */}
-        {!isSearchFormOpen && !isStudio && (
-          <LocaleSwitcherIconButton className="max-[359px]:size-8" />
+        {!isSearchFormOpen && (
+          <LocaleSwitcherIconButton
+            className={isStudio ? "max-md:hidden" : "max-[359px]:size-8"}
+          />
         )}
         {isStudio && (
           <Button
