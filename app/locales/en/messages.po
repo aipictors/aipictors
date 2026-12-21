@@ -25238,7 +25238,7 @@ msgstr "Fewest bookmarks"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Make this video for adults. All characters are adults, and it will be created with Studio (Standard). By turning this on, you agree that you are 18 or older and all characters are adults (18 or older)."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -28894,7 +28894,7 @@ msgstr "Copy prompt"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "Make this video for adults. All characters are adults, and it will be created with Studio standard quality (free quota cannot be used). By turning this on, you agree that you are 18 or older and all characters are adults (18 or older)."
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -31283,7 +31283,7 @@ msgstr "Popular places"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "Normally create content for all ages; works judged as R18 or similar will be automatically set to sensitive (NSFW). For sensitive content, you agree that you are 18 or older and all characters are adults (18 or older)."
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"

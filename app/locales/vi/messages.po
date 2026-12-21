@@ -25232,7 +25232,7 @@ msgstr "Ít dấu trang nhất"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "Đặt video là nội dung người lớn. Tất cả nhân vật đều là người trưởng thành và video sẽ được tạo bằng Studio (Tiêu chuẩn). Bằng cách bật tính năng này, bạn xác nhận mình từ 18 tuổi trở lên và tất cả nhân vật đều là người trưởng thành (từ 18 tuổi trở lên)."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -28888,7 +28888,7 @@ msgstr "Sao chép prompt"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "Đặt video là nội dung người lớn. Tất cả nhân vật đều là người trưởng thành và video sẽ được tạo bằng chất lượng tiêu chuẩn của Studio (không dùng được hạn mức miễn phí). Bằng cách bật tính năng này, bạn xác nhận mình từ 18 tuổi trở lên và tất cả nhân vật đều là người trưởng thành (từ 18 tuổi trở lên)"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -31277,7 +31277,7 @@ msgstr "Nơi phổ biến"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "Thông thường tạo nội dung cho mọi lứa tuổi, các hình ảnh hoặc văn bản bị đánh giá là R18 sẽ tự động được đặt thành nội dung người lớn (NSFW). Với nội dung người lớn, bạn xác nhận mình từ 18 tuổi trở lên và tất cả nhân vật đều là người trưởng thành (từ 18 tuổi trở lên)"
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"

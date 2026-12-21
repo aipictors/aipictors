@@ -25230,7 +25230,7 @@ msgstr "북마크 적은 순"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
-msgstr ""
+msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이며 Studio(표준)로 제작됩니다. 활성화하면 18세 이상이며 등장인물이 모두 성인(18세 이상)임에 동의하는 것으로 간주합니다."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -28886,7 +28886,7 @@ msgstr "프롬프트 복사"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이며 Studio 표준 화질로 제작됩니다(무료 쿼터 사용 불가). 활성화하면 18세 이상이며 등장인물이 모두 성인(18세 이상)임에 동의하는 것으로 간주합니다."
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
@@ -31275,7 +31275,7 @@ msgstr "인기 있는 곳"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "평소에는 ‘전체 이용가’로 제작하며, R18 등으로 판단된 이미지나 문장은 자동으로 ‘민감한 콘텐츠(NSFW)’로 설정합니다. 민감한 콘텐츠는 18세 이상이며 등장인물이 모두 성인(18세 이상)임에 동의하는 것으로 간주합니다."
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"
