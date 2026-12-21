@@ -9043,6 +9043,10 @@ msgstr "कोई भी Aipictors की थीम का सुझाव द�
 msgid "実績ポイント"
 msgstr "पॉइंट"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
 msgstr "क्या आप होम स्क्रीन पर \"आपके लिए अनुशंसित\" दिखाने के लिए देखी गई कृतियों के टैग को केवल इस डिवाइस पर सेव करना चाहते हैं? यह हमारे सर्वर पर नहीं भेजा जाता है। आप इसे कभी भी बंद कर सकते हैं और हटा सकते हैं।"
@@ -9681,8 +9685,8 @@ msgid "他のアクセス状態から下書きには変更できません。"
 msgstr "अन्य एक्सेस स्थितियों से ड्राफ़्ट में नहीं बदला जा सकता।"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
-msgstr "पहली और आख़िरी तस्वीर के बीच स्वाभाविक रूप से गति देता है। Powered by MiniMax H3"
+#~ msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
+#~ msgstr "पहली और आख़िरी तस्वीर के बीच स्वाभाविक रूप से गति देता है। Powered by MiniMax H3"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
@@ -11872,6 +11876,10 @@ msgstr "{count, plural, one {{count} R18 कृति} other {{count} R18 कृ
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "去年から +{0}"
 msgstr "पिछले साल से +{0}"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "動画にする（今月の無料）"
+msgstr ""
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -18987,6 +18995,12 @@ msgstr "ओरिजिनल AI इलस्ट्रेशन"
 msgid "右ひざ"
 msgstr "दायां घुटना"
 
+#. placeholder {0}: project.cost.freeScenes
+#. placeholder {1}: project.cost.freeSecLeft ?? 0
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "自作スタンプではありません"
@@ -22068,6 +22082,10 @@ msgstr "छोटा भाई"
 msgid "R18 の小説・コラムの一覧（/r/novels・/r/notes）を追加"
 msgstr "R18 कहानियों और कॉलम की लिस्ट जोड़ी गई (/r/novels, /r/notes)"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初と最後の絵の間を自然に動かします"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
 msgstr "21 नवंबर से कृतियाँ यहाँ दिखाई देंगी। सबसे पहले पोस्ट करें!"
@@ -22461,6 +22479,10 @@ msgstr "Google से वेरिफ़ाई करें"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "フォローされています"
 msgstr "आपको फ़ॉलो करते हैं"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "自然な動き"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23155,6 +23177,10 @@ msgstr "कमेंट"
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "使用AI"
 msgstr "इस्तेमाल किया गया AI"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "出来上がりが速い"
+msgstr ""
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49282,6 +49308,10 @@ msgstr "प्रोफ़ाइल ईमेल पता और सूचन�
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "根元の高さ"
 msgstr "रूट की ऊंचाई"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
+msgstr ""
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"

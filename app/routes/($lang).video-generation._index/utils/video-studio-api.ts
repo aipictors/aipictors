@@ -122,7 +122,15 @@ export type StudioProject = {
   music: StudioMusic | null
   scenes: StudioScene[]
   seed: number
-  cost: { perScene: number; pending: number; total: number }
+  /** pending = これから要るコイン（サブスクの毎月の無料の分は引いた値）。freeScenes = 無料で作れるシーンの数 */
+  cost: {
+    perScene: number
+    pending: number
+    total: number
+    freeScenes?: number
+    freeSecLeft?: number
+    freeSecPerMonth?: number
+  }
   resultUrl: string | null
   thumbUrl: string | null
   durationSec: number | null
@@ -158,6 +166,9 @@ export type StudioUsage = {
   nsfwAvailable?: boolean
   llmPerDay: number
   llmUsedToday?: number
+  /** サブスクの毎月の無料（シーンの秒数）と今月の残り */
+  freeSecPerMonth?: number
+  freeSecLeftThisMonth?: number
 }
 
 export type StudioResult<T> =

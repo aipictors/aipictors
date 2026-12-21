@@ -18,7 +18,6 @@ import {
 import { type ReactNode, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
-import { useContentMode } from "~/hooks/use-content-mode"
 import { cn } from "~/lib/utils"
 import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import type {
@@ -123,9 +122,8 @@ export function StudioNewForm(props: Props) {
   const [transition, setTransition] = useState<StudioTransition>("fade")
   const [dance, setDance] = useState(false)
   const [nsfw, setNsfw] = useState(false)
-  // NSFW のトグルは R18 の表示にしている人にだけ出す
-  const contentMode = useContentMode()
-  const canNsfw = props.usage.nsfwAvailable === true && contentMode === "r18"
+  // NSFW のトグルは全年齢の表示のときも出す（押すと 18 歳以上かを確かめる）
+  const canNsfw = props.usage.nsfwAvailable === true
   const [musicFile, setMusicFile] = useState<File | null>(null)
   const [bpm, setBpm] = useState(120)
   const [musicSec, setMusicSec] = useState<number | null>(null)
@@ -169,9 +167,12 @@ export function StudioNewForm(props: Props) {
           Math.max(2, Math.ceil(danceSec / sceneSec)),
         )
       : studioSceneCount(totalSec, sceneSec, props.usage.maxScenes)
-  // Studio（H3）は最初と最後の絵を固定する作り方で、標準の値段（1 秒 20 コイン）
+  // サブスクの毎月の無料（秒）で作れるシーンは、動画のコインがかからない
+  const freeSecLeft = props.usage.freeSecLeftThisMonth ?? 0
+  const freeScenes = Math.min(scenes, Math.floor(freeSecLeft / sceneSec))
+  // Studio（H3）は最初と最後の絵を固定する作り方で、標準の値段
   const videoCoins =
-    scenes *
+    (scenes - freeScenes) *
     sceneSec *
     (props.usage.coinsPerSec[isH3 ? "normal" : quality] ?? 0)
   const imageCoins = props.imageCoinsFor(genre, aspect)
@@ -344,6 +345,62 @@ export function StudioNewForm(props: Props) {
           </div>
         </div>
 
+        {/* モデルは詳細設定の中に隠さず出す（Studio と従来モデルを選べることが分かるように） */}
+        {props.usage.h3Available && (
+          <div className="flex flex-col gap-2" data-testid="studio-engine">
+            <span className="flex items-center gap-1.5 font-bold text-sm">
+              <SparklesIcon className="size-4 text-violet-600" />
+              {t`モデル`}
+            </span>
+            <div className="grid grid-cols-2 gap-2">
+              {(
+                [
+                  {
+                    value: "h3",
+                    label: t`Studio（標準）`,
+                    hint: t`自然な動き`,
+                  },
+                  {
+                    value: "grok",
+                    label: t`従来モデル`,
+                    hint: t`出来上がりが速い`,
+                  },
+                ] as const
+              ).map((item) => {
+                const selected = engine === item.value
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      setEngine(item.value)
+                      // NSFW は Studio だけで作れる
+                      if (item.value === "grok") setNsfw(false)
+                    }}
+                    className={cn(
+                      "flex flex-col items-start rounded-xl border px-3 py-2 text-left transition-colors",
+                      selected
+                        ? "border-violet-500 bg-violet-50 ring-1 ring-violet-500 dark:bg-violet-950/50"
+                        : "bg-background hover:border-violet-300",
+                    )}
+                  >
+                    <span className="font-bold text-sm">{item.label}</span>
+                    <span className="text-muted-foreground text-xs">
+                      {item.hint}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+            <span className="text-muted-foreground text-xs">
+              {isH3
+                ? t`最初と最後の絵の間を自然に動かします`
+                : t`従来モデルは出来上がりが速い代わりに、動きが崩れることがあります`}
+            </span>
+          </div>
+        )}
+
         {canNsfw && (
           <label
             className="flex items-center justify-between gap-3 rounded-xl border border-rose-300/60 bg-rose-50/60 p-3 dark:bg-rose-950/30"
@@ -370,6 +427,8 @@ export function StudioNewForm(props: Props) {
                   return
                 }
                 setNsfw(event.target.checked)
+                // NSFW は Studio だけで作れる
+                if (event.target.checked) setEngine("h3")
               }}
               className="size-5 accent-rose-600"
               data-testid="studio-nsfw-toggle"
@@ -521,25 +580,6 @@ export function StudioNewForm(props: Props) {
               />
             </div>
 
-            {props.usage.h3Available && (
-              <div className="flex flex-col gap-1.5">
-                <span className="font-semibold text-sm">{t`モデル`}</span>
-                <Chips
-                  value={engine}
-                  items={[
-                    { value: "h3", label: t`Studio（標準）` },
-                    { value: "grok", label: t`従来モデル` },
-                  ]}
-                  onChange={setEngine}
-                />
-                <span className="text-muted-foreground text-xs">
-                  {isH3
-                    ? t`最初と最後の絵の間を自然に動かします。Powered by MiniMax H3`
-                    : t`従来モデルは出来上がりが速い代わりに、動きが崩れることがあります`}
-                </span>
-              </div>
-            )}
-
             <div className={cn("flex flex-col gap-1.5", isH3 && "hidden")}>
               <span className="font-semibold text-sm">{t`動画の品質`}</span>
               <Chips
@@ -581,6 +621,11 @@ export function StudioNewForm(props: Props) {
                     : t`絵: いつもの画像生成と同じコイン`}
                 </li>
                 <li>{t`動画: ${videoCoins} プレミアムコイン（${scenes} シーン × ${sceneSec}秒）`}</li>
+                {freeScenes > 0 && (
+                  <li className="font-semibold text-emerald-700 dark:text-emerald-300">
+                    {t`サブスクの無料: ${freeScenes} シーン分は無料（今月あと ${freeSecLeft} 秒）`}
+                  </li>
+                )}
               </ul>
               <p className="mt-1 text-muted-foreground">
                 {t`コインは絵や動画を作るときにだけ使います。失敗したシーンのコインは返却されます。`}
@@ -626,6 +671,9 @@ export function StudioNewForm(props: Props) {
         </Button>
         <p className="-mt-2 text-center text-muted-foreground text-xs">
           {t`脚本は無料（今日あと ${llmLeft} 回）・動画は ${videoCoins} プレミアムコインの目安`}
+          {freeScenes > 0
+            ? t`（サブスクの無料 ${freeScenes} シーン分を使います）`
+            : ""}
         </p>
       </section>
 

@@ -9044,6 +9044,10 @@ msgstr "Bất kỳ ai cũng có thể đề xuất chủ đề cho Aipictors. Ch
 msgid "実績ポイント"
 msgstr "Điểm thành tích"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
 msgstr "Bạn có muốn lưu các thẻ của tác phẩm đã xem chỉ trên thiết bị này để hiển thị \"Đề xuất cho bạn\" trên trang chủ không? Dữ liệu này không được gửi đến máy chủ của chúng tôi. Bạn có thể tắt và xóa dữ liệu này bất cứ lúc nào."
@@ -9682,8 +9686,8 @@ msgid "他のアクセス状態から下書きには変更できません。"
 msgstr "Không thể chuyển sang bản nháp từ trạng thái truy cập khác."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
-msgstr "Chuyển động tự nhiên giữa bức tranh đầu và cuối. Powered by MiniMax H3"
+#~ msgid "最初と最後の絵の間を自然に動かします。Powered by MiniMax H3"
+#~ msgstr "Chuyển động tự nhiên giữa bức tranh đầu và cuối. Powered by MiniMax H3"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-details-view.tsx
 msgid "（Escape）"
@@ -11873,6 +11877,10 @@ msgstr "{count, plural, other {Có {count} thành tích R18}}"
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "去年から +{0}"
 msgstr "+{0} từ năm ngoái"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "動画にする（今月の無料）"
+msgstr ""
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -18989,6 +18997,12 @@ msgstr "Hình minh họa AI nguyên bản"
 msgid "右ひざ"
 msgstr "Đầu gối phải"
 
+#. placeholder {0}: project.cost.freeScenes
+#. placeholder {1}: project.cost.freeSecLeft ?? 0
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "自作スタンプではありません"
@@ -22070,6 +22084,10 @@ msgstr "Em trai"
 msgid "R18 の小説・コラムの一覧（/r/novels・/r/notes）を追加"
 msgstr "Đã thêm danh sách truyện và bài viết R18 (/r/novels, /r/notes)"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "最初と最後の絵の間を自然に動かします"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
 msgstr "Các tác phẩm sẽ xuất hiện từ ngày 21 tháng 11. Bạn có muốn đăng bức ảnh đầu tiên không?"
@@ -22463,6 +22481,10 @@ msgstr "Xác minh bằng Google"
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-name-icon.tsx
 msgid "フォローされています"
 msgstr "Đang theo dõi bạn"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "自然な動き"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23157,6 +23179,10 @@ msgstr "bình luận"
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "使用AI"
 msgstr "AI sử dụng"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "出来上がりが速い"
+msgstr ""
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49284,6 +49310,10 @@ msgstr "Địa chỉ email hồ sơ, token thông báo"
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "根元の高さ"
 msgstr "Chiều cao gốc"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
+msgstr ""
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"

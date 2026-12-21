@@ -3,13 +3,13 @@ import {
   ArrowLeftIcon,
   DownloadIcon,
   FilmIcon,
+  FolderIcon,
   ImagesIcon,
   Loader2Icon,
   PlusIcon,
   SendIcon,
   Trash2Icon,
   WandSparklesIcon,
-  FolderIcon,
 } from "lucide-react"
 import {
   useCallback,
@@ -30,8 +30,8 @@ import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points
 import { StudioCharacters } from "~/routes/($lang).video-generation._index/components/studio/studio-characters"
 import {
   StudioNewForm,
-  StudioSteps,
   type StudioNewInput,
+  StudioSteps,
 } from "~/routes/($lang).video-generation._index/components/studio/studio-new-form"
 import {
   StudioSceneCard,
@@ -47,12 +47,12 @@ import {
   midIdOf,
   STUDIO_MAX_MIDS,
   type StudioFrameKind,
-  usesEndFrame,
   type StudioProject,
   type StudioProjectSummary,
   type StudioScene,
   type StudioUsage,
   studioRequest,
+  usesEndFrame,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 import {
   findStudioModel,
@@ -548,8 +548,10 @@ export function VideoStudioPanel(props: Props) {
 
   const render = async (sceneIds?: string[]) => {
     if (!project) return
+    // サブスクの毎月の無料で作れるシーンの分は引く（作るときも API が先に無料を使う）
     const coins = sceneIds
-      ? sceneIds.length * project.cost.perScene
+      ? Math.max(0, sceneIds.length - (project.cost.freeScenes ?? 0)) *
+        project.cost.perScene
       : project.cost.pending
     if (premiumBalance !== null && premiumBalance < coins) {
       openPurchase(coins - premiumBalance, sceneIds ? null : "render")
@@ -705,13 +707,17 @@ export function VideoStudioPanel(props: Props) {
   // これから要るコイン（絵 = フリー→プレミアム、動画 = プレミアムだけ）
   const imageNeed =
     imageCoins === null ? 0 : imageCoins * (toDraw + drawingCount)
+  // サブスクの毎月の無料で作れるシーンの分は引く
   const videoNeed =
     project.cost.perScene *
-    project.scenes.filter(
-      (scene) =>
-        !(scene.video?.status === "done" && !scene.video.stale) &&
-        !["wait", "generating"].includes(scene.video?.status ?? ""),
-    ).length
+    Math.max(
+      0,
+      project.scenes.filter(
+        (scene) =>
+          !(scene.video?.status === "done" && !scene.video.stale) &&
+          !["wait", "generating"].includes(scene.video?.status ?? ""),
+      ).length - (project.cost.freeScenes ?? 0),
+    )
   const premiumNeed = videoNeed + Math.max(0, imageNeed - (freeBalance ?? 0))
   const totalShortage =
     premiumBalance === null ? 0 : Math.max(0, premiumNeed - premiumBalance)
@@ -760,7 +766,7 @@ export function VideoStudioPanel(props: Props) {
             : project.settings.quality === "pro"
               ? t`従来モデル・高品質`
               : t`従来モデル・お手軽`}
-          {project.settings.nsfw ? ` ・ NSFW` : ""}
+          {project.settings.nsfw ? " ・ NSFW" : ""}
           {project.settings.dance && project.music
             ? ` ・ ${t`ダンス`} ${project.music.bpm}BPM`
             : ""}
@@ -950,7 +956,7 @@ export function VideoStudioPanel(props: Props) {
               {t`絵を確かめて、気に入らないシーンは描き直してから動画にします`}
             </p>
           </>
-        ) : project.cost.pending > 0 ? (
+        ) : project.cost.pending > 0 || (project.cost.freeScenes ?? 0) > 0 ? (
           <>
             <Button
               className="bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white"
@@ -959,8 +965,15 @@ export function VideoStudioPanel(props: Props) {
               data-testid="studio-render"
             >
               <WandSparklesIcon className="mr-1 size-4" />
-              {t`動画にする（${project.cost.pending} プレミアムコイン）`}
+              {project.cost.pending > 0
+                ? t`動画にする（${project.cost.pending} プレミアムコイン）`
+                : t`動画にする（今月の無料）`}
             </Button>
+            {(project.cost.freeScenes ?? 0) > 0 && (
+              <p className="font-semibold text-emerald-700 text-xs dark:text-emerald-300">
+                {t`サブスクの無料: ${project.cost.freeScenes} シーン分は無料（今月あと ${project.cost.freeSecLeft ?? 0} 秒）`}
+              </p>
+            )}
             <p className="text-muted-foreground text-xs">
               {premiumBalance !== null &&
                 t`残り ${premiumBalance} プレミアムコイン`}
