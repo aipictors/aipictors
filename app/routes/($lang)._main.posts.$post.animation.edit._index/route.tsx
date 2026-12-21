@@ -1,43 +1,42 @@
+import { useMutation, useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
-import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
-import { Button } from "~/components/ui/button"
-import { AuthContext } from "~/contexts/auth-context"
-import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
-import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
-import { resizeThumbnail } from "~/utils/resize-image"
-import { sha256 } from "~/utils/sha256"
-import { uploadPublicImage } from "~/utils/upload-public-image"
-import { CreatingWorkDialog } from "~/routes/($lang)._main.new.image/components/creating-work-dialog"
-import { SuccessCreatedWorkDialog } from "~/routes/($lang)._main.new.image/components/success-created-work-dialog"
-import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
-import { useQuery, useMutation } from "@apollo/client/index"
-import { graphql } from "gql.tada"
-import { useContext, useEffect, useReducer, useState } from "react"
-import { toast } from "sonner"
-import { safeParse } from "valibot"
 import type { HeadersFunction, LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { useBeforeUnload, useLoaderData } from "@remix-run/react"
+import { graphql } from "gql.tada"
+import React, { useContext, useEffect, useReducer, useState } from "react"
+import { toast } from "sonner"
+import { safeParse } from "valibot"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
-import { EditAnimationFormUploader } from "~/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader"
-import { postAnimationFormReducer } from "~/routes/($lang)._main.new.animation/reducers/post-animation-form-reducer"
+import { Button } from "~/components/ui/button"
+import { AuthContext } from "~/contexts/auth-context"
 import {
-  PostAnimationFormInput,
   PostAnimationFormAiModelFragment,
   PostAnimationFormAlbumFragment,
+  PostAnimationFormInput,
   PostAnimationFormPassFragment,
 } from "~/routes/($lang)._main.new.animation/components/post-animation-form-input"
 import { postAnimationFormInputReducer } from "~/routes/($lang)._main.new.animation/reducers/post-animation-form-input-reducer"
-import React from "react"
-import { getJstDate } from "~/utils/jst-date"
+import { postAnimationFormReducer } from "~/routes/($lang)._main.new.animation/reducers/post-animation-form-reducer"
+import { CreatingWorkDialog } from "~/routes/($lang)._main.new.image/components/creating-work-dialog"
 import { PostImageFormRecentlyUsedTagsFragment } from "~/routes/($lang)._main.new.image/components/post-image-form-input"
-import { getVideoUploadToken } from "~/utils/get-video-upload-token"
-import { uploadPublicVideo } from "~/utils/upload-public-video"
+import { SuccessCreatedWorkDialog } from "~/routes/($lang)._main.new.image/components/success-created-work-dialog"
+import { toUpdateFanzaUrl } from "~/routes/($lang)._main.new.image/utils/fanza-url-input"
+import { createPostImageFormSchema } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import { EditAnimationFormUploader } from "~/routes/($lang)._main.posts.$post.animation.edit._index/components/edit-animation-form-uploader"
 import {
   getVideoReplaceAvailability,
   toVideoUpdateFields,
 } from "~/routes/($lang)._main.posts.$post.animation.edit._index/utils/video-replace"
+import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
 import { getReservationDetails } from "~/utils/get-reservation-details"
-import { toUpdateFanzaUrl } from "~/routes/($lang)._main.new.image/utils/fanza-url-input"
+import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
+import { getVideoUploadToken } from "~/utils/get-video-upload-token"
+import { getJstDate } from "~/utils/jst-date"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
+import { resizeThumbnail } from "~/utils/resize-image"
+import { sha256 } from "~/utils/sha256"
+import { uploadPostVideo } from "~/utils/upload-post-video"
+import { uploadPublicImage } from "~/utils/upload-public-image"
 
 export async function loader(props: LoaderFunctionArgs) {
   if (props.params.post === undefined) {
@@ -343,11 +342,11 @@ export default function EditImage() {
         state.ogpBase64 === "" && isThumbnailChanged
           ? null
           : state.ogpBase64 === "" || state.ogpBase64?.startsWith("https://")
-          ? work.ogpThumbnailImageUrl
-          : await uploadPublicImage(
-              state.ogpBase64 ?? "",
-              viewer?.viewer?.token,
-            )
+            ? work.ogpThumbnailImageUrl
+            : await uploadPublicImage(
+                state.ogpBase64 ?? "",
+                viewer?.viewer?.token,
+              )
 
       dispatch({ type: "SET_PROGRESS", payload: 60 })
 
@@ -376,11 +375,16 @@ export default function EditImage() {
       const uploadedVideo =
         state.videoFile === null
           ? null
-          : await uploadPublicVideo(
+          : await uploadPostVideo(
               state.videoFile as File,
               await getVideoUploadToken(viewer?.viewer?.token),
               {
                 durationSeconds: videoDurationSeconds,
+                messages: {
+                  limitFallback: (reason) =>
+                    t`${reason}。今回は通常の画質で投稿します`,
+                  failedFallback: t`高画質で送れなかったため、通常の画質で投稿します`,
+                },
                 onProgress: (ratio) => {
                   dispatch({
                     type: "SET_PROGRESS",

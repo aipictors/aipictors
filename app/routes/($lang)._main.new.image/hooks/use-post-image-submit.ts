@@ -1,6 +1,6 @@
+import { useLazyQuery, useMutation } from "@apollo/client/index"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import { useLazyQuery, useMutation } from "@apollo/client/index"
 import type { Dispatch, MutableRefObject } from "react"
 import { toast } from "sonner"
 import type { SafeParseResult } from "valibot"
@@ -35,14 +35,17 @@ import {
   toVideoWorkInput,
 } from "~/routes/($lang)._main.new.image/utils/post-image-work-input"
 import type { vPostImageForm } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import type { VideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
 import { getSizeFromBase64 } from "~/utils/get-size-from-base64"
+import { getVideoUploadToken } from "~/utils/get-video-upload-token"
 import { resizeImage, resizeThumbnail } from "~/utils/resize-image"
 import { sha256 } from "~/utils/sha256"
-import type { VideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
-import { uploadPublicFile, uploadPublicImage } from "~/utils/upload-public-image"
-import { getVideoUploadToken } from "~/utils/get-video-upload-token"
-import { uploadPublicVideo } from "~/utils/upload-public-video"
+import { uploadPostVideo } from "~/utils/upload-post-video"
+import {
+  uploadPublicFile,
+  uploadPublicImage,
+} from "~/utils/upload-public-image"
 
 type Props = {
   state: PostImageFormState
@@ -204,8 +207,15 @@ export function usePostImageSubmit(props: Props) {
     // 動画の送信は時間がかかるので、送った量に合わせてメーターを 70 → 95 まで進める（止まって見えないように）
     // 動画は Firebase のログイントークンで送る（viewer.token だと Unauthorized になる）
     const videoToken = await getVideoUploadToken(token)
-    return uploadPublicVideo(state.videoFile as File, videoToken, {
+    return uploadPostVideo(state.videoFile as File, videoToken, {
       durationSeconds: state.videoDurationSeconds,
+      messages: {
+        limitFallback: (reason) =>
+          i18n._(msg`${reason}。今回は通常の画質で投稿します`),
+        failedFallback: i18n._(
+          msg`高画質で送れなかったため、通常の画質で投稿します`,
+        ),
+      },
       onProgress: (ratio) => {
         dispatch({
           type: "SET_PROGRESS",
@@ -293,7 +303,7 @@ export function usePostImageSubmit(props: Props) {
       toast(
         i18n._(
           msg({
-            message: `画像を選択してください`,
+            message: "画像を選択してください",
             context: "Please select at least one image",
           }),
         ),
@@ -593,7 +603,7 @@ export function usePostImageSubmit(props: Props) {
         throw new Error(
           i18n._(
             msg({
-              message: `画像のアップロードに失敗しました`,
+              message: "画像のアップロードに失敗しました",
               context: "Failed to upload the images",
             }),
           ),

@@ -6,6 +6,7 @@ import {
   PlayCircle,
   Repeat,
   ScrollText,
+  Sparkles,
   Volume2,
 } from "lucide-react"
 import {
@@ -17,12 +18,18 @@ import {
 } from "react"
 import { Button } from "~/components/ui/button"
 import { cn } from "~/lib/utils"
-import { canUseNativeHls } from "~/utils/native-hls"
 import {
   getCloudflareStreamUid,
   isCloudflareStreamUrl,
   toCloudflareStreamHlsUrlFromUid,
 } from "~/utils/cloudflare-stream"
+import { canUseNativeHls } from "~/utils/native-hls"
+import {
+  getVideoUidFromWorkUrl,
+  type HqVideoInfo,
+  shouldAutoPlayHqVideo,
+  writeHqVideoStalled,
+} from "~/utils/video-hq"
 import {
   DEFAULT_VIDEO_AUTO_PLAY,
   DEFAULT_VIDEO_LOOP,
@@ -193,6 +200,96 @@ export function WorkVideoView({
   useEffect(() => {
     setIsLoop(readVideoLoop(videoKey))
   }, [videoKey])
+
+  // 高画質（元のファイル）。端末と回線が足りるときだけ自動で使い、止まったら同じ位置から軽い版に戻す（video-hq.ts）
+  const hqUid = isStream ? null : getVideoUidFromWorkUrl(videoUrl)
+  const [hqInfo, setHqInfo] = useState<HqVideoInfo | null>(null)
+  const [isHq, setIsHq] = useState(false)
+  const isHqManualRef = useRef(false)
+  const stallTimerRef = useRef<number | null>(null)
+  const stallCountRef = useRef(0)
+  const pendingResumeRef = useRef<{ time: number; play: boolean } | null>(null)
+  const fileSrc = isHq && hqInfo !== null ? hqInfo.url : videoUrl
+
+  useEffect(() => {
+    setHqInfo(null)
+    setIsHq(false)
+    isHqManualRef.current = false
+    stallCountRef.current = 0
+    if (hqUid === null) return
+    let isActive = true
+    void fetch(`/api/hq-video?uid=${hqUid}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then(async (json: { data?: HqVideoInfo | null } | null) => {
+        const info = json?.data ?? null
+        if (!isActive || info === null) return
+        setHqInfo(info)
+        const auto = await shouldAutoPlayHqVideo(info)
+        if (isActive && auto && !isHqManualRef.current) setIsHq(true)
+      })
+      .catch(() => {})
+    return () => {
+      isActive = false
+    }
+  }, [hqUid])
+
+  const clearStallTimer = () => {
+    if (stallTimerRef.current !== null) {
+      window.clearTimeout(stallTimerRef.current)
+      stallTimerRef.current = null
+    }
+  }
+
+  useEffect(() => clearStallTimer, [])
+
+  /** 画質を切り替える（再生位置と再生中かどうかを引き継ぐ） */
+  const switchQuality = (nextIsHq: boolean) => {
+    clearStallTimer()
+    stallCountRef.current = 0
+    const video = fileVideoRef.current
+    if (video && video.currentTime > 0) {
+      pendingResumeRef.current = {
+        time: video.currentTime,
+        play: !video.paused,
+      }
+    }
+    setIsHq(nextIsHq)
+  }
+
+  const toggleQuality = () => {
+    isHqManualRef.current = true
+    switchQuality(!isHq)
+  }
+
+  // 再生中に読み込み待ちが 1.5 秒続くか 3 回起きたら、軽い版に戻してこのタブでは高画質を自動で選ばない
+  const onFileWaiting = (event: SyntheticEvent<HTMLVideoElement>) => {
+    if (!isHq || isHqManualRef.current) return
+    if (event.currentTarget.currentTime <= 0) return
+    stallCountRef.current += 1
+    const fallback = () => {
+      writeHqVideoStalled()
+      switchQuality(false)
+    }
+    if (stallCountRef.current >= 3) {
+      fallback()
+      return
+    }
+    clearStallTimer()
+    stallTimerRef.current = window.setTimeout(fallback, 1500)
+  }
+
+  const onFileLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
+    const resume = pendingResumeRef.current
+    if (resume === null) return
+    pendingResumeRef.current = null
+    const video = event.currentTarget
+    video.currentTime = resume.time
+    if (resume.play) {
+      void video.play().catch(() => {})
+    } else {
+      video.pause()
+    }
+  }
 
   // null = checking, true = ready, false = not ready yet
   const [streamReady, setStreamReady] = useState<boolean | null>(
@@ -549,13 +646,16 @@ export function WorkVideoView({
               : "mx-auto block h-auto object-contain"
           }
           style={fileFrameStyle}
-          src={videoUrl}
+          src={fileSrc}
           autoPlay
           muted={isAutoPlayback}
           loop={isLoop}
           playsInline
           preload="metadata"
           onVolumeChange={onVolumeChange}
+          onWaiting={onFileWaiting}
+          onPlaying={clearStallTimer}
+          onLoadedMetadata={onFileLoadedMetadata}
         >
           <track kind="captions" srcLang="en" label="English" />
         </video>
@@ -568,6 +668,16 @@ export function WorkVideoView({
     <div className="flex flex-col">
       {renderPlayer()}
       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+        {hqInfo !== null && (
+          <VideoToggleButton
+            icon={Sparkles}
+            label={t`画質`}
+            isOn={isHq}
+            onLabel={t`高画質`}
+            offLabel={t`標準`}
+            onClick={toggleQuality}
+          />
+        )}
         <VideoToggleButton
           icon={PlayCircle}
           label={t`自動再生`}
@@ -589,8 +699,8 @@ export function WorkVideoView({
             icon={ScrollText}
             label={t`キャプション`}
             isOn={isCaptionShown}
-            onLabel={t({ message: `表示`, context: "Shown" })}
-            offLabel={t({ message: `非表示`, context: "Hidden" })}
+            onLabel={t({ message: "表示", context: "Shown" })}
+            offLabel={t({ message: "非表示", context: "Hidden" })}
             onClick={toggleCaption}
           />
         )}

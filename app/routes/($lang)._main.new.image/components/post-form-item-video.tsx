@@ -3,15 +3,16 @@ import { useEffect, useState } from "react"
 import { useDropzone } from "react-dropzone-esm"
 import { toast } from "sonner"
 import { cn } from "~/lib/utils"
+import { PostFormItemVideoHq } from "~/routes/($lang)._main.new.image/components/post-form-item-video-hq"
 import { PostFormItemVideoThumbnail } from "~/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail"
 import { VideoItem } from "~/routes/($lang)._main.new.image/components/video-item"
 import { captureVideoThumbnail } from "~/utils/capture-video-thumbnail"
-import { materializePickedFile } from "~/utils/materialize-picked-file"
 import {
   isCloudflareStreamUrl,
   toCloudflareStreamEmbedUrl,
 } from "~/utils/cloudflare-stream"
 import { formatFileSize, MAX_VIDEO_FILE_SIZE_BYTES } from "~/utils/file-size"
+import { materializePickedFile } from "~/utils/materialize-picked-file"
 import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
 import {
   FREE_VIDEO_UPLOAD_LIMITS,
@@ -241,6 +242,12 @@ export function PostFormItemVideo(props: Props) {
               props.onVideoChange(null, null)
               updateThumbnail(null)
             }}
+          />
+        )}
+        {props.videoFile && (
+          <PostFormItemVideoHq
+            videoFile={props.videoFile}
+            currentPassType={props.currentPassType}
           />
         )}
         {props.previewVideoUrl &&

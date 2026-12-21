@@ -74,6 +74,11 @@ service = "aipictors-image-tagger"
 binding = "EVENTS"
 dataset = "aipictors_events"
 
+# 高画質の動画投稿: 元のファイルのまま files（files.aipictors.com）の videos/hq/ に置く（app/routes/api.hq-video-upload）
+[[r2_buckets]]
+binding = "FILES_BUCKET"
+bucket_name = "files"
+
 # 一覧ページの HTML を全拠点で共有するキャッシュ（app/lib/edge-page-cache.ts）
 [[kv_namespaces]]
 binding = "PAGE_CACHE"
