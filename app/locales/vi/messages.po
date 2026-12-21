@@ -13134,7 +13134,7 @@ msgstr "Tạo video"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "NSFW（18歳以上）"
-msgstr ""
+msgstr "NSFW (18+)"
 
 #: app/components/market/market-age-gate.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
@@ -22693,7 +22693,7 @@ msgstr "Hủy"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "18歳以上の方だけが使えます。18歳以上ですか？"
-msgstr ""
+msgstr "Chỉ dành cho người từ 18 tuổi trở lên. Bạn có trên 18 tuổi không?"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "足指を反らす"
@@ -43523,7 +43523,7 @@ msgstr "Bạn có muốn rút lại đề xuất này không?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります"
-msgstr ""
+msgstr "Tạo video dành cho người lớn. Chỉ bao gồm nhân vật trưởng thành và được thực hiện bằng Studio (tiêu chuẩn)"
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。"
