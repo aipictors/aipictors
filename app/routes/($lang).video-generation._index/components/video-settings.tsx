@@ -7,6 +7,7 @@ import {
   VIDEO_ASPECT_OPTIONS,
   type VideoAspect,
   type VideoQuality,
+  type VideoTaste,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 
 const chipClass = (selected: boolean) =>
@@ -65,6 +66,11 @@ type Props = {
     /** いまの作り方・画質で H3 が使われるか（文章から・高画質は従来モデル） */
     applies: boolean
   } | null
+  /** テイスト（アニメ・セミリアル・リアル。指定しないこともできる） */
+  taste?: {
+    value: VideoTaste
+    onChange: (taste: VideoTaste) => void
+  } | null
   /** 内容（全年齢向け・自動・NSFW）。成人向けを使える人だけ選べる */
   content?: {
     value: VideoContentMode
@@ -118,6 +124,37 @@ export function VideoSettings(props: Props) {
           >
             {t`従来モデル（速い）`}
           </button>
+        </Field>
+      )}
+      {props.taste && (
+        <Field
+          label={t`テイスト`}
+          testId="video-taste"
+          note={
+            <p className="text-muted-foreground text-xs">
+              {t`絵柄や質感を指示に足します。「指定しない」なら何も足しません`}
+            </p>
+          }
+        >
+          {(
+            [
+              { value: "none", label: t`指定しない` },
+              { value: "anime", label: t`アニメ` },
+              { value: "semireal", label: t`セミリアル` },
+              { value: "real", label: t`リアル` },
+            ] as const
+          ).map((item) => (
+            <button
+              key={item.value}
+              type="button"
+              aria-pressed={props.taste?.value === item.value}
+              onClick={() => props.taste?.onChange(item.value)}
+              className={chipClass(props.taste?.value === item.value)}
+              data-testid={`video-taste-${item.value}`}
+            >
+              {item.label}
+            </button>
+          ))}
         </Field>
       )}
       {props.content && (

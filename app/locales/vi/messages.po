@@ -2351,8 +2351,8 @@ msgid "{0}は {1} コイン。いまの残高は {2} コインです。買った
 msgstr "{0} có giá {1} xu. Số dư hiện tại của bạn là {2} xu. Bạn có thể quay gacha ngay sau khi mua."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
-msgstr "Ví dụ: tóc bay trong gió, máy quay từ từ tiến lại gần"
+#~ msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+#~ msgstr "Ví dụ: tóc bay trong gió, máy quay từ từ tiến lại gần"
 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
@@ -2528,6 +2528,7 @@ msgid "開発予定"
 msgstr "Kế hoạch phát triển"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "アニメ"
 msgstr "Anime"
 
@@ -4609,6 +4610,7 @@ msgstr "Loại đánh giá"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
+#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "動画"
 msgstr "Video"
 
@@ -5804,6 +5806,10 @@ msgctxt "server-error"
 msgid "App Store の購入情報を確認できませんでした"
 msgstr "Không thể xác minh thông tin mua hàng trên App Store."
 
+#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+msgid "画像・文章から作る"
+msgstr ""
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
 msgstr "Điều khoản sử dụng này lấy tiếng Nhật làm bản gốc. Dù có bản dịch sang các ngôn ngữ khác để tham khảo, chỉ có bản gốc tiếng Nhật mới có giá trị pháp lý."
@@ -6543,8 +6549,8 @@ msgid "AIでぴくたーちゃんを描く"
 msgstr "Vẽ Pictor-chan bằng AI"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動きの指示（任意）"
-msgstr "Hướng dẫn chuyển động (không bắt buộc)"
+#~ msgid "動きの指示（任意）"
+#~ msgstr "Hướng dẫn chuyển động (không bắt buộc)"
 
 #. placeholder {0}: data.searchQuery
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
@@ -7356,6 +7362,10 @@ msgstr "Nếu để trống, văn bản trên sẽ hiển thị như nguyên b�
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{0}ページ目"
 msgstr "Trang {0}"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "画像を参照する（付けると、その画像から動画を作ります）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
@@ -8996,8 +9006,8 @@ msgid "サブスクに入っていない場合、出力サイズは 2048×2048�
 msgstr "Nếu không có gói đăng ký, kích thước tạo tối đa là 2048×2048 (khoảng 4 megapixel)"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
-msgid "魔法をかける"
-msgstr "Phù phép"
+#~ msgid "魔法をかける"
+#~ msgstr "Phù phép"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
@@ -9468,6 +9478,10 @@ msgstr "Nhập prompt"
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "通年"
 msgstr "Cả năm"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像を変える"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "絵・写真を添付（修正・線画化）"
@@ -11601,6 +11615,10 @@ msgstr "Chọn để thêm từ khóa vào prompt. Nhấn lần nữa để gỡ
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換できませんでした"
 msgstr "Không thể quy đổi"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "500円くらい"
@@ -14246,6 +14264,10 @@ msgstr "Hướng cổ tay, cổ chân, ngón cái, v.v. (số)"
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "Đã báo cáo bình luận và ẩn khỏi màn hình của bạn. Cảm ơn bạn đã hợp tác."
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "絵柄や質感を指示に足します。「指定しない」なら何も足しません"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
 msgstr "Sao chép thất bại."
@@ -14514,6 +14536,10 @@ msgstr "Ảnh AI R18 phong cách 2.5D và bán thực tế"
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "検索ページで探す"
 msgstr "Tìm kiếm trên trang tìm kiếm"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "絵柄や質感を選びます。ストーリーは絵を作るので、選ばないときはアニメで作ります"
+msgstr ""
 
 #: app/components/viewer-rating-toggle.tsx
 msgid "R-15作品を表示中（押すと隠します）"
@@ -17070,7 +17096,6 @@ msgstr "ảnh"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "画像から"
@@ -17683,6 +17708,7 @@ msgid "この通知を一覧から消しますか？（コメント自体は消�
 msgstr "Xóa thông báo này khỏi danh sách? (Bình luận vẫn được giữ nguyên.)"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "指定しない"
 msgstr "Không chỉ định"
 
@@ -21215,6 +21241,10 @@ msgstr "Không tìm thấy người dùng"
 msgid "生成してみる"
 msgstr "Thử tạo ảnh"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）。例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "画像生成。"
 msgstr "với tính năng Tạo ảnh."
@@ -22600,8 +22630,8 @@ msgid "グリーン"
 msgstr "Xanh lá"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
-msgid "ことばで描く"
-msgstr "Vẽ bằng lời"
+#~ msgid "ことばで描く"
+#~ msgstr "Vẽ bằng lời"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -23894,6 +23924,10 @@ msgctxt "prompt-keyword"
 msgid "お題"
 msgstr "Chủ đề"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫。左の「画像」から、参照する画像を付けることもできます"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
 msgid "もっと見る"
@@ -23984,6 +24018,7 @@ msgstr "Hoạt động"
 #: app/routes/($lang)._main.users.$user.posts/components/user-post-list.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).requests.$request/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像"
 msgstr "Hình ảnh"
 
@@ -31959,6 +31994,7 @@ msgstr "Khi bật, quá trình tạo ảnh sẽ chỉ dùng xu miễn phí. Bạ
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "Bán thực tế"
 
@@ -32035,7 +32071,6 @@ msgid "天井まで"
 msgstr "Đạt trần"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "文章から"
@@ -35280,6 +35315,7 @@ msgstr "Tự viết (tối đa 16 ký tự)"
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "テイスト"
 msgstr "Phong cách"
 
@@ -36045,8 +36081,8 @@ msgid "URLをコピーしました"
 msgstr "Đã sao chép URL"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "魔法をかける（動画にする）"
-msgstr "Phù phép (tạo video)"
+#~ msgid "魔法をかける（動画にする）"
+#~ msgstr "Phù phép (tạo video)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -37740,8 +37776,8 @@ msgid "タイトル・説明から {textCount}件"
 msgstr "{textCount} mục từ tiêu đề và mô tả"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
-msgstr "Ví dụ: chú mèo đi dạo trên bãi biển lúc hoàng hôn, phong cách anime"
+#~ msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+#~ msgstr "Ví dụ: chú mèo đi dạo trên bãi biển lúc hoàng hôn, phong cách anime"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "+5cm"
@@ -41739,6 +41775,7 @@ msgstr "Triển lãm: Phòng trưng bày tầng 4, Nhà hát nghệ thuật Toka
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "Đời thực"
@@ -45340,6 +45377,10 @@ msgstr "Bảng xếp hạng thông thường"
 msgid "ログはありません"
 msgstr "Chưa có nhật ký nào"
 
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像を外す"
+msgstr ""
+
 #: app/components/verification-dialog.tsx
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "Bạn có thể xác minh bằng tài khoản Google hoặc LINE (không có LINE cũng không sao)."
@@ -48638,6 +48679,10 @@ msgstr "Ban quản trị đã kiểm tra và thiết lập phân loại độ tu
 msgctxt "server-error"
 msgid "コメントのいいねに失敗しました。"
 msgstr "Không thể thích bình luận."
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "画像を参照する"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"

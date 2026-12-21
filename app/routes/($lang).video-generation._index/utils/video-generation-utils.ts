@@ -376,3 +376,36 @@ export const isAllAgesRetryTask = (task: {
 }) =>
   task.status === "ERROR" &&
   (task.error ?? "").startsWith(ALLAGES_RETRY_ERROR_MARK)
+
+/** テイスト（絵柄・質感）。none = 指定しない */
+export type VideoTaste = "none" | "anime" | "semireal" | "real"
+
+const TASTE_TEXT: Record<Exclude<VideoTaste, "none">, string> = {
+  anime: "アニメ調（2Dアニメのような絵柄）",
+  semireal: "セミリアル調（アニメとリアルの中間の質感）",
+  real: "実写のようなリアルな質感",
+}
+
+/** テイストをプロンプトの終わりに足す（指定しないときはそのまま）。履歴の内容は足した形のまま残る */
+export const applyVideoTaste = (prompt: string, taste: VideoTaste) => {
+  const text = prompt.trim()
+  if (taste === "none") return text
+  return text === "" ? TASTE_TEXT[taste] : `${text}。${TASTE_TEXT[taste]}`
+}
+
+/** applyVideoTaste で足した形から、プロンプトとテイストに戻す（履歴の内容を入れ直すとき、二重に足さないため） */
+export const splitVideoTaste = (
+  prompt: string,
+): { prompt: string; taste: VideoTaste } => {
+  for (const taste of Object.keys(TASTE_TEXT) as Exclude<
+    VideoTaste,
+    "none"
+  >[]) {
+    const text = TASTE_TEXT[taste]
+    if (prompt === text) return { prompt: "", taste }
+    if (prompt.endsWith(`。${text}`)) {
+      return { prompt: prompt.slice(0, -(text.length + 1)), taste }
+    }
+  }
+  return { prompt, taste: "none" }
+}

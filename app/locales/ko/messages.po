@@ -2351,8 +2351,8 @@ msgid "{0}は {1} コイン。いまの残高は {2} コインです。買った
 msgstr "{0}은(는) {1} 코인이에요. 현재 잔액은 {2} 코인이에요. 구매하면 바로 뽑을 수 있어요."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
-msgstr "예: 머리카락이 바람에 흔들린다, 카메라가 천천히 다가간다"
+#~ msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+#~ msgstr "예: 머리카락이 바람에 흔들린다, 카메라가 천천히 다가간다"
 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
@@ -2528,6 +2528,7 @@ msgid "開発予定"
 msgstr "개발 예정"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "アニメ"
 msgstr "애니메"
 
@@ -4609,6 +4610,7 @@ msgstr "평가 타입"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
+#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "動画"
 msgstr "동영상"
 
@@ -5804,6 +5806,10 @@ msgctxt "server-error"
 msgid "App Store の購入情報を確認できませんでした"
 msgstr "App Store 구매 정보를 확인할 수 없었습니다."
 
+#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+msgid "画像・文章から作る"
+msgstr ""
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
 msgstr "본 약관은 일본어판을 정본으로 하며, 참고용으로 다른 언어의 번역문이 작성되더라도 일본어 정본만 효력이 있어요."
@@ -6543,8 +6549,8 @@ msgid "AIでぴくたーちゃんを描く"
 msgstr "AI로 Pictor-chan 생성하기"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動きの指示（任意）"
-msgstr "움직임 지시 (선택)"
+#~ msgid "動きの指示（任意）"
+#~ msgstr "움직임 지시 (선택)"
 
 #. placeholder {0}: data.searchQuery
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
@@ -7355,6 +7361,10 @@ msgstr "비어 있으면 위의 문장이 그대로 표시됩니다."
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{0}ページ目"
 msgstr "{0}페이지"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "画像を参照する（付けると、その画像から動画を作ります）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
@@ -8995,8 +9005,8 @@ msgid "サブスクに入っていない場合、出力サイズは 2048×2048�
 msgstr "구독하지 않은 경우 출력 크기는 2048×2048(약 4메가픽셀)까지예요"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
-msgid "魔法をかける"
-msgstr "마법 걸기"
+#~ msgid "魔法をかける"
+#~ msgstr "마법 걸기"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
@@ -9467,6 +9477,10 @@ msgstr "프롬프트 입력"
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "通年"
 msgstr "연중"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像を変える"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "絵・写真を添付（修正・線画化）"
@@ -11600,6 +11614,10 @@ msgstr "선택하면 프롬프트에 키워드를 추가해요. 한 번 더 누�
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換できませんでした"
 msgstr "교환하지 못했어요"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "500円くらい"
@@ -14245,6 +14263,10 @@ msgstr "손목·발목·엄지 방향 등(수치)"
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "댓글을 신고했어요. 내 화면에서는 숨겼어요. 협조해 주셔서 감사해요."
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "絵柄や質感を指示に足します。「指定しない」なら何も足しません"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
 msgstr "복사에 실패했어요."
@@ -14513,6 +14535,10 @@ msgstr "R18 2.5D·세미리얼 AI 일러스트"
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "検索ページで探す"
 msgstr "검색 페이지에서 찾기"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "絵柄や質感を選びます。ストーリーは絵を作るので、選ばないときはアニメで作ります"
+msgstr ""
 
 #: app/components/viewer-rating-toggle.tsx
 msgid "R-15作品を表示中（押すと隠します）"
@@ -17069,7 +17095,6 @@ msgstr "장"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "画像から"
@@ -17682,6 +17707,7 @@ msgid "この通知を一覧から消しますか？（コメント自体は消�
 msgstr "이 알림을 목록에서 제거할까요? (댓글 자체는 남아요.)"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "指定しない"
 msgstr "지정 안 함"
 
@@ -21213,6 +21239,10 @@ msgstr "사용자를 찾을 수 없습니다."
 msgid "生成してみる"
 msgstr "생성해 보기"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）。例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "画像生成。"
 msgstr "이미지 생성."
@@ -22598,8 +22628,8 @@ msgid "グリーン"
 msgstr "그린"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
-msgid "ことばで描く"
-msgstr "말로 그리기"
+#~ msgid "ことばで描く"
+#~ msgstr "말로 그리기"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -23892,6 +23922,10 @@ msgctxt "prompt-keyword"
 msgid "お題"
 msgstr "주제"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫。左の「画像」から、参照する画像を付けることもできます"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
 msgid "もっと見る"
@@ -23982,6 +24016,7 @@ msgstr "활동"
 #: app/routes/($lang)._main.users.$user.posts/components/user-post-list.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).requests.$request/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像"
 msgstr "이미지"
 
@@ -31957,6 +31992,7 @@ msgstr "켜면 이미지 생성에 무료 코인만 사용해요. 무료 코인�
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "세미리얼"
 
@@ -32033,7 +32069,6 @@ msgid "天井まで"
 msgstr "천장 도달"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "文章から"
@@ -35278,6 +35313,7 @@ msgstr "직접 쓰기 (16자)"
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "テイスト"
 msgstr "취향"
 
@@ -36043,8 +36079,8 @@ msgid "URLをコピーしました"
 msgstr "URL을 복사했어요"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "魔法をかける（動画にする）"
-msgstr "마법 걸기 (동영상으로 만들기)"
+#~ msgid "魔法をかける（動画にする）"
+#~ msgstr "마법 걸기 (동영상으로 만들기)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -37738,8 +37774,8 @@ msgid "タイトル・説明から {textCount}件"
 msgstr "제목·설명에서 {textCount}건"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
-msgstr "예: 노을 진 해변을 걷는 고양이, 애니메이션풍"
+#~ msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+#~ msgstr "예: 노을 진 해변을 걷는 고양이, 애니메이션풍"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "+5cm"
@@ -41737,6 +41773,7 @@ msgstr "전시: 도카이시 예술극장 4층 갤러리(아이치현 도카이�
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "실사"
@@ -45338,6 +45375,10 @@ msgstr "일반 랭킹"
 msgid "ログはありません"
 msgstr "로그가 없어요"
 
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像を外す"
+msgstr ""
+
 #: app/components/verification-dialog.tsx
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "Google 계정이나 LINE 중 하나로 인증할 수 있어요 (LINE 계정이 없어도 괜찮아요)."
@@ -48636,6 +48677,10 @@ msgstr "운영팀이 확인하여 이 연령 등급으로 설정했어요"
 msgctxt "server-error"
 msgid "コメントのいいねに失敗しました。"
 msgstr "댓글 좋아요에 실패했습니다."
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "画像を参照する"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"

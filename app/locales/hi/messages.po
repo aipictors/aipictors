@@ -2351,8 +2351,8 @@ msgid "{0}は {1} コイン。いまの残高は {2} コインです。買った
 msgstr "{0} की कीमत {1} कॉइन है। आपका मौजूदा बैलेंस {2} कॉइन है। आप खरीदने के तुरंत बाद पुल कर सकते हैं।"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
-msgstr "उदा.: बाल हवा में लहराते हैं, कैमरा धीरे-धीरे पास आता है"
+#~ msgid "例: 髪が風でゆれる、カメラがゆっくり近づく"
+#~ msgstr "उदा.: बाल हवा में लहराते हैं, कैमरा धीरे-धीरे पास आता है"
 
 #: app/routes/($lang).generation._index/utils/prompt-keyword-catalog.ts
 msgctxt "prompt-keyword"
@@ -2528,6 +2528,7 @@ msgid "開発予定"
 msgstr "डेवलपमेंट माइलस्टोन"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "アニメ"
 msgstr "एनीमे"
 
@@ -4609,6 +4610,7 @@ msgstr "रेटिंग का प्रकार"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
+#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "動画"
 msgstr "वीडियो"
 
@@ -5804,6 +5806,10 @@ msgctxt "server-error"
 msgid "App Store の購入情報を確認できませんでした"
 msgstr "App Store की खरीदारी की जानकारी की पुष्टि नहीं की जा सकी।"
 
+#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
+msgid "画像・文章から作る"
+msgstr ""
+
 #: app/routes/($lang)._main.terms/route.tsx
 msgid "本規約は日本語を正文とします。参考のために他の言語への翻訳文が作成されることがあっても、日本語の正文のみが効力を有します。"
 msgstr "ये शर्तें मूल रूप से जापानी में लिखी गई हैं। रेफ़रंस के लिए अनुवाद उपलब्ध कराए जा सकते हैं, लेकिन केवल मूल जापानी टेक्स्ट ही कानूनी रूप से बाध्यकारी है।"
@@ -6543,8 +6549,8 @@ msgid "AIでぴくたーちゃんを描く"
 msgstr "AI से Pictor-chan जनरेट करें"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "動きの指示（任意）"
-msgstr "गति के निर्देश (वैकल्पिक)"
+#~ msgid "動きの指示（任意）"
+#~ msgstr "गति के निर्देश (वैकल्पिक)"
 
 #. placeholder {0}: data.searchQuery
 #: app/routes/($lang)._main.search/components/search-mode-tabs.tsx
@@ -7355,6 +7361,10 @@ msgstr "यदि खाली है, तो ऊपर वाला टेक�
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{0}ページ目"
 msgstr "पेज {0}"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "画像を参照する（付けると、その画像から動画を作ります）"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。31 以上は、かかる時間に合わせて消費コインが増えます。"
@@ -8995,8 +9005,8 @@ msgid "サブスクに入っていない場合、出力サイズは 2048×2048�
 msgstr "बिना सब्सक्रिप्शन के, आउटपुट साइज़ केवल 2048×2048 (करीब 4 मेगापिक्सल) तक सीमित है"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
-msgid "魔法をかける"
-msgstr "जादू चलाएँ"
+#~ msgid "魔法をかける"
+#~ msgstr "जादू चलाएँ"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
@@ -9467,6 +9477,10 @@ msgstr "प्रॉम्प्ट दर्ज करें"
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "通年"
 msgstr "सभी मौसम"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像を変える"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "絵・写真を添付（修正・線画化）"
@@ -11600,6 +11614,10 @@ msgstr "प्रॉम्प्ट में कीवर्ड जोड़त
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-collection.tsx
 msgid "交換できませんでした"
 msgstr "एक्सचेंज नहीं किया जा सका"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "500円くらい"
@@ -14245,6 +14263,10 @@ msgstr "कलाई, टखने, अंगूठे की दिशा आ�
 msgid "コメントを報告しました。あなたの画面では非表示にしました。ご協力ありがとうございます。"
 msgstr "कमेंट की रिपोर्ट कर दी गई है और इसे आपकी स्क्रीन पर छिपा दिया गया है। धन्यवाद।"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "絵柄や質感を指示に足します。「指定しない」なら何も足しません"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
 msgstr "कॉपी करने में विफल।"
@@ -14513,6 +14535,10 @@ msgstr "R18 2.5D और सेमी-रियल AI आर्ट"
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 msgid "検索ページで探す"
 msgstr "सर्च पेज में खोजें"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "絵柄や質感を選びます。ストーリーは絵を作るので、選ばないときはアニメで作ります"
+msgstr ""
 
 #: app/components/viewer-rating-toggle.tsx
 msgid "R-15作品を表示中（押すと隠します）"
@@ -17069,7 +17095,6 @@ msgstr " आइटम"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-background-panel.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "画像から"
@@ -17682,6 +17707,7 @@ msgid "この通知を一覧から消しますか？（コメント自体は消�
 msgstr "यह सूचना लिस्ट से हटाएँ? (कमेंट खुद बना रहेगा।)"
 
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "指定しない"
 msgstr "सेट नहीं है"
 
@@ -21213,6 +21239,10 @@ msgstr "यूज़र नहीं मिला"
 msgid "生成してみる"
 msgstr "जनरेटर खोलें"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "動きの指示（任意）。例: 髪が風でゆれる、カメラがゆっくり近づく"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "画像生成。"
 msgstr "इमेज जनरेशन के साथ।"
@@ -22598,8 +22628,8 @@ msgid "グリーン"
 msgstr "हरा"
 
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
-msgid "ことばで描く"
-msgstr "शब्दों से रचें"
+#~ msgid "ことばで描く"
+#~ msgstr "शब्दों से रचें"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -23892,6 +23922,10 @@ msgctxt "prompt-keyword"
 msgid "お題"
 msgstr "थीम"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "例: 夕焼けの海辺を歩く猫。左の「画像」から、参照する画像を付けることもできます"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
 msgctxt "All recommended"
 msgid "もっと見る"
@@ -23982,6 +24016,7 @@ msgstr "गतिविधि"
 #: app/routes/($lang)._main.users.$user.posts/components/user-post-list.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).requests.$request/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像"
 msgstr "इमेज"
 
@@ -31957,6 +31992,7 @@ msgstr "इसे चालू करने पर, इमेज जनरेश
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-style-report-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "सेमी-रियल"
 
@@ -32033,7 +32069,6 @@ msgid "天井まで"
 msgstr "सीलिंग तक"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-#: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "文章から"
@@ -35278,6 +35313,7 @@ msgstr "खुद लिखें (16 अक्षर)"
 #: app/routes/($lang)._main.new.image/components/post-form-item-taste.tsx
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "テイスト"
 msgstr "टेस्ट"
 
@@ -36043,8 +36079,8 @@ msgid "URLをコピーしました"
 msgstr "URL कॉपी किया गया"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "魔法をかける（動画にする）"
-msgstr "जादू चलाएँ (वीडियो बनाएँ)"
+#~ msgid "魔法をかける（動画にする）"
+#~ msgstr "जादू चलाएँ (वीडियो बनाएँ)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -37738,8 +37774,8 @@ msgid "タイトル・説明から {textCount}件"
 msgstr "टाइटल में {textCount}"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
-msgstr "उदा.: सूर्यास्त के समय समुद्र तट पर चलती बिल्ली, एनीमे शैली"
+#~ msgid "例: 夕焼けの海辺を歩く猫、アニメ調"
+#~ msgstr "उदा.: सूर्यास्त के समय समुद्र तट पर चलती बिल्ली, एनीमे शैली"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-tools.tsx
 msgid "+5cm"
@@ -41737,6 +41773,7 @@ msgstr "प्रदर्शनी: चौथी मंज़िल गैल�
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/utils/work/to-style-text.ts
 msgid "リアル"
 msgstr "रियल"
@@ -45338,6 +45375,10 @@ msgstr "सामान्य रैंकिंग"
 msgid "ログはありません"
 msgstr "अभी तक कोई लॉग नहीं है"
 
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "参照する画像を外す"
+msgstr ""
+
 #: app/components/verification-dialog.tsx
 msgid "Google アカウントか LINE の、どちらか 1 つで確認できます（LINE がなくても大丈夫です）。"
 msgstr "आप Google अकाउंट या LINE में से किसी एक से वेरिफ़ाई कर सकते हैं (LINE अकाउंट ज़रूरी नहीं)।"
@@ -48636,6 +48677,10 @@ msgstr "Aipictors ने कृति की समीक्षा की और
 msgctxt "server-error"
 msgid "コメントのいいねに失敗しました。"
 msgstr "कमेंट को लाइक करने में विफल।"
+
+#: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
+msgid "画像を参照する"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"

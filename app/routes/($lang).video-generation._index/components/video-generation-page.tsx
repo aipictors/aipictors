@@ -26,10 +26,8 @@ import {
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { StoryHistoryCard } from "~/routes/($lang).video-generation._index/components/studio/story-history-card"
 import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
-import {
-  VideoImageStage,
-  type VideoStageImage,
-} from "~/routes/($lang).video-generation._index/components/video-image-stage"
+import type { VideoStageImage } from "~/routes/($lang).video-generation._index/components/video-image-stage"
+import { VideoPromptBox } from "~/routes/($lang).video-generation._index/components/video-prompt-box"
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
 import {
@@ -52,6 +50,7 @@ import {
 } from "~/routes/($lang).video-generation._index/utils/video-generation-queries"
 import {
   activeSuspendedUntil,
+  applyVideoTaste,
   DEFAULT_VIDEO_DURATIONS,
   filterVideoTasks,
   formatVideoTaskTime,
@@ -61,7 +60,7 @@ import {
   parseVideoSearch,
   planVideoPrice,
   readStoredVideoHistoryColumns,
-  readStoredVideoMode,
+  splitVideoTaste,
   toVideoAspect,
   toVideoErrorKind,
   toVideoPostPath,
@@ -73,8 +72,8 @@ import {
   type VideoHistoryFilter,
   type VideoMode,
   type VideoQuality,
+  type VideoTaste,
   writeStoredVideoHistoryColumns,
-  writeStoredVideoMode,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
   type StudioProjectSummary,
@@ -85,6 +84,7 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
 
 const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
 const ENGINE_STORAGE_KEY = "aipictors.videoGeneration.engine"
+const TASTE_STORAGE_KEY = "aipictors.videoGeneration.taste"
 // 内容（自動・全年齢向け・NSFW）を覚える。古い NSFW のスイッチ（"1"）は NSFW として引き継ぐ
 const CONTENT_STORAGE_KEY = "aipictors.videoGeneration.contentMode"
 const NSFW_STORAGE_KEY = "aipictors.videoGeneration.nsfw"
@@ -122,12 +122,13 @@ export function VideoGenerationPage() {
   const { t, i18n } = useLingui()
   const auth = useContext(AuthContext)
 
-  const [mode, setMode] = useState<VideoMode>("I2V")
   // 「ストーリー」（長い動画）を開いているか。使える人だけ切り替えに出す
   const [isStory, setIsStory] = useState(false)
   const [isStoryEnabled, setIsStoryEnabled] = useState(false)
-  const [promptI2V, setPromptI2V] = useState("")
-  const [promptT2V, setPromptT2V] = useState("")
+  // 画像から・文章から は 1 つの画面。画像を付ければ画像から、付けなければ文章から作る
+  const [prompt, setPrompt] = useState("")
+  // テイスト（アニメ・セミリアル・リアル。指定しないこともできる。選んだものは覚える）
+  const [taste, setTasteState] = useState<VideoTaste>("none")
   const [durationSec, setDurationSec] = useState<number>(5)
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
@@ -138,6 +139,7 @@ export function VideoGenerationPage() {
   const [wantsFree, setWantsFree] = useState(true)
   const [image, setImage] = useState<PickedImage | null>(null)
   const [isImageLoading, setIsImageLoading] = useState(false)
+  const mode: VideoMode = image !== null || isImageLoading ? "I2V" : "T2V"
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isCasting, setIsCasting] = useState(false)
   const [isCoinDialogOpen, setIsCoinDialogOpen] = useState(false)
@@ -254,13 +256,8 @@ export function VideoGenerationPage() {
   // 最後に使ったモード・URL の ?mode= / ?imageUrl= で開く（hydration のあとで決める）
   useEffect(() => {
     const parsed = parseVideoSearch(window.location.search)
-    const nextMode = parsed.mode ?? readStoredVideoMode() ?? "I2V"
-    setMode(nextMode)
     // 作品ページの参照生成: 同じプロンプト・長さ・画質・縦横を入れる
-    if (parsed.prompt) {
-      if (nextMode === "I2V") setPromptI2V(parsed.prompt)
-      else setPromptT2V(parsed.prompt)
-    }
+    if (parsed.prompt) setPrompt(parsed.prompt)
     if (parsed.durationSec !== null) setDurationSec(parsed.durationSec)
     if (parsed.quality !== null) setQuality(parsed.quality)
     if (parsed.aspect !== null) setAspect(parsed.aspect)
@@ -275,6 +272,26 @@ export function VideoGenerationPage() {
       .catch(() => toast(t`画像を読み込めませんでした`))
       .finally(() => setIsImageLoading(false))
   }, [t])
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(TASTE_STORAGE_KEY)
+      if (saved === "anime" || saved === "semireal" || saved === "real")
+        setTasteState(saved)
+    } catch {
+      // 指定しないまま
+    }
+  }, [])
+
+  const setTaste = (next: VideoTaste) => {
+    setTasteState(next)
+    try {
+      if (next === "none") window.localStorage.removeItem(TASTE_STORAGE_KEY)
+      else window.localStorage.setItem(TASTE_STORAGE_KEY, next)
+    } catch {
+      // 覚えないだけ
+    }
+  }
 
   const setEngine = (next: VideoEngine) => {
     setEngineState(next)
@@ -318,12 +335,6 @@ export function VideoGenerationPage() {
       // 標準のまま
     }
   }, [])
-
-  const onModeChange = (next: VideoMode) => {
-    setMode(next)
-    writeStoredVideoMode(next)
-    onStoryChange(false)
-  }
 
   // 実行中の動画があるあいだだけ履歴を取り直す
   useEffect(() => {
@@ -400,9 +411,6 @@ export function VideoGenerationPage() {
   const isDailyLimit =
     config !== null && config.perDay > 0 && config.usedToday >= config.perDay
 
-  const prompt = mode === "I2V" ? promptI2V : promptT2V
-  const setPrompt = mode === "I2V" ? setPromptI2V : setPromptT2V
-
   const examples = [
     t`桜並木を走る女の子`,
     t`雨の夜の街を歩く猫`,
@@ -466,7 +474,7 @@ export function VideoGenerationPage() {
     }
   }
 
-  const hasInput = mode === "T2V" ? promptT2V.trim().length > 0 : image !== null
+  const hasInput = image !== null || prompt.trim().length > 0
   const canSubmit =
     !isSubmitting &&
     config?.enabled === true &&
@@ -487,12 +495,7 @@ export function VideoGenerationPage() {
     }
     setIsSubmitting(true)
     const startedAt = Date.now()
-    const casting = mode === "I2V"
-    if (casting) {
-      setIsCasting(true)
-      // スマホでは生成ボタンの上に画像があるので、演出が見える位置へ戻す
-      stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" })
-    }
+    const casting = false
     try {
       let startImageUrl: string | null = null
       if (mode === "I2V" && image) {
@@ -506,7 +509,7 @@ export function VideoGenerationPage() {
             quality,
             durationSec,
             aspect,
-            prompt: prompt.trim(),
+            prompt: applyVideoTaste(prompt, taste),
             startImageUrl,
             useFreeSlot: isNsfw
               ? false
@@ -651,11 +654,13 @@ export function VideoGenerationPage() {
   const onReuse = (task: VideoTaskView, withImage = true) => {
     const reuse = toVideoReuse(task, { withImage })
     setOpenNanoid(null)
-    onModeChange(reuse.mode)
-    if (reuse.mode === "I2V") {
-      setPromptI2V(reuse.prompt)
-    } else {
-      setPromptT2V(reuse.prompt)
+    onStoryChange(false)
+    // 履歴のプロンプトには、足したテイストが入っている。入れ直すときは分けて、二重に足さない
+    const split = splitVideoTaste(reuse.prompt)
+    setPrompt(split.prompt)
+    setTasteState(split.taste)
+    if (reuse.mode !== "I2V") {
+      setImage(null)
       setAspect(reuse.aspect)
     }
     setQuality(reuse.quality)
@@ -831,22 +836,14 @@ export function VideoGenerationPage() {
         disabled={!canSubmit}
         onClick={onSubmit}
         data-testid="video-submit"
-        className={cn(
-          "h-12 w-full text-base",
-          mode === "I2V" &&
-            "bg-gradient-to-r from-fuchsia-500 via-violet-500 to-sky-500 text-white hover:opacity-90",
-        )}
+        className="h-12 w-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-sky-500 text-base text-white hover:opacity-90"
       >
         {isSubmitting ? (
           <Loader2Icon className="mr-2 size-5 animate-spin" />
         ) : (
-          mode === "I2V" && <WandSparklesIcon className="mr-2 size-5" />
+          <WandSparklesIcon className="mr-2 size-5" />
         )}
-        {isSubmitting
-          ? t`受け付けています…`
-          : mode === "I2V"
-            ? t`魔法をかける（動画にする）`
-            : t`動画を生成`}
+        {isSubmitting ? t`受け付けています…` : t`動画を生成`}
       </Button>
       {isDailyLimit && (
         <p className="text-destructive text-xs">
@@ -859,43 +856,31 @@ export function VideoGenerationPage() {
   const form = (
     <div className="flex flex-col gap-4">
       <div ref={formRef} className="-mb-4 scroll-mt-32 md:scroll-mt-4" />
-      <VideoModeTabs
-        value={mode}
-        onChange={onModeChange}
-        disabled={isSubmitting}
-        story={
-          isStoryEnabled
-            ? { selected: false, onSelect: () => onStoryChange(true) }
-            : undefined
-        }
-      />
-
-      {mode === "I2V" && (
-        <div ref={stageRef}>
-          <VideoImageStage
-            image={image}
-            isLoading={isImageLoading}
-            isCasting={isCasting}
-            onPickFile={(file) => void onPickFile(file)}
-            onClear={() => setImage(null)}
-          />
-        </div>
+      {isStoryEnabled && (
+        <VideoModeTabs
+          isStory={false}
+          onSelectVideo={() => {}}
+          onSelectStory={() => onStoryChange(true)}
+          disabled={isSubmitting}
+        />
       )}
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2" ref={stageRef}>
         <label htmlFor="video-prompt" className="font-semibold text-sm">
-          {mode === "I2V" ? t`動きの指示（任意）` : t`プロンプト`}
+          {t`プロンプト`}
         </label>
-        <Textarea
-          id="video-prompt"
-          value={prompt}
-          maxLength={1000}
-          rows={mode === "I2V" ? 3 : 5}
-          onChange={(event) => setPrompt(event.target.value)}
+        <VideoPromptBox
+          image={image}
+          isLoading={isImageLoading}
+          disabled={isSubmitting}
+          onPickFile={(file) => void onPickFile(file)}
+          onClear={() => setImage(null)}
+          prompt={prompt}
+          onPromptChange={setPrompt}
           placeholder={
-            mode === "I2V"
-              ? t`例: 髪が風でゆれる、カメラがゆっくり近づく`
-              : t`例: 夕焼けの海辺を歩く猫、アニメ調`
+            image
+              ? t`動きの指示（任意）。例: 髪が風でゆれる、カメラがゆっくり近づく`
+              : t`例: 夕焼けの海辺を歩く猫。左の「画像」から、参照する画像を付けることもできます`
           }
         />
         {mode === "T2V" && (
@@ -934,6 +919,7 @@ export function VideoGenerationPage() {
           setQuality(next)
         }}
         maxSecPro={maxSecPro}
+        taste={{ value: taste, onChange: setTaste }}
         content={
           nsfwAllowed ? { value: contentMode, onChange: setContentMode } : null
         }
@@ -1128,9 +1114,9 @@ export function VideoGenerationPage() {
             key={storyPanelKey}
             tabs={
               <VideoModeTabs
-                value={mode}
-                onChange={onModeChange}
-                story={{ selected: true, onSelect: () => {} }}
+                isStory={true}
+                onSelectVideo={() => onStoryChange(false)}
+                onSelectStory={() => {}}
               />
             }
           />

@@ -11,7 +11,7 @@ afterEach(() => {
 
 const renderSettings = (
   content: VideoContentMode | null,
-  onChange = () => {},
+  onChange: (mode: VideoContentMode) => void = () => {},
 ) =>
   render(
     <VideoSettings

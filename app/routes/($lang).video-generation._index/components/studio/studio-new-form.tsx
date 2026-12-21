@@ -552,6 +552,22 @@ export function StudioNewForm(props: Props) {
           )}
         </div>
 
+        <div className="flex flex-col gap-1.5" data-testid="studio-taste">
+          <span className="font-semibold text-sm">{t`テイスト`}</span>
+          <Chips
+            value={genre}
+            items={[
+              { value: "illustration", label: t`アニメ` },
+              { value: "semi-real", label: t`セミリアル` },
+              { value: "real", label: t`リアル` },
+            ]}
+            onChange={setGenre}
+          />
+          <p className="text-muted-foreground text-xs">
+            {t`絵柄や質感を選びます。ストーリーは絵を作るので、選ばないときはアニメで作ります`}
+          </p>
+        </div>
+
         <details
           className="group rounded-xl border-t pt-1"
           open={isDetailOpen}
@@ -586,19 +602,6 @@ export function StudioNewForm(props: Props) {
                 maxLength={600}
                 onChange={(event) => setCharacters(event.target.value)}
                 placeholder={t`例: ミオ 銀髪ロングの女子高生、青い瞳、紺のブレザー`}
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <span className="font-semibold text-sm">{t`テイスト`}</span>
-              <Chips
-                value={genre}
-                items={[
-                  { value: "illustration", label: t`アニメ` },
-                  { value: "semi-real", label: t`セミリアル` },
-                  { value: "real", label: t`リアル` },
-                ]}
-                onChange={setGenre}
               />
             </div>
 

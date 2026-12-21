@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import {
   activeSuspendedUntil,
+  applyVideoTaste,
+  splitVideoTaste,
   filterVideoTasks,
   findVideoCost,
   formatVideoTaskTime,
@@ -256,5 +258,30 @@ describe("isAllAgesRetryTask", () => {
     expect(
       isAllAgesRetryTask({ status: "ERROR", error: "R18の画像のため…" }),
     ).toBe(false)
+  })
+})
+
+describe("テイスト", () => {
+  test("指定しないときはプロンプトをそのまま、指定したときは終わりに足す", () => {
+    expect(applyVideoTaste(" 猫が歩く ", "none")).toBe("猫が歩く")
+    expect(applyVideoTaste("猫が歩く", "anime")).toBe(
+      "猫が歩く。アニメ調（2Dアニメのような絵柄）",
+    )
+    expect(applyVideoTaste("", "real")).toBe("実写のようなリアルな質感")
+  })
+
+  test("足した形から、プロンプトとテイストに戻せる", () => {
+    for (const taste of ["anime", "semireal", "real"] as const) {
+      const text = applyVideoTaste("猫が歩く", taste)
+      expect(splitVideoTaste(text)).toEqual({ prompt: "猫が歩く", taste })
+    }
+    expect(splitVideoTaste(applyVideoTaste("", "semireal"))).toEqual({
+      prompt: "",
+      taste: "semireal",
+    })
+    expect(splitVideoTaste("猫が歩く")).toEqual({
+      prompt: "猫が歩く",
+      taste: "none",
+    })
   })
 })
