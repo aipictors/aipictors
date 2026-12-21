@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { config } from "~/config"
 import { useLiteOffer } from "~/hooks/use-lite-offer"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
+import { useYearlyCampaign } from "~/hooks/use-yearly-campaign"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { PassPlanList } from "~/routes/($lang)._main.plus._index/components/pass-plan-list"
@@ -52,6 +53,14 @@ export function PlusAbout(props: Props) {
   const checkout = usePassCheckout()
 
   const [interval, setBillingInterval] = useState<BillingInterval>("month")
+
+  // 年払いキャンペーン中は、割引の対象の人には年払いを選んだ状態で見せる（自分で切り替えたらそのまま）
+  const yearlyCampaign = useYearlyCampaign()
+  const hasChosenIntervalRef = useRef(false)
+  useEffect(() => {
+    if (!yearlyCampaign.isEligible || hasChosenIntervalRef.current) return
+    setBillingInterval("year")
+  }, [yearlyCampaign.isEligible])
 
   // ライトの月払いは、はじめての人には 7 日間無料お試し（それ以外は初月半額）
   const liteOffer = useLiteOffer()
@@ -142,6 +151,7 @@ export function PlusAbout(props: Props) {
     hasResumedRef.current = true
     const pending = takePendingCheckout()
     if (pending === null) return
+    hasChosenIntervalRef.current = true
     setBillingInterval(pending.interval)
     const spec = getPlanSpec(pending.passType)
     const planName = i18n.locale === DEFAULT_LOCALE ? spec.name : spec.enName
@@ -167,6 +177,7 @@ export function PlusAbout(props: Props) {
         interval={interval}
         onIntervalChange={(next) => {
           trackGrowthEvent("plus_interval", next)
+          hasChosenIntervalRef.current = true
           setBillingInterval(next)
         }}
       />

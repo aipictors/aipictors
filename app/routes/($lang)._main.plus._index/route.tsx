@@ -38,6 +38,7 @@ import { PlusLoyaltyPerks } from "~/routes/($lang)._main.plus._index/components/
 import { PlusNoteList } from "~/routes/($lang)._main.plus._index/components/plus-note-list"
 import { PlusPersonaBenefits } from "~/routes/($lang)._main.plus._index/components/plus-persona-benefits"
 import { PlusPromotionShowcase } from "~/routes/($lang)._main.plus._index/components/plus-promotion-showcase"
+import { YearlyCampaignBanner } from "~/routes/($lang)._main.plus._index/components/yearly-campaign-banner"
 import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { createMeta } from "~/utils/create-meta"
 import { trackGrowthEvent } from "~/utils/track-growth-event"
@@ -131,6 +132,7 @@ export default function Plus() {
       <AppJsonLdScript jsonLd={createPlusJsonLd(i18n)} />
       {/* 決済を途中でやめた人への「お手続きの続き」（ダイアログ） */}
       <CheckoutRecoveryDialog source="plus" />
+      <YearlyCampaignBanner />
       <PlusHero />
       <PlusBenefitHighlights />
       <section id="plans" className="scroll-mt-24 space-y-4">

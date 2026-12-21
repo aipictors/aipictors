@@ -1,4 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
+import {
+  toYearlyCampaignOffRate,
+  useYearlyCampaign,
+} from "~/hooks/use-yearly-campaign"
 import { cn } from "~/lib/utils"
 import type { BillingInterval } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 
@@ -12,13 +16,17 @@ type Props = {
  */
 export function BillingIntervalToggle(props: Props) {
   const { t } = useLingui()
+  const yearlyCampaign = useYearlyCampaign()
 
   const options: { value: BillingInterval; label: string; note?: string }[] = [
     { value: "month", label: t`月払い` },
     {
       value: "year",
       label: t`年払い`,
-      note: t`2か月分おトク`,
+      // キャンペーン中は月払い 12 か月分と比べた割合（どのプランも年額 = 月額 10 か月分なので同じ）
+      note: yearlyCampaign.isEligible
+        ? t`最大${toYearlyCampaignOffRate(480, 4800)}%オフ`
+        : t`2か月分おトク`,
     },
   ]
 

@@ -20,6 +20,10 @@ import {
   useFirstMonthOffer,
 } from "~/hooks/use-first-month-offer"
 import { TRIAL_DAYS, useLiteOffer } from "~/hooks/use-lite-offer"
+import {
+  toYearlyCampaignPrice,
+  useYearlyCampaign,
+} from "~/hooks/use-yearly-campaign"
 import { Link } from "~/lib/app/locale-router"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { cn } from "~/lib/utils"
@@ -81,12 +85,19 @@ export function PassPlanDescription(props: Props) {
   const planName = isDefaultLocale ? spec.name : spec.enName
   /** 英語の文にだけ入れるプラン名（日本語の文には出さない） */
   const targetPlan = isDefaultLocale ? "" : spec.enName
+  // 年払いキャンペーン中は 1 年目の年額を割り引いて見せる（2 年目からは通常の年額）
+  const yearlyCampaign = useYearlyCampaign()
+  const isYearlyCampaign = yearlyCampaign.isEligible && props.plan !== "FREE"
+  const yearlyChargePrice = isYearlyCampaign
+    ? toYearlyCampaignPrice(spec.yearlyPrice)
+    : spec.yearlyPrice
   const price = toMoneyNumberText(spec.price)
-  const yearlyPrice = toMoneyNumberText(spec.yearlyPrice)
+  const yearlyPrice = toMoneyNumberText(yearlyChargePrice)
+  const regularYearlyPrice = toMoneyNumberText(spec.yearlyPrice)
   const usd = isDefaultLocale ? "" : toApproxText(spec.price, i18n.locale)
   const yearlyUsd = isDefaultLocale
     ? ""
-    : toApproxText(spec.yearlyPrice, i18n.locale)
+    : toApproxText(yearlyChargePrice, i18n.locale)
   const { imagesPerRequest } = spec
   const isFree = props.plan === "FREE"
   const isButtonVisible = props.isHide !== true
@@ -106,7 +117,7 @@ export function PassPlanDescription(props: Props) {
     !isTrialOffer &&
     !isOfferUnknown
   const firstMonthPrice = toFirstMonthPrice(spec.price)
-  const yearlyPerMonth = Math.round(spec.yearlyPrice / 12)
+  const yearlyPerMonth = Math.round(yearlyChargePrice / 12)
   // 月払いの表示でも、スタンダード・プレミアムは年払いの 1 か月あたりを添える（年払いは解約も少ない）
   const isYearlyHintVisible =
     !isYearly &&
@@ -123,8 +134,9 @@ export function PassPlanDescription(props: Props) {
   }, [props.isLoading])
 
   // 現地通貨だけで見せるときの文に入れる金額（円の文は今まで通り）
-  const savingPrice = lp.price(spec.price * 12 - spec.yearlyPrice)
-  const yearlyTotalPrice = lp.price(spec.yearlyPrice)
+  const savingPrice = lp.price(spec.price * 12 - yearlyChargePrice)
+  const yearlyTotalPrice = lp.price(yearlyChargePrice)
+  const regularYearlyTotalPrice = lp.price(spec.yearlyPrice)
   const monthlyPrice = lp.price(spec.price)
   const firstMonthPriceText = lp.price(firstMonthPrice)
   const priceNote = "mt-1 text-muted-foreground text-xs leading-relaxed"
@@ -153,10 +165,18 @@ export function PassPlanDescription(props: Props) {
         {isYearly ? (
           <>
             <p>
-              <span className="inline-block whitespace-nowrap rounded-md bg-fuchsia-600/10 px-1.5 py-0.5 font-bold text-fuchsia-700 text-xs dark:text-fuchsia-300">
+              <span
+                className={cn(
+                  "inline-block whitespace-nowrap rounded-md px-1.5 py-0.5 font-bold text-xs",
+                  isYearlyCampaign
+                    ? "bg-rose-600 text-white"
+                    : "bg-fuchsia-600/10 text-fuchsia-700 dark:text-fuchsia-300",
+                )}
+              >
+                {isYearlyCampaign && tl`年末年始 `}
                 {lp.isLocalOnly
                   ? tl`${savingPrice}おトク`
-                  : tl`¥${toMoneyNumberText(spec.price * 12 - spec.yearlyPrice)}おトク`}
+                  : tl`¥${toMoneyNumberText(spec.price * 12 - yearlyChargePrice)}おトク`}
               </span>
             </p>
             {/* 月払いと比べやすいよう、1 か月あたりを大きく出して年額を添える */}
@@ -176,6 +196,13 @@ export function PassPlanDescription(props: Props) {
                 ? tl`年 ${yearlyTotalPrice}をまとめてお支払い`
                 : tl`年 ¥${yearlyPrice}（税込）をまとめてお支払い${yearlyUsd}`}
             </p>
+            {isYearlyCampaign && (
+              <p className="text-muted-foreground text-xs leading-relaxed">
+                {lp.isLocalOnly
+                  ? tl`2年目から ${regularYearlyTotalPrice}/年`
+                  : tl`2年目から ¥${regularYearlyPrice}/年（税込）`}
+              </p>
+            )}
           </>
         ) : isTrialOffer ? (
           // 無料の期間と、その後の金額を並べて書く
@@ -254,7 +281,9 @@ export function PassPlanDescription(props: Props) {
             {isDefaultLocale ? null : tl`/月`}
           </span>
           <span className="block text-[11px] text-muted-foreground">
-            {tl`2か月分おトク →`}
+            {isYearlyCampaign
+              ? tl`年末年始キャンペーン中 →`
+              : tl`2か月分おトク →`}
           </span>
         </button>
       )}
