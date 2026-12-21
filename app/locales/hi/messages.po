@@ -14251,7 +14251,7 @@ msgstr "कॉपी करने में विफल।"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "इसे सभी उम्र के लिए सेट करें। आप स्विमवीयर जैसे वीडियो बना सकते हैं। R18 इमेज और यौन सामग्री वाले टेक्स्ट की अनुमति नहीं है।"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24070,7 +24070,7 @@ msgstr "सेटिंग्स बदलें"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "कंटेंट"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30136,7 +30136,7 @@ msgstr "सैम्पलर"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "सभी उम्र के मोड में यौन सामग्री नहीं बनाई जा सकती। कृपया कंटेंट को \"ऑटो\" या \"NSFW\" पर सेट करें।"
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34322,7 +34322,7 @@ msgstr "आपका बैंक अकाउंट तैयार है"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "इसे एडल्ट वीडियो के लिए सेट करें। पात्र केवल वयस्क होने चाहिए और यह स्टूडियो की स्टैंडर्ड क्वालिटी में बनेगा (फ़्री कोटा का उपयोग नहीं किया जा सकता)। इसे चालू करके, आप सहमत होते हैं कि आप 18+ हैं और सभी पात्र वयस्क (20+) हैं।"
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34445,7 +34445,7 @@ msgstr "पोस्ट किया गया"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "सभी उम्र के लिए"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50148,7 +50148,7 @@ msgstr "सुलझ गया"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "सामान्यतः सभी उम्र के लिए वीडियो बनाएं, और जो इमेज या टेक्स्ट R18 पाए जाते हैं उन्हें स्वचालित रूप से एडल्ट (NSFW) के रूप में सेट कर दिया जाएगा। एडल्ट मोड में यह माना जाता है कि आप 18+ हैं और सभी पात्र वयस्क (20+) हैं।"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

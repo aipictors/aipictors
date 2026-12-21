@@ -14252,7 +14252,7 @@ msgstr "Échec de la copie."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "Ne pas définir comme contenu pour adultes. Vous pouvez créer des vidéos tout public, comme celles montrant des maillots de bain. Les images R18 et les textes à caractère sexuel sont refusés."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24072,7 +24072,7 @@ msgstr "Modifier les paramètres"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "Contenu"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30138,7 +30138,7 @@ msgstr "Sampler"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "Impossible de créer du contenu sexuel avec le mode tout public. Veuillez définir le contenu sur « Automatique » ou « NSFW »."
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34324,7 +34324,7 @@ msgstr "Votre compte bancaire est prêt"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "Définir comme vidéo pour adultes. Les personnages doivent être adultes et la qualité standard de Studio est utilisée (le quota gratuit ne peut pas être utilisé). En activant cette option, vous acceptez d'avoir plus de 18 ans et que tous les personnages soient des adultes (plus de 20 ans)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34447,7 +34447,7 @@ msgstr "Publié"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "Tout public"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50150,7 +50150,7 @@ msgstr "Résolu"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "Crée généralement du contenu tout public, et les images ou textes jugés R18 sont automatiquement définis comme pour adultes (NSFW). Le mode pour adultes suppose que vous acceptez d'avoir plus de 18 ans et que tous les personnages sont des adultes (plus de 20 ans)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

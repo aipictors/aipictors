@@ -14251,7 +14251,7 @@ msgstr "Не удалось скопировать."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "Не для взрослых. Можно создавать видео для всех возрастов, например, в купальниках. Изображения R18 и сексуальный контент в тексте запрещены."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24070,7 +24070,7 @@ msgstr "Изменение настроек"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "Контент"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30136,7 +30136,7 @@ msgstr "Сэмплер"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "В режиме для всех возрастов создание сексуального контента невозможно. Пожалуйста, установите контент на «Авто» или «NSFW»."
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34322,7 +34322,7 @@ msgstr "Регистрация банковского счета заверше�
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "Видео для взрослых. Персонажи должны быть взрослыми, используется стандартное качество Studio (бесплатные попытки недоступны). Включая это, вы подтверждаете, что вам есть 18 лет и все персонажи являются взрослыми (от 20 лет)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34445,7 +34445,7 @@ msgstr "Опубликовано"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "Для всех возрастов"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50148,7 +50148,7 @@ msgstr "Решено"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "Обычно создание контента для всех возрастов, а изображения или текст, классифицированные как R18, автоматически переводятся в режим для взрослых (NSFW). Режим для взрослых подразумевает ваше согласие с тем, что вам есть 18 лет и все персонажи являются взрослыми (от 20 лет)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

@@ -14258,7 +14258,7 @@ msgstr "Failed to copy."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "Set to all ages. You can create videos such as swimwear. R18 images and sexual text are not allowed."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24078,7 +24078,7 @@ msgstr "Change settings"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "Content"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30144,7 +30144,7 @@ msgstr "Sampler"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "Sexual content cannot be created in all-ages mode. Please set the content to \"Auto\" or \"NSFW\"."
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34330,7 +34330,7 @@ msgstr "Your bank account is ready"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "Set to adult video. Characters must be adults and standard quality is used (cannot use free quota). By turning this on, you agree that you are 18+ and all characters are adults (20+)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34453,7 +34453,7 @@ msgstr "Posted"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "All ages"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50156,7 +50156,7 @@ msgstr "Resolved"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "Usually create for all ages, and images or text judged as R18 are automatically set to adult (NSFW). Adult mode treats the content as if you have agreed that you are 18+ and all characters are adults (20+)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

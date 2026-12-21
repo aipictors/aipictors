@@ -14251,7 +14251,7 @@ msgstr "복사에 실패했어요."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "전체 이용가로 설정합니다. 수영복 등 전체 이용가 동영상을 만들 수 있습니다. R18 이미지나 성적인 문구는 거부됩니다."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24070,7 +24070,7 @@ msgstr "설정 변경"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "내용"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30136,7 +30136,7 @@ msgstr "Sampler(그리는 방식)"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "전체 이용가 모드에서는 성적인 내용을 만들 수 없습니다. 내용을 ‘자동’ 또는 ‘NSFW’로 설정해 주세요."
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34322,7 +34322,7 @@ msgstr "계좌 등록이 완료되었어요"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "성인용 동영상으로 설정합니다. 등장인물은 성인만 가능하며 Studio의 표준 화질로 제작됩니다(무료 슬롯은 사용할 수 없습니다). 켬으로 설정 시, 18세 이상이며 등장인물이 모두 성인(20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34445,7 +34445,7 @@ msgstr "게시됨"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "전체 이용가"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50148,7 +50148,7 @@ msgstr "해결됨"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "평소에는 전체 이용가로 제작하며, R18 등으로 판단된 이미지나 문구는 자동으로 성인용(NSFW)으로 설정됩니다. 성인용은 18세 이상이며 등장인물이 모두 성인(20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

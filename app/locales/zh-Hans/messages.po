@@ -14251,7 +14251,7 @@ msgstr "复制失败。"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "不设为成人向。可以创作泳装等全年龄视频。禁止生成R18图片及性相关文字。"
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24071,7 +24071,7 @@ msgstr "更改设置"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "内容"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30137,7 +30137,7 @@ msgstr "采样器（Sampler）"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "全年龄模式下无法生成性相关内容。请将内容设置为“自动”或“敏感内容（NSFW）”。"
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34323,7 +34323,7 @@ msgstr "银行账户已绑定"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "设为成人向视频。仅限成人角色，并将以Studio的标准画质生成（无法使用免费额度）。开启此选项，即代表你同意你已满18岁，且所有登场角色均为成人（20岁以上）。"
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34446,7 +34446,7 @@ msgstr "已发布"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "全年龄"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50149,7 +50149,7 @@ msgstr "已解决"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "通常以全年龄进行创作，被判定为R18等内容的图片或文字将自动转为成人向（NSFW）。成人向模式下，视作你已同意你已满18岁，且所有登场角色均为成人（20岁以上）。"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

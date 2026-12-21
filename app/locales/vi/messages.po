@@ -14252,7 +14252,7 @@ msgstr "Sao chép thất bại."
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
-msgstr ""
+msgstr "Đặt chế độ mọi lứa tuổi. Bạn có thể tạo video như đồ bơi. Không cho phép hình ảnh R18 hoặc văn bản gợi dục."
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24072,7 +24072,7 @@ msgstr "Thay đổi cài đặt"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "内容"
-msgstr ""
+msgstr "Nội dung"
 
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
@@ -30138,7 +30138,7 @@ msgstr "Sampler (Cách vẽ)"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr ""
+msgstr "Không thể tạo nội dung gợi dục ở chế độ mọi lứa tuổi. Vui lòng đặt nội dung là \"Tự động\" hoặc \"NSFW\"."
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34324,7 +34324,7 @@ msgstr "Đăng ký tài khoản đã hoàn tất"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr ""
+msgstr "Đặt chế độ video cho người lớn. Nhân vật phải là người trưởng thành và sử dụng chất lượng tiêu chuẩn (không thể sử dụng hạn mức miễn phí). Khi bật, bạn đồng ý rằng bạn trên 18 tuổi và tất cả nhân vật đều là người trưởng thành (trên 20 tuổi)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -34447,7 +34447,7 @@ msgstr "Đã đăng"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
-msgstr ""
+msgstr "Mọi lứa tuổi"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -50150,7 +50150,7 @@ msgstr "Đã giải quyết"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr ""
+msgstr "Thông thường tạo nội dung cho mọi lứa tuổi, các hình ảnh hoặc văn bản được đánh giá là R18 sẽ tự động được đặt thành người lớn (NSFW). Chế độ người lớn mặc định bạn đồng ý rằng bạn trên 18 tuổi và tất cả nhân vật đều là người trưởng thành (trên 20 tuổi)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"
