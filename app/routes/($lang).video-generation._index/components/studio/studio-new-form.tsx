@@ -16,11 +16,17 @@ import {
   Settings2Icon,
   SparklesIcon,
 } from "lucide-react"
-import { type ReactNode, useState } from "react"
+import { type ReactNode, useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
+import { VideoCharacterField } from "~/routes/($lang).video-generation._index/components/video-character-field"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import { StudioProgress } from "~/routes/($lang).video-generation._index/components/studio/studio-progress"
+import {
+  listVideoCharacters,
+  toCharacterLine,
+  type VideoCharacter,
+} from "~/routes/($lang).video-generation._index/utils/video-characters-api"
 import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import {
   etaMinutes,
@@ -56,7 +62,15 @@ export type StudioNewInput = {
   seamless: boolean
 }
 
+/** 登場人物の登録の元にできる履歴の画像と、ファイルのアップロード（動画の画面から渡す） */
+export type CharacterSources = {
+  videoImageUrls: string[]
+  storyImageUrls: string[]
+  uploadImage: (file: File) => Promise<string | null>
+}
+
 type Props = {
+  characterSources?: CharacterSources
   usage: StudioUsage
   isSubmitting: boolean
   /** 1 枚の絵のコイン（画風・縦横で変わる。モデルが分からなければ null） */
@@ -118,6 +132,14 @@ export function StudioNewForm(props: Props) {
   const { t } = useLingui()
   const [theme, setTheme] = useState("")
   const [characters, setCharacters] = useState("")
+  // 登録した人物（プリセット）。選んだ人物の見た目の説明が、登場人物に入る
+  const [savedCharacters, setSavedCharacters] = useState<VideoCharacter[]>([])
+  const [savedIds, setSavedIds] = useState<string[]>([])
+  useEffect(() => {
+    void listVideoCharacters().then((result) => {
+      if (result.ok) setSavedCharacters(result.data)
+    })
+  }, [])
   const [totalSec, setTotalSec] = useState(60)
   const [sceneSecChoice, setSceneSec] = useState(5)
   const [aspect, setAspect] = useState<StudioAspect>("16:9")
@@ -568,6 +590,20 @@ export function StudioNewForm(props: Props) {
           </p>
         </div>
 
+        {props.characterSources && (
+          <VideoCharacterField
+            characters={savedCharacters}
+            onCharactersChange={setSavedCharacters}
+            selectedIds={savedIds}
+            onSelectedIdsChange={setSavedIds}
+            videoImageUrls={props.characterSources.videoImageUrls}
+            storyImageUrls={props.characterSources.storyImageUrls}
+            uploadImage={props.characterSources.uploadImage}
+            disabled={props.isSubmitting}
+            note={t`選んだ人物の見た目の説明が、登場人物に入ります（説明は「管理」から直せます）`}
+          />
+        )}
+
         <details
           className="group rounded-xl border-t pt-1"
           open={isDetailOpen}
@@ -703,7 +739,20 @@ export function StudioNewForm(props: Props) {
           onClick={() =>
             props.onSubmit({
               theme,
-              characters,
+              // 書いた登場人物 + 選んだ人物（名前と見た目の説明）
+              characters: [
+                characters.trim(),
+                ...savedIds
+                  .map((id) =>
+                    savedCharacters.find((character) => character.id === id),
+                  )
+                  .filter((character): character is VideoCharacter =>
+                    Boolean(character),
+                  )
+                  .map(toCharacterLine),
+              ]
+                .filter(Boolean)
+                .join("\n"),
               totalSec,
               sceneSec,
               aspect,

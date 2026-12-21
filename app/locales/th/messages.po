@@ -583,6 +583,7 @@ msgstr "รวมเว็บไซต์ที่เกี่ยวข้อง
 msgid "保存中"
 msgstr "กำลังบันทึก"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "画像ファイルを選んでください"
 msgstr "โปรดเลือกไฟล์รูปภาพ"
@@ -633,6 +634,10 @@ msgstr "รายการ"
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "LoRAで使用中: {pickupModelName}"
 msgstr "กำลังใช้เป็น LoRA: {pickupModelName}"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "登録できませんでした"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
@@ -1660,6 +1665,10 @@ msgstr "กำลังสร้าง..."
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-hero.tsx
 msgid "🎁 今日のお得"
 msgstr "🎁 ดีลประจำวัน"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "登場人物（任意）"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "人形のガイドライン（中心線・輪切り）"
@@ -3612,6 +3621,10 @@ msgstr "ใช้งานจากที่นี่"
 msgid "{minutes}分で読めます"
 msgstr "อ่านจบภายใน {minutes} นาที"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "名前を入れてください"
+msgstr ""
+
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
 msgstr "สร้างโปรไฟล์ R18"
@@ -4610,6 +4623,7 @@ msgstr "ประเภทการประเมิน"
 #: app/routes/($lang).r.users.$user._index/route.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "動画"
 msgstr "วิดีโอ"
@@ -6318,6 +6332,10 @@ msgstr "ไม่บังคับ"
 #~ msgid "1回の生成で作る枚数です。コインは枚数分かかります。プロンプトを試すときは1枚、本番はまとめて作ると便利です。"
 #~ msgstr "จำนวนรูปภาพต่อการสร้าง 1 ครั้ง จะใช้เหรียญตามจำนวนรูปภาพ แนะนำให้สร้าง 1 รูปเพื่อทดสอบพรอมต์ และสร้างหลายรูปเมื่อต้องการใช้งานจริง"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "人物の画像を登録すると、いつでも選べます。登録した画像は、履歴を消しても残ります（最大{VIDEO_CHARACTERS_PER_VIDEO}人まで同時に使えます）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消したい場合は「解約を取り消す」ボタンを押してください。"
 msgstr "หากต้องการยกเลิกการยกเลิกแพ็กเกจ ให้กดปุ่ม “ยกเลิกการยกเลิก”"
@@ -7180,6 +7198,7 @@ msgid "ひざの曲げ"
 msgstr "ดัดหัวเข่า"
 
 #: app/components/requests/request-image-picker.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "画像をアップロードできませんでした"
 msgstr "อัปโหลดรูปภาพไม่สำเร็จ"
 
@@ -7907,6 +7926,11 @@ msgstr "ซื้อขาย {category} ที่สร้างด้วย AI
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "一時停止する"
 msgstr "หยุดชั่วคราว"
+
+#. placeholder {0}: character.name
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "{0} を編集"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "初月半額になるのはどんな人ですか？"
@@ -8710,6 +8734,10 @@ msgstr "จิ้งจอก, แมวสวยงาม เป็นต้น
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "生成情報・保護・削除・AI修正など"
 msgstr "ข้อมูลการสร้าง, ป้องกัน, ลบ, แก้ไขด้วย AI ฯลฯ"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "この履歴にはまだ画像がありません"
+msgstr ""
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "まずは無料で1枚、作ってみよう"
@@ -9948,6 +9976,7 @@ msgstr "จากนั้น {litePrice}/เดือน (รวมภาษี
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "名前"
 msgstr "ชื่อ"
 
@@ -11255,6 +11284,11 @@ msgstr "ภายนอกอาคาร Osaka Ekimae Daini Building"
 msgid "握る ⇔ 開く"
 msgstr "กำ ⇔ แบ"
 
+#. placeholder {0}: props.characters.length + 1
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "人物{0}"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）"
 msgstr "โมเดลนี้ไม่สามารถนำเส้นที่วาดหรือรูปภาพไปใช้ในการสร้างได้ (โปรดเลือกโมเดลที่รองรับการสร้างจากรูปภาพหรือ ControlNet)"
@@ -11350,6 +11384,10 @@ msgstr "แพ็กเกจนี้ถูกซื้อผ่านแอป
 #: app/components/user-models/user-model-pickup-banner.tsx
 msgid "お題・ランキング"
 msgstr "หัวข้อและอันดับ"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "もう1人追加"
+msgstr ""
 
 #: app/components/market/market-product-editor.tsx
 msgid "この商品を削除しますか？（購入した人は引き続きダウンロードできます）"
@@ -13647,6 +13685,10 @@ msgstr "บอกเหตุผลที่อยากสร้างบัญ
 msgid "伸びしろあり"
 msgstr "ยังมีโอกาสพัฒนาได้อีก"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "登場人物は{VIDEO_CHARACTERS_PER_VIDEO}人までです"
+msgstr ""
+
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランで使えるようになったこと"
 msgstr "สิ่งที่ใช้ได้ด้วยแพ็กเกจ"
@@ -15666,6 +15708,7 @@ msgstr "โมเดลที่ใช้ในส่วนประกอบน
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 #: app/routes/($lang).settings.points/components/coin-history-tab.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-image-picker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "もっと見る"
 msgstr "ดูเพิ่มเติม"
 
@@ -16386,6 +16429,10 @@ msgstr "ค้นหาด้วยชื่อผู้ใช้"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-step.tsx
 #~ msgid "多いほどていねいに描きますが、時間がかかります。ふつうは 20〜28、turbo・lightning 系のモデルは 4〜8 です。"
 #~ msgstr "ยิ่งมากยิ่งวาดละเอียดแต่ใช้เวลานาน ปกติคือ 20–28 ส่วนโมเดลแบบ turbo หรือ lightning คือ 4–8"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "登録して使う"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
@@ -18775,6 +18822,11 @@ msgstr "ไม่สามารถขอได้เนื่องจากม
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "小さく表示"
 msgstr "แสดงขนาดเล็ก"
+
+#. placeholder {0}: props.selectedIds.length
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "決定（{0}人）"
+msgstr ""
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成（予約）"
@@ -22805,6 +22857,10 @@ msgstr "ผู้สร้างถูกใจ"
 msgid "初月¥{firstMonthPrice}・2か月目から¥{price}/月{usd}・いつでも解約OK"
 msgstr "เดือนแรก ¥{firstMonthPrice} · เดือนที่ 2 เป็นต้นไป ¥{price}/เดือน{usd} · ยกเลิกได้ตลอดเวลา"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "登録した人物"
+msgstr ""
+
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開しますか？"
 msgstr "ต้องการกลับมาใช้งานต่อหรือไม่?"
@@ -23003,6 +23059,10 @@ msgstr "บุ๊กมาร์ก"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "締切"
 msgstr "กำหนดส่ง"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "登場人物を選ぶ"
+msgstr ""
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM・GLB・FBX・Blender・テクスチャ"
@@ -24019,6 +24079,7 @@ msgstr "กิจกรรม"
 #: app/routes/($lang)._main.users.$user.posts/components/user-post-list.tsx
 #: app/routes/($lang).r._index/components/sensitive-works-filter-bar.tsx
 #: app/routes/($lang).requests.$request/route.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像"
 msgstr "รูปภาพ"
@@ -25021,8 +25082,10 @@ msgstr "รายการภาพประกอบ AI R18 ที่ติด�
 msgid "続けて投稿"
 msgstr "โพสต์ต่อ"
 
+#. placeholder {0}: character.name
 #. placeholder {0}: file.name
 #: app/components/market/market-product-editor.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{0} を削除"
 msgstr "ลบ {0}"
 
@@ -25347,6 +25410,7 @@ msgstr "ลากเลเยอร์เพื่อย้าย หมุน�
 #: app/routes/($lang).products.$id/route.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "保存"
 msgstr "บันทึก"
 
@@ -27995,6 +28059,10 @@ msgstr "หน้านี้มีกฎเพิ่มเติมที่ใ
 msgid "このお題を通報する"
 msgstr "รายงานหัวข้อนี้"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "まだ人物がいません。「履歴から」か「アップロード」で、画像を登録してください"
+msgstr ""
+
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。"
 msgstr "เกมวิ่ง 3D ฟรีที่นำแสดงโดย Pictor-chan มาสคอตของ Aipictors เล่นได้ทันทีบนเบราว์เซอร์"
@@ -28586,6 +28654,7 @@ msgstr "จำนวนที่สร้างพร้อมกันได้
 #: app/routes/($lang).my._index/components/albums-list.tsx
 #: app/routes/($lang).my._index/components/folders-list.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "削除できませんでした"
 msgstr "ไม่สามารถลบได้"
@@ -29778,6 +29847,10 @@ msgstr "LoRA มีสำหรับ SD1.5 และกลุ่ม SDXL (SDXL,
 msgid "画像を追加"
 msgstr "เพิ่มรูปภาพ"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "見た目の説明（ストーリーの登場人物に入ります）"
+msgstr ""
+
 #: app/components/market/market-home-page.tsx
 msgid "作品を選ぶと画像・タイトル・タグが入ります。高画質の元データや差分、画像集などを販売できます。"
 msgstr "เมื่อเลือกผลงาน ข้อมูลรูปภาพ ชื่อ และแท็กจะถูกเติมให้โดยอัตโนมัติ คุณสามารถขายข้อมูลต้นฉบับความละเอียดสูง เวอร์ชันต่าง ๆ หรือรวมผลงานได้"
@@ -29999,6 +30072,10 @@ msgstr "ซ่อน"
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 msgid "{title} を再生"
 msgstr "เล่น {title}"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "画像で指定します・最大{VIDEO_CHARACTERS_PER_VIDEO}人"
+msgstr ""
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからAIイラストを探す"
@@ -30885,6 +30962,7 @@ msgid "投稿のときに気をつけることは？"
 msgstr "ข้อควรระวังก่อนโพสต์คืออะไร?"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "管理"
 msgstr "จัดการ"
 
@@ -31284,6 +31362,7 @@ msgstr "แสดงพร้อมผลงาน"
 #: app/routes/($lang).r._index/components/sensitive-continue-banner.tsx
 #: app/routes/($lang).settings.points/components/points-settings-form.tsx
 #: app/routes/($lang).settings/components/settings-save-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "閉じる"
 msgstr "ปิด"
 
@@ -31590,6 +31669,10 @@ msgstr "นั่งหันหน้าเข้าหากัน"
 msgid "R18 ランキング"
 msgstr "อันดับ R18"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "人物を追加"
+msgstr ""
+
 #: app/components/home-footer.tsx
 msgid "呪文（プロンプト）まとめ"
 msgstr "รวมพรอมต์"
@@ -31733,6 +31816,10 @@ msgstr "ห้องสมุด"
 #: app/routes/($lang)._main.new.text/route.tsx
 msgid "破棄"
 msgstr "ทิ้ง"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "人物の画像を選ぶ"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "名前・ID を変えたい"
@@ -33507,6 +33594,10 @@ msgstr "เลือกพื้นหลังจากประวัติก
 msgid "取り込みの準備中…（ページを閉じても続きます）"
 msgstr "กำลังเตรียมการนำเข้า… (ดำเนินการต่อแม้ว่าจะปิดหน้าต่างนี้)"
 
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "顔や服がはっきり写った画像がおすすめです"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "作品を開く"
 msgstr "เปิดผลงาน"
@@ -33970,6 +34061,10 @@ msgstr "หมู่บ้านหิมะ"
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "หยุดชั่วคราว"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "登場人物を使うときは標準画質です"
+msgstr ""
 
 #. placeholder {0}: Math.max(1, page)
 #: app/components/book-reader/book-reader.tsx
@@ -34693,6 +34788,10 @@ msgctxt "gacha-prize"
 msgid "氷の結晶と白金の王冠、雪とオーロラ"
 msgstr "มงกุฎแพลตตินัมกับผลึกน้ำแข็ง หิมะและออโรร่า"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "人物の画像を参照して、従来モデルで作ります（標準画質・無料枠なし・1秒{VIDEO_CHARACTER_COINS_PER_SEC}コイン）。プロンプトに名前を書くと、その人物として動きます"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "モデルライブラリ"
@@ -35169,6 +35268,11 @@ msgstr "2 ปีขึ้นไป"
 #: app/components/works-index/reading-works-config.ts
 msgid "18歳以上の方向けの、成人向けのコラムを読めます。"
 msgstr "อ่านคอลัมน์ผู้ใหญ่สำหรับผู้ที่มีอายุ 18 ปีขึ้นไป"
+
+#. placeholder {0}: character.name
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "「{0}」を削除しますか？作った動画や履歴には影響しません"
+msgstr ""
 
 #: app/routes/($lang)._main.coin-sale._index/route.tsx
 msgctxt "meta"
@@ -35968,6 +36072,10 @@ msgstr "คำถามและการสนับสนุน"
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM / glTF / FBX / Blender の 4 形式"
 msgstr "4 รูปแบบ: VRM, glTF, FBX และ Blender"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "選んだ人物の見た目の説明が、登場人物に入ります（説明は「管理」から直せます）"
+msgstr ""
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 #~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
@@ -37148,6 +37256,10 @@ msgstr "หน้าตาร้านค้า (ตัวอย่าง)"
 #: app/components/image-filter-panel.tsx
 msgid "レンズ"
 msgstr "เลนส์"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "{name} を登録しました。履歴を消しても残ります"
+msgstr ""
 
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-work-picker.tsx
@@ -40614,6 +40726,7 @@ msgstr "ไม่มีอันดับ"
 #: app/routes/($lang)._main.models._index/route.tsx
 #: app/routes/($lang)._main.new.image/components/creating-work-dialog.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "アップロード"
 msgstr "อัปโหลด"
 
@@ -43861,8 +43974,10 @@ msgstr "ขอบคุณที่กรอกข้อมูล"
 msgid "曲のファイルを付けると BPM を調べて、拍に合わせた振り付け・カメラで脚本を作り、仕上げに曲を重ねます（セリフなし）。権利を持っている曲だけ使ってください。"
 msgstr "เมื่อเพิ่มไฟล์เพลง ระบบจะตรวจสอบ BPM แล้วเขียนบทพร้อมท่าเต้นและการขยับกล้องให้ตรงจังหวะ จากนั้นจะรวมเพลงเข้ากับวิดีโอ (ไม่มีบทพูด) โปรดใช้เฉพาะเพลงที่คุณมีสิทธิ์เท่านั้น"
 
+#. placeholder {0}: character.name
 #. placeholder {0}: work.title
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{0} を外す"
 msgstr "ลบ {0}"
 
@@ -45095,6 +45210,7 @@ msgstr "ห้ามมีหลายบัญชีตามข้อกำห
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "やめる"
 msgstr "ยกเลิก"
 
@@ -45861,6 +45977,7 @@ msgstr "พื้นที่เก็บข้อมูลที่ใช้ใ
 #: app/routes/($lang).settings/components/hide-coin-support-setting.tsx
 #: app/routes/($lang).settings/components/premium-coin-generation-setting.tsx
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "保存できませんでした"
 msgstr "บันทึกไม่สำเร็จ"
 
@@ -46215,6 +46332,10 @@ msgstr "ผลงาน R18 จะถูกจัดการอย่างไ�
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "期間中だけ手に入る実績です"
 msgstr "ความสำเร็จที่ได้รับในช่วงเวลาจำกัดเท่านั้น"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けでは画像そのものを使えないので、登録した見た目の説明を指示に足して作ります。プロンプトに名前を書くと、その人物として動きます"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -46668,6 +46789,10 @@ msgstr "ปรับภาพขนาดย่อ"
 #: app/routes/($lang).settings/components/hide-coin-support-setting.tsx
 msgid "推しの表示"
 msgstr "การแสดงผลที่สนับสนุน"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "見た目の説明"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -49080,6 +49205,7 @@ msgid "ライト以上の「写真・線を元にした生成」で使います"
 msgstr "ใช้สำหรับ “การสร้างจากรูปภาพ” ในแพ็กเกจ Lite ขึ้นไป"
 
 #: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "ストーリー"
@@ -53680,6 +53806,10 @@ msgstr "โพสต์ซ้ำโดยไม่ได้รับอนุญ
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}はお断りされました。コインは全額返却されました"
 msgstr "คอมมิชชัน {title} ถูกปฏิเสธ ระบบคืนเหรียญให้คุณเต็มจำนวนแล้ว"
+
+#: app/routes/($lang).video-generation._index/components/video-character-field.tsx
+msgid "履歴から"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "続けるほど、特典が増えます"

@@ -29,6 +29,7 @@ import { cn } from "~/lib/utils"
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { StudioCharacters } from "~/routes/($lang).video-generation._index/components/studio/studio-characters"
 import {
+  type CharacterSources,
   StudioNewForm,
   type StudioNewInput,
   StudioSteps,
@@ -104,8 +105,10 @@ const clearResume = () => {
 }
 
 type Props = {
-  /** 「画像から」「文章から」「ストーリー」の切り替え（上に出す） */
+  /** 「動画」「ストーリー」の切り替え（上に出す） */
   tabs: React.ReactNode
+  /** 登場人物の登録の元にできる履歴の画像と、アップロード（動画の画面から渡す） */
+  characterSources?: CharacterSources
 }
 
 const toAspectRatio = (aspect: string) => aspect.replace(":", " / ")
@@ -639,6 +642,7 @@ export function VideoStudioPanel(props: Props) {
                 : null
             }}
             onSubmit={(input) => void create(input)}
+            characterSources={props.characterSources}
             aside={
               <div
                 id="studio-projects"

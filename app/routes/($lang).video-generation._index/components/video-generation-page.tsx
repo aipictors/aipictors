@@ -27,6 +27,7 @@ import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points
 import { StoryHistoryCard } from "~/routes/($lang).video-generation._index/components/studio/story-history-card"
 import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
 import type { VideoStageImage } from "~/routes/($lang).video-generation._index/components/video-image-stage"
+import { VideoCharacterField } from "~/routes/($lang).video-generation._index/components/video-character-field"
 import { VideoPromptBox } from "~/routes/($lang).video-generation._index/components/video-prompt-box"
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
@@ -65,6 +66,7 @@ import {
   toVideoErrorKind,
   toVideoPostPath,
   toVideoReuse,
+  VIDEO_ASPECT_OPTIONS,
   VIDEO_CAST_MIN_MS,
   VIDEO_HISTORY_LIMIT,
   VIDEO_POLL_MS,
@@ -75,6 +77,12 @@ import {
   type VideoTaste,
   writeStoredVideoHistoryColumns,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
+import {
+  generateVideoWithCharacters,
+  listVideoCharacters,
+  VIDEO_CHARACTER_COINS_PER_SEC,
+  type VideoCharacter,
+} from "~/routes/($lang).video-generation._index/utils/video-characters-api"
 import {
   type StudioProjectSummary,
   type StudioUsage,
@@ -129,6 +137,9 @@ export function VideoGenerationPage() {
   const [prompt, setPrompt] = useState("")
   // テイスト（アニメ・セミリアル・リアル。指定しないこともできる。選んだものは覚える）
   const [taste, setTasteState] = useState<VideoTaste>("none")
+  // 登場人物（登録した人物のプリセット。選んだ人物の id）
+  const [characters, setCharacters] = useState<VideoCharacter[]>([])
+  const [characterIds, setCharacterIds] = useState<string[]>([])
   const [durationSec, setDurationSec] = useState<number>(5)
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
@@ -283,6 +294,13 @@ export function VideoGenerationPage() {
     }
   }, [])
 
+  useEffect(() => {
+    if (!auth.isLoggedIn) return
+    void listVideoCharacters().then((result) => {
+      if (result.ok) setCharacters(result.data)
+    })
+  }, [auth.isLoggedIn])
+
   const setTaste = (next: VideoTaste) => {
     setTasteState(next)
     try {
@@ -291,6 +309,12 @@ export function VideoGenerationPage() {
     } catch {
       // 覚えないだけ
     }
+  }
+
+  const onCharacterIdsChange = (ids: string[]) => {
+    setCharacterIds(ids)
+    // 人物の画像を参照するときは標準画質（720p）まで
+    if (ids.length > 0) setQuality("NORMAL")
   }
 
   const setEngine = (next: VideoEngine) => {
@@ -392,8 +416,28 @@ export function VideoGenerationPage() {
       ? config?.nsfwAvailable === true
       : config?.nsfwT2vAvailable === true
   const isNsfw = contentMode === "nsfw" && nsfwAllowed
+  // 人物の画像を参照して作るとき（成人向けの人物・NSFW では説明の文章を足すだけ）は、無料枠なしで 1 秒 30 コイン
+  const selectedCharacters = characterIds
+    .map((id) => characters.find((character) => character.id === id))
+    .filter((character): character is VideoCharacter => Boolean(character))
+  const hasAdultCharacter = selectedCharacters.some(
+    (character) => character.rating !== "G" && character.rating !== "R15",
+  )
+  const usesCharacterImages =
+    selectedCharacters.length > 0 && !isNsfw && !hasAdultCharacter
   const plan = config
-    ? planVideoPrice(config, quality, durationSec, wantsFree && !isNsfw)
+    ? usesCharacterImages
+      ? {
+          isFree: false,
+          coins: VIDEO_CHARACTER_COINS_PER_SEC * durationSec,
+          notFreeReason: "none" as const,
+        }
+      : planVideoPrice(
+          config,
+          selectedCharacters.length > 0 ? "NORMAL" : quality,
+          durationSec,
+          wantsFree && !isNsfw && selectedCharacters.length === 0,
+        )
     : null
   const premiumBalance = coin.balance?.premiumCoinsBalance ?? null
   const shortage =
@@ -410,6 +454,33 @@ export function VideoGenerationPage() {
   )
   const isDailyLimit =
     config !== null && config.perDay > 0 && config.usedToday >= config.perDay
+
+  // 人物の登録の元にできる履歴の画像（動画の元画像・ストーリーのサムネイル）
+  const videoImageUrls = [
+    ...new Set(
+      tasks
+        .flatMap((task) => [task.startImageUrl, task.thumbUrl])
+        .filter((url): url is string => Boolean(url)),
+    ),
+  ]
+  const storyImageUrls = stories
+    .map((story) => story.thumbUrl)
+    .filter((url): url is string => Boolean(url))
+
+  /** 人物の登録用にファイルを Aipictors に置く（URL を返す） */
+  const uploadCharacterImage = async (file: File) => {
+    const token = tokenData?.viewer?.token
+    if (!token) return null
+    if (file.size > MAX_IMAGE_BYTES) {
+      toast(t`画像は10MB以下にしてください`)
+      return null
+    }
+    try {
+      return await uploadPublicImage(await readFileAsDataUrl(file), token)
+    } catch {
+      return null
+    }
+  }
 
   const examples = [
     t`桜並木を走る女の子`,
@@ -502,42 +573,63 @@ export function VideoGenerationPage() {
         startImageUrl =
           image.remoteUrl ?? (await uploadPublicImage(image.src, token ?? ""))
       }
-      const result = await createTask({
-        variables: {
-          input: {
-            mode,
-            quality,
-            durationSec,
-            aspect,
-            prompt: applyVideoTaste(prompt, taste),
-            startImageUrl,
-            useFreeSlot: isNsfw
-              ? false
-              : plan?.notFreeReason === null
-                ? wantsFree
-                : undefined,
-            // 内容を「全年齢向け」にしたときは、engine の後ろに ":allages" を付ける（api が成人向けに切り替えないようにする）
-            engine: `${isNsfw ? "h3" : config?.h3Available ? engine : "grok"}${
-              contentMode === "allages" && nsfwAllowed ? ":allages" : ""
-            }`,
-            nsfw: isNsfw ? true : undefined,
-          },
-        },
-      })
-      if (result.errors?.length) {
-        showError(
-          result.errors[0]?.extensions?.code,
-          t`動画の生成を始められませんでした`,
-        )
-        return
+      const input = {
+        mode,
+        quality,
+        durationSec,
+        aspect,
+        prompt: applyVideoTaste(prompt, taste),
+        startImageUrl,
+        useFreeSlot: isNsfw
+          ? false
+          : plan?.notFreeReason === null
+            ? wantsFree
+            : undefined,
+        // 内容を「全年齢向け」にしたときは、engine の後ろに ":allages" を付ける（api が成人向けに切り替えないようにする）
+        engine: `${isNsfw ? "h3" : config?.h3Available ? engine : "grok"}${
+          contentMode === "allages" && nsfwAllowed ? ":allages" : ""
+        }`,
+        nsfw: isNsfw ? true : undefined,
+      }
+      let createdNanoid: string | null = null
+      if (characterIds.length > 0) {
+        // 登場人物つきは、GraphQL の入力に項目を足さずに済ませるため、直接 API に依頼する（返りは同じ依頼）
+        const apiAspect =
+          VIDEO_ASPECT_OPTIONS.find((option) => option.value === aspect)
+            ?.label ?? "16:9"
+        const result = await generateVideoWithCharacters({
+          ...input,
+          mode: mode.toLowerCase(),
+          quality: input.quality.toLowerCase(),
+          aspect: apiAspect,
+          characterIds,
+        })
+        if (!result.ok) {
+          showError(
+            result.code,
+            result.message ?? t`動画の生成を始められませんでした`,
+          )
+          return
+        }
+        createdNanoid = result.data.nanoid
+      } else {
+        const result = await createTask({ variables: { input } })
+        if (result.errors?.length) {
+          showError(
+            result.errors[0]?.extensions?.code,
+            t`動画の生成を始められませんでした`,
+          )
+          return
+        }
+        createdNanoid = result.data?.createVideoGenerationTask?.nanoid ?? null
       }
       // 受付が早くても、魔法の演出は最後まで見せる
       if (casting) {
         await sleep(Math.max(0, VIDEO_CAST_MIN_MS - (Date.now() - startedAt)))
       }
-      const created = result.data?.createVideoGenerationTask
-      if (created && mode === "I2V" && image) {
-        setPreviews((current) => ({ ...current, [created.nanoid]: image.src }))
+      if (createdNanoid && mode === "I2V" && image) {
+        const nanoid = createdNanoid
+        setPreviews((current) => ({ ...current, [nanoid]: image.src }))
       }
       toast(t`動画の生成を受け付けました`)
       await Promise.all([refetchTasks(), refetchConfig()])
@@ -902,6 +994,22 @@ export function VideoGenerationPage() {
         )}
       </div>
 
+      <VideoCharacterField
+        characters={characters}
+        onCharactersChange={setCharacters}
+        selectedIds={characterIds}
+        onSelectedIdsChange={onCharacterIdsChange}
+        videoImageUrls={videoImageUrls}
+        storyImageUrls={storyImageUrls}
+        uploadImage={uploadCharacterImage}
+        disabled={isSubmitting}
+        note={
+          usesCharacterImages
+            ? t`人物の画像を参照して、従来モデルで作ります（標準画質・無料枠なし・1秒${VIDEO_CHARACTER_COINS_PER_SEC}コイン）。プロンプトに名前を書くと、その人物として動きます`
+            : t`成人向けでは画像そのものを使えないので、登録した見た目の説明を指示に足して作ります。プロンプトに名前を書くと、その人物として動きます`
+        }
+      />
+
       <VideoSettings
         isImageMode={mode === "I2V"}
         aspect={aspect}
@@ -916,6 +1024,10 @@ export function VideoGenerationPage() {
             toast(t`NSFW の動画は標準画質だけです`)
             return
           }
+          if (next === "PRO" && characterIds.length > 0) {
+            toast(t`登場人物を使うときは標準画質です`)
+            return
+          }
           setQuality(next)
         }}
         maxSecPro={maxSecPro}
@@ -924,7 +1036,7 @@ export function VideoGenerationPage() {
           nsfwAllowed ? { value: contentMode, onChange: setContentMode } : null
         }
         engine={
-          config?.h3Available && !isNsfw
+          config?.h3Available && !isNsfw && characterIds.length === 0
             ? {
                 value: engine,
                 onChange: setEngine,
@@ -1112,6 +1224,11 @@ export function VideoGenerationPage() {
         {storyTab === "create" ? (
           <VideoStudioPanel
             key={storyPanelKey}
+            characterSources={{
+              videoImageUrls,
+              storyImageUrls,
+              uploadImage: uploadCharacterImage,
+            }}
             tabs={
               <VideoModeTabs
                 isStory={true}
