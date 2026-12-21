@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, ScrollTextIcon } from "lucide-react"
 import { useState } from "react"
+import { useContentMode } from "~/hooks/use-content-mode"
 import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
@@ -29,6 +30,8 @@ export type StudioNewInput = {
   musicFile: File | null
   bpm: number
   musicDurationSec: number | null
+  /** NSFW（18 歳以上の作品） */
+  nsfw: boolean
 }
 
 type Props = {
@@ -102,6 +105,10 @@ export function StudioNewForm(props: Props) {
   const [genre, setGenre] = useState<StudioGenre>("illustration")
   const [transition, setTransition] = useState<StudioTransition>("fade")
   const [dance, setDance] = useState(false)
+  const [nsfw, setNsfw] = useState(false)
+  // NSFW のトグルは R18 の表示にしている人にだけ出す
+  const contentMode = useContentMode()
+  const canNsfw = props.usage.nsfwAvailable === true && contentMode === "r18"
   const [musicFile, setMusicFile] = useState<File | null>(null)
   const [bpm, setBpm] = useState(120)
   const [musicSec, setMusicSec] = useState<number | null>(null)
@@ -217,6 +224,36 @@ export function StudioNewForm(props: Props) {
           }}
         />
       </div>
+
+      {canNsfw && (
+        <label
+          className="flex items-center justify-between gap-3 rounded-xl border border-rose-300/60 bg-rose-50/60 p-3 dark:bg-rose-950/30"
+          data-testid="studio-nsfw"
+        >
+          <span className="flex flex-col">
+            <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
+            <span className="text-muted-foreground text-xs">
+              {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります`}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={nsfw}
+            onChange={(event) => {
+              if (
+                event.target.checked &&
+                !window.confirm(t`18歳以上の方だけが使えます。18歳以上ですか？`)
+              ) {
+                return
+              }
+              setNsfw(event.target.checked)
+            }}
+            className="size-5 accent-rose-600"
+            data-testid="studio-nsfw-toggle"
+          />
+        </label>
+      )}
 
       <div
         className="flex flex-col gap-2 rounded-xl border p-3"
@@ -411,6 +448,7 @@ export function StudioNewForm(props: Props) {
             musicFile: dance ? musicFile : null,
             bpm,
             musicDurationSec: musicSec,
+            nsfw: canNsfw && nsfw,
           })
         }
         data-testid="studio-create"

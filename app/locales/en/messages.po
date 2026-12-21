@@ -13138,6 +13138,10 @@ msgstr "Fewest likes"
 msgid "動画にする"
 msgstr "Make video"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "NSFW（18歳以上）"
+msgstr "NSFW (18+)"
+
 #: app/components/market/market-age-gate.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -22692,6 +22696,10 @@ msgstr "Attach supporting evidence if possible"
 #: app/routes/($lang).generation._index/components/submission-view/generation-cancel-button.tsx
 msgid "キャンセルする"
 msgstr "Cancel"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "18歳以上の方だけが使えます。18歳以上ですか？"
+msgstr "Only for people aged 18 or over. Are you 18 or older?"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "足指を反らす"
@@ -43518,6 +43526,10 @@ msgstr "Pencil Line"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "この提案を取り下げますか？"
 msgstr "Withdraw this entry?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります"
+msgstr "Makes an adult video. Adult characters only, made with Studio (standard)"
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。"

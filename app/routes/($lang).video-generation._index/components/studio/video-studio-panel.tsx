@@ -754,6 +754,7 @@ export function VideoStudioPanel(props: Props) {
             : project.settings.quality === "pro"
               ? t`従来モデル・高品質`
               : t`従来モデル・お手軽`}
+          {project.settings.nsfw ? ` ・ NSFW` : ""}
           {project.settings.dance && project.music
             ? ` ・ ${t`ダンス`} ${project.music.bpm}BPM`
             : ""}

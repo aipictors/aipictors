@@ -90,6 +90,8 @@ export const toStudioKeyframeInput = (props: {
   sourceImageUrl?: string | null
   /** 描き直しの強さ（無ければ最後の絵と同じ） */
   denoise?: number
+  /** NSFW の作品: ネガティブの nsfw を外す */
+  nsfw?: boolean
 }) => {
   const settings = studioSettings(props.genre, props.model)
   const isImageToImage = Boolean(props.sourceImageUrl)
@@ -99,7 +101,9 @@ export const toStudioKeyframeInput = (props: {
     vae: settings.vae ?? modelVae(props.model.type),
     prompt: addQualityPrompt(props.imagePrompt, settings.qualityPrompt),
     // 動画は全年齢だけなので、ネガティブに nsfw を入れたおすすめ設定のまま
-    negativePrompt: settings.negativePrompt,
+    negativePrompt: props.nsfw
+      ? settings.negativePrompt.replace(/\bnsfw\b,?\s*/gi, "")
+      : settings.negativePrompt,
     seed: props.seed,
     steps: settings.steps,
     scale: settings.scale,

@@ -266,6 +266,7 @@ export function useStudioKeyframes(props: {
               seed: item.seed,
               sourceImageUrl,
               denoise: item.denoise,
+              nsfw: project.settings.nsfw === true,
             }) as never,
           },
         })

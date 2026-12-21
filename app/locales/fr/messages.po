@@ -13132,6 +13132,10 @@ msgstr "Moins de J'aime"
 msgid "動画にする"
 msgstr "Créer une vidéo"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "NSFW（18歳以上）"
+msgstr ""
+
 #: app/components/market/market-age-gate.tsx
 #: app/components/sensitive/sensitive-age-gate.tsx
 #: app/routes/($lang)._main._index/components/home-header-content-toggle.tsx
@@ -22686,6 +22690,10 @@ msgstr "Veuillez joindre des preuves si possible"
 #: app/routes/($lang).generation._index/components/submission-view/generation-cancel-button.tsx
 msgid "キャンセルする"
 msgstr "Annuler"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "18歳以上の方だけが使えます。18歳以上ですか？"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "足指を反らす"
@@ -43512,6 +43520,10 @@ msgstr "Trait de crayon"
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "この提案を取り下げますか？"
 msgstr "Retirer cette proposition ?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。"

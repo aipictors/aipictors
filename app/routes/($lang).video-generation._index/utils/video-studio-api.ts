@@ -33,6 +33,8 @@ export type StudioSettings = {
   /** 音楽ダンス動画（曲に合わせて振り付けし、結合で曲を重ねる） */
   dance?: boolean
   music?: StudioMusic | null
+  /** NSFW（18 歳以上の作品。Studio（H3）だけ） */
+  nsfw?: boolean
 }
 
 /** ダンス動画の曲（利用者がアップロードしたもの） */
@@ -152,6 +154,8 @@ export type StudioUsage = {
   voices?: StudioVoice[]
   /** Studio（MiniMax H3）を使えるか */
   h3Available?: boolean
+  /** NSFW（18 歳以上の作品）を作れるか */
+  nsfwAvailable?: boolean
   llmPerDay: number
   llmUsedToday?: number
 }
