@@ -3,13 +3,13 @@ import {
   ChevronDownIcon,
   FolderOpenIcon,
   ImageIcon,
-  PlusIcon,
-  XIcon,
   Loader2Icon,
+  PlusIcon,
   RefreshCwIcon,
   SparklesIcon,
   Trash2Icon,
   VideoIcon,
+  XIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -67,6 +67,8 @@ type Props = {
   canRemove: boolean
   imageCoins: number | null
   videoCoins: number
+  /** このシーンの動画を作り直すと作り直しになるシーンの数（シーンをつなげる作品では、このシーン以降の全部。普通は 1） */
+  redoCount?: number
   onSave: (patch: StudioScenePatch) => Promise<void>
   onDraw: (redraw: boolean) => void
   onDrawEnd: (redraw: boolean) => void
@@ -228,6 +230,14 @@ export function StudioSceneCard(props: Props) {
             <Loader2Icon className="size-6 animate-spin" />
             {props.isDrawing ? t`絵を作っています` : t`動画を作っています`}
           </div>
+        )}
+        {scene.cascade && (
+          <span
+            className="absolute right-2 bottom-2 rounded-full bg-amber-500/90 px-2 py-0.5 text-white text-xs"
+            data-testid="studio-scene-cascade"
+          >
+            {t`前のシーンから作り直し`}
+          </span>
         )}
         {videoDone && (
           <span className="absolute top-2 right-2 rounded-full bg-emerald-500/90 px-2 py-0.5 text-white text-xs">
@@ -554,8 +564,12 @@ export function StudioSceneCard(props: Props) {
               onClick={props.onRerender}
             >
               <VideoIcon className="mr-1 size-3.5" />
-              {t`動画を作り直す`}
-              <span className="ml-1 opacity-70">{props.videoCoins}</span>
+              {(props.redoCount ?? 1) > 1
+                ? t`このシーン以降 ${props.redoCount} シーンを作り直す`
+                : t`動画を作り直す`}
+              <span className="ml-1 opacity-70">
+                {props.videoCoins * (props.redoCount ?? 1)}
+              </span>
             </Button>
           )}
           {props.canRemove && (

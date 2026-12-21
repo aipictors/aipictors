@@ -15,6 +15,7 @@ export type StudioTransition = "fade" | "cut"
 export type StudioStatus =
   | "draft"
   | "rendering"
+  | "decoding"
   | "concat_wait"
   | "concatenating"
   | "done"
@@ -35,6 +36,8 @@ export type StudioSettings = {
   music?: StudioMusic | null
   /** NSFW（18 歳以上の作品。Studio（H3）だけ） */
   nsfw?: boolean
+  /** シーンをつなげる（前のシーンの続きから順に作って、つなぎ目のない 1 本にする。Studio（H3）だけ） */
+  seamless?: boolean
 }
 
 /** ダンス動画の曲（利用者がアップロードしたもの） */
@@ -108,6 +111,25 @@ export type StudioScene = {
     stale: boolean
   } | null
   needsVideo: boolean
+  /** シーンをつなげるとき: "continue" = 前の続き / "cut" = 場面転換（つなげないときは ""） */
+  continuity?: "continue" | "cut" | ""
+  /** 前のシーンの作り直しで、続きとして作り直しになる（シーンをつなげるとき） */
+  cascade?: boolean
+}
+
+/** 進み具合。stage = frames（絵）/ videos（動画）/ decoding（1 本につなぐ）/ joining（結合）/ done / idle。脚本は作成の応答を待つ間なので画面が出す */
+export type StudioProgress = {
+  stage: "idle" | "frames" | "videos" | "decoding" | "joining" | "done"
+  /** 作っている最中か（動画・つなぎ） */
+  active: boolean
+  done: number
+  total: number
+  percent: number
+  /** 完成までの目安（秒。0 = 分からない） */
+  etaSec: number
+  mode: "seamless" | "normal"
+  /** シーンをつなげる作品で、いま作っているシーン（0 から。終わったら null） */
+  currentIndex: number | null
 }
 
 export type StudioProject = {
@@ -130,7 +152,15 @@ export type StudioProject = {
     freeScenes?: number
     freeSecLeft?: number
     freeSecPerMonth?: number
+    /** シーンをつなげる作品: 作り直すシーンの番号（0 から。これ以降を作り直す） */
+    seamless?: boolean
+    redrawFrom?: number | null
   }
+  /** これから動画にするときの時間の目安（秒） */
+  estimate?: { renderSec: number }
+  progress?: StudioProgress
+  /** 知らせ（シーンをつなげるのをやめて通常のやり方に切り替えたなど） */
+  notice?: string | null
   resultUrl: string | null
   thumbUrl: string | null
   durationSec: number | null
@@ -169,6 +199,11 @@ export type StudioUsage = {
   /** サブスクの毎月の無料（シーンの秒数）と今月の残り */
   freeSecPerMonth?: number
   freeSecLeftThisMonth?: number
+  /** シーンをつなげるを使えるか・1 秒のコイン */
+  seamlessAvailable?: boolean
+  seamlessCoinsPerSec?: number
+  /** 完成までの目安の表（秒）: etaSec[normal | seamless][1 シーンの秒数][シーン数] */
+  etaSec?: Record<"normal" | "seamless", Record<string, Record<string, number>>>
 }
 
 export type StudioResult<T> =
@@ -224,5 +259,31 @@ export const usesEndFrame = (project: { settings: StudioSettings }) =>
 /** 作っている途中（取り直しを続ける）状態 */
 export const isStudioBusy = (project: StudioProject) =>
   project.status === "rendering" ||
+  project.status === "decoding" ||
   project.status === "concat_wait" ||
   project.status === "concatenating"
+
+/** 完成までの目安（秒）を表から引く。表が無い・ないシーン数は null */
+export const studioEtaSec = (
+  usage: Pick<StudioUsage, "etaSec">,
+  seamless: boolean,
+  sceneSec: number,
+  scenes: number,
+): number | null =>
+  usage.etaSec?.[seamless ? "seamless" : "normal"]?.[String(sceneSec)]?.[
+    String(scenes)
+  ] ?? null
+
+/** 目安の秒を「約◯分」の数に直す（30 秒未満は 1 分） */
+export const etaMinutes = (sec: number) => Math.max(1, Math.round(sec / 60))
+
+/** 1 秒のコイン（シーンをつなげるときは窓が長い分だけ高い） */
+export const studioCoinsPerSec = (
+  usage: Pick<StudioUsage, "coinsPerSec" | "seamlessCoinsPerSec">,
+  options: { isH3: boolean; quality: StudioQuality; seamless: boolean },
+) =>
+  options.isH3
+    ? options.seamless
+      ? (usage.seamlessCoinsPerSec ?? usage.coinsPerSec.normal)
+      : usage.coinsPerSec.normal
+    : (usage.coinsPerSec[options.quality] ?? 0)

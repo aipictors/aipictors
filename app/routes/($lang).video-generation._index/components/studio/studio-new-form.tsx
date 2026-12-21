@@ -9,6 +9,7 @@ import {
   FilmIcon,
   ImageIcon,
   LayersIcon,
+  LinkIcon,
   Loader2Icon,
   NotebookPenIcon,
   RectangleHorizontalIcon,
@@ -19,15 +20,20 @@ import { type ReactNode, useState } from "react"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
+import { StudioProgress } from "~/routes/($lang).video-generation._index/components/studio/studio-progress"
 import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
-import type {
-  StudioAspect,
-  StudioEngine,
-  StudioGenre,
-  StudioQuality,
-  StudioTransition,
-  StudioUsage,
+import {
+  etaMinutes,
+  type StudioAspect,
+  type StudioEngine,
+  type StudioGenre,
+  type StudioQuality,
+  type StudioTransition,
+  type StudioUsage,
+  studioCoinsPerSec,
+  studioEtaSec,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
+import { scriptProgress } from "~/routes/($lang).video-generation._index/utils/video-studio-progress"
 
 export type StudioNewInput = {
   engine: StudioEngine
@@ -46,6 +52,8 @@ export type StudioNewInput = {
   musicDurationSec: number | null
   /** NSFW（18 歳以上の作品） */
   nsfw: boolean
+  /** シーンをつなげる（前のシーンの続きから順に作って、つなぎ目のない 1 本にする。Studio だけ） */
+  seamless: boolean
 }
 
 type Props = {
@@ -122,6 +130,10 @@ export function StudioNewForm(props: Props) {
   const [transition, setTransition] = useState<StudioTransition>("fade")
   const [dance, setDance] = useState(false)
   const [nsfw, setNsfw] = useState(false)
+  const [seamlessOn, setSeamlessOn] = useState(false)
+  // シーンをつなげるは Studio（標準）を選んでいて、使える人だけ
+  const canSeamless = props.usage.seamlessAvailable === true && isH3
+  const seamless = canSeamless && seamlessOn
   // NSFW のトグルは全年齢の表示のときも出す（押すと 18 歳以上かを確かめる）
   const canNsfw = props.usage.nsfwAvailable === true
   const [musicFile, setMusicFile] = useState<File | null>(null)
@@ -171,10 +183,15 @@ export function StudioNewForm(props: Props) {
   const freeSecLeft = props.usage.freeSecLeftThisMonth ?? 0
   const freeScenes = Math.min(scenes, Math.floor(freeSecLeft / sceneSec))
   // Studio（H3）は最初と最後の絵を固定する作り方で、標準の値段
-  const videoCoins =
-    (scenes - freeScenes) *
-    sceneSec *
-    (props.usage.coinsPerSec[isH3 ? "normal" : quality] ?? 0)
+  const coinsPerSec = studioCoinsPerSec(props.usage, {
+    isH3,
+    quality,
+    seamless,
+  })
+  const videoCoins = (scenes - freeScenes) * sceneSec * coinsPerSec
+  // 完成までの目安（秒。サーバーの表から。つなげるときは直列で長い）
+  const etaSec = studioEtaSec(props.usage, seamless, sceneSec, scenes)
+  const etaMin = etaSec === null ? null : etaMinutes(etaSec)
   const imageCoins = props.imageCoinsFor(genre, aspect)
   // 高品質は 1 シーンに最初と最後の 2 枚
   const frames = isH3 || quality === "pro" ? scenes * 2 : scenes
@@ -401,6 +418,42 @@ export function StudioNewForm(props: Props) {
           </div>
         )}
 
+        {/* シーンをつなげる: モデルの選択のすぐ下（詳細設定には隠さない） */}
+        {canSeamless && (
+          <label
+            className="flex items-center justify-between gap-3 rounded-xl border border-violet-300/60 bg-violet-50/60 p-3 dark:bg-violet-950/30"
+            data-testid="studio-seamless"
+          >
+            <span className="flex flex-col gap-0.5">
+              <span className="flex items-center gap-1.5 font-semibold text-sm">
+                <LinkIcon className="size-4 text-violet-600" />
+                {t`シーンをつなげる`}
+              </span>
+              <span className="text-muted-foreground text-xs">
+                {t`つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります`}
+              </span>
+              {seamless && (
+                <span
+                  className="font-semibold text-violet-700 text-xs dark:text-violet-200"
+                  data-testid="studio-seamless-summary"
+                >
+                  {t`動画 1秒 ${coinsPerSec} コイン`}
+                  {etaMin !== null && ` ・ ${t`完成まで目安 約${etaMin}分`}`}
+                </span>
+              )}
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              aria-checked={seamlessOn}
+              checked={seamlessOn}
+              onChange={(event) => setSeamlessOn(event.target.checked)}
+              className="size-5 shrink-0 accent-violet-600"
+              data-testid="studio-seamless-toggle"
+            />
+          </label>
+        )}
+
         {canNsfw && (
           <label
             className="flex items-center justify-between gap-3 rounded-xl border border-rose-300/60 bg-rose-50/60 p-3 dark:bg-rose-950/30"
@@ -621,6 +674,13 @@ export function StudioNewForm(props: Props) {
                     : t`絵: いつもの画像生成と同じコイン`}
                 </li>
                 <li>{t`動画: ${videoCoins} プレミアムコイン（${scenes} シーン × ${sceneSec}秒）`}</li>
+                {etaMin !== null && (
+                  <li>
+                    {seamless
+                      ? t`完成まで目安: 約${etaMin}分（シーンをつなげるぶん長め）`
+                      : t`完成まで目安: 約${etaMin}分`}
+                  </li>
+                )}
                 {freeScenes > 0 && (
                   <li className="font-semibold text-emerald-700 dark:text-emerald-300">
                     {t`サブスクの無料: ${freeScenes} シーン分は無料（今月あと ${freeSecLeft} 秒）`}
@@ -658,6 +718,7 @@ export function StudioNewForm(props: Props) {
               bpm,
               musicDurationSec: musicSec,
               nsfw: canNsfw && nsfw,
+              seamless,
             })
           }
           data-testid="studio-create"
@@ -669,6 +730,20 @@ export function StudioNewForm(props: Props) {
           )}
           {props.isSubmitting ? t`脚本を作っています…` : t`脚本を作成`}
         </Button>
+        {props.isSubmitting && (
+          <StudioProgress
+            compact
+            view={scriptProgress(etaSec ?? 0, seamless)}
+          />
+        )}
+        {etaMin !== null && (
+          <p
+            className="-mt-2 text-center font-semibold text-violet-700 text-xs dark:text-violet-200"
+            data-testid="studio-eta"
+          >
+            {t`完成まで目安 約${etaMin}分`}
+          </p>
+        )}
         <p className="-mt-2 text-center text-muted-foreground text-xs">
           {t`脚本は無料（今日あと ${llmLeft} 回）・動画は ${videoCoins} プレミアムコインの目安`}
           {freeScenes > 0

@@ -33,6 +33,7 @@ import {
   type StudioNewInput,
   StudioSteps,
 } from "~/routes/($lang).video-generation._index/components/studio/studio-new-form"
+import { StudioProgress } from "~/routes/($lang).video-generation._index/components/studio/studio-progress"
 import {
   StudioSceneCard,
   type StudioScenePatch,
@@ -43,6 +44,7 @@ import {
 } from "~/routes/($lang).video-generation._index/hooks/use-studio-keyframes"
 import { toVideoPostPath } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
+  etaMinutes,
   isStudioBusy,
   midIdOf,
   STUDIO_MAX_MIDS,
@@ -60,6 +62,7 @@ import {
   studioKeyframeCoins,
   studioSceneSeed,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-keyframe"
+import { progressFromProject } from "~/routes/($lang).video-generation._index/utils/video-studio-progress"
 
 const POLL_MS = 5000
 
@@ -549,8 +552,18 @@ export function VideoStudioPanel(props: Props) {
   const render = async (sceneIds?: string[]) => {
     if (!project) return
     // サブスクの毎月の無料で作れるシーンの分は引く（作るときも API が先に無料を使う）
+    // シーンをつなげる作品は、選んだシーン以降を全部作り直す（前の続きから作るため）
+    const redoCount = project.settings.seamless
+      ? project.scenes.length -
+        Math.min(
+          ...(sceneIds ?? [])
+            .map((id) => project.scenes.findIndex((scene) => scene.id === id))
+            .filter((index) => index >= 0),
+          project.cost.redrawFrom ?? project.scenes.length,
+        )
+      : (sceneIds?.length ?? 0)
     const coins = sceneIds
-      ? Math.max(0, sceneIds.length - (project.cost.freeScenes ?? 0)) *
+      ? Math.max(0, redoCount - (project.cost.freeScenes ?? 0)) *
         project.cost.perScene
       : project.cost.pending
     if (premiumBalance !== null && premiumBalance < coins) {
@@ -708,16 +721,36 @@ export function VideoStudioPanel(props: Props) {
   const imageNeed =
     imageCoins === null ? 0 : imageCoins * (toDraw + drawingCount)
   // サブスクの毎月の無料で作れるシーンの分は引く
+  // シーンをつなげる作品は、作り直すシーン以降が全部要る
+  const seamlessFrom = project.settings.seamless
+    ? (project.cost.redrawFrom ??
+      project.scenes.findIndex(
+        (scene) =>
+          !(scene.video?.status === "done" && !scene.video.stale) &&
+          !["wait", "generating"].includes(scene.video?.status ?? ""),
+      ))
+    : -1
   const videoNeed =
     project.cost.perScene *
     Math.max(
       0,
-      project.scenes.filter(
-        (scene) =>
-          !(scene.video?.status === "done" && !scene.video.stale) &&
-          !["wait", "generating"].includes(scene.video?.status ?? ""),
-      ).length - (project.cost.freeScenes ?? 0),
+      (project.settings.seamless
+        ? seamlessFrom < 0
+          ? 0
+          : project.scenes.length - seamlessFrom
+        : project.scenes.filter(
+            (scene) =>
+              !(scene.video?.status === "done" && !scene.video.stale) &&
+              !["wait", "generating"].includes(scene.video?.status ?? ""),
+          ).length) - (project.cost.freeScenes ?? 0),
     )
+  const progressView = progressFromProject(project, {
+    isDrawing: drawingCount > 0,
+  })
+  const renderEtaMin =
+    (project.estimate?.renderSec ?? 0) > 0
+      ? etaMinutes(project.estimate?.renderSec ?? 0)
+      : null
   const premiumNeed = videoNeed + Math.max(0, imageNeed - (freeBalance ?? 0))
   const totalShortage =
     premiumBalance === null ? 0 : Math.max(0, premiumNeed - premiumBalance)
@@ -928,6 +961,18 @@ export function VideoStudioPanel(props: Props) {
         </div>
       )}
 
+      {project.notice && (
+        <p
+          className="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-amber-900 text-xs dark:bg-amber-950/40 dark:text-amber-100"
+          data-testid="studio-notice"
+        >
+          {project.notice}
+        </p>
+      )}
+
+      {/* 進み具合（動画・つなぎを作っている間は必ず出す） */}
+      {progressView && <StudioProgress view={progressView} />}
+
       {/* 次にすること */}
       <div className="sticky top-14 z-20 flex flex-wrap items-center gap-2 rounded-2xl border bg-background/95 p-3 shadow-sm backdrop-blur">
         {locked ? (
@@ -969,6 +1014,16 @@ export function VideoStudioPanel(props: Props) {
                 ? t`動画にする（${project.cost.pending} プレミアムコイン）`
                 : t`動画にする（今月の無料）`}
             </Button>
+            {renderEtaMin !== null && (
+              <p
+                className="text-muted-foreground text-xs"
+                data-testid="studio-render-eta"
+              >
+                {project.settings.seamless
+                  ? t`完成まで目安 約${renderEtaMin}分（シーンをつなげるぶん長め）`
+                  : t`完成まで目安 約${renderEtaMin}分`}
+              </p>
+            )}
             {(project.cost.freeScenes ?? 0) > 0 && (
               <p className="font-semibold text-emerald-700 text-xs dark:text-emerald-300">
                 {t`サブスクの無料: ${project.cost.freeScenes} シーン分は無料（今月あと ${project.cost.freeSecLeft ?? 0} 秒）`}
@@ -1041,6 +1096,12 @@ export function VideoStudioPanel(props: Props) {
             canRemove={project.scenes.length > 1}
             imageCoins={imageCoins}
             videoCoins={project.cost.perScene}
+            redoCount={
+              project.settings.seamless
+                ? project.scenes.length -
+                  Math.min(index, project.cost.redrawFrom ?? index)
+                : 1
+            }
             onSave={(patch) => saveScene(scene.id, patch)}
             onDraw={(redraw) => draw(scene, redraw)}
             onDrawEnd={(redraw) => draw(scene, redraw, "end")}
