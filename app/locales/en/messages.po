@@ -8682,7 +8682,7 @@ msgstr "Bookmarks"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "ポーズ・構図から作る"
-msgstr ""
+msgstr "Create from pose/composition"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
@@ -11269,7 +11269,7 @@ msgstr "Disabled"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
 msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
-msgstr ""
+msgstr "Log in to generate up to 10 images for free every day. You can look back at the images you have created later or post them as they are."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
@@ -16332,7 +16332,7 @@ msgstr "Liked works"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "メニューを開く・閉じる"
-msgstr ""
+msgstr "Open/close menu"
 
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
@@ -17601,7 +17601,7 @@ msgstr "Results didn't follow my prompt"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
 msgid "生成した画像がここに並びます"
-msgstr ""
+msgstr "Generated images will appear here"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
@@ -23981,7 +23981,7 @@ msgstr "You have enough to finish"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "画像や文章から動画を作る"
-msgstr ""
+msgstr "Create video from images or text"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
@@ -27128,7 +27128,7 @@ msgstr "{deliveryDays, plural, one {{deliveryDays} day after acceptance} other {
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "AIと会話しながら作る"
-msgstr ""
+msgstr "Create while chatting with AI"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "このイベントに参加する（投稿する）"
@@ -40142,7 +40142,7 @@ msgstr "X"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "プロンプトから画像を生成"
-msgstr ""
+msgstr "Generate images from prompts"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
@@ -50175,7 +50175,7 @@ msgstr "Join daily themes"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "残りのコイン（無料コイン＋プレミアムコイン）"
-msgstr ""
+msgstr "Remaining coins (free coins + premium coins)"
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "今週のピックアップモデルです。投稿するとお題「{eventTag}」に自動で参加し、いいねの数で今週のランキングに入ります（<0>参加作品とランキング</0>）"

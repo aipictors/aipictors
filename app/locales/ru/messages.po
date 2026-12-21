@@ -322,7 +322,7 @@ msgstr "Запрос на смену тарифа принят."
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本を作成"
-msgstr ""
+msgstr "Создать сценарий"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "会話は無料・生成のときだけコイン"
@@ -4099,7 +4099,7 @@ msgstr "Работы из популярных тегов"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "星が降る夜、少女と黒猫が不思議な街を旅する"
-msgstr ""
+msgstr "Звездной ночью девочка и черный кот путешествуют по таинственному городу"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "画像・小説・動画の投稿、年齢区分、予約投稿、編集とシリーズ"
@@ -6230,7 +6230,7 @@ msgstr "Купить монеты и продолжить"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "まずは脚本を作成しましょう"
-msgstr ""
+msgstr "Начните с создания сценария"
 
 #. placeholder {0}: Math.floor(sec / 60)
 #. placeholder {1}: sec % 60
@@ -6931,7 +6931,7 @@ msgstr "Количество публикаций по месяцам"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "横長"
-msgstr ""
+msgstr "Альбомная"
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しの受け取り（受け取り拒否）"
@@ -7300,7 +7300,7 @@ msgstr "Высокое разрешение / Из изображения"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "1シーン{sceneSec}秒"
-msgstr ""
+msgstr "{sceneSec} с. на сцену"
 
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "許容範囲:"
@@ -8675,7 +8675,7 @@ msgstr "Закладки"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "ポーズ・構図から作る"
-msgstr ""
+msgstr "Создать из позы/композиции"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "写真のようなAI画像を作ってみる"
@@ -8746,7 +8746,7 @@ msgstr "Управление приостановлено"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本は無料（今日あと {llmLeft} 回）・動画は {videoCoins} プレミアムコインの目安"
-msgstr ""
+msgstr "Сценарий бесплатно (осталось {llmLeft} сегодня) · видео — около {videoCoins} премиум-монет"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "作品ページが開かれた回数です。一覧にサムネイルが出ただけでは増えません。投稿した本人が自分の作品を開いた分と、検索エンジンなどの巡回は数えません。"
@@ -9863,7 +9863,7 @@ msgstr "Войдите, чтобы продолжить"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "Shorts向け"
-msgstr ""
+msgstr "Для Shorts"
 
 #. placeholder {0}: toDateTimeText(props.imageAnalysisRequestAvailableAt)
 #: app/routes/($lang)._main.posts.$post._index/components/work-image-analysis-request-card.tsx
@@ -11262,7 +11262,7 @@ msgstr "Отключено"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
 msgid "ログインすると毎日10枚まで無料で生成できます。作った画像はあとから見返したり、そのまま投稿したりできます"
-msgstr ""
+msgstr "Войдите в аккаунт, чтобы генерировать до 10 изображений бесплатно каждый день. Вы сможете позже посмотреть созданные изображения или сразу опубликовать их."
 
 #: app/routes/($lang)._main.about._index/route.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
@@ -11981,7 +11981,7 @@ msgstr "Соблюдать только позу"
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "対話生成"
-msgstr ""
+msgstr "Чат"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "何回でも引けます"
@@ -12389,7 +12389,7 @@ msgstr "Весна"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "ストーリーボード"
-msgstr ""
+msgstr "Раскадровка"
 
 #: app/routes/($lang)._main.users.$user.supports/route.tsx
 msgid "フリーコイン 1pt / プレミアムコイン 10pt で換算した累計ランキングです。"
@@ -12526,7 +12526,7 @@ msgstr "Звезда"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "{scenes}シーン予定"
-msgstr ""
+msgstr "Планируется {scenes} сцен(а/ы)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "All time"
@@ -15345,7 +15345,7 @@ msgstr "Модели LoRA"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
-msgstr ""
+msgstr "Длительность видео"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "返金による差し引き"
@@ -16325,7 +16325,7 @@ msgstr "Понравившиеся работы"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "メニューを開く・閉じる"
-msgstr ""
+msgstr "Открыть/закрыть меню"
 
 #. placeholder {0}: loyalty.activeDays
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
@@ -17561,7 +17561,7 @@ msgstr "Посмотреть страницу модели"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "3D構図"
-msgstr ""
+msgstr "3D-поза"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "条件に合うユーザーはいません"
@@ -17594,7 +17594,7 @@ msgstr "Результат не соответствует промпту"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-view.tsx
 msgid "生成した画像がここに並びます"
-msgstr ""
+msgstr "Здесь появятся созданные изображения"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 msgid "この通知を一覧から消しますか？（コメント自体は消えません）"
@@ -17645,7 +17645,7 @@ msgstr "(Без текста комментария)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "ストーリー動画"
-msgstr ""
+msgstr "Сюжетное видео"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "24時間"
@@ -23973,7 +23973,7 @@ msgstr "Хватит, чтобы довести до конца"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "画像や文章から動画を作る"
-msgstr ""
+msgstr "Создать видео из изображений или текста"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "ドラッグを戻す"
@@ -25832,7 +25832,7 @@ msgstr "Анимированные иконки и заголовки — это
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "ロボットの少年がはじめて海を見に行く一日"
-msgstr ""
+msgstr "День, когда мальчик-робот впервые идет посмотреть на море"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
 msgid "アニメ風"
@@ -27120,7 +27120,7 @@ msgstr "{deliveryDays, plural, one {{deliveryDays} день после прин�
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "AIと会話しながら作る"
-msgstr ""
+msgstr "Создавать в общении с ИИ"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "このイベントに参加する（投稿する）"
@@ -29187,7 +29187,7 @@ msgstr "Включает {0} работ(ы) Aipictors. После покупки
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "マイプロジェクト"
-msgstr ""
+msgstr "Мои проекты"
 
 #: app/utils/leave-survey.ts
 msgid "不具合・エラーで使えなかった"
@@ -30237,7 +30237,7 @@ msgstr "Опубликуйте то, что хотите, чтобы вам на
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "3D構図生成"
-msgstr ""
+msgstr "3D-поза"
 
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
 msgid "上限を増やす"
@@ -30656,7 +30656,7 @@ msgstr "Уведомления от администрации"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "夏祭りの夜、迷子の狐の子を神社まで送り届ける"
-msgstr ""
+msgstr "В ночь летнего фестиваля провожаю потерявшегося лисенка до святилища"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込先は日本の銀行口座（円）だけです"
@@ -31249,7 +31249,7 @@ msgstr "Не удалось добавить"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "ここに映像が表示されます"
-msgstr ""
+msgstr "Здесь будет отображаться ваше видео"
 
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
 msgid "当日の0時から投稿できます。今のうちに作っておきましょう！"
@@ -31488,7 +31488,7 @@ msgstr "Кимоно"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "YouTube向け"
-msgstr ""
+msgstr "Для YouTube"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
@@ -35275,7 +35275,7 @@ msgstr "и"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "縦長"
-msgstr ""
+msgstr "Портретная"
 
 #: app/lib/achievements/achievement-share.ts
 msgid "Aipictorsの実績 {unlockedCount}/{totalCount} を達成！実績レベル Lv.{level}🏅\n"
@@ -39189,7 +39189,7 @@ msgstr "Футболка"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "アイデアから脚本・シーン・動画を作成します。"
-msgstr ""
+msgstr "Превратите свою идею в сценарий, сцены и видео."
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価は非公開設定です"
@@ -40134,7 +40134,7 @@ msgstr "Ось X"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "プロンプトから画像を生成"
-msgstr ""
+msgstr "Генерация изображений из промптов"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "まもなく画像を削除"
@@ -40142,7 +40142,7 @@ msgstr "Скоро будет удалено"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 msgid "テキスト生成"
-msgstr ""
+msgstr "Текст"
 
 #: app/routes/($lang)._main.coin-rankings._index/route.tsx
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
@@ -41292,7 +41292,7 @@ msgstr "Публикации"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "おまかせで考える"
-msgstr ""
+msgstr "Предложить вариант"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "1 日 4 回（日本時間 3 時・9 時・15 時・21 時）にまとめて学習します"
@@ -44313,7 +44313,7 @@ msgstr "Приглашения за этот месяц, учтенные для
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "アスペクト比"
-msgstr ""
+msgstr "Соотношение сторон"
 
 #: app/components/rating-illustrations.tsx
 msgid "いまの設定だと、一覧にはこう出ます"
@@ -48534,7 +48534,7 @@ msgstr "Отправляйте любые идеи для темы дня, ко�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "ほかの縦横"
-msgstr ""
+msgstr "Другие форматы"
 
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #: app/routes/($lang).events._index/components/app-event-card.tsx
@@ -50167,7 +50167,7 @@ msgstr "Участвовать в темах дня"
 
 #: app/routes/($lang)._main._index/components/home-header.tsx
 msgid "残りのコイン（無料コイン＋プレミアムコイン）"
-msgstr ""
+msgstr "Оставшиеся монеты (бесплатные + премиум-монеты)"
 
 #: app/components/user-models/user-model-generate-flow.tsx
 msgid "今週のピックアップモデルです。投稿するとお題「{eventTag}」に自動で参加し、いいねの数で今週のランキングに入ります（<0>参加作品とランキング</0>）"
@@ -50206,7 +50206,7 @@ msgstr "Руководство по системе возрастных рейт
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "テーマ・あらすじ"
-msgstr ""
+msgstr "Тема / синопсис"
 
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "広場に並んでいて、誰でも追加して使えます。"
@@ -50497,7 +50497,7 @@ msgstr "Есть ли удержания?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "雨の日に傘を忘れた女の子が、黒猫に連れられて不思議な喫茶店にたどり着く"
-msgstr ""
+msgstr "В дождливый день девочка, забывшая зонт, идет за черным котом в таинственное кафе"
 
 #: app/components/coin-help-content.tsx
 msgid "推された累計と交換"
@@ -51335,7 +51335,7 @@ msgstr "Комментарии к вашим работам"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "雪の朝、ひとりの魔法使い見習いが初めての魔法に挑戦する"
-msgstr ""
+msgstr "Снежным утром юный ученик волшебника пробует сотворить свое первое заклинание"
 
 #: app/routes/($lang).app._index/components/app-about-header.tsx
 msgid "Aipictorsのアプリが登場"
@@ -52086,7 +52086,7 @@ msgstr "Товары с неверным возрастным рейтингом
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "SNS向け"
-msgstr ""
+msgstr "Для соцсетей"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgctxt "Thanks"
@@ -53593,7 +53593,7 @@ msgstr "Войдите, чтобы просмотреть свои предло�
 
 #: app/routes/($lang).generation._index/components/generation-studio-frame.tsx
 msgid "Aipictors Studio"
-msgstr ""
+msgstr "Aipictors Studio"
 
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "広告一覧"
