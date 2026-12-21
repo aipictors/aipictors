@@ -6632,8 +6632,8 @@ msgid "スタンプ広場"
 msgstr "Galleri för klistermärken"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "Gör videon för vuxna. Karaktärerna är endast vuxna och skapas med Studio (Standard). Genom att aktivera detta godkänner du att du är 18 år eller äldre och att alla karaktärer är vuxna (20 år eller äldre)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "Gör videon för vuxna. Karaktärerna är endast vuxna och skapas med Studio (Standard). Genom att aktivera detta godkänner du att du är 18 år eller äldre och att alla karaktärer är vuxna (20 år eller äldre)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -25230,6 +25230,10 @@ msgstr "Den väntande kön finns kvar. När det är åtgärdat trycker du på �
 msgid "ブックマークが少ない順"
 msgstr "Minst antal bokmärken"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "秋"
@@ -28882,6 +28886,10 @@ msgstr "Du kan endast ladda upp modeller som du har rättigheter till (vidaredis
 msgid "プロンプトをコピー"
 msgstr "Kopiera prompt"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "När denna modell väljs på genereringsskärmen läggs den automatiskt till i prompten."
@@ -31266,6 +31274,10 @@ msgstr "{0} premiummynt har lagts till. Ditt saldo och din historik har uppdater
 #: app/components/app/app-not-found-page.tsx
 msgid "人気の場所"
 msgstr "Populära ställen"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"
@@ -34480,8 +34492,8 @@ msgid "口座の登録は完了しています"
 msgstr "Kontoregistreringen är klar"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr "Ställ in för vuxenvideo. Karaktärer måste vara vuxna och standardkvalitet används (kan inte använda gratisutrymme). Genom att aktivera detta bekräftar du att du är 18+ och att alla karaktärer är vuxna (20+)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+#~ msgstr "Ställ in för vuxenvideo. Karaktärer måste vara vuxna och standardkvalitet används (kan inte använda gratisutrymme). Genom att aktivera detta bekräftar du att du är 18+ och att alla karaktärer är vuxna (20+)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -50357,8 +50369,8 @@ msgid "解決した"
 msgstr "Löst"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr "Skapar vanligtvis för alla åldrar, och bilder eller texter som bedöms som R18 sätts automatiskt till vuxet innehåll (NSFW). För vuxet innehåll behandlas det som att du har godkänt att du är 18+ och att alla karaktärer är vuxna (20+)."
+#~ msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+#~ msgstr "Skapar vanligtvis för alla åldrar, och bilder eller texter som bedöms som R18 sätts automatiskt till vuxet innehåll (NSFW). För vuxet innehåll behandlas det som att du har godkänt att du är 18+ och att alla karaktärer är vuxna (20+)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

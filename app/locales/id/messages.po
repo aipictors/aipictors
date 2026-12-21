@@ -6632,8 +6632,8 @@ msgid "スタンプ広場"
 msgstr "Galeri stiker"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "Jadikan video ini untuk dewasa. Karakter hanya orang dewasa dan dibuat menggunakan Studio (Standar). Dengan mengaktifkannya, Anda setuju bahwa Anda berusia 18 tahun ke atas dan semua karakter adalah orang dewasa (20 tahun ke atas)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "Jadikan video ini untuk dewasa. Karakter hanya orang dewasa dan dibuat menggunakan Studio (Standar). Dengan mengaktifkannya, Anda setuju bahwa Anda berusia 18 tahun ke atas dan semua karakter adalah orang dewasa (20 tahun ke atas)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -25230,6 +25230,10 @@ msgstr "Antrean yang tertunda tetap disimpan. Setelah diperbaiki, tekan “Lanju
 msgid "ブックマークが少ない順"
 msgstr "Markah paling sedikit"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "秋"
@@ -28882,6 +28886,10 @@ msgstr "Anda hanya dapat mengunggah model yang haknya Anda miliki (pendistribusi
 msgid "プロンプトをコピー"
 msgstr "Salin prompt"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "Saat model ini dipilih pada layar pembuatan, model akan otomatis ditambahkan ke prompt."
@@ -31266,6 +31274,10 @@ msgstr "{0} koin premium ditambahkan. Saldo dan riwayat telah diperbarui."
 #: app/components/app/app-not-found-page.tsx
 msgid "人気の場所"
 msgstr "Tempat populer"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"
@@ -34480,8 +34492,8 @@ msgid "口座の登録は完了しています"
 msgstr "Pendaftaran rekening telah selesai"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr "Jadikan video untuk dewasa. Karakter haruslah orang dewasa dan akan dibuat menggunakan kualitas standar Studio (tidak dapat menggunakan kuota gratis). Dengan mengaktifkannya, Anda setuju bahwa Anda berusia 18+ dan semua karakter adalah orang dewasa (20+)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+#~ msgstr "Jadikan video untuk dewasa. Karakter haruslah orang dewasa dan akan dibuat menggunakan kualitas standar Studio (tidak dapat menggunakan kuota gratis). Dengan mengaktifkannya, Anda setuju bahwa Anda berusia 18+ dan semua karakter adalah orang dewasa (20+)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -50357,8 +50369,8 @@ msgid "解決した"
 msgstr "Terselesaikan"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr "Biasanya membuat untuk semua umur, dan gambar atau teks yang dinilai sebagai R18 akan secara otomatis diatur ke dewasa (NSFW). Mode dewasa memperlakukan konten seolah-olah Anda telah setuju bahwa Anda berusia 18+ dan semua karakter adalah orang dewasa (20+)."
+#~ msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+#~ msgstr "Biasanya membuat untuk semua umur, dan gambar atau teks yang dinilai sebagai R18 akan secara otomatis diatur ke dewasa (NSFW). Mode dewasa memperlakukan konten seolah-olah Anda telah setuju bahwa Anda berusia 18+ dan semua karakter adalah orang dewasa (20+)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

@@ -6632,8 +6632,8 @@ msgid "スタンプ広場"
 msgstr "스티커 갤러리"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이어야 하며, ‘Studio(표준)’로 생성합니다. 이 기능을 켜면 만 18세 이상이며, 등장인물이 모두 성인(만 20세 이상)임을 동의한 것으로 간주합니다."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이어야 하며, ‘Studio(표준)’로 생성합니다. 이 기능을 켜면 만 18세 이상이며, 등장인물이 모두 성인(만 20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -25228,6 +25228,10 @@ msgstr "만들던 대기열은 그대로 남아 있습니다. 해결한 뒤 「�
 msgid "ブックマークが少ない順"
 msgstr "북마크 적은 순"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "秋"
@@ -28880,6 +28884,10 @@ msgstr "본인이 권리를 가지고 있는(재배포가 허용된) 모델만 �
 msgid "プロンプトをコピー"
 msgstr "프롬프트 복사"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "생성 화면에서 이 모델을 선택하면 프롬프트에 자동으로 추가돼요"
@@ -31264,6 +31272,10 @@ msgstr "프리미엄 코인 {0}개를 반영했어요. 잔액과 내역을 새�
 #: app/components/app/app-not-found-page.tsx
 msgid "人気の場所"
 msgstr "인기 있는 곳"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"
@@ -34478,8 +34490,8 @@ msgid "口座の登録は完了しています"
 msgstr "계좌 등록이 완료되었어요"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr "성인용 동영상으로 설정합니다. 등장인물은 성인만 가능하며 Studio의 표준 화질로 제작됩니다(무료 슬롯은 사용할 수 없습니다). 켬으로 설정 시, 18세 이상이며 등장인물이 모두 성인(20세 이상)임을 동의한 것으로 간주합니다."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+#~ msgstr "성인용 동영상으로 설정합니다. 등장인물은 성인만 가능하며 Studio의 표준 화질로 제작됩니다(무료 슬롯은 사용할 수 없습니다). 켬으로 설정 시, 18세 이상이며 등장인물이 모두 성인(20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -50355,8 +50367,8 @@ msgid "解決した"
 msgstr "해결됨"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr "평소에는 전체 이용가로 제작하며, R18 등으로 판단된 이미지나 문구는 자동으로 성인용(NSFW)으로 설정됩니다. 성인용은 18세 이상이며 등장인물이 모두 성인(20세 이상)임을 동의한 것으로 간주합니다."
+#~ msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+#~ msgstr "평소에는 전체 이용가로 제작하며, R18 등으로 판단된 이미지나 문구는 자동으로 성인용(NSFW)으로 설정됩니다. 성인용은 18세 이상이며 등장인물이 모두 성인(20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

@@ -6632,8 +6632,8 @@ msgid "スタンプ広場"
 msgstr "Galerie de stickers"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "Faire de cette vidéo un contenu pour adultes. Les personnages sont uniquement des adultes et créés avec Studio (Standard). En activant cette option, vous acceptez d'avoir au moins 18 ans et que tous les personnages soient des adultes (20 ans ou plus)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "Faire de cette vidéo un contenu pour adultes. Les personnages sont uniquement des adultes et créés avec Studio (Standard). En activant cette option, vous acceptez d'avoir au moins 18 ans et que tous les personnages soient des adultes (20 ans ou plus)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -25230,6 +25230,10 @@ msgstr "La file d'attente est conservée. Une fois corrigé, appuyez sur « Repr
 msgid "ブックマークが少ない順"
 msgstr "Moins de favoris"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "秋"
@@ -28882,6 +28886,10 @@ msgstr "Vous ne pouvez téléverser que des modèles dont vous possédez les dro
 msgid "プロンプトをコピー"
 msgstr "Copier le prompt"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "Lorsque ce modèle est sélectionné sur l'écran de génération, il est automatiquement ajouté au prompt."
@@ -31266,6 +31274,10 @@ msgstr "{0} pièces premium ont été ajoutées. Votre solde et votre historique
 #: app/components/app/app-not-found-page.tsx
 msgid "人気の場所"
 msgstr "Pages populaires"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"
@@ -34480,8 +34492,8 @@ msgid "口座の登録は完了しています"
 msgstr "Votre compte bancaire est prêt"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr "Définir comme vidéo pour adultes. Les personnages doivent être adultes et la qualité standard de Studio est utilisée (le quota gratuit ne peut pas être utilisé). En activant cette option, vous acceptez d'avoir plus de 18 ans et que tous les personnages soient des adultes (plus de 20 ans)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+#~ msgstr "Définir comme vidéo pour adultes. Les personnages doivent être adultes et la qualité standard de Studio est utilisée (le quota gratuit ne peut pas être utilisé). En activant cette option, vous acceptez d'avoir plus de 18 ans et que tous les personnages soient des adultes (plus de 20 ans)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -50357,8 +50369,8 @@ msgid "解決した"
 msgstr "Résolu"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr "Crée généralement du contenu tout public, et les images ou textes jugés R18 sont automatiquement définis comme pour adultes (NSFW). Le mode pour adultes suppose que vous acceptez d'avoir plus de 18 ans et que tous les personnages sont des adultes (plus de 20 ans)."
+#~ msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+#~ msgstr "Crée généralement du contenu tout public, et les images ou textes jugés R18 sont automatiquement définis comme pour adultes (NSFW). Le mode pour adultes suppose que vous acceptez d'avoir plus de 18 ans et que tous les personnages sont des adultes (plus de 20 ans)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

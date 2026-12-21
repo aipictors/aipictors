@@ -6632,8 +6632,8 @@ msgid "スタンプ広場"
 msgstr "Galeria de figurinhas"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "Definir como vídeo para adultos. Os personagens são apenas adultos e criados usando Studio (Standard). Ao ativar, você concorda que tem 18 anos ou mais e que todos os personagens são adultos (20 anos ou mais)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "Definir como vídeo para adultos. Os personagens são apenas adultos e criados usando Studio (Standard). Ao ativar, você concorda que tem 18 anos ou mais e que todos os personagens são adultos (20 anos ou mais)."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -25229,6 +25229,10 @@ msgstr "A fila pendente é mantida. Depois de corrigir, toque em “Retomar” p
 msgid "ブックマークが少ない順"
 msgstr "Menos favoritos"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "秋"
@@ -28881,6 +28885,10 @@ msgstr "Você só pode enviar modelos dos quais possui os direitos (redistribui�
 msgid "プロンプトをコピー"
 msgstr "Copiar prompt"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "生成画面でこのモデルを選ぶと、プロンプトに自動で追加されます"
 msgstr "Quando este modelo for selecionado na tela de geração, ele será adicionado automaticamente ao prompt."
@@ -31265,6 +31273,10 @@ msgstr "{0} moedas premium foram adicionadas. Seu saldo e histórico foram atual
 #: app/components/app/app-not-found-page.tsx
 msgid "人気の場所"
 msgstr "Lugares populares"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "もう一度生成"
@@ -34479,8 +34491,8 @@ msgid "口座の登録は完了しています"
 msgstr "Sua conta bancária está registrada"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
-msgstr "Definir como vídeo para adultos. Os personagens devem ser adultos e será utilizada a qualidade padrão do Studio (não é possível usar a cota gratuita). Ao ativar, você concorda que tem mais de 18 anos e que todos os personagens são adultos (20 anos ou mais)."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+#~ msgstr "Definir como vídeo para adultos. Os personagens devem ser adultos e será utilizada a qualidade padrão do Studio (não é possível usar a cota gratuita). Ao ativar, você concorda que tem mais de 18 anos e que todos os personagens são adultos (20 anos ou mais)."
 
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
@@ -50356,8 +50368,8 @@ msgid "解決した"
 msgstr "Resolvido"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
-msgstr "Geralmente cria conteúdo para todas as idades, e imagens ou textos julgados como R18 são definidos automaticamente como conteúdo adulto (NSFW). O conteúdo adulto pressupõe que você tem 18 anos ou mais e que todos os personagens são adultos (20 anos ou mais)."
+#~ msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+#~ msgstr "Geralmente cria conteúdo para todas as idades, e imagens ou textos julgados como R18 são definidos automaticamente como conteúdo adulto (NSFW). O conteúdo adulto pressupõe que você tem 18 anos ou mais e que todos os personagens são adultos (20 anos ou mais)."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

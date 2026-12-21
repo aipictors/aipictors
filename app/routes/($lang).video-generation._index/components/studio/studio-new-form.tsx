@@ -486,7 +486,7 @@ export function StudioNewForm(props: Props) {
             <span className="flex flex-col">
               <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
               <span className="text-muted-foreground text-xs">
-                {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。`}
+                {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。`}
               </span>
             </span>
             <input
