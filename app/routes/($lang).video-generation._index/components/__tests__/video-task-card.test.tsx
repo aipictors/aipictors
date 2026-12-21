@@ -139,3 +139,11 @@ test("水着など Studio の全年齢向けなら作れる画像には、「全
   expect(r18.queryByTestId("video-retry-allages-button")).toBeNull()
   expect(r18.queryByTestId("video-retry-nsfw-button")).not.toBeNull()
 })
+
+test("ぼかすときは、真ん中に目に斜線のアイコンを出し、再生の目印を出さない", () => {
+  const blurred = renderCard({ isBlurred: true })
+  expect(blurred.getByTestId("video-blur-overlay")).not.toBeNull()
+  cleanup()
+  const plain = renderCard({})
+  expect(plain.queryByTestId("video-blur-overlay")).toBeNull()
+})

@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
 import { cn } from "~/lib/utils"
+import { VideoBlurOverlay } from "~/routes/($lang).video-generation._index/components/video-blur-overlay"
 import {
   MagicBurst,
   MagicSparkles,
@@ -68,6 +69,8 @@ export type VideoTaskActions = {
 }
 
 type Props = VideoTaskActions & {
+  /** 成人向けのサムネイルをぼかす（ぼかしている間はマウスを乗せても再生しない） */
+  isBlurred?: boolean
   /** R18 の画像で止まった動画を、確認のうえ NSFW モードで作り直す（NSFW を使えるときだけ渡す） */
   onRetryNsfw?: (task: VideoTaskView) => void
   /** 水着など、Studio の全年齢向けなら作れる画像で止まった動画を、全年齢向け（Studio）で作り直す（Studio を使えるときだけ渡す） */
@@ -101,7 +104,8 @@ export function VideoTaskCard(props: Props) {
   const [isPlaying, setIsPlaying] = useState(false)
   const [showBurst, setShowBurst] = useState(props.justCompleted === true)
   const shouldPlay =
-    isHovered || props.isAutoPlaying === true || props.justCompleted === true
+    !props.isBlurred &&
+    (isHovered || props.isAutoPlaying === true || props.justCompleted === true)
 
   useEffect(() => {
     if (!props.justCompleted) return
@@ -216,10 +220,12 @@ export function VideoTaskCard(props: Props) {
         )}
       </button>
 
+      {props.isBlurred && <VideoBlurOverlay />}
+
       {showBurst && <MagicBurst />}
 
       {/* 再生できる目印（動いているあいだと、マウスを乗せたあいだは消す） */}
-      {isDone && (
+      {isDone && !props.isBlurred && (
         <span
           className={cn(
             "pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity",

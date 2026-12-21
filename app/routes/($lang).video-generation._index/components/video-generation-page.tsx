@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import {
+  EyeOffIcon,
   HourglassIcon,
   Loader2Icon,
   ShieldCheckIcon,
@@ -79,6 +80,7 @@ import {
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
   generateVideoWithCharacters,
+  listNsfwVideoIds,
   listVideoCharacters,
   VIDEO_CHARACTER_COINS_PER_SEC,
   type VideoCharacter,
@@ -93,6 +95,8 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
 const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
 const ENGINE_STORAGE_KEY = "aipictors.videoGeneration.engine"
 const TASTE_STORAGE_KEY = "aipictors.videoGeneration.taste"
+// 履歴の成人向けのサムネイルをぼかすか（既定はぼかす。"off" で外す）
+const BLUR_STORAGE_KEY = "aipictors.videoGeneration.historyBlur"
 // 内容（自動・全年齢向け・NSFW）を覚える。古い NSFW のスイッチ（"1"）は NSFW として引き継ぐ
 const CONTENT_STORAGE_KEY = "aipictors.videoGeneration.contentMode"
 const NSFW_STORAGE_KEY = "aipictors.videoGeneration.nsfw"
@@ -140,6 +144,9 @@ export function VideoGenerationPage() {
   // 登場人物（登録した人物のプリセット。選んだ人物の id）
   const [characters, setCharacters] = useState<VideoCharacter[]>([])
   const [characterIds, setCharacterIds] = useState<string[]>([])
+  // 履歴のぼかし（成人向けの動画・ストーリーのサムネイル）
+  const [isHistoryBlurred, setIsHistoryBlurredState] = useState(true)
+  const [nsfwIds, setNsfwIds] = useState<Set<string>>(new Set())
   const [durationSec, setDurationSec] = useState<number>(5)
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
@@ -300,6 +307,34 @@ export function VideoGenerationPage() {
       if (result.ok) setCharacters(result.data)
     })
   }, [auth.isLoggedIn])
+
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(BLUR_STORAGE_KEY) === "off")
+        setIsHistoryBlurredState(false)
+    } catch {
+      // ぼかしたまま
+    }
+  }, [])
+
+  const setIsHistoryBlurred = (next: boolean) => {
+    setIsHistoryBlurredState(next)
+    try {
+      if (next) window.localStorage.removeItem(BLUR_STORAGE_KEY)
+      else window.localStorage.setItem(BLUR_STORAGE_KEY, "off")
+    } catch {
+      // 覚えないだけ
+    }
+  }
+
+  // 成人向けの動画の nanoid（履歴が変わったら取り直す。依頼のあとで NSFW に切り替わるものもある）
+  const nsfwKey = tasks.map((task) => `${task.nanoid}:${task.status}`).join(",")
+  useEffect(() => {
+    if (!auth.isLoggedIn || nsfwKey === "") return
+    void listNsfwVideoIds().then((result) => {
+      if (result.ok) setNsfwIds(new Set(result.data))
+    })
+  }, [auth.isLoggedIn, nsfwKey])
 
   const setTaste = (next: VideoTaste) => {
     setTasteState(next)
@@ -1113,6 +1148,38 @@ export function VideoGenerationPage() {
             ))}
           </div>
         )}
+        {historyItems.length > 0 && (
+          <div
+            className="flex items-center gap-0.5 rounded-full bg-muted p-0.5"
+            role="group"
+            aria-label={t`成人向けのサムネイルのぼかし`}
+            title={t`成人向け（NSFW）の動画のサムネイルをぼかします`}
+            data-testid="video-history-blur"
+          >
+            <EyeOffIcon className="ml-1.5 size-3.5 text-muted-foreground" />
+            {(
+              [
+                { value: true, label: t`ぼかし` },
+                { value: false, label: t`オフ` },
+              ] as const
+            ).map((option) => (
+              <button
+                key={String(option.value)}
+                type="button"
+                aria-pressed={isHistoryBlurred === option.value}
+                onClick={() => setIsHistoryBlurred(option.value)}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-xs transition-colors",
+                  isHistoryBlurred === option.value
+                    ? "bg-background font-semibold shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        )}
         {tasks.length > 0 && (
           <GenerationThumbnailColumnsButtons
             thumbnailSize={columnsToThumbnailSize(historyColumns)}
@@ -1140,6 +1207,9 @@ export function VideoGenerationPage() {
               <StoryHistoryCard
                 key={item.key}
                 project={item.story}
+                isBlurred={
+                  isHistoryBlurred && item.story.settings?.nsfw === true
+                }
                 timeLabel={formatVideoTaskTime(
                   item.story.createdAt,
                   nowMs,
@@ -1151,6 +1221,7 @@ export function VideoGenerationPage() {
               <VideoTaskCard
                 key={item.task.nanoid}
                 task={item.task}
+                isBlurred={isHistoryBlurred && nsfwIds.has(item.task.nanoid)}
                 previewSrc={previews[item.task.nanoid]}
                 justCompleted={justCompleted[item.task.nanoid] === true}
                 isAutoPlaying={isTouch && autoPlayNanoid === item.task.nanoid}

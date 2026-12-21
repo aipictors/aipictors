@@ -2,6 +2,7 @@
  * 動画生成の登場人物のプリセットの API。ログインを確かめてから aipictors-api の /internal/video-characters を呼ぶ
  * （画像のコピー・判定・説明・本人の登録かどうかの確認は API 側）
  * - GET  list                          → 登録した人物の一覧
+ * - GET  nsfw-ids                      → 本人の成人向けの動画の nanoid（履歴のぼかし用）
  * - POST create { name, imageUrl }     → 登録（画像は R2 にコピーされる）
  * - POST update { id, name?, description? } / POST delete { id }
  * - POST generate { mode, quality, durationSec, aspect, prompt, startImageUrl?, engine?, nsfw?, characterIds }
@@ -65,8 +66,17 @@ const ID_OK = /^[\w-]{6,40}$/
 export async function loader({ request, context, params }: LoaderFunctionArgs) {
   const viewer = await findViewer(request, context)
   if (!viewer) return unauthorized()
-  if (params.op !== "list") return notFound()
   try {
+    // 本人の成人向けの動画の nanoid（動画生成の履歴でサムネイルをぼかす用）
+    if (params.op === "nsfw-ids") {
+      return forward(
+        await fetch(
+          `${getApiBaseUrl(context)}/internal/video-generation/nsfw-ids?userId=${encodeURIComponent(viewer.userId)}`,
+          { headers: getInternalHeaders(context) },
+        ),
+      )
+    }
+    if (params.op !== "list") return notFound()
     return forward(
       await fetch(
         `${getApiBaseUrl(context)}/internal/video-characters?userId=${encodeURIComponent(viewer.userId)}`,

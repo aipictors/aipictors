@@ -81,3 +81,6 @@ export const toCharacterLine = (character: VideoCharacter) =>
   character.description
     ? `${character.name} ${character.description}`
     : character.name
+
+/** 本人の成人向けの動画の nanoid（履歴のサムネイルをぼかす用） */
+export const listNsfwVideoIds = () => request<string[]>("nsfw-ids")

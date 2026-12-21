@@ -1,10 +1,13 @@
 import { useLingui } from "@lingui/react/macro"
 import { ClapperboardIcon, FilmIcon, Loader2Icon } from "lucide-react"
 import { cn } from "~/lib/utils"
+import { VideoBlurOverlay } from "~/routes/($lang).video-generation._index/components/video-blur-overlay"
 import type { StudioProjectSummary } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 
 type Props = {
   project: StudioProjectSummary
+  /** 成人向け（NSFW）のストーリーのサムネイルをぼかす */
+  isBlurred?: boolean
   timeLabel: string
   onOpen: (nanoid: string) => void
 }
@@ -55,6 +58,7 @@ export function StoryHistoryCard(props: Props) {
             <FilmIcon className="size-8 opacity-50" />
           </div>
         )}
+        {props.isBlurred && <VideoBlurOverlay />}
         <span className="absolute top-1.5 left-1.5 flex items-center gap-1 rounded-full bg-violet-600/90 px-2 py-0.5 font-semibold text-[10px] text-white">
           <ClapperboardIcon className="size-3" />
           {t`ストーリー`}

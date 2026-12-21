@@ -5721,6 +5721,10 @@ msgstr "รายละเอียด"
 msgid "メッセージの送信が取り消されました"
 msgstr "ยกเลิกการส่งข้อความแล้ว"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けのサムネイルのぼかし"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
 msgstr "ใช้งานพื้นฐานได้ฟรี การสร้างรูปภาพฟรีสูงสุด 10 รูปต่อวัน หากสมัครแพ็กเกจพรีเมียม \"Aipictors+\" (Lite 480 เยน/เดือน, Standard 1,980 เยน/เดือน, Premium 3,980 เยน/เดือน) จะสามารถสร้างได้ครั้งละ 4 รูป และสูงสุด 200 รูปต่อวัน"
@@ -12991,6 +12995,7 @@ msgstr "ความสูงคิ้วขวา"
 
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/utils/image-filter-utils.ts
 msgid "ぼかし"
 msgstr "เบลอ"
@@ -13805,6 +13810,10 @@ msgstr "ตรวจสอบแล้วภายใน 24 ชั่วโม�
 #: app/components/home-international-hero.tsx
 msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
 msgstr "ไม่จำเป็นต้องใช้บัตรเครดิต แพ็กเกจเริ่มต้นที่ {fromPrice} ต่อเดือน และลดราคาครึ่งหนึ่งในเดือนแรก"
+
+#: app/routes/($lang).video-generation._index/components/video-blur-overlay.tsx
+msgid "ぼかし中"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
 msgid "・1月4日まで"
@@ -17937,6 +17946,7 @@ msgstr "เมชา"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-option-explanation.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "オフ"
 msgstr "ปิด"
 
@@ -50287,6 +50297,10 @@ msgstr "การตั้งค่าคะแนน AI"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を作る →"
 msgstr "สร้างอีเวนต์ →"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向け（NSFW）の動画のサムネイルをぼかします"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

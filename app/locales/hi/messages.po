@@ -5721,6 +5721,10 @@ msgstr "डिटेल्स"
 msgid "メッセージの送信が取り消されました"
 msgstr "यह मैसेज अनसेंड कर दिया गया"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けのサムネイルのぼかし"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
 msgstr "यह बुनियादी रूप से फ़्री है। इमेज जनरेशन प्रतिदिन 10 इमेज तक फ़्री है। पेड प्लान \"Aipictors+\" (लाइट ₹480/माह, स्टैंडर्ड ₹1,980/माह, प्रीमियम ₹3,980/माह) के साथ, आप प्रति बार 4 इमेज और प्रतिदिन अधिकतम 200 इमेज जनरेट कर सकते हैं।"
@@ -12990,6 +12994,7 @@ msgstr "दाहिनी भौंह की ऊंचाई"
 
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/utils/image-filter-utils.ts
 msgid "ぼかし"
 msgstr "धुंधला"
@@ -13804,6 +13809,10 @@ msgstr "24 घंटे के अंदर समीक्षा"
 #: app/components/home-international-hero.tsx
 msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
 msgstr "क्रेडिट कार्ड की आवश्यकता नहीं है। प्लान {fromPrice} प्रति माह से शुरू होते हैं, और पहले महीने के लिए आधी कीमत है।"
+
+#: app/routes/($lang).video-generation._index/components/video-blur-overlay.tsx
+msgid "ぼかし中"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
 msgid "・1月4日まで"
@@ -17936,6 +17945,7 @@ msgstr "मेका"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-option-explanation.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "オフ"
 msgstr "बंद"
 
@@ -50284,6 +50294,10 @@ msgstr "AI रेटिंग सेटिंग्स"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を作る →"
 msgstr "इवेंट बनाएँ →"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向け（NSFW）の動画のサムネイルをぼかします"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

@@ -5721,6 +5721,10 @@ msgstr "詳細公告"
 msgid "メッセージの送信が取り消されました"
 msgstr "此訊息已收回"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けのサムネイルのぼかし"
+msgstr ""
+
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "基本無料で使えます。画像生成は毎日10枚まで無料です。有料プラン「Aipictors+」（ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円）にすると、1回4枚・1日最大200枚まで生成できます。"
 msgstr "基本功能免費使用。圖片生成每日免費 10 張。升級為付費方案「Aipictors+」（Lite 每月 480 日圓、Standard 每月 1,980 日圓、Premium 每月 3,980 日圓）後，每次可生成 4 張，每日最多可生成 200 張。"
@@ -12990,6 +12994,7 @@ msgstr "右眉高度"
 
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/utils/image-filter-utils.ts
 msgid "ぼかし"
 msgstr "模糊"
@@ -13804,6 +13809,10 @@ msgstr "24 小時內確認"
 #: app/components/home-international-hero.tsx
 msgid "クレジットカードは不要です。プランは月 {fromPrice} から、最初の月は半額です。"
 msgstr "無需信用卡。方案每月 {fromPrice} 起，首月半價。"
+
+#: app/routes/($lang).video-generation._index/components/video-blur-overlay.tsx
+msgid "ぼかし中"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-coin-sale-banner.tsx
 msgid "・1月4日まで"
@@ -17936,6 +17945,7 @@ msgstr "機甲"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-option-explanation.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "オフ"
 msgstr "關"
 
@@ -50285,6 +50295,10 @@ msgstr "AI 評分設定"
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画を作る →"
 msgstr "舉辦企劃 →"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向け（NSFW）の動画のサムネイルをぼかします"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
