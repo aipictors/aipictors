@@ -35228,6 +35228,10 @@ msgstr "समाप्त"
 msgid "広角補正"
 msgstr "वाइड एंगल करेक्शन"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "全年齢向け（Studio）で作り直す"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "AI कंपोज़िशन तैयार है। आप लोगों और फ़र्नीचर को स्वतंत्र रूप से हिला सकते हैं"
@@ -54618,6 +54622,10 @@ msgstr "पहले फ़्री कॉइन, कम पड़ने पर
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "नियत तिथि बीतने तक आप कैंसिल नहीं कर सकते"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "全年齢向けで作り直す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

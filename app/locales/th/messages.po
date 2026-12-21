@@ -35231,6 +35231,10 @@ msgstr "สิ้นสุดเมื่อ"
 msgid "広角補正"
 msgstr "แก้ภาพมุมกว้าง"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "全年齢向け（Studio）で作り直す"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "สร้างองค์ประกอบภาพด้วย AI เรียบร้อยแล้ว คุณสามารถเลื่อนย้ายตัวละครและเฟอร์นิเจอร์ได้อย่างอิสระ"
@@ -54621,6 +54625,10 @@ msgstr "เหรียญฟรี → หากไม่พอจึงใช�
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "ไม่สามารถยกเลิกได้จนกว่าจะเลยกำหนดส่งงาน"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "全年齢向けで作り直す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

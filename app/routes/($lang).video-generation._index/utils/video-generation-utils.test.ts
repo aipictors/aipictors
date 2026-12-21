@@ -6,6 +6,7 @@ import {
   formatVideoTaskTime,
   hasActiveVideoTask,
   isAipictorsImageUrl,
+  isAllAgesRetryTask,
   isNsfwRetryTask,
   isSafeVideoUrl,
   isVideoDurationAllowed,
@@ -243,5 +244,17 @@ describe("isNsfwRetryTask", () => {
       }),
     ).toBe(false)
     expect(isNsfwRetryTask({ status: "ERROR", error: null })).toBe(false)
+  })
+})
+
+describe("isAllAgesRetryTask", () => {
+  test("水着など、Studio の全年齢向けなら作れる画像で止まった失敗だけ", () => {
+    const error =
+      "際どい画像のため、この設定では作れません。全年齢向け（Studio）または NSFW（18歳以上）モードで作り直せます（コインは返却しました）"
+    expect(isAllAgesRetryTask({ status: "ERROR", error })).toBe(true)
+    expect(isAllAgesRetryTask({ status: "DONE", error })).toBe(false)
+    expect(
+      isAllAgesRetryTask({ status: "ERROR", error: "R18の画像のため…" }),
+    ).toBe(false)
   })
 })

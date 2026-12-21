@@ -35228,6 +35228,10 @@ msgstr "Fecha de finalización"
 msgid "広角補正"
 msgstr "Corrección de gran angular"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "全年齢向け（Studio）で作り直す"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "Composición por IA creada. Puedes mover libremente a las personas y los objetos."
@@ -54618,6 +54622,10 @@ msgstr "Primero las monedas gratis y luego las premium para el resto; primero la
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "No puedes cancelar hasta que pase la fecha de entrega"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "全年齢向けで作り直す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

@@ -35228,6 +35228,10 @@ msgstr "종료 일시"
 msgid "広角補正"
 msgstr "광각 보정"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "全年齢向け（Studio）で作り直す"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "AI로 구도를 만들었습니다. 인물이나 가구는 자유롭게 움직일 수 있습니다."
@@ -54618,6 +54622,10 @@ msgstr "무료 코인을 먼저 사용하고, 부족한 만큼 프리미엄 코�
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "납기일이 지나기 전에는 취소할 수 없어요"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "全年齢向けで作り直す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

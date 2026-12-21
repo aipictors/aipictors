@@ -35230,6 +35230,10 @@ msgstr "Slutar kl"
 msgid "広角補正"
 msgstr "Vidvinkelkorrigering"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "全年齢向け（Studio）で作り直す"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "AI-komposition skapad. Du kan fritt flytta personer och möbler."
@@ -54620,6 +54624,10 @@ msgstr "Gratismynt först, sedan premiummynt för resten; de som löper ut förs
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "Du kan inte avbryta förrän förfallodatumet har passerat"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "全年齢向けで作り直す"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"

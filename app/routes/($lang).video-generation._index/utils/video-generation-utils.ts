@@ -363,3 +363,16 @@ export const isNsfwRetryTask = (task: {
 }) =>
   task.status === "ERROR" &&
   (task.error ?? "").startsWith(NSFW_RETRY_ERROR_MARK)
+
+/**
+ * 水着など、Studio の全年齢向けなら作れる画像が、この設定では断られたときのエラー文の先頭
+ * （aipictors-api の VIDEO_ALLAGES_RETRY_ERROR。文言を変えるときは両方直す）
+ */
+export const ALLAGES_RETRY_ERROR_MARK = "際どい画像のため"
+
+export const isAllAgesRetryTask = (task: {
+  status: string
+  error: string | null
+}) =>
+  task.status === "ERROR" &&
+  (task.error ?? "").startsWith(ALLAGES_RETRY_ERROR_MARK)

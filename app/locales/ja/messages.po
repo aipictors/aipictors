@@ -35229,6 +35229,10 @@ msgstr "終了日時"
 msgid "広角補正"
 msgstr "広角補正"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "全年齢向け（Studio）で作り直す"
+msgstr "全年齢向け（Studio）で作り直す"
+
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "AIで構図を作りました。人物や家具は自由に動かせます"
 msgstr "AIで構図を作りました。人物や家具は自由に動かせます"
@@ -54619,6 +54623,10 @@ msgstr "フリーコイン → 足りない分だけプレミアムコイン。�
 #: app/lib/requests-api.ts
 msgid "納期を過ぎるまでキャンセルできません"
 msgstr "納期を過ぎるまでキャンセルできません"
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "全年齢向けで作り直す"
+msgstr "全年齢向けで作り直す"
 
 #: app/config.ts
 msgctxt "meta"

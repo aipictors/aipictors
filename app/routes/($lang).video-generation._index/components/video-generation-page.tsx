@@ -697,6 +697,18 @@ export function VideoGenerationPage() {
     setContentMode("nsfw")
   }
 
+  /**
+   * 水着など、Studio の全年齢向けなら作れる画像で止まった動画を、全年齢向け（Studio）で作り直す。
+   * 同じ内容をフォームに入れて、内容を「全年齢向け」・Studio（標準画質・無料枠なし）にするまで。押して作るのは本人
+   */
+  const onRetryAllAges = (task: VideoTaskView) => {
+    onReuse(task, true)
+    setContentMode("allages")
+    setEngine("h3")
+    setQuality("NORMAL")
+    setWantsFree(false)
+  }
+
   if (auth.isLoading) {
     return (
       <div className="flex justify-center p-16">
@@ -1056,6 +1068,9 @@ export function VideoGenerationPage() {
                 onRetryNsfw={
                   config?.nsfwAvailable === true ? onRetryNsfw : undefined
                 }
+                onRetryAllAges={
+                  config?.h3Available === true ? onRetryAllAges : undefined
+                }
                 onPost={onPost}
                 onCopyPrompt={(copied) => void onCopyPrompt(copied)}
                 onCancel={onCancel}
@@ -1142,6 +1157,9 @@ export function VideoGenerationPage() {
           }
           onReuse={onReuse}
           onRetryNsfw={config?.nsfwAvailable === true ? onRetryNsfw : undefined}
+          onRetryAllAges={
+            config?.h3Available === true ? onRetryAllAges : undefined
+          }
           onPost={onPost}
           onCopyPrompt={(item) => void onCopyPrompt(item)}
           onDelete={(nanoid) => {
@@ -1268,6 +1286,9 @@ export function VideoGenerationPage() {
         }
         onReuse={onReuse}
         onRetryNsfw={config?.nsfwAvailable === true ? onRetryNsfw : undefined}
+        onRetryAllAges={
+          config?.h3Available === true ? onRetryAllAges : undefined
+        }
         onPost={onPost}
         onCopyPrompt={(item) => void onCopyPrompt(item)}
         onDelete={(nanoid) => {

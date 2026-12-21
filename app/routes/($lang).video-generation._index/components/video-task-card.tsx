@@ -31,6 +31,7 @@ import {
   type VideoAspect,
   type VideoMode,
   type VideoQuality,
+  isAllAgesRetryTask,
   isNsfwRetryTask,
   type VideoStatus,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
@@ -69,6 +70,8 @@ export type VideoTaskActions = {
 type Props = VideoTaskActions & {
   /** R18 の画像で止まった動画を、確認のうえ NSFW モードで作り直す（NSFW を使えるときだけ渡す） */
   onRetryNsfw?: (task: VideoTaskView) => void
+  /** 水着など、Studio の全年齢向けなら作れる画像で止まった動画を、全年齢向け（Studio）で作り直す（Studio を使えるときだけ渡す） */
+  onRetryAllAges?: (task: VideoTaskView) => void
   task: VideoTaskView
   /** 依頼したときの画像（この画面で依頼した分だけ分かる） */
   previewSrc?: string
@@ -256,16 +259,27 @@ export function VideoTaskCard(props: Props) {
           {task.prompt}
         </p>
         <span className="ml-auto flex gap-1">
-          {props.onRetryNsfw && isNsfwRetryTask(task) && (
+          {props.onRetryAllAges && isAllAgesRetryTask(task) && (
             <button
               type="button"
-              className="flex h-7 shrink-0 items-center rounded-full bg-rose-600 px-2.5 font-medium text-[11px] text-white transition-colors hover:bg-rose-700"
-              onClick={() => props.onRetryNsfw?.(task)}
-              data-testid="video-retry-nsfw-button"
+              className="flex h-7 shrink-0 items-center rounded-full bg-violet-600 px-2.5 font-medium text-[11px] text-white transition-colors hover:bg-violet-700"
+              onClick={() => props.onRetryAllAges?.(task)}
+              data-testid="video-retry-allages-button"
             >
-              {t`NSFWで作り直す`}
+              {t`全年齢向けで作り直す`}
             </button>
           )}
+          {props.onRetryNsfw &&
+            (isNsfwRetryTask(task) || isAllAgesRetryTask(task)) && (
+              <button
+                type="button"
+                className="flex h-7 shrink-0 items-center rounded-full bg-rose-600 px-2.5 font-medium text-[11px] text-white transition-colors hover:bg-rose-700"
+                onClick={() => props.onRetryNsfw?.(task)}
+                data-testid="video-retry-nsfw-button"
+              >
+                {t`NSFWで作り直す`}
+              </button>
+            )}
           {!isActive && (
             <button
               type="button"

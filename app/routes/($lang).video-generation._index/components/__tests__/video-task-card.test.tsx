@@ -109,3 +109,33 @@ test("R18の画像で止まった動画には、NSFW を使えるときだけ「
   })
   expect(other.queryByTestId("video-retry-nsfw-button")).toBeNull()
 })
+
+const allAgesRetryTask: VideoTaskView = {
+  ...nsfwRetryTask,
+  error:
+    "際どい画像のため、この設定では作れません。全年齢向け（Studio）または NSFW（18歳以上）モードで作り直せます（コインは返却しました）",
+}
+
+test("水着など Studio の全年齢向けなら作れる画像には、「全年齢向けで作り直す」と NSFW の両方を出す", () => {
+  const allAges: string[] = []
+  const nsfw: string[] = []
+  const view = renderCard({
+    task: allAgesRetryTask,
+    onRetryAllAges: (item) => allAges.push(item.nanoid),
+    onRetryNsfw: (item) => nsfw.push(item.nanoid),
+  })
+  fireEvent.click(view.getByTestId("video-retry-allages-button"))
+  fireEvent.click(view.getByTestId("video-retry-nsfw-button"))
+  expect(allAges).toEqual(["abc"])
+  expect(nsfw).toEqual(["abc"])
+  cleanup()
+
+  // R18 の画像には、全年齢向けは出さない（作れないので）
+  const r18 = renderCard({
+    task: nsfwRetryTask,
+    onRetryAllAges: () => {},
+    onRetryNsfw: () => {},
+  })
+  expect(r18.queryByTestId("video-retry-allages-button")).toBeNull()
+  expect(r18.queryByTestId("video-retry-nsfw-button")).not.toBeNull()
+})
