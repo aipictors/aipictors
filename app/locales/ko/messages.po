@@ -1080,7 +1080,7 @@ msgstr "세로쓰기, 두 쪽 보기, 책갈피, 글자 크기. 폴더블폰이�
 #. placeholder {0}: props.redoCount
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "このシーン以降 {0} シーンを作り直す"
-msgstr ""
+msgstr "이 시점부터 {0}개의 장면을 다시 생성"
 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。"
@@ -7499,7 +7499,7 @@ msgstr "일"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "シーンをつなげる"
-msgstr ""
+msgstr "장면 연결"
 
 #. placeholder {0}: waitTime / 1000
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
@@ -7532,8 +7532,8 @@ msgid "Googleで続ける"
 msgstr "Google로 계속하기"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
-msgstr ""
+#~ msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
+#~ msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: AI retouching"
@@ -10835,7 +10835,7 @@ msgstr "이벤트 보기"
 #. placeholder {1}: view.total
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "絵を作っています（{0}/{1} シーン）"
-msgstr ""
+msgstr "이미지 생성 중({0}/{1} 장면)"
 
 #: app/routes/($lang).generation._index/components/negative-prompt-view/generation-negative-prompt-view.tsx
 msgid "EasyNegativeなど"
@@ -11012,7 +11012,7 @@ msgstr "응원을 받고 싶지 않다면 ‘받은 응원 누계’ 설정에�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "つなぎ"
-msgstr ""
+msgstr "연결"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "ハグ"
@@ -15151,7 +15151,7 @@ msgstr "모델 등록 매월 {modelSlots}GB까지"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "シーンを 1 本の動画につなげています…"
-msgstr ""
+msgstr "장면들을 하나의 동영상으로 연결하는 중입니다…"
 
 #: app/components/market/market-home-page.tsx
 #~ msgid "画像集・マンガ・壁紙をプレミアムコインで販売"
@@ -17813,7 +17813,7 @@ msgstr "매일 받는 코인으로 응원과 가챠"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画 1秒 {coinsPerSec} コイン"
-msgstr ""
+msgstr "동영상 1초당 {coinsPerSec} 코인"
 
 #: app/routes/($lang).purchases/route.tsx
 msgid "まだ購入した商品はありません"
@@ -18276,7 +18276,7 @@ msgstr "Aipictors 생성기에서 사용된 모델"
 #. placeholder {1}: view.total
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "動画を作っています（{0}/{1} シーン）"
-msgstr ""
+msgstr "동영상 생성 중({0}/{1} 장면)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "生成した画像の販売は、作者が認めていません"
@@ -21672,6 +21672,10 @@ msgstr "교실"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
 msgstr "생성에 실패하면 코인은 어떻게 되나요?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります。1シーンは5秒になります"
+msgstr "끊김 없는 하나의 동영상으로 만듭니다. 이전 장면부터 순차적으로 생성하므로 시간이 걸립니다. 각 장면은 5초 분량입니다."
 
 #: app/components/work/work-promotion.tsx
 msgid "作者さんの宣伝作品です"
@@ -25169,7 +25173,7 @@ msgstr "게시하신 작품은 이벤트 페이지에서 목록으로 확인하�
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "動画を仕上げています…"
-msgstr ""
+msgstr "동영상 마무리 작업 중…"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "出力の見え方"
@@ -26285,7 +26289,7 @@ msgstr "일본발 AI 아트 커뮤니티"
 #. placeholder {0}: etaMinutes(view.etaSec)
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "あと約 {0} 分"
-msgstr ""
+msgstr "남은 시간 약 {0}분"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 AIフォト"
@@ -31671,7 +31675,7 @@ msgstr "놀람"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "結合"
-msgstr ""
+msgstr "병합"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "依頼者"
@@ -32748,7 +32752,7 @@ msgstr "만든 동영상의 권리나 상업적 이용은 어떻게 되나요?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "完成まで目安: 約{etaMin}分"
-msgstr ""
+msgstr "완성까지 예상 시간: 약 {etaMin}분"
 
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "¥{price}/月（税込）{usd}・いつでも解約OK"
@@ -34434,7 +34438,7 @@ msgstr "매출은 엔화로 수령"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "前のシーンから作り直し"
-msgstr ""
+msgstr "이전 장면부터 다시 생성"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラを外す"
@@ -39144,7 +39148,7 @@ msgstr "계정 메뉴"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "完成まで目安 約{etaMin}分"
-msgstr ""
+msgstr "완성까지 예상 시간 약 {etaMin}분"
 
 #: app/utils/leave-survey.ts
 msgid "作品を公開したままにしたくない"
@@ -39730,7 +39734,7 @@ msgstr "다리 길이"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "완성까지 예상 시간 약 {renderEtaMin}분(장면 연결로 인해 더 오래 걸림)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
@@ -42850,7 +42854,7 @@ msgstr "잔여 {0} 코인"
 #. placeholder {2}: view.currentIndex + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "動画を作っています（{0}/{1} シーン・いまシーン {2}）"
-msgstr ""
+msgstr "동영상 생성 중({0}/{1} 장면・현재 {2}번째 장면)"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -45514,7 +45518,7 @@ msgstr "천사 날개"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成まで目安 約{renderEtaMin}分"
-msgstr ""
+msgstr "완성까지 예상 시간 약 {renderEtaMin}분"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説を読む"
@@ -51339,7 +51343,7 @@ msgstr "자연"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "完成まで目安: 約{etaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "완성까지 예상 시간: 약 {etaMin}분(장면 연결로 인해 더 오래 걸림)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のAIイラストについて"
@@ -51860,7 +51864,7 @@ msgstr "{tag} AI 일러스트·이미지 {count}건({page}페이지)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "ストーリー動画の進み具合"
-msgstr ""
+msgstr "스토리 동영상 진행 상황"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞数"

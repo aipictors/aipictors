@@ -1080,7 +1080,7 @@ msgstr "Texto vertical, página dupla, marcadores e tamanho do texto"
 #. placeholder {0}: props.redoCount
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "このシーン以降 {0} シーンを作り直す"
-msgstr ""
+msgstr "Refazer {0} cena(s) a partir deste ponto"
 
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "自分の絵柄やこだわりを持って投稿している作家を集めています。絵柄のまとまり・よく付けるタグ・作品へのいいねから選び、最近アクティブな作家ほど上に出ます。前に投稿していた作家もさかのぼって見られます。"
@@ -7499,7 +7499,7 @@ msgstr "d"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "シーンをつなげる"
-msgstr ""
+msgstr "Conectar cenas"
 
 #. placeholder {0}: waitTime / 1000
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-submit.ts
@@ -7532,8 +7532,8 @@ msgid "Googleで続ける"
 msgstr "Continuar com Google"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
-msgstr ""
+#~ msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
+#~ msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: AI retouching"
@@ -10835,7 +10835,7 @@ msgstr "Ver o evento"
 #. placeholder {1}: view.total
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "絵を作っています（{0}/{1} シーン）"
-msgstr ""
+msgstr "Gerando imagens ({0}/{1} cenas)"
 
 #: app/routes/($lang).generation._index/components/negative-prompt-view/generation-negative-prompt-view.tsx
 msgid "EasyNegativeなど"
@@ -11012,7 +11012,7 @@ msgstr "Se não quiser receber apoio, você pode desativá-lo nas configuraçõe
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "つなぎ"
-msgstr ""
+msgstr "Transição"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "ハグ"
@@ -15151,7 +15151,7 @@ msgstr "Envie até {modelSlots} GB dos seus próprios modelos por mês"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "シーンを 1 本の動画につなげています…"
-msgstr ""
+msgstr "Conectando cenas em um único vídeo..."
 
 #: app/components/market/market-home-page.tsx
 #~ msgid "画像集・マンガ・壁紙をプレミアムコインで販売"
@@ -17813,7 +17813,7 @@ msgstr "Moedas diárias para apoio e gacha"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画 1秒 {coinsPerSec} コイン"
-msgstr ""
+msgstr "{coinsPerSec} moedas por segundo de vídeo"
 
 #: app/routes/($lang).purchases/route.tsx
 msgid "まだ購入した商品はありません"
@@ -18276,7 +18276,7 @@ msgstr "Modelos usados no gerador do Aipictors"
 #. placeholder {1}: view.total
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "動画を作っています（{0}/{1} シーン）"
-msgstr ""
+msgstr "Gerando vídeo ({0}/{1} cenas)"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "生成した画像の販売は、作者が認めていません"
@@ -21672,6 +21672,10 @@ msgstr "Sala de aula"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
 msgstr "O que acontece com minhas moedas se a geração falhar?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります。1シーンは5秒になります"
+msgstr "Cria um vídeo único e contínuo. Leva tempo pois a geração é sequencial a partir da cena anterior. Cada cena tem 5 segundos de duração."
 
 #: app/components/work/work-promotion.tsx
 msgid "作者さんの宣伝作品です"
@@ -25170,7 +25174,7 @@ msgstr "As obras publicadas serão listadas e poderão ser visualizadas na pági
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "動画を仕上げています…"
-msgstr ""
+msgstr "Finalizando vídeo..."
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "出力の見え方"
@@ -26286,7 +26290,7 @@ msgstr "Comunidade de arte de IA do Japão"
 #. placeholder {0}: etaMinutes(view.etaSec)
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "あと約 {0} 分"
-msgstr ""
+msgstr "Restam aprox. {0} min"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "これまでに人気の R18 AIフォト"
@@ -31672,7 +31676,7 @@ msgstr "Surpresa"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "結合"
-msgstr ""
+msgstr "Mesclar"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "依頼者"
@@ -32749,7 +32753,7 @@ msgstr "Quais são as regras de direitos autorais e uso comercial dos vídeos cr
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "完成まで目安: 約{etaMin}分"
-msgstr ""
+msgstr "Tempo estimado: aprox. {etaMin} min"
 
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
 msgid "¥{price}/月（税込）{usd}・いつでも解約OK"
@@ -34435,7 +34439,7 @@ msgstr "Receba seus ganhos em ienes"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "前のシーンから作り直し"
-msgstr ""
+msgstr "Refazer a partir da cena anterior"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-character-panel.tsx
 msgid "キャラを外す"
@@ -39145,7 +39149,7 @@ msgstr "Menu da conta"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "完成まで目安 約{etaMin}分"
-msgstr ""
+msgstr "Tempo estimado: aprox. {etaMin} min"
 
 #: app/utils/leave-survey.ts
 msgid "作品を公開したままにしたくない"
@@ -39731,7 +39735,7 @@ msgstr "Comprimento da perna"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "Tempo estimado: aprox. {renderEtaMin} min (mais longo devido à conexão das cenas)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
@@ -42851,7 +42855,7 @@ msgstr "{0} moedas restantes"
 #. placeholder {2}: view.currentIndex + 1
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "動画を作っています（{0}/{1} シーン・いまシーン {2}）"
-msgstr ""
+msgstr "Gerando vídeo ({0}/{1} cenas, cena atual {2})"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -45515,7 +45519,7 @@ msgstr "Asas de anjo"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成まで目安 約{renderEtaMin}分"
-msgstr ""
+msgstr "Tempo estimado: aprox. {renderEtaMin} min"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説を読む"
@@ -51340,7 +51344,7 @@ msgstr "Natureza"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "完成まで目安: 約{etaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "Tempo estimado: aprox. {etaMin} min (mais longo devido à conexão das cenas)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "「{tagLabel}」のAIイラストについて"
@@ -51861,7 +51865,7 @@ msgstr "Imagens e artes de IA de {tag} ({count}) (página {page})"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "ストーリー動画の進み具合"
-msgstr ""
+msgstr "Progresso do vídeo"
 
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞数"

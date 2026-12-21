@@ -7533,8 +7533,8 @@ msgid "Googleで続ける"
 msgstr "Googleで続ける"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
-msgstr "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
+#~ msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
+#~ msgstr "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgctxt "Benefit badge: AI retouching"
@@ -21673,6 +21673,10 @@ msgstr "教室"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
 msgstr "生成に失敗したとき、コインはどうなりますか？"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります。1シーンは5秒になります"
+msgstr "つなぎ目のない1本の動画にします。前のシーンの続きから順番に作るので時間がかかります。1シーンは5秒になります"
 
 #: app/components/work/work-promotion.tsx
 msgid "作者さんの宣伝作品です"
