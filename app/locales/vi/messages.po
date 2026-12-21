@@ -13355,6 +13355,11 @@ msgstr "Ủng hộ"
 msgid "みんなに募集しよう"
 msgstr "Hãy mở nhận từ mọi người"
 
+#. placeholder {0}: project.sceneCount
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+msgid "{0}シーン"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
 msgstr "Thông tin tạo video"
@@ -15837,6 +15842,10 @@ msgstr "Ảnh R18"
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "復活"
 msgstr "Khôi phục"
+
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+msgid "無題のストーリー"
+msgstr ""
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -29911,7 +29920,7 @@ msgstr "Chưa có dữ liệu cho khoảng thời gian này"
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Hiển thị huy hiệu \"{selectedBadgeName}\""
 
-#. placeholder {0}: tasks.length
+#. placeholder {0}: tasks.length + stories.length
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴 {0}"
 msgstr "Lịch sử {0}"
@@ -33814,6 +33823,7 @@ msgstr "Ủng hộ sẽ được tích lũy thành phần thưởng♪"
 #. placeholder {0}: Math.round(musicSec)
 #. placeholder {0}: Math.round(project.durationSec)
 #. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -36930,6 +36940,7 @@ msgstr "Từ chối"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).my.events/route.tsx
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 #: app/utils/work/to-access-type-text.ts
 msgid "下書き"
 msgstr "Bản nháp"
@@ -43138,6 +43149,7 @@ msgstr "Điều khoản sử dụng chợ"
 msgid "一覧やSNSで共有したときに表示される表紙です"
 msgstr "Ảnh bìa hiển thị trong danh sách và khi chia sẻ trên mạng xã hội"
 
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作成中"
 msgstr "Đang tạo"
@@ -48823,6 +48835,8 @@ msgstr "Hủy"
 msgid "ライト以上の「写真・線を元にした生成」で使います"
 msgstr "Được dùng cho \"tạo ảnh từ ảnh/đường kẻ\" của gói Lite trở lên"
 
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "ストーリー"
 msgstr "Câu chuyện"
@@ -52682,6 +52696,10 @@ msgstr "Tạo bố cục tự động"
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄はモデルで大きく変わります。まずはプロンプトを1つ試してみましょう。"
 msgstr "Mô hình sẽ quyết định phần lớn phong cách. Hãy thử bắt đầu với một prompt nhé."
+
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+msgid "うまくいかなかったシーンがあります"
+msgstr ""
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

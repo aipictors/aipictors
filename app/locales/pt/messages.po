@@ -13354,6 +13354,11 @@ msgstr "Apoiar criadores"
 msgid "みんなに募集しよう"
 msgstr "Abrir para todos enviarem"
 
+#. placeholder {0}: project.sceneCount
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+msgid "{0}シーン"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-generation.tsx
 msgid "動画の生成情報"
 msgstr "Informações de geração de vídeo"
@@ -15836,6 +15841,10 @@ msgstr "Fotos R18"
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "復活"
 msgstr "Restaurar"
+
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+msgid "無題のストーリー"
+msgstr ""
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -29910,7 +29919,7 @@ msgstr "Ainda não há dados para este período"
 msgid "「{selectedBadgeName}」のバッジが出ます"
 msgstr "Exibindo “{selectedBadgeName}”"
 
-#. placeholder {0}: tasks.length
+#. placeholder {0}: tasks.length + stories.length
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "履歴 {0}"
 msgstr "Histórico {0}"
@@ -33813,6 +33822,7 @@ msgstr "O apoio acumula como recompensas♪"
 #. placeholder {0}: Math.round(musicSec)
 #. placeholder {0}: Math.round(project.durationSec)
 #. placeholder {0}: task.durationSec
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
@@ -36929,6 +36939,7 @@ msgstr "Recusar"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
 #: app/routes/($lang).my.events/route.tsx
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 #: app/utils/work/to-access-type-text.ts
 msgid "下書き"
 msgstr "Rascunho"
@@ -43137,6 +43148,7 @@ msgstr "Termos de uso do Market"
 msgid "一覧やSNSで共有したときに表示される表紙です"
 msgstr "Exibida nas listas e ao compartilhar nas redes sociais"
 
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作成中"
 msgstr "Em criação"
@@ -48822,6 +48834,8 @@ msgstr "Cancelar"
 msgid "ライト以上の「写真・線を元にした生成」で使います"
 msgstr "Usado para \"geração baseada em fotos/linhas\" nos planos Lite e superiores"
 
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 #: app/routes/($lang).video-generation._index/components/video-mode-tabs.tsx
 msgid "ストーリー"
 msgstr "História"
@@ -52681,6 +52695,10 @@ msgstr "Criar composição automaticamente"
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄はモデルで大きく変わります。まずはプロンプトを1つ試してみましょう。"
 msgstr "O modelo define a maior parte do visual. Comece testando um prompt."
+
+#: app/routes/($lang).video-generation._index/components/studio/story-history-card.tsx
+msgid "うまくいかなかったシーンがあります"
+msgstr ""
 
 #: app/components/support-button.tsx
 msgid "応援してくれてありがとう！みんなのためにこれからも頑張るね！"

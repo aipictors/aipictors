@@ -8,8 +8,8 @@ import {
 } from "lucide-react"
 import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
-import { Button } from "~/components/ui/button"
 import { ResizablePanelWithMemory } from "~/components/resizable-panel-with-memory"
+import { Button } from "~/components/ui/button"
 import { ResizableHandle, ResizablePanelGroup } from "~/components/ui/resizable"
 import { Textarea } from "~/components/ui/textarea"
 import { AuthContext } from "~/contexts/auth-context"
@@ -17,19 +17,20 @@ import { useCoinBalance } from "~/hooks/use-coin-balance"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import { GenerationThumbnailColumnsButtons } from "~/routes/($lang).generation._index/components/task-view/generation-thumbnail-columns-buttons"
+import { ViewerTokenQuery } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
 import { openPostPage } from "~/routes/($lang).generation._index/utils/open-post-page"
 import {
   columnsToThumbnailSize,
   thumbnailSizeToColumns,
 } from "~/routes/($lang).generation._index/utils/thumbnail-columns"
-import { ViewerTokenQuery } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
+import { StoryHistoryCard } from "~/routes/($lang).video-generation._index/components/studio/story-history-card"
+import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
 import {
   VideoImageStage,
   type VideoStageImage,
 } from "~/routes/($lang).video-generation._index/components/video-image-stage"
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
-import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
 import {
   type VideoEngine,
@@ -39,8 +40,8 @@ import {
   VideoTaskCard,
   type VideoTaskView,
 } from "~/routes/($lang).video-generation._index/components/video-task-card"
-import { encodeVideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import { VideoTaskDetailDialog } from "~/routes/($lang).video-generation._index/components/video-task-detail-dialog"
+import { encodeVideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import {
   CancelVideoGenerationTaskMutation,
   CreateVideoGenerationTaskMutation,
@@ -75,6 +76,7 @@ import {
   writeStoredVideoMode,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
+  type StudioProjectSummary,
   type StudioUsage,
   studioRequest,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
@@ -136,7 +138,16 @@ export function VideoGenerationPage() {
   const [busyNanoid, setBusyNanoid] = useState<string | null>(null)
   const [previews, setPreviews] = useState<Record<string, string>>({})
   const [justCompleted, setJustCompleted] = useState<Record<string, true>>({})
-  const [historyFilter, setHistoryFilter] = useState<VideoHistoryFilter>("ALL")
+  // 履歴の絞り込み（STORY = ストーリーで作った作品だけ）
+  const [historyFilter, setHistoryFilter] = useState<
+    VideoHistoryFilter | "STORY"
+  >("ALL")
+  // ストーリーで作った作品（生成履歴にも並べる）
+  const [stories, setStories] = useState<StudioProjectSummary[]>([])
+  // ストーリーの画面の「作る」「履歴」
+  const [storyTab, setStoryTab] = useState<"create" | "history">("create")
+  // 履歴から作品を開いたときに、ストーリーの画面を開き直す（URL の ?story= で開く）
+  const [storyPanelKey, setStoryPanelKey] = useState(0)
   const [openNanoid, setOpenNanoid] = useState<string | null>(null)
   const [isTouch, setIsTouch] = useState(false)
   const [isDesktop, setIsDesktop] = useState(false)
@@ -194,6 +205,35 @@ export function VideoGenerationPage() {
       setIsStory(true)
     }
   }, [auth.isLoggedIn])
+
+  const loadStories = useCallback(async () => {
+    const result = await studioRequest<StudioProjectSummary[]>("projects")
+    if (result.ok) setStories(result.data)
+  }, [])
+
+  useEffect(() => {
+    if (!auth.isLoggedIn || !isStoryEnabled) return
+    void loadStories()
+  }, [auth.isLoggedIn, isStoryEnabled, loadStories])
+
+  // 履歴を開いたら、ストーリーの作品を取り直す（作成中の作品の進み具合）
+  useEffect(() => {
+    if (!auth.isLoggedIn || !isStoryEnabled) return
+    if (storyTab === "history" || mobileTab === "history") void loadStories()
+  }, [auth.isLoggedIn, isStoryEnabled, storyTab, mobileTab, loadStories])
+
+  /**
+   * 履歴のストーリーの作品を開く（シーン・コマを見て、作り直し・差し替え・修正ができる画面）
+   */
+  const openStory = (nanoid: string) => {
+    const url = new URL(window.location.href)
+    url.searchParams.set("story", nanoid)
+    window.history.replaceState(window.history.state, "", url)
+    onStoryChange(true)
+    setStoryTab("create")
+    setStoryPanelKey((key) => key + 1)
+    window.scrollTo({ top: 0 })
+  }
 
   const onStoryChange = (next: boolean) => {
     setIsStory(next)
@@ -637,15 +677,46 @@ export function VideoGenerationPage() {
   const hasBothModes =
     tasks.some((task) => task.mode === "I2V") &&
     tasks.some((task) => task.mode === "T2V")
-  // 片方だけになったら絞り込みは外す（空の一覧にしない）
-  const visibleTasks = filterVideoTasks(
-    tasks,
-    hasBothModes ? historyFilter : "ALL",
-  )
-  const historyFilters: { value: VideoHistoryFilter; label: string }[] = [
+  const hasStories = stories.length > 0
+  // 絞り込みは種類が 2 つ以上あるときだけ出す。片方だけになったら外す（空の一覧にしない）
+  const showHistoryFilter = hasBothModes || (hasStories && tasks.length > 0)
+  const effectiveFilter = showHistoryFilter ? historyFilter : "ALL"
+  const visibleTasks =
+    effectiveFilter === "STORY"
+      ? []
+      : filterVideoTasks(
+          tasks,
+          hasBothModes ? (effectiveFilter as VideoHistoryFilter) : "ALL",
+        )
+  const visibleStories =
+    effectiveFilter === "ALL" || effectiveFilter === "STORY" ? stories : []
+  // 動画とストーリーの作品を、作った日時の新しい順に並べる
+  const historyItems = [
+    ...visibleTasks.map((task) => ({
+      kind: "task" as const,
+      key: task.nanoid,
+      createdAt: task.createdAt,
+      task,
+    })),
+    ...visibleStories.map((story) => ({
+      kind: "story" as const,
+      key: `story-${story.nanoid}`,
+      createdAt: story.createdAt,
+      story,
+    })),
+  ].sort((a, b) => b.createdAt - a.createdAt)
+  const historyFilters: {
+    value: VideoHistoryFilter | "STORY"
+    label: string
+  }[] = [
     { value: "ALL", label: t`すべて` },
-    { value: "I2V", label: t`画像から` },
-    { value: "T2V", label: t`文章から` },
+    ...(hasBothModes
+      ? ([
+          { value: "I2V", label: t`画像から` },
+          { value: "T2V", label: t`文章から` },
+        ] as const)
+      : []),
+    ...(hasStories ? [{ value: "STORY" as const, label: t`ストーリー` }] : []),
   ]
   const openIndex = visibleTasks.findIndex((task) => task.nanoid === openNanoid)
   const openTask = openIndex >= 0 ? (visibleTasks[openIndex] ?? null) : null
@@ -833,13 +904,13 @@ export function VideoGenerationPage() {
       <div className="sticky top-[6.5rem] z-10 flex flex-wrap items-center gap-2 bg-background/95 py-2 backdrop-blur md:top-0 md:pt-0.5">
         <h2 className="mr-auto font-semibold">
           {t`生成履歴`}
-          {tasks.length > 0 && (
+          {historyItems.length > 0 && (
             <span className="ml-1.5 font-normal text-muted-foreground text-sm">
-              {visibleTasks.length}
+              {historyItems.length}
             </span>
           )}
         </h2>
-        {hasBothModes && (
+        {showHistoryFilter && (
           <div
             className="flex gap-0.5 rounded-full bg-muted p-0.5"
             role="tablist"
@@ -850,11 +921,11 @@ export function VideoGenerationPage() {
                 key={option.value}
                 type="button"
                 role="tab"
-                aria-selected={historyFilter === option.value}
+                aria-selected={effectiveFilter === option.value}
                 onClick={() => setHistoryFilter(option.value)}
                 className={cn(
                   "rounded-full px-2.5 py-1 text-xs transition-colors",
-                  historyFilter === option.value
+                  effectiveFilter === option.value
                     ? "bg-background font-semibold shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
@@ -873,7 +944,7 @@ export function VideoGenerationPage() {
           />
         )}
       </div>
-      {tasks.length === 0 ? (
+      {historyItems.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-10 text-center text-muted-foreground text-sm">
           <WandSparklesIcon className="size-8 opacity-50" />
           <p>{t`まだ動画はありません。`}</p>
@@ -886,44 +957,127 @@ export function VideoGenerationPage() {
             gridTemplateColumns: `repeat(${historyColumns}, minmax(0, 1fr))`,
           }}
         >
-          {visibleTasks.map((task) => (
-            <VideoTaskCard
-              key={task.nanoid}
-              task={task}
-              previewSrc={previews[task.nanoid]}
-              justCompleted={justCompleted[task.nanoid] === true}
-              isAutoPlaying={isTouch && autoPlayNanoid === task.nanoid}
-              onVisibleChange={isTouch ? onVisibleChange : undefined}
-              timeLabel={formatVideoTaskTime(
-                task.createdAt,
-                nowMs,
-                i18n.locale,
-              )}
-              isBusy={busyNanoid === task.nanoid}
-              onOpen={setOpenNanoid}
-              onReuse={(item) => onReuse(item)}
-              onPost={onPost}
-              onCopyPrompt={(item) => void onCopyPrompt(item)}
-              onCancel={onCancel}
-              onDelete={onDelete}
-            />
-          ))}
+          {historyItems.map((item) =>
+            item.kind === "story" ? (
+              <StoryHistoryCard
+                key={item.key}
+                project={item.story}
+                timeLabel={formatVideoTaskTime(
+                  item.story.createdAt,
+                  nowMs,
+                  i18n.locale,
+                )}
+                onOpen={openStory}
+              />
+            ) : (
+              <VideoTaskCard
+                key={item.task.nanoid}
+                task={item.task}
+                previewSrc={previews[item.task.nanoid]}
+                justCompleted={justCompleted[item.task.nanoid] === true}
+                isAutoPlaying={isTouch && autoPlayNanoid === item.task.nanoid}
+                onVisibleChange={isTouch ? onVisibleChange : undefined}
+                timeLabel={formatVideoTaskTime(
+                  item.task.createdAt,
+                  nowMs,
+                  i18n.locale,
+                )}
+                isBusy={busyNanoid === item.task.nanoid}
+                onOpen={setOpenNanoid}
+                onReuse={(reused) => onReuse(reused)}
+                onPost={onPost}
+                onCopyPrompt={(copied) => void onCopyPrompt(copied)}
+                onCancel={onCancel}
+                onDelete={onDelete}
+              />
+            ),
+          )}
         </div>
       )}
     </section>
   )
 
+  // ストーリーの画面も上に「作る」「履歴」を並べる。履歴は動画とストーリーの作品をまとめて出す
+  const storyTabs = (
+    <div
+      className="sticky top-14 z-20 mt-3 grid grid-cols-2 gap-1 rounded-full border bg-background/95 p-1 shadow-sm backdrop-blur md:static md:mx-auto md:w-80"
+      role="tablist"
+      aria-label={t`ストーリー`}
+    >
+      {(
+        [
+          { value: "create", label: t`作る` },
+          {
+            value: "history",
+            label: t`履歴 ${tasks.length + stories.length}`,
+          },
+        ] as const
+      ).map((tab) => (
+        <button
+          key={tab.value}
+          type="button"
+          role="tab"
+          aria-selected={storyTab === tab.value}
+          onClick={() => setStoryTab(tab.value)}
+          className={cn(
+            "rounded-full py-2 font-semibold text-sm transition-colors",
+            storyTab === tab.value
+              ? "bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow"
+              : "text-muted-foreground",
+          )}
+          data-testid={`story-tab-${tab.value}`}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  )
+
   if (isStory && isStoryEnabled) {
     return (
-      <VideoStudioPanel
-        tabs={
-          <VideoModeTabs
-            value={mode}
-            onChange={onModeChange}
-            story={{ selected: true, onSelect: () => {} }}
+      <>
+        {storyTabs}
+        {storyTab === "create" ? (
+          <VideoStudioPanel
+            key={storyPanelKey}
+            tabs={
+              <VideoModeTabs
+                value={mode}
+                onChange={onModeChange}
+                story={{ selected: true, onSelect: () => {} }}
+              />
+            }
           />
-        }
-      />
+        ) : (
+          <div className="py-3 pb-24">{history}</div>
+        )}
+        <VideoTaskDetailDialog
+          task={openTask}
+          timeLabel={
+            openTask
+              ? new Date(openTask.createdAt * 1000).toLocaleString(i18n.locale)
+              : ""
+          }
+          onClose={() => setOpenNanoid(null)}
+          onPrev={
+            openIndex > 0
+              ? () => setOpenNanoid(visibleTasks[openIndex - 1]?.nanoid ?? null)
+              : null
+          }
+          onNext={
+            openIndex >= 0 && openIndex < visibleTasks.length - 1
+              ? () => setOpenNanoid(visibleTasks[openIndex + 1]?.nanoid ?? null)
+              : null
+          }
+          onReuse={onReuse}
+          onPost={onPost}
+          onCopyPrompt={(item) => void onCopyPrompt(item)}
+          onDelete={(nanoid) => {
+            setOpenNanoid(null)
+            void onDelete(nanoid)
+          }}
+        />
+      </>
     )
   }
 
@@ -989,7 +1143,7 @@ export function VideoGenerationPage() {
                   label:
                     activeCount > 0
                       ? t`履歴（生成中 ${activeCount}）`
-                      : t`履歴 ${tasks.length}`,
+                      : t`履歴 ${tasks.length + stories.length}`,
                 },
               ] as const
             ).map((tab) => (
