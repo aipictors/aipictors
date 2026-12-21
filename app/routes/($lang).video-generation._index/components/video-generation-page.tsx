@@ -84,6 +84,8 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
 
 const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
 const ENGINE_STORAGE_KEY = "aipictors.videoGeneration.engine"
+// NSFW（18 歳以上）モードを覚える
+const NSFW_STORAGE_KEY = "aipictors.videoGeneration.nsfw"
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
 
@@ -128,6 +130,8 @@ export function VideoGenerationPage() {
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
   const [engine, setEngineState] = useState<VideoEngine>("h3")
+  // NSFW（18 歳以上）モード。全年齢の表示のときも選べる（Studio（H3）だけで作る）
+  const [nsfw, setNsfwState] = useState(false)
   const [aspect, setAspect] = useState<VideoAspect>("LANDSCAPE")
   const [wantsFree, setWantsFree] = useState(true)
   const [image, setImage] = useState<PickedImage | null>(null)
@@ -281,6 +285,32 @@ export function VideoGenerationPage() {
 
   useEffect(() => {
     try {
+      if (window.localStorage.getItem(NSFW_STORAGE_KEY) === "1")
+        setNsfwState(true)
+    } catch {
+      // オフのまま
+    }
+  }, [])
+
+  const setNsfw = (next: boolean) => {
+    if (
+      next &&
+      !window.confirm(t`18歳以上の方だけが使えます。18歳以上ですか？`)
+    ) {
+      return
+    }
+    setNsfwState(next)
+    if (next) setQuality("NORMAL")
+    try {
+      if (next) window.localStorage.setItem(NSFW_STORAGE_KEY, "1")
+      else window.localStorage.removeItem(NSFW_STORAGE_KEY)
+    } catch {
+      // 覚えないだけ
+    }
+  }
+
+  useEffect(() => {
+    try {
       if (window.localStorage.getItem(ENGINE_STORAGE_KEY) === "grok") {
         setEngineState("grok")
       }
@@ -345,8 +375,14 @@ export function VideoGenerationPage() {
     setDurationSec(allowed[allowed.length - 1] ?? 5)
   }, [maxSecPro, quality, durationSec, durations])
 
+  // NSFW は 画像から・文章から それぞれ使えるときだけ（標準画質・Studio・無料枠なし）
+  const nsfwAllowed =
+    mode === "I2V"
+      ? config?.nsfwAvailable === true
+      : config?.nsfwT2vAvailable === true
+  const isNsfw = nsfw && nsfwAllowed
   const plan = config
-    ? planVideoPrice(config, quality, durationSec, wantsFree)
+    ? planVideoPrice(config, quality, durationSec, wantsFree && !isNsfw)
     : null
   const premiumBalance = coin.balance?.premiumCoinsBalance ?? null
   const shortage =
@@ -417,7 +453,11 @@ export function VideoGenerationPage() {
         return toast(t`いま動画生成は停止中です`)
       case "prompt":
         return toast(
-          t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
+          isNsfw
+            ? t`登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません`
+            : nsfwAllowed
+              ? t`性的な内容は NSFW モードをオンにすると作れます`
+              : t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
         )
       case "image":
         return toast(t`この画像は使えません。別の画像でお試しください`)
@@ -468,8 +508,13 @@ export function VideoGenerationPage() {
             aspect,
             prompt: prompt.trim(),
             startImageUrl,
-            useFreeSlot: plan?.notFreeReason === null ? wantsFree : undefined,
-            engine: config?.h3Available ? engine : "grok",
+            useFreeSlot: isNsfw
+              ? false
+              : plan?.notFreeReason === null
+                ? wantsFree
+                : undefined,
+            engine: isNsfw ? "h3" : config?.h3Available ? engine : "grok",
+            nsfw: isNsfw ? true : undefined,
           },
         },
       })
@@ -855,10 +900,17 @@ export function VideoGenerationPage() {
         onDurationChange={setDurationSec}
         durations={durations}
         quality={quality}
-        onQualityChange={setQuality}
+        onQualityChange={(next) => {
+          // NSFW は標準画質だけ
+          if (next === "PRO" && isNsfw) {
+            toast(t`NSFW の動画は標準画質だけです`)
+            return
+          }
+          setQuality(next)
+        }}
         maxSecPro={maxSecPro}
         engine={
-          config?.h3Available
+          config?.h3Available && !isNsfw
             ? {
                 value: engine,
                 onChange: setEngine,
@@ -868,12 +920,40 @@ export function VideoGenerationPage() {
         }
       />
 
+      {nsfwAllowed && (
+        <label
+          className={cn(
+            "flex items-center justify-between gap-3 rounded-xl border p-3",
+            isNsfw
+              ? "border-rose-400 bg-rose-50 dark:bg-rose-950/40"
+              : "border-rose-300/60 bg-rose-50/40 dark:bg-rose-950/20",
+          )}
+          data-testid="video-nsfw"
+        >
+          <span className="flex flex-col">
+            <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
+            <span className="text-muted-foreground text-xs">
+              {t`成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）`}
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            role="switch"
+            aria-checked={isNsfw}
+            checked={isNsfw}
+            onChange={(event) => setNsfw(event.target.checked)}
+            className="size-5 accent-rose-600"
+            data-testid="video-nsfw-toggle"
+          />
+        </label>
+      )}
+
       {plan !== null && config !== null && (
         <VideoPricePanel
           plan={plan}
-          freeLeft={config.freeLeftThisMonth}
+          freeLeft={isNsfw ? 0 : config.freeLeftThisMonth}
           freeSlotMaxSec={config.freeSlotMaxSec}
-          wantsFree={wantsFree}
+          wantsFree={wantsFree && !isNsfw}
           onWantsFreeChange={setWantsFree}
           balance={premiumBalance}
           isBalanceLoading={coin.isLoading && premiumBalance === null}

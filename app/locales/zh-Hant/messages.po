@@ -13194,6 +13194,7 @@ msgid "動画にする"
 msgstr "製作影片"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW（18 歲以上）"
 
@@ -19918,6 +19919,10 @@ msgstr "變更"
 msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
 msgstr "使用免費額度申請學習（本月剩餘 {freeLeft} 次）"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "性的な内容は NSFW モードをオンにすると作れます"
+msgstr ""
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
 msgstr "應徵的圖片所有人都看得到。被選用後，會收到扣除手續費的獎勵。"
@@ -22802,6 +22807,7 @@ msgid "キャンセルする"
 msgstr "取消"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "18歳以上の方だけが使えます。18歳以上ですか？"
 msgstr "僅限 18 歲以上人士使用。請問你已滿 18 歲嗎？"
 
@@ -25002,6 +25008,10 @@ msgstr "Standard 每週 20 張（也可用 Nano Banana 2）"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデル"
 msgstr "R18 專用模型"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40530,6 +40540,10 @@ msgstr "圖片無法顯示或無法儲存"
 msgid "作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。"
 msgstr "剛發布在作品上的留言。點擊縮圖即可跳到該留言。"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
+msgstr ""
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
 msgstr "送出的委託"
@@ -45318,6 +45332,10 @@ msgstr "收集成就徽章，獲得免費金幣"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家（R18）"
 msgstr "{style} 的 AI 插圖創作者（R18）"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW の動画は標準画質だけです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"

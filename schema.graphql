@@ -1733,6 +1733,8 @@ input CreateVideoGenerationTaskInput {
 
   """毎月の無料枠を使うか（省略すると、対象の条件なら使う。false で使わずコインで払う）"""
   useFreeSlot: Boolean
+  """NSFW（18 歳以上）の動画にするか。Studio（H3）だけで作る"""
+  nsfw: Boolean
 }
 
 input CreateWorkCommentInput {
@@ -7761,6 +7763,12 @@ enum VideoGenerationAspect {
 type VideoGenerationConfig {
   """Studio（MiniMax H3）を使えるか（ライセンスで使えない国・止めているときは false）"""
   h3Available: Boolean!
+
+  """NSFW（18 歳以上）の動画を画像から作れるか（Studio を使えるとき）"""
+  nsfwAvailable: Boolean!
+
+  """NSFW（18 歳以上）の動画を文章から作れるか"""
+  nsfwT2vAvailable: Boolean!
 
   """自分のプランで使えるか"""
   canUse: Boolean!

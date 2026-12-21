@@ -13194,6 +13194,7 @@ msgid "動画にする"
 msgstr "Crear vídeo"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (mayores de 18 años)"
 
@@ -19918,6 +19919,10 @@ msgstr "Cambiar"
 msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
 msgstr "Solicitar entrenamiento con cupo gratuito (quedan {freeLeft} este mes)"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "性的な内容は NSFW モードをオンにすると作れます"
+msgstr ""
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
 msgstr "La imagen propuesta es visible para todos. Si es seleccionada, recibirás la recompensa descontando la comisión."
@@ -22801,6 +22806,7 @@ msgid "キャンセルする"
 msgstr "Cancelar"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "18歳以上の方だけが使えます。18歳以上ですか？"
 msgstr "Solo para personas mayores de 18 años. ¿Eres mayor de 18 años?"
 
@@ -25001,6 +25007,10 @@ msgstr "Standard: 20 imágenes por semana, también con Nano Banana 2"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデル"
 msgstr "Modelos NSFW"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40529,6 +40539,10 @@ msgstr "Las imágenes no se muestran o no se pueden guardar"
 msgid "作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。"
 msgstr "Comentarios recién publicados en obras. Toca una miniatura para ir al comentario."
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
+msgstr ""
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
 msgstr "Encargos enviados"
@@ -45317,6 +45331,10 @@ msgstr "Colecciona insignias de logros y gana monedas gratis"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家（R18）"
 msgstr "Creadores de ilustraciones de IA con estilo {style} (R18)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW の動画は標準画質だけです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"

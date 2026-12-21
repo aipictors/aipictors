@@ -13194,6 +13194,7 @@ msgid "動画にする"
 msgstr "वीडियो बनाएँ"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (18+)"
 
@@ -19918,6 +19919,10 @@ msgstr "स्विच करें"
 msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
 msgstr "फ़्री स्लॉट के साथ ट्रेनिंग के लिए अप्लाई करें (इस महीने {freeLeft} बार शेष)"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "性的な内容は NSFW モードをオンにすると作れます"
+msgstr ""
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
 msgstr "प्रस्तावित इमेज हर कोई देख सकता है। यदि यह चुनी जाती है, तो आपको शुल्क काटकर रिवॉर्ड मिलेगा।"
@@ -22801,6 +22806,7 @@ msgid "キャンセルする"
 msgstr "कैंसिल करें"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "18歳以上の方だけが使えます。18歳以上ですか？"
 msgstr "यह केवल 18 वर्ष या उससे अधिक आयु के लोगों के लिए है। क्या आप 18 वर्ष या उससे अधिक के हैं?"
 
@@ -25001,6 +25007,10 @@ msgstr "Standard: हफ़्ते में 20 तस्वीरें, Nano
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデル"
 msgstr "R18 के लिए मॉडल"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40529,6 +40539,10 @@ msgstr "इमेज नहीं दिख रही हैं या सेव
 msgid "作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。"
 msgstr "कृतियों पर अभी-अभी आए कमेंट। कमेंट पर जाने के लिए थंबनेल पर टैप करें।"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
+msgstr ""
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
 msgstr "भेजे गए"
@@ -45317,6 +45331,10 @@ msgstr "उपलब्धि बैज इकट्ठा करें और �
 msgctxt "meta"
 msgid "{style}のAIイラスト作家（R18）"
 msgstr "{style} के AI इमेज क्रिएटर (R18)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW の動画は標準画質だけです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"

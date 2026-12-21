@@ -13194,6 +13194,7 @@ msgid "動画にする"
 msgstr "동영상으로 만들기"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (18세 이상)"
 
@@ -19918,6 +19919,10 @@ msgstr "변경"
 msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
 msgstr "무료 슬롯으로 학습 신청하기(이번 달 남은 횟수: {freeLeft}회)"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "性的な内容は NSFW モードをオンにすると作れます"
+msgstr ""
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
 msgstr "제안한 이미지는 모두가 볼 수 있어요. 채택되면 수수료를 뺀 보상이 전달돼요."
@@ -22801,6 +22806,7 @@ msgid "キャンセルする"
 msgstr "취소하기"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "18歳以上の方だけが使えます。18歳以上ですか？"
 msgstr "18세 이상만 이용 가능합니다. 18세 이상이신가요?"
 
@@ -25001,6 +25007,10 @@ msgstr "Standard라면 주 20장 (Nano Banana 2도)"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデル"
 msgstr "R18용 모델"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40529,6 +40539,10 @@ msgstr "이미지가 표시되지 않는다·저장할 수 없다"
 msgid "作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。"
 msgstr "작품에 방금 달린 댓글이에요. 썸네일을 누르면 해당 댓글로 이동해요."
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
+msgstr ""
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
 msgstr "보낸 의뢰"
@@ -45317,6 +45331,10 @@ msgstr "업적 배지를 모으고 무료 코인 받기"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家（R18）"
 msgstr "{style} AI 일러스트 작가 (R18)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW の動画は標準画質だけです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"

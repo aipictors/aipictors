@@ -13201,6 +13201,7 @@ msgid "動画にする"
 msgstr "Make video"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (18+)"
 
@@ -19925,6 +19926,10 @@ msgstr "Switch"
 msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
 msgstr "Apply for training with a free slot ({freeLeft} left this month)"
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "性的な内容は NSFW モードをオンにすると作れます"
+msgstr ""
+
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
 msgstr "Your entry is visible to everyone. If picked, you receive the reward minus the fee."
@@ -22809,6 +22814,7 @@ msgid "キャンセルする"
 msgstr "Cancel"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "18歳以上の方だけが使えます。18歳以上ですか？"
 msgstr "Only for people aged 18 or over. Are you 18 or older?"
 
@@ -25009,6 +25015,10 @@ msgstr "Standard: 20 images a week, plus Nano Banana 2"
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18向けのモデル"
 msgstr "NSFW models"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -40537,6 +40547,10 @@ msgstr "Images don't show or can't be saved"
 msgid "作品に付いたばかりのコメントです。サムネイルを押すとそのコメントの場所へ移動します。"
 msgstr "Comments just posted on works. Tap a thumbnail to jump to the comment."
 
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません"
+msgstr ""
+
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "出した依頼"
 msgstr "Sent"
@@ -45325,6 +45339,10 @@ msgstr "Collect achievement badges and earn free coins"
 msgctxt "meta"
 msgid "{style}のAIイラスト作家（R18）"
 msgstr "{style} AI illustration creators (R18)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW の動画は標準画質だけです"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"

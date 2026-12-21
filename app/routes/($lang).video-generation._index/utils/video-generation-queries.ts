@@ -44,6 +44,8 @@ export const VideoGenerationConfigQuery = graphql(
       freeLeftThisMonth
       suspendedUntil
       h3Available
+      nsfwAvailable
+      nsfwT2vAvailable
       costs {
         quality
         durationSec
