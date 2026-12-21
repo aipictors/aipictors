@@ -33,6 +33,7 @@ import {
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
 import {
+  type VideoContentMode,
   type VideoEngine,
   VideoSettings,
 } from "~/routes/($lang).video-generation._index/components/video-settings"
@@ -84,7 +85,8 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
 
 const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
 const ENGINE_STORAGE_KEY = "aipictors.videoGeneration.engine"
-// NSFW（18 歳以上）モードを覚える
+// 内容（自動・全年齢向け・NSFW）を覚える。古い NSFW のスイッチ（"1"）は NSFW として引き継ぐ
+const CONTENT_STORAGE_KEY = "aipictors.videoGeneration.contentMode"
 const NSFW_STORAGE_KEY = "aipictors.videoGeneration.nsfw"
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -130,8 +132,8 @@ export function VideoGenerationPage() {
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
   const [engine, setEngineState] = useState<VideoEngine>("h3")
-  // NSFW（18 歳以上）モード。全年齢の表示のときも選べる（Studio（H3）だけで作る）
-  const [nsfw, setNsfwState] = useState(false)
+  // 内容: auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け（Studio だけ）
+  const [contentMode, setContentModeState] = useState<VideoContentMode>("auto")
   const [aspect, setAspect] = useState<VideoAspect>("LANDSCAPE")
   const [wantsFree, setWantsFree] = useState(true)
   const [image, setImage] = useState<PickedImage | null>(null)
@@ -285,20 +287,23 @@ export function VideoGenerationPage() {
 
   useEffect(() => {
     try {
-      if (window.localStorage.getItem(NSFW_STORAGE_KEY) === "1")
-        setNsfwState(true)
+      const saved = window.localStorage.getItem(CONTENT_STORAGE_KEY)
+      if (saved === "allages" || saved === "nsfw") setContentModeState(saved)
+      else if (window.localStorage.getItem(NSFW_STORAGE_KEY) === "1")
+        setContentModeState("nsfw")
     } catch {
-      // オフのまま
+      // 自動のまま
     }
   }, [])
 
-  /** NSFW モードの切り替え。確認の画面は出さない（オンにすることが、下の注釈への同意） */
-  const setNsfw = (next: boolean) => {
-    setNsfwState(next)
-    if (next) setQuality("NORMAL")
+  /** 内容の切り替え。確認の画面は出さない（NSFW を選ぶことが、注釈への同意） */
+  const setContentMode = (next: VideoContentMode) => {
+    setContentModeState(next)
+    if (next === "nsfw") setQuality("NORMAL")
     try {
-      if (next) window.localStorage.setItem(NSFW_STORAGE_KEY, "1")
-      else window.localStorage.removeItem(NSFW_STORAGE_KEY)
+      if (next === "auto") window.localStorage.removeItem(CONTENT_STORAGE_KEY)
+      else window.localStorage.setItem(CONTENT_STORAGE_KEY, next)
+      window.localStorage.removeItem(NSFW_STORAGE_KEY)
     } catch {
       // 覚えないだけ
     }
@@ -375,7 +380,7 @@ export function VideoGenerationPage() {
     mode === "I2V"
       ? config?.nsfwAvailable === true
       : config?.nsfwT2vAvailable === true
-  const isNsfw = nsfw && nsfwAllowed
+  const isNsfw = contentMode === "nsfw" && nsfwAllowed
   const plan = config
     ? planVideoPrice(config, quality, durationSec, wantsFree && !isNsfw)
     : null
@@ -448,9 +453,11 @@ export function VideoGenerationPage() {
         return toast(t`いま動画生成は停止中です`)
       case "prompt":
         return toast(
-          isNsfw || nsfwAllowed
-            ? t`登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません`
-            : t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
+          contentMode === "allages" && nsfwAllowed
+            ? t`全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください`
+            : isNsfw || nsfwAllowed
+              ? t`登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません`
+              : t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
         )
       case "image":
         return toast(t`この画像は使えません。別の画像でお試しください`)
@@ -506,7 +513,10 @@ export function VideoGenerationPage() {
               : plan?.notFreeReason === null
                 ? wantsFree
                 : undefined,
-            engine: isNsfw ? "h3" : config?.h3Available ? engine : "grok",
+            // 内容を「全年齢向け」にしたときは、engine の後ろに ":allages" を付ける（api が成人向けに切り替えないようにする）
+            engine: `${isNsfw ? "h3" : config?.h3Available ? engine : "grok"}${
+              contentMode === "allages" && nsfwAllowed ? ":allages" : ""
+            }`,
             nsfw: isNsfw ? true : undefined,
           },
         },
@@ -684,7 +694,7 @@ export function VideoGenerationPage() {
   const onRetryNsfw = (task: VideoTaskView) => {
     // 画質などを戻す onReuse のあとに NSFW（標準画質）へ切り替える
     onReuse(task, true)
-    setNsfw(true)
+    setContentMode("nsfw")
   }
 
   if (auth.isLoading) {
@@ -912,6 +922,9 @@ export function VideoGenerationPage() {
           setQuality(next)
         }}
         maxSecPro={maxSecPro}
+        content={
+          nsfwAllowed ? { value: contentMode, onChange: setContentMode } : null
+        }
         engine={
           config?.h3Available && !isNsfw
             ? {
@@ -922,34 +935,6 @@ export function VideoGenerationPage() {
             : null
         }
       />
-
-      {nsfwAllowed && (
-        <label
-          className={cn(
-            "flex items-center justify-between gap-3 rounded-xl border p-3",
-            isNsfw
-              ? "border-rose-400 bg-rose-50 dark:bg-rose-950/40"
-              : "border-rose-300/60 bg-rose-50/40 dark:bg-rose-950/20",
-          )}
-          data-testid="video-nsfw"
-        >
-          <span className="flex flex-col">
-            <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
-            <span className="text-muted-foreground text-xs">
-              {t`成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。`}
-            </span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            aria-checked={isNsfw}
-            checked={isNsfw}
-            onChange={(event) => setNsfw(event.target.checked)}
-            className="size-5 accent-rose-600"
-            data-testid="video-nsfw-toggle"
-          />
-        </label>
-      )}
 
       {plan !== null && config !== null && (
         <VideoPricePanel

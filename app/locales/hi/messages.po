@@ -13249,7 +13249,7 @@ msgid "動画にする"
 msgstr "वीडियो बनाएँ"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (18+)"
 
@@ -14248,6 +14248,10 @@ msgstr "कमेंट की रिपोर्ट कर दी गई है
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
 msgstr "कॉपी करने में विफल।"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24064,6 +24068,10 @@ msgstr "3D Pictor-chan। घुमाने के लिए ड्रैग �
 msgid "設定の変更"
 msgstr "सेटिंग्स बदलें"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "内容"
+msgstr ""
+
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
 msgstr "गाचा एनिमेशन का प्रीव्यू"
@@ -29968,8 +29976,8 @@ msgid "翼"
 msgstr "पंख"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "इसे वयस्कों के लिए वीडियो बनाएं। इसमें केवल वयस्क पात्र होंगे और इसे स्टूडियो की स्टैंडर्ड क्वालिटी में बनाया जाएगा (फ़्री कोटा का उपयोग नहीं किया जा सकता)। R18 के रूप में पहचाने गए इमेज या टेक्स्ट, इसे ऑफ़ रखने पर भी अपने आप इस मोड में जनरेट हो जाएंगे। इसे ऑन करके, आप सहमत हैं कि आपकी आयु 18 वर्ष या उससे अधिक है और सभी पात्र वयस्क (20 वर्ष या उससे अधिक) हैं।"
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "इसे वयस्कों के लिए वीडियो बनाएं। इसमें केवल वयस्क पात्र होंगे और इसे स्टूडियो की स्टैंडर्ड क्वालिटी में बनाया जाएगा (फ़्री कोटा का उपयोग नहीं किया जा सकता)। R18 के रूप में पहचाने गए इमेज या टेक्स्ट, इसे ऑफ़ रखने पर भी अपने आप इस मोड में जनरेट हो जाएंगे। इसे ऑन करके, आप सहमत हैं कि आपकी आयु 18 वर्ष या उससे अधिक है और सभी पात्र वयस्क (20 वर्ष या उससे अधिक) हैं।"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
@@ -30125,6 +30133,10 @@ msgstr "इसका इस्तेमाल करते समय, कृप�
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampler.tsx
 msgid "Sampler（描き方）"
 msgstr "सैम्पलर"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
+msgstr ""
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34308,6 +34320,10 @@ msgstr "रद्द कर दिया गया। कॉइन वापस 
 msgid "口座の登録は完了しています"
 msgstr "आपका बैंक अकाउंट तैयार है"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
 msgstr "सपोर्ट से फ़्री कॉइन प्राप्त न करें"
@@ -34426,6 +34442,10 @@ msgstr "अरे, मैं गिर गई!"
 #: app/routes/($lang).generation._index/components/generation-posted-badge.tsx
 msgid "投稿済み"
 msgstr "पोस्ट किया गया"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "全年齢向け"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -36073,6 +36093,7 @@ msgstr "'इस कंपोज़िशन के साथ जनरेट क
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "自動"
 msgstr "ऑटो"
 
@@ -50124,6 +50145,10 @@ msgstr "Premium पर स्विच करें"
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決した"
 msgstr "सुलझ गया"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

@@ -13249,7 +13249,7 @@ msgid "動画にする"
 msgstr "동영상으로 만들기"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (18세 이상)"
 
@@ -14248,6 +14248,10 @@ msgstr "댓글을 신고했어요. 내 화면에서는 숨겼어요. 협조해 �
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "コピーに失敗しました。"
 msgstr "복사에 실패했어요."
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "URLを発行できませんでした。少し待ってからお試しください"
@@ -24064,6 +24068,10 @@ msgstr "3D Pictor-chan. 드래그해서 회전"
 msgid "設定の変更"
 msgstr "설정 변경"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "内容"
+msgstr ""
+
 #: app/routes/($lang).gacha-preview/route.tsx
 msgid "ガチャ演出の確認"
 msgstr "가챠 연출 확인"
@@ -29968,8 +29976,8 @@ msgid "翼"
 msgstr "날개"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
-msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이어야 하며, ‘Studio’의 표준 화질로 생성합니다(무료 할당량 사용 불가). R18 등으로 판단된 이미지나 문장은 기능을 끄더라도 자동으로 이 모드로 생성됩니다. 이 기능을 켜면 만 18세 이상이며, 등장인물이 모두 성인(만 20세 이상)임을 동의한 것으로 간주합니다."
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+#~ msgstr "성인용 동영상으로 설정합니다. 등장인물은 모두 성인이어야 하며, ‘Studio’의 표준 화질로 생성합니다(무료 할당량 사용 불가). R18 등으로 판단된 이미지나 문장은 기능을 끄더라도 자동으로 이 모드로 생성됩니다. 이 기능을 켜면 만 18세 이상이며, 등장인물이 모두 성인(만 20세 이상)임을 동의한 것으로 간주합니다."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
@@ -30125,6 +30133,10 @@ msgstr "사용할 때는 작품 어딘가에 “{PICTOR_CHAN_CREDIT}” 크레�
 #: app/routes/($lang).generation._index/components/config-view/generation-config-sampler.tsx
 msgid "Sampler（描き方）"
 msgstr "Sampler(그리는 방식)"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
+msgstr ""
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -34308,6 +34320,10 @@ msgstr "취소되었습니다. 코인을 반환했습니다."
 msgid "口座の登録は完了しています"
 msgstr "계좌 등록이 완료되었어요"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします"
+msgstr ""
+
 #: app/routes/($lang).settings/components/premium-coin-support-setting.tsx
 msgid "推しでフリーコインを受け取らない"
 msgstr "응원으로 무료 코인 받지 않기"
@@ -34426,6 +34442,10 @@ msgstr "앗, 넘어졌어요!"
 #: app/routes/($lang).generation._index/components/generation-posted-badge.tsx
 msgid "投稿済み"
 msgstr "게시됨"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "全年齢向け"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "{priceText}円{usd}"
@@ -36073,6 +36093,7 @@ msgstr "‘이 구성으로 생성’에 대하여"
 #: app/components/book-reader/book-reader.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-view.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "自動"
 msgstr "자동"
 
@@ -50124,6 +50145,10 @@ msgstr "Premium으로 변경"
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "解決した"
 msgstr "해결됨"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-tags.tsx
 msgid "タグ自動生成"

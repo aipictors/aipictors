@@ -65,9 +65,19 @@ type Props = {
     /** いまの作り方・画質で H3 が使われるか（文章から・高画質は従来モデル） */
     applies: boolean
   } | null
+  /** 内容（全年齢向け・自動・NSFW）。成人向けを使える人だけ選べる */
+  content?: {
+    value: VideoContentMode
+    onChange: (mode: VideoContentMode) => void
+  } | null
 }
 
 export type VideoEngine = "h3" | "grok"
+
+/**
+ * 内容の選び方。auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け
+ */
+export type VideoContentMode = "auto" | "allages" | "nsfw"
 
 /**
  * 縦横・長さ・画質。どちらの作り方でも同じ
@@ -107,6 +117,53 @@ export function VideoSettings(props: Props) {
             className={chipClass(props.engine.value === "grok")}
           >
             {t`従来モデル（速い）`}
+          </button>
+        </Field>
+      )}
+      {props.content && (
+        <Field
+          label={t`内容`}
+          testId="video-content"
+          note={
+            <p className="text-muted-foreground text-xs">
+              {props.content.value === "allages"
+                ? t`成人向けにしません。水着などの全年齢向けの動画を作れます。R18の画像や性的な文章は断ります`
+                : props.content.value === "nsfw"
+                  ? t`成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします`
+                  : t`ふだんは全年齢向けで作り、R18などと判断された画像や文章は自動で成人向け（NSFW）にします。成人向けは、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとして扱います`}
+            </p>
+          }
+        >
+          <button
+            type="button"
+            aria-pressed={props.content.value === "auto"}
+            onClick={() => props.content?.onChange("auto")}
+            className={chipClass(props.content.value === "auto")}
+            data-testid="video-content-auto"
+          >
+            {t`自動`}
+          </button>
+          <button
+            type="button"
+            aria-pressed={props.content.value === "allages"}
+            onClick={() => props.content?.onChange("allages")}
+            className={chipClass(props.content.value === "allages")}
+            data-testid="video-content-allages"
+          >
+            {t`全年齢向け`}
+          </button>
+          <button
+            type="button"
+            aria-pressed={props.content.value === "nsfw"}
+            onClick={() => props.content?.onChange("nsfw")}
+            className={cn(
+              chipClass(props.content.value === "nsfw"),
+              props.content.value === "nsfw" &&
+                "bg-none bg-rose-600 hover:bg-rose-600",
+            )}
+            data-testid="video-content-nsfw"
+          >
+            {t`NSFW（18歳以上）`}
           </button>
         </Field>
       )}
