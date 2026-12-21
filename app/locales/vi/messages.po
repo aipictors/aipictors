@@ -9046,7 +9046,7 @@ msgstr "Điểm thành tích"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
-msgstr ""
+msgstr "(Sử dụng {freeScenes} cảnh miễn phí từ gói đăng ký của bạn)"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
@@ -11880,7 +11880,7 @@ msgstr "+{0} từ năm ngoái"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする（今月の無料）"
-msgstr ""
+msgstr "Tạo video (Miễn phí tháng này)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -19001,7 +19001,7 @@ msgstr "Đầu gối phải"
 #. placeholder {1}: project.cost.freeSecLeft ?? 0
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
-msgstr ""
+msgstr "Gói miễn phí: {0} cảnh (còn lại {1} giây trong tháng này)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22086,7 +22086,7 @@ msgstr "Đã thêm danh sách truyện và bài viết R18 (/r/novels, /r/notes)
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "最初と最後の絵の間を自然に動かします"
-msgstr ""
+msgstr "Tạo chuyển động tự nhiên giữa ảnh đầu và ảnh cuối"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -22484,7 +22484,7 @@ msgstr "Đang theo dõi bạn"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "自然な動き"
-msgstr ""
+msgstr "Chuyển động tự nhiên"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23182,7 +23182,7 @@ msgstr "AI sử dụng"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "出来上がりが速い"
-msgstr ""
+msgstr "Xử lý nhanh"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49313,7 +49313,7 @@ msgstr "Chiều cao gốc"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
-msgstr ""
+msgstr "Gói miễn phí: {freeScenes} cảnh (còn lại {freeSecLeft} giây trong tháng này)"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"

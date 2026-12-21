@@ -9046,7 +9046,7 @@ msgstr "คะแนนความสำเร็จ"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
-msgstr ""
+msgstr "(ใช้ {freeScenes} ซีนฟรีจากแพ็กเกจของคุณ)"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
@@ -11880,7 +11880,7 @@ msgstr "+{0} ตั้งแต่ปีที่แล้ว"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする（今月の無料）"
-msgstr ""
+msgstr "สร้างวิดีโอ (ฟรีในเดือนนี้)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -19001,7 +19001,7 @@ msgstr "เข่าขวา"
 #. placeholder {1}: project.cost.freeSecLeft ?? 0
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
-msgstr ""
+msgstr "ฟรีจากแพ็กเกจ: {0} ซีนฟรี (เหลือเวลาอีก {1} วินาทีในเดือนนี้)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22086,7 +22086,7 @@ msgstr "เพิ่มรายการนิยายและบทควา
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "最初と最後の絵の間を自然に動かします"
-msgstr ""
+msgstr "สร้างการเคลื่อนไหวที่นุ่มนวลระหว่างภาพแรกและภาพสุดท้าย"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -22484,7 +22484,7 @@ msgstr "ติดตามคุณอยู่"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "自然な動き"
-msgstr ""
+msgstr "การเคลื่อนไหวที่เป็นธรรมชาติ"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23183,7 +23183,7 @@ msgstr "AI ที่ใช้"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "出来上がりが速い"
-msgstr ""
+msgstr "ประมวลผลรวดเร็ว"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49314,7 +49314,7 @@ msgstr "ความสูงของฐาน"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
-msgstr ""
+msgstr "ฟรีจากแพ็กเกจ: {freeScenes} ซีนฟรี (เหลือเวลาอีก {freeSecLeft} วินาทีในเดือนนี้)"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"

@@ -9045,7 +9045,7 @@ msgstr "Puntos"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
-msgstr ""
+msgstr "(se usan {freeScenes} escenas gratuitas de tu suscripción)"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
@@ -11879,7 +11879,7 @@ msgstr "+{0} desde el año pasado"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする（今月の無料）"
-msgstr ""
+msgstr "Crear video (gratis este mes)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -18999,7 +18999,7 @@ msgstr "Rodilla derecha"
 #. placeholder {1}: project.cost.freeSecLeft ?? 0
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
-msgstr ""
+msgstr "Suscripción gratis: {0} escenas son gratis ({1} segundos restantes este mes)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22084,7 +22084,7 @@ msgstr "Se añadieron listas de relatos y columnas R18 (/r/novels, /r/notes)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "最初と最後の絵の間を自然に動かします"
-msgstr ""
+msgstr "Crea transiciones suaves entre la primera y la última imagen"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -22482,7 +22482,7 @@ msgstr "Te sigue"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "自然な動き"
-msgstr ""
+msgstr "Movimiento natural"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23180,7 +23180,7 @@ msgstr "IA usada"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "出来上がりが速い"
-msgstr ""
+msgstr "Procesamiento rápido"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49311,7 +49311,7 @@ msgstr "Altura de la raíz"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
-msgstr ""
+msgstr "Suscripción gratis: {freeScenes} escenas son gratis ({freeSecLeft} segundos restantes este mes)"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"

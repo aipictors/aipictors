@@ -11879,7 +11879,7 @@ msgstr "+{0} с прошлого года"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする（今月の無料）"
-msgstr ""
+msgstr "Создать видео (бесплатно в этом месяце)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -22084,7 +22084,7 @@ msgstr "Добавлены списки рассказов и колонок R18
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "最初と最後の絵の間を自然に動かします"
-msgstr ""
+msgstr "Создает плавные переходы между первым и последним изображениями"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -22482,7 +22482,7 @@ msgstr "Подписан на вас"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "自然な動き"
-msgstr ""
+msgstr "Естественное движение"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23180,7 +23180,7 @@ msgstr "Использованный ИИ"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "出来上がりが速い"
-msgstr ""
+msgstr "Быстрая обработка"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"

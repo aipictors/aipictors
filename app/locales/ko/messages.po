@@ -9045,7 +9045,7 @@ msgstr "업적 포인트"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
-msgstr ""
+msgstr "(구독 서비스의 무료 {freeScenes} 장면분을 사용합니다)"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
@@ -11879,7 +11879,7 @@ msgstr "작년보다 +{0}"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする（今月の無料）"
-msgstr ""
+msgstr "동영상으로 만들기(이번 달 무료)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -18999,7 +18999,7 @@ msgstr "오른쪽 무릎"
 #. placeholder {1}: project.cost.freeSecLeft ?? 0
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
-msgstr ""
+msgstr "구독 서비스 무료: {0} 장면분은 무료(이번 달 남은 시간 {1}초)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22084,7 +22084,7 @@ msgstr "R18 소설·칼럼 목록 추가 (/r/novels, /r/notes)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "最初と最後の絵の間を自然に動かします"
-msgstr ""
+msgstr "처음과 마지막 그림 사이를 자연스럽게 움직입니다"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -22482,7 +22482,7 @@ msgstr "나를 팔로우 중"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "自然な動き"
-msgstr ""
+msgstr "자연스러운 움직임"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23180,7 +23180,7 @@ msgstr "사용 AI"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "出来上がりが速い"
-msgstr ""
+msgstr "빠른 생성 속도"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49311,7 +49311,7 @@ msgstr "뿌리 높이"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
-msgstr ""
+msgstr "구독 서비스 무료: {freeScenes} 장면분은 무료(이번 달 남은 시간 {freeSecLeft}초)"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"

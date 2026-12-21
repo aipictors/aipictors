@@ -9045,7 +9045,7 @@ msgstr "पॉइंट"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "（サブスクの無料 {freeScenes} シーン分を使います）"
-msgstr ""
+msgstr "（सब्सक्रिप्शन के {freeScenes} मुफ़्त सीन का उपयोग किया जाता है）"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "見た作品のタグをこの端末の中だけに覚えて、ホームに「あなたへのおすすめ」を並べますか？サーバーには送りません。いつでもオフにして消せます。"
@@ -11879,7 +11879,7 @@ msgstr "पिछले साल से +{0}"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする（今月の無料）"
-msgstr ""
+msgstr "वीडियो बनाएं (इस महीने मुफ़्त)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -18999,7 +18999,7 @@ msgstr "दायां घुटना"
 #. placeholder {1}: project.cost.freeSecLeft ?? 0
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "サブスクの無料: {0} シーン分は無料（今月あと {1} 秒）"
-msgstr ""
+msgstr "सब्सक्रिप्शन मुफ़्त: {0} सीन मुफ़्त हैं (इस महीने {1} सेकंड शेष)"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22084,7 +22084,7 @@ msgstr "R18 कहानियों और कॉलम की लिस्ट 
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "最初と最後の絵の間を自然に動かします"
-msgstr ""
+msgstr "पहली और आखिरी इमेज के बीच स्वाभाविक गति बनाएँ"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -22482,7 +22482,7 @@ msgstr "आपको फ़ॉलो करते हैं"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "自然な動き"
-msgstr ""
+msgstr "स्वाभाविक गति"
 
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 msgid "成人男性"
@@ -23180,7 +23180,7 @@ msgstr "इस्तेमाल किया गया AI"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "出来上がりが速い"
-msgstr ""
+msgstr "तेज़ प्रोसेसिंग"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "IPアドレス"
@@ -49311,7 +49311,7 @@ msgstr "रूट की ऊंचाई"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "サブスクの無料: {freeScenes} シーン分は無料（今月あと {freeSecLeft} 秒）"
-msgstr ""
+msgstr "सब्सक्रिप्शन मुफ़्त: {freeScenes} सीन मुफ़्त हैं (इस महीने {freeSecLeft} सेकंड शेष)"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 msgid "Aipictors で作られた作品です。押すとそのプロンプトが入力欄に入ります"
