@@ -5711,7 +5711,7 @@ msgstr "简约"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しますか？"
-msgstr ""
+msgstr "确定要删除该草稿吗？"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
@@ -9298,7 +9298,7 @@ msgstr "使用我的照片"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しました"
-msgstr ""
+msgstr "已删除草稿"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14441,7 +14441,7 @@ msgstr "暂未收到带有应援金币的评论。"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "この下書きは元に戻せません。"
-msgstr ""
+msgstr "该草稿删除后无法恢复。"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20063,7 +20063,7 @@ msgstr "无缩略图"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除"
-msgstr ""
+msgstr "删除草稿"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"

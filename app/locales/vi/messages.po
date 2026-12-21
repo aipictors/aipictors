@@ -5711,7 +5711,7 @@ msgstr "Đơn giản"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しますか？"
-msgstr ""
+msgstr "Bạn có muốn xóa bản nháp này không?"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
@@ -9299,7 +9299,7 @@ msgstr "Sử dụng ảnh của bạn"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しました"
-msgstr ""
+msgstr "Đã xóa bản nháp"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14442,7 +14442,7 @@ msgstr "Chưa nhận được bình luận đính kèm điểm nào."
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "この下書きは元に戻せません。"
-msgstr ""
+msgstr "Bản nháp này không thể khôi phục."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20065,7 +20065,7 @@ msgstr "Không có hình thu nhỏ"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除"
-msgstr ""
+msgstr "Xóa bản nháp"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"

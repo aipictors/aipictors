@@ -5711,7 +5711,7 @@ msgstr "Semplice"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しますか？"
-msgstr ""
+msgstr "Vuoi eliminare la bozza?"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
@@ -9299,7 +9299,7 @@ msgstr "Usa la tua foto"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しました"
-msgstr ""
+msgstr "Bozza eliminata"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14442,7 +14442,7 @@ msgstr "Nessun commento con supporto ricevuto."
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "この下書きは元に戻せません。"
-msgstr ""
+msgstr "Questa bozza non può essere ripristinata."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20065,7 +20065,7 @@ msgstr "Nessuna miniatura"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除"
-msgstr ""
+msgstr "Elimina bozza"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"

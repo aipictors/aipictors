@@ -5711,7 +5711,7 @@ msgstr "Simpel"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しますか？"
-msgstr ""
+msgstr "Hapus draf ini?"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
@@ -9299,7 +9299,7 @@ msgstr "Gunakan foto Anda"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しました"
-msgstr ""
+msgstr "Draf telah dihapus"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14442,7 +14442,7 @@ msgstr "Belum ada komentar dukungan yang diterima."
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "この下書きは元に戻せません。"
-msgstr ""
+msgstr "Draf ini tidak dapat dipulihkan."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20065,7 +20065,7 @@ msgstr "Tanpa thumbnail"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除"
-msgstr ""
+msgstr "Hapus draf"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"

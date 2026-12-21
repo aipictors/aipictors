@@ -5711,7 +5711,7 @@ msgstr "심플"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しますか？"
-msgstr ""
+msgstr "임시저장을 삭제할까요?"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
@@ -9298,7 +9298,7 @@ msgstr "내 사진 사용"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しました"
-msgstr ""
+msgstr "임시저장을 삭제했습니다"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14441,7 +14441,7 @@ msgstr "포인트와 함께 받은 댓글이 아직 없어요."
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "この下書きは元に戻せません。"
-msgstr ""
+msgstr "이 임시저장은 되돌릴 수 없습니다."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20063,7 +20063,7 @@ msgstr "썸네일 없음"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除"
-msgstr ""
+msgstr "임시저장 삭제"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"

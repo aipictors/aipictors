@@ -5711,7 +5711,7 @@ msgstr "เรียบง่าย"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しますか？"
-msgstr ""
+msgstr "ต้องการลบฉบับร่างใช่ไหม"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "詳しいお知らせ"
@@ -9299,7 +9299,7 @@ msgstr "ใช้รูปภาพของคุณ"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除しました"
-msgstr ""
+msgstr "ลบฉบับร่างเรียบร้อยแล้ว"
 
 #. placeholder {0}: spec.imagesPerRequest
 #. placeholder {1}: spec.imagesPerRequest
@@ -14442,7 +14442,7 @@ msgstr "ยังไม่มีความคิดเห็นที่ได
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "この下書きは元に戻せません。"
-msgstr ""
+msgstr "ไม่สามารถกู้คืนฉบับร่างนี้ได้"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作品を開けませんでした"
@@ -20065,7 +20065,7 @@ msgstr "ไม่มีรูปตัวอย่าง"
 
 #: app/routes/($lang).my.events/route.tsx
 msgid "下書きを削除"
-msgstr ""
+msgstr "ลบฉบับร่าง"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "こんな絵もあるんだ…！"
