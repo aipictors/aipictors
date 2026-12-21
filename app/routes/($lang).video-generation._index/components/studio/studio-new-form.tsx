@@ -464,7 +464,7 @@ export function StudioNewForm(props: Props) {
             <span className="flex flex-col">
               <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
               <span className="text-muted-foreground text-xs">
-                {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります`}
+                {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。`}
               </span>
             </span>
             <input
@@ -473,14 +473,7 @@ export function StudioNewForm(props: Props) {
               aria-checked={nsfw}
               checked={nsfw}
               onChange={(event) => {
-                if (
-                  event.target.checked &&
-                  !window.confirm(
-                    t`18歳以上の方だけが使えます。18歳以上ですか？`,
-                  )
-                ) {
-                  return
-                }
+                // 確認の画面は出さない（オンにすることが、注釈への同意）
                 setNsfw(event.target.checked)
                 // NSFW は Studio だけで作れる
                 if (event.target.checked) setEngine("h3")

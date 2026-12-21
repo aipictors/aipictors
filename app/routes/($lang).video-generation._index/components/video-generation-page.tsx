@@ -292,14 +292,8 @@ export function VideoGenerationPage() {
     }
   }, [])
 
-  /** 切り替えたら true（18 歳以上の確認でやめたら false） */
-  const setNsfw = (next: boolean): boolean => {
-    if (
-      next &&
-      !window.confirm(t`18歳以上の方だけが使えます。18歳以上ですか？`)
-    ) {
-      return false
-    }
+  /** NSFW モードの切り替え。確認の画面は出さない（オンにすることが、下の注釈への同意） */
+  const setNsfw = (next: boolean) => {
     setNsfwState(next)
     if (next) setQuality("NORMAL")
     try {
@@ -308,7 +302,6 @@ export function VideoGenerationPage() {
     } catch {
       // 覚えないだけ
     }
-    return true
   }
 
   useEffect(() => {
@@ -455,11 +448,9 @@ export function VideoGenerationPage() {
         return toast(t`いま動画生成は停止中です`)
       case "prompt":
         return toast(
-          isNsfw
+          isNsfw || nsfwAllowed
             ? t`登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません`
-            : nsfwAllowed
-              ? t`性的な内容は NSFW モードをオンにすると作れます`
-              : t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
+            : t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
         )
       case "image":
         return toast(t`この画像は使えません。別の画像でお試しください`)
@@ -687,24 +678,13 @@ export function VideoGenerationPage() {
   }
 
   /**
-   * R18 の画像で全年齢向けの確認に止まった動画を、NSFW（18 歳以上）モードで作り直す。
-   * 18 歳以上の確認（setNsfw）を挟み、同じ内容をフォームに入れるまで。押して作るのは本人
+   * 自動で NSFW にできなかった動画（無料枠・高画質で R18 の画像など）を、NSFW モードで作り直す。
+   * 同じ内容をフォームに入れて NSFW をオンにするまで。押して作るのは本人
    */
   const onRetryNsfw = (task: VideoTaskView) => {
-    if (
-      !window.confirm(
-        t`この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？`,
-      )
-    ) {
-      return
-    }
     // 画質などを戻す onReuse のあとに NSFW（標準画質）へ切り替える
     onReuse(task, true)
-    if (!isNsfw && !setNsfw(true)) {
-      toast(
-        t`NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました`,
-      )
-    }
+    setNsfw(true)
   }
 
   if (auth.isLoading) {
@@ -956,7 +936,7 @@ export function VideoGenerationPage() {
           <span className="flex flex-col">
             <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
             <span className="text-muted-foreground text-xs">
-              {t`成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）`}
+              {t`成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。`}
             </span>
           </span>
           <input

@@ -6049,8 +6049,8 @@ msgid "今すぐ反映"
 msgstr "Uppdatera nu"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？"
-msgstr "Den här bilden är för vuxna (R18). Du kan skapa den i Studio (vuxenvideor) med NSFW-läge. Se till att alla karaktärer i bilden är vuxna (20 år eller äldre). Vill du återskapa i NSFW-läge?"
+#~ msgid "この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？"
+#~ msgstr "Den här bilden är för vuxna (R18). Du kan skapa den i Studio (vuxenvideor) med NSFW-läge. Se till att alla karaktärer i bilden är vuxna (20 år eller äldre). Vill du återskapa i NSFW-läge?"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼はありません"
@@ -6598,6 +6598,10 @@ msgstr "Dela"
 msgctxt "Sticker gallery"
 msgid "スタンプ広場"
 msgstr "Galleri för klistermärken"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "乗算"
@@ -19987,8 +19991,8 @@ msgid "無料枠で学習を申し込む（今月あと {freeLeft} 回）"
 msgstr "Ansök om träning med en gratisplats ({freeLeft} kvar denna månad)"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "性的な内容は NSFW モードをオンにすると作れます"
-msgstr "Du kan skapa känsligt innehåll genom att aktivera NSFW-läge"
+#~ msgid "性的な内容は NSFW モードをオンにすると作れます"
+#~ msgstr "Du kan skapa känsligt innehåll genom att aktivera NSFW-läge"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "提案した画像はみんなが見られます。採用されると、手数料を引いた報酬が届きます。"
@@ -22878,8 +22882,8 @@ msgstr "Avbryt"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "18歳以上の方だけが使えます。18歳以上ですか？"
-msgstr "Endast för personer som är 18 år eller äldre. Är du 18 år eller äldre?"
+#~ msgid "18歳以上の方だけが使えます。18歳以上ですか？"
+#~ msgstr "Endast för personer som är 18 år eller äldre. Är du 18 år eller äldre?"
 
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "足指を反らす"
@@ -25083,8 +25087,8 @@ msgid "R18向けのモデル"
 msgstr "R18-modeller"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
-msgstr "Gör videon anpassad för vuxna. Karaktärer måste vara vuxna och den skapas med Studio-standardkvalitet (gratisutrymme kan inte användas)"
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）"
+#~ msgstr "Gör videon anpassad för vuxna. Karaktärer måste vara vuxna och den skapas med Studio-standardkvalitet (gratisutrymme kan inte användas)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作りかけの順番待ちはそのまま残っています。直したら「続きから作る」で再開します。"
@@ -29964,6 +29968,10 @@ msgstr "Könsorgan upptäcktes, så verket publicerades som R18."
 msgctxt "prompt-keyword"
 msgid "翼"
 msgstr "Vingar"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "成人向けの動画にします。登場人物は成人だけ・Studio の標準画質で作ります（無料枠は使えません）。R18などと判断された画像や文章は、オフのままでも自動でこのモードで作ります。オンにすると、18歳以上であり、登場人物が全員成人（20歳以上）であることに同意したものとします。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "生成の仕組みを新しくしました。以前と仕上がりが違ったり、うまく動かなかったりする場合があります。"
@@ -36900,8 +36908,8 @@ msgid "ラン"
 msgstr "Kör"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました"
-msgstr "Eftersom du inte aktiverade NSFW-läge lades samma innehåll in för alla åldrar."
+#~ msgid "NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました"
+#~ msgstr "Eftersom du inte aktiverade NSFW-läge lades samma innehåll in för alla åldrar."
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "「{search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！"
@@ -43839,8 +43847,8 @@ msgid "この提案を取り下げますか？"
 msgstr "Vill du dra tillbaka detta förslag?"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります"
-msgstr "Gör videon till vuxet innehåll. Endast vuxna karaktärer, skapas med Studio (standard)"
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります"
+#~ msgstr "Gör videon till vuxet innehåll. Endast vuxna karaktärer, skapas med Studio (standard)"
 
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "サイトの稼働状況のページと、お知らせを見てください。自分だけのときは、ページの再読み込み・別のブラウザ・キャッシュの削除を試してください。"
