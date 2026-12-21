@@ -3386,6 +3386,10 @@ msgstr "Có âm thanh"
 msgid "ログインして登録する{targetPlan}"
 msgstr "Đăng ký {targetPlan}"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "NSFW（18歳以上）モードで作り直す"
+msgstr "Tạo lại ở chế độ NSFW (trên 18 tuổi)"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
 msgstr "Ổn định"
@@ -6043,6 +6047,10 @@ msgstr "Từ {MIN_CUSTOM_COINS} xu. ¥{0} mỗi 100 xu, tặng thêm {2}% khi mu
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "今すぐ反映"
 msgstr "Cập nhật ngay"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？"
+msgstr "Hình ảnh này dành cho người lớn (R18). Bạn có thể tạo nó trong Studio (video người lớn) bằng chế độ NSFW. Vui lòng đảm bảo tất cả nhân vật trong ảnh đều là người trưởng thành (từ 20 tuổi trở lên). Bạn có muốn tạo lại ở chế độ NSFW không?"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼はありません"
@@ -11010,6 +11018,10 @@ msgstr "Cố định thể hình và vị trí trước sau bằng cảm giác 3
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しを受け取りたくないときは「推された累計」の設定で受け取りを断れます。推しや推しランキングを画面に出したくないときは「推しの表示」の設定で隠せます。"
 msgstr "Nếu không muốn nhận ủng hộ, bạn có thể từ chối trong cài đặt “Tổng ủng hộ đã nhận”. Nếu không muốn hiển thị ủng hộ hoặc bảng xếp hạng ủng hộ trên màn hình, bạn có thể ẩn trong cài đặt “Hiển thị ủng hộ”."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "NSFWで作り直す"
+msgstr "Tạo lại bằng NSFW"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "つなぎ"
@@ -36886,6 +36898,10 @@ msgstr "Nhận thông báo khi có người bình luận về tác phẩm của 
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ラン"
 msgstr "Chạy"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました"
+msgstr "Vì bạn không bật chế độ NSFW, cùng nội dung đó đã được giữ nguyên dành cho mọi lứa tuổi"
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "「{search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！"

@@ -3386,6 +3386,10 @@ msgstr "С звуком"
 msgid "ログインして登録する{targetPlan}"
 msgstr "Оформить {targetPlan}"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "NSFW（18歳以上）モードで作り直す"
+msgstr "Пересоздать в режиме NSFW (18+)"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
 msgstr "Стабильно"
@@ -6043,6 +6047,10 @@ msgstr "От {MIN_CUSTOM_COINS} монет. ¥{0} за 100 штук, бонус 
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "今すぐ反映"
 msgstr "Обновить сейчас"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？"
+msgstr "Это изображение предназначено для взрослых (R18). Вы можете создать его в Studio (видео для взрослых), используя режим NSFW. Пожалуйста, убедитесь, что все персонажи на изображении являются взрослыми (от 20 лет и старше). Пересоздать в режиме NSFW?"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼はありません"
@@ -11009,6 +11017,10 @@ msgstr "Фиксирует телосложение и положение в п�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しを受け取りたくないときは「推された累計」の設定で受け取りを断れます。推しや推しランキングを画面に出したくないときは「推しの表示」の設定で隠せます。"
 msgstr "Если вы не хотите получать поддержку, ее можно отключить в настройках «Всего получено». Чтобы скрыть поддержку и рейтинг поддержки с ваших экранов, используйте настройку «Отображение поддержки»."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "NSFWで作り直す"
+msgstr "Пересоздать в NSFW"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "つなぎ"
@@ -36884,6 +36896,10 @@ msgstr "Уведомлять, когда кто-то комментирует в
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ラン"
 msgstr "Run"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました"
+msgstr "Так как режим NSFW не был включен, содержимое осталось прежним, подходящим для всех возрастов"
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "「{search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！"

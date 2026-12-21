@@ -3386,6 +3386,10 @@ msgstr "소리 포함"
 msgid "ログインして登録する{targetPlan}"
 msgstr "로그인하고 가입하기{targetPlan}"
 
+#: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
+msgid "NSFW（18歳以上）モードで作り直す"
+msgstr "NSFW(18세 이상) 모드로 다시 만들기"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "堅実"
 msgstr "안정적"
@@ -6043,6 +6047,10 @@ msgstr "{MIN_CUSTOM_COINS}개부터. 100개당 ¥{0}, {1}개 이상 구매 시 {
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "今すぐ反映"
 msgstr "지금 반영"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "この画像は成人向け（R18）です。NSFW モードなら Studio（成人向けの動画）で作れます。登場人物は全員成人（20歳以上）の画像だけにしてください。NSFW モードで作り直しますか？"
+msgstr "이 이미지는 성인용(R18)입니다. NSFW 모드라면 Studio(성인용 동영상)에서 생성할 수 있습니다. 등장인물은 모두 성인(20세 이상)인 이미지만 사용해 주세요. NSFW 모드로 다시 만드시겠습니까?"
 
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "まだ依頼はありません"
@@ -11009,6 +11017,10 @@ msgstr "인형의 입체감으로 체격·앞뒤 위치를 고정해요(얼굴 �
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "推しを受け取りたくないときは「推された累計」の設定で受け取りを断れます。推しや推しランキングを画面に出したくないときは「推しの表示」の設定で隠せます。"
 msgstr "응원을 받고 싶지 않다면 ‘받은 응원 누계’ 설정에서 받기를 거절할 수 있어요. 응원과 응원 랭킹을 화면에 표시하고 싶지 않다면 ‘응원 표시’ 설정으로 숨길 수 있어요."
+
+#: app/routes/($lang).video-generation._index/components/video-task-card.tsx
+msgid "NSFWで作り直す"
+msgstr "NSFW로 다시 만들기"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-progress.tsx
 msgid "つなぎ"
@@ -36884,6 +36896,10 @@ msgstr "내 작품에 댓글이 달리면 알려 드려요"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ラン"
 msgstr "런"
+
+#: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
+msgid "NSFW モードにしなかったので、全年齢向けのまま同じ内容を入れました"
+msgstr "NSFW 모드를 선택하지 않았으므로, 전체 이용가 상태로 동일한 내용을 입력했습니다"
 
 #: app/routes/($lang)._main.users._index/components/user-search-list.tsx
 msgid "「{search}」さんは見つかりませんでした。名前の一部だけでも探せますよ！"
