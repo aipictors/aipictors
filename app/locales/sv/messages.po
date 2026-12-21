@@ -637,7 +637,7 @@ msgstr "Används som LoRA: {pickupModelName}"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録できませんでした"
-msgstr ""
+msgstr "Registreringen misslyckades"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
@@ -1668,7 +1668,7 @@ msgstr "🎁 Dagens erbjudanden"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登場人物（任意）"
-msgstr ""
+msgstr "Karaktärer (valfritt)"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "人形のガイドライン（中心線・輪切り）"
@@ -3623,7 +3623,7 @@ msgstr "Kan läsas på {minutes} minuter"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "名前を入れてください"
-msgstr ""
+msgstr "Vänligen ange ett namn"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
@@ -6334,7 +6334,7 @@ msgstr "Valfritt"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物の画像を登録すると、いつでも選べます。登録した画像は、履歴を消しても残ります（最大{VIDEO_CHARACTERS_PER_VIDEO}人まで同時に使えます）"
-msgstr ""
+msgstr "Registrera en karaktärsbild för att kunna välja hen när som helst. Registrerade bilder sparas även om historiken rensas (upp till {VIDEO_CHARACTERS_PER_VIDEO} karaktärer kan användas samtidigt)."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消したい場合は「解約を取り消す」ボタンを押してください。"
@@ -7930,7 +7930,7 @@ msgstr "Pausa"
 #. placeholder {0}: character.name
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{0} を編集"
-msgstr ""
+msgstr "Redigera {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "初月半額になるのはどんな人ですか？"
@@ -8737,7 +8737,7 @@ msgstr "Genereringsinformation, skydda, ta bort, AI-ändra med mera"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "この履歴にはまだ画像がありません"
-msgstr ""
+msgstr "Det finns inga bilder i denna historik än"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "まずは無料で1枚、作ってみよう"
@@ -11287,7 +11287,7 @@ msgstr "Grepp ⇔ Öppna"
 #. placeholder {0}: props.characters.length + 1
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物{0}"
-msgstr ""
+msgstr "Karaktär {0}"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）"
@@ -11387,7 +11387,7 @@ msgstr "Tema och topplista"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "もう1人追加"
-msgstr ""
+msgstr "Lägg till en till"
 
 #: app/components/market/market-product-editor.tsx
 msgid "この商品を削除しますか？（購入した人は引き続きダウンロードできます）"
@@ -13687,7 +13687,7 @@ msgstr "Kan bli bättre"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登場人物は{VIDEO_CHARACTERS_PER_VIDEO}人までです"
-msgstr ""
+msgstr "Max {VIDEO_CHARACTERS_PER_VIDEO} karaktärer tillåtna"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランで使えるようになったこと"
@@ -16432,7 +16432,7 @@ msgstr "Sök på användarnamn"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録して使う"
-msgstr ""
+msgstr "Registrera och använd"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
@@ -18826,7 +18826,7 @@ msgstr "Mindre"
 #. placeholder {0}: props.selectedIds.length
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "決定（{0}人）"
-msgstr ""
+msgstr "Bekräfta ({0} st)"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成（予約）"
@@ -22858,7 +22858,7 @@ msgstr "Första månaden ¥{firstMonthPrice} · därefter ¥{price}/mån{usd} ·
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録した人物"
-msgstr ""
+msgstr "Registrerade karaktärer"
 
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開しますか？"
@@ -23061,7 +23061,7 @@ msgstr "Slutdatum"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登場人物を選ぶ"
-msgstr ""
+msgstr "Välj karaktärer"
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM・GLB・FBX・Blender・テクスチャ"
@@ -28060,7 +28060,7 @@ msgstr "Rapportera detta tema"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "まだ人物がいません。「履歴から」か「アップロード」で、画像を登録してください"
-msgstr ""
+msgstr "Inga karaktärer ännu. Vänligen registrera en bild via ”Historik” eller ”Ladda upp”."
 
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。"
@@ -29848,7 +29848,7 @@ msgstr "Lägg till bild"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "見た目の説明（ストーリーの登場人物に入ります）"
-msgstr ""
+msgstr "Beskrivning av utseende (läggs till i berättelsens karaktärer)"
 
 #: app/components/market/market-home-page.tsx
 msgid "作品を選ぶと画像・タイトル・タグが入ります。高画質の元データや差分、画像集などを販売できます。"
@@ -30074,7 +30074,7 @@ msgstr "Spela {title}"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "画像で指定します・最大{VIDEO_CHARACTERS_PER_VIDEO}人"
-msgstr ""
+msgstr "Ange via bild - Max {VIDEO_CHARACTERS_PER_VIDEO}"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからAIイラストを探す"
@@ -31670,7 +31670,7 @@ msgstr "R18-topplista"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物を追加"
-msgstr ""
+msgstr "Lägg till karaktär"
 
 #: app/components/home-footer.tsx
 msgid "呪文（プロンプト）まとめ"
@@ -31818,7 +31818,7 @@ msgstr "Kassera"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物の画像を選ぶ"
-msgstr ""
+msgstr "Välj karaktärsbild"
 
 #: app/utils/leave-survey.ts
 msgid "名前・ID を変えたい"
@@ -33595,7 +33595,7 @@ msgstr "Förbereder import… (fortsätter även om du stänger sidan)"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "顔や服がはっきり写った画像がおすすめです"
-msgstr ""
+msgstr "Bilder med tydliga ansikten och kläder rekommenderas"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "作品を開く"
@@ -34063,7 +34063,7 @@ msgstr "Pausa"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物を使うときは標準画質です"
-msgstr ""
+msgstr "Standardkvalitet används när karaktärer inkluderas"
 
 #. placeholder {0}: Math.max(1, page)
 #: app/components/book-reader/book-reader.tsx
@@ -34789,7 +34789,7 @@ msgstr "Iskristaller och platinakrona, snö och norrsken"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "人物の画像を参照して、従来モデルで作ります（標準画質・無料枠なし・1秒{VIDEO_CHARACTER_COINS_PER_SEC}コイン）。プロンプトに名前を書くと、その人物として動きます"
-msgstr ""
+msgstr "Genererar med en äldre modell genom att referera till karaktärsbilder (Standardkvalitet, ingen fri kvot, {VIDEO_CHARACTER_COINS_PER_SEC} mynt/sek). Om du skriver namnet i prompten animeras hen som den karaktären."
 
 #: app/config.ts
 msgctxt "meta"
@@ -35271,7 +35271,7 @@ msgstr "Läs vuxenkolumner för personer 18 år och äldre."
 #. placeholder {0}: character.name
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "「{0}」を削除しますか？作った動画や履歴には影響しません"
-msgstr ""
+msgstr "Vill du ta bort ”{0}”? Detta påverkar inte befintliga videor eller historik."
 
 #: app/routes/($lang)._main.coin-sale._index/route.tsx
 msgctxt "meta"
@@ -36074,7 +36074,7 @@ msgstr "4 format: VRM, glTF, FBX och Blender"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "選んだ人物の見た目の説明が、登場人物に入ります（説明は「管理」から直せます）"
-msgstr ""
+msgstr "Beskrivningen av den valda karaktärens utseende läggs till i karaktärerna. (Beskrivningar kan uppdateras under ”Hantera”)"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 #~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
@@ -37258,7 +37258,7 @@ msgstr "Lins"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{name} を登録しました。履歴を消しても残ります"
-msgstr ""
+msgstr "{name} registrerad. Den sparas även om historiken rensas."
 
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-work-picker.tsx
@@ -46334,7 +46334,7 @@ msgstr "Prestation endast tillgänglig under speciella evenemang"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けでは画像そのものを使えないので、登録した見た目の説明を指示に足して作ります。プロンプトに名前を書くと、その人物として動きます"
-msgstr ""
+msgstr "Eftersom bilder inte kan användas för vuxet innehåll läggs registrerade utseendebeskrivningar till i instruktionerna. Om du skriver namnet i prompten animeras hen som den karaktären."
 
 #: app/config.ts
 msgctxt "meta"
@@ -46791,7 +46791,7 @@ msgstr "Visa stöd"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "見た目の説明"
-msgstr ""
+msgstr "Beskrivning av utseende"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53808,7 +53808,7 @@ msgstr "Beställning {title} avslogs. Dina mynt har återbetalats helt"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "履歴から"
-msgstr ""
+msgstr "Från historik"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "続けるほど、特典が増えます"

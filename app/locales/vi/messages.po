@@ -637,7 +637,7 @@ msgstr "Đang dùng LoRA: {pickupModelName}"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録できませんでした"
-msgstr ""
+msgstr "Không thể đăng ký"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "サブスクをキャンセルする"
@@ -1668,7 +1668,7 @@ msgstr "🎁 Ưu đãi hôm nay"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登場人物（任意）"
-msgstr ""
+msgstr "Nhân vật (tùy chọn)"
 
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 msgid "人形のガイドライン（中心線・輪切り）"
@@ -3623,7 +3623,7 @@ msgstr "Đọc trong {minutes} phút"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "名前を入れてください"
-msgstr ""
+msgstr "Vui lòng nhập tên"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
 msgid "R18 のプロフィールを作る"
@@ -6334,7 +6334,7 @@ msgstr "Không bắt buộc"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物の画像を登録すると、いつでも選べます。登録した画像は、履歴を消しても残ります（最大{VIDEO_CHARACTERS_PER_VIDEO}人まで同時に使えます）"
-msgstr ""
+msgstr "Khi bạn đăng ký hình ảnh nhân vật, bạn có thể chọn họ bất cứ lúc nào. Hình ảnh đã đăng ký sẽ được giữ lại ngay cả khi bạn xóa lịch sử (có thể dùng tối đa {VIDEO_CHARACTERS_PER_VIDEO} người cùng lúc)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "解約を取り消したい場合は「解約を取り消す」ボタンを押してください。"
@@ -7930,7 +7930,7 @@ msgstr "Tạm dừng"
 #. placeholder {0}: character.name
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{0} を編集"
-msgstr ""
+msgstr "Chỉnh sửa {0}"
 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "初月半額になるのはどんな人ですか？"
@@ -8737,7 +8737,7 @@ msgstr "Thông tin tạo, bảo vệ, xóa, AI chỉnh sửa v.v."
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "この履歴にはまだ画像がありません"
-msgstr ""
+msgstr "Chưa có hình ảnh nào trong lịch sử này"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "まずは無料で1枚、作ってみよう"
@@ -11287,7 +11287,7 @@ msgstr "Nắm ⇔ Mở"
 #. placeholder {0}: props.characters.length + 1
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物{0}"
-msgstr ""
+msgstr "Nhân vật {0}"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "このモデルでは、描いた線・写真を生成に反映できません（画像から生成か ControlNet を使えるモデルを選んでください）"
@@ -11387,7 +11387,7 @@ msgstr "Chủ đề & Bảng xếp hạng"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "もう1人追加"
-msgstr ""
+msgstr "Thêm một người nữa"
 
 #: app/components/market/market-product-editor.tsx
 msgid "この商品を削除しますか？（購入した人は引き続きダウンロードできます）"
@@ -13687,7 +13687,7 @@ msgstr "Có tiềm năng"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登場人物は{VIDEO_CHARACTERS_PER_VIDEO}人までです"
-msgstr ""
+msgstr "Tối đa {VIDEO_CHARACTERS_PER_VIDEO} nhân vật"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "プランで使えるようになったこと"
@@ -16432,7 +16432,7 @@ msgstr "Tìm kiếm theo tên người dùng"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録して使う"
-msgstr ""
+msgstr "Đăng ký và sử dụng"
 
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "3D の画面を開けませんでした。お使いのブラウザが WebGL に対応しているか確かめてください"
@@ -18826,7 +18826,7 @@ msgstr "Hiển thị nhỏ"
 #. placeholder {0}: props.selectedIds.length
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "決定（{0}人）"
-msgstr ""
+msgstr "Xác nhận ({0} người)"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "画像生成（予約）"
@@ -22858,7 +22858,7 @@ msgstr "Tháng đầu ¥{firstMonthPrice} · từ tháng thứ hai ¥{price}/th�
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録した人物"
-msgstr ""
+msgstr "Nhân vật đã đăng ký"
 
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開しますか？"
@@ -23061,7 +23061,7 @@ msgstr "Hạn chót"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登場人物を選ぶ"
-msgstr ""
+msgstr "Chọn nhân vật"
 
 #: app/lib/pictor-chan/pictor-chan-3d.ts
 msgid "VRM・GLB・FBX・Blender・テクスチャ"
@@ -28060,7 +28060,7 @@ msgstr "Báo cáo chủ đề này"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "まだ人物がいません。「履歴から」か「アップロード」で、画像を登録してください"
-msgstr ""
+msgstr "Chưa có nhân vật nào. Vui lòng đăng ký hình ảnh từ \"Lịch sử\" hoặc \"Tải lên\"."
 
 #: app/routes/($lang)._main.pictor-chan.run._index/route.tsx
 msgid "Aipictors のマスコット「ぴくたーちゃん」が走る、無料の 3D ランゲーム。ブラウザですぐ遊べます。"
@@ -29848,7 +29848,7 @@ msgstr "Thêm hình ảnh"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "見た目の説明（ストーリーの登場人物に入ります）"
-msgstr ""
+msgstr "Mô tả ngoại hình (sẽ được thêm vào nhân vật trong câu chuyện)"
 
 #: app/components/market/market-home-page.tsx
 msgid "作品を選ぶと画像・タイトル・タグが入ります。高画質の元データや差分、画像集などを販売できます。"
@@ -30074,7 +30074,7 @@ msgstr "Phát {title}"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "画像で指定します・最大{VIDEO_CHARACTERS_PER_VIDEO}人"
-msgstr ""
+msgstr "Chỉ định bằng hình ảnh - Tối đa {VIDEO_CHARACTERS_PER_VIDEO} người"
 
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "タグからAIイラストを探す"
@@ -31670,7 +31670,7 @@ msgstr "Bảng xếp hạng R18"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物を追加"
-msgstr ""
+msgstr "Thêm nhân vật"
 
 #: app/components/home-footer.tsx
 msgid "呪文（プロンプト）まとめ"
@@ -31818,7 +31818,7 @@ msgstr "Hủy bỏ"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "人物の画像を選ぶ"
-msgstr ""
+msgstr "Chọn hình ảnh nhân vật"
 
 #: app/utils/leave-survey.ts
 msgid "名前・ID を変えたい"
@@ -33595,7 +33595,7 @@ msgstr "Đang chuẩn bị nhập… (vẫn tiếp tục nếu bạn đóng tran
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "顔や服がはっきり写った画像がおすすめです"
-msgstr ""
+msgstr "Khuyên dùng hình ảnh có khuôn mặt và trang phục rõ nét"
 
 #: app/routes/($lang).my._index/components/my-work-items.tsx
 msgid "作品を開く"
@@ -34063,7 +34063,7 @@ msgstr "Tạm dừng"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物を使うときは標準画質です"
-msgstr ""
+msgstr "Sử dụng chất lượng tiêu chuẩn khi bao gồm nhân vật"
 
 #. placeholder {0}: Math.max(1, page)
 #: app/components/book-reader/book-reader.tsx
@@ -34789,7 +34789,7 @@ msgstr "Tinh thể băng và vương miện bạch kim, tuyết và cực quang"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "人物の画像を参照して、従来モデルで作ります（標準画質・無料枠なし・1秒{VIDEO_CHARACTER_COINS_PER_SEC}コイン）。プロンプトに名前を書くと、その人物として動きます"
-msgstr ""
+msgstr "Tạo bằng mô hình cũ thông qua tham chiếu hình ảnh nhân vật (chất lượng tiêu chuẩn, không có hạn mức miễn phí, {VIDEO_CHARACTER_COINS_PER_SEC} xu/giây). Viết tên trong prompt để nhân vật đó chuyển động."
 
 #: app/config.ts
 msgctxt "meta"
@@ -35271,7 +35271,7 @@ msgstr "Đọc các bài viết dành cho người lớn (trên 18 tuổi)."
 #. placeholder {0}: character.name
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "「{0}」を削除しますか？作った動画や履歴には影響しません"
-msgstr ""
+msgstr "Bạn có muốn xóa \"{0}\" không? Việc này sẽ không ảnh hưởng đến các video hoặc lịch sử hiện có."
 
 #: app/routes/($lang)._main.coin-sale._index/route.tsx
 msgctxt "meta"
@@ -36074,7 +36074,7 @@ msgstr "4 định dạng: VRM, glTF, FBX và Blender"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "選んだ人物の見た目の説明が、登場人物に入ります（説明は「管理」から直せます）"
-msgstr ""
+msgstr "Mô tả ngoại hình của nhân vật đã chọn sẽ được thêm vào danh sách nhân vật. (Bạn có thể cập nhật mô tả trong phần \"Quản lý\")"
 
 #: app/routes/($lang).generation.home/components/generation-home-view.tsx
 #~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
@@ -37258,7 +37258,7 @@ msgstr "Ống kính"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{name} を登録しました。履歴を消しても残ります"
-msgstr ""
+msgstr "Đã đăng ký {name}. Nội dung này sẽ được giữ lại ngay cả khi bạn xóa lịch sử."
 
 #: app/components/market/market-product-editor.tsx
 #: app/components/market/market-work-picker.tsx
@@ -46334,7 +46334,7 @@ msgstr "Thành tích chỉ có thể đạt được trong thời gian sự ki�
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "成人向けでは画像そのものを使えないので、登録した見た目の説明を指示に足して作ります。プロンプトに名前を書くと、その人物として動きます"
-msgstr ""
+msgstr "Vì hình ảnh không thể sử dụng cho nội dung người lớn, mô tả ngoại hình đã đăng ký sẽ được thêm vào chỉ dẫn. Viết tên trong prompt để nhân vật đó chuyển động."
 
 #: app/config.ts
 msgctxt "meta"
@@ -46791,7 +46791,7 @@ msgstr "Hiển thị ủng hộ"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "見た目の説明"
-msgstr ""
+msgstr "Mô tả ngoại hình"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53808,7 +53808,7 @@ msgstr "Yêu cầu đặt hàng {title} đã bị từ chối. Toàn bộ xu đ�
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "履歴から"
-msgstr ""
+msgstr "Từ lịch sử"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "続けるほど、特典が増えます"
