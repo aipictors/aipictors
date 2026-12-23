@@ -1,14 +1,17 @@
-import { expect, mock, test } from "bun:test"
-import { renderToStaticMarkup } from "react-dom/server"
+import { expect, test } from "bun:test"
+import {
+  ApolloClient,
+  ApolloProvider,
+  InMemoryCache,
+} from "@apollo/client/index"
+import type { ReactElement } from "react"
+import { renderToStaticMarkup as renderMarkup } from "react-dom/server"
 import { WorkCreatorNote } from "../work-creator-note"
 
-// 本物のモジュールを残して一部だけ差し替える（mock.module はテストファイルをまたいで残るため）
-const apolloActual = await import("@apollo/client/index")
-
-mock.module("@apollo/client/index", () => ({
-  ...apolloActual,
-  useMutation: () => [async () => ({}), { loading: false }],
-}))
+// useMutation を mock.module で差し替えるとほかのテストファイルにも残るので、本物の Apollo で描く
+const client = new ApolloClient({ cache: new InMemoryCache() })
+const renderToStaticMarkup = (element: ReactElement) =>
+  renderMarkup(<ApolloProvider client={client}>{element}</ApolloProvider>)
 
 test("作者コメントがあれば誰にでも表示する（作者以外に編集は出さない）", () => {
   const html = renderToStaticMarkup(
