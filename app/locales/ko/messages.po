@@ -14479,6 +14479,7 @@ msgstr "광고는 월 40건까지 가능합니다"
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -25435,6 +25436,7 @@ msgstr "레이어를 드래그해서 이동하세요. 오른쪽 위에서 회전
 
 #: app/components/market/market-seller-onboarding.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -30249,6 +30251,7 @@ msgstr "{0} 님의 스티커"
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
@@ -31823,6 +31826,10 @@ msgstr "YouTube용"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
 msgstr "아직 메시지가 없어요. 첫 메시지를 남겨 보세요."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを保存しました"
+msgstr "작가 코멘트를 저장했습니다"
 
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
 msgid "シリーズの並び順を更新しました"
@@ -46044,6 +46051,7 @@ msgid "今月の登録容量"
 msgstr "이번 달 등록 용량"
 
 #: app/components/hide-coin-support-button.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -46097,6 +46105,10 @@ msgstr "선택한 날짜에 주제가 없어요."
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "생성한 이미지가 여기에 표시돼요"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "制作の裏話や補足など、キャプションとは別に書けます（空で保存すると消えます）"
+msgstr "제작 뒷이야기나 보충 설명 등을 캡션과 따로 쓸 수 있어요 (비워서 저장하면 삭제됩니다)"
 
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "3D の構図"
@@ -54107,6 +54119,10 @@ msgstr "해지 절차가 완료되었어요. {date}까지 그대로 이용할 �
 msgid "交流イベント"
 msgstr "교류 이벤트"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメント"
+msgstr "작가 코멘트"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
 msgstr "곡을 불러올 수 없습니다 (mp3 / m4a / wav / ogg)"
@@ -54248,6 +54264,10 @@ msgstr "로그인 창이 차단되었어요. 브라우저에서 팝업을 허용
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI生成コンテンツ"
 msgstr "AI 생성 콘텐츠"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを書く"
+msgstr "작가 코멘트 쓰기"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を生成中です"

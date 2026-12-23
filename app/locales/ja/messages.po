@@ -14479,6 +14479,7 @@ msgstr "広告は月40件までです"
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -25436,6 +25437,7 @@ msgstr "レイヤーをドラッグで移動。右上で回転、右下で拡大
 
 #: app/components/market/market-seller-onboarding.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -30250,6 +30252,7 @@ msgstr "{0} さんのスタンプ"
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
@@ -31824,6 +31827,10 @@ msgstr "YouTube向け"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
 msgstr "まだ書き込みがありません。最初のひとことをどうぞ。"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを保存しました"
+msgstr "作者コメントを保存しました"
 
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
 msgid "シリーズの並び順を更新しました"
@@ -46045,6 +46052,7 @@ msgid "今月の登録容量"
 msgstr "今月の登録容量"
 
 #: app/components/hide-coin-support-button.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -46098,6 +46106,10 @@ msgstr "選択された日付にお題が見つかりませんでした。"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "生成した画像がここに表示されます"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "制作の裏話や補足など、キャプションとは別に書けます（空で保存すると消えます）"
+msgstr "制作の裏話や補足など、キャプションとは別に書けます（空で保存すると消えます）"
 
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "3D の構図"
@@ -54108,6 +54120,10 @@ msgstr "解約の手続きが済んでいます。{date} まではそのまま�
 msgid "交流イベント"
 msgstr "交流イベント"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメント"
+msgstr "作者コメント"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
 msgstr "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
@@ -54249,6 +54265,10 @@ msgstr "ログイン用の画面がブロックされました。ブラウザで
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI生成コンテンツ"
 msgstr "AI生成コンテンツ"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを書く"
+msgstr "作者コメントを書く"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を生成中です"

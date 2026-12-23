@@ -14480,6 +14480,7 @@ msgstr "Les publicités sont limitées à 40 par mois."
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -25437,6 +25438,7 @@ msgstr "Faites glisser le calque pour le déplacer. Tournez en haut à droite, r
 
 #: app/components/market/market-seller-onboarding.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -30251,6 +30253,7 @@ msgstr "Stickers de {0}"
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
@@ -31825,6 +31828,10 @@ msgstr "Pour YouTube"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
 msgstr "Aucun message pour le moment. Soyez le premier à dire quelque chose."
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを保存しました"
+msgstr "Note de l’auteur enregistrée"
 
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
 msgid "シリーズの並び順を更新しました"
@@ -46046,6 +46053,7 @@ msgid "今月の登録容量"
 msgstr "Espace de stockage utilisé ce mois-ci"
 
 #: app/components/hide-coin-support-button.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -46099,6 +46107,10 @@ msgstr "Aucun thème du jour trouvé pour la date sélectionnée."
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "Vos images générées apparaîtront ici"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "制作の裏話や補足など、キャプションとは別に書けます（空で保存すると消えます）"
+msgstr "Coulisses de la création, compléments, etc., séparément de la légende (enregistrez vide pour la supprimer)"
 
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "3D の構図"
@@ -54109,6 +54121,10 @@ msgstr "Votre annulation est confirmée. Vous pouvez continuer à utiliser Lite 
 msgid "交流イベント"
 msgstr "Événement communautaire"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメント"
+msgstr "Note de l’auteur"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
 msgstr "Impossible de lire le fichier musical (mp3 / m4a / wav / ogg)"
@@ -54250,6 +54266,10 @@ msgstr "La fenêtre de connexion a été bloquée. Autorisez les fenêtres pop-u
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI生成コンテンツ"
 msgstr "Contenu généré par l'IA"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを書く"
+msgstr "Ajouter une note de l’auteur"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を生成中です"

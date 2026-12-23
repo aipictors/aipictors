@@ -14479,6 +14479,7 @@ msgstr "廣告每月最多 40 則。"
 #: app/routes/($lang)._main.$user.albums.$album._index/components/album-article-header.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-editor-button.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-contents.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-mode-switch.tsx
@@ -25436,6 +25437,7 @@ msgstr "拖曳圖層來移動。右上角旋轉，右下角縮放。"
 
 #: app/components/market/market-seller-onboarding.tsx
 #: app/components/user-models/user-model-edit-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-mobile-panel.tsx
 #: app/routes/($lang)._main.stickers._index/components/sticker-toolbar.tsx
@@ -30250,6 +30252,7 @@ msgstr "{0} 的貼圖"
 #: app/routes/($lang)._main.posts.$post._index/components/delete-sticker-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/delete-work-confirm-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 #: app/routes/($lang)._main.search/components/search-box.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
@@ -31824,6 +31827,10 @@ msgstr "適用於 YouTube"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-lobby-section.tsx
 msgid "まだ書き込みがありません。最初のひとことをどうぞ。"
 msgstr "還沒有訊息，來說第一句話吧。"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを保存しました"
+msgstr "已儲存作者的話"
 
 #: app/routes/($lang).my._index/components/albums-sortable-list.tsx
 msgid "シリーズの並び順を更新しました"
@@ -46045,6 +46052,7 @@ msgid "今月の登録容量"
 msgstr "本月使用的容量"
 
 #: app/components/hide-coin-support-button.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-pickup-edit-dialog.tsx
 #: app/routes/($lang).generation_.chat/components/chat-result-grid.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
@@ -46098,6 +46106,10 @@ msgstr "所選日期沒有主題。"
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-output.tsx
 msgid "生成した画像がここに表示されます"
 msgstr "生成的圖片會顯示在這裡"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "制作の裏話や補足など、キャプションとは別に書けます（空で保存すると消えます）"
+msgstr "可以在說明之外寫創作花絮、補充等（留空儲存即刪除）"
 
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "3D の構図"
@@ -54108,6 +54120,10 @@ msgstr "已完成取消手續。可照常使用至 {date}，且不會收費。"
 msgid "交流イベント"
 msgstr "交流活動"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメント"
+msgstr "作者的話"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "曲を読み込めませんでした（mp3 / m4a / wav / ogg）"
 msgstr "無法讀取音樂檔案（mp3 / m4a / wav / ogg）"
@@ -54249,6 +54265,10 @@ msgstr "登入視窗遭到封鎖。請在瀏覽器中允許彈出式視窗後再
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "AI生成コンテンツ"
 msgstr "AI 生成內容"
+
+#: app/routes/($lang)._main.posts.$post._index/components/work-creator-note.tsx
+msgid "作者コメントを書く"
+msgstr "寫作者的話"
 
 #: app/routes/($lang)._main.posts.$post._index/components/ai-evaluation-display.tsx
 msgid "AI評価を生成中です"

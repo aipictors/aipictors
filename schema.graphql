@@ -4441,6 +4441,9 @@ type Mutation {
   """作品を更新する"""
   updateWork(input: UpdateWorkInput!): WorkNode!
 
+  """作品の作者コメントを変更する（空で消す。自分の作品だけ）"""
+  updateWorkCreatorNote(input: UpdateWorkCreatorNoteInput!): WorkNode!
+
   """作品のタグを更新する"""
   updateWorkTags(input: UpdateWorkTagsInput!): WorkNode!
 
@@ -7034,6 +7037,12 @@ input UpdateWorkInput {
   videoUrl: String
 }
 
+input UpdateWorkCreatorNoteInput {
+  """作者コメント（1000 文字まで。空で消す）"""
+  note: String!
+  workId: ID!
+}
+
 input UpdateWorkTagsInput {
   """作品ID"""
   id: ID!
@@ -8581,6 +8590,9 @@ type WorkNode implements Node {
 
   """作成日"""
   createdAt: Int!
+
+  """作者コメント（キャプションとは別の制作の裏話・補足など）。書いていなければ null"""
+  creatorNote: String
 
   """デイリーランキング"""
   dailyRanking: Int

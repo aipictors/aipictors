@@ -14,6 +14,7 @@ export const workArticleFragment = graphql(
     rating
     description
     isCaptionBeforeBody
+    creatorNote
     isSensitive
     enTitle
     titleTranslations { locale text }
@@ -234,6 +235,7 @@ export const sensitiveWorkArticleFragment = graphql(
     rating
     description
     isCaptionBeforeBody
+    creatorNote
     isSensitive
     enTitle
     titleTranslations { locale text }

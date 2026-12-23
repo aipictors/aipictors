@@ -35,6 +35,7 @@ import type {
 } from "~/routes/($lang)._main.posts.$post._index/components/work-article-fragments"
 import { WorkArticleGenerationParameters } from "~/routes/($lang)._main.posts.$post._index/components/work-article-generation-parameters"
 import { WorkArticleTags } from "~/routes/($lang)._main.posts.$post._index/components/work-article-tags"
+import { WorkCreatorNote } from "~/routes/($lang)._main.posts.$post._index/components/work-creator-note"
 import { WorkAuthorFollowButton } from "~/routes/($lang)._main.posts.$post._index/components/work-author-follow-button"
 import { WorkImageView } from "~/routes/($lang)._main.posts.$post._index/components/work-image-view"
 import { WorkImagesEndCard } from "~/routes/($lang)._main.posts.$post._index/components/work-images-end-card"
@@ -400,6 +401,15 @@ export function WorkArticle(props: Props) {
           />
         </div>
         {!isCaptionBeforeBody && descriptionView}
+        <WorkCreatorNote
+          workId={props.work.id}
+          note={props.work.creatorNote ?? null}
+          isOwner={
+            props.work.user !== null &&
+            props.work.user !== undefined &&
+            props.work.user.id === appContext.userId
+          }
+        />
         {props.work.relatedUrl !== null &&
           props.work.relatedUrl !== "undefined" &&
           props.work.relatedUrl?.length > 0 && (
