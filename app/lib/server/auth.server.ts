@@ -8,6 +8,8 @@ export type VerifiedViewer = {
   isModerator: boolean
   userEmail: string | null
   currentPassType: string | null
+  /** パスの取得だけ失敗した（currentPassType の null は「プランなし」と言い切れない）。覚えておかない */
+  currentPassUnknown?: boolean
 }
 
 const VERIFIED_VIEWER_TTL_MS = 30_000
@@ -33,13 +35,15 @@ export const verifyViewerFromGraphQL = async (props: {
   }
   // GraphQL が一時的に失敗しただけのときは、もう一度だけ確かめる
   // （決済のボタンを押した人が「ログインしていない」扱いになり、決済画面を開けないことがあった）
+  // パスの取得だけ失敗して currentPass が null になったときも同じ（有料の人が「プランなし」の扱いになる）
   let result = await fetchVerifiedViewer(props).catch(() => "failed" as const)
-  if (result === "failed") {
+  if (result === "failed" || result?.currentPassUnknown === true) {
     await new Promise((resolve) => setTimeout(resolve, 250))
     result = await fetchVerifiedViewer(props).catch(() => "failed" as const)
   }
   const viewer = result === "failed" ? null : result
-  if (viewer !== null) {
+  // パスが分からないまま 30 秒覚えると、その間ずっと無料の扱いになるので覚えない
+  if (viewer !== null && viewer.currentPassUnknown !== true) {
     if (verifiedViewers.size >= VERIFIED_VIEWER_MAX_ENTRIES) {
       verifiedViewers.clear()
     }
@@ -99,6 +103,8 @@ const fetchVerifiedViewer = async (props: {
   const isModerator = json.data?.viewer?.isModerator === true
   const userEmail = json.data?.viewer?.user?.mailAddress ?? null
   const currentPassType = json.data?.viewer?.currentPass?.type ?? null
+  const currentPassUnknown =
+    json.data?.viewer?.currentPass == null && (json.errors?.length ?? 0) > 0
 
   if (!viewerId || !userId) {
     // viewer を取れずにエラーが返ったときは、一時的な失敗かもしれない
@@ -107,5 +113,12 @@ const fetchVerifiedViewer = async (props: {
       : null
   }
 
-  return { viewerId, userId, isModerator, userEmail, currentPassType }
+  return {
+    viewerId,
+    userId,
+    isModerator,
+    userEmail,
+    currentPassType,
+    ...(currentPassUnknown ? { currentPassUnknown } : {}),
+  }
 }

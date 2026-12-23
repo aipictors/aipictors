@@ -72,6 +72,18 @@ export async function action({ request, context }: ActionFunctionArgs) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
 
+  // プランを読み込めていないまま送ると、有料の人が無料のプランの扱いになる
+  if (viewer.currentPassUnknown === true) {
+    return toJsonResponse(
+      {
+        error:
+          "プランの情報を読み込めませんでした。少し待ってからもう一度お試しください。",
+        data: null,
+      },
+      503,
+    )
+  }
+
   const parsedBody = safeParse(bodySchema, await request.json())
   if (!parsedBody.success) {
     return toJsonResponse({ error: "Invalid request body", data: null }, 400)
