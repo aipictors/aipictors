@@ -2,7 +2,10 @@ import type { ActionFunctionArgs } from "@remix-run/cloudflare"
 import { number, object, optional, safeParse, string } from "valibot"
 import { verifyViewerFromGraphQL } from "~/lib/server/auth.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
-import { callAipictorsApi } from "~/lib/server/viewer-api-route.server"
+import {
+  callAipictorsApi,
+  passUnknownResponse,
+} from "~/lib/server/viewer-api-route.server"
 import {
   calcOfferBonusCoins,
   calcSalePriceYen,
@@ -182,6 +185,8 @@ export async function action({ request, context }: ActionFunctionArgs) {
   if (!viewer) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
+  // プランを読めていないまま進めると、有料の人が無料のプランとして扱われる（付与・上乗せが変わる）
+  if (viewer.currentPassUnknown === true) return passUnknownResponse()
 
   const parsedBody = safeParse(bodySchema, await request.json())
   if (!parsedBody.success) {

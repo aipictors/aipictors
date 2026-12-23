@@ -49,4 +49,10 @@ describe("hasTransientGraphQLError", () => {
       ]),
     ).toBe(true)
   })
+
+  test("プランだけ読めなかったときも取り直す（有料の人が無料の表示のままにならない）", () => {
+    expect(
+      hasTransientGraphQLError([{ message: "現在のパスの取得に失敗しました。" }]),
+    ).toBe(true)
+  })
 })

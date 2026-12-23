@@ -107,6 +107,9 @@ const calculateCustomCoinBreakdown = (
   }
 }
 
+/** 残高の読み直しの待ち時間（1 回目はすぐ） */
+const BALANCE_RETRY_DELAYS_MS = [0, 800, 2000]
+
 export function SupportButton(props: Props) {
   // 推しを表示しない設定の人には推すボタンを出さない
   const isHideCoinSupport = useHideCoinSupport()
@@ -199,13 +202,18 @@ function SupportButtonContent({
     setCurrentPremiumCoinBalance(premiumCoinBalance)
   }, [premiumCoinBalance])
 
-  const reloadBalance = async () => {
+  // 残高を読めなかった（通信が一時的に切れたなど）。押せないままにせず、読み直すボタンを出す
+  const [isBalanceLoadFailed, setIsBalanceLoadFailed] = useState(false)
+
+  /** 残高を 1 回読む。読めたら true、一時的な失敗（通信の切断・5xx）なら null、それ以外の失敗は false */
+  const loadBalanceOnce = async (): Promise<boolean | null> => {
     try {
       const headers = await getViewerRequestHeaders({
         includeJsonContentType: true,
       })
       // ボタンに触れたときの先読みと押したときの読み直しが重なったら 1 回にまとめる
       const res = await fetchCoinSummaryShared(headers, targetUserId)
+      if (res.status >= 500 || res.status === 429) return null
 
       const json = (await res.json()) as {
         error?: string
@@ -217,16 +225,32 @@ function SupportButtonContent({
       }
 
       if (!res.ok || json.error || !json.data) {
-        return
+        return false
       }
 
       setCurrentFreeCoinBalance(json.data.freeBalance ?? 0)
       setCurrentPremiumCoinBalance(json.data.premiumBalance ?? 0)
       setSupportTarget(json.data.supportTarget ?? null)
       setIsBalanceLoaded(true)
+      setIsBalanceLoadFailed(false)
+      return true
     } catch {
-      return
+      return null
     }
+  }
+
+  /**
+   * 残高を読む。一時的な失敗は少し待って 2 回まで読み直す
+   * （通信が一瞬切れただけで残高が「…」のまま推せなくなっていた。Discord #不具合 1585322606603804735）
+   */
+  const reloadBalance = async () => {
+    for (const delay of BALANCE_RETRY_DELAYS_MS) {
+      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay))
+      const result = await loadBalanceOnce()
+      if (result === true) return
+      if (result === false) break
+    }
+    setIsBalanceLoadFailed(true)
   }
 
   /** 残高をまだ知らないときは、ボタンに触れた時点（押す少し前）に取りに行く */
@@ -577,6 +601,22 @@ function SupportButtonContent({
                   </button>
                 ))}
               </div>
+              {!isBalanceLoaded && isBalanceLoadFailed && (
+                <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-muted-foreground text-xs">
+                  <span>{t`コインの残高を読み込めませんでした`}</span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="secondary"
+                    onClick={() => {
+                      setIsBalanceLoadFailed(false)
+                      void reloadBalance()
+                    }}
+                  >
+                    {t`再読み込み`}
+                  </Button>
+                </div>
+              )}
               {!isPremiumAccepted && (
                 <p className="rounded-xl bg-muted p-3 text-muted-foreground text-xs">
                   {t`この作者はプレミアムコインでの応援を受け付けていません。フリーコインで推せます`}

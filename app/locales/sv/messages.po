@@ -171,6 +171,10 @@ msgstr "Slott ovanför molnen"
 msgid "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。"
 msgstr "Även om du inte får något e-postmeddelande är uppsägningen klar så länge du ser det här meddelandet och slutdatumet."
 
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "Bildtexten får max vara 10000 tecken"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り色"
 msgstr "Konturfärg"
@@ -1449,6 +1453,8 @@ msgid "選択中の作品"
 msgstr "Valda verk"
 
 #: app/components/model-library/model-library.tsx
+#: app/components/support-button.tsx
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
@@ -24374,10 +24380,6 @@ msgstr "{label} ×{count}"
 msgid "街・建物"
 msgstr "Stad & byggnader"
 
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは20000文字以内で入力してください"
-msgstr "Den engelska bildtexten får vara högst 20000 tecken"
-
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
 msgstr "Skriv på japanska"
@@ -30295,6 +30297,10 @@ msgstr "Ingen betalning krävs just nu. Det fortsätter till en månadskostnad p
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
 msgstr "MP4, upp till {maxSizeLabel}"
+
+#: app/components/work/sticker-dialog.tsx
+msgid "スタンプを読み込めませんでした"
+msgstr "Det gick inte att läsa in klistermärkena"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "使うときは、作品のどこかに「{PICTOR_CHAN_CREDIT}」の表記をお願いします。"
@@ -37754,6 +37760,10 @@ msgstr "Riktlinjer för användning"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "För mer information, se <0>Villkor för premiummynt</0>, <1>Information enligt lagen om specificerade handelstransaktioner</1> och <2>Användarvillkor</2>."
+
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "Den engelska bildtexten får vara högst 20000 tecken"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "右の人"
@@ -52031,6 +52041,10 @@ msgstr "Jag vill börja om på nytt"
 msgid "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
 msgstr "Får en knapp till sidan i ditt verks relaterade länk (portfolio, butik, beställningar...)"
 
+#: app/components/support-button.tsx
+msgid "コインの残高を読み込めませんでした"
+msgstr "Det gick inte att läsa in ditt myntsaldo"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "ページの表示"
 msgstr "Sidor"
@@ -53487,10 +53501,6 @@ msgstr "Bläddra bland verk"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクション"
 msgstr "Reaktion"
-
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは10000文字以内で入力してください"
-msgstr "Bildtexten får max vara 10000 tecken"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

@@ -2,7 +2,7 @@ import { ApolloLink, type FetchResult, Observable } from "@apollo/client/index"
 import { getMainDefinition } from "@apollo/client/utilities"
 import { hasTransientGraphQLError } from "~/lib/transient-graphql-error"
 
-const MAX_RETRIES = 2
+const MAX_RETRIES = 3
 
 const isQuery = (operation: Parameters<typeof getMainDefinition>[0]) => {
   const definition = getMainDefinition(operation)

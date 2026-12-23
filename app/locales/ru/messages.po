@@ -171,6 +171,10 @@ msgstr "Замок над облаками"
 msgid "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。"
 msgstr "Даже если письмо не пришло, отмена завершена, если вы видите это уведомление и дату окончания."
 
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "Описание должно содержать не более 10000 символов"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り色"
 msgstr "Цвет обводки"
@@ -1449,6 +1453,8 @@ msgid "選択中の作品"
 msgstr "Выбранные работы"
 
 #: app/components/model-library/model-library.tsx
+#: app/components/support-button.tsx
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
@@ -24372,10 +24378,6 @@ msgstr "{label} ×{count} шт."
 msgid "街・建物"
 msgstr "Город и здания"
 
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは20000文字以内で入力してください"
-msgstr "Описание на английском должно содержать не более 20000 символов"
-
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
 msgstr "Ввод на японском"
@@ -30293,6 +30295,10 @@ msgstr "Оплата сейчас не требуется. Продление п
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
 msgstr "MP4, до {maxSizeLabel}"
+
+#: app/components/work/sticker-dialog.tsx
+msgid "スタンプを読み込めませんでした"
+msgstr "Не удалось загрузить стикеры"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "使うときは、作品のどこかに「{PICTOR_CHAN_CREDIT}」の表記をお願いします。"
@@ -37752,6 +37758,10 @@ msgstr "Правила использования"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "Подробнее см. <0>Правила использования премиум-монет</0>, <1>Информацию в соответствии с законом о коммерческих сделках</1> и <2>Пользовательское соглашение</2>."
+
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "Описание на английском должно содержать не более 20000 символов"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "右の人"
@@ -52029,6 +52039,10 @@ msgstr "Хочу навести порядок в работах и начать
 msgid "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
 msgstr "Появится кнопка на страницу из «связанной ссылки» вашей работы (портфолио, магазин, прием заказов и т.д.)"
 
+#: app/components/support-button.tsx
+msgid "コインの残高を読み込めませんでした"
+msgstr "Не удалось загрузить баланс монет"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "ページの表示"
 msgstr "Страницы"
@@ -53485,10 +53499,6 @@ msgstr "Смотреть работы"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクション"
 msgstr "Реакции"
-
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは10000文字以内で入力してください"
-msgstr "Описание должно содержать не более 10000 символов"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

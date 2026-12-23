@@ -29,8 +29,24 @@ export const requireViewer = async (
   if (!viewer) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
+  // 課金まわりはプランで答えが変わるので、プランを読めていないまま「プランなし」として進めない
+  if (viewer.currentPassUnknown === true) return passUnknownResponse()
   return viewer
 }
+
+/**
+ * プランの情報だけ一時的に読めなかったときの応答（有料の人を無料のプランとして扱わない）。
+ * 画面は少し待って読み直す。Discord #不具合 サントリナさん 1585320063559278674
+ */
+export const passUnknownResponse = () =>
+  toJsonResponse(
+    {
+      error:
+        "プランの情報を読み込めませんでした。少し待ってからもう一度お試しください。",
+      data: null,
+    },
+    503,
+  )
 
 /**
  * aipictors-api を内部トークンで呼ぶ。応答の { error, data } をそのまま返す

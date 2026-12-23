@@ -171,6 +171,10 @@ msgstr "雲の上のお城"
 msgid "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。"
 msgstr "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。"
 
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "キャプションは10000文字以内で入力してください"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り色"
 msgstr "縁取り色"
@@ -1449,6 +1453,8 @@ msgid "選択中の作品"
 msgstr "選択中の作品"
 
 #: app/components/model-library/model-library.tsx
+#: app/components/support-button.tsx
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
@@ -24373,10 +24379,6 @@ msgstr "{label} ×{count}枚"
 msgid "街・建物"
 msgstr "街・建物"
 
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは20000文字以内で入力してください"
-msgstr "英語のキャプションは20000文字以内で入力してください"
-
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
 msgstr "日本語で入力"
@@ -30294,6 +30296,10 @@ msgstr "今回のお支払いはありません。{scheduledDateText} から月�
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
 msgstr "MP4・{maxSizeLabel}まで"
+
+#: app/components/work/sticker-dialog.tsx
+msgid "スタンプを読み込めませんでした"
+msgstr "スタンプを読み込めませんでした"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "使うときは、作品のどこかに「{PICTOR_CHAN_CREDIT}」の表記をお願いします。"
@@ -37753,6 +37759,10 @@ msgstr "使用上の注意"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
+
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "英語のキャプションは20000文字以内で入力してください"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "右の人"
@@ -52030,6 +52040,10 @@ msgstr "作品を整理して始め直したい"
 msgid "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
 msgstr "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
 
+#: app/components/support-button.tsx
+msgid "コインの残高を読み込めませんでした"
+msgstr "コインの残高を読み込めませんでした"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "ページの表示"
 msgstr "ページの表示"
@@ -53486,10 +53500,6 @@ msgstr "作品を見てみる"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクション"
 msgstr "リアクション"
-
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは10000文字以内で入力してください"
-msgstr "キャプションは10000文字以内で入力してください"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

@@ -4,6 +4,7 @@ import { createCoinNotificationsViaGraphQL } from "~/lib/server/coin-notificatio
 import { getCoinSummaryFromApi } from "~/lib/server/coins-api.server"
 import { getServerEnvValue } from "~/lib/server/env.server"
 import { toJsonResponse } from "~/lib/server/json-response.server"
+import { passUnknownResponse } from "~/lib/server/viewer-api-route.server"
 
 export async function loader({ request, context }: LoaderFunctionArgs) {
   if (request.method !== "GET") {
@@ -36,6 +37,8 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   if (!viewer) {
     return toJsonResponse({ error: "Unauthorized", data: null }, 401)
   }
+  // プランを読めていないまま進めると、有料の人が無料のプランとして扱われる（付与・上乗せが変わる）
+  if (viewer.currentPassUnknown === true) return passUnknownResponse()
 
   try {
     const searchParams = new URL(request.url).searchParams

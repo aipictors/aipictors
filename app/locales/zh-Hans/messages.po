@@ -171,6 +171,10 @@ msgstr "云端城堡"
 msgid "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。"
 msgstr "即使没有收到邮件，只要能看到此提示和预计结束日，取消手续就已完成。"
 
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "说明请限制在10000个字符以内"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り色"
 msgstr "描边颜色"
@@ -1449,6 +1453,8 @@ msgid "選択中の作品"
 msgstr "已选作品"
 
 #: app/components/model-library/model-library.tsx
+#: app/components/support-button.tsx
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
@@ -24373,10 +24379,6 @@ msgstr "{label} ×{count}张"
 msgid "街・建物"
 msgstr "城市、建筑物"
 
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは20000文字以内で入力してください"
-msgstr "英文说明请控制在20000字符以内"
-
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
 msgstr "用日语输入"
@@ -30294,6 +30296,10 @@ msgstr "本次无需付款。订阅将从 {scheduledDateText} 起以每月 {rene
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
 msgstr "MP4，最大 {maxSizeLabel}"
+
+#: app/components/work/sticker-dialog.tsx
+msgid "スタンプを読み込めませんでした"
+msgstr "无法加载贴纸"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "使うときは、作品のどこかに「{PICTOR_CHAN_CREDIT}」の表記をお願いします。"
@@ -37753,6 +37759,10 @@ msgstr "使用须知"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "详情请参阅<0>高级金币条款</0>、<1>基于特定商业交易法的标示</1>和<2>使用条款</2>。"
+
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "英文说明请控制在20000字符以内"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "右の人"
@@ -52030,6 +52040,10 @@ msgstr "想整理作品并重新开始"
 msgid "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
 msgstr "会附带指向作品“相关链接”中页面的按钮（作品集、商店、接稿等）"
 
+#: app/components/support-button.tsx
+msgid "コインの残高を読み込めませんでした"
+msgstr "无法加载金币余额"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "ページの表示"
 msgstr "页面显示"
@@ -53486,10 +53500,6 @@ msgstr "浏览作品"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクション"
 msgstr "回应"
-
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは10000文字以内で入力してください"
-msgstr "说明请限制在10000个字符以内"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

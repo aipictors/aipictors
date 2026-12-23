@@ -178,6 +178,10 @@ msgstr "Castle above the clouds"
 msgid "メールが届かない場合でも、この表示と解約予定日が見えていれば解約手続きは完了しています。"
 msgstr "Even if you don't get an email, the cancellation is complete as long as you see this notice and the end date."
 
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "Caption must be 10000 characters or less"
+
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 msgid "縁取り色"
 msgstr "Outline color"
@@ -1456,6 +1460,8 @@ msgid "選択中の作品"
 msgstr "Selected works"
 
 #: app/components/model-library/model-library.tsx
+#: app/components/support-button.tsx
+#: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
@@ -24380,10 +24386,6 @@ msgstr "{label} ×{count}"
 msgid "街・建物"
 msgstr "City & Buildings"
 
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは20000文字以内で入力してください"
-msgstr "English caption must be 20000 characters or less"
-
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
 msgstr "Write in Japanese"
@@ -30301,6 +30303,10 @@ msgstr "No payment is required at this time. It will continue at {renewalLocalPr
 #: app/routes/($lang)._main.new.image/components/post-form-item-video.tsx
 msgid "MP4・{maxSizeLabel}まで"
 msgstr "MP4, up to {maxSizeLabel}"
+
+#: app/components/work/sticker-dialog.tsx
+msgid "スタンプを読み込めませんでした"
+msgstr "Couldn't load stickers"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-3d-section.tsx
 msgid "使うときは、作品のどこかに「{PICTOR_CHAN_CREDIT}」の表記をお願いします。"
@@ -37760,6 +37766,10 @@ msgstr "Usage guidelines"
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "くわしくは<0>プレミアムコイン規約</0>・<1>特定商取引法に基づく表記</1>・<2>利用規約</2>をご覧ください。"
 msgstr "For details, please see the <0>Premium Coin Terms</0>, <1>Notation based on the Specified Commercial Transactions Law</1>, and <2>Terms of Use</2>."
+
+#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "English caption must be 20000 characters or less"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "右の人"
@@ -52037,6 +52047,10 @@ msgstr "I want a fresh start"
 msgid "作品の「関連リンク」に入れたページへのボタンが付きます（作品集・ショップ・依頼の受付など）"
 msgstr "Gets a button to the page in your work's related link (portfolio, shop, commissions…)"
 
+#: app/components/support-button.tsx
+msgid "コインの残高を読み込めませんでした"
+msgstr "Couldn't load your coin balance"
+
 #: app/components/book-reader/book-reader.tsx
 msgid "ページの表示"
 msgstr "Pages"
@@ -53493,10 +53507,6 @@ msgstr "Browse artworks"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リアクション"
 msgstr "Reaction"
-
-#: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは10000文字以内で入力してください"
-msgstr "Caption must be 10000 characters or less"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

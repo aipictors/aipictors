@@ -95,7 +95,12 @@ export function StickerDialog(props: Props): React.ReactNode {
         ? "CREATOR"
         : "DATE_CREATED"
 
-  const { data: stickers = null, refetch } = useQuery(viewerUserStickersQuery, {
+  const {
+    data: stickers = null,
+    refetch,
+    error: stickersError,
+    loading: isStickersLoading,
+  } = useQuery(viewerUserStickersQuery, {
     skip: !props.isOpen || appContext.isNotLoggedIn,
     variables: {
       limit: maxStickersPage,
@@ -379,6 +384,22 @@ export function StickerDialog(props: Props): React.ReactNode {
             pinnedCount={pinnedStickers.length}
           />
         </div>
+        {/* 通信が一時的に切れてスタンプを読めなかったとき、空のまま（暗いまま）にせず読み直せるようにする。Discord #不具合 1585322606603804735 */}
+        {stickersError && !isStickersLoading && !stickers?.viewer?.userStickers?.length && (
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-muted-foreground text-sm">
+            <span>{t`スタンプを読み込めませんでした`}</span>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() => {
+                void refetch()
+              }}
+            >
+              {t`再読み込み`}
+            </Button>
+          </div>
+        )}
         <ScrollArea
           ref={scrollAreaRef}
           className="-mr-2 min-h-0 flex-1 [&_[data-radix-scroll-area-viewport]>div]:!block"
