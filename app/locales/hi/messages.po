@@ -38192,6 +38192,10 @@ msgstr "लाइक, कमेंट और पोस्ट करें"
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "आपके प्लान से हर दिन मिलने वाले फ़्री कॉइन सपोर्ट, गाचा, अवतार फ़्रेम और कमीशन के लिए भी इस्तेमाल होते हैं। ये आधी रात को रीसेट होते हैं, इसलिए उसी दिन खर्च करना फ़ायदेमंद है।"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "हल किया गया ·"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "रेटिंग गाइड जोड़ी गई। 'सभी उम्र', 'R-15', 'R-18', और 'R-18G' के लिए दिशा-निर्देश, भ्रम होने पर निर्णय कैसे लें, और पोस्ट करते समय ध्यान रखने योग्य बातें।"
@@ -43836,6 +43840,11 @@ msgstr "ग्रैव्योर से लेकर एनीमे स्�
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "जॉइंट"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "पिछली पूछताछ देखें ({0})"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"

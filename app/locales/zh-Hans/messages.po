@@ -38193,6 +38193,10 @@ msgstr "点赞、评论和发布"
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "方案每天发放的免费金币也可用于应援、扭蛋、头像框和约稿。免费金币会在当天 0 点重置，每天用完最划算。"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "已解决・"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "新增年龄分级指南。包含全年龄、R-15、R-18、R-18G的内容标准、选择方式，以及投稿时的注意事项。"
@@ -43837,6 +43841,11 @@ msgstr "从写真到动漫风格！"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "关节"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "查看过往咨询（{0}件）"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"

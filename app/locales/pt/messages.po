@@ -38193,6 +38193,10 @@ msgstr "Curtir, comentar e publicar obras"
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "As moedas grátis que seu plano envia todo dia também servem para apoio, gacha, molduras de avatar e encomendas. Elas zeram à meia-noite, então use-as a cada dia."
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "Resolvido ·"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "Guia de classificação etária adicionado. Diretrizes para Livre, R-15, R-18 e R-18G, como decidir em caso de dúvida e o que ter em mente ao publicar."
@@ -43837,6 +43841,11 @@ msgstr "Do estilo gravure ao anime!"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "Articulação"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "Ver consultas anteriores ({0})"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"

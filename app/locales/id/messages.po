@@ -38194,6 +38194,10 @@ msgstr "Suka, komentar, dan posting karya"
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "Koin gratis yang didapat setiap hari dari paket juga dapat digunakan untuk dukungan, gacha, bingkai avatar, dan komisi. Gunakan di hari yang sama agar lebih menguntungkan."
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "Selesai ·"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "Menambahkan Panduan Kategori Usia. Panduan untuk Semua Umur, R-15, R-18, dan R-18G, cara menentukan kategori saat ragu, dan hal-hal yang perlu diperhatikan saat memposting."
@@ -43838,6 +43842,11 @@ msgstr "Dari Gravure ke Gaya Anime!"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "Sendi"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "Lihat konsultasi sebelumnya ({0})"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"

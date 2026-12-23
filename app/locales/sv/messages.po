@@ -38194,6 +38194,10 @@ msgstr "Gilla, kommentera och publicera"
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "Gratismynten du får varje dag i ditt abonnemang fungerar även för stöd, gacha, avatarramar och beställningar. De nollställs vid midnatt, så använd dem samma dag."
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "Löst ·"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "Lade till guide för ålderskategorier. Riktlinjer för Alla åldrar, R-15, R-18 och R-18G, hur man väljer när man är osäker, och vad man bör tänka på vid publicering."
@@ -43838,6 +43842,11 @@ msgstr "Från fotomodell till anime!"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "Led"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "Visa tidigare förfrågningar ({0})"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"

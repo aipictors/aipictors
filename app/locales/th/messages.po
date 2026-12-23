@@ -38195,6 +38195,10 @@ msgstr "ถูกใจ แสดงความคิดเห็น และ�
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "เหรียญฟรีที่ได้ทุกวันจากแพ็กเกจสามารถใช้สำหรับสนับสนุน เล่นกาชา กรอบรูปโปรไฟล์ และคอมมิชชันได้ คุ้มค่าที่สุดหากใช้ให้หมดภายในวันนั้น"
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "แก้ไขแล้ว ·"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "เพิ่มคู่มือระดับอายุแล้ว แนะนำแนวทางสำหรับทุกวัย, R-15, R-18 และ R-18G วิธีตัดสินใจเมื่อไม่แน่ใจ และข้อควรระวังในการโพสต์"
@@ -43839,6 +43843,11 @@ msgstr "ตั้งแต่กราเวียร์ไปจนถึงส
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "ข้อต่อ"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "ดูคำถามก่อนหน้า ({0} รายการ)"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"

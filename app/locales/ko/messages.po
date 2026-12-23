@@ -38192,6 +38192,10 @@ msgstr "좋아요, 댓글, 작품 게시"
 #~ msgid "プランで毎日届くフリーコインは、推し・ガチャ・アイコン枠・リクエストにも使えます。その日のうちに使い切るのがおトクです。"
 #~ msgstr "플랜으로 매일 받는 무료 코인은 응원, 가챠, 아이콘 프레임, 의뢰에도 쓸 수 있어요. 그날 안에 다 쓰는 게 이득이에요."
 
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "解決済み・"
+msgstr "해결됨 ·"
+
 #: app/routes/($lang)._main.help._index/components/help-guide-meta.ts
 msgid "年齢区分ガイドを追加。全年齢・R-15・R-18・R-18G の中身の目安と、迷ったときの決め方、投稿するときに気をつけること"
 msgstr "등급 가이드를 추가했습니다. 전체 이용가, R-15, R-18, R-18G의 기준과 망설여질 때 결정하는 방법, 게시 시 주의사항을 안내합니다."
@@ -43836,6 +43840,11 @@ msgstr "그라비아부터 애니메이션풍까지!"
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "関節"
 msgstr "관절"
+
+#. placeholder {0}: pastTickets.length
+#: app/routes/($lang)._main.support.chat/components/support-desk.tsx
+msgid "以前の相談を見る（{0}件）"
+msgstr "이전 문의 보기({0}건)"
 
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "このモデルでよく描かれるもの"
