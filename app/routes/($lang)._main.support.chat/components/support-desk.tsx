@@ -365,6 +365,11 @@ export function SupportDesk() {
     textareaRef.current?.focus()
   }
 
+  // 今開いている相談のほかに、以前の相談（新しい相談を始めると画面から消えてしまうので、開き直せるようにする）
+  const pastTickets = (thread?.tickets ?? []).filter(
+    (item) => item.id !== ticket?.id,
+  )
+
   const showWelcome = !isLoading && (!isOpenTicket || messages.length === 0)
   const lastAiMessageId = [...messages]
     .reverse()
@@ -392,6 +397,37 @@ export function SupportDesk() {
           </Button>
         )}
       </div>
+
+      {pastTickets.length > 0 && (
+        <details className="border-b px-3 py-2 text-sm md:px-4">
+          <summary className="cursor-pointer text-muted-foreground">
+            {t`以前の相談を見る（${pastTickets.length}件）`}
+          </summary>
+          <ul className="mt-2 space-y-1">
+            {pastTickets.map((item) => (
+              <li key={item.id}>
+                <button
+                  type="button"
+                  className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left hover:bg-muted"
+                  disabled={isLoading || isSending}
+                  onClick={() => {
+                    setIsLoading(true)
+                    void load(item.id)
+                  }}
+                >
+                  <span className="min-w-0 flex-1 truncate">
+                    {item.summary ?? t`お問い合わせ`}
+                  </span>
+                  <span className="shrink-0 text-muted-foreground text-xs">
+                    {item.status === "resolved" ? t`解決済み・` : ""}
+                    {formatTime(item.updatedAt)}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {/* メッセージ */}
       <div className="flex-1 space-y-4 overflow-y-auto px-3 py-4 md:px-4">
