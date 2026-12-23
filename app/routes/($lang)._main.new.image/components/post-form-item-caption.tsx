@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { AutoResizeTextarea } from "~/components/auto-resize-textarea"
 import { Card, CardContent } from "~/components/ui/card"
 import { PostFormCharCount } from "~/routes/($lang)._main.new.image/components/post-form-char-count"
+import { CAPTION_MAX_LENGTH } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 
 type Props = {
   label?: string
@@ -58,13 +59,13 @@ export function PostFormItemCaption(props: Props) {
         <AutoResizeTextarea
           onChange={handleChange}
           value={localCaption}
-          maxLength={3000}
+          maxLength={CAPTION_MAX_LENGTH}
           placeholder={props.label ? props.label : t`キャプション`}
           className={`w-full ${
             isFilled ? "border-green-500" : "border-gray-300"
           }`}
         />
-        <PostFormCharCount value={localCaption} max={3000} />
+        <PostFormCharCount value={localCaption} max={CAPTION_MAX_LENGTH} />
       </CardContent>
     </Card>
   )

@@ -10,7 +10,11 @@ import {
 } from "valibot"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
-import { postFormMessages } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import {
+  CAPTION_MAX_LENGTH,
+  EN_CAPTION_MAX_LENGTH,
+  postFormMessages,
+} from "~/routes/($lang)._main.new.image/validations/post-image-form"
 
 /** 画面の言語の文で入力チェックする */
 export const createPostTextFormSchema = (i18n: I18n) =>
@@ -22,7 +26,7 @@ export const createPostTextFormSchema = (i18n: I18n) =>
     ),
     caption: pipe(
       string(),
-      maxLength(3000, i18n._(postFormMessages.captionTooLong)),
+      maxLength(CAPTION_MAX_LENGTH, i18n._(postFormMessages.captionTooLong)),
     ),
     // 英語は自動翻訳で入り、日本語より長くなることがある（上限はサーバーと同じ）
     enTitle: pipe(
@@ -31,7 +35,7 @@ export const createPostTextFormSchema = (i18n: I18n) =>
     ),
     enCaption: pipe(
       string(),
-      maxLength(6000, i18n._(postFormMessages.enCaptionTooLong)),
+      maxLength(EN_CAPTION_MAX_LENGTH, i18n._(postFormMessages.enCaptionTooLong)),
     ),
     // 表紙は任意（なければ本文の最初の画像、それもなければタイトル入りの画像を使う）
     thumbnailBase64: nullish(string()),

@@ -24373,8 +24373,8 @@ msgid "街・建物"
 msgstr "Ciudad y edificios"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは6000文字以内で入力してください"
-msgstr "La descripción en inglés debe tener 6000 caracteres o menos"
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "La descripción en inglés debe tener 20000 caracteres o menos"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
@@ -53487,8 +53487,8 @@ msgid "リアクション"
 msgstr "Reacción"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは3000文字以内で入力してください"
-msgstr "La descripción debe tener 3000 caracteres o menos"
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "La descripción debe tener 10000 caracteres o menos"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

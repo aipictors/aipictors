@@ -22,6 +22,7 @@ import {
   consumeAiGenerationUsage,
 } from "../utils/ai-generation-usage"
 import { ContentTypeSelector } from "./content-type-selector"
+import { CAPTION_MAX_LENGTH } from "~/routes/($lang)._main.new.image/validations/post-image-form"
 
 // GraphQL mutation - バックエンドのスキーマ定義後に修正予定
 const GenerateImageContentMutation = graphql(
@@ -291,14 +292,14 @@ export function PostFormItemTitleCaption(props: Props) {
             id="caption-input"
             onChange={handleCaptionChange}
             value={localCaption}
-            maxLength={3000}
+            maxLength={CAPTION_MAX_LENGTH}
             placeholder={t`キャプションを入力してください`}
             className={cn("w-full", {
               "border-green-500": isCaptionFilled,
               "border-gray-300": !isCaptionFilled,
             })}
           />
-          <PostFormCharCount value={localCaption} max={3000} />
+          <PostFormCharCount value={localCaption} max={CAPTION_MAX_LENGTH} />
         </div>
       </CardContent>
     </Card>

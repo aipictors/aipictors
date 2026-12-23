@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import {
   shouldAutoTranslate,
+  splitForTranslation,
   translateAutomatically,
 } from "~/utils/auto-translate"
 
@@ -50,5 +51,34 @@ describe("translateAutomatically", () => {
     } finally {
       globalThis.fetch = originalFetch
     }
+  })
+})
+
+describe("splitForTranslation", () => {
+  test("短い文は分けない", () => {
+    expect(splitForTranslation("あいう\nえお", 10)).toEqual(["あいう\nえお"])
+  })
+
+  test("行の切れ目で分け、つなげると元に戻る", () => {
+    const text = "一行目です\n二行目です\n\n三行目です"
+    const chunks = splitForTranslation(text, 8)
+    expect(chunks.every((chunk) => chunk.length <= 8)).toBe(true)
+    expect(chunks.join("")).toBe(text)
+    expect(chunks[0]).toBe("一行目です\n")
+  })
+
+  test("1 行が長すぎるときは途中で切る", () => {
+    const text = "あ".repeat(25)
+    const chunks = splitForTranslation(text, 10)
+    expect(chunks.map((chunk) => chunk.length)).toEqual([10, 10, 5])
+    expect(chunks.join("")).toBe(text)
+  })
+
+  test("1 万文字のキャプションも上限以内に分かれる", () => {
+    const text = Array.from({ length: 400 }, (_, i) => `${i}行目の説明文です。`.repeat(2)).join("\n")
+    const chunks = splitForTranslation(text)
+    expect(chunks.length).toBeGreaterThan(1)
+    expect(chunks.every((chunk) => chunk.length <= 1500)).toBe(true)
+    expect(chunks.join("")).toBe(text)
   })
 })

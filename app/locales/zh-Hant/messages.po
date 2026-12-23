@@ -24374,8 +24374,8 @@ msgid "街・建物"
 msgstr "城市／建築物"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは6000文字以内で入力してください"
-msgstr "請輸入 6000 字以內的英文說明"
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "請輸入 20000 字以內的英文說明"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
@@ -53488,8 +53488,8 @@ msgid "リアクション"
 msgstr "回應"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは3000文字以内で入力してください"
-msgstr "說明請輸入在 3000 字以內"
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "說明請輸入在 10000 字以內"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

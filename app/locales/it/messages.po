@@ -24376,8 +24376,8 @@ msgid "街・建物"
 msgstr "Città ed edifici"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "英語のキャプションは6000文字以内で入力してください"
-msgstr "La didascalia in inglese deve avere un massimo di 6000 caratteri"
+msgid "英語のキャプションは20000文字以内で入力してください"
+msgstr "La didascalia in inglese deve avere un massimo di 20000 caratteri"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-mobile-prompt-card.tsx
 msgid "日本語で入力"
@@ -53490,8 +53490,8 @@ msgid "リアクション"
 msgstr "Reazione"
 
 #: app/routes/($lang)._main.new.image/validations/post-image-form.ts
-msgid "キャプションは3000文字以内で入力してください"
-msgstr "La didascalia deve avere un massimo di 3000 caratteri"
+msgid "キャプションは10000文字以内で入力してください"
+msgstr "La didascalia deve avere un massimo di 10000 caratteri"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "保護すると消えません"

@@ -4,6 +4,7 @@ import { getLocaleConfig, INTERNATIONAL_LOCALE } from "~/lib/i18n/locales"
 import {
   isProbablyInLocale,
   shouldAutoTranslate,
+  splitForTranslation,
   translateAutomatically,
 } from "~/utils/auto-translate"
 import { parseLocalePath, type SupportedLocale } from "~/utils/locale-path"
@@ -57,12 +58,34 @@ const translateWithAppsScript = (text: string, locale: SupportedLocale) =>
  * 押して訳す。日本語・英語はまず /api/translate（訳はサーバーに残る）、
  * 訳せなかったとき（自動の訳の失敗が残っている・1 ページの上限など）とほかの言語は Apps Script
  */
-const translateOnDemand = async (text: string, locale: SupportedLocale) => {
+const translateChunkOnDemand = async (
+  text: string,
+  locale: SupportedLocale,
+) => {
   if (locale === "ja" || locale === INTERNATIONAL_LOCALE) {
     const result = await translateAutomatically(text, locale)
     if (result.trim().length > 0) return result
   }
   return translateWithAppsScript(text, locale)
+}
+
+/**
+ * 押して訳す。長い文は行の切れ目で分けて訳し、つなげ直す（1 つでも訳せなければ訳せなかった扱い）
+ */
+const translateOnDemand = async (text: string, locale: SupportedLocale) => {
+  const chunks = splitForTranslation(text)
+  if (chunks.length === 1) return translateChunkOnDemand(text, locale)
+  const results = await Promise.all(
+    chunks.map(async (chunk) => {
+      // 改行だけのかたまりや、行末の改行は訳に渡さず残す
+      const body = chunk.replace(/\n+$/, "")
+      const tail = chunk.slice(body.length)
+      if (body.trim() === "") return chunk
+      const translated = await translateChunkOnDemand(body, locale)
+      return translated.trim() === "" ? null : `${translated}${tail}`
+    }),
+  )
+  return results.some((result) => result === null) ? "" : results.join("")
 }
 
 /**

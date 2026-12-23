@@ -133,3 +133,34 @@ export const translateAutomatically = (
   cache.set(key, promise)
   return promise
 }
+
+/** 押して訳すとき 1 回で送る長さ（/api/translate と Apps Script の 1 つの文の上限より短く） */
+export const ON_DEMAND_CHUNK_LENGTH = 1500
+
+/**
+ * 長い文（1 万文字までのキャプションなど）を、行の切れ目で訳せる長さに分ける。
+ * 1 行が長すぎるときだけ途中で切る。つなげ直すと元の文に戻る（区切りの改行は前のかたまりの終わりに残す）
+ */
+export const splitForTranslation = (
+  text: string,
+  maxLength: number = ON_DEMAND_CHUNK_LENGTH,
+): string[] => {
+  if (text.length <= maxLength) return [text]
+  const chunks: string[] = []
+  let current = ""
+  for (const line of text.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
+    if (current.length + line.length <= maxLength) {
+      current += line
+      continue
+    }
+    if (current !== "") chunks.push(current)
+    current = ""
+    for (let i = 0; i < line.length; i += maxLength) {
+      const piece = line.slice(i, i + maxLength)
+      if (piece.length === maxLength) chunks.push(piece)
+      else current = piece
+    }
+  }
+  if (current !== "") chunks.push(current)
+  return chunks
+}
