@@ -13069,8 +13069,7 @@ msgstr "Höjd (+ tittar ner)"
 msgid "ドロップ可"
 msgstr "eller släpp"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
+#: app/components/comment-send-error.tsx
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
 msgstr "Det gick inte att skicka. Försök igen senare."
 
@@ -16781,8 +16780,8 @@ msgid "前の章"
 msgstr "Föregående"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
-msgid "返信できませんでした"
-msgstr "Kunde inte skicka ditt svar"
+#~ msgid "返信できませんでした"
+#~ msgstr "Kunde inte skicka ditt svar"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
@@ -31375,6 +31374,7 @@ msgstr "Visa med verk"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/book-reader/book-reader.tsx
+#: app/components/comment-send-error.tsx
 #: app/components/gacha/gacha-performance.tsx
 #: app/components/locale-suggestion.tsx
 #: app/components/market/market-sell-guide.tsx
@@ -51712,11 +51712,9 @@ msgstr "Aipictors-marknaden"
 msgid "グリッドで表示"
 msgstr "Rutnätsvy"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
-#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
-msgid "スタンプの送信に失敗しました。しばらくしてから再度お試しください。"
-msgstr "Misslyckades med att skicka klistermärket. Försök igen senare."
+#~ msgid "スタンプの送信に失敗しました。しばらくしてから再度お試しください。"
+#~ msgstr "Misslyckades med att skicka klistermärket. Försök igen senare."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{pendingCount}件"

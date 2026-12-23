@@ -374,14 +374,20 @@ export const translateServerErrorMessage = (
 ): string => {
   if (i18n.locale === DEFAULT_LOCALE) return message
   if (!containsJapanese(message)) return message
+  const descriptor = knownServerError(message)
+  return i18n._(descriptor ?? fallback)
+}
+
+// コメント欄では既知の文だけを表示し、通信例外の原文は出さない。
+export function knownServerError(message: string) {
   const normalized = trimEnd(message)
   for (const [key, descriptor] of knownMessages) {
     // 短い文は別の文の一部に当たりやすいので、まるごと同じときだけ訳す
     if (normalized === key || (key.length >= 8 && normalized.includes(key))) {
-      return i18n._(descriptor)
+      return descriptor
     }
   }
-  return i18n._(fallback)
+  return null
 }
 
 /** 訳のない日本語のエラー文の代わりに出す文 */

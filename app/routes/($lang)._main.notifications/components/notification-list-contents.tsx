@@ -1,3 +1,6 @@
+import { useCommentDraft } from "~/hooks/use-comment-draft"
+import { CommentSendError } from "~/components/comment-send-error"
+import { AuthContext } from "~/contexts/auth-context"
 import { useLingui } from "@lingui/react/macro"
 import { useHideFooterWhile } from "~/hooks/use-footer-hidden"
 import { useApolloClient, useMutation, useQuery } from "@apollo/client/index"
@@ -21,7 +24,7 @@ import {
   UserRoundPlusIcon,
   XIcon,
 } from "lucide-react"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { CreatorRewardsJoinHint } from "~/components/creator-reward-badge"
 import { Button } from "~/components/ui/button"
@@ -563,7 +566,9 @@ function NotificationHistory(props: {
 function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
   const { t } = useLingui()
   const [isOpen, setIsOpen] = useState(false)
-  const [text, setText] = useState("")
+  const { userId } = useContext(AuthContext)
+  const draft = useCommentDraft(userId, `notification:${props.item.id}`)
+  const { text, edit: setText } = draft
   const [sentTexts, setSentTexts] = useState<string[]>([])
   const [createReply, { loading }] = useMutation(createResponseCommentMutation)
   const [hideNotification, { loading: isHiding }] = useMutation(
@@ -593,18 +598,17 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
     if (value.length === 0 || loading || !props.item.replyTargetCommentId) {
       return
     }
-    try {
-      await createReply({
-        variables: {
-          input: { commentId: props.item.replyTargetCommentId, text: value },
-        },
+    const commentId = props.item.replyTargetCommentId
+    const reply = await draft.send(async () => {
+      const res = await createReply({
+        variables: { input: { commentId, text: value } },
       })
-      setSentTexts((current) => [...current, value])
-      setText("")
-      setIsOpen(false)
-    } catch (error) {
-      toast(error instanceof Error ? error.message : t`返信できませんでした`)
-    }
+      if (res.errors?.length) throw res.errors[0]
+      return res.data?.createResponseComment
+    })
+    if (!reply) return
+    setSentTexts((current) => [...current, value])
+    setIsOpen(false)
   }
 
   const hasReplied = replies.length > 0 || sentTexts.length > 0
@@ -623,6 +627,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
             {value}
           </p>
         ))}
+      <CommentSendError {...draft} />
       {isOpen ? (
         <div className="space-y-2">
           <Textarea
@@ -630,6 +635,7 @@ function InlineReply(props: { item: PanelItem; onHidden: () => void }) {
             rows={2}
             maxLength={500}
             value={text}
+            disabled={loading}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={(event) => {
               if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {

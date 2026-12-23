@@ -1,5 +1,5 @@
+import { CommentSendError } from "~/components/comment-send-error"
 import { useLingui } from "@lingui/react/macro"
-import { toast } from "sonner"
 import { ExpansionTransition } from "~/components/expansion-transition"
 import { Button } from "~/components/ui/button"
 import { CommentReactionsProvider } from "~/routes/($lang)._main.posts.$post._index/components/comment-reactions"
@@ -16,7 +16,6 @@ import {
   type WorkCommentListProps,
 } from "~/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list"
 import { LazyPurchasePremiumCoinsDialog as PurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
-import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 import { recordRecentStickerId } from "~/utils/sticker-recent"
 
 export { CommentListItemFragment } from "~/routes/($lang)._main.posts.$post._index/components/work-comment-list-queries"
@@ -48,15 +47,8 @@ export function WorkCommentList(props: WorkCommentListProps) {
   } = state
 
   const onSendQuickSticker = async (stickerId: string) => {
-    try {
-      setRecentStickerIds(recordRecentStickerId(stickerId))
-      await sendComment(comment, stickerId, props.workId)
-    } catch (error) {
-      toast(
-        getApolloErrorMessage(error) ??
-          t`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
-      )
-    }
+    setRecentStickerIds(recordRecentStickerId(stickerId))
+    await sendComment(comment, stickerId, props.workId)
   }
 
   // リアクションはコメントと返信の分をまとめて読む
@@ -95,6 +87,7 @@ export function WorkCommentList(props: WorkCommentListProps) {
           {...state}
           isWorkOwnerBlocked={props.isWorkOwnerBlocked}
         />
+        <CommentSendError {...state.draft} />
       </div>
       {!props.isWorkOwnerBlocked && (
         <WorkCommentQuickStickers

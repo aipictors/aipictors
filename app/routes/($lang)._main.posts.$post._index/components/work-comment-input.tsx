@@ -1,3 +1,5 @@
+import { useCommentDraft } from "~/hooks/use-comment-draft"
+import { CommentSendError } from "~/components/comment-send-error"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Loader2Icon, SendHorizontalIcon } from "lucide-react"
@@ -26,7 +28,6 @@ import {
 } from "~/utils/sticker-recent"
 import { UserAvatarWithFrame } from "~/components/user/user-avatar-with-frame"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
-import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 
 type Props = {
   targetCommentId: string
@@ -50,65 +51,14 @@ export function ReplyCommentInput(props: Props) {
     createResponseCommentMutation,
   )
 
-  const [comment, setComment] = useState("")
-
-  const replyDraftStorageKey = `aipictors:reply-comment-draft:${props.replyToCommentId ?? props.targetCommentId}`
-  const skipNextDraftPersistRef = useRef(true)
-
-  const clearReplyDraft = () => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    try {
-      window.localStorage.removeItem(replyDraftStorageKey)
-    } catch {
-      // localStorage が使えなくても返信送信自体は継続する。
-    }
-  }
+  const authContext = useContext(AuthContext)
+  const draft = useCommentDraft(
+    authContext.userId,
+    `reply:${props.replyToCommentId ?? props.targetCommentId}`,
+  )
+  const { text: comment, edit: setComment } = draft
 
   useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    skipNextDraftPersistRef.current = true
-
-    try {
-      const stored = window.localStorage.getItem(replyDraftStorageKey)
-      setComment(stored ?? "")
-    } catch {
-      setComment("")
-    }
-  }, [replyDraftStorageKey])
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    if (skipNextDraftPersistRef.current) {
-      skipNextDraftPersistRef.current = false
-      return
-    }
-
-    try {
-      if (comment.trim().length === 0) {
-        window.localStorage.removeItem(replyDraftStorageKey)
-        return
-      }
-
-      window.localStorage.setItem(replyDraftStorageKey, comment)
-    } catch {
-      // localStorage が使えなくても入力・送信自体は継続する。
-    }
-  }, [comment, replyDraftStorageKey])
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
     // Keep current viewport position for most replies, and only assist when the
     // editor opens near the page bottom where fixed UI may overlap it.
     const timer = window.setTimeout(() => {
@@ -140,36 +90,21 @@ export function ReplyCommentInput(props: Props) {
     targetCommentId: string,
     stickerId?: string,
   ) => {
-    try {
-      if (props.targetCommentId !== undefined) {
-        const commentRes = await createReplyComment({
-          variables: {
-            input: {
-              commentId: targetCommentId,
-              replyToCommentId: props.replyToCommentId,
-              text: text,
-              stickerId: stickerId,
-            },
+    const reply = await draft.send(async () => {
+      const res = await createReplyComment({
+        variables: {
+          input: {
+            commentId: targetCommentId,
+            replyToCommentId: props.replyToCommentId,
+            text,
+            stickerId,
           },
-        })
-
-        setComment("")
-        clearReplyDraft()
-
-        if (commentRes.data) {
-          props.onReplyCompleted(commentRes.data.createResponseComment)
-        }
-      } else {
-        throw new Error(
-          t`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
-        )
-      }
-    } catch (_e) {
-      toast(
-        getApolloErrorMessage(_e) ??
-          t`送信に失敗しました。しばらくしてから再度お試しください。`,
-      )
-    }
+        },
+      })
+      if (res.errors?.length) throw res.errors[0]
+      return res.data?.createResponseComment
+    })
+    if (reply) props.onReplyCompleted(reply)
   }
 
   const onComment = async () => {
@@ -182,8 +117,6 @@ export function ReplyCommentInput(props: Props) {
 
     sendComment(inputComment, props.targetCommentId)
   }
-
-  const authContext = useContext(AuthContext)
 
   const { data = null } = useQuery(viewerUserQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -264,6 +197,7 @@ export function ReplyCommentInput(props: Props) {
             )}
           </Button>
         </div>
+        <CommentSendError {...draft} />
         {!isDisabled && (
           <WorkCommentQuickStickers
             className="mt-1 ml-10"
@@ -285,8 +219,6 @@ export function ReplyCommentInput(props: Props) {
         onClose={onClose}
         onSend={async (stickerId: string) => {
           await onSendSticker(stickerId)
-
-          setComment("")
 
           onClose()
         }}

@@ -1,3 +1,4 @@
+import { useCommentDraft } from "~/hooks/use-comment-draft"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLocation, useSearchParams } from "@remix-run/react"
@@ -5,7 +6,6 @@ import type { FragmentOf } from "gql.tada"
 import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { useBoolean } from "usehooks-ts"
-import { useSupportUserOnlyErrorText } from "~/components/support-super-chat"
 import { AuthContext } from "~/contexts/auth-context"
 import { usePinnedStickers } from "~/hooks/use-pinned-stickers"
 import { useNavigate } from "~/lib/app/locale-router"
@@ -33,14 +33,11 @@ import {
 } from "~/routes/($lang)._main.posts.$post._index/utils/sort-work-comments"
 import { isEmptyComment } from "~/utils/empty-comment"
 import { logEvent } from "~/utils/event-log"
-import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
 import {
   readRecentStickerIds,
   sortStickersByRecent,
 } from "~/utils/sticker-recent"
-import { isSupportUserOnlyError } from "~/utils/support-user-only"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
-import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 export type WorkCommentListProps = {
   workId: string
@@ -65,7 +62,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
   const checkoutSessionId = searchParams.get("session_id")
 
   const { t: tl, i18n } = useLingui()
-  const supportUserOnlyErrorText = useSupportUserOnlyErrorText()
 
   const appContext = useContext(AuthContext)
 
@@ -81,7 +77,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     deleteCommentLikeMutation,
   )
 
-  const [comment, setComment] = useState("")
   // 作品への推し（推し付きコメント）は終了した。コメントはふつうのコメントだけ。
   // 残高は、プレミアムコインの購入から戻ってきたときの確認でだけ使う
   const [coinBalances, setCoinBalances] = useState({
@@ -103,7 +98,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     number | null
   >(null)
   const handledPremiumCheckoutSessionRef = useRef<string | null>(null)
-
 
   const [newComments, setNewComments] = useState<Comment[]>([])
 
@@ -187,20 +181,8 @@ export function useWorkCommentList(props: WorkCommentListProps) {
 
   const [canceledCommentIds, setCanceledCommentIds] = useState<string[]>([])
   const [recentStickerIds, setRecentStickerIds] = useState<string[]>([])
-  const commentDraftStorageKey = `aipictors:work-comment-draft:${props.workId}`
-  const skipNextDraftPersistRef = useRef(true)
-
-  const clearCommentDraft = () => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    try {
-      window.localStorage.removeItem(commentDraftStorageKey)
-    } catch {
-      // localStorage が使えなくてもコメント送信自体は継続する。
-    }
-  }
+  const draft = useCommentDraft(authContext.userId, `work:${props.workId}`)
+  const { text: comment, edit: setComment } = draft
 
   useEffect(() => {
     if (newComments !== null) {
@@ -209,43 +191,6 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     // 残すと作品に戻ったときに、読み込み直した返信と二重に並ぶ
     setNewReplyComments([])
   }, [props.workId])
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    skipNextDraftPersistRef.current = true
-
-    try {
-      const stored = window.localStorage.getItem(commentDraftStorageKey)
-      setComment(stored ?? "")
-    } catch {
-      setComment("")
-    }
-  }, [commentDraftStorageKey])
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return
-    }
-
-    if (skipNextDraftPersistRef.current) {
-      skipNextDraftPersistRef.current = false
-      return
-    }
-
-    try {
-      if (comment.trim().length === 0) {
-        window.localStorage.removeItem(commentDraftStorageKey)
-        return
-      }
-
-      window.localStorage.setItem(commentDraftStorageKey, comment)
-    } catch {
-      // localStorage が使えなくても入力・送信自体は継続する。
-    }
-  }, [comment, commentDraftStorageKey])
 
   useEffect(() => {
     setRecentStickerIds(readRecentStickerIds())
@@ -291,50 +236,22 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     stickerId: string,
     targetWorkId: string,
   ) => {
-    try {
-      if (targetWorkId !== undefined) {
-        const res = await createWorkComment({
-          variables: {
-            input: {
-              workId: targetWorkId,
-              text: text,
-              stickerId: stickerId,
-            },
-          },
-        })
-
-        if (!res.data?.createWorkComment) {
-          throw new Error(
-            tl`スタンプの送信に失敗しました。しばらくしてから再度お試しください。`,
-          )
-        }
-
-        logEvent("comment", {
-          // 文字だけのコメントは stickerId に "-1" を渡している（onWorkComment）
-          source: stickerId && stickerId !== "-1" ? "sticker" : "text",
-          coins: 0,
-        })
-        clearCommentDraft()
-        setComment("")
-
-        setNewComments([
-          { ...res.data.createWorkComment, isSensitive: false },
-          ...newComments,
-        ])
-      }
-    } catch (_e) {
-      const errorMessage = getApolloErrorMessage(_e)
-      if (isSupportUserOnlyError({
-          message: getOriginalErrorMessage(_e) || errorMessage,
-        })) {
-        toast(supportUserOnlyErrorText)
-        return
-      }
-      toast(
-        errorMessage ??
-          tl`送信に失敗しました。しばらくしてから再度お試しください。`,
-      )
-    }
+    const created = await draft.send(async () => {
+      const res = await createWorkComment({
+        variables: { input: { workId: targetWorkId, text, stickerId } },
+      })
+      if (res.errors?.length) throw res.errors[0]
+      return res.data?.createWorkComment
+    })
+    if (!created) return
+    setNewComments((current) => [
+      { ...created, isSensitive: false },
+      ...current,
+    ])
+    logEvent("comment", {
+      source: stickerId && stickerId !== "-1" ? "sticker" : "text",
+      coins: 0,
+    })
   }
 
   const onCreateCommentLike = async (commentId: string) => {
@@ -418,6 +335,7 @@ export function useWorkCommentList(props: WorkCommentListProps) {
     clearPremiumCheckoutSearchParams,
     coinBalances,
     comment,
+    draft,
     commentSort,
     confirmedPremiumCoins,
     hideCommentIds,

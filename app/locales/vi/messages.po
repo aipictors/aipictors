@@ -13069,8 +13069,7 @@ msgstr "Độ cao (+ để nhìn xuống)"
 msgid "ドロップ可"
 msgstr "hoặc thả tệp"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
-#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
+#: app/components/comment-send-error.tsx
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
 msgstr "Gửi thất bại. Vui lòng thử lại sau."
 
@@ -16781,8 +16780,8 @@ msgid "前の章"
 msgstr "Chương trước"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
-msgid "返信できませんでした"
-msgstr "Không thể gửi tin nhắn trả lời"
+#~ msgid "返信できませんでした"
+#~ msgstr "Không thể gửi tin nhắn trả lời"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 #~ msgid "生成画面のモデルの一覧で R18 向けのモデルを選び、作りたい内容を呪文（プロンプト）に書いて生成ボタンを押します。作例の「この呪文で作る」からなら、呪文が入った状態で始められます。"
@@ -31375,6 +31374,7 @@ msgstr "Hiển thị kèm tác phẩm"
 
 #: app/components/achievements/achievement-watcher.tsx
 #: app/components/book-reader/book-reader.tsx
+#: app/components/comment-send-error.tsx
 #: app/components/gacha/gacha-performance.tsx
 #: app/components/locale-suggestion.tsx
 #: app/components/market/market-sell-guide.tsx
@@ -51712,11 +51712,9 @@ msgstr "Aipictors Market"
 msgid "グリッドで表示"
 msgstr "Chế độ lưới"
 
-#: app/routes/($lang)._main.posts.$post._index/components/work-comment-input.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-list.tsx
-#: app/routes/($lang)._main.posts.$post._index/hooks/use-work-comment-list.ts
-msgid "スタンプの送信に失敗しました。しばらくしてから再度お試しください。"
-msgstr "Gửi sticker thất bại. Vui lòng thử lại sau."
+#~ msgid "スタンプの送信に失敗しました。しばらくしてから再度お試しください。"
+#~ msgstr "Gửi sticker thất bại. Vui lòng thử lại sau."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "{pendingCount}件"
