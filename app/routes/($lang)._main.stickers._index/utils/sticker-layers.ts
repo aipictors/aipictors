@@ -108,3 +108,56 @@ export const moveStickerLayer = (
   next.splice(targetIndex, 0, item)
   return next
 }
+
+/**
+ * 選択中のレイヤーの 3 つの操作ボタン（削除・回転・拡大縮小）がキャンバスの中に収まっているか。
+ * ボタンはレイヤーの四隅に付くので、レイヤーを拡大するとキャンバスの外に出て押せなくなる。
+ */
+export const areLayerHandlesInCanvas = (
+  layer: Pick<
+    Layer,
+    | "x"
+    | "y"
+    | "width"
+    | "height"
+    | "scale"
+    | "scaleX"
+    | "scaleY"
+    | "skewX"
+    | "skewY"
+    | "rotate"
+    | "flipX"
+    | "flipY"
+  >,
+  margin = 16,
+) => {
+  const sx = (layer.scaleX ?? 1) * layer.scale * (layer.flipX ? -1 : 1)
+  const sy = (layer.scaleY ?? 1) * layer.scale * (layer.flipY ? -1 : 1)
+  const tanX = Math.tan(((layer.skewX ?? 0) * Math.PI) / 180)
+  const tanY = Math.tan(((layer.skewY ?? 0) * Math.PI) / 180)
+  const rad = (layer.rotate * Math.PI) / 180
+  const cos = Math.cos(rad)
+  const sin = Math.sin(rad)
+  const halfW = layer.width / 2
+  const halfH = layer.height / 2
+  // 左上（削除）・右上（回転）・右下（拡大縮小）
+  const corners: [number, number][] = [
+    [-halfW, -halfH],
+    [halfW, -halfH],
+    [halfW, halfH],
+  ]
+  return corners.every(([cx, cy]) => {
+    const scaledX = cx * sx
+    const scaledY = cy * sy
+    const skewedX = scaledX + tanX * scaledY
+    const skewedY = tanY * scaledX + scaledY
+    const x = layer.x + skewedX * cos - skewedY * sin
+    const y = layer.y + skewedX * sin + skewedY * cos
+    return (
+      x >= margin &&
+      x <= CANVAS_SIZE - margin &&
+      y >= margin &&
+      y <= CANVAS_SIZE - margin
+    )
+  })
+}

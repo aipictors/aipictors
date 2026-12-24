@@ -6,6 +6,7 @@ import {
   buildCssFilter,
   normalizeLayerEffects,
 } from "~/routes/($lang)._main.stickers._index/utils/sticker-layer-effects"
+import { areLayerHandlesInCanvas } from "~/routes/($lang)._main.stickers._index/utils/sticker-layers"
 import { normalizeVerticalPreviewText } from "~/routes/($lang)._main.stickers._index/utils/sticker-text-layout"
 
 export function StickerCanvasStage(props: { editor: StickerEditor }) {
@@ -24,6 +25,16 @@ export function StickerCanvasStage(props: { editor: StickerEditor }) {
     setActiveLayerId,
     toCanvasPx,
   } = props.editor
+
+  const activeLayer = layers.find((layer) => layer.id === activeLayerId)
+  // レイヤーを拡大して四隅のボタンがキャンバスの外に出たときは、キャンバスの左上に同じ操作を出す
+  const pinnedHandlesLayer =
+    activeLayer &&
+    activeLayer.visible &&
+    !activeLayer.locked &&
+    !areLayerHandlesInCanvas(activeLayer)
+      ? activeLayer
+      : null
 
   return (
     <div className="flex flex-col items-center gap-4 rounded-xl border bg-background p-4">
@@ -178,6 +189,42 @@ export function StickerCanvasStage(props: { editor: StickerEditor }) {
               </div>
             )
           })}
+        {pinnedHandlesLayer && (
+          <div
+            className="absolute top-2 left-2 z-10 flex gap-1"
+            onPointerDown={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="grid h-8 w-8 place-items-center rounded-full border bg-background shadow"
+              onPointerDown={(event) => {
+                event.preventDefault()
+                event.stopPropagation()
+                removeLayer(pinnedHandlesLayer.id)
+              }}
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              className="grid h-8 w-8 touch-none place-items-center rounded-full border bg-background shadow"
+              onPointerDown={(event) =>
+                handlePointerDown(event, pinnedHandlesLayer, "rotate")
+              }
+            >
+              <RotateCcw className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              className="grid h-8 w-8 touch-none place-items-center rounded-full border bg-background shadow"
+              onPointerDown={(event) =>
+                handlePointerDown(event, pinnedHandlesLayer, "scale")
+              }
+            >
+              <MoveDiagonal2 className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       <p className="text-muted-foreground text-xs">

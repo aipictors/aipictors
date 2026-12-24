@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import type { Layer } from "~/routes/($lang)._main.stickers._index/types/sticker-layer"
 import {
+  areLayerHandlesInCanvas,
   createStickerImageLayer,
   createStickerTextLayer,
   moveStickerLayer,
@@ -65,5 +66,36 @@ describe("moveStickerLayer", () => {
   test("元の配列は書き換えない", () => {
     moveStickerLayer(layers, "b", "up")
     expect(idsOf(layers)).toEqual(["a", "b", "c"])
+  })
+})
+
+describe("areLayerHandlesInCanvas", () => {
+  test("最初の大きさ（長辺 240）の画像は四隅のボタンがキャンバスに収まる", () => {
+    const layer = createStickerImageLayer({ src: "a.png", width: 240, height: 180 })
+    expect(areLayerHandlesInCanvas(layer)).toBe(true)
+  })
+
+  test("拡大してレイヤーがキャンバスより大きくなるとボタンが外に出る", () => {
+    const layer = {
+      ...createStickerImageLayer({ src: "a.png", width: 240, height: 240 }),
+      scale: 3,
+    }
+    expect(areLayerHandlesInCanvas(layer)).toBe(false)
+  })
+
+  test("横伸縮でも外に出る", () => {
+    const layer = {
+      ...createStickerImageLayer({ src: "a.png", width: 240, height: 240 }),
+      scaleX: 3,
+    }
+    expect(areLayerHandlesInCanvas(layer)).toBe(false)
+  })
+
+  test("端へ動かしたレイヤーも外に出る", () => {
+    const layer = {
+      ...createStickerImageLayer({ src: "a.png", width: 240, height: 240 }),
+      x: 500,
+    }
+    expect(areLayerHandlesInCanvas(layer)).toBe(false)
   })
 })

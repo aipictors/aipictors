@@ -9,7 +9,10 @@ import {
   type StickerPanelLayout,
 } from "~/routes/($lang)._main.stickers._index/components/sticker-field-group"
 import type { StickerEditor } from "~/routes/($lang)._main.stickers._index/hooks/use-sticker-editor"
-import { pickColorWithEyeDropper } from "~/routes/($lang)._main.stickers._index/utils/sticker-image"
+import {
+  isEyeDropperSupported,
+  pickColorWithEyeDropper,
+} from "~/routes/($lang)._main.stickers._index/utils/sticker-image"
 
 type Props = {
   editor: StickerEditor
@@ -171,13 +174,16 @@ export function StickerImageControls(props: Props) {
                 variant="secondary"
                 size="sm"
                 onClick={async () => {
-                  const picked = await pickColorWithEyeDropper()
-                  if (!picked) {
+                  if (!isEyeDropperSupported()) {
                     setColorRemovalError(
                       t`スポイトが使えません（未対応ブラウザの可能性があります）`,
                     )
                     return
                   }
+                  setColorRemovalError(null)
+                  const picked = await pickColorWithEyeDropper()
+                  // 色を選ばずにやめたとき（Esc など）はエラーにしない
+                  if (!picked) return
                   updateLayer(activeLayer.id, { colorKey: picked })
                   if (activeLayer.removeColorBackground) {
                     scheduleColorRemoval(activeLayer.id)

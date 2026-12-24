@@ -28,6 +28,9 @@ export const resolveImageSize = async (src: string) => {
   }
 }
 
+export const isEyeDropperSupported = () =>
+  typeof window !== "undefined" && "EyeDropper" in window
+
 export const pickColorWithEyeDropper = async (): Promise<string | null> => {
   const anyWindow = window as unknown as {
     EyeDropper?: new () => { open: () => Promise<{ sRGBHex: string }> }
