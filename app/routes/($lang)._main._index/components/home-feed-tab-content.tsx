@@ -36,6 +36,7 @@ import { HomeWorksUsersRecommendedSection } from "~/routes/($lang)._main._index/
 import type { HomeLoaderData } from "~/routes/($lang)._main._index/home-loader.server"
 import type { HomePageState } from "~/routes/($lang)._main._index/hooks/use-home-page-state"
 import { useLocale } from "~/hooks/use-locale"
+import { CHRISTMAS } from "~/lib/seasonal/christmas"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**
@@ -120,6 +121,28 @@ export function HomeFeedTabContent(
               )}
             />
           </ShelfTracker>
+          {/* クリスマス（12/25 だけ）: クリスマスの作品を、おすすめのすぐ下に大きく 2 段 */}
+          {data.christmasWorks && (
+            <section id="christmas-works" className="scroll-mt-24 space-y-6">
+              <ShelfTracker name="home_christmas_popular">
+                <HomeWorksShelf
+                  title={t`🎄 クリスマスの人気作品`}
+                  description={t`この季節にいいねが集まったクリスマスの作品`}
+                  link={CHRISTMAS.tagPath}
+                  works={data.christmasWorks.popular}
+                  imageWidth={320}
+                />
+              </ShelfTracker>
+              <ShelfTracker name="home_christmas_latest">
+                <HomeWorksShelf
+                  title={t`🎁 新着のクリスマス作品`}
+                  description={t`いま投稿されたばかりのクリスマスの作品`}
+                  link={CHRISTMAS.tagPath}
+                  works={data.christmasWorks.latest}
+                />
+              </ShelfTracker>
+            </section>
+          )}
           {/* 新しくできた機能の紹介は、作品の棚の下に細い 1 行で（トップは作品を見る場所なので上には置かない） */}
           {isDefaultLocale && <HomeWhatsNewStrip />}
           {!isDefaultLocale && (

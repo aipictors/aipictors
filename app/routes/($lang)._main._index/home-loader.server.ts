@@ -29,6 +29,11 @@ import {
 } from "~/routes/($lang)._main._index/components/home-works-users-recommended-section"
 import { RECOMMENDED_PER_PAGE } from "~/routes/($lang)._main._index/components/recommended-feed-contents"
 import { buildHomeEventPreviews } from "~/routes/($lang)._main._index/utils/home-event-previews"
+import {
+  type ChristmasWorks,
+  getChristmasWorks,
+} from "~/routes/($lang)._main._index/utils/christmas-works.server"
+import { isChristmasShown } from "~/lib/seasonal/christmas"
 import { DEFAULT_LOCALE, toLocaleFromLang } from "~/lib/i18n/locales"
 import {
   fetchReleaseTitleIndex,
@@ -98,6 +103,9 @@ const createBaseHomeLoaderData = (props: {
   newWorksShelf: [] as HomeTagWorksRow["works"],
   newUserWorksShelf: [] as HomeTagWorksRow["works"],
   topCreators: [] as HomeTopCreator[],
+  /** クリスマスのトップ（12/25 だけ。app/lib/seasonal/christmas.ts） */
+  isChristmas: false,
+  christmasWorks: null as ChristmasWorks | null,
 })
 
 /** トップの「人気のクリエイター」（前日のユーザーランキングの上位） */
@@ -278,6 +286,12 @@ export async function homeLoader(props: LoaderFunctionArgs) {
   const tagWorksRequest = isHomeRoute
     ? getHomeTagWorks(false).catch((): HomeTagWorksResponse => ({ rows: [] }))
     : null
+  // クリスマスの日は、クリスマスの作品の棚も最初の HTML に入れる
+  const isChristmas = isChristmasShown(url)
+  const christmasWorksRequest =
+    isHomeRoute && isChristmas
+      ? getChristmasWorks().catch((): ChristmasWorks | null => null)
+      : null
   // 先に失敗しても、await するまで未処理の拒否にしない
   for (const request of [
     recommendedWorksRequest,
@@ -298,6 +312,7 @@ export async function homeLoader(props: LoaderFunctionArgs) {
     secondTag: randomCategories[1],
     ...releases,
   })
+  baseLoaderData.isChristmas = isChristmas
 
   if (!isHomeRoute) {
     if (isFollowUserRoute || isFollowTagRoute) {
@@ -345,7 +360,11 @@ export async function homeLoader(props: LoaderFunctionArgs) {
     )
   }
 
-  const [result, tagWorks] = await Promise.all([homeRequest, tagWorksRequest])
+  const [result, tagWorks, christmasWorks] = await Promise.all([
+    homeRequest,
+    tagWorksRequest,
+    christmasWorksRequest,
+  ])
 
   const resultData = result?.data
   const appEvents = Array.isArray(resultData?.appEvents)
@@ -398,6 +417,7 @@ export async function homeLoader(props: LoaderFunctionArgs) {
         ? resultData.recommendedTags
         : [],
       tagWorkRows: tagWorks?.rows ?? [],
+      christmasWorks,
       // デイリーランキング（上位 12 件を横に並べる）
       ...toHomeRanking(resultData, yesterday, dayBeforeYesterday),
       // 新着作品（ちちぷいのトップの新着と同じく、作品の一覧の最後に 4 段）

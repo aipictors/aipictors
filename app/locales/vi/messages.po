@@ -15334,6 +15334,10 @@ msgstr "Đang chờ xử lý (7 ngày)"
 msgid "出品できるもの（例）"
 msgstr "Những gì bạn có thể bán (ví dụ)"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "クリスマスの作品を見る"
+msgstr "Xem tác phẩm Giáng sinh"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
 msgstr "Mô tả tình dục về người thật hoặc mô tả mà không có sự đồng ý của họ"
@@ -27490,6 +27494,10 @@ msgstr "Giảm 50% tháng đầu"
 msgid "R18 のポーズを表示しますか？"
 msgstr "Hiển thị các tư thế R18?"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "この季節にいいねが集まったクリスマスの作品"
+msgstr "Những tác phẩm Giáng sinh được thích nhiều nhất mùa này"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "画像"
@@ -36392,6 +36400,10 @@ msgstr "Đã đặt lại nội dung nhập và dữ liệu bản nháp"
 msgid "さくら並木"
 msgstr "Đường hoa anh đào"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を降らせる"
+msgstr "Bật tuyết"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
 msgstr "Một cô gái đang nhìn lại phía sau trên bãi biển lúc hoàng hôn, không khí dịu dàng"
@@ -40447,6 +40459,10 @@ msgstr "Không thể tải. Vui lòng đợi một lát rồi thử lại."
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
 msgstr "Bạn có muốn xóa cuộc trò chuyện này không? (Các hình ảnh đã tạo sẽ vẫn còn trong lịch sử tạo ảnh)"
+
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を止める"
+msgstr "Tắt tuyết"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -48999,6 +49015,10 @@ msgstr "Quyết định giá"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "Đang kiểm tra hóa đơn với Stripe..."
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
+msgstr "Chúc bạn Giáng sinh vui vẻ! Hôm nay có thật nhiều tác phẩm Giáng sinh"
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"
 msgstr "Không có sản phẩm nào khớp với tiêu chí của bạn"
@@ -49873,6 +49893,10 @@ msgstr "Tạo tác phẩm"
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
 msgstr "Không thể lưu ghi chú"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎁 新着のクリスマス作品"
+msgstr "🎁 Tác phẩm Giáng sinh mới"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
@@ -53134,6 +53158,10 @@ msgstr "Nhấn vào hình thu nhỏ để xem mẫu “Ảnh tham khảo → Tr�
 msgid "エラーが発生しました、画面を更新ください。"
 msgstr "Đã xảy ra lỗi. Vui lòng làm mới trang."
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎄 クリスマスの人気作品"
+msgstr "🎄 Tác phẩm Giáng sinh nổi bật"
+
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
 msgstr "Không thể xác minh danh tính. Vui lòng thử lại sau."
@@ -53664,6 +53692,10 @@ msgstr "Tìm kiếm sticker hình ảnh AI do mọi người tạo và sử dụ
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬"
 msgstr "Phần thưởng"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "いま投稿されたばかりのクリスマスの作品"
+msgstr "Tác phẩm Giáng sinh vừa được đăng"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "サブスクに入っていない場合、出力は2048×2048までです"
@@ -54324,6 +54356,7 @@ msgstr "Đường phố mưa"
 msgid "R-18 は切り替えで表示"
 msgstr "R-18 được hiển thị qua nút chuyển đổi"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "Bỏ qua"

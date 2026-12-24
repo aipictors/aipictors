@@ -15334,6 +15334,10 @@ msgstr "Tertunda (7 hari)"
 msgid "出品できるもの（例）"
 msgstr "Apa yang bisa dijual (contoh)"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "クリスマスの作品を見る"
+msgstr "Lihat karya Natal"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
 msgstr "Penggambaran seksual orang asli atau penggambaran tanpa persetujuan mereka"
@@ -27490,6 +27494,10 @@ msgstr "Diskon 50% bulan pertama"
 msgid "R18 のポーズを表示しますか？"
 msgstr "Tampilkan pose R18?"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "この季節にいいねが集まったクリスマスの作品"
+msgstr "Karya Natal dengan suka terbanyak musim ini"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "画像"
@@ -36392,6 +36400,10 @@ msgstr "Input dan data draf yang disimpan telah diatur ulang"
 msgid "さくら並木"
 msgstr "Jalur Bunga Sakura"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を降らせる"
+msgstr "Turunkan salju"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
 msgstr "Gadis yang menoleh di tepi pantai saat matahari terbenam, suasana yang lembut"
@@ -40447,6 +40459,10 @@ msgstr "Tidak dapat memuat. Silakan tunggu sebentar dan coba lagi."
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
 msgstr "Hapus percakapan ini? (Gambar yang dibuat akan tetap ada di riwayat pembuatan)"
+
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を止める"
+msgstr "Hentikan salju"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -48999,6 +49015,10 @@ msgstr "Tentukan harga"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "Memeriksa tagihan di Stripe..."
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
+msgstr "Selamat Natal! Hari ini kami menampilkan banyak karya Natal"
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"
 msgstr "Tidak ada produk yang sesuai dengan kriteria Anda"
@@ -49873,6 +49893,10 @@ msgstr "Buat"
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
 msgstr "Gagal menyimpan memo"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎁 新着のクリスマス作品"
+msgstr "🎁 Karya Natal terbaru"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
@@ -53134,6 +53158,10 @@ msgstr "Ketuk keluku untuk melihat referensi → diekstrak → hasil. Pilih meto
 msgid "エラーが発生しました、画面を更新ください。"
 msgstr "Terjadi kesalahan, silakan perbarui halaman."
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎄 クリスマスの人気作品"
+msgstr "🎄 Karya Natal populer"
+
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
 msgstr "Tidak dapat memverifikasi akun Anda. Silakan coba lagi nanti."
@@ -53664,6 +53692,10 @@ msgstr "Temukan stiker ilustrasi AI buatan komunitas dan gunakan di komentar kar
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬"
 msgstr "Hadiah"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "いま投稿されたばかりのクリスマスの作品"
+msgstr "Karya Natal yang baru saja diunggah"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "サブスクに入っていない場合、出力は2048×2048までです"
@@ -54324,6 +54356,7 @@ msgstr "Jalanan saat hujan"
 msgid "R-18 は切り替えで表示"
 msgstr "R-18 ditampilkan melalui pengaturan"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "Lewati"

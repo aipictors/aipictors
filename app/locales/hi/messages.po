@@ -15333,6 +15333,10 @@ msgstr "लंबित (7 दिन)"
 msgid "出品できるもの（例）"
 msgstr "आप क्या बेच सकते हैं (उदाहरण)"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "クリスマスの作品を見る"
+msgstr "क्रिसमस कृतियाँ देखें"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
 msgstr "वास्तविक लोगों का यौन चित्रण, या उनकी सहमति के बिना किया गया चित्रण"
@@ -27488,6 +27492,10 @@ msgstr "पहले महीने 50% छूट"
 msgid "R18 のポーズを表示しますか？"
 msgstr "क्या R18 पोज़ दिखाएँ?"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "この季節にいいねが集まったクリスマスの作品"
+msgstr "इस मौसम की सबसे ज़्यादा पसंद की गई क्रिसमस कृतियाँ"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "画像"
@@ -36390,6 +36398,10 @@ msgstr "इनपुट और सेव किया गया ड्राफ�
 msgid "さくら並木"
 msgstr "चेरी ब्लॉसम की गली"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を降らせる"
+msgstr "बर्फ़ गिराएँ"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
 msgstr "सूर्यास्त के समय समुद्र तट पर पीछे मुड़कर देखती हुई एक लड़की, सौम्य वातावरण"
@@ -40445,6 +40457,10 @@ msgstr "लोड नहीं हो सका। कृपया थोड़�
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
 msgstr "क्या आप इस चैट को डिलीट करना चाहते हैं? (जनरेट की गई इमेज आपकी जनरेशन हिस्ट्री में रहेंगी)"
+
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を止める"
+msgstr "बर्फ़ रोकें"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -48997,6 +49013,10 @@ msgstr "कीमत तय करें"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "Stripe से शुल्क जाँचा जा रहा है…"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
+msgstr "क्रिसमस की शुभकामनाएँ! आज हम ढेर सारी क्रिसमस कृतियाँ दिखा रहे हैं"
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"
 msgstr "आपकी शर्तों से मेल खाने वाला कोई उत्पाद नहीं मिला"
@@ -49871,6 +49891,10 @@ msgstr "बनाएँ"
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
 msgstr "मेमो सेव नहीं किया जा सका"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎁 新着のクリスマス作品"
+msgstr "🎁 नई क्रिसमस कृतियाँ"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
@@ -53132,6 +53156,10 @@ msgstr "रेफ़रेंस → एक्सट्रैक्ट → ज�
 msgid "エラーが発生しました、画面を更新ください。"
 msgstr "एक गड़बड़ी हुई। कृपया पेज को रीफ़्रेश करें।"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎄 クリスマスの人気作品"
+msgstr "🎄 लोकप्रिय क्रिसमस कृतियाँ"
+
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
 msgstr "आपका अकाउंट वेरिफ़ाई नहीं हो सका। कृपया थोड़ी देर बाद फिर कोशिश करें।"
@@ -53662,6 +53690,10 @@ msgstr "सबके बनाए AI इलस्ट्रेशन स्टि
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬"
 msgstr "रिवॉर्ड"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "いま投稿されたばかりのクリスマスの作品"
+msgstr "अभी-अभी पोस्ट की गई क्रिसमस कृतियाँ"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "サブスクに入っていない場合、出力は2048×2048までです"
@@ -54322,6 +54354,7 @@ msgstr "बारिश वाली सड़क"
 msgid "R-18 は切り替えで表示"
 msgstr "R-18 स्विच के माध्यम से दिखाया जाता है"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "स्किप"

@@ -15333,6 +15333,10 @@ msgstr "处理中（7 天）"
 msgid "出品できるもの（例）"
 msgstr "可以发布的内容（示例）"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "クリスマスの作品を見る"
+msgstr "查看圣诞作品"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
 msgstr "对真实人物的性描写，或未经本人同意的描绘。"
@@ -27489,6 +27493,10 @@ msgstr "首月半价"
 msgid "R18 のポーズを表示しますか？"
 msgstr "是否显示 R18 姿势？"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "この季節にいいねが集まったクリスマスの作品"
+msgstr "本季获得最多点赞的圣诞作品"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "画像"
@@ -36391,6 +36399,10 @@ msgstr "已重置输入内容和临时保存的数据"
 msgid "さくら並木"
 msgstr "樱花大道"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を降らせる"
+msgstr "开始下雪"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
 msgstr "在夕阳下的海边回头的女孩，温柔的氛围"
@@ -40446,6 +40458,10 @@ msgstr "加载失败，请稍后重试。"
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
 msgstr "要删除这段对话吗？（已生成的图片会保留在生成历史中）"
+
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を止める"
+msgstr "停止下雪"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -48998,6 +49014,10 @@ msgstr "设定价格"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "正在向 Stripe 确认扣款明细……"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
+msgstr "祝你圣诞快乐！今天为你精选了许多圣诞作品"
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"
 msgstr "未找到符合条件的商品"
@@ -49872,6 +49892,10 @@ msgstr "创建"
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
 msgstr "无法保存备注"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎁 新着のクリスマス作品"
+msgstr "🎁 最新圣诞作品"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
@@ -53133,6 +53157,10 @@ msgstr "点击缩略图可查看“参考图片 → 提取 → 生成结果”�
 msgid "エラーが発生しました、画面を更新ください。"
 msgstr "发生错误，请刷新页面。"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎄 クリスマスの人気作品"
+msgstr "🎄 人气圣诞作品"
+
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
 msgstr "无法验证你的账号。请稍后再试。"
@@ -53663,6 +53691,10 @@ msgstr "查找大家制作的 AI 插画贴纸并在评论中使用。你也可�
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬"
 msgstr "奖励"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "いま投稿されたばかりのクリスマスの作品"
+msgstr "刚刚发布的圣诞作品"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "サブスクに入っていない場合、出力は2048×2048までです"
@@ -54323,6 +54355,7 @@ msgstr "雨中街道"
 msgid "R-18 は切り替えで表示"
 msgstr "R-18 内容可通过开关显示"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "跳过"

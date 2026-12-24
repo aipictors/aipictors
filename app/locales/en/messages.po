@@ -15340,6 +15340,10 @@ msgstr "Pending (7 days)"
 msgid "出品できるもの（例）"
 msgstr "What you can sell (examples)"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "クリスマスの作品を見る"
+msgstr "See Christmas works"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
 msgstr "Sexual depictions of real people, or depictions without their consent"
@@ -27496,6 +27500,10 @@ msgstr "50% off first month"
 msgid "R18 のポーズを表示しますか？"
 msgstr "Show R18 poses?"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "この季節にいいねが集まったクリスマスの作品"
+msgstr "The most-liked Christmas works this season"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "画像"
@@ -36398,6 +36406,10 @@ msgstr "Inputs and saved draft data were reset"
 msgid "さくら並木"
 msgstr "Cherry Blossom Lane"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を降らせる"
+msgstr "Let it snow"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
 msgstr "A girl looking back on a beach at sunset, gentle mood"
@@ -40453,6 +40465,10 @@ msgstr "Could not load. Please wait a moment and try again."
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
 msgstr "Delete this chat? (Generated images stay in your generation history)"
+
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を止める"
+msgstr "Stop the snow"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -49005,6 +49021,10 @@ msgstr "Set a price"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "Checking the charge with Stripe…"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
+msgstr "Have a wonderful Christmas! Today we're featuring lots of Christmas works"
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"
 msgstr "No products matched your criteria"
@@ -49879,6 +49899,10 @@ msgstr "Create"
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
 msgstr "Could not save memo"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎁 新着のクリスマス作品"
+msgstr "🎁 New Christmas works"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
@@ -53140,6 +53164,10 @@ msgstr "Tap a thumbnail to see reference → extracted → result. Pick a method
 msgid "エラーが発生しました、画面を更新ください。"
 msgstr "An error occurred. Please refresh the page."
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎄 クリスマスの人気作品"
+msgstr "🎄 Popular Christmas works"
+
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
 msgstr "Could not verify your account. Please try again later."
@@ -53670,6 +53698,10 @@ msgstr "Find AI illustration stickers made by everyone and use them in comments.
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬"
 msgstr "Reward"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "いま投稿されたばかりのクリスマスの作品"
+msgstr "Christmas works that were just posted"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "サブスクに入っていない場合、出力は2048×2048までです"
@@ -54330,6 +54362,7 @@ msgstr "Rainy street"
 msgid "R-18 は切り替えで表示"
 msgstr "R-18 is shown via a switch"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "Skip"

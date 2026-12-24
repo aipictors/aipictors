@@ -15334,6 +15334,10 @@ msgstr "รอดำเนินการ (7 วัน)"
 msgid "出品できるもの（例）"
 msgstr "สิ่งที่สามารถวางขายได้ (ตัวอย่าง)"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "クリスマスの作品を見る"
+msgstr "ดูผลงานคริสต์มาส"
+
 #: app/components/market/market-sell-guide.tsx
 msgid "実在の人物を性的に描いたもの・本人の同意なく描いたもの"
 msgstr "เนื้อหาเชิงเพศเกี่ยวกับบุคคลจริง หรือการวาดโดยไม่ได้รับความยินยอมจากเจ้าตัว"
@@ -27491,6 +27495,10 @@ msgstr "ลด 50% เดือนแรก"
 msgid "R18 のポーズを表示しますか？"
 msgstr "แสดงท่าทาง R18 หรือไม่?"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "この季節にいいねが集まったクリスマスの作品"
+msgstr "ผลงานคริสต์มาสที่ได้รับไลก์มากที่สุดในฤดูกาลนี้"
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
 msgid "画像"
@@ -36393,6 +36401,10 @@ msgstr "รีเซ็ตข้อมูลที่กรอกและข้
 msgid "さくら並木"
 msgstr "ถนนต้นซากุระ"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を降らせる"
+msgstr "ให้หิมะตก"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "夕焼けの海辺で振り返る女の子、やさしい雰囲気"
 msgstr "เด็กผู้หญิงหันหลังกลับที่ริมทะเลตอนพระอาทิตย์ตก บรรยากาศอ่อนโยน"
@@ -40448,6 +40460,10 @@ msgstr "ไม่สามารถโหลดได้ โปรดรอส�
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "この会話を消しますか？（作った画像は生成履歴に残ります）"
 msgstr "ต้องการลบการสนทนานี้ไหม? (ภาพที่สร้างแล้วจะยังคงอยู่ในประวัติการสร้าง)"
+
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "雪を止める"
+msgstr "หยุดหิมะ"
 
 #: app/routes/($lang)._main.specified-commercial-transaction-act/route.tsx
 msgid "事業内容"
@@ -49000,6 +49016,10 @@ msgstr "กำหนดราคา"
 msgid "Stripe の請求内容を確認しています..."
 msgstr "กำลังตรวจสอบการเรียกเก็บเงินกับ Stripe..."
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
+msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
+msgstr "สุขสันต์วันคริสต์มาส! วันนี้เราคัดผลงานคริสต์มาสมาให้มากมาย"
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"
 msgstr "ไม่พบสินค้าที่ตรงกับเงื่อนไขของคุณ"
@@ -49874,6 +49894,10 @@ msgstr "สร้างผลงาน"
 #: app/routes/($lang).generation._index/components/generation-result-memo.tsx
 msgid "メモを保存できませんでした"
 msgstr "ไม่สามารถบันทึกโน้ตได้"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎁 新着のクリスマス作品"
+msgstr "🎁 ผลงานคริสต์มาสใหม่"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "LoRA の学習が無料で"
@@ -53135,6 +53159,10 @@ msgstr "แตะภาพขนาดย่อเพื่อดูตัวอ
 msgid "エラーが発生しました、画面を更新ください。"
 msgstr "เกิดข้อผิดพลาด โปรดรีเฟรชหน้าจอ"
 
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "🎄 クリスマスの人気作品"
+msgstr "🎄 ผลงานคริสต์มาสยอดนิยม"
+
 #: app/components/verification-dialog.tsx
 msgid "本人確認できませんでした。しばらくしてからお試しください。"
 msgstr "ไม่สามารถยืนยันตัวตนได้ โปรดลองอีกครั้งในภายหลัง"
@@ -53665,6 +53693,10 @@ msgstr "ค้นหาสติกเกอร์ภาพประกอบ AI
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "報酬"
 msgstr "รางวัล"
+
+#: app/routes/($lang)._main._index/components/home-feed-tab-content.tsx
+msgid "いま投稿されたばかりのクリスマスの作品"
+msgstr "ผลงานคริสต์มาสที่เพิ่งโพสต์"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
 msgid "サブスクに入っていない場合、出力は2048×2048までです"
@@ -54325,6 +54357,7 @@ msgstr "ถนนในวันฝนตก"
 msgid "R-18 は切り替えで表示"
 msgstr "สลับเพื่อแสดงผลงาน R-18"
 
+#: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 msgid "スキップ"
 msgstr "ข้าม"
