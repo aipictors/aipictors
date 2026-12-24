@@ -62,14 +62,34 @@ describe("投稿者の文の訳（API の titleTranslations など）", () => {
     )
   })
 
-  test("英語で書いた作品は、日本語の画面で訳があれば訳、なければ原文", () => {
+  test("英語で書いたタイトルは、日本語の画面でも訳さず原文（キャプションは訳があれば訳）", () => {
     const en = {
       titleTranslations: [{ locale: "ja", text: "夕焼けの街" }],
       sourceLocale: "en",
     }
     expect(createContentText("ja").workTitle("Sunset city", "", en)).toBe(
-      "夕焼けの街",
+      "Sunset city",
     )
+    expect(
+      createContentText("ja").text("Sunset city", "", {
+        translations: [{ locale: "ja", text: "夕焼けの街" }],
+        sourceLocale: "en",
+      }),
+    ).toBe("夕焼けの街")
+    // ラテン文字以外の言語（韓国語など）のタイトルは今までどおり日本語の訳
+    expect(
+      createContentText("ja").workTitle("노을 지는 거리", "", {
+        titleTranslations: [{ locale: "ja", text: "夕焼けの街" }],
+        sourceLocale: "ko",
+      }),
+    ).toBe("夕焼けの街")
+    // 英語の画面などでは今までどおり
+    expect(
+      createContentText("ko").workTitle("Sunset city", "", {
+        titleTranslations: [{ locale: "ko", text: "노을 지는 거리" }],
+        sourceLocale: "en",
+      }),
+    ).toBe("노을 지는 거리")
     expect(
       createContentText("ja").workTitle("Sunset city", "", {
         sourceLocale: "en",

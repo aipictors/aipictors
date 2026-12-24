@@ -6,6 +6,15 @@ const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
 
 export const containsJapanese = (text: string) => JAPANESE.test(text)
 
+/** 文字がすべてラテン文字（英語などのアルファベット。数字・記号・絵文字は見ない） */
+export const isLatinOnly = (text: string) => {
+  const letters = text.match(/\p{L}/gu)
+  return (
+    letters !== null &&
+    letters.every((letter) => /\p{Script=Latin}/u.test(letter))
+  )
+}
+
 type EnText = string | null | undefined
 
 /** API の訳（titleTranslations・descriptionTranslations・nameTranslations の 1 つ） */
@@ -76,11 +85,16 @@ export const createContentText = (localeOrIsEnglish: string | boolean) => {
       // object との交差: 訳のフィールドを取っていない作品のオブジェクトも渡せるように（すべて省略できる型は TS の weak type の判定で弾かれる）
       translations?: (object & ContentTranslations) | null,
     ) =>
+      // 日本語の画面では、英語など（ラテン文字だけ）で書いたタイトルは訳さずそのまま出す。
+      // 英語のタイトルは作者が英語で見せたくて付けていることが多く、短いので日本語の人もそのまま読める
+      // （自動で和訳されて困るという声。Discord 💭独り言 1585664305200889907）。キャプションは今までどおり訳を出す
+      (!isEnglish && isLatinOnly(title) ? title.trim() || null : null) ??
       fromTranslations(
         title,
         translations?.titleTranslations,
         translations?.sourceLocale,
-      ) ?? (isEnglish ? (toEnglish(title, enTitle) ?? "Untitled") : title),
+      ) ??
+      (isEnglish ? (toEnglish(title, enTitle) ?? "Untitled") : title),
     text: (
       jaText: EnText,
       enText?: EnText,

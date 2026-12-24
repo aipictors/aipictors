@@ -21,7 +21,7 @@ import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { OwnWorkNotFoundPage } from "~/components/work/own-work-not-found-page"
 import { config, META } from "~/config"
 import { ParamsError } from "~/errors/params-error"
-import { useContentText } from "~/hooks/use-content-text"
+import { isLatinOnly, useContentText } from "~/hooks/use-content-text"
 import { loaderClient } from "~/lib/loader-client"
 import { setSsrOnlyData } from "~/lib/ssr-only-data"
 import { trimTitleTranslations } from "~/utils/trim-title-translations"
@@ -169,14 +169,15 @@ export async function loader(props: LoaderFunctionArgs) {
   // ブラウザの言語で中身が変わるので、配信のキャッシュには置かない
   // 下の一覧（おすすめ・前日ランキング・同じお題）は多言語の画像の取得と並べて取る
   const discoveryTarget = toWorkDiscoveryTarget(workResp.data.work)
-  const [localization, discoveryResult, ssrComments, ssrMarkdownHtml] = await Promise.all([
-    hasWorkLocalization(workResp.data.work)
-      ? fetchWorkLocalization(workResp.data.work.id)
-      : null,
-    fetchWorkDiscovery(discoveryTarget),
-    fetchSsrWorkComments(workResp.data.work),
-    fetchSsrWorkMarkdownHtml(workResp.data.work),
-  ])
+  const [localization, discoveryResult, ssrComments, ssrMarkdownHtml] =
+    await Promise.all([
+      hasWorkLocalization(workResp.data.work)
+        ? fetchWorkLocalization(workResp.data.work.id)
+        : null,
+      fetchWorkDiscovery(discoveryTarget),
+      fetchSsrWorkComments(workResp.data.work),
+      fetchSsrWorkMarkdownHtml(workResp.data.work),
+    ])
   const { indexTitleTranslations, ...fetchedWork } = workResp.data.work
   const work = localization
     ? applyWorkLocalization(
@@ -219,7 +220,8 @@ export async function loader(props: LoaderFunctionArgs) {
   // ブラウザは hydration で HTML をそのまま残し、discoveryTarget で一覧を取り直す
   setSsrOnlyData(props.context, WORK_DISCOVERY_SSR_KEY, trimmedDiscovery)
   // コメントも最初の HTML にだけ描く（ブラウザで届くまで残す。components/work-container.tsx）
-  if (ssrComments) setSsrOnlyData(props.context, WORK_COMMENTS_SSR_KEY, ssrComments)
+  if (ssrComments)
+    setSsrOnlyData(props.context, WORK_COMMENTS_SSR_KEY, ssrComments)
   // 小説・コラムの本文も最初の HTML にだけ描く（components/work-markdown-view.tsx）
   if (ssrMarkdownHtml) {
     setSsrOnlyData(props.context, WORK_MARKDOWN_SSR_KEY, ssrMarkdownHtml)
@@ -319,16 +321,18 @@ export const meta: MetaFunction = (props) => {
   )
 
   // その言語の訳（API の titleTranslations）があればそれ、なければ今までどおり（日本語以外は英語の欄、それもなければ原文）
+  const locale = toLocaleFromLang(props.params.lang)
+  // 日本語のページでは、英語など（ラテン文字だけ）のタイトルは訳さずそのまま（画面のタイトルと同じ。~/hooks/use-content-text）
   const localizedTitle =
-    work.work.titleTranslations.find(
-      (item) => item.locale === toLocaleFromLang(props.params.lang),
-    )?.text ??
+    (locale === DEFAULT_LOCALE && isLatinOnly(work.work.title)
+      ? work.work.title
+      : undefined) ??
+    work.work.titleTranslations.find((item) => item.locale === locale)?.text ??
     (usesEnglishContent(props.params.lang) && work.work.enTitle.length > 0
       ? work.work.enTitle
       : work.work.title)
 
   // 日本語・英語以外は、その言語のタイトルと作者の説明の訳で説明文を作る
-  const locale = toLocaleFromLang(props.params.lang)
   const description =
     locale === DEFAULT_LOCALE
       ? descriptionJa
