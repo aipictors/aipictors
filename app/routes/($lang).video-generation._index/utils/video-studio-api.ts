@@ -26,6 +26,8 @@ export type StudioEngine = "h3" | "grok"
 export type StudioSettings = {
   /** 動画のエンジン（"h3" = Studio（MiniMax H3）・標準 / "grok" = 従来モデル） */
   engine?: StudioEngine
+  /** Studio の本体（"dasiwa" = DaSiWa。無ければ標準） */
+  h3Model?: "dasiwa"
   aspect: StudioAspect
   quality: StudioQuality
   sceneSec: number

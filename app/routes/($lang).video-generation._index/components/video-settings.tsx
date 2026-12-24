@@ -66,6 +66,11 @@ type Props = {
     /** いまの作り方・画質で H3 が使われるか（文章から・高画質は従来モデル） */
     applies: boolean
   } | null
+  /** Studio の本体（標準 / DaSiWa）。Studio で作るときだけ渡す */
+  h3Model?: {
+    value: VideoH3Model
+    onChange: (model: VideoH3Model) => void
+  } | null
   /** テイスト（アニメ・セミリアル・リアル。指定しないこともできる） */
   taste?: {
     value: VideoTaste
@@ -79,6 +84,16 @@ type Props = {
 }
 
 export type VideoEngine = "h3" | "grok"
+
+/**
+ * Studio（H3）の本体。default = 公式 / dasiwa = DaSiWa GXS3 v6 Turbo（アニメ表現・アクション寄り。コインは同じ）。
+ * api には engine の後ろに ":dasiwa" を付けて送る
+ */
+export type VideoH3Model = "default" | "dasiwa"
+
+/** engine に Studio の本体の印を付ける（Studio 以外・公式はそのまま） */
+export const withH3Model = (engine: string, model: VideoH3Model) =>
+  engine === "h3" && model === "dasiwa" ? "h3:dasiwa" : engine
 
 /**
  * 内容の選び方。auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け
@@ -123,6 +138,37 @@ export function VideoSettings(props: Props) {
             className={chipClass(props.engine.value === "grok")}
           >
             {t`従来モデル（速い）`}
+          </button>
+        </Field>
+      )}
+      {props.h3Model && (
+        <Field
+          label={t`Studio のモデル`}
+          testId="video-h3-model"
+          note={
+            <p className="text-muted-foreground text-xs">
+              {props.h3Model.value === "dasiwa"
+                ? t`DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）。Powered by MiniMax H3`
+                : t`標準は絵柄を保ったまま自然に動かします`}
+            </p>
+          }
+        >
+          <button
+            type="button"
+            aria-pressed={props.h3Model.value === "default"}
+            onClick={() => props.h3Model?.onChange("default")}
+            className={chipClass(props.h3Model.value === "default")}
+          >
+            {t`標準`}
+          </button>
+          <button
+            type="button"
+            aria-pressed={props.h3Model.value === "dasiwa"}
+            onClick={() => props.h3Model?.onChange("dasiwa")}
+            className={chipClass(props.h3Model.value === "dasiwa")}
+          >
+            DaSiWa
+            <span className="ml-1 text-xs opacity-80">{t`アニメ・アクション`}</span>
           </button>
         </Field>
       )}

@@ -27,21 +27,30 @@ import {
 import { LazyPurchasePremiumCoinsDialog } from "~/routes/($lang).settings.points/components/lazy-purchase-premium-coins-dialog"
 import { StoryHistoryCard } from "~/routes/($lang).video-generation._index/components/studio/story-history-card"
 import { VideoStudioPanel } from "~/routes/($lang).video-generation._index/components/studio/video-studio-panel"
-import type { VideoStageImage } from "~/routes/($lang).video-generation._index/components/video-image-stage"
 import { VideoCharacterField } from "~/routes/($lang).video-generation._index/components/video-character-field"
-import { VideoPromptBox } from "~/routes/($lang).video-generation._index/components/video-prompt-box"
+import type { VideoStageImage } from "~/routes/($lang).video-generation._index/components/video-image-stage"
 import { VideoModeTabs } from "~/routes/($lang).video-generation._index/components/video-mode-tabs"
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
+import { VideoPromptBox } from "~/routes/($lang).video-generation._index/components/video-prompt-box"
 import {
   type VideoContentMode,
   type VideoEngine,
+  type VideoH3Model,
   VideoSettings,
+  withH3Model,
 } from "~/routes/($lang).video-generation._index/components/video-settings"
 import {
   VideoTaskCard,
   type VideoTaskView,
 } from "~/routes/($lang).video-generation._index/components/video-task-card"
 import { VideoTaskDetailDialog } from "~/routes/($lang).video-generation._index/components/video-task-detail-dialog"
+import {
+  generateVideoWithCharacters,
+  listNsfwVideoIds,
+  listVideoCharacters,
+  VIDEO_CHARACTER_COINS_PER_SEC,
+  type VideoCharacter,
+} from "~/routes/($lang).video-generation._index/utils/video-characters-api"
 import { encodeVideoGenerationInfo } from "~/routes/($lang).video-generation._index/utils/video-generation-info"
 import {
   CancelVideoGenerationTaskMutation,
@@ -79,13 +88,6 @@ import {
   writeStoredVideoHistoryColumns,
 } from "~/routes/($lang).video-generation._index/utils/video-generation-utils"
 import {
-  generateVideoWithCharacters,
-  listNsfwVideoIds,
-  listVideoCharacters,
-  VIDEO_CHARACTER_COINS_PER_SEC,
-  type VideoCharacter,
-} from "~/routes/($lang).video-generation._index/utils/video-characters-api"
-import {
   type StudioProjectSummary,
   type StudioUsage,
   studioRequest,
@@ -94,6 +96,7 @@ import { uploadPublicImage } from "~/utils/upload-public-image"
 
 const STORY_STORAGE_KEY = "aipictors.videoGeneration.story"
 const ENGINE_STORAGE_KEY = "aipictors.videoGeneration.engine"
+const H3_MODEL_STORAGE_KEY = "aipictors.videoGeneration.h3Model"
 const TASTE_STORAGE_KEY = "aipictors.videoGeneration.taste"
 // 履歴の成人向けのサムネイルをぼかすか（既定はぼかす。"off" で外す）
 const BLUR_STORAGE_KEY = "aipictors.videoGeneration.historyBlur"
@@ -151,6 +154,8 @@ export function VideoGenerationPage() {
   const [quality, setQuality] = useState<VideoQuality>("NORMAL")
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
   const [engine, setEngineState] = useState<VideoEngine>("h3")
+  // Studio の本体（標準 / DaSiWa）。選んだものは覚える
+  const [h3Model, setH3ModelState] = useState<VideoH3Model>("default")
   // 内容: auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け（Studio だけ）
   const [contentMode, setContentModeState] = useState<VideoContentMode>("auto")
   const [aspect, setAspect] = useState<VideoAspect>("LANDSCAPE")
@@ -352,6 +357,17 @@ export function VideoGenerationPage() {
     if (ids.length > 0) setQuality("NORMAL")
   }
 
+  const setH3Model = (next: VideoH3Model) => {
+    setH3ModelState(next)
+    try {
+      if (next === "dasiwa")
+        window.localStorage.setItem(H3_MODEL_STORAGE_KEY, next)
+      else window.localStorage.removeItem(H3_MODEL_STORAGE_KEY)
+    } catch {
+      // 覚えないだけ
+    }
+  }
+
   const setEngine = (next: VideoEngine) => {
     setEngineState(next)
     try {
@@ -389,6 +405,9 @@ export function VideoGenerationPage() {
     try {
       if (window.localStorage.getItem(ENGINE_STORAGE_KEY) === "grok") {
         setEngineState("grok")
+      }
+      if (window.localStorage.getItem(H3_MODEL_STORAGE_KEY) === "dasiwa") {
+        setH3ModelState("dasiwa")
       }
     } catch {
       // 標準のまま
@@ -621,7 +640,8 @@ export function VideoGenerationPage() {
             ? wantsFree
             : undefined,
         // 内容を「全年齢向け」にしたときは、engine の後ろに ":allages" を付ける（api が成人向けに切り替えないようにする）
-        engine: `${isNsfw ? "h3" : config?.h3Available ? engine : "grok"}${
+        // Studio の本体が DaSiWa のときは ":dasiwa" も付ける（"h3:dasiwa:allages"）
+        engine: `${withH3Model(isNsfw ? "h3" : config?.h3Available ? engine : "grok", h3Model)}${
           contentMode === "allages" && nsfwAllowed ? ":allages" : ""
         }`,
         nsfw: isNsfw ? true : undefined,
@@ -1077,6 +1097,15 @@ export function VideoGenerationPage() {
                 onChange: setEngine,
                 applies: mode === "I2V" && quality === "NORMAL",
               }
+            : null
+        }
+        h3Model={
+          // Studio で作るときだけ（NSFW はいつも Studio。登場人物つきは従来モデル）
+          config?.h3Available &&
+          characterIds.length === 0 &&
+          (isNsfw ||
+            (engine === "h3" && mode === "I2V" && quality === "NORMAL"))
+            ? { value: h3Model, onChange: setH3Model }
             : null
         }
       />
