@@ -1810,6 +1810,7 @@ msgstr "Achievement card"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/routes/($lang)._main._index/components/follow-feed-notice.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
@@ -4111,6 +4112,7 @@ msgstr "A 3D model of Pictor-chan is also available, free for personal and comme
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/model-library/model-library.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
@@ -27080,6 +27082,7 @@ msgstr "Contributors List"
 msgid "この画像から"
 msgstr "From this image"
 
+#: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 #: app/routes/($lang).ip._index/route.tsx
 msgid "再試行"

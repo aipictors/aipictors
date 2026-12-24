@@ -155,7 +155,11 @@ function VideoToggleButton(props: {
   )
 }
 
-export function WorkVideoView({
+export function WorkVideoView(props: Props) {
+  return <VideoPlayer key={props.videoUrl} {...props} />
+}
+
+function VideoPlayer({
   videoUrl,
   posterUrl,
   title,
@@ -225,7 +229,15 @@ export function WorkVideoView({
         if (!isActive || info === null) return
         setHqInfo(info)
         const auto = await shouldAutoPlayHqVideo(info)
-        if (isActive && auto && !isHqManualRef.current) setIsHq(true)
+        if (
+          isActive &&
+          auto &&
+          !isHqManualRef.current &&
+          !fileVideoRef.current?.currentTime
+        ) {
+          setIsHq(true)
+          setFailed(false)
+        }
       })
       .catch(() => {})
     return () => {
@@ -256,7 +268,72 @@ export function WorkVideoView({
     setIsHq(nextIsHq)
   }
 
+  const [streamReady, setStreamReady] = useState<boolean | null>(
+    isStream ? null : true,
+  )
+
+  // 同じ動画で自動再試行は1回まで。手動の再試行は毎回新しい要素で行う。
+  const [attempt, setAttempt] = useState(0)
+  // 失敗したブラウザキャッシュを避ける。署名付きURLや外部のURLには触らない。
+  const playbackSrc =
+    attempt > 0 && !isHq && hqUid && videoUrl === `https://files.aipictors.com/videos/${hqUid}.mp4`
+      ? `${fileSrc}?retry=${attempt}`
+      : fileSrc
+  const [failed, setFailed] = useState(false)
+  const [slow, setSlow] = useState(false)
+
+  const retry = () => {
+    setFailed(false)
+    setSlow(false)
+    setAttempt((current) => current + 1)
+  }
+
+  const onPlaybackError = (video: HTMLVideoElement) => {
+    if (video !== (streamVideoRef.current ?? fileVideoRef.current)) return
+    clearStallTimer()
+    if (isHq) {
+      writeHqVideoStalled()
+      switchQuality(false)
+      return
+    }
+    if (video.currentTime > 0) {
+      pendingResumeRef.current = { time: video.currentTime, play: true }
+    }
+    setFailed(true)
+  }
+
+  useEffect(() => {
+    if (!hasRequestedPlayback || !failed || attempt !== 0) return
+    const timer = window.setTimeout(() => {
+      setFailed(false)
+      setSlow(false)
+      setAttempt(1)
+    }, 1000)
+    return () => window.clearTimeout(timer)
+  }, [failed, attempt, hasRequestedPlayback])
+
+  // エラーイベントなしで最初のフレームを待ち続ける端末もある。
+  // 標準版は遅い回線で進んでいる読み込みを中断せず、手動で再試行できるようにする。
+  useEffect(() => {
+    if (!hasRequestedPlayback || !streamReady || failed) return
+    const video = streamVideoRef.current ?? fileVideoRef.current
+    if (!video) return
+    setSlow(false)
+    const timer = window.setTimeout(() => {
+      if (video.readyState >= 2 || video.currentTime > 0) return
+      if (isHq && !isHqManualRef.current) {
+        writeHqVideoStalled()
+        setIsHq(false)
+      } else {
+        setSlow(true)
+      }
+    }, 15000)
+    return () => window.clearTimeout(timer)
+  }, [hasRequestedPlayback, streamReady, failed, attempt, isHq])
+
   const toggleQuality = () => {
+    setFailed(false)
+    setSlow(false)
     isHqManualRef.current = true
     switchQuality(!isHq)
   }
@@ -278,7 +355,7 @@ export function WorkVideoView({
     stallTimerRef.current = window.setTimeout(fallback, 1500)
   }
 
-  const onFileLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
+  const onLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
     const resume = pendingResumeRef.current
     if (resume === null) return
     pendingResumeRef.current = null
@@ -292,10 +369,6 @@ export function WorkVideoView({
   }
 
   // null = checking, true = ready, false = not ready yet
-  const [streamReady, setStreamReady] = useState<boolean | null>(
-    isStream ? null : true,
-  )
-
   useEffect(() => {
     setHasRequestedPlayback(false)
     setIsAutoPlayback(false)
@@ -366,7 +439,9 @@ export function WorkVideoView({
 
     const check = async () => {
       try {
-        const resp = await fetch(`/api/stream-video-ready?uid=${uid}`)
+        const resp = await fetch(`/api/stream-video-ready?uid=${uid}`, {
+          signal: AbortSignal.timeout(10000),
+        })
         if (cancelled) return
         if (!resp.ok) {
           setStreamReady(true)
@@ -405,7 +480,7 @@ export function WorkVideoView({
     }
 
     const video = streamVideoRef.current
-    video.muted = isAutoPlayback
+    video.muted = isAutoPlayback && !hasStartedWithSound
 
     if (
       canUseNativeHls(
@@ -422,26 +497,33 @@ export function WorkVideoView({
     let hls: import("hls.js").default | null = null
 
     // hls.js は大きいので、再生を開始したときにだけ読み込む
-    import("hls.js").then(({ default: Hls }) => {
-      if (cancelled) return
+    import("hls.js")
+      .then(({ default: Hls }) => {
+        if (cancelled) return
 
-      if (!Hls.isSupported()) {
-        video.src = hlsUrl
-        void video.play().catch(() => {})
-        return
-      }
+        if (!Hls.isSupported()) {
+          video.src = hlsUrl
+          void video.play().catch(() => {})
+          return
+        }
 
-      hls = new Hls({
-        autoStartLoad: true,
-        enableWorker: true,
+        hls = new Hls({
+          autoStartLoad: true,
+          enableWorker: true,
+        })
+
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (!cancelled && data.fatal) setFailed(true)
+        })
+        hls.loadSource(hlsUrl)
+        hls.attachMedia(video)
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          void video.play().catch(() => {})
+        })
       })
-
-      hls.loadSource(hlsUrl)
-      hls.attachMedia(video)
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        void video.play().catch(() => {})
+      .catch(() => {
+        if (!cancelled) setFailed(true)
       })
-    })
 
     return () => {
       cancelled = true
@@ -450,7 +532,14 @@ export function WorkVideoView({
       video.removeAttribute("src")
       video.load()
     }
-  }, [hasRequestedPlayback, hlsUrl, isStream, isAutoPlayback, streamReady])
+  }, [
+    hasRequestedPlayback,
+    hlsUrl,
+    isStream,
+    isAutoPlayback,
+    streamReady,
+    attempt,
+  ])
 
   const toggleAutoPlay = () => {
     const next = !isAutoPlayEnabled
@@ -458,6 +547,8 @@ export function WorkVideoView({
     saveVideoAutoPlay(next)
     // 音なしで自動再生している途中なら、先の場面を見せないように再生ボタンの画面に戻す
     if (!next && isAutoPlayback && !hasStartedWithSound) {
+      setFailed(false)
+      setSlow(false)
       setIsAutoPlayback(false)
       setHasRequestedPlayback(false)
     }
@@ -602,12 +693,16 @@ export function WorkVideoView({
         >
           <div className="mx-auto aspect-video w-full max-w-[1280px]">
             <video
+              key={attempt}
               ref={streamVideoRef}
+              onError={(event) => onPlaybackError(event.currentTarget)}
+              onLoadedData={() => setSlow(false)}
+              onLoadedMetadata={onLoadedMetadata}
               poster={posterUrl ?? undefined}
               controls
               className="h-full w-full"
               autoPlay
-              muted={isAutoPlayback}
+              muted={isAutoPlayback && !hasStartedWithSound}
               loop={isLoop}
               playsInline
               preload="metadata"
@@ -638,7 +733,10 @@ export function WorkVideoView({
         className="relative m-0 bg-zinc-100 object-contain dark:bg-zinc-900"
       >
         <video
+          key={`${attempt}:${fileSrc}`}
           ref={fileVideoRef}
+          onError={(event) => onPlaybackError(event.currentTarget)}
+          onLoadedData={() => setSlow(false)}
           controls
           className={
             fileFrameStyle === undefined
@@ -646,16 +744,16 @@ export function WorkVideoView({
               : "mx-auto block h-auto object-contain"
           }
           style={fileFrameStyle}
-          src={fileSrc}
+          src={playbackSrc}
           autoPlay
-          muted={isAutoPlayback}
+          muted={isAutoPlayback && !hasStartedWithSound}
           loop={isLoop}
           playsInline
           preload="metadata"
           onVolumeChange={onVolumeChange}
           onWaiting={onFileWaiting}
           onPlaying={clearStallTimer}
-          onLoadedMetadata={onFileLoadedMetadata}
+          onLoadedMetadata={onLoadedMetadata}
         >
           <track kind="captions" srcLang="en" label="English" />
         </video>
@@ -667,6 +765,17 @@ export function WorkVideoView({
   return (
     <div className="flex flex-col">
       {renderPlayer()}
+      {((failed && attempt > 0) || slow) && (
+        <div
+          role="status"
+          className="flex items-center justify-center gap-3 py-2 text-sm"
+        >
+          {failed ? t`読み込めませんでした` : t`読み込み中`}
+          <Button type="button" size="sm" variant="secondary" onClick={retry}>
+            {t`再試行`}
+          </Button>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
         {hqInfo !== null && (
           <VideoToggleButton
