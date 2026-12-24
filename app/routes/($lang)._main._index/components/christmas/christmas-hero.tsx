@@ -8,41 +8,13 @@ import { ChristmasSnowfall } from "~/routes/($lang)._main._index/components/chri
 const snowOffKey = "home-christmas-snow-off"
 const introSeenKey = "home-christmas-intro-seen"
 
-/** 「Merry Christmas」の筆記体（Great Vibes, SIL OFL 1.1）。クリスマスの日だけ読む */
+/** ページを開いてからこの時間を過ぎて動けるようになったときは、全画面の演出を出さない */
+const INTRO_MAX_DELAY_MS = 6000
+
+/** 「Merry Christmas」の筆記体（Great Vibes, SIL OFL 1.1）。クリスマスの日だけ読む。
+ * 書く演出は JS を待たずに CSS だけで始める（サーバーの HTML のままでも帯の文字が出る） */
 const FONT_URL = "/images/events/christmas/great-vibes.woff2"
 const FONT_FAMILY = "XmasGreatVibes"
-
-/**
- * フォントを読み終えてから文字を書き始める（読み込み中に別の書体で書き始めない）。
- * 遅いときは 1.5 秒で諦めて、そのまま始める
- */
-function useScriptFontReady() {
-  const [isReady, setIsReady] = useState(false)
-  useEffect(() => {
-    let isActive = true
-    const done = () => {
-      if (isActive) setIsReady(true)
-    }
-    const timer = window.setTimeout(done, 1500)
-    if (typeof FontFace === "undefined") {
-      done()
-    } else {
-      const face = new FontFace(FONT_FAMILY, `url(${FONT_URL}) format("woff2")`)
-      face
-        .load()
-        .then((loaded) => {
-          document.fonts.add(loaded)
-          done()
-        })
-        .catch(done)
-    }
-    return () => {
-      isActive = false
-      window.clearTimeout(timer)
-    }
-  }, [])
-  return isReady
-}
 
 /** 書いている文字の先で光る点（左から右へ動く） */
 function PenSparkle(props: { className?: string }) {
@@ -188,22 +160,24 @@ const BURST = Array.from({ length: 28 }, (_, index) => {
 /**
  * その日はじめてトップを開いたときに一度だけ出す、全画面の「Merry Christmas」（約 3.5 秒。押すと閉じる）
  */
-function ChristmasIntro(props: { isFontReady: boolean }) {
+function ChristmasIntro() {
   const { t } = useLingui()
   const [phase, setPhase] = useState<"hidden" | "show" | "leave">("hidden")
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     if (localStorage.getItem(introSeenKey) === CHRISTMAS.id) return
+    // 読み込みが遅くて、開いてからしばらく経ってから動けるようになったときは出さない（見始めたところを覆わない）
+    if (performance.now() > INTRO_MAX_DELAY_MS) return
     localStorage.setItem(introSeenKey, CHRISTMAS.id)
     setPhase("show")
   }, [])
 
   useEffect(() => {
-    if (phase !== "show" || !props.isFontReady) return
+    if (phase !== "show") return
     const leave = window.setTimeout(() => setPhase("leave"), 3600)
     return () => window.clearTimeout(leave)
-  }, [phase, props.isFontReady])
+  }, [phase])
 
   useEffect(() => {
     if (phase !== "leave") return
@@ -227,7 +201,7 @@ function ChristmasIntro(props: { isFontReady: boolean }) {
     <div
       role="presentation"
       onClick={() => setPhase("leave")}
-      className={`xmas-intro fixed inset-0 z-[1000] flex cursor-pointer flex-col items-center justify-center overflow-hidden ${phase === "leave" ? "xmas-intro-leave" : ""} ${props.isFontReady ? "xmas-go" : ""}`}
+      className={`xmas-intro fixed inset-0 z-[1000] flex cursor-pointer flex-col items-center justify-center overflow-hidden xmas-go ${phase === "leave" ? "xmas-intro-leave" : ""}`}
     >
       <div className="xmas-intro-glow absolute inset-0" aria-hidden="true" />
       <Twinkle className="top-[18%] left-[14%]" delay="0.4s" size={14} />
@@ -283,7 +257,6 @@ function ChristmasIntro(props: { isFontReady: boolean }) {
  */
 export function ChristmasHero() {
   const { t } = useLingui()
-  const isFontReady = useScriptFontReady()
   const [isSnowOn, setIsSnowOn] = useState(false)
 
   useEffect(() => {
@@ -303,10 +276,17 @@ export function ChristmasHero() {
       <style dangerouslySetInnerHTML={{ __html: CHRISTMAS_CSS }} />
       <ChristmasSvgDefs />
       <ChristmasSnowfall isEnabled={isSnowOn} />
-      <ChristmasIntro isFontReady={isFontReady} />
+      <link
+        rel="preload"
+        href={FONT_URL}
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <ChristmasIntro />
       <section
         aria-label="Merry Christmas"
-        className={`xmas-hero relative h-[156px] overflow-hidden rounded-2xl md:h-[196px] ${isFontReady ? "xmas-go" : ""}`}
+        className={`xmas-hero relative h-[156px] overflow-hidden rounded-2xl md:h-[196px] xmas-go`}
       >
         {/* 内側の金の細い枠 */}
         <span
@@ -407,6 +387,11 @@ export function ChristmasHero() {
 }
 
 const CHRISTMAS_CSS = `
+@font-face {
+  font-family: "${FONT_FAMILY}";
+  src: url("${FONT_URL}") format("woff2");
+  font-display: block;
+}
 .xmas-hero {
   background:
     radial-gradient(ellipse 60% 90% at 12% 0%, rgba(22, 110, 78, 0.45), transparent 60%),
