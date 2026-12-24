@@ -107,8 +107,8 @@ export function StickerCreator(props: { onClose?: () => void }) {
         <div className="min-w-0 space-y-4 lg:flex-1 lg:self-stretch">
           <StickerToolbar editor={editor} />
 
-          {/* 右の「画像」などへスクロールしてもキャンバスが画面外に出ないよう PC では固定する（スポイトで画像の色を選べるように） */}
-          <div className="lg:sticky lg:top-2">
+          {/* 右の「画像」などへスクロールしてもキャンバスが画面外に出ないよう PC では固定する（スポイトで画像の色を選べるように）。上の固定ヘッダー（72px）に隠れないよう top-20 */}
+          <div className="lg:sticky lg:top-20">
             <StickerCanvasStage editor={editor} />
           </div>
 
