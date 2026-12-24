@@ -104,10 +104,13 @@ export function StickerCreator(props: { onClose?: () => void }) {
           onPointerDown={(event) => handlePanelResizePointerDown(event, "left")}
         />
 
-        <div className="min-w-0 space-y-4 lg:flex-1">
+        <div className="min-w-0 space-y-4 lg:flex-1 lg:self-stretch">
           <StickerToolbar editor={editor} />
 
-          <StickerCanvasStage editor={editor} />
+          {/* 右の「画像」などへスクロールしてもキャンバスが画面外に出ないよう PC では固定する（スポイトで画像の色を選べるように） */}
+          <div className="lg:sticky lg:top-2">
+            <StickerCanvasStage editor={editor} />
+          </div>
 
           <StickerMobilePanel editor={editor} />
         </div>
