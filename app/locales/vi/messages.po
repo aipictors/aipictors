@@ -13394,6 +13394,10 @@ msgstr "Ảnh bìa cho R18"
 msgid "ベータ"
 msgstr "Beta"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio のモデル"
+msgstr "Mô hình Studio"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "確認期間中"
 msgstr "Đang chờ xác nhận"
@@ -14237,6 +14241,7 @@ msgstr "Phần thưởng nhà sáng tạo (rút tiền)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -16365,6 +16370,10 @@ msgstr "Các tác phẩm được đăng trong 1 tuần qua, sắp xếp theo s�
 msgid "推しランキングとは"
 msgstr "Về bảng xếp hạng ủng hộ"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）。Powered by MiniMax H3"
+msgstr "DaSiWa là mô hình phái sinh tăng cường biểu cảm anime, hành động và vẻ đẹp hình ảnh (số xu như cũ). Powered by MiniMax H3"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "Aipictors 動画生成"
 msgstr "Tạo video Aipictors"
@@ -16508,6 +16517,10 @@ msgstr "Theo dấu trang"
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "待ち時間が減って、作れる枚数が増える"
 msgstr "Giảm thời gian chờ, tạo được nhiều ảnh hơn"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "標準は絵柄を保ったまま自然に動かします"
+msgstr "Tiêu chuẩn chuyển động tự nhiên mà vẫn giữ nét vẽ"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねした作品"
@@ -21217,6 +21230,10 @@ msgstr "Chỉnh sửa ảnh đại diện, ảnh bìa, khung và lời giới th
 msgid "迷ったときの決め方"
 msgstr "Cách quyết định khi bạn phân vân"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（DaSiWa）"
+msgstr "Studio (DaSiWa)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推しランキングを見る"
 msgstr "Xem bảng xếp hạng ủng hộ"
@@ -24284,6 +24301,10 @@ msgstr "Trò chuyện trên Discord"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が多い順"
 msgstr "Lượt xem cao nhất"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）"
+msgstr "DaSiWa là mô hình phái sinh tăng cường biểu cảm anime, hành động và vẻ đẹp hình ảnh (số xu như cũ)"
 
 #: app/routes/($lang)._main.help.faq/route.tsx
 msgctxt "meta"
@@ -48565,6 +48586,10 @@ msgstr "VD: mèo mưa"
 msgid "デイリー"
 msgstr "Hằng ngày"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "アニメ・アクション"
+msgstr "Anime & hành động"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "回答の形が正しくありません。"
@@ -53224,6 +53249,10 @@ msgstr "Đã hủy tạm dừng. Gói của bạn sẽ tiếp tục như trướ
 #: app/routes/($lang).products.$id/route.tsx
 msgid "Aipictors の作品 {0} 点"
 msgstr "{0} tác phẩm Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "DaSiWa（アニメ・アクション）"
+msgstr "DaSiWa (anime & hành động)"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"

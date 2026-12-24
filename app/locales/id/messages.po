@@ -13394,6 +13394,10 @@ msgstr "Gambar header untuk R18"
 msgid "ベータ"
 msgstr "Beta"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio のモデル"
+msgstr "Model Studio"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "確認期間中"
 msgstr "Sedang diperiksa"
@@ -14237,6 +14241,7 @@ msgstr "Hadiah kreator (cairkan uang)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -16365,6 +16370,10 @@ msgstr "Karya yang diunggah dalam 7 hari terakhir, berdasarkan suka (satu per kr
 msgid "推しランキングとは"
 msgstr "Tentang peringkat dukungan"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）。Powered by MiniMax H3"
+msgstr "DaSiWa adalah model turunan dengan ekspresi anime, aksi, dan visual yang lebih kuat (koin sama). Powered by MiniMax H3"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "Aipictors 動画生成"
 msgstr "Pembuatan Video Aipictors"
@@ -16508,6 +16517,10 @@ msgstr "Berdasarkan markah"
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "待ち時間が減って、作れる枚数が増える"
 msgstr "Waktu tunggu lebih singkat, bisa buat gambar lebih banyak"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "標準は絵柄を保ったまま自然に動かします"
+msgstr "Standar menggerakkan secara alami sambil mempertahankan gaya gambar"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねした作品"
@@ -21217,6 +21230,10 @@ msgstr "Edit ikon, tajuk, bingkai, dan pengenalan yang muncul di halaman penggun
 msgid "迷ったときの決め方"
 msgstr "Cara menentukan jika Anda ragu"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（DaSiWa）"
+msgstr "Studio (DaSiWa)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推しランキングを見る"
 msgstr "Lihat peringkat dukungan"
@@ -24284,6 +24301,10 @@ msgstr "Ngobrol di Discord"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が多い順"
 msgstr "Tayangan terbanyak"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）"
+msgstr "DaSiWa adalah model turunan dengan ekspresi anime, aksi, dan visual yang lebih kuat (koin sama)"
 
 #: app/routes/($lang)._main.help.faq/route.tsx
 msgctxt "meta"
@@ -48565,6 +48586,10 @@ msgstr "Contoh: kucing hujan"
 msgid "デイリー"
 msgstr "Harian"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "アニメ・アクション"
+msgstr "Anime & aksi"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "回答の形が正しくありません。"
@@ -53224,6 +53249,10 @@ msgstr "Jeda dibatalkan. Paket Anda berlanjut seperti sebelumnya."
 #: app/routes/($lang).products.$id/route.tsx
 msgid "Aipictors の作品 {0} 点"
 msgstr "{0} karya Aipictors"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "DaSiWa（アニメ・アクション）"
+msgstr "DaSiWa (anime & aksi)"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"

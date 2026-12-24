@@ -13393,6 +13393,10 @@ msgstr "R18 हेडर इमेज"
 msgid "ベータ"
 msgstr "बीटा"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Studio のモデル"
+msgstr "Studio मॉडल"
+
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "確認期間中"
 msgstr "चेकिंग"
@@ -14236,6 +14240,7 @@ msgstr "क्रिएटर रिवॉर्ड (कैश आउट)"
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -16364,6 +16369,10 @@ msgstr "पिछले 7 दिनों में पोस्ट की ग�
 msgid "推しランキングとは"
 msgstr "सपोर्ट रैंकिंग क्या है"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）。Powered by MiniMax H3"
+msgstr "DaSiWa एक व्युत्पन्न मॉडल है जिसमें एनीमे अभिव्यक्ति, एक्शन और दृश्य सुंदरता अधिक है (सिक्के उतने ही)। Powered by MiniMax H3"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "Aipictors 動画生成"
 msgstr "Aipictors वीडियो जनरेशन"
@@ -16507,6 +16516,10 @@ msgstr "बुकमार्क संख्या"
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "待ち時間が減って、作れる枚数が増える"
 msgstr "कम इंतज़ार, कहीं ज़्यादा इमेज"
+
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "標準は絵柄を保ったまま自然に動かします"
+msgstr "स्टैंडर्ड चित्र-शैली को बनाए रखते हुए स्वाभाविक रूप से चलाता है"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねした作品"
@@ -21215,6 +21228,10 @@ msgstr "अपना आइकन, हेडर, फ़्रेम और अ�
 msgid "迷ったときの決め方"
 msgstr "यदि अनिश्चित हैं तो कैसे तय करें"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（DaSiWa）"
+msgstr "Studio (DaSiWa)"
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "推しランキングを見る"
 msgstr "सपोर्ट रैंकिंग देखें"
@@ -24282,6 +24299,10 @@ msgstr "Discord पर चैट करें"
 #: app/routes/($lang).my._index/components/works-settings.tsx
 msgid "閲覧が多い順"
 msgstr "सबसे ज़्यादा व्यूज़"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）"
+msgstr "DaSiWa एक व्युत्पन्न मॉडल है जिसमें एनीमे अभिव्यक्ति, एक्शन और दृश्य सुंदरता अधिक है (सिक्के उतने ही)"
 
 #: app/routes/($lang)._main.help.faq/route.tsx
 msgctxt "meta"
@@ -48563,6 +48584,10 @@ msgstr "उदाहरण: बिल्ली बारिश"
 msgid "デイリー"
 msgstr "दैनिक"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "アニメ・アクション"
+msgstr "एनीमे और एक्शन"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "回答の形が正しくありません。"
@@ -53222,6 +53247,10 @@ msgstr "रोक हटा दी गई। आपका प्लान पह
 #: app/routes/($lang).products.$id/route.tsx
 msgid "Aipictors の作品 {0} 点"
 msgstr "{0} Aipictors पोस्ट"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "DaSiWa（アニメ・アクション）"
+msgstr "DaSiWa (एनीमे और एक्शन)"
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 msgid "おまかせで構図を作る"
