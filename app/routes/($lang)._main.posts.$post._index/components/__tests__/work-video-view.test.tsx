@@ -97,7 +97,7 @@ describe("動画の読み込み失敗からの復帰", () => {
     const first = document.querySelector("video")!
     fireEvent.error(first)
     await waitFor(
-      () => expect(document.querySelector("video")).not.toBe(first),
+      () => expect(document.querySelector("video") !== first).toBe(true),
       { timeout: 2500 },
     )
     const second = document.querySelector("video")!
