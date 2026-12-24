@@ -246,7 +246,12 @@ test("前回の createWork で自分の作品ができていたらリトライ�
   })
   checkWorkByImageHash.mockImplementation(async () => ({
     data: {
-      workByImageHash: { id: "made", uuid: "made-uuid", user: { id: "1" } },
+      workByImageHash: {
+        id: "made",
+        uuid: "made-uuid",
+        createdAt: Math.floor(Date.now() / 1000),
+        user: { id: "1" },
+      },
     },
   }))
 
@@ -257,6 +262,27 @@ test("前回の createWork で自分の作品ができていたらリトライ�
     uploadedWorkId: "made",
     uploadedWorkUuid: "made-uuid",
   })
+})
+
+test("投稿を始める前からある自分の作品（コラムの表紙に同じ画像など）は投稿済みにしない", async () => {
+  createWork.mockImplementation(async () => {
+    throw new Error("同じ画像が既に投稿されています")
+  })
+  checkWorkByImageHash.mockImplementation(async () => ({
+    data: {
+      workByImageHash: {
+        id: "old-column",
+        uuid: "old-column-uuid",
+        createdAt: Math.floor(Date.now() / 1000) - 86400,
+        user: { id: "1" },
+      },
+    },
+  }))
+
+  await post()
+
+  expect(doneActions()).toHaveLength(0)
+  expect(toastMock).toHaveBeenCalledWith("同じ画像が既に投稿されています")
 })
 
 test("作品の有無を確かめられないときは createWork を送らない", async () => {

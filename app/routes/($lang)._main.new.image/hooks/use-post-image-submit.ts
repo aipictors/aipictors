@@ -151,6 +151,9 @@ export const getPickupJoinError = (props: {
 /**
  * 作品の投稿（画像・動画）
  */
+/** 端末とサーバーの時計のずれの許容（秒） */
+const POST_CLOCK_SKEW_SECONDS = 120
+
 export function usePostImageSubmit(props: Props) {
   const {
     state,
@@ -630,6 +633,9 @@ export function usePostImageSubmit(props: Props) {
       return
     }
 
+    // 投稿を始めた時刻（秒）。再試行で見つかった作品が今回の投稿かを見分ける
+    const postStartedAt = Math.floor(Date.now() / 1000)
+
     // 作品の作成だけをリトライする
     const performPost = async (retryCount = 0): Promise<void> => {
       try {
@@ -650,8 +656,13 @@ export function usePostImageSubmit(props: Props) {
 
           const existingWork = data?.workByImageHash
 
-          // 同じハッシュの他人の作品は今回の投稿ではない（createWork が重複として断る）
-          if (existingWork && existingWork.user?.id === userId) {
+          // 同じハッシュの他人の作品は今回の投稿ではない（createWork が重複として断る）。
+          // 自分の作品でも、投稿を始める前からある作品（コラムの表紙に同じ画像を使った等）は今回の投稿ではない
+          if (
+            existingWork &&
+            existingWork.user?.id === userId &&
+            existingWork.createdAt >= postStartedAt - POST_CLOCK_SKEW_SECONDS
+          ) {
             await completePost(existingWork.id, existingWork.uuid)
             return
           }

@@ -187,6 +187,7 @@ export const WorkByImageHashQuery = graphql(
   `query WorkByImageHash($imageHash: String!) {
     workByImageHash(imageHash: $imageHash) {
       id
+      createdAt
       title
       accessType
       nanoid
