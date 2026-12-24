@@ -5,6 +5,7 @@ import { SensitiveBlurToggle } from "~/components/sensitive/sensitive-blur"
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { Outlet, useLoaderData, useLocation } from "@remix-run/react"
 import { isMarketHostname } from "~/lib/market/market-host"
+import { isStickyLayoutPath } from "~/utils/is-sticky-layout-path"
 import {
   LOCALE_PREFIX_PATTERN,
   PREFIXED_LOCALE_PATTERN,
@@ -60,7 +61,10 @@ export default function MainLayout() {
   return (
     <>
       {isR18Page && <SensitiveAgeGate />}
-      <AppCommonLayout outlet={<Outlet />} />
+      <AppCommonLayout
+        isStickyEnabled={isStickyLayoutPath(location.pathname)}
+        outlet={<Outlet />}
+      />
       {isR18Page && <SensitiveBlurToggle />}
     </>
   )
