@@ -80,7 +80,7 @@ const loadEntry = async (isSensitive: boolean): Promise<Entry> => {
 
 /**
  * 動画を探すページのデータ
- * 検索語・タグ・動画 AI・並び順・期間・ページはすべて URL で表す（共有でき、hydration の前でも動く）
+ * 検索語・タグ・動画 AI・並び順・期間・長さ・ページはすべて URL で表す（共有でき、hydration の前でも動く）
  */
 export async function loadVideoSearch(
   request: Request,
