@@ -6,6 +6,7 @@ import {
   BoxIcon,
   BrushIcon,
   CalendarDaysIcon,
+  CirclePlayIcon,
   FileTextIcon,
   FlameIcon,
   HashIcon,
@@ -28,6 +29,7 @@ import { toResizedImageUrl } from "~/utils/resized-image-url"
 /** 探すの入口（アプリの「探す」と同じ並び。Web にあるページだけ） */
 const EXPLORE_LINKS: [LucideIcon, MessageDescriptor, string][] = [
   [SparklesIcon, msg`新着`, "/new-works"],
+  [CirclePlayIcon, msg({ message: `動画`, context: "Videos" }), "/videos"],
   [HashIcon, msg`タグ`, "/tags"],
   [BrushIcon, msg`2D`, "/posts/2d"],
   [WandSparklesIcon, msg`2.5D`, "/posts/2.5d"],

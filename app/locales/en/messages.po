@@ -360,6 +360,7 @@ msgstr "Skip ≫"
 msgid "強さの目安: {weightRange}（おすすめ {0}）"
 msgstr "Strength: {weightRange} (recommended {0})"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "閲覧数順"
 msgstr "Views Count"
@@ -513,10 +514,15 @@ msgstr "No works on this page"
 #~ msgid "販売するファイルを1つ以上アップロードしてください"
 #~ msgstr "Please upload at least one file to sell."
 
+#: app/components/videos/video-search-page.tsx
+msgid "プレビュー再生"
+msgstr "Preview"
+
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 msgid "まとめてフォロー"
 msgstr "Follow all"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1か月"
 msgstr "1 month"
@@ -1064,6 +1070,10 @@ msgstr "Standard or higher"
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "枚 / 回"
 msgstr "/ request"
+
+#: app/components/videos/video-search-page.tsx
+msgid "動画を探す"
+msgstr "Find videos"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "パステルのふんわり"
@@ -2026,6 +2036,11 @@ msgstr "Reference only"
 msgid "創作的なAI写真"
 msgstr "Creative AI photos"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画を探す"
+msgstr "Find AI videos"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
@@ -2233,6 +2248,7 @@ msgstr "Reason"
 
 #: app/components/album/albums-index-page.tsx
 #: app/components/genre-works/genre-new-works.tsx
+#: app/components/videos/video-search-config.ts
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Most liked"
 msgid "人気順"
@@ -2390,6 +2406,7 @@ msgstr "Failed"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/components/videos/video-search-page.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
@@ -2732,6 +2749,10 @@ msgstr "Please enter a time for the scheduled post"
 #: app/components/market/market-dashboard-products.tsx
 msgid "購入した人は、削除・販売停止のあとも中身を見られます"
 msgstr "Buyers can still access the content after you delete or pause a listing"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての動画を見る"
+msgstr "See all videos"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
@@ -4629,6 +4650,7 @@ msgid "評価タイプ"
 msgstr "Evaluation type"
 
 #: app/components/market/market-sell-guide.tsx
+#: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
@@ -7399,6 +7421,7 @@ msgid "空のときは上の文をそのまま出します"
 msgstr "If empty, the text above is shown as is"
 
 #. placeholder {0}: data.page + 1
+#: app/components/videos/video-search-page.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{0}ページ目"
@@ -7644,6 +7667,10 @@ msgstr " commented on your work"
 msgctxt "server-error"
 msgid "主タグを入力してください"
 msgstr "Please enter a main tag."
+
+#: app/components/videos/video-search-page.tsx
+msgid "{subject} の動画"
+msgstr "Videos: {subject}"
 
 #: app/components/app/app-error-page.tsx
 msgctxt "Reload"
@@ -8587,6 +8614,11 @@ msgstr "Animated icons and headers (GIF, APNG, animated WebP) are an Aipictors+ 
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿された18歳以上の方向けのAIイラスト{count}件。毎日変わるお題に沿ったR18 AIイラストを見られます。"
 msgstr "{count} AI illustrations for adults (18+) posted for the daily theme \"{theme}\" on {date}. Browse R18 AI art made for each day's theme."
+
+#. placeholder {0}: data.autoToolQuery
+#: app/components/videos/video-search-page.tsx
+msgid "「{0}」は {toolLabel} でつくった動画に絞り込みました（題名に名前がない動画も出ます）"
+msgstr "Showing videos made with {toolLabel} for “{0}” (including videos without the name in the title)"
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -9747,6 +9779,10 @@ msgstr "Verify with LINE"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "ライトプランユーザは自身の作品のみ推薦できます"
 msgstr "Lite plan members can only recommend their own posts"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての期間で探す"
+msgstr "Search all time"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12091,6 +12127,10 @@ msgstr "Credit required"
 msgid "閲覧した作品はまだありません"
 msgstr "No viewed posts yet"
 
+#: app/components/videos/video-search-page.tsx
+msgid "PC はマウスを乗せたとき、スマホは画面の真ん中に来たときに、音なしで少しだけ流します"
+msgstr "Plays a short silent preview when you hover on PC, or when a video reaches the middle of the screen on mobile"
+
 #. placeholder {0}: filters.tag
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "#{0} の作家（R18）"
@@ -12180,6 +12220,10 @@ msgstr "Contact via Chat"
 #: app/components/model-library/model-library-detail-panel.tsx
 msgid "モデルを選ぶと、説明と作例がここに出ます"
 msgstr "Select a model to see its description and examples here."
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての AI"
+msgstr "All AIs"
 
 #. placeholder {0}: theme.worksCount
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
@@ -12694,6 +12738,10 @@ msgstr "Portrait 3:4"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "参加方法・ルール"
 msgstr "How to join & rules"
+
+#: app/components/videos/video-search-page.tsx
+msgid "イラスト・小説も探す"
+msgstr "Search illustrations and novels too"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "一括解除"
@@ -14198,6 +14246,10 @@ msgstr "No users for \"{0}\" match these filters. Try loosening them."
 #: app/components/coin-help-content.tsx
 msgid "Aipictors では、画像生成に使うコインと、ユーザーを応援するときの pt が連動しています。どのコインが何に使えるか、ランキングがどう決まるかをここでまとめて確認できます。"
 msgstr "On Aipictors, coins used for image generation are also connected to support pt for users. This guide explains what each coin can be used for and how rankings are calculated."
+
+#: app/components/videos/video-search-page.tsx
+msgid "投稿した期間"
+msgstr "Posted within"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "3日"
@@ -16108,6 +16160,10 @@ msgstr "Read the terms of use for Aipictors' generation feature"
 msgid "構成のURLから、生成設定を読み込みました"
 msgstr "Generation settings loaded from the recipe URL."
 
+#: app/components/videos/video-search-page.tsx
+msgid "{totalText}本の AI 動画から、キーワード・タグ・つくった AI で探せます"
+msgstr "Search {totalText} AI videos by keyword, tag, or the AI used to make them"
+
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
 msgstr "Recommend posts to give them more visibility! Available to Aipictors+ members only"
@@ -16511,6 +16567,7 @@ msgstr "Please enter a link name of at least 3 characters."
 msgid "{0} 位 {1} の情報を見る"
 msgstr "#{0} {1}: view details"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "ブックマーク順"
 msgstr "Bookmarks Count"
@@ -17326,6 +17383,11 @@ msgstr "Tags ({0}/{MAX_POST_TAGS})"
 msgid "お支払いを完了する"
 msgstr "Complete payment"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsに投稿されたAI動画を、キーワード・タグ・つくったAI（MiniMax・Seedance・Kling・Grokなど）・人気順・新着順で探せます。マウスを乗せるとその場でプレビューが流れます。"
+msgstr "Find AI videos posted on Aipictors by keyword, tag, the AI used (MiniMax, Seedance, Kling, Grok and more), popularity or date. Hover to preview them instantly."
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{item}」を消す"
 msgstr "Remove {item}"
@@ -17856,6 +17918,7 @@ msgstr "(No comment content)"
 msgid "ストーリー動画"
 msgstr "Story video"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "24時間"
 msgstr "24 hours"
@@ -19248,6 +19311,10 @@ msgstr "Step 3: Completion!"
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
 msgstr "Choose an evaluator"
+
+#: app/components/videos/video-search-config.ts
+msgid "1週間"
+msgstr "1 week"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -22627,6 +22694,9 @@ msgstr "Segmentation"
 msgid "終了日（31 日まで）"
 msgstr "End (max 31 days)"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main.search/components/search-explore.tsx
+#: app/routes/($lang)._main.search/components/search-type-tabs.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Videos"
 msgid "動画"
@@ -23309,6 +23379,7 @@ msgid "スチームパンク"
 msgstr "Steampunk"
 
 #: app/components/genre-works/genre-new-works.tsx
+#: app/components/videos/video-search-config.ts
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Latest"
 msgid "新着順"
@@ -26097,6 +26168,10 @@ msgstr "Waiting in queue"
 msgid "DL済みスタンプ"
 msgstr "Downloaded stickers"
 
+#: app/components/videos/video-search-page.tsx
+msgid "AI の絞り込みを外す"
+msgstr "Remove AI filter"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名を入力してください"
 msgstr "Please enter a link name"
@@ -26692,6 +26767,10 @@ msgstr "Untitled"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "権利を持っていない・再配布が禁止されているモデルはアップロードしないでください"
 msgstr "Do not upload models you do not have the rights to or that prohibit redistribution."
+
+#: app/components/videos/video-search-page.tsx
+msgid "動画をつくる"
+msgstr "Make a video"
 
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
@@ -27818,6 +27897,7 @@ msgstr "Click to generate with the set prompt!"
 #: app/components/gallery-search-filters.tsx
 #: app/components/home-footer.tsx
 #: app/components/pose-library/pose-library-parts.tsx
+#: app/components/videos/video-search-page.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -32148,6 +32228,10 @@ msgstr "User rankings are only available for daily rankings"
 msgid "おすすめのタグ"
 msgstr "Recommended tags"
 
+#: app/components/videos/video-search-page.tsx
+msgid "期間を外す"
+msgstr "Remove period"
+
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgctxt "participation theme"
 msgid "参加お題"
@@ -32930,6 +33014,10 @@ msgstr "Make NSFW art with AI."
 msgctxt "meta"
 msgid "Information about the Aipictors terms of use"
 msgstr "Read the terms of use for Aipictors."
+
+#: app/components/videos/video-search-config.ts
+msgid "すべての期間"
+msgstr "All time"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "好きなジャンルや、作っているものなど"
@@ -34035,6 +34123,10 @@ msgstr "Your nickname stays as it is. Badges appear inside the Aipictors server.
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "選んでいたモデルで生成する"
 msgstr "Generate with the model you chose"
+
+#: app/components/videos/video-search-page.tsx
+msgid "条件に合う動画が見つかりませんでした"
+msgstr "No videos match these filters"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
@@ -36198,6 +36290,10 @@ msgstr "The selected character's appearance description will be added to the cha
 #~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
 #~ msgstr "Describe your idea in words and create it together with AI. It can also color your line art"
 
+#: app/components/videos/video-search-page.tsx
+msgid "動画をつくってみる"
+msgstr "Try making a video"
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
 msgstr "Couldn't delete."
@@ -36389,6 +36485,10 @@ msgstr "We apologize, but there is currently a problem with the automated respon
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "違反理由を選択し、詳細を記入"
 msgstr "Select violation reason and provide details"
+
+#: app/components/videos/video-search-page.tsx
+msgid "使っている条件"
+msgstr "Active filters"
 
 #: app/components/market/market-home-page.tsx
 #~ msgid "無料で画像生成して、そのまま出品"
@@ -36920,6 +37020,11 @@ msgctxt "server-error"
 msgid "有効なサブスク契約が見つかりません。"
 msgstr "No valid subscription found."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、成人向けのAI動画を、キーワード・タグ・つくったAI・人気順・新着順で探せます。"
+msgstr "Find adult AI videos for ages 18+ by keyword, tag, the AI used, popularity or date."
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ラフ絵"
 msgstr "Scribble"
@@ -37379,6 +37484,10 @@ msgstr "How your shop looks (sample)"
 msgid "レンズ"
 msgstr "Lens"
 
+#: app/components/videos/video-search-page.tsx
+msgid "キーワードを外す"
+msgstr "Remove keyword"
+
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{name} を登録しました。履歴を消しても残ります"
 msgstr "{name} registered. It will remain even if history is cleared."
@@ -37692,6 +37801,10 @@ msgstr "Save as draft"
 msgctxt "prompt-keyword"
 msgid "ジャージ"
 msgstr "Jersey"
+
+#: app/components/videos/video-search-page.tsx
+msgid "R18 の動画を探す"
+msgstr "Find R18 videos"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).requests.$request/route.tsx
@@ -38693,6 +38806,10 @@ msgstr "The reward was sent to the picked creator after a {0}-coin fee."
 #: app/routes/($lang)._main.rankings.$year.$month.$day._index/components/ranking-user-list.tsx
 msgid "期間中の投稿作品で最もいいね数の多い作品によってランキングされています"
 msgstr "Ranked by the work with the highest number of likes in the period"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての動画"
+msgstr "All videos"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "投稿の多い曜日と時間（日本時間）"
@@ -39973,6 +40090,10 @@ msgstr "The Lite 1-day trial is not currently available"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての方へ"
 msgstr "Getting started"
+
+#: app/components/videos/video-search-page.tsx
+msgid "動画に多いタグ"
+msgstr "Popular video tags"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Header image"
@@ -43803,6 +43924,7 @@ msgstr "New"
 msgid "詳しい画面"
 msgstr "Helpful pages"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
 msgstr "Clear all"
@@ -44428,6 +44550,7 @@ msgstr "Check out my work!"
 msgid "{freeAmount} pt（フリー）"
 msgstr "{freeAmount} pt (free)"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1年"
@@ -45484,6 +45607,10 @@ msgstr "earn free coins."
 msgid "URL から追加"
 msgstr "Add from URL"
 
+#: app/components/home-footer.tsx
+msgid "AI動画"
+msgstr "AI videos"
+
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgctxt "Others"
@@ -46508,6 +46635,10 @@ msgstr "e.g. Work got busy and I only tried it on weekends"
 msgid "挿絵"
 msgstr "Illustration"
 
+#: app/components/videos/video-search-page.tsx
+msgid "キーワードとして探す"
+msgstr "Search as a keyword"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "お断りしました"
 msgstr "Request declined"
@@ -47210,6 +47341,10 @@ msgstr "Free"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ぴくたーちゃんランで {score} 点！（{runDistance}m・ステージ {stageNumber}「{stageName}」） #Aipictors #ぴくたーちゃんラン"
 msgstr "I scored {score} in Pictor-chan Run! ({runDistance}m, stage {stageNumber}: {stageName}) #Aipictors"
+
+#: app/components/videos/video-search-page.tsx
+msgid "例: minimax、猫、ダンス"
+msgstr "e.g. minimax, cat, dance"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "キャンセルボタンが表示される場合でも、画面表示のキャッシュが残っているだけのことがあります。時間をおいて再表示してください。"
@@ -49358,6 +49493,10 @@ msgstr "Show all"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "Markdown is supported (# Heading, **Bold**, - List, [Link](https://...))"
 
+#: app/components/videos/video-search-page.tsx
+msgid "動画をキーワードで探す"
+msgstr "Search videos by keyword"
+
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
 msgstr "You can save up to {MAX_SAVED_POST_TAGS} tags"
@@ -50100,6 +50239,7 @@ msgctxt "Please select an image"
 msgid "画像を選んでください"
 msgstr "Please select an image"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "タグを外す"
 msgstr "Remove tag"
@@ -51497,6 +51637,11 @@ msgstr "New R18 illustrations"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "いまは受け付けを止めています"
 msgstr "Creator rewards are currently paused"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AI動画を探す"
+msgstr "Find R18 AI videos"
 
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
@@ -53141,6 +53286,10 @@ msgstr "The fun of 2.5D is finding the spot between anime and real."
 msgid "プレミアムコインがありません"
 msgstr "You have no premium coins"
 
+#: app/components/videos/video-search-page.tsx
+msgid "言葉を短くする・期間を広げる・AI の絞り込みを外すと見つかるかもしれません"
+msgstr "Try a shorter keyword, a longer period, or removing the AI filter"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "コインを買う"
 msgstr "Buy coins"
@@ -53589,8 +53738,10 @@ msgstr "About ¥2,000"
 msgid "LoRAの強さ"
 msgstr "LoRA strength"
 
+#. placeholder {0}: data.q
 #. placeholder {0}: item.name
 #: app/components/gacha/gacha-performance.tsx
+#: app/components/videos/video-search-page.tsx
 msgid "「{0}」"
 msgstr "“{0}”"
 
@@ -53688,6 +53839,10 @@ msgstr "{premiumAmount} pt (premium)"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "規約に反する作品・コメントは、作品ページの「…」→「問題を報告する」から。Discord などに作品の URL を貼らないでください。"
 msgstr "Report rule-breaking works or comments from \"…\" → \"Report a problem\" on the work page. Please don't post the link on Discord."
+
+#: app/components/videos/video-search-card.tsx
+msgid "{title}（動画 {duration}）"
+msgstr "{title} (video, {duration})"
 
 #: app/components/user-models/user-model-download-fields.tsx
 msgid "自分が作成し、配布する権利を持つモデルです"
@@ -54266,6 +54421,10 @@ msgstr "Limit of 500 files"
 msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"
 msgstr "Post videos up to {liteVideoMinutes} min each and {liteVideoDailyMinutes} min per day (free: {freeVideoMinutes} min)"
 
+#: app/components/videos/video-search-page.tsx
+msgid "{countText}本"
+msgstr "{countText} videos"
+
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"
 msgstr "Amethyst"
@@ -54784,6 +54943,10 @@ msgstr "More from {0}"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "使い方ガイドを確認"
 msgstr "Check the User Guide"
+
+#: app/components/videos/video-search-page.tsx
+msgid "つくった AI で探す"
+msgstr "Search by AI"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "表示に戻しました"

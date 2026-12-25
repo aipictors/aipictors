@@ -93,6 +93,9 @@ export function HomeFooter(): React.ReactNode {
               >
                 {t({ message: `AIフォト`, context: "AI photos" })}
               </Link>
+              <Link className="hover:text-foreground" to="/videos">
+                {t`AI動画`}
+              </Link>
               <Link className="hover:text-foreground" to="/novels">
                 {t`AI小説`}
               </Link>

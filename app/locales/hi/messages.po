@@ -353,6 +353,7 @@ msgstr "स्किप करें ≫"
 msgid "強さの目安: {weightRange}（おすすめ {0}）"
 msgstr "स्ट्रेंथ: {weightRange} (सुझाया गया {0})"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "閲覧数順"
 msgstr "व्यू की संख्या"
@@ -506,10 +507,15 @@ msgstr "इस पेज पर कोई कृति नहीं है"
 #~ msgid "販売するファイルを1つ以上アップロードしてください"
 #~ msgstr "कृपया बेचने के लिए कम से कम एक फ़ाइल अपलोड करें"
 
+#: app/components/videos/video-search-page.tsx
+msgid "プレビュー再生"
+msgstr "प्रीव्यू"
+
 #: app/routes/($lang)._main.new.tags._index/components/recommended-creators.tsx
 msgid "まとめてフォロー"
 msgstr "सभी को फ़ॉलो करें"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1か月"
 msgstr "1 महीना"
@@ -1057,6 +1063,10 @@ msgstr "Standard या उससे ऊपर"
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "枚 / 回"
 msgstr "/ बार"
+
+#: app/components/videos/video-search-page.tsx
+msgid "動画を探す"
+msgstr "वीडियो खोजें"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "パステルのふんわり"
@@ -2019,6 +2029,11 @@ msgstr "सिर्फ़ रेफ़रेंस"
 msgid "創作的なAI写真"
 msgstr "रचनात्मक AI फ़ोटो"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "AI動画を探す"
+msgstr "AI वीडियो खोजें"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "前後"
@@ -2226,6 +2241,7 @@ msgstr "कारण"
 
 #: app/components/album/albums-index-page.tsx
 #: app/components/genre-works/genre-new-works.tsx
+#: app/components/videos/video-search-config.ts
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Most liked"
 msgid "人気順"
@@ -2383,6 +2399,7 @@ msgstr "विफल"
 #: app/components/genre-works/genre-new-works.tsx
 #: app/components/model-library/model-library.tsx
 #: app/components/style-gallery/style-gallery-view.tsx
+#: app/components/videos/video-search-page.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-works-filter-panel.tsx
 #: app/routes/($lang)._main.models.$model/components/ai-model-works-toolbar.tsx
@@ -2725,6 +2742,10 @@ msgstr "कृपया शेड्यूल्ड पोस्ट का स�
 #: app/components/market/market-dashboard-products.tsx
 msgid "購入した人は、削除・販売停止のあとも中身を見られます"
 msgstr "लिस्टिंग हटाने या रोकने के बाद भी खरीदार कंटेंट देख सकते हैं"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての動画を見る"
+msgstr "सभी वीडियो देखें"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-caption-position.tsx
 msgid "前書きや注意書きとして、本文より先に読んでもらえます。オフのときは本文の後（後書き）に表示されます"
@@ -4622,6 +4643,7 @@ msgid "評価タイプ"
 msgstr "रेटिंग का प्रकार"
 
 #: app/components/market/market-sell-guide.tsx
+#: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
@@ -7392,6 +7414,7 @@ msgid "空のときは上の文をそのまま出します"
 msgstr "यदि खाली है, तो ऊपर वाला टेक्स्ट वैसे ही दिखाया जाएगा"
 
 #. placeholder {0}: data.page + 1
+#: app/components/videos/video-search-page.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main.posts._index/components/posts-index-view.tsx
 msgid "{0}ページ目"
@@ -7637,6 +7660,10 @@ msgstr "ने आपकी कृति पर कमेंट किया"
 msgctxt "server-error"
 msgid "主タグを入力してください"
 msgstr "कृपया एक मुख्य टैग दर्ज करें।"
+
+#: app/components/videos/video-search-page.tsx
+msgid "{subject} の動画"
+msgstr "वीडियो: {subject}"
 
 #: app/components/app/app-error-page.tsx
 msgctxt "Reload"
@@ -8580,6 +8607,11 @@ msgstr "एनिमेटेड आइकन और हेडर (GIF, APNG, �
 msgctxt "meta"
 msgid "{date}のお題「{theme}」に投稿された18歳以上の方向けのAIイラスト{count}件。毎日変わるお題に沿ったR18 AIイラストを見られます。"
 msgstr "{date} की दैनिक थीम \"{theme}\" पर पोस्ट किए गए वयस्कों (18+) के लिए {count} AI इलस्ट्रेशन। हर दिन की थीम पर बनी R18 AI आर्ट देखें।"
+
+#. placeholder {0}: data.autoToolQuery
+#: app/components/videos/video-search-page.tsx
+msgid "「{0}」は {toolLabel} でつくった動画に絞り込みました（題名に名前がない動画も出ます）"
+msgstr "“{0}” के लिए {toolLabel} से बने वीडियो दिखाए जा रहे हैं (जिनके शीर्षक में नाम नहीं है वे भी)"
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -9740,6 +9772,10 @@ msgstr "LINE से वेरिफ़ाई करें"
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "ライトプランユーザは自身の作品のみ推薦できます"
 msgstr "Lite प्लान वाले यूज़र केवल अपनी ही पोस्ट की सिफ़ारिश कर सकते हैं"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての期間で探す"
+msgstr "पूरी अवधि में खोजें"
 
 #: app/config.ts
 msgctxt "meta"
@@ -12084,6 +12120,10 @@ msgstr "क्रेडिट आवश्यक"
 msgid "閲覧した作品はまだありません"
 msgstr "अभी तक कोई पोस्ट नहीं देखी गई"
 
+#: app/components/videos/video-search-page.tsx
+msgid "PC はマウスを乗せたとき、スマホは画面の真ん中に来たときに、音なしで少しだけ流します"
+msgstr "PC पर माउस रखने पर, और मोबाइल पर स्क्रीन के बीच आने पर बिना आवाज़ के थोड़ा सा चलता है"
+
 #. placeholder {0}: filters.tag
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 msgid "#{0} の作家（R18）"
@@ -12173,6 +12213,10 @@ msgstr "चैट से संपर्क करें"
 #: app/components/model-library/model-library-detail-panel.tsx
 msgid "モデルを選ぶと、説明と作例がここに出ます"
 msgstr "मॉडल चुनने पर उसका विवरण और उदाहरण यहाँ दिखाई देंगे"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての AI"
+msgstr "सभी AI"
 
 #. placeholder {0}: theme.worksCount
 #: app/routes/($lang)._main._index/components/home-daily-theme-card.tsx
@@ -12687,6 +12731,10 @@ msgstr "पोर्ट्रेट 3:4"
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "参加方法・ルール"
 msgstr "कैसे जुड़ें और नियम"
+
+#: app/components/videos/video-search-page.tsx
+msgid "イラスト・小説も探す"
+msgstr "चित्र और उपन्यास भी खोजें"
 
 #: app/routes/($lang).generation.demonstration/components/task-view/generation-demo-task-list-actions.tsx
 msgid "一括解除"
@@ -14191,6 +14239,10 @@ msgstr "\"{0}\" के लिए इन फ़िल्टर से मेल �
 #: app/components/coin-help-content.tsx
 msgid "Aipictors では、画像生成に使うコインと、ユーザーを応援するときの pt が連動しています。どのコインが何に使えるか、ランキングがどう決まるかをここでまとめて確認できます。"
 msgstr "Aipictors पर इमेज जनरेशन में इस्तेमाल होने वाले कॉइन, यूज़र्स को दिए जाने वाले सपोर्ट pt से भी जुड़े हैं। यह गाइड बताती है कि हर कॉइन किस काम आता है और रैंकिंग कैसे तय होती है।"
+
+#: app/components/videos/video-search-page.tsx
+msgid "投稿した期間"
+msgstr "पोस्ट की अवधि"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "3日"
@@ -16101,6 +16153,10 @@ msgstr "Aipictors के जनरेशन फ़ीचर की उपयो�
 msgid "構成のURLから、生成設定を読み込みました"
 msgstr "रेसिपी URL से जनरेशन सेटिंग्स लोड हो गईं।"
 
+#: app/components/videos/video-search-page.tsx
+msgid "{totalText}本の AI 動画から、キーワード・タグ・つくった AI で探せます"
+msgstr "{totalText} AI वीडियो में कीवर्ड, टैग या बनाने वाले AI से खोजें"
+
 #: app/routes/($lang)._main.posts.$post._index/components/recommend-button.tsx
 msgid "作品を推薦して、注目度をアップできます！Aipictors＋ユーザのみ対応しています"
 msgstr "पोस्ट को रिकमेंड करके उनकी दृश्यता बढ़ाएँ! केवल Aipictors+ सदस्यों के लिए उपलब्ध है"
@@ -16504,6 +16560,7 @@ msgstr "कृपया कम से कम 3 अक्षरों का ल�
 msgid "{0} 位 {1} の情報を見る"
 msgstr "#{0} {1}: विवरण देखें"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "ブックマーク順"
 msgstr "बुकमार्क संख्या"
@@ -17319,6 +17376,11 @@ msgstr "टैग ({0}/{MAX_POST_TAGS})"
 msgid "お支払いを完了する"
 msgstr "भुगतान पूरा करें"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictorsに投稿されたAI動画を、キーワード・タグ・つくったAI（MiniMax・Seedance・Kling・Grokなど）・人気順・新着順で探せます。マウスを乗せるとその場でプレビューが流れます。"
+msgstr "Aipictors पर पोस्ट किए गए AI वीडियो को कीवर्ड, टैग, बनाने वाले AI (MiniMax, Seedance, Kling, Grok आदि), लोकप्रियता या तारीख से खोजें। माउस रखते ही प्रीव्यू चलता है।"
+
 #: app/routes/($lang)._main.search/components/search-box.tsx
 msgid "「{item}」を消す"
 msgstr "{item} हटाएँ"
@@ -17849,6 +17911,7 @@ msgstr "(कमेंट में कोई सामग्री नहीं)
 msgid "ストーリー動画"
 msgstr "स्टोरी वीडियो"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang)._main.users.$user._index/components/user-profile-status.tsx
 msgid "24時間"
 msgstr "24 घंटे"
@@ -19241,6 +19304,10 @@ msgstr "स्टेप 3: पोस्ट पूरी हुई!"
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "評価者を選ぶ"
 msgstr "मूल्यांकनकर्ता चुनें"
+
+#: app/components/videos/video-search-config.ts
+msgid "1週間"
+msgstr "1 सप्ताह"
 
 #: app/routes/($lang)._main.generation.plans/components/plans-page.tsx
 msgid "無料は毎日10枚まで。ライト月額480円・スタンダード月額1,980円・プレミアム月額3,980円は1回4枚、1日最大200枚まで生成できます。"
@@ -22620,6 +22687,9 @@ msgstr "सेगमेंटेशन"
 msgid "終了日（31 日まで）"
 msgstr "खत्म (अधिकतम 31 दिन)"
 
+#: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
+#: app/routes/($lang)._main.search/components/search-explore.tsx
+#: app/routes/($lang)._main.search/components/search-type-tabs.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgctxt "Videos"
 msgid "動画"
@@ -23301,6 +23371,7 @@ msgid "スチームパンク"
 msgstr "स्टीमपंक"
 
 #: app/components/genre-works/genre-new-works.tsx
+#: app/components/videos/video-search-config.ts
 #: app/components/works-index/reading-works-page.tsx
 msgctxt "Latest"
 msgid "新着順"
@@ -26089,6 +26160,10 @@ msgstr "कतार में"
 msgid "DL済みスタンプ"
 msgstr "डाउनलोड किए गए स्टिकर"
 
+#: app/components/videos/video-search-page.tsx
+msgid "AI の絞り込みを外す"
+msgstr "AI फ़िल्टर हटाएँ"
+
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
 msgid "リンク名を入力してください"
 msgstr "कृपया लिंक का नाम दर्ज करें"
@@ -26684,6 +26759,10 @@ msgstr "बिना शीर्षक"
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "権利を持っていない・再配布が禁止されているモデルはアップロードしないでください"
 msgstr "ऐसे मॉडल अपलोड न करें जिनके अधिकार आपके पास नहीं हैं या जिनका दोबारा वितरण मना है।"
+
+#: app/components/videos/video-search-page.tsx
+msgid "動画をつくる"
+msgstr "वीडियो बनाएँ"
 
 #. placeholder {0}: (price - payableBalance).toLocaleString()
 #. placeholder {1}: payableBalance.toLocaleString()
@@ -27810,6 +27889,7 @@ msgstr "क्लिक करके सेट किए गए प्रॉम�
 #: app/components/gallery-search-filters.tsx
 #: app/components/home-footer.tsx
 #: app/components/pose-library/pose-library-parts.tsx
+#: app/components/videos/video-search-page.tsx
 #: app/components/works-index/reading-works-page.tsx
 #: app/routes/($lang)._main._index/components/home-header.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -32140,6 +32220,10 @@ msgstr "यूज़र रैंकिंग केवल दैनिक र�
 msgid "おすすめのタグ"
 msgstr "सुझाए गए टैग"
 
+#: app/components/videos/video-search-page.tsx
+msgid "期間を外す"
+msgstr "अवधि हटाएँ"
+
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgctxt "participation theme"
 msgid "参加お題"
@@ -32922,6 +33006,10 @@ msgstr "संवेदनशील इमेज भी AI से बनाए �
 msgctxt "meta"
 msgid "Information about the Aipictors terms of use"
 msgstr "Aipictors की उपयोग की शर्तों की जानकारी"
+
+#: app/components/videos/video-search-config.ts
+msgid "すべての期間"
+msgstr "पूरी अवधि"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "好きなジャンルや、作っているものなど"
@@ -34027,6 +34115,10 @@ msgstr "आपका निकनेम नहीं बदलेगा। ब�
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "選んでいたモデルで生成する"
 msgstr "चुने हुए मॉडल से जनरेट करें"
+
+#: app/components/videos/video-search-page.tsx
+msgid "条件に合う動画が見つかりませんでした"
+msgstr "इन शर्तों से मेल खाने वाला कोई वीडियो नहीं मिला"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
@@ -36190,6 +36282,10 @@ msgstr "चुने गए पात्र की दिखावट का व
 #~ msgid "イメージを文章で伝えて、AIと相談しながら作れます。線画の色塗りもできます"
 #~ msgstr "अपने विचार शब्दों में बताएं और AI के साथ मिलकर इमेज बनाएं। आप लाइन आर्ट में रंग भी भर सकते हैं"
 
+#: app/components/videos/video-search-page.tsx
+msgid "動画をつくってみる"
+msgstr "वीडियो बनाकर देखें"
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除に失敗しました。"
 msgstr "डिलीट नहीं किया जा सका।"
@@ -36381,6 +36477,10 @@ msgstr "क्षमा करें, वर्तमान में ऑटो�
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "違反理由を選択し、詳細を記入"
 msgstr "उल्लंघन का कारण चुनें और विवरण दें"
+
+#: app/components/videos/video-search-page.tsx
+msgid "使っている条件"
+msgstr "लागू शर्तें"
 
 #: app/components/market/market-home-page.tsx
 #~ msgid "無料で画像生成して、そのまま出品"
@@ -36912,6 +37012,11 @@ msgctxt "server-error"
 msgid "有効なサブスク契約が見つかりません。"
 msgstr "कोई वैध सब्सक्रिप्शन प्लान नहीं मिला।"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "18歳以上の方向けの、成人向けのAI動画を、キーワード・タグ・つくったAI・人気順・新着順で探せます。"
+msgstr "18+ वयस्कों के लिए AI वीडियो कीवर्ड, टैग, बनाने वाले AI, लोकप्रियता या तारीख से खोजें।"
+
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "ラフ絵"
 msgstr "स्क्रिबल"
@@ -37371,6 +37476,10 @@ msgstr "आपकी शॉप कैसी दिखती है (नमून
 msgid "レンズ"
 msgstr "लेंस"
 
+#: app/components/videos/video-search-page.tsx
+msgid "キーワードを外す"
+msgstr "कीवर्ड हटाएँ"
+
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "{name} を登録しました。履歴を消しても残ります"
 msgstr "{name} रजिस्टर हो गया है। हिस्ट्री मिटाने पर भी यह बना रहेगा।"
@@ -37684,6 +37793,10 @@ msgstr "ड्राफ़्ट सेव करें"
 msgctxt "prompt-keyword"
 msgid "ジャージ"
 msgstr "जर्सी"
+
+#: app/components/videos/video-search-page.tsx
+msgid "R18 の動画を探す"
+msgstr "R18 वीडियो खोजें"
 
 #: app/routes/($lang).products.$id_.view/route.tsx
 #: app/routes/($lang).requests.$request/route.tsx
@@ -38685,6 +38798,10 @@ msgstr "{0} कॉइन की फ़ीस काटने के बाद, �
 #: app/routes/($lang)._main.rankings.$year.$month.$day._index/components/ranking-user-list.tsx
 msgid "期間中の投稿作品で最もいいね数の多い作品によってランキングされています"
 msgstr "इस अवधि में सबसे ज़्यादा लाइक वाली कृति के आधार पर रैंकिंग की गई है"
+
+#: app/components/videos/video-search-page.tsx
+msgid "すべての動画"
+msgstr "सभी वीडियो"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "投稿の多い曜日と時間（日本時間）"
@@ -39965,6 +40082,10 @@ msgstr "Lite 1-दिन का ट्रायल वर्तमान मे�
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "はじめての方へ"
 msgstr "शुरुआत करें"
+
+#: app/components/videos/video-search-page.tsx
+msgid "動画に多いタグ"
+msgstr "वीडियो के लोकप्रिय टैग"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgctxt "Header image"
@@ -43795,6 +43916,7 @@ msgstr "नया"
 msgid "詳しい画面"
 msgstr "काम के पेज"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "すべて外す"
 msgstr "सब हटाएँ"
@@ -44420,6 +44542,7 @@ msgstr "मेरी कृति देखिए~!"
 msgid "{freeAmount} pt（フリー）"
 msgstr "{freeAmount} pt (फ़्री)"
 
+#: app/components/videos/video-search-config.ts
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 #: app/routes/($lang)._main.plus._index/components/prepaid-pass-panel.tsx
 msgid "1年"
@@ -45476,6 +45599,10 @@ msgstr "फ़्री कॉइन पाएँ।"
 msgid "URL から追加"
 msgstr "URL से जोड़ें"
 
+#: app/components/home-footer.tsx
+msgid "AI動画"
+msgstr "AI वीडियो"
+
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-charts.tsx
 msgctxt "Others"
@@ -46500,6 +46627,10 @@ msgstr "उदाहरण: काम में व्यस्त हो गय
 msgid "挿絵"
 msgstr "इलस्ट्रेशन"
 
+#: app/components/videos/video-search-page.tsx
+msgid "キーワードとして探す"
+msgstr "कीवर्ड के रूप में खोजें"
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "お断りしました"
 msgstr "कमीशन अस्वीकार कर दिया गया"
@@ -47202,6 +47333,10 @@ msgstr "फ़्री"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ぴくたーちゃんランで {score} 点！（{runDistance}m・ステージ {stageNumber}「{stageName}」） #Aipictors #ぴくたーちゃんラン"
 msgstr "मैंने Pictor-chan Run में {score} स्कोर किया! ({runDistance}m, स्टेज {stageNumber}: {stageName}) #Aipictors"
+
+#: app/components/videos/video-search-page.tsx
+msgid "例: minimax、猫、ダンス"
+msgstr "जैसे: minimax, बिल्ली, डांस"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "キャンセルボタンが表示される場合でも、画面表示のキャッシュが残っているだけのことがあります。時間をおいて再表示してください。"
@@ -49350,6 +49485,10 @@ msgstr "सभी दिखाएँ"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "मार्कडाउन सपोर्टेड है (# हेडिंग, **बोल्ड**, - लिस्ट, [लिंक](https://...))"
 
+#: app/components/videos/video-search-page.tsx
+msgid "動画をキーワードで探す"
+msgstr "कीवर्ड से वीडियो खोजें"
+
 #: app/routes/($lang)._main.new.image/components/post-form-saved-tags.tsx
 msgid "よく使うタグは{MAX_SAVED_POST_TAGS}個までです"
 msgstr "आप अधिकतम {MAX_SAVED_POST_TAGS} टैग सेव कर सकते हैं"
@@ -50092,6 +50231,7 @@ msgctxt "Please select an image"
 msgid "画像を選んでください"
 msgstr "कृपया एक इमेज चुनें"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "タグを外す"
 msgstr "टैग हटाएं"
@@ -51489,6 +51629,11 @@ msgstr "नए R18 इलस्ट्रेशन"
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "いまは受け付けを止めています"
 msgstr "क्रिएटर रिवॉर्ड अभी रोके गए हैं"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "R18 AI動画を探す"
+msgstr "R18 AI वीडियो खोजें"
 
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "受け取ったコイン"
@@ -53133,6 +53278,10 @@ msgstr "2.5D का मज़ा एनिमे और असली के ब�
 msgid "プレミアムコインがありません"
 msgstr "आपके पास कोई प्रीमियम कॉइन नहीं है"
 
+#: app/components/videos/video-search-page.tsx
+msgid "言葉を短くする・期間を広げる・AI の絞り込みを外すと見つかるかもしれません"
+msgstr "छोटा कीवर्ड, लंबी अवधि आज़माएँ या AI फ़िल्टर हटाएँ"
+
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "コインを買う"
 msgstr "कॉइन खरीदें"
@@ -53581,8 +53730,10 @@ msgstr "लगभग ¥2,000"
 msgid "LoRAの強さ"
 msgstr "LoRA की ताकत"
 
+#. placeholder {0}: data.q
 #. placeholder {0}: item.name
 #: app/components/gacha/gacha-performance.tsx
+#: app/components/videos/video-search-page.tsx
 msgid "「{0}」"
 msgstr "\"{0}\""
 
@@ -53680,6 +53831,10 @@ msgstr "{premiumAmount} pt (प्रीमियम)"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "規約に反する作品・コメントは、作品ページの「…」→「問題を報告する」から。Discord などに作品の URL を貼らないでください。"
 msgstr "नियम तोड़ने वाली कृतियों या कमेंट की रिपोर्ट कृति पेज पर \"…\" → \"समस्या की रिपोर्ट करें\" से करें। कृपया Discord आदि पर कृति का URL पोस्ट न करें।"
+
+#: app/components/videos/video-search-card.tsx
+msgid "{title}（動画 {duration}）"
+msgstr "{title} (वीडियो, {duration})"
 
 #: app/components/user-models/user-model-download-fields.tsx
 msgid "自分が作成し、配布する権利を持つモデルです"
@@ -54258,6 +54413,10 @@ msgstr "500 फाइलों की सीमा"
 msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"
 msgstr "प्रति वीडियो {liteVideoMinutes} मिनट और प्रतिदिन {liteVideoDailyMinutes} मिनट तक वीडियो पोस्ट करें (मुफ़्त: {freeVideoMinutes} मिनट)"
 
+#: app/components/videos/video-search-page.tsx
+msgid "{countText}本"
+msgstr "{countText} वीडियो"
+
 #: app/lib/achievements/achievement-level-tier.ts
 msgid "アメジスト"
 msgstr "एमेथिस्ट"
@@ -54776,6 +54935,10 @@ msgstr "{0} की और कृतियाँ"
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "使い方ガイドを確認"
 msgstr "यूज़र गाइड देखें"
+
+#: app/components/videos/video-search-page.tsx
+msgid "つくった AI で探す"
+msgstr "AI के अनुसार खोजें"
 
 #: app/routes/($lang)._main.admin.ai-models/route.tsx
 msgid "表示に戻しました"

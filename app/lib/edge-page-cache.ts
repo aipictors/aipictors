@@ -54,7 +54,7 @@ type SharedExtra = {
  * 全拠点共通の KV にも置くページ。KV は書き込みが有料なので、数の限られた一覧（検索条件なし）だけにする
  */
 const SHARED_PAGE_PATH = new RegExp(
-  String.raw`^\/(?:${LOCALE_PREFIX_PATTERN}\/?)?(?:r\/?)?(?:$|home\/?$|rankings(?:\/[\w-]+)*\/?$|themes(?:\/[\w-]+)*\/?$|tags\/?$|novels\/?$|notes\/?$|posts(?:\/(?:2d|2\.5d|3d|novel|column|video))?\/?$)`,
+  String.raw`^\/(?:${LOCALE_PREFIX_PATTERN}\/?)?(?:r\/?)?(?:$|home\/?$|rankings(?:\/[\w-]+)*\/?$|themes(?:\/[\w-]+)*\/?$|tags\/?$|novels\/?$|notes\/?$|videos\/?$|posts(?:\/(?:2d|2\.5d|3d|novel|column|video))?\/?$)`,
 )
 
 export const isSharedPage = (url: URL) =>

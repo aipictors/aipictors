@@ -8902,6 +8902,9 @@ type WorkNode implements Node {
   """VAE"""
   vae: String
 
+  """動画の長さ（秒）。分からない動画・動画でない作品は null"""
+  videoDurationSeconds: Int
+
   """非推奨"""
   viewer: WorkViewerNode @deprecated(reason: "isLikedを使用する")
 

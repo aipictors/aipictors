@@ -6,6 +6,7 @@ import {
   BookImageIcon,
   BookOpenIcon,
   BoxesIcon,
+  CirclePlayIcon,
   ClapperboardIcon,
   GemIcon,
   HandCoinsIcon,
@@ -183,6 +184,13 @@ export function getHomeNavigationSections(
           href: link("/posts/3d"),
           label: msg`フォト`,
           icon: BookImageIcon,
+        },
+        // 動画は作品一覧の切り替えの中にしかなく、みんなの動画を探す入口がなかった
+        {
+          key: "videos",
+          href: link("/videos"),
+          label: msg({ message: "動画", context: "Videos" }),
+          icon: CirclePlayIcon,
         },
         {
           key: "novels",

@@ -1,8 +1,10 @@
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
-import { useSearchParams } from "@remix-run/react"
+import { useLocation, useSearchParams } from "@remix-run/react"
 import { graphql } from "gql.tada"
+import { CirclePlayIcon } from "lucide-react"
 import { useEffect } from "react"
+import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import type { SearchType } from "~/routes/($lang)._main.search/utils/search-filters"
 import { formatSearchTabCount } from "~/routes/($lang)._main.search/utils/search-tab-count"
@@ -29,6 +31,12 @@ export function SearchTypeTabs(props: {
 }) {
   const { t } = useLingui()
   const [, setSearchParams] = useSearchParams()
+  const location = useLocation()
+  // 同じ言葉で動画だけを探すページへ（R18 の検索からは R18 の動画へ）
+  const isR18Search = /^(?:\/[a-z]{2}(?:-[A-Za-z]+)?)?\/r\//.test(
+    location.pathname,
+  )
+  const videosHref = `${isR18Search ? "/r" : ""}/videos?q=${encodeURIComponent(props.query)}`
 
   const { data, refetch } = useQuery(searchTabCountsQuery, {
     variables: { search: props.query },
@@ -78,51 +86,60 @@ export function SearchTypeTabs(props: {
   ] as const
 
   return (
-    <div
-      role="tablist"
-      aria-label={t`検索する対象`}
-      // アプリの検索結果と同じ、下線のタブを横幅いっぱいに 3 つ（PC は左に寄せる）
-      className="mb-4 flex border-b md:mb-6"
-    >
-      {tabs.map(([type, label, count]) => (
-        <button
-          key={type}
-          type="button"
-          role="tab"
-          aria-selected={props.type === type}
-          onClick={() => {
-            setSearchParams(
-              (prev) => {
-                const next = new URLSearchParams(prev)
-                if (type === "works") next.delete("type")
-                else next.set("type", type)
-                // ユーザー・タグの一覧は作品のページ番号を使わない
-                next.delete("page")
-                return next
-              },
-              { preventScrollReset: true },
-            )
-          }}
-          className={cn(
-            "relative flex h-12 min-w-0 flex-1 items-center justify-center text-[15px] transition-colors md:w-40 md:flex-none",
-            props.type === type
-              ? "font-extrabold text-foreground"
-              : "font-semibold text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <span className="relative inline-flex h-full min-w-0 items-center gap-1 whitespace-nowrap">
-            {label}
-            {count !== null && (
-              <span className="font-medium text-muted-foreground text-xs tabular-nums">
-                ({count})
-              </span>
+    <div className="mb-4 flex items-stretch border-b md:mb-6">
+      <div
+        role="tablist"
+        aria-label={t`検索する対象`}
+        // アプリの検索結果と同じ、下線のタブを横幅いっぱいに 3 つ（PC は左に寄せる）
+        className="flex min-w-0 flex-1"
+      >
+        {tabs.map(([type, label, count]) => (
+          <button
+            key={type}
+            type="button"
+            role="tab"
+            aria-selected={props.type === type}
+            onClick={() => {
+              setSearchParams(
+                (prev) => {
+                  const next = new URLSearchParams(prev)
+                  if (type === "works") next.delete("type")
+                  else next.set("type", type)
+                  // ユーザー・タグの一覧は作品のページ番号を使わない
+                  next.delete("page")
+                  return next
+                },
+                { preventScrollReset: true },
+              )
+            }}
+            className={cn(
+              "relative flex h-12 min-w-0 flex-1 items-center justify-center text-[15px] transition-colors md:w-40 md:flex-none",
+              props.type === type
+                ? "font-extrabold text-foreground"
+                : "font-semibold text-muted-foreground hover:text-foreground",
             )}
-            {props.type === type && (
-              <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-foreground" />
-            )}
-          </span>
-        </button>
-      ))}
+          >
+            <span className="relative inline-flex h-full min-w-0 items-center gap-1 whitespace-nowrap">
+              {label}
+              {count !== null && (
+                <span className="font-medium text-muted-foreground text-xs tabular-nums">
+                  ({count})
+                </span>
+              )}
+              {props.type === type && (
+                <span className="absolute inset-x-0 bottom-0 h-[3px] rounded-full bg-foreground" />
+              )}
+            </span>
+          </button>
+        ))}
+      </div>
+      <Link
+        to={videosHref}
+        className="flex h-12 shrink-0 items-center gap-1 px-3 font-bold text-[#0170C8] text-sm transition-colors hover:text-[#015a9f] md:px-4 dark:text-sky-400"
+      >
+        <CirclePlayIcon aria-hidden={true} className="size-4" />
+        {t({ message: `動画`, context: "Videos" })}
+      </Link>
     </div>
   )
 }

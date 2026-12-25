@@ -624,6 +624,15 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: true,
   },
+  VIDEOS: {
+    title: msg({ message: "AI動画を探す", context: "meta" }),
+    description: msg({
+      message:
+        "Aipictorsに投稿されたAI動画を、キーワード・タグ・つくったAI（MiniMax・Seedance・Kling・Grokなど）・人気順・新着順で探せます。マウスを乗せるとその場でプレビューが流れます。",
+      context: "meta",
+    }),
+    isIndex: true,
+  },
   NOTES: {
     title: msg({ message: "AIイラストのコラム一覧", context: "meta" }),
     description: msg({
@@ -683,6 +692,15 @@ export const META: { [key: string]: MetaData } = {
       context: "meta",
     }),
     isIndex: false,
+  },
+  SENSITIVE_VIDEOS: {
+    title: msg({ message: "R18 AI動画を探す", context: "meta" }),
+    description: msg({
+      message:
+        "18歳以上の方向けの、成人向けのAI動画を、キーワード・タグ・つくったAI・人気順・新着順で探せます。",
+      context: "meta",
+    }),
+    isIndex: true,
   },
   SENSITIVE_NOVELS: {
     title: msg({ message: "R18 AI小説の一覧", context: "meta" }),

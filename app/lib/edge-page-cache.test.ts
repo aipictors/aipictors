@@ -29,6 +29,8 @@ describe("isSharedPage", () => {
       "/tags",
       "/posts",
       "/novels",
+      "/videos",
+      "/r/videos",
       "/en/notes",
       "/posts/2d",
       "/posts/2.5d",
@@ -47,6 +49,7 @@ describe("isSharedPage", () => {
       "/search",
       "/home?page=2",
       "/novels?q=abc",
+      "/videos?tool=minimax",
       "/rankings?tab=x",
       "/generation",
     ]) {
