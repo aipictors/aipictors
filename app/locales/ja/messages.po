@@ -3738,6 +3738,10 @@ msgstr "これは作者の希望をまとめた参考情報で、Aipictors が�
 msgid "ブラウザで画像生成"
 msgstr "ブラウザで画像生成"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "長さの絞り込みを外す"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "画像から生成・Nano Banana"
@@ -10790,6 +10794,10 @@ msgstr "左ひざ"
 msgid "テイスト・構図"
 msgstr "テイスト・構図"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "1分以上"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "これまでの紹介"
@@ -15580,6 +15588,7 @@ msgstr "「{query}」に合うポーズはありませんでした"
 msgid "LoRAモデル"
 msgstr "LoRAモデル"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "動画の長さ"
@@ -23782,6 +23791,10 @@ msgstr "動画: {videoCoins} プレミアムコイン（{scenes} シーン × {s
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "どの機能を、どれくらい使うと足りなくなりましたか"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "すべての長さ"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "知り合いに見られたくない"
@@ -24165,6 +24178,10 @@ msgstr "欲しい機能が増えたら"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "いちばん見られた作品"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11〜30秒"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28806,6 +28823,10 @@ msgstr "LINEログイン"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "追加生成{seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31秒〜1分"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33771,6 +33792,10 @@ msgstr "タイトルを入力してください"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "コイン・収益"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "ほかのタグを出す"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52961,6 +52986,10 @@ msgstr "指定色を透過"
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "拡大"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "〜10秒"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

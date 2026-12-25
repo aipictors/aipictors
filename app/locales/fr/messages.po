@@ -3738,6 +3738,10 @@ msgstr "Il s'agit d'informations de référence résumant les souhaits de l'aute
 msgid "ブラウザで画像生成"
 msgstr "Génération d'images dans le navigateur"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "Retirer le filtre de durée"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "Génération depuis une image, Nano Banana"
@@ -10791,6 +10795,10 @@ msgstr "Genou gauche"
 msgid "テイスト・構図"
 msgstr "Style et composition"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "Plus d’1 min"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "Vos invitations"
@@ -15581,6 +15589,7 @@ msgstr "Aucune pose trouvée pour « {query} »"
 msgid "LoRAモデル"
 msgstr "Modèles LoRA"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "Durée de la vidéo"
@@ -23783,6 +23792,10 @@ msgstr "Vidéo : {videoCoins} pièces premium ({scenes} scènes × {sceneSec} s)
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "Quelles fonctionnalités et en quelle quantité avez-vous utilisées avant d'être à court ?"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "Toutes durées"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "Je ne veux pas que mes connaissances le voient"
@@ -24166,6 +24179,10 @@ msgstr "Fonctionnalités souhaitées"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "Œuvre la plus vue"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11–30 s"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28807,6 +28824,10 @@ msgstr "Se connecter avec LINE"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "Ajouter une génération {seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31 s–1 min"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33772,6 +33793,10 @@ msgstr "Entrer un titre"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "Pièces et revenus"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "Afficher d’autres tags"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52962,6 +52987,10 @@ msgstr "Rendre la couleur spécifiée transparente"
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "Agrandir"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "Jusqu’à 10 s"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

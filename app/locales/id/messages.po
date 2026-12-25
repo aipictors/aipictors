@@ -3738,6 +3738,10 @@ msgstr "Ini adalah informasi referensi yang merangkum permintaan penulis dan buk
 msgid "ブラウザで画像生成"
 msgstr "Membuat gambar di browser"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "Hapus filter durasi"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "Pembuatan dari gambar, Nano Banana"
@@ -10791,6 +10795,10 @@ msgstr "Lutut kiri"
 msgid "テイスト・構図"
 msgstr "Gaya & komposisi"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "Lebih dari 1 menit"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "Undangan Anda sejauh ini"
@@ -15581,6 +15589,7 @@ msgstr "Tidak ada pose yang ditemukan untuk \"{query}\""
 msgid "LoRAモデル"
 msgstr "Model LoRA"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "Durasi video"
@@ -23783,6 +23792,10 @@ msgstr "Video: {videoCoins} Koin premium ({scenes} adegan × {sceneSec} detik)"
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "Fitur mana yang Anda gunakan, dan seberapa banyak, sampai merasa tidak mencukupi?"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "Semua durasi"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "Saya tidak ingin orang yang saya kenal melihatnya"
@@ -24166,6 +24179,10 @@ msgstr "Fitur yang saya inginkan"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "Karya paling banyak dilihat"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11–30 detik"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28807,6 +28824,10 @@ msgstr "Masuk dengan LINE"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "Tambahkan pembuatan {seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31 detik–1 menit"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33772,6 +33793,10 @@ msgstr "Masukkan judul"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "Koin dan Pendapatan"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "Tampilkan tag lain"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52962,6 +52987,10 @@ msgstr "Buat warna yang ditentukan transparan"
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "Perbesar"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "Hingga 10 detik"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

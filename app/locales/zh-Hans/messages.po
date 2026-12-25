@@ -3738,6 +3738,10 @@ msgstr "此信息总结了作者的意愿，仅供参考，不构成 Aipictors �
 msgid "ブラウザで画像生成"
 msgstr "在浏览器中生成图片"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "取消时长筛选"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "图生图、Nano Banana"
@@ -10790,6 +10794,10 @@ msgstr "左膝"
 msgid "テイスト・構図"
 msgstr "风格与构图"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "1 分钟以上"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "你的邀请"
@@ -15580,6 +15588,7 @@ msgstr "未找到符合“{query}”的姿势"
 msgid "LoRAモデル"
 msgstr "LoRA 模型"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "视频时长"
@@ -23782,6 +23791,10 @@ msgstr "视频：{videoCoins} 高级金币（{scenes} 个场景 × {sceneSec}秒
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "你使用了哪些功能，用了多少后感觉不够用？"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "所有时长"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "不想被认识的人看到"
@@ -24165,6 +24178,10 @@ msgstr "如果增加了我想要的功能"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "浏览量最高作品"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11〜30 秒"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28806,6 +28823,10 @@ msgstr "LINE登录"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "追加生成{seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31 秒〜1 分钟"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33771,6 +33792,10 @@ msgstr "请输入标题"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "金币与收益"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "显示其他标签"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52961,6 +52986,10 @@ msgstr "指定颜色透明化"
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "放大"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "〜10 秒"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

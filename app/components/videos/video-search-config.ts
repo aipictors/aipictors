@@ -14,6 +14,8 @@ export type VideoSort = "popular" | "new" | "views" | "bookmarks"
 
 export type VideoPeriod = "all" | "day" | "week" | "month" | "year"
 
+export type VideoLength = "all" | "short" | "medium" | "long" | "xlong"
+
 export const VIDEO_SORTS: { value: VideoSort; label: MessageDescriptor }[] = [
   {
     value: "popular",
@@ -32,6 +34,20 @@ export const VIDEO_PERIODS: { value: VideoPeriod; label: MessageDescriptor }[] =
     { value: "month", label: msg`1か月` },
     { value: "year", label: msg`1年` },
   ]
+
+export const VIDEO_LENGTHS: {
+  value: VideoLength
+  label: MessageDescriptor
+  /** 秒（どちらも含む） */
+  min: number | null
+  max: number | null
+}[] = [
+  { value: "all", label: msg`すべての長さ`, min: null, max: null },
+  { value: "short", label: msg`〜10秒`, min: null, max: 10 },
+  { value: "medium", label: msg`11〜30秒`, min: 11, max: 30 },
+  { value: "long", label: msg`31秒〜1分`, min: 31, max: 60 },
+  { value: "xlong", label: msg`1分以上`, min: 61, max: null },
+]
 
 const PERIOD_DAYS: Record<Exclude<VideoPeriod, "all">, number> = {
   day: 1,
@@ -150,6 +166,14 @@ export const parseVideoPeriod = (value: string | null): VideoPeriod =>
     ? value
     : "all"
 
+export const parseVideoLength = (value: string | null): VideoLength =>
+  value === "short" ||
+  value === "medium" ||
+  value === "long" ||
+  value === "xlong"
+    ? value
+    : "all"
+
 export const parseVideoTool = (value: string | null) =>
   VIDEO_TOOLS.find((tool) => tool.id === value)?.id ?? null
 
@@ -184,6 +208,7 @@ export type VideoSearchState = {
   tool: string | null
   sort: VideoSort
   period: VideoPeriod
+  length: VideoLength
   page: number
 }
 
@@ -202,6 +227,7 @@ export const toVideoSearchQuery = (
   if (state.tool) search.set("tool", state.tool)
   if (state.sort && state.sort !== "popular") search.set("sort", state.sort)
   if (state.period && state.period !== "all") search.set("period", state.period)
+  if (state.length && state.length !== "all") search.set("length", state.length)
   if (state.page) search.set("page", String(state.page))
   if (state.exact) search.set("exact", "1")
   const text = search.toString()
@@ -227,10 +253,13 @@ export const toVideoWorksWhere = (props: {
   modelIds: string[] | null
   sort: VideoSort
   period: VideoPeriod
+  /** 省略は「すべての長さ」 */
+  length?: VideoLength
   ratings: ("G" | "R15" | "R18" | "R18G")[]
   now?: number
 }) => {
   const createdAtAfter = toPeriodStartIso(props.period, props.now)
+  const length = VIDEO_LENGTHS.find((item) => item.value === props.length)
   return {
     workType: "VIDEO" as const,
     ratings: props.ratings,
@@ -246,11 +275,67 @@ export const toVideoWorksWhere = (props: {
       ? { modelPostedIds: props.modelIds }
       : {}),
     ...(createdAtAfter ? { createdAtAfter } : {}),
+    ...(length?.min ? { videoDurationSecondsMin: length.min } : {}),
+    ...(length?.max ? { videoDurationSecondsMax: length.max } : {}),
   }
+}
+
+/**
+ * 入口のタグの候補からランダムに選ぶ（選んでいるタグは先頭に残す）
+ */
+export const pickRandomTags = (
+  pool: readonly string[],
+  count: number,
+  options: { selected?: string; random?: () => number } = {},
+) => {
+  const random = options.random ?? Math.random
+  const rest = pool.filter((tag) => tag !== options.selected)
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[rest[i], rest[j]] = [rest[j], rest[i]]
+  }
+  const picked = rest.slice(0, options.selected ? count - 1 : count)
+  return options.selected ? [options.selected, ...picked] : picked
 }
 
 /** 自動で付く英語の分かち書きのタグ（hair・long など）や、動画なら当たり前のタグは入口に出さない */
 const IGNORED_TAGS = new Set(["動画", "ai動画", "aiイラスト", "ai", "video"])
+
+/**
+ * 全年齢の入口に並べないタグの語（部分一致）。全年齢の動画に付いていても、入口に名前だけ並ぶと目立つきわどい語
+ */
+const ALL_AGES_ENTRY_EXCLUDED_TERMS = [
+  "乳",
+  "胸",
+  "おっぱい",
+  "尻",
+  "パンツ",
+  "パンチラ",
+  "下着",
+  "ランジェリー",
+  "エロ",
+  "えっち",
+  "エッチ",
+  "セクシー",
+  "谷間",
+  "透け",
+  "フェチ",
+  "太もも",
+  "ふともも",
+  "足裏",
+  "ビキニ",
+  "水着",
+  "nsfw",
+  "sexy",
+]
+
+/** 全年齢の入口に並べてよいタグか */
+export const isAllAgesEntryTag = (tag: string) => {
+  const normalized = tag.normalize("NFKC").toLowerCase()
+  return !ALL_AGES_ENTRY_EXCLUDED_TERMS.some((term) =>
+    normalized.includes(term),
+  )
+}
 
 /**
  * 人気の動画に多いタグ（入口のタグの候補）

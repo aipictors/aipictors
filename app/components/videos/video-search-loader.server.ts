@@ -1,7 +1,9 @@
 import { loaderClient } from "~/lib/loader-client"
 import {
   collectVideoTags,
+  isAllAgesEntryTag,
   findVideoToolByQuery,
+  parseVideoLength,
   parseVideoPage,
   parseVideoPeriod,
   parseVideoSort,
@@ -61,9 +63,10 @@ const loadEntry = async (isSensitive: boolean): Promise<Entry> => {
   })
   const value: Entry = {
     totalCount: result.data.totalCount,
-    // R18 の入口に出すタグは、検索の入口と同じくガイドラインに触れそうなものを除く
-    tags: collectVideoTags(result.data.tagSource).filter(
-      (tag) => !isSensitive || isFeaturableSensitiveTag(tag),
+    // R18 の入口に出すタグは、検索の入口と同じくガイドラインに触れそうなものを除く（全年齢はきわどい語を除く）
+    // 入口のタグは候補を多めに持ち、画面で毎回ランダムに選ぶ
+    tags: collectVideoTags(result.data.tagSource, 40).filter((tag) =>
+      isSensitive ? isFeaturableSensitiveTag(tag) : isAllAgesEntryTag(tag),
     ),
     toolModelIds: toVideoToolModelIds(result.data.aiModels ?? []),
   }
@@ -91,6 +94,7 @@ export async function loadVideoSearch(
     .slice(0, VIDEO_QUERY_MAX_LENGTH)
   const sort = parseVideoSort(params.get("sort"))
   const period = parseVideoPeriod(params.get("period"))
+  const length = parseVideoLength(params.get("length"))
   const page = parseVideoPage(params.get("page"))
   // 「?exact=1」は AI の名前でもキーワードとして探す（自動の絞り込みをやめるリンク）
   const isExact = params.get("exact") === "1"
@@ -102,29 +106,36 @@ export async function loadVideoSearch(
   const tool = requestedTool ?? toolFromQuery?.id ?? null
   const q = toolFromQuery ? "" : rawQuery
 
-  const entry = await loadEntry(isSensitive)
-  const modelIds = tool ? (entry.toolModelIds[tool] ?? null) : null
   const ratings = toServerVideoRatings(isSensitive)
+  const queryWorks = (modelIds: string[] | null) =>
+    loaderClient.query({
+      query: VideoSearchWorksQuery,
+      variables: {
+        offset: page * VIDEO_SEARCH_PER_PAGE,
+        limit: VIDEO_SEARCH_PER_PAGE,
+        where: toVideoWorksWhere({
+          q,
+          tag,
+          modelIds,
+          sort,
+          period,
+          length,
+          ratings,
+        }),
+      },
+    })
+
+  // AI で絞らないときは、入口（タグ・AI の一覧）と一覧を同時に取る（待ちを 1 回にする）
+  const [entry, unfilteredResult] = await Promise.all([
+    loadEntry(isSensitive),
+    tool === null ? queryWorks(null) : Promise.resolve(null),
+  ])
+  const modelIds = tool ? (entry.toolModelIds[tool] ?? null) : null
 
   // 一致するモデルがまだない AI は 0 本
   const isEmptyTool = tool !== null && modelIds === null
-  const result = isEmptyTool
-    ? null
-    : await loaderClient.query({
-        query: VideoSearchWorksQuery,
-        variables: {
-          offset: page * VIDEO_SEARCH_PER_PAGE,
-          limit: VIDEO_SEARCH_PER_PAGE,
-          where: toVideoWorksWhere({
-            q,
-            tag,
-            modelIds,
-            sort,
-            period,
-            ratings,
-          }),
-        },
-      })
+  const result =
+    unfilteredResult ?? (isEmptyTool ? null : await queryWorks(modelIds))
 
   const count = result?.data.worksCount ?? 0
   const lastPage = toVideoLastPage(count)
@@ -141,6 +152,7 @@ export async function loadVideoSearch(
     tool,
     sort,
     period,
+    length,
     /** AI の名前もキーワードとして探している（?exact=1） */
     isExact: isExact && q !== "",
     /** 検索語が AI の名前だったので絞り込みにしたとき、入力された言葉 */

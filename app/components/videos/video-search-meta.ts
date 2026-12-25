@@ -16,6 +16,7 @@ export const toVideoSearchMeta = (
       data.tag === "" &&
       data.tool === null &&
       data.period === "all" &&
+      data.length === "all" &&
       data.sort === "popular")
 
   return {

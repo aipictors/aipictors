@@ -34,6 +34,7 @@ export function WorksIndexPagination(props: Props) {
       {props.page > 0 ? (
         <Link
           to={props.toHref(props.page - 1)}
+          prefetch="intent"
           rel="prev"
           aria-label={t({ message: `前のページ`, context: "Previous page" })}
           className={cn(ITEM_CLASS_NAME, "hover:bg-muted")}
@@ -62,6 +63,7 @@ export function WorksIndexPagination(props: Props) {
           <Link
             key={item}
             to={props.toHref(item)}
+            prefetch="intent"
             aria-current={item === props.page ? "page" : undefined}
             className={cn(
               ITEM_CLASS_NAME,
@@ -77,6 +79,7 @@ export function WorksIndexPagination(props: Props) {
       {props.page < props.lastPage ? (
         <Link
           to={props.toHref(props.page + 1)}
+          prefetch="intent"
           rel="next"
           aria-label={t({ message: `次のページ`, context: "Next page" })}
           className={cn(ITEM_CLASS_NAME, "hover:bg-muted")}

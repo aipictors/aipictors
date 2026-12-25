@@ -29,6 +29,40 @@ type Props = {
 /** 1 回のプレビューの長さ。長い動画も最初の数秒だけ流して止める */
 const PREVIEW_MAX_SECONDS = 12
 
+/** マウスを乗せてから流すまで（通り過ぎただけのカードの動画を読み込まない） */
+const HOVER_DELAY_MS = 180
+
+/** スマホで真ん中に来てから流すまで（スクロール中に次々読み込まない） */
+const CENTER_DWELL_MS = 450
+
+/**
+ * スマホで流すカードは 1 枚だけ（画面の真ん中にいちばん近いもの）。
+ * 2 列の一覧で 2 本同時に読み込むと、通信と電池を倍使う
+ */
+const centerCards = new Map<symbol, HTMLElement>()
+const centerListeners = new Set<() => void>()
+let centerActive: symbol | null = null
+const pickCenterCard = () => {
+  const middle = window.innerHeight / 2
+  let best: symbol | null = null
+  let bestDistance = Number.POSITIVE_INFINITY
+  for (const [id, element] of centerCards) {
+    const rect = element.getBoundingClientRect()
+    const distance =
+      Math.abs(rect.top + rect.height / 2 - middle) +
+      // 同じ行なら左のカード
+      rect.left / 10000
+    if (distance < bestDistance) {
+      best = id
+      bestDistance = distance
+    }
+  }
+  if (best !== centerActive) {
+    centerActive = best
+    for (const listener of centerListeners) listener()
+  }
+}
+
 /**
  * 動画を探すページのカード
  * - PC: マウスを乗せる・キーボードで選ぶと、その場で音なしのプレビューが流れる
@@ -43,28 +77,70 @@ export function VideoSearchCard(props: Props) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [isHovered, setIsHovered] = useState(false)
   const [isInCenter, setIsInCenter] = useState(false)
+  const [isHoverReady, setIsHoverReady] = useState(false)
   const [isVideoReady, setIsVideoReady] = useState(false)
   const [hasVideoError, setHasVideoError] = useState(false)
 
   const previewUrl = toPreviewVideoUrl(work.url)
   const canPreview =
     props.isPreviewEnabled && previewUrl !== null && !hasVideoError
-  const isPlaying = canPreview && (isHovered || isInCenter)
+  const isPlaying = canPreview && ((isHovered && isHoverReady) || isInCenter)
   const duration = formatVideoDuration(work.videoDurationSeconds)
   const title = t.workTitle(work.title, work.enTitle, work)
 
-  // スマホ（マウスのない端末）だけ、画面の真ん中の帯に入ったカードを流す
+  // マウスを少し止めたときだけ流す
+  useEffect(() => {
+    if (!isHovered) {
+      setIsHoverReady(false)
+      return
+    }
+    const timer = setTimeout(() => setIsHoverReady(true), HOVER_DELAY_MS)
+    return () => clearTimeout(timer)
+  }, [isHovered])
+
+  // スマホ（マウスのない端末）だけ、画面の真ん中の帯に入ったカードのうち、いちばん真ん中の 1 枚を少し止まってから流す
   useEffect(() => {
     const element = cardRef.current
     if (!element || !canPreview) return
     if (window.matchMedia?.("(hover: hover)").matches) return
+    const id = Symbol("video-card")
+    let dwellTimer: ReturnType<typeof setTimeout> | undefined
+    const onActiveChange = () => {
+      clearTimeout(dwellTimer)
+      if (centerActive === id) {
+        dwellTimer = setTimeout(() => setIsInCenter(true), CENTER_DWELL_MS)
+      } else {
+        setIsInCenter(false)
+      }
+    }
+    centerListeners.add(onActiveChange)
     const observer = new IntersectionObserver(
-      ([entry]) => setIsInCenter(entry?.isIntersecting === true),
-      { rootMargin: "-38% 0px -38% 0px", threshold: 0 },
+      ([entry]) => {
+        if (entry?.isIntersecting) centerCards.set(id, element)
+        else centerCards.delete(id)
+        pickCenterCard()
+      },
+      { rootMargin: "-35% 0px -35% 0px", threshold: 0 },
     )
     observer.observe(element)
-    return () => observer.disconnect()
+    const onScroll = () => {
+      if (centerCards.size > 1) pickCenterCard()
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      clearTimeout(dwellTimer)
+      observer.disconnect()
+      window.removeEventListener("scroll", onScroll)
+      centerListeners.delete(onActiveChange)
+      centerCards.delete(id)
+      if (centerActive === id) pickCenterCard()
+    }
   }, [canPreview])
+
+  // 流し終えたら動画を外す（読み込みとメモリを止める。もう一度流すときはブラウザのキャッシュから読む）
+  useEffect(() => {
+    if (!isPlaying) setIsVideoReady(false)
+  }, [isPlaying])
 
   useEffect(() => {
     const video = videoRef.current
@@ -120,7 +196,7 @@ export function VideoSearchCard(props: Props) {
             <PlayIcon className="size-8" />
           </span>
         )}
-        {canPreview && (isPlaying || isVideoReady) && (
+        {isPlaying && (
           <video
             ref={videoRef}
             src={previewUrl ?? undefined}

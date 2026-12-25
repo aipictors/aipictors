@@ -3738,6 +3738,10 @@ msgstr "Đây là thông tin tham khảo tóm tắt nguyện vọng của tác g
 msgid "ブラウザで画像生成"
 msgstr "Tạo hình ảnh trên trình duyệt"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "Bỏ lọc độ dài"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "Tạo từ hình ảnh, Nano Banana"
@@ -10791,6 +10795,10 @@ msgstr "Đầu gối trái"
 msgid "テイスト・構図"
 msgstr "Phong cách & bố cục"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "Trên 1 phút"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "Số người bạn đã mời"
@@ -15581,6 +15589,7 @@ msgstr "Không tìm thấy dáng phù hợp với “{query}”"
 msgid "LoRAモデル"
 msgstr "Mô hình LoRA"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "Độ dài video"
@@ -23783,6 +23792,10 @@ msgstr "Video: {videoCoins} Xu premium ({scenes} cảnh × {sceneSec} giây)"
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "Bạn đã dùng những tính năng nào và bao nhiêu thì hết?"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "Mọi độ dài"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "Tôi không muốn người quen nhìn thấy"
@@ -24166,6 +24179,10 @@ msgstr "Các tính năng tôi muốn thêm"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "Tác phẩm được xem nhiều nhất"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11–30 giây"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28807,6 +28824,10 @@ msgstr "Đăng nhập bằng LINE"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "Tạo thêm {seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31 giây–1 phút"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33772,6 +33793,10 @@ msgstr "Vui lòng nhập tiêu đề"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "Xu và doanh thu"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "Hiện thẻ khác"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52962,6 +52987,10 @@ msgstr "Làm trong suốt màu chỉ định"
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "Thu phóng"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "Đến 10 giây"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

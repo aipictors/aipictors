@@ -1,6 +1,6 @@
 import { useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
-import { Form, useLocation } from "@remix-run/react"
+import { Form, useLocation, useNavigation } from "@remix-run/react"
 import {
   ArrowRightIcon,
   BotIcon,
@@ -10,9 +10,11 @@ import {
   PauseIcon,
   PlayIcon,
   SearchIcon,
+  ShuffleIcon,
+  TimerIcon,
   XIcon,
 } from "lucide-react"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import type { CollectionPage, WithContext } from "schema-dts"
 import { AppJsonLdScript } from "~/components/app/app-jsonld-script"
 import {
@@ -28,9 +30,15 @@ import {
 } from "~/components/videos/video-preview-setting"
 import { VideoSearchCard } from "~/components/videos/video-search-card"
 import {
+  parseVideoLength,
+  parseVideoPeriod,
+  parseVideoSort,
+  parseVideoTool,
+  pickRandomTags,
   toVideoLastPage,
   toVideoSearchQuery,
   toVideoWorksWhere,
+  VIDEO_LENGTHS,
   VIDEO_PERIODS,
   VIDEO_SEARCH_PER_PAGE,
   VIDEO_SORTS,
@@ -119,6 +127,7 @@ export function VideoSearchPage(props: Props) {
           modelIds,
           sort: data.sort,
           period: data.period,
+          length: data.length,
           ratings: listRatings,
         }),
       },
@@ -152,8 +161,41 @@ export function VideoSearchPage(props: Props) {
     tool: data.tool,
     sort: data.sort,
     period: data.period,
+    length: data.length,
     page: 0,
   }
+
+  // 押した直後から、選んだ条件を光らせて一覧を薄くする（読み込みを待たずに反応が見えるように）
+  const navigation = useNavigation()
+  const pendingParams =
+    navigation.state === "loading" &&
+    navigation.location?.pathname === location.pathname
+      ? new URLSearchParams(navigation.location.search)
+      : null
+  const isPending = pendingParams !== null
+  const view = pendingParams
+    ? {
+        tag: (pendingParams.get("tag") ?? "").replace(/^[#＃]+/, ""),
+        tool: parseVideoTool(pendingParams.get("tool")),
+        sort: parseVideoSort(pendingParams.get("sort")),
+        period: parseVideoPeriod(pendingParams.get("period")),
+        length: parseVideoLength(pendingParams.get("length")),
+      }
+    : data
+
+  // 入口のタグは、候補から毎回ランダムに選ぶ（サーバーの HTML は先頭のタグのまま、表示のあとで入れ替える）
+  const TAG_COUNT = 12
+  const [shownTags, setShownTags] = useState(() =>
+    data.tags.slice(0, TAG_COUNT),
+  )
+  const shuffleTags = () =>
+    setShownTags(
+      pickRandomTags(data.tags, TAG_COUNT, {
+        selected: data.tag === "" ? undefined : data.tag,
+      }),
+    )
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 候補が変わったときだけ選び直す
+  useEffect(shuffleTags, [data.tags.join("\n")])
   /** 今の条件を変えた URL（条件を変えたら 1 ページ目に戻す） */
   const toHref = (next: Partial<VideoSearchState>) =>
     `${basePath}${toVideoSearchQuery({ ...state, exact: data.isExact, page: 0, ...next })}`
@@ -163,7 +205,8 @@ export function VideoSearchPage(props: Props) {
     data.q !== "" ||
     data.tag !== "" ||
     data.tool !== null ||
-    data.period !== "all"
+    data.period !== "all" ||
+    data.length !== "all"
   const totalText = data.totalCount.toLocaleString()
   const countText = count.toLocaleString()
 
@@ -239,6 +282,9 @@ export function VideoSearchPage(props: Props) {
             {data.period !== "all" && (
               <input type="hidden" name="period" value={data.period} />
             )}
+            {data.length !== "all" && (
+              <input type="hidden" name="length" value={data.length} />
+            )}
             <label className="relative flex min-w-0 flex-1 items-center">
               <span className="sr-only">{tl`動画をキーワードで探す`}</span>
               <SearchIcon
@@ -267,20 +313,32 @@ export function VideoSearchPage(props: Props) {
             </Button>
           </Form>
 
-          {data.tags.length > 0 && (
+          {shownTags.length > 0 && (
             <nav
               aria-label={tl`動画に多いタグ`}
-              className={appPillRowClassName}
+              className={cn("items-center", appPillRowClassName)}
             >
-              {data.tags.map((tag) => (
+              {data.tags.length > TAG_COUNT && (
+                <button
+                  type="button"
+                  onClick={shuffleTags}
+                  aria-label={tl`ほかのタグを出す`}
+                  title={tl`ほかのタグを出す`}
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/20 active:scale-95"
+                >
+                  <ShuffleIcon aria-hidden={true} className="size-4" />
+                </button>
+              )}
+              {shownTags.map((tag) => (
                 <Link
                   key={tag}
                   to={toHref({ tag: data.tag === tag ? "" : tag })}
-                  aria-current={data.tag === tag ? "true" : undefined}
+                  aria-current={view.tag === tag ? "true" : undefined}
                   preventScrollReset={true}
+                  prefetch="intent"
                   className={cn(
                     "inline-flex h-9 shrink-0 items-center gap-0.5 rounded-full px-3.5 font-bold text-sm transition-colors active:scale-95",
-                    data.tag === tag
+                    view.tag === tag
                       ? "bg-white text-[#1b1446]"
                       : "bg-white/12 text-white hover:bg-white/20",
                   )}
@@ -311,8 +369,9 @@ export function VideoSearchPage(props: Props) {
             <Link
               to={toHref({ tool: null })}
               preventScrollReset={true}
-              aria-current={data.tool === null ? "true" : undefined}
-              className={appFilterChipClassName(data.tool === null)}
+              prefetch="intent"
+              aria-current={view.tool === null ? "true" : undefined}
+              className={appFilterChipClassName(view.tool === null)}
             >
               {tl`すべての AI`}
             </Link>
@@ -321,8 +380,9 @@ export function VideoSearchPage(props: Props) {
                 key={tool.id}
                 to={toHref({ tool: tool.id })}
                 preventScrollReset={true}
-                aria-current={data.tool === tool.id ? "true" : undefined}
-                className={appFilterChipClassName(data.tool === tool.id)}
+                prefetch="intent"
+                aria-current={view.tool === tool.id ? "true" : undefined}
+                className={appFilterChipClassName(view.tool === tool.id)}
               >
                 {tool.label}
               </Link>
@@ -331,16 +391,22 @@ export function VideoSearchPage(props: Props) {
         </section>
       )}
 
-      {/* 並び順と期間（スマホでも 1 行に収め、横にスクロールする） */}
-      <div className={cn("items-center", appPillRowClassName)}>
+      {/* 並び順・期間・長さ（スマホは 1 行で横にスクロール、PC は収まらなければ折り返す） */}
+      <div
+        className={cn(
+          "items-center gap-y-2 md:flex-wrap md:overflow-visible",
+          appPillRowClassName,
+        )}
+      >
         <nav aria-label={tl`並び順`} className="flex shrink-0 gap-2">
           {VIDEO_SORTS.map((item) => (
             <Link
               key={item.value}
               to={toHref({ sort: item.value })}
               preventScrollReset={true}
-              aria-current={data.sort === item.value ? "page" : undefined}
-              className={appPillTabClassName(data.sort === item.value)}
+              prefetch="intent"
+              aria-current={view.sort === item.value ? "page" : undefined}
+              className={appPillTabClassName(view.sort === item.value)}
             >
               {i18n._(item.label)}
             </Link>
@@ -360,11 +426,42 @@ export function VideoSearchPage(props: Props) {
               key={item.value}
               to={toHref({ period: item.value })}
               preventScrollReset={true}
-              aria-current={data.period === item.value ? "true" : undefined}
+              prefetch="intent"
+              aria-current={view.period === item.value ? "true" : undefined}
               className={cn(
                 "inline-flex h-10 shrink-0 items-center rounded-full px-3 font-semibold text-xs transition-colors",
-                data.period === item.value
+                view.period === item.value
                   ? "bg-[#0170C8] text-white"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              )}
+            >
+              {i18n._(item.label)}
+            </Link>
+          ))}
+        </nav>
+        <span
+          aria-hidden={true}
+          className="mx-1 h-5 w-px shrink-0 bg-border md:hidden"
+        />
+        <nav
+          aria-label={tl`動画の長さ`}
+          className="flex shrink-0 items-center gap-1"
+        >
+          <TimerIcon
+            aria-hidden={true}
+            className="mr-1 size-4 shrink-0 text-muted-foreground"
+          />
+          {VIDEO_LENGTHS.map((item) => (
+            <Link
+              key={item.value}
+              to={toHref({ length: item.value })}
+              preventScrollReset={true}
+              prefetch="intent"
+              aria-current={view.length === item.value ? "true" : undefined}
+              className={cn(
+                "inline-flex h-10 shrink-0 items-center rounded-full px-3 font-semibold text-xs transition-colors",
+                view.length === item.value
+                  ? "bg-[#7C3AED] text-white"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
@@ -389,7 +486,19 @@ export function VideoSearchPage(props: Props) {
       )}
 
       {/* 結果 */}
-      <section aria-labelledby="video-results" className="space-y-3">
+      <section
+        aria-labelledby="video-results"
+        aria-busy={isPending || isViewerListLoading}
+        className="relative space-y-3"
+      >
+        {isPending && (
+          <div
+            aria-hidden={true}
+            className="absolute inset-x-0 -top-2 h-0.5 overflow-hidden rounded-full bg-muted"
+          >
+            <div className="h-full w-1/3 animate-[aip-indeterminate_1s_ease-in-out_infinite] rounded-full bg-[#FF5C8A]" />
+          </div>
+        )}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <h2
             id="video-results"
@@ -463,6 +572,16 @@ export function VideoSearchPage(props: Props) {
                   to={toHref({ period: "all" })}
                 />
               )}
+              {data.length !== "all" && (
+                <FilterChip
+                  label={i18n._(
+                    VIDEO_LENGTHS.find((item) => item.value === data.length)
+                      ?.label ?? VIDEO_LENGTHS[0].label,
+                  )}
+                  removeLabel={tl`長さの絞り込みを外す`}
+                  to={toHref({ length: "all" })}
+                />
+              )}
               <li>
                 <Link
                   to={basePath}
@@ -511,7 +630,9 @@ export function VideoSearchPage(props: Props) {
           <ul
             className={cn(
               "grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5",
-              isViewerListLoading && "opacity-60 transition-opacity",
+              "transition-opacity duration-150",
+              (isPending || isViewerListLoading) &&
+                "pointer-events-none opacity-50",
             )}
           >
             {works.map((work, index) => (

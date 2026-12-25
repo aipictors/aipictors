@@ -9189,6 +9189,12 @@ input WorksWhereInput {
   """このみんなのモデル（ユーザーモデル ID）を使った作品（プロンプトを公開している作品のみ・新しい 1000 件まで）"""
   userModelId: ID
 
+  """動画の長さの上限（秒、含む）。長さが分からない動画は出さない"""
+  videoDurationSecondsMax: Int
+
+  """動画の長さの下限（秒、含む）。長さが分からない動画は出さない"""
+  videoDurationSecondsMin: Int
+
   """作品形式"""
   workType: WorkType
 

@@ -2,8 +2,11 @@ import { describe, expect, test } from "bun:test"
 import {
   collectVideoTags,
   findVideoToolByQuery,
+  isAllAgesEntryTag,
   formatVideoDuration,
+  parseVideoLength,
   parseVideoPage,
+  pickRandomTags,
   toPeriodStartIso,
   toPreviewVideoUrl,
   toVideoSearchQuery,
@@ -163,5 +166,76 @@ describe("toPreviewVideoUrl", () => {
       toPreviewVideoUrl("https://customer-x.cloudflarestream.com/uid/watch"),
     ).toBeNull()
     expect(toPreviewVideoUrl(null)).toBeNull()
+  })
+})
+
+describe("動画の長さ", () => {
+  test("長さの区切りを秒の下限・上限にする", () => {
+    const base = {
+      q: "",
+      tag: "",
+      modelIds: null,
+      sort: "popular" as const,
+      period: "all" as const,
+      ratings: ["G" as const],
+    }
+    expect(toVideoWorksWhere({ ...base, length: "short" })).toMatchObject({
+      videoDurationSecondsMax: 10,
+    })
+    expect(toVideoWorksWhere({ ...base, length: "short" })).not.toHaveProperty(
+      "videoDurationSecondsMin",
+    )
+    expect(toVideoWorksWhere({ ...base, length: "medium" })).toMatchObject({
+      videoDurationSecondsMin: 11,
+      videoDurationSecondsMax: 30,
+    })
+    expect(toVideoWorksWhere({ ...base, length: "xlong" })).toMatchObject({
+      videoDurationSecondsMin: 61,
+    })
+    expect(toVideoWorksWhere({ ...base, length: "all" })).not.toHaveProperty(
+      "videoDurationSecondsMax",
+    )
+  })
+
+  test("URL の ?length=", () => {
+    expect(parseVideoLength("long")).toBe("long")
+    expect(parseVideoLength("x")).toBe("all")
+    expect(parseVideoLength(null)).toBe("all")
+    expect(toVideoSearchQuery({ length: "short" })).toBe("?length=short")
+    expect(toVideoSearchQuery({ length: "all" })).toBe("")
+  })
+})
+
+describe("pickRandomTags", () => {
+  const pool = ["a", "b", "c", "d", "e"]
+
+  test("候補から数だけ選び、重ならない", () => {
+    const tags = pickRandomTags(pool, 3, { random: () => 0.5 })
+    expect(tags).toHaveLength(3)
+    expect(new Set(tags).size).toBe(3)
+    for (const tag of tags) expect(pool).toContain(tag)
+  })
+
+  test("選んでいるタグは先頭に残す", () => {
+    const tags = pickRandomTags(pool, 3, { selected: "d", random: () => 0.1 })
+    expect(tags[0]).toBe("d")
+    expect(tags).toHaveLength(3)
+    expect(tags.filter((tag) => tag === "d")).toHaveLength(1)
+  })
+
+  test("乱数で並びが変わる", () => {
+    const first = pickRandomTags(pool, 5, { random: () => 0 })
+    const second = pickRandomTags(pool, 5, { random: () => 0.99 })
+    expect(first).not.toEqual(second)
+  })
+})
+
+describe("isAllAgesEntryTag", () => {
+  test("きわどい語のタグは全年齢の入口に並べない", () => {
+    expect(isAllAgesEntryTag("乳暖簾")).toBe(false)
+    expect(isAllAgesEntryTag("巨乳")).toBe(false)
+    expect(isAllAgesEntryTag("Sexy")).toBe(false)
+    expect(isAllAgesEntryTag("クリスマス")).toBe(true)
+    expect(isAllAgesEntryTag("クマ娘")).toBe(true)
   })
 })

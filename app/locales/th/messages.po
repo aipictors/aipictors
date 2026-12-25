@@ -3738,6 +3738,10 @@ msgstr "ข้อมูลนี้เป็นเพียงข้อมูล
 msgid "ブラウザで画像生成"
 msgstr "สร้างรูปภาพในเบราว์เซอร์"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "ล้างตัวกรองความยาว"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "สร้างจากรูปภาพ Nano Banana"
@@ -10791,6 +10795,10 @@ msgstr "เข่าซ้าย"
 msgid "テイスト・構図"
 msgstr "สไตล์และองค์ประกอบภาพ"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "มากกว่า 1 นาที"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "คำเชิญของคุณ"
@@ -15581,6 +15589,7 @@ msgstr "ไม่พบท่าทางสำหรับ “{query}”"
 msgid "LoRAモデル"
 msgstr "โมเดล LoRA"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "ความยาววิดีโอ"
@@ -23784,6 +23793,10 @@ msgstr "วิดีโอ: {videoCoins} เหรียญพรีเมีย
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "คุณใช้ฟีเจอร์ใดและบ่อยแค่ไหนก่อนที่จะไม่พอใช้?"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "ทุกความยาว"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "ไม่อยากให้คนที่รู้จักเห็น"
@@ -24167,6 +24180,10 @@ msgstr "ฟีเจอร์ที่อยากให้มี"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "ผลงานที่มีคนดูมากที่สุด"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11–30 วินาที"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28808,6 +28825,10 @@ msgstr "เข้าสู่ระบบด้วย LINE"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "สร้างเพิ่มเติม {seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31 วินาที–1 นาที"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33773,6 +33794,10 @@ msgstr "ระบุชื่อเรื่อง"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "เหรียญและรายได้"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "แสดงแท็กอื่น"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52963,6 +52988,10 @@ msgstr "ทำให้สีที่กำหนดโปร่งใส"
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "ขยาย"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "ไม่เกิน 10 วินาที"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"

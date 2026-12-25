@@ -3738,6 +3738,10 @@ msgstr "यह लेखक के अनुरोधों का सारा�
 msgid "ブラウザで画像生成"
 msgstr "ब्राउज़र में इमेज जनरेट करना"
 
+#: app/components/videos/video-search-page.tsx
+msgid "長さの絞り込みを外す"
+msgstr "लंबाई फ़िल्टर हटाएँ"
+
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "画像から生成・Nano Banana"
 msgstr "इमेज-टू-इमेज, Nano Banana"
@@ -10790,6 +10794,10 @@ msgstr "बायां घुटना"
 msgid "テイスト・構図"
 msgstr "स्टाइल और कंपोज़िशन"
 
+#: app/components/videos/video-search-config.ts
+msgid "1分以上"
+msgstr "1 मिनट से ज़्यादा"
+
 #: app/routes/($lang)._main.invite/components/invite-stats.tsx
 msgid "これまでの紹介"
 msgstr "आपके इनवाइट"
@@ -15580,6 +15588,7 @@ msgstr "\"{query}\" के लिए कोई पोज़ नहीं मि�
 msgid "LoRAモデル"
 msgstr "LoRA मॉडल"
 
+#: app/components/videos/video-search-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "動画の長さ"
 msgstr "वीडियो की लंबाई"
@@ -23781,6 +23790,10 @@ msgstr "वीडियो: {videoCoins} प्रीमियम कॉइन (
 msgid "どの機能を、どれくらい使うと足りなくなりましたか"
 msgstr "आपने कौन से फ़ीचर का कितना इस्तेमाल किया, जिससे कॉइन ख़त्म हो गए?"
 
+#: app/components/videos/video-search-config.ts
+msgid "すべての長さ"
+msgstr "कोई भी लंबाई"
+
 #: app/utils/leave-survey.ts
 msgid "知り合いに見られたくない"
 msgstr "मैं नहीं चाहता कि मेरे जानने वाले इसे देखें"
@@ -24164,6 +24177,10 @@ msgstr "वे फ़ीचर्स जो मुझे चाहिए"
 msgctxt "4th anniversary stats"
 msgid "いちばん見られた作品"
 msgstr "सबसे ज़्यादा देखी गई कृति"
+
+#: app/components/videos/video-search-config.ts
+msgid "11〜30秒"
+msgstr "11–30 सेकंड"
 
 #: app/routes/($lang).requests.open.$id/route.tsx
 msgid "採用する"
@@ -28805,6 +28822,10 @@ msgstr "LINE से लॉग इन करें"
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts.tsx
 msgid "追加生成{seedLabel}"
 msgstr "अतिरिक्त जनरेशन {seedLabel}"
+
+#: app/components/videos/video-search-config.ts
+msgid "31秒〜1分"
+msgstr "31 सेकंड–1 मिनट"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgctxt "Generations running at once"
@@ -33770,6 +33791,10 @@ msgstr "एक शीर्षक दर्ज करें"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "コイン・収益"
 msgstr "कॉइन और कमाई"
+
+#: app/components/videos/video-search-page.tsx
+msgid "ほかのタグを出す"
+msgstr "दूसरे टैग दिखाएँ"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 #~ msgid "画像から生成（img2img・部分修正）"
@@ -52960,6 +52985,10 @@ msgstr "बताए गए रंग को पारदर्शी बना�
 #~ msgctxt "Zoom"
 #~ msgid "拡大"
 #~ msgstr "ज़ूम"
+
+#: app/components/videos/video-search-config.ts
+msgid "〜10秒"
+msgstr "10 सेकंड तक"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "運営がキャンセルしました。"
