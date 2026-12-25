@@ -47,20 +47,24 @@ const loadEntry = async (isSensitive: boolean): Promise<Entry> => {
   const cached = entryCache.get(key)
   if (cached && cached.expiresAt > Date.now()) return cached.value
   const ratings = toServerVideoRatings(isSensitive)
-  const result = await loaderClient.query({
-    query: VideoSearchEntryQuery,
-    variables: {
-      totalWhere: { workType: "VIDEO", ratings, isNowCreatedAt: true },
-      tagSourceWhere: {
-        workType: "VIDEO",
-        // 全年齢の入口のタグは全年齢の動画からだけ拾う（R-15 の動画に多いきわどいタグを入口に出さない）
-        ratings: isSensitive ? ratings : ["G"],
-        orderBy: "LIKES_COUNT",
-        sort: "DESC",
-        createdAtAfter: toPeriodStartIso("month"),
+  const result = await loaderClient
+    .query({
+      query: VideoSearchEntryQuery,
+      variables: {
+        totalWhere: { workType: "VIDEO", ratings, isNowCreatedAt: true },
+        tagSourceWhere: {
+          workType: "VIDEO",
+          // 全年齢の入口のタグは全年齢の動画からだけ拾う（R-15 の動画に多いきわどいタグを入口に出さない）
+          ratings: isSensitive ? ratings : ["G"],
+          orderBy: "LIKES_COUNT",
+          sort: "DESC",
+          createdAtAfter: toPeriodStartIso("month"),
+        },
       },
-    },
-  })
+    })
+    .catch(() => null)
+  // 取れなかったときは入口を空にして一覧だけ描く（使い回さない）
+  if (!result?.data) return { totalCount: 0, tags: [], toolModelIds: {} }
   const value: Entry = {
     totalCount: result.data.totalCount,
     // R18 の入口に出すタグは、検索の入口と同じくガイドラインに触れそうなものを除く（全年齢はきわどい語を除く）
@@ -107,7 +111,7 @@ export async function loadVideoSearch(
   const q = toolFromQuery ? "" : rawQuery
 
   const ratings = toServerVideoRatings(isSensitive)
-  const queryWorks = (modelIds: string[] | null) =>
+  const queryWorksOnce = (modelIds: string[] | null) =>
     loaderClient.query({
       query: VideoSearchWorksQuery,
       variables: {
@@ -124,6 +128,19 @@ export async function loadVideoSearch(
         }),
       },
     })
+  // まだだれも開いていない条件の件数は API で数え直すので、まれに 1 回目だけ失敗する（loaderClient は errorPolicy all
+  // なので投げずに data が欠ける）。1 回だけ取り直し、それでも欠けたら 0 本として描く（ページごと 500 にしない）
+  const queryWorks = async (modelIds: string[] | null) => {
+    const isComplete = (
+      result: Awaited<ReturnType<typeof queryWorksOnce>> | null,
+    ) =>
+      Array.isArray(result?.data?.works) &&
+      typeof result?.data?.worksCount === "number"
+    const first = await queryWorksOnce(modelIds).catch(() => null)
+    if (first && isComplete(first)) return first
+    const second = await queryWorksOnce(modelIds).catch(() => null)
+    return second && isComplete(second) ? second : null
+  }
 
   // AI で絞らないときは、入口（タグ・AI の一覧）と一覧を同時に取る（待ちを 1 回にする）
   const [entry, unfilteredResult] = await Promise.all([
@@ -135,14 +152,18 @@ export async function loadVideoSearch(
   // 一致するモデルがまだない AI は 0 本
   const isEmptyTool = tool !== null && modelIds === null
   const result =
-    unfilteredResult ?? (isEmptyTool ? null : await queryWorks(modelIds))
+    tool === null
+      ? unfilteredResult
+      : isEmptyTool
+        ? null
+        : await queryWorks(modelIds)
 
-  const count = result?.data.worksCount ?? 0
+  const count = result?.data?.worksCount ?? 0
   const lastPage = toVideoLastPage(count)
 
   return {
     isSensitive,
-    works: filterVideoWorksByRatings(result?.data.works ?? [], ratings),
+    works: filterVideoWorksByRatings(result?.data?.works ?? [], ratings),
     count,
     totalCount: entry.totalCount,
     page,
