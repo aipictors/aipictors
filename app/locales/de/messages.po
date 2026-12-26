@@ -37976,6 +37976,10 @@ msgstr "Pro Woche"
 msgid "告知文"
 msgstr "Ankündigungstext"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
+msgid "画像が残っていない{missingCount}枚を除いて、ダウンロードを開始しました"
+msgstr "Der Download wurde gestartet, ausgenommen {missingCount} Bilder, die nicht mehr vorhanden sind."
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "img2imgはLITE以上のプランでご利用いただけます。"

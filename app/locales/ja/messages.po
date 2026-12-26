@@ -37976,6 +37976,10 @@ msgstr "週で"
 msgid "告知文"
 msgstr "告知文"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
+msgid "画像が残っていない{missingCount}枚を除いて、ダウンロードを開始しました"
+msgstr "画像が残っていない{missingCount}枚を除いて、ダウンロードを開始しました"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "img2imgはLITE以上のプランでご利用いただけます。"

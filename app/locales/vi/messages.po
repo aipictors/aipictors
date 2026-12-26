@@ -37977,6 +37977,10 @@ msgstr "Theo tuần"
 msgid "告知文"
 msgstr "Văn bản thông báo"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
+msgid "画像が残っていない{missingCount}枚を除いて、ダウンロードを開始しました"
+msgstr "Đã bắt đầu tải xuống, trừ đi {missingCount} hình ảnh không còn tồn tại"
+
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "img2imgはLITE以上のプランでご利用いただけます。"
