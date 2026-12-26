@@ -1,5 +1,5 @@
 import { getLinguiI18n } from "~/lib/i18n/lingui"
-import { afterEach, beforeEach, expect, mock, test } from "bun:test"
+import { afterAll, afterEach, beforeEach, expect, mock, test } from "bun:test"
 
 type CreateWorkArgs = {
   variables: { input: { imageUrls: string[]; rating?: string } }
@@ -23,17 +23,15 @@ const checkWorkByImageHash = mock(
 )
 const lazyQueryOptions: unknown[] = []
 
-const { LinkWorkToGenerationsMutation } = await import(
-  "~/routes/($lang)._main.new.image/utils/new-image-queries"
-)
 const sonner = await import("sonner")
 mock.module("sonner", () => ({ ...sonner, toast: toastMock }))
 const apolloClient = await import("@apollo/client/index")
 mock.module("@apollo/client/index", () => ({
   ...apolloClient,
-  // ほかのテストファイルにも残るので、本物と同じ形（[実行する関数, { loading }]）で返す
-  useMutation: (query: unknown) => [
-    query === LinkWorkToGenerationsMutation ? linkWorkToGenerations : createWork,
+  useMutation: (query: { definitions?: { name?: { value?: string } }[] }) => [
+    query.definitions?.[0]?.name?.value === "LinkWorkToGenerations"
+      ? linkWorkToGenerations
+      : createWork,
     { loading: false },
   ],
   useLazyQuery: (_query: unknown, options: unknown) => {
@@ -195,6 +193,22 @@ beforeEach(() => {
       },
     })
   }) as unknown as typeof fetch
+})
+
+// mock.module はほかのテストファイルにも残るので、全部本物に戻す
+afterAll(() => {
+  mock.module("sonner", () => sonner)
+  mock.module("@apollo/client/index", () => apolloClient)
+  mock.module("~/utils/resize-image", () => resizeModule)
+  mock.module("~/utils/get-size-from-base64", () => sizeModule)
+  mock.module(
+    "~/routes/($lang)._main.new.image/utils/post-image-draft",
+    () => draftModule,
+  )
+  mock.module(
+    "~/routes/($lang)._main.new.image/utils/post-auto-mosaic",
+    () => autoMosaicModule,
+  )
 })
 
 afterEach(() => {
