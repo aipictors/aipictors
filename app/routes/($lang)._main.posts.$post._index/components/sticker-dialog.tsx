@@ -29,6 +29,7 @@ import {
   StickerDialogOptions,
   useStickerViewMode,
 } from "~/routes/($lang)._main.posts.$post._index/components/sticker-dialog-options"
+import { isStickerListLoadFailed } from "~/routes/($lang)._main.posts.$post._index/utils/sticker-list-load-state"
 
 type Props = {
   isOpen: boolean
@@ -168,6 +169,43 @@ export function StickerDialog(props: Props) {
       void refetchCount()
     }
   }, [props.isOpen, hasStickers, hasCount, isCountLoading, refetchCount])
+
+  // 一覧を読めなかったとき（ログインが伝わらず viewer が空など）は、再読み込みを押さなくても 2 回まで読み直す
+  const isListFailed =
+    viewMode !== "BULK" &&
+    isStickerListLoadFailed({
+      hasError: stickersError !== undefined,
+      isLoaded: stickers !== null,
+      hasViewer: (stickers?.viewer ?? null) !== null,
+      stickerCount: stickers?.viewer?.userStickers?.length ?? 0,
+      totalCount: stickersCount?.viewer?.userStickersCount ?? null,
+    })
+  const listRetryRef = useRef(0)
+  useEffect(() => {
+    if (!props.isOpen) {
+      listRetryRef.current = 0
+      return
+    }
+    if (
+      isListFailed &&
+      !isStickersLoading &&
+      appContext.isLoggedIn &&
+      !appContext.isLoading &&
+      listRetryRef.current < 2
+    ) {
+      listRetryRef.current += 1
+      void refetch()
+      void refetchCount()
+    }
+  }, [
+    props.isOpen,
+    isListFailed,
+    isStickersLoading,
+    appContext.isLoggedIn,
+    appContext.isLoading,
+    refetch,
+    refetchCount,
+  ])
 
   // フォーカスタイムアウト時の自動リフレッシュ
   useEffect(() => {
@@ -360,12 +398,10 @@ export function StickerDialog(props: Props) {
           />
         </div>
         {/* 通信が一時的に切れて一覧を読めなかったとき、空のままにせず読み直せるようにする */}
-        {viewMode !== "BULK" &&
+        {isListFailed &&
           !isStickersLoading &&
           !appContext.isLoading &&
-          appContext.isLoggedIn &&
-          (stickers !== null || stickersError !== undefined) &&
-          !hasStickers && (
+          appContext.isLoggedIn && (
             <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-muted-foreground text-sm">
               <span>{t`スタンプを読み込めませんでした`}</span>
               <Button

@@ -20,6 +20,11 @@ describe("スタンプ送信ダイアログの読み直し", () => {
     expect(source).toContain("再読み込み")
   })
 
+  test("読めなかったときは再読み込みを押さなくても 2 回まで読み直す", () => {
+    expect(source).toContain("listRetryRef.current < 2")
+    expect(source).toContain("isStickerListLoadFailed({")
+  })
+
   test("通信エラーのとき読み込み中の枠を出し続けない", () => {
     expect(source).toContain("stickersError === undefined")
   })
