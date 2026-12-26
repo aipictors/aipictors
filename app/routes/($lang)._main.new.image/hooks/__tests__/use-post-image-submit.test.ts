@@ -31,8 +31,10 @@ mock.module("sonner", () => ({ ...sonner, toast: toastMock }))
 const apolloClient = await import("@apollo/client/index")
 mock.module("@apollo/client/index", () => ({
   ...apolloClient,
+  // ほかのテストファイルにも残るので、本物と同じ形（[実行する関数, { loading }]）で返す
   useMutation: (query: unknown) => [
     query === LinkWorkToGenerationsMutation ? linkWorkToGenerations : createWork,
+    { loading: false },
   ],
   useLazyQuery: (_query: unknown, options: unknown) => {
     lazyQueryOptions.push(options)
