@@ -1466,6 +1466,7 @@ msgstr "선택한 작품"
 #: app/components/support-button.tsx
 #: app/components/work/sticker-dialog.tsx
 #: app/routes/($lang)._main._index/components/works-load-error.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-balance-card.tsx
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
@@ -30430,6 +30431,7 @@ msgid "MP4・{maxSizeLabel}まで"
 msgstr "MP4, 최대 {maxSizeLabel}"
 
 #: app/components/work/sticker-dialog.tsx
+#: app/routes/($lang)._main.posts.$post._index/components/sticker-dialog.tsx
 msgid "スタンプを読み込めませんでした"
 msgstr "스탬프를 불러오지 못했습니다"
 
