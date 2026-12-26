@@ -4,15 +4,22 @@ import { toGenerationImageFileNames } from "~/routes/($lang).generation._index/u
 
 /**
  * 画像ファイルをZip形式でダウンロードする
+ * 保存先に画像が残っていないものは飛ばして残りをまとめる
  * @param imageIds
+ * @returns 画像が残っておらず含められなかった枚数
  */
-export async function downloadGeneratedImageFiles(imageIds: string[]) {
+export async function downloadGeneratedImageFiles(
+  imageIds: string[],
+): Promise<number> {
   if (imageIds.length === 0) {
     throw new Error("画像が存在しません")
   }
 
+  const missingIds: string[] = []
+
   const files = await createImageFiles({
     imageIds,
+    onMissing: (id) => missingIds.push(id),
     toSelector: (id) => `.generation-image-${id}`,
     dataName: "original",
   })
@@ -31,4 +38,6 @@ export async function downloadGeneratedImageFiles(imageIds: string[]) {
       data: file.data,
     })),
   })
+
+  return missingIds.length
 }

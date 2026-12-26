@@ -27,7 +27,13 @@ export function GenerationImageDownloadButton(props: Props) {
     // Keep the download trigger directly under user gesture (click)
     setIsLoading(true)
     downloadGeneratedImageFiles(props.selectedTaskIds)
-      .then(() => {
+      .then((missingCount) => {
+        if (missingCount > 0) {
+          toast.success(
+            t`画像が残っていない${missingCount}枚を除いて、ダウンロードを開始しました`,
+          )
+          return
+        }
         toast.success(t`ダウンロードを開始しました`)
       })
       .catch((error: unknown) => {

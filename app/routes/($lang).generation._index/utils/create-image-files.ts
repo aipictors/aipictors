@@ -37,7 +37,15 @@ type Props = {
    * @param id
    */
   dataName?: string
+  /**
+   * 保存先に画像が残っていない（404/410）ときに呼ばれる。指定すると、その画像は飛ばして残りを作る。
+   * 未指定のときは従来どおりエラーにする
+   * @param id
+   */
+  onMissing?(id: string): void
 }
+
+const MISSING_STATUSES = new Set([404, 410])
 
 /**
  * 画像ファイルを作成する
@@ -78,6 +86,15 @@ export async function createImageFiles(props: Props) {
 
       if (!response.ok && originalRaw && originalRaw !== dataName) {
         response = await tryFetch(originalRaw, true)
+      }
+
+      if (
+        !response.ok &&
+        props.onMissing &&
+        MISSING_STATUSES.has(response.status)
+      ) {
+        props.onMissing(imageId)
+        continue
       }
 
       if (!response.ok) {
