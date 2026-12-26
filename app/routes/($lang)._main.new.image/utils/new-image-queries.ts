@@ -1,3 +1,4 @@
+import type { ApolloCache } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import {
   PostImageFormAiModelFragment,
@@ -170,6 +171,15 @@ export const LinkWorkToGenerationsMutation = graphql(
     linkWorkToGenerations(workId: $workId, generationNanoids: $generationNanoids)
   }`,
 )
+
+/**
+ * 作品と生成画像をつないだら、生成履歴の「投稿済み」の印を読み直させる。
+ * 生成履歴の画面は印を同じ履歴なら使い回す（cache-first）ので、消さないと同じタブで戻ったとき再読み込みするまで印が増えない
+ */
+export const evictPostedGenerations = (cache: ApolloCache<unknown>) => {
+  cache.evict({ id: "ROOT_QUERY", fieldName: "postedGenerations" })
+  cache.gc()
+}
 
 export const CreateWorkMutation = graphql(
   `mutation CreateWork($input: CreateWorkInput!) {

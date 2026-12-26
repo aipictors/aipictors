@@ -16,6 +16,7 @@ import type { PostImageFormState } from "~/routes/($lang)._main.new.image/reduce
 import { notifyAutoSilent } from "~/routes/($lang)._main.new.image/utils/auto-silent-notice"
 import {
   CreateWorkMutation,
+  evictPostedGenerations,
   LinkWorkToGenerationsMutation,
   WorkByImageHashQuery,
 } from "~/routes/($lang)._main.new.image/utils/new-image-queries"
@@ -175,7 +176,9 @@ export function usePostImageSubmit(props: Props) {
   const setStage = (stage: PostStage) => onStageChange?.(stage)
 
   const [createWork] = useMutation(CreateWorkMutation)
-  const [linkWorkToGenerations] = useMutation(LinkWorkToGenerationsMutation)
+  const [linkWorkToGenerations] = useMutation(LinkWorkToGenerationsMutation, {
+    update: evictPostedGenerations,
+  })
   const [checkWorkByImageHash] = useLazyQuery(WorkByImageHashQuery, {
     // 前回のリトライで「なし」だった結果をキャッシュから返さない
     fetchPolicy: "network-only",
