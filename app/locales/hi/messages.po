@@ -4650,6 +4650,7 @@ msgstr "रेटिंग का प्रकार"
 #: app/components/market/market-sell-guide.tsx
 #: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
@@ -11376,6 +11377,10 @@ msgstr "R18 कंटेंट"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "反転"
 msgstr "फ्लिप करें"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデルから外す"
+msgstr "अक्सर उपयोग होने वाले मॉडलों से हटाएँ"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "いいねやフォローの傾向から選んだ作品"
@@ -31284,6 +31289,10 @@ msgstr "अनधिकृत।"
 msgid "購入者限定の作品を見る"
 msgstr "खरीदार-केवल पोस्ट देखें"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "FLUX・Qwen・Z-Image など"
+msgstr "FLUX, Qwen, Z-Image आदि"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "夏"
@@ -33505,6 +33514,10 @@ msgstr "शुरुआत का मैदान"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "{0}の言葉を足さない"
 msgstr "{0} के लिए शब्द न जोड़ें"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデル"
+msgstr "अक्सर उपयोग होने वाले मॉडल"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品ずつです。"
@@ -50348,6 +50361,10 @@ msgstr "मेमो बनाने की सीमा"
 msgid "2枚消費"
 msgstr "2 की खपत"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "生成サービス・アプリ"
+msgstr "जनरेशन सेवाएँ और ऐप"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "料金プラン（Aipictors+）"
@@ -51995,6 +52012,10 @@ msgstr "प्रोफ़ाइल सेटिंग्स"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼・出した依頼をここで管理します"
 msgstr "यहाँ अपने प्राप्त और भेजे गए कमीशन को मैनेज करें"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "SDXL系（Illustrious・NoobAI・Pony など）"
+msgstr "SDXL आधारित (Illustrious, NoobAI, Pony आदि)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "{checkedTime} 時点・30秒ごとに更新"
@@ -53857,6 +53878,10 @@ msgstr "खुला"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
 msgstr "इवेंट URL में उपयोग किया जाता है। जब आप फ़ील्ड के बाहर क्लिक करते हैं या Tab से आगे बढ़ते हैं, तो डुप्लिकेट से बचने के लिए अंत में एक रैंडम ID जुड़ जाती है।"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "その他（SD1.5 など）"
+msgstr "अन्य (SD1.5 आदि)"
 
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx

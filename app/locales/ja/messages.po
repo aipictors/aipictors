@@ -4650,6 +4650,7 @@ msgstr "評価タイプ"
 #: app/components/market/market-sell-guide.tsx
 #: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
@@ -11376,6 +11377,10 @@ msgstr "R18 の内容"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "反転"
 msgstr "反転"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデルから外す"
+msgstr "よく使うモデルから外す"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "いいねやフォローの傾向から選んだ作品"
@@ -31285,6 +31290,10 @@ msgstr "権限がありません"
 msgid "購入者限定の作品を見る"
 msgstr "購入者限定の作品を見る"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "FLUX・Qwen・Z-Image など"
+msgstr "FLUX・Qwen・Z-Image など"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "夏"
@@ -33506,6 +33515,10 @@ msgstr "はじまりの草原"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "{0}の言葉を足さない"
 msgstr "{0}の言葉を足さない"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデル"
+msgstr "よく使うモデル"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品ずつです。"
@@ -50349,6 +50362,10 @@ msgstr "メモ作成数の上限"
 msgid "2枚消費"
 msgstr "2枚消費"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "生成サービス・アプリ"
+msgstr "生成サービス・アプリ"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "料金プラン（Aipictors+）"
@@ -51996,6 +52013,10 @@ msgstr "プロフィール設定"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼・出した依頼をここで管理します"
 msgstr "受けた依頼・出した依頼をここで管理します"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "SDXL系（Illustrious・NoobAI・Pony など）"
+msgstr "SDXL系（Illustrious・NoobAI・Pony など）"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "{checkedTime} 時点・30秒ごとに更新"
@@ -53858,6 +53879,10 @@ msgstr "広い"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
 msgstr "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "その他（SD1.5 など）"
+msgstr "その他（SD1.5 など）"
 
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx

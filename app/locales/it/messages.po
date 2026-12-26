@@ -4650,6 +4650,7 @@ msgstr "Tipo di valutazione"
 #: app/components/market/market-sell-guide.tsx
 #: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
@@ -11377,6 +11378,10 @@ msgstr "Contenuto R18"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "反転"
 msgstr "Rifletti"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデルから外す"
+msgstr "Rimuovi dai modelli più usati"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "いいねやフォローの傾向から選んだ作品"
@@ -31287,6 +31292,10 @@ msgstr "Non autorizzato."
 msgid "購入者限定の作品を見る"
 msgstr "Vedi le opere esclusive per gli acquirenti"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "FLUX・Qwen・Z-Image など"
+msgstr "FLUX, Qwen, Z-Image, ecc."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "夏"
@@ -33508,6 +33517,10 @@ msgstr "Prato degli inizi"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "{0}の言葉を足さない"
 msgstr "Non aggiungere parole per {0}"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデル"
+msgstr "Modelli più usati"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品ずつです。"
@@ -50351,6 +50364,10 @@ msgstr "Limite di creazione memo"
 msgid "2枚消費"
 msgstr "Consuma 2"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "生成サービス・アプリ"
+msgstr "Servizi e app di generazione"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "料金プラン（Aipictors+）"
@@ -51998,6 +52015,10 @@ msgstr "Impostazioni profilo"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼・出した依頼をここで管理します"
 msgstr "Gestisci le commissioni ricevute e inviate qui"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "SDXL系（Illustrious・NoobAI・Pony など）"
+msgstr "Basati su SDXL (Illustrious, NoobAI, Pony, ecc.)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "{checkedTime} 時点・30秒ごとに更新"
@@ -53860,6 +53881,10 @@ msgstr "Ampia"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
 msgstr "È l'identificatore utilizzato per l'URL. Cliccando fuori dal campo o spostandosi con Tab, verrà aggiunto automaticamente un ID casuale alla fine per evitare duplicati."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "その他（SD1.5 など）"
+msgstr "Altro (SD1.5, ecc.)"
 
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx

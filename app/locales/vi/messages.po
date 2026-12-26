@@ -4650,6 +4650,7 @@ msgstr "Loại đánh giá"
 #: app/components/market/market-sell-guide.tsx
 #: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
@@ -11377,6 +11378,10 @@ msgstr "Nội dung R18"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "反転"
 msgstr "Lật"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデルから外す"
+msgstr "Bỏ khỏi mô hình hay dùng"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "いいねやフォローの傾向から選んだ作品"
@@ -31286,6 +31291,10 @@ msgstr "Không có quyền truy cập"
 msgid "購入者限定の作品を見る"
 msgstr "Xem tác phẩm dành cho người mua"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "FLUX・Qwen・Z-Image など"
+msgstr "FLUX, Qwen, Z-Image, v.v."
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "夏"
@@ -33507,6 +33516,10 @@ msgstr "Đồng cỏ khởi đầu"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "{0}の言葉を足さない"
 msgstr "Không thêm từ ngữ cho {0}"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデル"
+msgstr "Mô hình hay dùng"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品ずつです。"
@@ -50350,6 +50363,10 @@ msgstr "Giới hạn số lượng ghi chú được tạo"
 msgid "2枚消費"
 msgstr "Tiêu hao 2"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "生成サービス・アプリ"
+msgstr "Dịch vụ & ứng dụng tạo ảnh"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "料金プラン（Aipictors+）"
@@ -51997,6 +52014,10 @@ msgstr "Cài đặt hồ sơ"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼・出した依頼をここで管理します"
 msgstr "Quản lý các đơn đặt hàng bạn đã nhận và gửi tại đây"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "SDXL系（Illustrious・NoobAI・Pony など）"
+msgstr "Dòng SDXL (Illustrious, NoobAI, Pony, v.v.)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "{checkedTime} 時点・30秒ごとに更新"
@@ -53859,6 +53880,10 @@ msgstr "Rộng"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
 msgstr "Mã định danh dùng cho URL. Khi bạn nhấp ra ngoài ô nhập hoặc dùng phím Tab chuyển sang mục tiếp theo, một ID ngẫu nhiên sẽ tự động được thêm vào cuối để tránh trùng lặp."
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "その他（SD1.5 など）"
+msgstr "Khác (SD1.5, v.v.)"
 
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx

@@ -4650,6 +4650,7 @@ msgstr "ประเภทการประเมิน"
 #: app/components/market/market-sell-guide.tsx
 #: app/components/videos/video-search-card.tsx
 #: app/lib/market/market-api.ts
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 #: app/routes/($lang)._main.users.$user._index/components/user-tabs.tsx
 #: app/routes/($lang)._main.users.$user._index/route.tsx
 #: app/routes/($lang)._main.users.$user.videos/components/user-videos-list.tsx
@@ -11377,6 +11378,10 @@ msgstr "เนื้อหา R18"
 #: app/routes/($lang).generation_.studio/components/studio-person-panel.tsx
 msgid "反転"
 msgstr "พลิก"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデルから外す"
+msgstr "นำออกจากโมเดลที่ใช้บ่อย"
 
 #: app/routes/($lang)._main._index/components/home-for-you-shelf.tsx
 msgid "いいねやフォローの傾向から選んだ作品"
@@ -31287,6 +31292,10 @@ msgstr "ไม่มีสิทธิ์ใช้งาน"
 msgid "購入者限定の作品を見る"
 msgstr "ดูผลงานเฉพาะผู้ซื้อ"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "FLUX・Qwen・Z-Image など"
+msgstr "FLUX, Qwen, Z-Image ฯลฯ"
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "夏"
@@ -33508,6 +33517,10 @@ msgstr "ทุ่งหญ้าแห่งจุดเริ่มต้น"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 msgid "{0}の言葉を足さない"
 msgstr "ไม่เพิ่มคำสำหรับ {0}"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "よく使うモデル"
+msgstr "โมเดลที่ใช้บ่อย"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝できるのは、ひとりにつき全年齢と R18 で 1 作品ずつです。"
@@ -50351,6 +50364,10 @@ msgstr "ถึงขีดจำกัดการสร้างบันทึ
 msgid "2枚消費"
 msgstr "ใช้ 2 ใบ"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "生成サービス・アプリ"
+msgstr "บริการและแอปสร้างภาพ"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "料金プラン（Aipictors+）"
@@ -51998,6 +52015,10 @@ msgstr "การตั้งค่าโปรไฟล์"
 #: app/routes/($lang).requests.manage/route.tsx
 msgid "受けた依頼・出した依頼をここで管理します"
 msgstr "จัดการคอมมิชชันที่ได้รับและส่งที่นี่"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "SDXL系（Illustrious・NoobAI・Pony など）"
+msgstr "ตระกูล SDXL (Illustrious, NoobAI, Pony ฯลฯ)"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "{checkedTime} 時点・30秒ごとに更新"
@@ -53860,6 +53881,10 @@ msgstr "กว้าง"
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
 msgstr "เป็นตัวระบุที่ใช้ใน URL ของอีเวนต์ เมื่อคลิกนอกช่องรับข้อมูลหรือเลื่อนไปยังช่องถัดไปด้วยปุ่ม Tab จะมีการต่อท้ายด้วย ID สุ่มโดยอัตโนมัติเพื่อป้องกันการซ้ำกัน"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
+msgid "その他（SD1.5 など）"
+msgstr "อื่นๆ (SD1.5 ฯลฯ)"
 
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx
 #: app/routes/($lang).settings.points/components/support-ranking-section.tsx

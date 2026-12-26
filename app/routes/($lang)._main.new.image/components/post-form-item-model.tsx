@@ -2,7 +2,7 @@ import { useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
 import { Loader2Icon, PlusIcon, Search, XIcon } from "lucide-react"
-import { type SetStateAction, useEffect, useState } from "react"
+import { type SetStateAction, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
@@ -12,10 +12,24 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
+import { cn } from "~/lib/utils"
 import type { AiModel } from "~/routes/($lang)._main.new.image/types/model"
+import {
+  AI_MODEL_USAGE_KEYS,
+  type AiModelCategory,
+  type AiModelMedia,
+  groupAiModels,
+  isAiModelForMedia,
+  LAST_AI_MODEL_KEYS,
+  parseAiModelUsage,
+  recordAiModelUsage,
+  removeAiModelUsage,
+  toFrequentAiModels,
+} from "~/routes/($lang)._main.new.image/utils/ai-model-categories"
 import {
   canAddAiModel,
   filterAiModels,
@@ -27,10 +41,23 @@ type Props = {
   model: string | null
   models: AiModel[]
   setModel: (value: string | null) => void
+  /** 画像（小説を含む）と動画で、一覧・前回のモデル・よく使うモデルを分ける */
+  mediaType?: AiModelMedia
+  /** 前回選んだモデルを入れるか（作品の編集では、作品のモデルを上書きしないように入れない） */
+  restoreLastModel?: boolean
 }
 
-export function PostFormItemModel({ model, models, setModel }: Props) {
+export function PostFormItemModel({
+  model,
+  models,
+  setModel,
+  mediaType = "image",
+  restoreLastModel = true,
+}: Props) {
   const [searchTerm, setSearchTerm] = useState("")
+
+  // よく使うモデル（この端末で選んだ回数の記録。一覧が届いてから localStorage から読む）
+  const [usage, setUsage] = useState<ReturnType<typeof parseAiModelUsage>>([])
 
   // その場で足したモデル（次に画面を開いたときは API の一覧に入っている）
   const [addedModels, setAddedModels] = useState<AiModel[]>([])
@@ -93,7 +120,7 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
       setAddedModels((prev) =>
         prev.some((model) => model.id === added.id) ? prev : [...prev, added],
       )
-      setModel(added.id)
+      selectModel(added.id)
       setSearchTerm("")
       toast.success(t`「${added.name}」を選びました`)
     } catch (error) {
@@ -101,41 +128,91 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
     }
   }
 
-  // 初期レンダリング時にlocalStorageから値を取得
-  useEffect(() => {
-    // 一覧が届いてから戻す（もう選ばせないモデルかどうかを名前で見るため）
-    if (typeof window !== "undefined" && models.length > 0) {
-      const savedModel = localStorage.getItem("selectedModel")
-      // もう選ばせないモデル（CustomModel）は前回の選択でも戻さない
-      const saved = models.find((item) => item.id === savedModel)
-      if (saved && isRetiredAiModel(saved)) {
-        localStorage.removeItem("selectedModel")
-      } else if (savedModel) {
-        setModel(savedModel)
-      }
-    }
-  }, [models.length])
+  const findModel = (id: string | null) =>
+    allModels.find((item) => item.id === id) ?? null
 
-  // モデルが変更されたときにlocalStorageに保存
-  useEffect(() => {
-    if (typeof window !== "undefined" && model && model !== "1") {
-      localStorage.setItem("selectedModel", model)
+  /** 前回この種類の投稿で選んだモデル（一覧にない・もう選ばせない・種類が合わないものは除く） */
+  const loadLastModel = (media: AiModelMedia) => {
+    const savedId = localStorage.getItem(LAST_AI_MODEL_KEYS[media])
+    const saved = models.find((item) => item.id === savedId)
+    if (saved && isRetiredAiModel(saved)) {
+      localStorage.removeItem(LAST_AI_MODEL_KEYS[media])
+      return null
     }
+    // 以前は画像と動画で同じ記録だったので、動画で選んだモデルが画像の記録に残っていることがある
+    return saved && isAiModelForMedia(saved, media) ? saved : null
+  }
+
+  const restoredMediaRef = useRef<AiModelMedia | null>(null)
+
+  // 一覧が届いたら前回のモデルを入れる（一覧で、もう選ばせないモデルか・種類が合うかを見るため）。
+  // 画像と動画を切り替えたときは、選んでいるモデルが種類に合わなければその種類の前回のモデルに替える
+  useEffect(() => {
+    if (typeof window === "undefined" || models.length === 0) return
+    const isFirst = restoredMediaRef.current === null
+    if (restoredMediaRef.current === mediaType) return
+    restoredMediaRef.current = mediaType
+    setUsage(
+      parseAiModelUsage(localStorage.getItem(AI_MODEL_USAGE_KEYS[mediaType])),
+    )
+    if (!restoreLastModel) return
+    const current = findModel(model)
+    if (!isFirst && current && isAiModelForMedia(current, mediaType)) return
+    const last = loadLastModel(mediaType)
+    if (last) setModel(last.id)
+  }, [models.length, mediaType])
+
+  // モデルが変わったら、この種類の投稿の前回のモデルとして残す
+  useEffect(() => {
+    if (typeof window === "undefined" || !model || model === "1") return
+    const current = findModel(model)
+    if (current && !isAiModelForMedia(current, mediaType)) return
+    localStorage.setItem(LAST_AI_MODEL_KEYS[mediaType], model)
   }, [model])
+
+  const saveUsage = (next: ReturnType<typeof parseAiModelUsage>) => {
+    setUsage(next)
+    localStorage.setItem(AI_MODEL_USAGE_KEYS[mediaType], JSON.stringify(next))
+  }
+
+  // 自分で選んだときだけ、よく使うモデルに数える
+  const selectModel = (id: string) => {
+    setModel(id)
+    if (typeof window !== "undefined") {
+      saveUsage(recordAiModelUsage(usage, id))
+    }
+  }
+
+  const removeFrequentModel = (id: string) => {
+    saveUsage(removeAiModelUsage(usage, id))
+  }
 
   // モデル選択をクリアする関数
   const clearModel = () => {
     setModel(null)
     if (typeof window !== "undefined") {
-      localStorage.removeItem("selectedModel")
+      localStorage.removeItem(LAST_AI_MODEL_KEYS[mediaType])
     }
   }
 
-  // モデル名でソートし、検索語でフィルタリング
-  const filteredModels = filterAiModels(
-    selectableAiModels(allModels, model),
-    searchTerm,
+  const selectable = selectableAiModels(allModels, model)
+
+  // モデル名でソートし、検索語でフィルタリングして、まとまりごとに分ける
+  const modelGroups = groupAiModels(
+    filterAiModels(selectable, searchTerm),
+    mediaType,
+    { selectedId: model, isSearching: searchTerm.trim() !== "" },
   )
+
+  const frequentModels = toFrequentAiModels(usage, selectable, mediaType)
+
+  const categoryLabels: Record<AiModelCategory, string> = {
+    video: t`動画`,
+    service: t`生成サービス・アプリ`,
+    sdxl: t`SDXL系（Illustrious・NoobAI・Pony など）`,
+    modern: t`FLUX・Qwen・Z-Image など`,
+    other: t`その他（SD1.5 など）`,
+  }
 
   return (
     <Card>
@@ -171,21 +248,62 @@ export function PostFormItemModel({ model, models, setModel }: Props) {
               size={20}
             />
           </div>
-          <Select value={model ?? ""} onValueChange={setModel}>
+          <Select value={model ?? ""} onValueChange={selectModel}>
             <SelectTrigger className="w-full">
               <SelectValue placeholder={t`AIモデルを選択`} />
             </SelectTrigger>
             <SelectContent>
-              <SelectGroup>
-                {filteredModels.map((model) => (
-                  <SelectItem key={model.id} value={model.id}>
-                    {model.name}
-                  </SelectItem>
-                ))}
-              </SelectGroup>
+              {modelGroups.map((group) => (
+                <SelectGroup key={group.category}>
+                  <SelectLabel className="text-muted-foreground text-xs">
+                    {categoryLabels[group.category]}
+                  </SelectLabel>
+                  {group.models.map((model) => (
+                    <SelectItem key={model.id} value={model.id}>
+                      {model.name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              ))}
             </SelectContent>
           </Select>
         </div>
+        {frequentModels.length > 0 && (
+          <div className="space-y-1">
+            <p className="text-muted-foreground text-xs">{t`よく使うモデル`}</p>
+            <div className="flex flex-wrap gap-2">
+              {frequentModels.map((item) => (
+                <div
+                  key={item.id}
+                  className={cn(
+                    "flex items-center rounded-full border text-xs",
+                    item.id === model
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "bg-background hover:bg-muted",
+                  )}
+                >
+                  <button
+                    type="button"
+                    className="max-w-48 truncate py-1 pr-1 pl-3"
+                    onClick={() => selectModel(item.id)}
+                    aria-pressed={item.id === model}
+                  >
+                    {item.name}
+                  </button>
+                  <button
+                    type="button"
+                    className="rounded-full py-1 pr-2 pl-1 opacity-60 hover:opacity-100"
+                    onClick={() => removeFrequentModel(item.id)}
+                    title={t`よく使うモデルから外す`}
+                    aria-label={t`よく使うモデルから外す`}
+                  >
+                    <XIcon className="h-3 w-3" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
         {isAddable && (
           <div className="space-y-1">
             <Button

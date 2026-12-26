@@ -496,6 +496,8 @@ export function PostImageFormInput(props: Props) {
           <PostFormItemModel
             model={props.state.aiModelId}
             models={aiModelOptions()}
+            mediaType={mediaType}
+            restoreLastModel={!props.isEditMode}
             setModel={(model) => {
               props.dispatch({ type: "SET_AI_MODEL_ID", payload: model })
             }}

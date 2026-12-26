@@ -68,6 +68,8 @@ type Props = {
   mdUrl?: string
   /** 本文のすぐ後に出すもの（カバー画像の選択など） */
   afterBody?: ReactNode
+  /** 作品の編集（前回選んだモデルで作品のモデルを上書きしない） */
+  isEditMode?: boolean
 }
 
 // 日本時間の日付を計算する関数
@@ -493,6 +495,7 @@ export function PostTextFormInput(props: Props) {
           <PostFormItemModel
             model={props.state.aiModelId}
             models={aiModelOptions()}
+            restoreLastModel={!props.isEditMode}
             setModel={(model) => {
               props.dispatch({ type: "SET_AI_MODEL_ID", payload: model })
             }}

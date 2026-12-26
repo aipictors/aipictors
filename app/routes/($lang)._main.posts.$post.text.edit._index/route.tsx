@@ -669,6 +669,7 @@ export default function EditText() {
         )}
         <PostTextFormInput
           afterBody={<EditTextFormUploader state={state} dispatch={dispatch} />}
+          isEditMode
           imageInformation={state.pngInfo}
           state={inputState}
           dispatch={dispatchInput}

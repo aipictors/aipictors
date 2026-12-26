@@ -300,6 +300,8 @@ export function PostAnimationFormInput(props: Props) {
           <PostFormItemModel
             model={props.state.aiModelId}
             models={aiModelOptions()}
+            mediaType="video"
+            restoreLastModel={false}
             setModel={(model) => {
               props.dispatch({ type: "SET_AI_MODEL_ID", payload: model })
             }}
