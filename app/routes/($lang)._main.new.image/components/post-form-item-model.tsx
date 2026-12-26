@@ -1,24 +1,30 @@
 import { useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
-import { Loader2Icon, PlusIcon, Search, XIcon } from "lucide-react"
-import { type SetStateAction, useEffect, useRef, useState } from "react"
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  Loader2Icon,
+  PlusIcon,
+  Search,
+  XIcon,
+} from "lucide-react"
+import { type SetStateAction, useEffect, useId, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import { Card, CardContent } from "~/components/ui/card"
 import { Input } from "~/components/ui/input"
 import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "~/components/ui/select"
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "~/components/ui/popover"
 import { cn } from "~/lib/utils"
 import type { AiModel } from "~/routes/($lang)._main.new.image/types/model"
 import {
+  AI_MODEL_CATEGORY_ORDER,
+  AI_MODEL_COLLAPSED_KEYS,
   AI_MODEL_USAGE_KEYS,
   type AiModelCategory,
   type AiModelMedia,
@@ -26,8 +32,10 @@ import {
   isAiModelForMedia,
   LAST_AI_MODEL_KEYS,
   parseAiModelUsage,
+  parseCollapsedAiModelCategories,
   recordAiModelUsage,
   removeAiModelUsage,
+  toAiModelCategory,
   toFrequentAiModels,
 } from "~/routes/($lang)._main.new.image/utils/ai-model-categories"
 import {
@@ -55,6 +63,13 @@ export function PostFormItemModel({
   restoreLastModel = true,
 }: Props) {
   const [searchTerm, setSearchTerm] = useState("")
+
+  const [isListOpen, setIsListOpen] = useState(false)
+
+  const listId = useId()
+
+  // 一覧で畳んでいるまとまり（null は未設定。開いたとき、選んでいるモデルのまとまりだけを広げる）
+  const [collapsed, setCollapsed] = useState<AiModelCategory[] | null>(null)
 
   // よく使うモデル（この端末で選んだ回数の記録。一覧が届いてから localStorage から読む）
   const [usage, setUsage] = useState<ReturnType<typeof parseAiModelUsage>>([])
@@ -155,6 +170,11 @@ export function PostFormItemModel({
     setUsage(
       parseAiModelUsage(localStorage.getItem(AI_MODEL_USAGE_KEYS[mediaType])),
     )
+    setCollapsed(
+      parseCollapsedAiModelCategories(
+        localStorage.getItem(AI_MODEL_COLLAPSED_KEYS[mediaType]),
+      ),
+    )
     if (!restoreLastModel) return
     const current = findModel(model)
     if (!isFirst && current && isAiModelForMedia(current, mediaType)) return
@@ -180,6 +200,32 @@ export function PostFormItemModel({
     setModel(id)
     if (typeof window !== "undefined") {
       saveUsage(recordAiModelUsage(usage, id))
+    }
+  }
+
+  const selectedCategory = (() => {
+    const selected = findModel(model)
+    return selected ? toAiModelCategory(selected.name) : null
+  })()
+
+  const collapsedCategories =
+    collapsed ??
+    AI_MODEL_CATEGORY_ORDER.filter((category) => category !== selectedCategory)
+
+  // 検索しているときは、畳んだまとまりも広げて見せる
+  const isCollapsed = (category: AiModelCategory) =>
+    searchTerm.trim() === "" && collapsedCategories.includes(category)
+
+  const toggleCategory = (category: AiModelCategory) => {
+    const next = collapsedCategories.includes(category)
+      ? collapsedCategories.filter((item) => item !== category)
+      : [...collapsedCategories, category]
+    setCollapsed(next)
+    if (typeof window !== "undefined") {
+      localStorage.setItem(
+        AI_MODEL_COLLAPSED_KEYS[mediaType],
+        JSON.stringify(next),
+      )
     }
   }
 
@@ -248,25 +294,78 @@ export function PostFormItemModel({
               size={20}
             />
           </div>
-          <Select value={model ?? ""} onValueChange={selectModel}>
-            <SelectTrigger className="w-full">
-              <SelectValue placeholder={t`AIモデルを選択`} />
-            </SelectTrigger>
-            <SelectContent>
-              {modelGroups.map((group) => (
-                <SelectGroup key={group.category}>
-                  <SelectLabel className="text-muted-foreground text-xs">
-                    {categoryLabels[group.category]}
-                  </SelectLabel>
-                  {group.models.map((model) => (
-                    <SelectItem key={model.id} value={model.id}>
-                      {model.name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              ))}
-            </SelectContent>
-          </Select>
+          <Popover open={isListOpen} onOpenChange={setIsListOpen}>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                role="combobox"
+                aria-expanded={isListOpen}
+                aria-controls={listId}
+                className="w-full justify-between font-normal"
+              >
+                <span
+                  className={cn(
+                    "truncate",
+                    !findModel(model) && "text-muted-foreground",
+                  )}
+                >
+                  {findModel(model)?.name ?? t`AIモデルを選択`}
+                </span>
+                <ChevronDownIcon className="h-4 w-4 shrink-0 opacity-50" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent
+              id={listId}
+              align="start"
+              className="max-h-80 w-[var(--radix-popover-trigger-width)] min-w-56 overflow-y-auto p-1"
+            >
+              {modelGroups.map((group) => {
+                const isGroupCollapsed = isCollapsed(group.category)
+                return (
+                  <div key={group.category}>
+                    <button
+                      type="button"
+                      className="flex w-full items-center gap-1 rounded-sm px-2 py-1.5 text-left font-bold text-muted-foreground text-xs hover:bg-muted"
+                      onClick={() => toggleCategory(group.category)}
+                      aria-expanded={!isGroupCollapsed}
+                    >
+                      {isGroupCollapsed ? (
+                        <ChevronRightIcon className="h-3 w-3 shrink-0" />
+                      ) : (
+                        <ChevronDownIcon className="h-3 w-3 shrink-0" />
+                      )}
+                      <span className="flex-1">
+                        {categoryLabels[group.category]}
+                      </span>
+                      <span className="font-normal">{group.models.length}</span>
+                    </button>
+                    {!isGroupCollapsed &&
+                      group.models.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className={cn(
+                            "flex w-full items-center rounded-sm py-1.5 pr-2 pl-6 text-left text-sm hover:bg-muted",
+                            item.id === model && "font-bold",
+                          )}
+                          onClick={() => {
+                            selectModel(item.id)
+                            setIsListOpen(false)
+                          }}
+                          aria-pressed={item.id === model}
+                        >
+                          <span className="flex-1 break-all">{item.name}</span>
+                          {item.id === model && (
+                            <CheckIcon className="ml-2 h-4 w-4 shrink-0" />
+                          )}
+                        </button>
+                      ))}
+                  </div>
+                )
+              })}
+            </PopoverContent>
+          </Popover>
         </div>
         {frequentModels.length > 0 && (
           <div className="space-y-1">

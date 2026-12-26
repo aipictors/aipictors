@@ -3,6 +3,7 @@ import {
   groupAiModels,
   isAiModelForMedia,
   parseAiModelUsage,
+  parseCollapsedAiModelCategories,
   recordAiModelUsage,
   removeAiModelUsage,
   toAiModelCategory,
@@ -126,5 +127,14 @@ test("壊れた記録は空として読む", () => {
   expect(parseAiModelUsage('[{"id":1}]')).toEqual([])
   expect(parseAiModelUsage('[{"id":"1","count":2,"lastUsedAt":3}]')).toEqual([
     { id: "1", count: 2, lastUsedAt: 3 },
+  ])
+})
+
+test("畳んでいるまとまりの記録は、知らない名前を除いて読み、無い・壊れているときは未設定", () => {
+  expect(parseCollapsedAiModelCategories(null)).toBeNull()
+  expect(parseCollapsedAiModelCategories("{")).toBeNull()
+  expect(parseCollapsedAiModelCategories('["video","x","sdxl"]')).toEqual([
+    "video",
+    "sdxl",
   ])
 })

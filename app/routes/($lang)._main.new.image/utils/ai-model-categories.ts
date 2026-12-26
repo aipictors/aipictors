@@ -102,6 +102,28 @@ export const AI_MODEL_USAGE_KEYS: Record<AiModelMedia, string> = {
   video: "aiModelUsageVideo",
 }
 
+/** 一覧で畳んでいるまとまり（投稿の種類ごと） */
+export const AI_MODEL_COLLAPSED_KEYS: Record<AiModelMedia, string> = {
+  image: "aiModelCollapsed",
+  video: "aiModelCollapsedVideo",
+}
+
+/** 畳んでいるまとまりの記録を読む（無い・壊れているときは null = まだ決めていない） */
+export const parseCollapsedAiModelCategories = (
+  raw: string | null,
+): AiModelCategory[] | null => {
+  if (raw === null) return null
+  try {
+    const value: unknown = JSON.parse(raw)
+    if (!Array.isArray(value)) return null
+    return value.filter((item): item is AiModelCategory =>
+      (AI_MODEL_CATEGORY_ORDER as unknown[]).includes(item),
+    )
+  } catch {
+    return null
+  }
+}
+
 /** 前回選んだモデル（画像は以前からの名前のまま） */
 export const LAST_AI_MODEL_KEYS: Record<AiModelMedia, string> = {
   image: "selectedModel",

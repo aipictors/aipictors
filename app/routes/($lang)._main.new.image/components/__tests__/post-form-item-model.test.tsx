@@ -100,3 +100,29 @@ test("よく使うモデルから外せる", () => {
   expect(screen.queryByRole("button", { name: "FLUX.2" })).toBeNull()
   expect(localStorage.getItem("aiModelUsage")).toBe("[]")
 })
+
+test("一覧はまとまりごとに畳め、選んでいるモデルのまとまりだけが最初に開いている", () => {
+  localStorage.setItem("selectedModel", "130")
+  render(<Harness initialModel="1" mediaType="image" />)
+  fireEvent.click(screen.getByRole("combobox"))
+  // 選んでいる WAI の SDXL系は開き、FLUX の入るまとまりは畳んである。画像の投稿なので動画は無い
+  expect(screen.getByRole("button", { name: /WAI-illustrious/ })).toBeTruthy()
+  expect(screen.queryByRole("button", { name: /^FLUX\.2/ })).toBeNull()
+  expect(screen.queryByRole("button", { name: /^動画/ })).toBeNull()
+  fireEvent.click(screen.getByRole("button", { name: /FLUX・Qwen・Z-Image/ }))
+  fireEvent.click(screen.getByRole("button", { name: /^FLUX\.2/ }))
+  expect(screen.getByTestId("model").textContent).toBe("122")
+  // 開け閉めは覚えておく
+  expect(
+    JSON.parse(localStorage.getItem("aiModelCollapsed") ?? "[]"),
+  ).not.toContain("modern")
+})
+
+test("検索しているときは畳んだまとまりも広げる", () => {
+  render(<Harness initialModel="1" mediaType="image" />)
+  fireEvent.change(screen.getByPlaceholderText("フィルター"), {
+    target: { value: "flux" },
+  })
+  fireEvent.click(screen.getByRole("combobox"))
+  expect(screen.getByRole("button", { name: /^FLUX\.2/ })).toBeTruthy()
+})
