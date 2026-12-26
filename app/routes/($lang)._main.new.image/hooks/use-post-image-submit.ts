@@ -528,6 +528,19 @@ export function usePostImageSubmit(props: Props) {
       uploadedWorkId: string,
       uploadedWorkUuid: string | null,
     ) => {
+      // 生成履歴に「投稿済み」の印を付ける（選んだ画像すべて。失敗しても投稿には関係ない）
+      const generationNanoidsOfWork = state.items.flatMap((item) =>
+        item.generationNanoid ? [item.generationNanoid] : [],
+      )
+      if (generationNanoidsOfWork.length > 0) {
+        void linkWorkToGenerations({
+          variables: {
+            workId: uploadedWorkId,
+            generationNanoids: generationNanoidsOfWork,
+          },
+        }).catch(() => {})
+      }
+
       setStage({
         kind: "done",
         mosaicImageCount: null,

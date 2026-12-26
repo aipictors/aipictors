@@ -11,6 +11,11 @@ const createWork = mock(
     data: { createWork: { id: "new", uuid: "new-uuid" } },
   }),
 )
+const linkWorkToGenerations = mock(
+  async (_args: {
+    variables: { workId: string; generationNanoids: string[] }
+  }): Promise<unknown> => ({ data: { linkWorkToGenerations: 1 } }),
+)
 const checkWorkByImageHash = mock(
   async (): Promise<{ data?: unknown; error?: Error }> => ({
     data: { workByImageHash: null },
@@ -18,12 +23,17 @@ const checkWorkByImageHash = mock(
 )
 const lazyQueryOptions: unknown[] = []
 
+const { LinkWorkToGenerationsMutation } = await import(
+  "~/routes/($lang)._main.new.image/utils/new-image-queries"
+)
 const sonner = await import("sonner")
 mock.module("sonner", () => ({ ...sonner, toast: toastMock }))
 const apolloClient = await import("@apollo/client/index")
 mock.module("@apollo/client/index", () => ({
   ...apolloClient,
-  useMutation: () => [createWork],
+  useMutation: (query: unknown) => [
+    query === LinkWorkToGenerationsMutation ? linkWorkToGenerations : createWork,
+  ],
   useLazyQuery: (_query: unknown, options: unknown) => {
     lazyQueryOptions.push(options)
     return [checkWorkByImageHash]
@@ -152,6 +162,7 @@ beforeEach(() => {
   failUploadAt = null
   toastMock.mockClear()
   createWork.mockClear()
+  linkWorkToGenerations.mockClear()
   createWork.mockImplementation(async () => ({
     data: { createWork: { id: "new", uuid: "new-uuid" } },
   }))
@@ -200,6 +211,66 @@ test("成功すると画像の URL を付けて作品を 1 回だけ作る", asy
   expect(createWork.mock.calls[0][0].variables.input.imageUrls).toEqual([
     "https://images.test/4",
   ])
+  expect(doneActions()).toHaveLength(1)
+})
+
+test("生成履歴から選んだ画像は、投稿した作品に全部つなぐ（投稿済みの印を全部に付ける）", async () => {
+  await post({
+    items: [
+      { content: "data:image/png;base64,AAAA", generationNanoid: "n1" },
+      { content: "data:image/png;base64,BBBB", generationNanoid: "n2" },
+      { content: "data:image/png;base64,CCCC" },
+      { content: "data:image/png;base64,DDDD", generationNanoid: "n3" },
+    ],
+  })
+
+  expect(linkWorkToGenerations).toHaveBeenCalledTimes(1)
+  expect(linkWorkToGenerations.mock.calls[0][0].variables).toEqual({
+    workId: "new",
+    generationNanoids: ["n1", "n2", "n3"],
+  })
+})
+
+test("リトライで見つけた自分の作品にも、生成履歴の画像をつなぐ", async () => {
+  createWork.mockImplementationOnce(async () => {
+    throw new Error("response lost")
+  })
+  checkWorkByImageHash.mockImplementation(async () => ({
+    data: {
+      workByImageHash: {
+        id: "made",
+        uuid: "made-uuid",
+        createdAt: Math.floor(Date.now() / 1000),
+        user: { id: "1" },
+      },
+    },
+  }))
+
+  await post({
+    items: [{ content: "data:image/png;base64,AAAA", generationNanoid: "n1" }],
+  })
+
+  expect(linkWorkToGenerations.mock.calls[0][0].variables).toEqual({
+    workId: "made",
+    generationNanoids: ["n1"],
+  })
+})
+
+test("生成履歴の画像がなければつなぐ処理を呼ばない", async () => {
+  await post()
+
+  expect(linkWorkToGenerations).not.toHaveBeenCalled()
+})
+
+test("つなぐ処理が失敗しても投稿は完了する", async () => {
+  linkWorkToGenerations.mockImplementationOnce(async () => {
+    throw new Error("link failed")
+  })
+
+  await post({
+    items: [{ content: "data:image/png;base64,AAAA", generationNanoid: "n1" }],
+  })
+
   expect(doneActions()).toHaveLength(1)
 })
 
