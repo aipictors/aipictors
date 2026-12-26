@@ -97,7 +97,12 @@ export function StickerDialog(props: Props) {
         ? "CREATOR"
         : "DATE_CREATED"
 
-  const { data: stickers = null, refetch } = useQuery(viewerUserStickersQuery, {
+  const {
+    data: stickers = null,
+    refetch,
+    error: stickersError,
+    loading: isStickersLoading,
+  } = useQuery(viewerUserStickersQuery, {
     skip: !props.isOpen || appContext.isNotLoggedIn || viewMode === "BULK",
     variables: {
       limit: maxStickersPage,
@@ -108,14 +113,18 @@ export function StickerDialog(props: Props) {
     // 一度開いたら前回の一覧をすぐ出し、裏で新しくする
     fetchPolicy: "cache-and-network",
     nextFetchPolicy: "cache-first",
+    notifyOnNetworkStatusChange: true,
+    errorPolicy: "all",
   })
 
-  const { data: stickersCount = null } = useQuery(
-    viewerUserStickersCountQuery,
-    {
-      skip: !props.isOpen || appContext.isNotLoggedIn,
-    },
-  )
+  const {
+    data: stickersCount = null,
+    refetch: refetchCount,
+    loading: isCountLoading,
+  } = useQuery(viewerUserStickersCountQuery, {
+    skip: !props.isOpen || appContext.isNotLoggedIn,
+    errorPolicy: "all",
+  })
 
   const maxCount = stickersCount?.viewer?.userStickersCount ?? 0
 
@@ -123,6 +132,42 @@ export function StickerDialog(props: Props) {
 
   // フォーカスタイムアウト検知
   const isTimeout = useFocusTimeout()
+
+  // ログインの確認が終わる前に読んだ結果（空・ページ数なし）が残らないよう、開いたときと
+  // ログインが分かったときに読み直す。Discord #不具合 サントリナさん 1586407846881525883
+  useEffect(() => {
+    if (props.isOpen && appContext.isLoggedIn && !appContext.isLoading) {
+      if (viewMode !== "BULK") void refetch()
+      void refetchCount()
+    }
+  }, [
+    props.isOpen,
+    appContext.isLoggedIn,
+    appContext.isLoading,
+    viewMode,
+    refetch,
+    refetchCount,
+  ])
+
+  // 一覧は出ているのにページ数が読めていないとき（ページ切り替えが出ない）は 2 回まで読み直す
+  const countRetryRef = useRef(0)
+  const hasStickers = (stickers?.viewer?.userStickers?.length ?? 0) > 0
+  const hasCount = stickersCount?.viewer?.userStickersCount !== undefined
+  useEffect(() => {
+    if (!props.isOpen) {
+      countRetryRef.current = 0
+      return
+    }
+    if (
+      hasStickers &&
+      !hasCount &&
+      !isCountLoading &&
+      countRetryRef.current < 2
+    ) {
+      countRetryRef.current += 1
+      void refetchCount()
+    }
+  }, [props.isOpen, hasStickers, hasCount, isCountLoading, refetchCount])
 
   // フォーカスタイムアウト時の自動リフレッシュ
   useEffect(() => {
@@ -314,6 +359,28 @@ export function StickerDialog(props: Props) {
             pinnedCount={pinnedStickers.length}
           />
         </div>
+        {/* 通信が一時的に切れて一覧を読めなかったとき、空のままにせず読み直せるようにする */}
+        {viewMode !== "BULK" &&
+          !isStickersLoading &&
+          !appContext.isLoading &&
+          appContext.isLoggedIn &&
+          (stickers !== null || stickersError !== undefined) &&
+          !hasStickers && (
+            <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-muted-foreground text-sm">
+              <span>{t`スタンプを読み込めませんでした`}</span>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={() => {
+                  void refetch()
+                  void refetchCount()
+                }}
+              >
+                {t`再読み込み`}
+              </Button>
+            </div>
+          )}
         <ScrollArea
           ref={scrollAreaRef}
           className="-mr-2 min-h-0 flex-1 [&_[data-radix-scroll-area-viewport]>div]:!block"
@@ -333,6 +400,7 @@ export function StickerDialog(props: Props) {
             ) : (
               <>
                 {stickers === null &&
+                  stickersError === undefined &&
                   Array.from({ length: 24 }).map((_, index) => (
                     <div
                       // biome-ignore lint/suspicious/noArrayIndexKey: 読み込み中の枠は順番が変わらない
