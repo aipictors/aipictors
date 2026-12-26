@@ -37978,7 +37978,7 @@ msgstr "公告内容"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
 msgid "画像が残っていない{missingCount}枚を除いて、ダウンロードを開始しました"
-msgstr "已开始下载，剩余 {missingCount} 张图片未找到"
+msgstr "已开始下载，不含 {missingCount} 张已不存在的图片"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx

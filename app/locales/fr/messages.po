@@ -37979,7 +37979,7 @@ msgstr "Texte de l'annonce"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-image-download-button.tsx
 msgid "画像が残っていない{missingCount}枚を除いて、ダウンロードを開始しました"
-msgstr ""
+msgstr "Le téléchargement a commencé, hors {missingCount} image(s) qui ne sont plus disponibles"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
