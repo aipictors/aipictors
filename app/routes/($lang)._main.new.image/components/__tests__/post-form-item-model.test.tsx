@@ -1,8 +1,18 @@
-import { afterEach, beforeEach, expect, test } from "bun:test"
-import { MockedProvider } from "@apollo/client/testing/index"
+import { afterAll, afterEach, beforeEach, expect, mock, test } from "bun:test"
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { useState } from "react"
-import { PostFormItemModel } from "../post-form-item-model"
+
+// ほかのテストファイルが useMutation を差し替えたまま残すことがあるので、ここで決めて終わりに戻す
+const apolloClient = { ...(await import("@apollo/client/index")) }
+mock.module("@apollo/client/index", () => ({
+  ...apolloClient,
+  useMutation: () => [async () => ({}), { loading: false }],
+}))
+const { PostFormItemModel } = await import("../post-form-item-model")
+
+afterAll(() => {
+  mock.module("@apollo/client/index", () => apolloClient)
+})
 
 const models = [
   { id: "1", name: "NovelAI" },
@@ -27,18 +37,16 @@ const Harness = (props: {
 }) => {
   const [model, setModel] = useState(props.initialModel)
   return (
-    <MockedProvider mocks={[]}>
-      <div>
-        <span data-testid="model">{model ?? ""}</span>
-        <PostFormItemModel
-          model={model}
-          models={models}
-          setModel={setModel}
-          mediaType={props.mediaType}
-          restoreLastModel={props.restoreLastModel}
-        />
-      </div>
-    </MockedProvider>
+    <div>
+      <span data-testid="model">{model ?? ""}</span>
+      <PostFormItemModel
+        model={model}
+        models={models}
+        setModel={setModel}
+        mediaType={props.mediaType}
+        restoreLastModel={props.restoreLastModel}
+      />
+    </div>
   )
 }
 
