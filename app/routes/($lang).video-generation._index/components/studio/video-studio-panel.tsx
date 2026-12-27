@@ -1107,6 +1107,7 @@ export function VideoStudioPanel(props: Props) {
             }
             disabled={locked || toDraw === 0 || !keyframes.model}
             onClick={drawAll}
+            highlight={!locked && toDraw > 0 && Boolean(keyframes.model)}
             testId="studio-draw-all"
           />
           <StudioStepButton
