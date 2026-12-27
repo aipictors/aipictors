@@ -6506,7 +6506,7 @@ msgstr "Du kan också generera dem lokalt och delta i projektet."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの絵ができました"
-msgstr ""
+msgstr "Bilder för alla scener har skapats"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "年齢確認が必要です"
@@ -8038,7 +8038,7 @@ msgstr "3D-djup"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "1本につなげる"
-msgstr ""
+msgstr "Slå ihop till en video"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -9001,7 +9001,7 @@ msgstr "Dagliga gratismynt"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部まとめて作っています。完成まで自動で進みます（このページを開いたままにしてください）"
-msgstr ""
+msgstr "Skapar allt. Processen fortsätter automatiskt fram till färdigställande (vänligen lämna sidan öppen)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "フェード"
@@ -9750,7 +9750,7 @@ msgstr "Gilla-markeringar (högst en gång var 10:e minut)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動を止める"
-msgstr ""
+msgstr "Stoppa automatisk process"
 
 #: app/config.ts
 msgctxt "meta"
@@ -10130,7 +10130,7 @@ msgstr "Fotolista"
 #. placeholder {0}: project.scenes.length
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（{doneCount}/{0}）"
-msgstr ""
+msgstr "Skapar ({doneCount}/{0})"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Standard"
@@ -11905,7 +11905,7 @@ msgstr "Innehåller kommersiella annonser eller uppmaningar"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "先に①で絵を作ります"
-msgstr ""
+msgstr "Skapa bilder med ① först"
 
 #: app/config.ts
 msgctxt "meta"
@@ -15524,7 +15524,7 @@ msgstr "Köordning vid hög belastning"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部できました。完成した動画を確かめてください"
-msgstr ""
+msgstr "Allt är klart. Vänligen kontrollera den färdiga videon"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "いいねで応援する"
@@ -21274,7 +21274,7 @@ msgstr "Daglig topplista ({0}/{1})"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本だけ作って、1ステップずつ確かめる"
-msgstr ""
+msgstr "Skapa endast manus och kontrollera steg för steg"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22075,7 +22075,7 @@ msgstr "Exempel på promptar från populära verk"
 #. placeholder {0}: new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作成日 {0}"
-msgstr ""
+msgstr "Skapad {0}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "7日間無料"
@@ -25599,7 +25599,7 @@ msgstr "{name} låste upp prestationen ”{highlightName}”! Samla märken geno
 #. placeholder {0}: project.cost.pending
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} プレミアムコイン"
-msgstr ""
+msgstr "{0} premiummynt"
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -29828,7 +29828,7 @@ msgstr "Delad prompt"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成しました"
-msgstr ""
+msgstr "Färdigställd"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "仰向けの側"
@@ -30061,7 +30061,7 @@ msgstr "Ta om"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの動画ができました"
-msgstr ""
+msgstr "Videor för alla scener har skapats"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
@@ -31453,7 +31453,7 @@ msgstr "Titel A-Ö"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "今月の無料"
-msgstr ""
+msgstr "Månadens fria användning"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "タグをコピー"
@@ -33684,7 +33684,7 @@ msgstr "Gyllene lagerkrans"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "Beräknad tid tills klar: ca {renderEtaMin} min (längre då det inkluderar sammanslagning av scener)"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "画像をアップロード中…"
@@ -35830,7 +35830,7 @@ msgstr "Lägg även till vinkelord i prompten"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "（目安 {premiumNeed} プレミアムコイン）"
-msgstr ""
+msgstr "(Ca {premiumNeed} premiummynt)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "テイストが異なる"
@@ -39118,7 +39118,7 @@ msgstr "Kunde inte läsa in en av bilderna. Prova med en annan fil."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "残りを全部まとめて作る"
-msgstr ""
+msgstr "Skapa allt återstående"
 
 #: app/components/verification-dialog.tsx
 msgid "認証案内"
@@ -43179,7 +43179,7 @@ msgstr "Ingen har gett förslag än. Nu har du chansen!"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動で続けられなかったところがあります。下のボタンから続きを進めてください"
-msgstr ""
+msgstr "Vissa delar kunde inte slutföras automatiskt. Vänligen fortsätt via knapparna nedan"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -44396,7 +44396,7 @@ msgstr "Verket förblir offentligt. Inga ändringar behövs"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚"
-msgstr ""
+msgstr "{toDraw} stycken"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/legal-page-nav.tsx
@@ -45027,7 +45027,7 @@ msgstr "Det gick inte att sluta följa. Försök igen"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分"
-msgstr ""
+msgstr "Beräknad tid tills klar: ca {renderEtaMin} min"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "を閉じる"
@@ -45195,7 +45195,7 @@ msgstr "Äldre syster"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "絵を確かめて、気に入らないシーンは描き直してから②で動画にできます"
-msgstr ""
+msgstr "Kontrollera bilderna och rita om scener du inte gillar innan du genererar videon i ②"
 
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
@@ -47328,7 +47328,7 @@ msgstr "Gemini-bilder med gratismynt, per vecka"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（あと {drawingCount} 枚）"
-msgstr ""
+msgstr "Skapar ({drawingCount} bilder kvar)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
@@ -49324,7 +49324,7 @@ msgstr "Delta med ett verk till"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "全部まとめて作る（脚本→絵→動画→完成）"
-msgstr ""
+msgstr "Skapa allt på en gång (manus → bild → video → klar)"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
@@ -49653,7 +49653,7 @@ msgstr "Markdown stöds (# Rubrik, **Fetstil**, - Lista, [Länk](https://...))"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "②の動画ができたら押せます"
-msgstr ""
+msgstr "Tillgänglig när videon i ② är klar"
 
 #: app/components/videos/video-search-page.tsx
 msgid "動画をキーワードで探す"
@@ -53137,7 +53137,7 @@ msgstr "Gör angiven färg transparent"
 #. placeholder {0}: imageCoins * toDraw
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚・{0} コイン"
-msgstr ""
+msgstr "{toDraw} stycken · {0} mynt"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #~ msgctxt "Zoom"

@@ -6506,7 +6506,7 @@ msgstr "로컬 환경에서 생성해서 게시 기획에 참여하실 수도 �
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの絵ができました"
-msgstr ""
+msgstr "모든 장면의 이미지가 생성되었습니다"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "年齢確認が必要です"
@@ -8037,7 +8037,7 @@ msgstr "3D 깊이"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "1本につなげる"
-msgstr ""
+msgstr "하나로 합치기"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -9000,7 +9000,7 @@ msgstr "매일 무료 코인"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部まとめて作っています。完成まで自動で進みます（このページを開いたままにしてください）"
-msgstr ""
+msgstr "전부 한꺼번에 생성 중입니다. 완료될 때까지 자동으로 진행됩니다 (이 페이지를 열어 두세요)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "フェード"
@@ -9749,7 +9749,7 @@ msgstr "좋아요(연달아 올 때는 10분에 1회까지)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動を止める"
-msgstr ""
+msgstr "자동 생성 중지"
 
 #: app/config.ts
 msgctxt "meta"
@@ -10129,7 +10129,7 @@ msgstr "포토 목록"
 #. placeholder {0}: project.scenes.length
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（{doneCount}/{0}）"
-msgstr ""
+msgstr "생성 중 ({doneCount}/{0})"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Standard"
@@ -11904,7 +11904,7 @@ msgstr "상업적 광고, 홍보, 권유를 목적으로 한 정보가 포함됨
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "先に①で絵を作ります"
-msgstr ""
+msgstr "먼저 ①에서 이미지를 생성하세요"
 
 #: app/config.ts
 msgctxt "meta"
@@ -15523,7 +15523,7 @@ msgstr "혼잡 시 생성 순서"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部できました。完成した動画を確かめてください"
-msgstr ""
+msgstr "모두 완료되었습니다. 완성된 동영상을 확인해 주세요"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "いいねで応援する"
@@ -21272,7 +21272,7 @@ msgstr "데일리 랭킹({0}/{1})"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本だけ作って、1ステップずつ確かめる"
-msgstr ""
+msgstr "스크립트만 먼저 생성하고 단계별로 확인하기"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22073,7 +22073,7 @@ msgstr "인기 작품의 프롬프트 예시"
 #. placeholder {0}: new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作成日 {0}"
-msgstr ""
+msgstr "작성일 {0}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "7日間無料"
@@ -25597,7 +25597,7 @@ msgstr "{name}님이 업적 ‘{highlightName}’을(를) 달성했어요! 게�
 #. placeholder {0}: project.cost.pending
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} プレミアムコイン"
-msgstr ""
+msgstr "{0} 프리미엄 코인"
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -29826,7 +29826,7 @@ msgstr "프롬프트 공개"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成しました"
-msgstr ""
+msgstr "완료되었습니다"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "仰向けの側"
@@ -30059,7 +30059,7 @@ msgstr "다시 찍기"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの動画ができました"
-msgstr ""
+msgstr "모든 장면의 동영상이 생성되었습니다"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
@@ -31451,7 +31451,7 @@ msgstr "제목순"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "今月の無料"
-msgstr ""
+msgstr "이번 달 무료 사용량"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "タグをコピー"
@@ -33682,7 +33682,7 @@ msgstr "황금 월계관"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "동영상 완료까지 예상 시간 약 {renderEtaMin}분 (장면을 합치는 과정이 포함되어 시간이 더 걸릴 수 있습니다)"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "画像をアップロード中…"
@@ -35828,7 +35828,7 @@ msgstr "앵글 단어도 프롬프트에 추가"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "（目安 {premiumNeed} プレミアムコイン）"
-msgstr ""
+msgstr "(예상 {premiumNeed} 프리미엄 코인)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "テイストが異なる"
@@ -39116,7 +39116,7 @@ msgstr "일부 이미지를 불러오지 못했어요. 다른 파일로 시도�
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "残りを全部まとめて作る"
-msgstr ""
+msgstr "나머지 전부 한꺼번에 생성"
 
 #: app/components/verification-dialog.tsx
 msgid "認証案内"
@@ -43177,7 +43177,7 @@ msgstr "아직 아무도 제안하지 않았어요. 기회예요!"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動で続けられなかったところがあります。下のボタンから続きを進めてください"
-msgstr ""
+msgstr "자동으로 완료되지 못한 부분이 있습니다. 아래 버튼을 눌러 계속 진행해 주세요"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -44394,7 +44394,7 @@ msgstr "작품은 계속 공개된 상태예요. 수정할 필요가 없어요"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚"
-msgstr ""
+msgstr "{toDraw} 장"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/legal-page-nav.tsx
@@ -45025,7 +45025,7 @@ msgstr "팔로우를 취소하지 못했어요. 다시 시도해 주세요"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分"
-msgstr ""
+msgstr "동영상 완료까지 예상 시간 약 {renderEtaMin}분"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "を閉じる"
@@ -45193,7 +45193,7 @@ msgstr "연상 누나"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "絵を確かめて、気に入らないシーンは描き直してから②で動画にできます"
-msgstr ""
+msgstr "이미지를 확인하고 마음에 들지 않는 장면은 다시 그린 후 ②에서 동영상으로 만들 수 있습니다"
 
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
@@ -47326,7 +47326,7 @@ msgstr "무료 코인으로 만드는 Gemini 이미지(주당)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（あと {drawingCount} 枚）"
-msgstr ""
+msgstr "생성 중 ({drawingCount} 장 남음)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
@@ -49322,7 +49322,7 @@ msgstr "한 작품 더 참여해 보세요"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "全部まとめて作る（脚本→絵→動画→完成）"
-msgstr ""
+msgstr "전부 한꺼번에 생성 (스크립트→이미지→동영상→완료)"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
@@ -49651,7 +49651,7 @@ msgstr "Markdown(# 제목·**굵게**·- 목록·[링크](https://...))을 사�
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "②の動画ができたら押せます"
-msgstr ""
+msgstr "②의 동영상이 완료되면 누를 수 있습니다"
 
 #: app/components/videos/video-search-page.tsx
 msgid "動画をキーワードで探す"
@@ -53135,7 +53135,7 @@ msgstr "지정 색상 투명화"
 #. placeholder {0}: imageCoins * toDraw
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚・{0} コイン"
-msgstr ""
+msgstr "{toDraw} 장 · {0} 코인"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #~ msgctxt "Zoom"

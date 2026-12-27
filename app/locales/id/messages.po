@@ -6506,7 +6506,7 @@ msgstr "Anda juga dapat membuatnya secara lokal dan berpartisipasi dalam proyek.
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの絵ができました"
-msgstr ""
+msgstr "Gambar untuk semua adegan telah dibuat"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "年齢確認が必要です"
@@ -8038,7 +8038,7 @@ msgstr "Kedalaman 3D"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "1本につなげる"
-msgstr ""
+msgstr "Gabungkan menjadi satu video"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -9001,7 +9001,7 @@ msgstr "Koin gratis harian"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部まとめて作っています。完成まで自動で進みます（このページを開いたままにしてください）"
-msgstr ""
+msgstr "Sedang membuat semuanya. Proses akan berjalan otomatis hingga selesai (harap tetap buka halaman ini)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "フェード"
@@ -9750,7 +9750,7 @@ msgstr "Suka (maksimal sekali setiap 10 menit jika beruntun di waktu yang sama)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動を止める"
-msgstr ""
+msgstr "Hentikan otomatis"
 
 #: app/config.ts
 msgctxt "meta"
@@ -10130,7 +10130,7 @@ msgstr "Daftar Foto"
 #. placeholder {0}: project.scenes.length
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（{doneCount}/{0}）"
-msgstr ""
+msgstr "Sedang membuat ({doneCount}/{0})"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Standard"
@@ -11905,7 +11905,7 @@ msgstr "Berisi iklan, promosi komersial, atau tawaran"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "先に①で絵を作ります"
-msgstr ""
+msgstr "Buat gambar dengan ① terlebih dahulu"
 
 #: app/config.ts
 msgctxt "meta"
@@ -15524,7 +15524,7 @@ msgstr "Urutan pembuatan (saat sibuk)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部できました。完成した動画を確かめてください"
-msgstr ""
+msgstr "Semua telah selesai. Silakan periksa video yang sudah jadi"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "いいねで応援する"
@@ -21274,7 +21274,7 @@ msgstr "Peringkat harian ({0}/{1})"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本だけ作って、1ステップずつ確かめる"
-msgstr ""
+msgstr "Buat naskah saja dan periksa langkah demi langkah"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22075,7 +22075,7 @@ msgstr "Contoh prompt dari karya populer"
 #. placeholder {0}: new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作成日 {0}"
-msgstr ""
+msgstr "Dibuat pada {0}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "7日間無料"
@@ -25599,7 +25599,7 @@ msgstr "{name} meraih pencapaian “{highlightName}”! Kumpulkan lencana dengan
 #. placeholder {0}: project.cost.pending
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} プレミアムコイン"
-msgstr ""
+msgstr "{0} koin premium"
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -29828,7 +29828,7 @@ msgstr "Prompt dibagikan"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成しました"
-msgstr ""
+msgstr "Selesai"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "仰向けの側"
@@ -30061,7 +30061,7 @@ msgstr "Ambil ulang"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの動画ができました"
-msgstr ""
+msgstr "Video untuk semua adegan telah dibuat"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
@@ -31453,7 +31453,7 @@ msgstr "Berdasarkan Judul"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "今月の無料"
-msgstr ""
+msgstr "Penggunaan gratis bulan ini"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "タグをコピー"
@@ -33684,7 +33684,7 @@ msgstr "Mahkota laurel emas"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "Estimasi waktu hingga video selesai: sekitar {renderEtaMin} menit (lebih lama karena menyertakan penggabungan adegan)"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "画像をアップロード中…"
@@ -35830,7 +35830,7 @@ msgstr "Tambahkan juga kata-kata sudut pandang"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "（目安 {premiumNeed} プレミアムコイン）"
-msgstr ""
+msgstr "(Sekitar {premiumNeed} koin premium)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "テイストが異なる"
@@ -39118,7 +39118,7 @@ msgstr "Gagal memuat beberapa gambar. Silakan coba gambar lain"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "残りを全部まとめて作る"
-msgstr ""
+msgstr "Buat semua sisanya sekaligus"
 
 #: app/components/verification-dialog.tsx
 msgid "認証案内"
@@ -43179,7 +43179,7 @@ msgstr "Belum ada yang mengusulkan. Ini kesempatan Anda!"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動で続けられなかったところがあります。下のボタンから続きを進めてください"
-msgstr ""
+msgstr "Ada bagian yang tidak dapat diselesaikan secara otomatis. Lanjutkan melalui tombol di bawah ini"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -44396,7 +44396,7 @@ msgstr "Karya tetap publik. Tidak ada yang perlu diubah"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚"
-msgstr ""
+msgstr "{toDraw} gambar"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/legal-page-nav.tsx
@@ -45027,7 +45027,7 @@ msgstr "Gagal berhenti mengikuti. Silakan coba lagi"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分"
-msgstr ""
+msgstr "Estimasi waktu hingga video selesai: sekitar {renderEtaMin} menit"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "を閉じる"
@@ -45195,7 +45195,7 @@ msgstr "Kakak perempuan"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "絵を確かめて、気に入らないシーンは描き直してから②で動画にできます"
-msgstr ""
+msgstr "Periksa gambar dan buat ulang adegan yang tidak Anda sukai sebelum membuat video di ②"
 
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
@@ -47328,7 +47328,7 @@ msgstr "Jumlah Gemini yang dapat dibuat dengan koin gratis (per minggu)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（あと {drawingCount} 枚）"
-msgstr ""
+msgstr "Sedang membuat (sisa {drawingCount} gambar)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
@@ -49324,7 +49324,7 @@ msgstr "Ikut serta dengan satu karya lagi"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "全部まとめて作る（脚本→絵→動画→完成）"
-msgstr ""
+msgstr "Buat semua sekaligus (Naskah → Gambar → Video → Selesai)"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
@@ -49653,7 +49653,7 @@ msgstr "Mendukung Markdown (# Judul, **Tebal**, - Daftar, [Tautan](https://...))
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "②の動画ができたら押せます"
-msgstr ""
+msgstr "Dapat ditekan setelah video di ② siap"
 
 #: app/components/videos/video-search-page.tsx
 msgid "動画をキーワードで探す"
@@ -53137,7 +53137,7 @@ msgstr "Buat warna yang ditentukan transparan"
 #. placeholder {0}: imageCoins * toDraw
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚・{0} コイン"
-msgstr ""
+msgstr "{toDraw} gambar · {0} koin"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #~ msgctxt "Zoom"

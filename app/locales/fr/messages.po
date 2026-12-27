@@ -6506,7 +6506,7 @@ msgstr "Vous pouvez également les générer en local et participer au projet."
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの絵ができました"
-msgstr ""
+msgstr "Les images de toutes les scènes ont été générées"
 
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "年齢確認が必要です"
@@ -8038,7 +8038,7 @@ msgstr "Profondeur 3D"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "1本につなげる"
-msgstr ""
+msgstr "Fusionner en une vidéo"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -9001,7 +9001,7 @@ msgstr "Pièces gratuites quotidiennes"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部まとめて作っています。完成まで自動で進みます（このページを開いたままにしてください）"
-msgstr ""
+msgstr "Génération de l'ensemble. La progression sera automatique jusqu'à la fin (veuillez garder cette page ouverte)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "フェード"
@@ -9750,7 +9750,7 @@ msgstr "J'aime (au maximum une fois toutes les 10 minutes)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動を止める"
-msgstr ""
+msgstr "Arrêter l'automatisme"
 
 #: app/config.ts
 msgctxt "meta"
@@ -10130,7 +10130,7 @@ msgstr "Liste des photos"
 #. placeholder {0}: project.scenes.length
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（{doneCount}/{0}）"
-msgstr ""
+msgstr "En cours de génération ({doneCount}/{0})"
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Standard"
@@ -11905,7 +11905,7 @@ msgstr "Contient des publicités, des informations promotionnelles ou de démarc
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "先に①で絵を作ります"
-msgstr ""
+msgstr "Générez d'abord les images avec ①"
 
 #: app/config.ts
 msgctxt "meta"
@@ -15524,7 +15524,7 @@ msgstr "Ordre de génération (en cas d'affluence)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全部できました。完成した動画を確かめてください"
-msgstr ""
+msgstr "Tout est terminé. Veuillez vérifier la vidéo finalisée"
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "いいねで応援する"
@@ -21274,7 +21274,7 @@ msgstr "Classement quotidien ({0}/{1})"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "脚本だけ作って、1ステップずつ確かめる"
-msgstr ""
+msgstr "Générer uniquement le script et vérifier étape par étape"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -22075,7 +22075,7 @@ msgstr "Exemples de prompts d'œuvres populaires"
 #. placeholder {0}: new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作成日 {0}"
-msgstr ""
+msgstr "Date de création {0}"
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "7日間無料"
@@ -25599,7 +25599,7 @@ msgstr "{name} a débloqué le succès « {highlightName} » ! Collectionnez des
 #. placeholder {0}: project.cost.pending
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} プレミアムコイン"
-msgstr ""
+msgstr "{0} pièces premium"
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -29828,7 +29828,7 @@ msgstr "Prompt partagé"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "完成しました"
-msgstr ""
+msgstr "Terminé"
 
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "仰向けの側"
@@ -30061,7 +30061,7 @@ msgstr "Recommencer"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "全シーンの動画ができました"
-msgstr ""
+msgstr "Les vidéos de toutes les scènes ont été générées"
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
@@ -31453,7 +31453,7 @@ msgstr "Titre de A à Z"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "今月の無料"
-msgstr ""
+msgstr "Utilisation gratuite de ce mois-ci"
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "タグをコピー"
@@ -33684,7 +33684,7 @@ msgstr "Laurier d'or"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr ""
+msgstr "Temps estimé avant la fin : env. {renderEtaMin} min (plus long car inclut la fusion des scènes)"
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "画像をアップロード中…"
@@ -35830,7 +35830,7 @@ msgstr "Ajouter aussi les mots d'angle au prompt"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "（目安 {premiumNeed} プレミアムコイン）"
-msgstr ""
+msgstr "(Env. {premiumNeed} pièces premium)"
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "テイストが異なる"
@@ -39118,7 +39118,7 @@ msgstr "Le chargement de certaines images a échoué. Veuillez essayer avec une 
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "残りを全部まとめて作る"
-msgstr ""
+msgstr "Générer tout le reste"
 
 #: app/components/verification-dialog.tsx
 msgid "認証案内"
@@ -43179,7 +43179,7 @@ msgstr "Personne n'a encore fait de proposition. C'est votre chance !"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "自動で続けられなかったところがあります。下のボタンから続きを進めてください"
-msgstr ""
+msgstr "Certaines parties n'ont pas pu être complétées automatiquement. Veuillez poursuivre via les boutons ci-dessous"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
@@ -44396,7 +44396,7 @@ msgstr "L'œuvre reste publique. Aucune modification n'est nécessaire"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚"
-msgstr ""
+msgstr "{toDraw} images"
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/legal-page-nav.tsx
@@ -45027,7 +45027,7 @@ msgstr "Impossible de ne plus suivre. Veuillez réessayer"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画の完成まで目安 約{renderEtaMin}分"
-msgstr ""
+msgstr "Temps estimé avant la fin : env. {renderEtaMin} min"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "を閉じる"
@@ -45195,7 +45195,7 @@ msgstr "Grande sœur"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "絵を確かめて、気に入らないシーンは描き直してから②で動画にできます"
-msgstr ""
+msgstr "Vérifiez les images et redessinez les scènes qui ne vous plaisent pas avant de créer la vidéo en ②"
 
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
@@ -47328,7 +47328,7 @@ msgstr "Images Gemini avec des pièces gratuites (par semaine)"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "作っています（あと {drawingCount} 枚）"
-msgstr ""
+msgstr "En cours de génération (encore {drawingCount} images)"
 
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
@@ -49324,7 +49324,7 @@ msgstr "Participer avec une autre œuvre"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "全部まとめて作る（脚本→絵→動画→完成）"
-msgstr ""
+msgstr "Générer tout d'un coup (Script → Image → Vidéo → Fin)"
 
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
@@ -49653,7 +49653,7 @@ msgstr "Le format Markdown est pris en charge (# Titre, **Gras**, - Liste, [Lien
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "②の動画ができたら押せます"
-msgstr ""
+msgstr "Disponible une fois la vidéo en ② prête"
 
 #: app/components/videos/video-search-page.tsx
 msgid "動画をキーワードで探す"
@@ -53137,7 +53137,7 @@ msgstr "Rendre la couleur spécifiée transparente"
 #. placeholder {0}: imageCoins * toDraw
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{toDraw} 枚・{0} コイン"
-msgstr ""
+msgstr "{toDraw} images • {0} pièces"
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #~ msgctxt "Zoom"
