@@ -15,6 +15,33 @@ export const pickTextEditorImageFiles = <T extends { type: string }>(
 }
 
 /**
+ * 挿絵 1 枚を上げる形にする。
+ * GIF アニメなどのアニメーション画像は動いたまま（アニメーション WebP か元の形式）にし、
+ * それ以外・アニメーションにできなかったものは静止画に縮める。
+ * animated が「アニメーションのまま上げられない」で失敗したときは静止画にして、そのことを返す
+ */
+export const toTextEditorImageDataUrl = async (
+  file: Blob,
+  convert: {
+    animated: (file: Blob) => Promise<string | null>
+    still: (file: Blob) => Promise<string | null>
+  },
+): Promise<{ dataUrl: string | null; animationDropped: boolean }> => {
+  const animated = await convert.animated(file).then(
+    (dataUrl) => ({ dataUrl, failed: false }),
+    () => ({ dataUrl: null, failed: true }),
+  )
+  if (animated.dataUrl !== null) {
+    return { dataUrl: animated.dataUrl, animationDropped: false }
+  }
+  const still = await convert.still(file).catch(() => null)
+  return {
+    dataUrl: still,
+    animationDropped: animated.failed && still !== null,
+  }
+}
+
+/**
  * まとめて入れる挿絵を、1 枚ずつの段落とその後ろの空行にする。
  * 画像の間にひと言を書き足しやすいように空行を挟む
  */

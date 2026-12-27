@@ -8,8 +8,13 @@ import { Dialog, DialogContent, DialogTrigger } from "~/components/ui/dialog"
 import { ScrollArea } from "~/components/ui/scroll-area"
 import { cn } from "~/lib/utils"
 import {
+  TEXT_ILLUSTRATION_ANIMATED_OPTIONS,
+  toAnimatedWebpDataUrl,
+} from "~/utils/animated-gif-to-webp"
+import {
   pickTextEditorImageFiles,
   TEXT_EDITOR_IMAGE_UPLOAD_LIMIT,
+  toTextEditorImageDataUrl,
 } from "~/utils/text-editor-images"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
@@ -42,7 +47,7 @@ export function TextEditorUploaderDialog(props: Props) {
 
   const { t } = useLingui()
 
-  const resizeImage = (file: File, maxSize: number): Promise<string | null> => {
+  const resizeImage = (file: Blob, maxSize: number): Promise<string | null> => {
     return new Promise((resolve, reject) => {
       const img = new Image()
       const reader = new FileReader()
@@ -113,11 +118,22 @@ export function TextEditorUploaderDialog(props: Props) {
     for (const [index, file] of picked.entries()) {
       setProgress({ done: index, total: picked.length })
       // 挿絵はクリックで原寸表示できるので、大きめ（長辺 1600px）で保存する
+      // GIF アニメは JPEG にすると 1 コマ目だけになるので、動いたまま上げる
       // ブラウザが読めない形式（HEIC など）だと失敗するので、何も起きないままにせず知らせる
-      const resizedImage = await resizeImage(file, 1600).catch(() => null)
+      const { dataUrl: resizedImage, animationDropped } =
+        await toTextEditorImageDataUrl(file, {
+          animated: (blob) =>
+            toAnimatedWebpDataUrl(blob, TEXT_ILLUSTRATION_ANIMATED_OPTIONS),
+          still: (blob) => resizeImage(blob, 1600),
+        })
       if (!resizedImage) {
         toast(t`画像のリサイズに失敗しました（${file.name}）`)
         continue
+      }
+      if (animationDropped) {
+        toast(
+          t`アニメーションのまま上げられなかったため、静止画にしました（${file.name}）`,
+        )
       }
       const url = await uploadPublicImage(resizedImage, props.token)
       if (url) {

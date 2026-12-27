@@ -26,6 +26,12 @@ export const WORK_ANIMATED_GIF_OPTIONS: AnimatedGifOptions = {
   quality: 82,
 }
 
+/** 小説の挿絵（静止画の挿絵と同じ長辺 1600px まで） */
+export const TEXT_ILLUSTRATION_ANIMATED_OPTIONS: AnimatedGifOptions = {
+  maxSide: 1600,
+  quality: 82,
+}
+
 /** スタンプ（表示は 240px ほど） */
 export const STICKER_ANIMATED_GIF_OPTIONS: AnimatedGifOptions = {
   maxSide: 512,

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test"
 import {
   pickTextEditorImageFiles,
   toImageParagraphs,
+  toTextEditorImageDataUrl,
 } from "~/utils/text-editor-images"
 
 describe("pickTextEditorImageFiles", () => {
@@ -35,5 +36,59 @@ describe("toImageParagraphs", () => {
       { type: "paragraph", content: [{ type: "image", attrs: { src: "y" } }] },
       { type: "paragraph" },
     ])
+  })
+})
+
+describe("toTextEditorImageDataUrl", () => {
+  const file = new Blob(["x"])
+
+  test("GIF アニメなどはアニメーションのまま使い、静止画にしない", async () => {
+    let stillCalled = false
+    const result = await toTextEditorImageDataUrl(file, {
+      animated: async () => "data:image/webp;base64,anim",
+      still: async () => {
+        stillCalled = true
+        return "data:image/jpeg;base64,still"
+      },
+    })
+    expect(result).toEqual({
+      dataUrl: "data:image/webp;base64,anim",
+      animationDropped: false,
+    })
+    expect(stillCalled).toBe(false)
+  })
+
+  test("アニメーションでない画像は今まで通り静止画に縮める", async () => {
+    const result = await toTextEditorImageDataUrl(file, {
+      animated: async () => null,
+      still: async () => "data:image/jpeg;base64,still",
+    })
+    expect(result).toEqual({
+      dataUrl: "data:image/jpeg;base64,still",
+      animationDropped: false,
+    })
+  })
+
+  test("アニメーションにできなかったときは静止画にして、そのことを返す", async () => {
+    const result = await toTextEditorImageDataUrl(file, {
+      animated: async () => {
+        throw new Error("アニメーション画像が大きすぎます")
+      },
+      still: async () => "data:image/jpeg;base64,still",
+    })
+    expect(result).toEqual({
+      dataUrl: "data:image/jpeg;base64,still",
+      animationDropped: true,
+    })
+  })
+
+  test("静止画にもできなければ null", async () => {
+    const result = await toTextEditorImageDataUrl(file, {
+      animated: async () => null,
+      still: async () => {
+        throw new Error("読めない")
+      },
+    })
+    expect(result).toEqual({ dataUrl: null, animationDropped: false })
   })
 })
