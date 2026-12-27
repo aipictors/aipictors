@@ -16574,6 +16574,11 @@ msgstr "लाइक हटाने में विफल। कृपया �
 msgid "AIイラスト"
 msgstr "AI इलस्ट्रेशन"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "एनिमेशन के रूप में अपलोड नहीं हो सका, इसलिए स्थिर चित्र के रूप में जोड़ा गया ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "रेफ़रेंस इमेज का कितना प्रभाव हो।"

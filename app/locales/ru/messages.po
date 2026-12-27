@@ -16574,6 +16574,11 @@ msgstr "Не удалось убрать лайк. Пожалуйста, поп�
 msgid "AIイラスト"
 msgstr "ИИ-иллюстрация"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "Не удалось загрузить как анимацию, поэтому добавлено статичное изображение ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "Насколько точно следовать референсному изображению."

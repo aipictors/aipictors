@@ -16575,6 +16575,11 @@ msgstr "ยกเลิกถูกใจไม่สำเร็จ เกิ�
 msgid "AIイラスト"
 msgstr "ภาพวาด AI"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "อัปโหลดเป็นภาพเคลื่อนไหวไม่ได้ จึงเพิ่มเป็นภาพนิ่งแทน ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "ระดับการอ้างอิงจากรูปภาพอ้างอิง"

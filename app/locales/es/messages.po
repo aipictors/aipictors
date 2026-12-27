@@ -16574,6 +16574,11 @@ msgstr "No se pudo quitar el me gusta. Inténtalo de nuevo."
 msgid "AIイラスト"
 msgstr "Ilustración IA"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "No se pudo subir como animación, así que se añadió como imagen fija ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "Cuánto influye la imagen de referencia."

@@ -16574,6 +16574,11 @@ msgstr "좋아요 취소에 실패했어요. 통신 오류가 발생했어요."
 msgid "AIイラスト"
 msgstr "AI 일러스트"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "애니메이션 그대로 올릴 수 없어서 정지 이미지로 바꿨어요 ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "참고 이미지를 얼마나 반영할지 정해요."

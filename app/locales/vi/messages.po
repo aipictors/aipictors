@@ -16575,6 +16575,11 @@ msgstr "Hủy thích thất bại. Đã xảy ra lỗi kết nối."
 msgid "AIイラスト"
 msgstr "Tranh AI"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "Không thể tải lên dưới dạng ảnh động nên đã chuyển thành ảnh tĩnh ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "Mức độ phản ánh theo hình ảnh tham khảo."

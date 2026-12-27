@@ -16574,6 +16574,11 @@ msgstr "取消讚失敗。發生通訊錯誤。"
 msgid "AIイラスト"
 msgstr "AI 插畫"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "無法以動畫形式上傳，已改為靜態圖片（{0}）"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "參考圖片的反映程度。"

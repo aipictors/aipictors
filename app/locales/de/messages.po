@@ -16574,6 +16574,11 @@ msgstr "Like konnte nicht entfernt werden. Bitte versuche es erneut."
 msgid "AIイラスト"
 msgstr "KI-Illustration"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "Konnte nicht als Animation hochgeladen werden, daher als Standbild eingefügt ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "Wie stark das Referenzbild berücksichtigt wird."

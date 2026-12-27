@@ -16574,6 +16574,11 @@ msgstr "いいねの取り消しに失敗しました。通信エラーが発生
 msgid "AIイラスト"
 msgstr "AIイラスト"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "どのくらい参考画像を反映するかです。"

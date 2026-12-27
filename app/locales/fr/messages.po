@@ -16575,6 +16575,11 @@ msgstr "Échec de l'annulation du j'aime. Erreur de communication."
 msgid "AIイラスト"
 msgstr "Illustration IA"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "Impossible de l'importer en tant qu'animation, elle a été ajoutée comme image fixe ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "À quel point l'image de référence est prise en compte."

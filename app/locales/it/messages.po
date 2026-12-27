@@ -16575,6 +16575,11 @@ msgstr "Impossibile rimuovere il mi piace. Errore di connessione."
 msgid "AIイラスト"
 msgstr "Illustrazione IA"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "Impossibile caricarla come animazione, quindi è stata aggiunta come immagine statica ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "Quanto l'immagine di riferimento viene seguita."

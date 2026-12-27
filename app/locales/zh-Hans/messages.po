@@ -16574,6 +16574,11 @@ msgstr "取消点赞失败。发生网络错误。"
 msgid "AIイラスト"
 msgstr "AI 插画"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "无法以动画形式上传，已改为静态图片（{0}）"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "控制参考图片的反映程度。"

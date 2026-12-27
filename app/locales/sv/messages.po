@@ -16575,6 +16575,11 @@ msgstr "Kunde inte ta bort gilla-markeringen. Ett nätverksfel uppstod."
 msgid "AIイラスト"
 msgstr "AI-illustration"
 
+#. placeholder {0}: file.name
+#: app/routes/($lang)._main.new.image/components/text-editor-uploader-dialog.tsx
+msgid "アニメーションのまま上げられなかったため、静止画にしました（{0}）"
+msgstr "Kunde inte laddas upp som animation, så den lades till som stillbild ({0})"
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net-dialog-contents.tsx
 msgid "どのくらい参考画像を反映するかです。"
 msgstr "Hur mycket referensbilden ska följas."
