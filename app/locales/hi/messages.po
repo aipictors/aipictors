@@ -329,8 +329,8 @@ msgid "プラン変更を受け付けました。"
 msgstr "आपका प्लान बदलने का अनुरोध मिल गया है।"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "脚本を作成"
-msgstr "स्क्रिप्ट बनाएँ"
+#~ msgid "脚本を作成"
+#~ msgstr "स्क्रिप्ट बनाएँ"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
 msgid "会話は無料・生成のときだけコイン"
@@ -1319,8 +1319,8 @@ msgstr "जापान"
 
 #. placeholder {0}: project.scenes.length
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "動画を作っています（{doneCount}/{0}）"
-msgstr "वीडियो बन रहे हैं ({doneCount}/{0})"
+#~ msgid "動画を作っています（{doneCount}/{0}）"
+#~ msgstr "वीडियो बन रहे हैं ({doneCount}/{0})"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "Gemini Nano Banana 2"
@@ -3260,8 +3260,8 @@ msgid "同意しない"
 msgstr "असहमत"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "性的な内容は動画にできません。全年齢向けの内容にしてください"
-msgstr "यौन सामग्री का वीडियो नहीं बनाया जा सकता। कृपया सभी उम्र के लिए उपयुक्त सामग्री इस्तेमाल करें।"
+#~ msgid "性的な内容は動画にできません。全年齢向けの内容にしてください"
+#~ msgstr "यौन सामग्री का वीडियो नहीं बनाया जा सकता। कृपया सभी उम्र के लिए उपयुक्त सामग्री इस्तेमाल करें।"
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "対象は、紹介リンクを開いてから新しく登録したアカウントです。すでにあるアカウントは対象になりません。"
@@ -6504,6 +6504,10 @@ msgstr "वापस"
 msgid "ローカルマシンで生成いただいて投稿企画にご参加いただくことも可能です。"
 msgstr "आप उन्हें लोकली भी जनरेट कर सकते हैं और इवेंट में भाग ले सकते हैं।"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "全シーンの絵ができました"
+msgstr ""
+
 #: app/components/sensitive/sensitive-toggle.tsx
 msgid "年齢確認が必要です"
 msgstr "उम्र की पुष्टि ज़रूरी है"
@@ -8031,6 +8035,10 @@ msgstr "केवल एंगल"
 msgid "3D の奥行き"
 msgstr "3D डेप्थ"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "1本につなげる"
+msgstr ""
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "ぴくたーちゃんのだいすき"
@@ -8990,6 +8998,10 @@ msgstr "या आपकी पोस्ट की गई कोई कृति
 msgid "毎日のフリーコイン"
 msgstr "रोज़ के फ़्री कॉइन"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "全部まとめて作っています。完成まで自動で進みます（このページを開いたままにしてください）"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "フェード"
 msgstr "फ़ेड"
@@ -9735,6 +9747,10 @@ msgstr "अमान्य इमेज URL।"
 msgid "いいね（同じ時間に続いたときは10分に1回まで）"
 msgstr "लाइक (एक ही समय में लगातार होने पर 10 मिनट में अधिकतम 1 बार)"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "自動を止める"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "今日のR18人気作品"
@@ -10109,6 +10125,11 @@ msgstr "Aipictors जापान की सबसे बड़ी AI आर्�
 msgctxt "meta"
 msgid "フォト一覧"
 msgstr "फ़ोटो लिस्ट"
+
+#. placeholder {0}: project.scenes.length
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作っています（{doneCount}/{0}）"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgctxt "Standard"
@@ -10878,8 +10899,8 @@ msgid "前回のお問い合わせは解決済みです。新しく書くと新�
 msgstr "पिछली पूछताछ का समाधान हो गया है। नया लिखने से नई पूछताछ शुरू होगी।"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "絵を作っています（あと {drawingCount} 枚）"
-msgstr "इमेज बन रही हैं (अभी {drawingCount} और)"
+#~ msgid "絵を作っています（あと {drawingCount} 枚）"
+#~ msgstr "इमेज बन रही हैं (अभी {drawingCount} और)"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "毎月自動で更新{usd}"
@@ -11881,6 +11902,10 @@ msgstr "अब तक के पसंदीदा"
 msgid "商業用の広告や宣伝、勧誘を目的とする情報が含まれている"
 msgstr "इसमें व्यावसायिक विज्ञापन या प्रचार सामग्री शामिल है"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "先に①で絵を作ります"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "ルーキーランキング"
@@ -12066,8 +12091,8 @@ msgid "去年から +{0}"
 msgstr "पिछले साल से +{0}"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "動画にする（今月の無料）"
-msgstr "वीडियो बनाएं (इस महीने मुफ़्त)"
+#~ msgid "動画にする（今月の無料）"
+#~ msgstr "वीडियो बनाएं (इस महीने मुफ़्त)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list-modern.tsx
 #: app/routes/($lang)._main.rankings._index/components/ranking-sensitive-user-list.tsx
@@ -13394,10 +13419,10 @@ msgid "いいねが少ない順"
 msgstr "सबसे कम लाइक"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "動画にする"
 msgstr "वीडियो बनाएँ"
 
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "NSFW（18歳以上）"
 msgstr "NSFW (18+)"
@@ -15495,6 +15520,10 @@ msgstr "नीचे दिए गए कामों को उपयोग क
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 msgid "生成の順番（混雑時）"
 msgstr "भीड़ के समय कतार का क्रम"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "全部できました。完成した動画を確かめてください"
+msgstr ""
 
 #: app/lib/achievements/achievement-ui.ts
 msgid "いいねで応援する"
@@ -18834,8 +18863,8 @@ msgid "ここでやめてロビーへ"
 msgstr "यहीं रुकें और लॉबी में जाएँ"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "つなげて1本にする（無料）"
-msgstr "जोड़कर 1 वीडियो बनाएँ (मुफ़्त)"
+#~ msgid "つなげて1本にする（無料）"
+#~ msgstr "जोड़कर 1 वीडियो बनाएँ (मुफ़्त)"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-noise.tsx
 msgid "ノイズ法の見本を見る"
@@ -19699,8 +19728,8 @@ msgid "自己紹介"
 msgstr "आपके बारे में"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "完成しています"
-msgstr "पूरा हो गया है"
+#~ msgid "完成しています"
+#~ msgstr "पूरा हो गया है"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 #: app/components/genre-works/genre-new-works.tsx
@@ -21241,6 +21270,10 @@ msgstr "इस ब्राउज़र में पुश सूचनाए�
 msgid "デイリーランキング（{0}/{1}）"
 msgstr "डेली रैंकिंग ({0}/{1})"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "脚本だけ作って、1ステップずつ確かめる"
+msgstr ""
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "この作品はAI評価を利用していません"
@@ -22036,6 +22069,11 @@ msgstr "यह कितनी बार हुआ?"
 #: app/components/seo-hubs/seo-hub-view.tsx
 msgid "人気作品の呪文の例"
 msgstr "लोकप्रिय कृतियों के प्रॉम्प्ट के उदाहरण"
+
+#. placeholder {0}: new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作成日 {0}"
+msgstr ""
 
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 msgid "7日間無料"
@@ -25381,8 +25419,8 @@ msgid "ブックマークが少ない順"
 msgstr "सबसे कम बुकमार्क"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
-msgstr "इसे वयस्कों के लिए वीडियो बनाएं। सभी पात्र वयस्क हैं और इसे Studio (Standard) के साथ बनाया जाएगा। इसे ऑन करने पर, आप सहमत होते हैं कि आप 18 वर्ष या उससे अधिक के हैं और सभी पात्र वयस्क (18 वर्ष या उससे अधिक) हैं।"
+#~ msgid "成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。"
+#~ msgstr "इसे वयस्कों के लिए वीडियो बनाएं। सभी पात्र वयस्क हैं और इसे Studio (Standard) के साथ बनाया जाएगा। इसे ऑन करने पर, आप सहमत होते हैं कि आप 18 वर्ष या उससे अधिक के हैं और सभी पात्र वयस्क (18 वर्ष या उससे अधिक) हैं।"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -25555,6 +25593,11 @@ msgstr "इसे समय सीमा से पहले स्वीका�
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんが実績「{highlightName}」を達成しました！投稿・いいね・毎日のログインでバッジを集めよう"
 msgstr "{name} ने “{highlightName}” उपलब्धि हासिल की! पोस्ट करने, लाइक करने और रोज़ लॉग इन करके बैज इकट्ठा करें"
+
+#. placeholder {0}: project.cost.pending
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "{0} プレミアムコイン"
+msgstr ""
 
 #: app/components/home-international-hero.tsx
 #: app/routes/($lang)._main._index/components/home-guest-hero.tsx
@@ -28140,8 +28183,8 @@ msgstr "पिकअप चुनें"
 
 #. placeholder {0}: project.cost.pending
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "動画にする（{0} プレミアムコイン）"
-msgstr "वीडियो बनाएँ ({0} प्रीमियम कॉइन)"
+#~ msgid "動画にする（{0} プレミアムコイン）"
+#~ msgstr "वीडियो बनाएँ ({0} प्रीमियम कॉइन)"
 
 #: app/routes/($lang).generation._index/utils/controlnet-methods.ts
 msgid "強さ 1.0"
@@ -29325,8 +29368,8 @@ msgid "家具・小物"
 msgstr "फर्नीचर और प्रॉप्स"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "絵をまとめて作る（{toDraw} 枚）"
-msgstr "सभी इमेज एक साथ बनाएँ ({toDraw})"
+#~ msgid "絵をまとめて作る（{toDraw} 枚）"
+#~ msgstr "सभी इमेज एक साथ बनाएँ ({toDraw})"
 
 #. placeholder {0}: props.replyToUserName
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
@@ -29781,6 +29824,10 @@ msgstr "यह जितना ऊपर होगा, उतना ही आ�
 msgid "プロンプト公開"
 msgstr "प्रॉम्प्ट शेयर किया गया"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "完成しました"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-pair-poses.ts
 msgid "仰向けの側"
 msgstr "पीठ के बल लेटने वाला पक्ष"
@@ -30009,6 +30056,10 @@ msgstr "आप नीचे दिए गए कलेक्शन में स
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "撮り直す"
 msgstr "रिटेक"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "全シーンの動画ができました"
+msgstr ""
 
 #: app/routes/($lang).generation_.chat/components/chat-queue-line.tsx
 msgid "有料プランなら、待ち時間なしで優先的に生成できます。"
@@ -30469,8 +30520,8 @@ msgid "Sampler（描き方）"
 msgstr "सैम्पलर"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
-msgstr "सभी उम्र के मोड में यौन सामग्री नहीं बनाई जा सकती। कृपया कंटेंट को \"ऑटो\" या \"NSFW\" पर सेट करें।"
+#~ msgid "全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください"
+#~ msgstr "सभी उम्र के मोड में यौन सामग्री नहीं बनाई जा सकती। कृपया कंटेंट को \"ऑटो\" या \"NSFW\" पर सेट करें।"
 
 #: app/components/home-footer.tsx
 msgctxt "AI illustrations"
@@ -31165,8 +31216,8 @@ msgid "-{jumpPages}ページ"
 msgstr "-{jumpPages} पेज"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "シーンをつなげています…"
-msgstr "सीन जोड़े जा रहे हैं…"
+#~ msgid "シーンをつなげています…"
+#~ msgstr "सीन जोड़े जा रहे हैं…"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "決まった正解はありません。好きな作品のページで使われているモデルを確認するか、モデル一覧で作例を見比べて選ぶのがおすすめです。"
@@ -31397,6 +31448,10 @@ msgstr "पार्श्व मोड़"
 msgctxt "Title A-Z"
 msgid "タイトル順"
 msgstr "शीर्षक A-Z"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "今月の無料"
+msgstr ""
 
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "タグをコピー"
@@ -33452,7 +33507,6 @@ msgstr "मांसपेशियां"
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
-#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "{0} コイン"
 msgstr "{0} कॉइन"
 
@@ -33625,6 +33679,10 @@ msgstr " कभी भी रद्द करें।"
 #: app/routes/($lang)._main.plus._index/components/plus-frame-showcase.tsx
 msgid "黄金の月桂冠"
 msgstr "सुनहरा लॉरेल"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "動画の完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
+msgstr ""
 
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "画像をアップロード中…"
@@ -35767,6 +35825,10 @@ msgstr "पेंडिंग"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
 msgid "アングルの言葉もプロンプトに足す"
 msgstr "एंगल वाले शब्द भी जोड़ें"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "（目安 {premiumNeed} プレミアムコイン）"
+msgstr ""
 
 #: app/routes/($lang)._main.posts.$post._index/components/report-dialog.tsx
 msgid "テイストが異なる"
@@ -38584,6 +38646,7 @@ msgid "無料のAI画像生成・AIイラスト生成（日本語OK）"
 msgstr "फ़्री AI इमेज जनरेटर (AI आर्ट, एनीमे और रियलिस्टिक)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "絵を作る"
 msgstr "इमेज बनाएँ"
 
@@ -39050,6 +39113,10 @@ msgstr "इस इवेंट में शामिल हों"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "一部の画像の読み込みに失敗しました。別の画像でお試しください"
 msgstr "कुछ इमेज लोड नहीं हो सकीं। कृपया कोई दूसरी फ़ाइल आज़माएँ।"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "残りを全部まとめて作る"
+msgstr ""
 
 #: app/components/verification-dialog.tsx
 msgid "認証案内"
@@ -39905,8 +39972,8 @@ msgid "モデル作品一覧"
 msgstr "मॉडल की कृतियाँ"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "絵を確かめて、気に入らないシーンは描き直してから動画にします"
-msgstr "इमेज जाँचें और जो सीन पसंद न आएँ उन्हें दोबारा बनाकर फिर वीडियो बनाएँ"
+#~ msgid "絵を確かめて、気に入らないシーンは描き直してから動画にします"
+#~ msgstr "इमेज जाँचें और जो सीन पसंद न आएँ उन्हें दोबारा बनाकर फिर वीडियो बनाएँ"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "きせかえをとじる"
@@ -40244,8 +40311,8 @@ msgid "脚の長さ"
 msgstr "पैर की लंबाई"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
-msgstr "अनुमानित समय लगभग {renderEtaMin} मिनट (सीन्स कनेक्ट करने के कारण अधिक समय)"
+#~ msgid "完成まで目安 約{renderEtaMin}分（シーンをつなげるぶん長め）"
+#~ msgstr "अनुमानित समय लगभग {renderEtaMin} मिनट (सीन्स कनेक्ट करने के कारण अधिक समय)"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "ほかの並び順"
@@ -43108,6 +43175,10 @@ msgstr "कीवर्ड या टैग से कृतियाँ खो�
 msgid "まだ誰も提案していません。チャンス！"
 msgstr "अभी तक किसी ने प्रस्ताव नहीं दिया है। यह आपका मौक़ा है!"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "自動で続けられなかったところがあります。下のボタンから続きを進めてください"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 #: app/routes/($lang)._main._index/components/home-navigation-sections.tsx
 #: app/routes/($lang)._main._index/components/home-quick-links.tsx
@@ -44196,8 +44267,8 @@ msgstr "अपने कॉइन एक्सपायर होने से �
 
 #. placeholder {0}: new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "作成日 {0}・動画は全年齢向けの内容だけ作れます"
-msgstr "बनाया गया {0}・वीडियो में सिर्फ़ सभी उम्र के लिए उपयुक्त सामग्री बन सकती है"
+#~ msgid "作成日 {0}・動画は全年齢向けの内容だけ作れます"
+#~ msgstr "बनाया गया {0}・वीडियो में सिर्फ़ सभी उम्र के लिए उपयुक्त सामग्री बन सकती है"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "テレビ"
@@ -44320,6 +44391,10 @@ msgstr "{name} की शॉप"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "作品は公開されたままです。直す必要はありません"
 msgstr "कृति पब्लिक ही रहेगी। कोई बदलाव ज़रूरी नहीं है"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "{toDraw} 枚"
+msgstr ""
 
 #: app/components/genre-works/genre-works-page.tsx
 #: app/components/legal-page-nav.tsx
@@ -44948,6 +45023,10 @@ msgstr "पहले ही जोड़ दिया गया है।"
 msgid "フォローを解除できませんでした。もう一度お試しください"
 msgstr "अनफ़ॉलो नहीं हो सका। कृपया फिर कोशिश करें"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "動画の完成まで目安 約{renderEtaMin}分"
+msgstr ""
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-generation-params.tsx
 msgid "を閉じる"
 msgstr "बंद करें"
@@ -45111,6 +45190,10 @@ msgstr "स्क्रॉल"
 msgctxt "prompt-keyword"
 msgid "お姉さん"
 msgstr "बड़ी बहन"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "絵を確かめて、気に入らないシーンは描き直してから②で動画にできます"
+msgstr ""
 
 #. placeholder {0}: created.length
 #: app/routes/($lang).generation._index/hooks/use-generation-cutout.ts
@@ -45996,8 +46079,8 @@ msgid "{style}のAIイラスト作家（R18）"
 msgstr "{style} के AI इमेज क्रिएटर (R18)"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
-msgid "NSFW の動画は標準画質だけです"
-msgstr "NSFW वीडियो केवल स्टैंडर्ड क्वालिटी में उपलब्ध हैं"
+#~ msgid "NSFW の動画は標準画質だけです"
+#~ msgstr "NSFW वीडियो केवल स्टैंडर्ड क्वालिटी में उपलब्ध हैं"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "コメントのみ"
@@ -46066,8 +46149,8 @@ msgid "てんしのはね"
 msgstr "परी के पंख"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "完成まで目安 約{renderEtaMin}分"
-msgstr "अनुमानित समय लगभग {renderEtaMin} मिनट"
+#~ msgid "完成まで目安 約{renderEtaMin}分"
+#~ msgstr "अनुमानित समय लगभग {renderEtaMin} मिनट"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説を読む"
@@ -47241,6 +47324,10 @@ msgstr "क्षैतिज रूप से पलटें"
 msgid "Gemini をフリーコインで作れる枚数（週）"
 msgstr "फ़्री कॉइन पर Gemini इमेज, प्रति सप्ताह"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "作っています（あと {drawingCount} 枚）"
+msgstr ""
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "胸・陰部の露出（性器などは修正が必須）"
 msgstr "छाती/जननांगों का प्रदर्शन (जननांगों आदि का संपादन अनिवार्य है)"
@@ -47399,6 +47486,7 @@ msgstr "हम आपका भुगतान तरीका बदलने �
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 #: app/routes/($lang)._main.help._index/components/help-quick-facts.tsx
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "無料"
 msgstr "फ़्री"
 
@@ -49232,6 +49320,10 @@ msgstr "आपको {shortageText} और प्रीमियम कॉइन
 msgid "もう1作品、参加してみよう"
 msgstr "एक और कृति पोस्ट करें"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "全部まとめて作る（脚本→絵→動画→完成）"
+msgstr ""
+
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "次の月"
@@ -49557,6 +49649,10 @@ msgstr "सभी दिखाएँ"
 msgid "Markdown（# 見出し・**太字**・- 箇条書き・[リンク](https://...)）が使えます"
 msgstr "मार्कडाउन सपोर्टेड है (# हेडिंग, **बोल्ड**, - लिस्ट, [लिंक](https://...))"
 
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "②の動画ができたら押せます"
+msgstr ""
+
 #: app/components/videos/video-search-page.tsx
 msgid "動画をキーワードで探す"
 msgstr "कीवर्ड से वीडियो खोजें"
@@ -49844,8 +49940,8 @@ msgid "Aipictors では同じものとして扱っています。投稿時のテ
 msgstr "Aipictors पर, हाँ। “सेमी-रियल” शैली के साथ पोस्ट की गई कृतियाँ यहाँ 2.5D के रूप में दिखती हैं।"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
-msgid "残り {premiumBalance} プレミアムコイン"
-msgstr "{premiumBalance} प्रीमियम कॉइन बाकी"
+#~ msgid "残り {premiumBalance} プレミアムコイン"
+#~ msgstr "{premiumBalance} प्रीमियम कॉइन बाकी"
 
 #: app/routes/($lang)._main.plus._index/components/plus-benefit-highlights.tsx
 msgid "トップで作品を宣伝"
@@ -53035,6 +53131,11 @@ msgstr "आपकी सेटिंग्स के कारण R-15 कृत
 #: app/routes/($lang)._main.stickers._index/components/sticker-image-controls.tsx
 msgid "指定色を透過"
 msgstr "बताए गए रंग को पारदर्शी बनाएँ"
+
+#. placeholder {0}: imageCoins * toDraw
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "{toDraw} 枚・{0} コイン"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/auto-mosaic-confirm-dialog.tsx
 #~ msgctxt "Zoom"

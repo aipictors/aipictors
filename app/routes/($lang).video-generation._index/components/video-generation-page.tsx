@@ -33,7 +33,6 @@ import { VideoModeTabs } from "~/routes/($lang).video-generation._index/componen
 import { VideoPricePanel } from "~/routes/($lang).video-generation._index/components/video-price-panel"
 import { VideoPromptBox } from "~/routes/($lang).video-generation._index/components/video-prompt-box"
 import {
-  type VideoContentMode,
   type VideoEngine,
   type VideoH3Model,
   VideoSettings,
@@ -100,7 +99,7 @@ const H3_MODEL_STORAGE_KEY = "aipictors.videoGeneration.h3Model"
 const TASTE_STORAGE_KEY = "aipictors.videoGeneration.taste"
 // 履歴の成人向けのサムネイルをぼかすか（既定はぼかす。"off" で外す）
 const BLUR_STORAGE_KEY = "aipictors.videoGeneration.historyBlur"
-// 内容（自動・全年齢向け・NSFW）を覚える。古い NSFW のスイッチ（"1"）は NSFW として引き継ぐ
+// 以前の内容の選択（自動・全年齢向け・NSFW）を覚えていた場所。今は自動だけなので、残っていたら消す
 const CONTENT_STORAGE_KEY = "aipictors.videoGeneration.contentMode"
 const NSFW_STORAGE_KEY = "aipictors.videoGeneration.nsfw"
 
@@ -156,8 +155,7 @@ export function VideoGenerationPage() {
   const [engine, setEngineState] = useState<VideoEngine>("h3")
   // Studio の本体（標準 / DaSiWa）。選んだものは覚える
   const [h3Model, setH3ModelState] = useState<VideoH3Model>("singularity")
-  // 内容: auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け（Studio だけ）
-  const [contentMode, setContentModeState] = useState<VideoContentMode>("auto")
+  // 内容は選ばせない: 全年齢向けで作り、性的な指示・R18 の画像などは api が自動で NSFW（Studio）にする。断られたら断らないモデルで作り直す
   const [aspect, setAspect] = useState<VideoAspect>("LANDSCAPE")
   const [wantsFree, setWantsFree] = useState(true)
   const [image, setImage] = useState<PickedImage | null>(null)
@@ -379,27 +377,12 @@ export function VideoGenerationPage() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(CONTENT_STORAGE_KEY)
-      if (saved === "allages" || saved === "nsfw") setContentModeState(saved)
-      else if (window.localStorage.getItem(NSFW_STORAGE_KEY) === "1")
-        setContentModeState("nsfw")
-    } catch {
-      // 自動のまま
-    }
-  }, [])
-
-  /** 内容の切り替え。確認の画面は出さない（NSFW を選ぶことが、注釈への同意） */
-  const setContentMode = (next: VideoContentMode) => {
-    setContentModeState(next)
-    if (next === "nsfw") setQuality("NORMAL")
-    try {
-      if (next === "auto") window.localStorage.removeItem(CONTENT_STORAGE_KEY)
-      else window.localStorage.setItem(CONTENT_STORAGE_KEY, next)
+      window.localStorage.removeItem(CONTENT_STORAGE_KEY)
       window.localStorage.removeItem(NSFW_STORAGE_KEY)
     } catch {
-      // 覚えないだけ
+      // 消せなくても使わない
     }
-  }
+  }, [])
 
   useEffect(() => {
     try {
@@ -466,12 +449,11 @@ export function VideoGenerationPage() {
     setDurationSec(allowed[allowed.length - 1] ?? 5)
   }, [maxSecPro, quality, durationSec, durations])
 
-  // NSFW は 画像から・文章から それぞれ使えるときだけ（標準画質・Studio・無料枠なし）
+  // 成人向けにするかは api が内容から決める（画像から・文章から それぞれ NSFW の Studio を使えるときだけ。使えなければ全年齢向けで作る）
   const nsfwAllowed =
     mode === "I2V"
       ? config?.nsfwAvailable === true
       : config?.nsfwT2vAvailable === true
-  const isNsfw = contentMode === "nsfw" && nsfwAllowed
   // 人物の画像を参照して作るとき（成人向けの人物・NSFW では説明の文章を足すだけ）は、無料枠なしで 1 秒 30 コイン
   const selectedCharacters = characterIds
     .map((id) => characters.find((character) => character.id === id))
@@ -480,7 +462,7 @@ export function VideoGenerationPage() {
     (character) => character.rating !== "G" && character.rating !== "R15",
   )
   const usesCharacterImages =
-    selectedCharacters.length > 0 && !isNsfw && !hasAdultCharacter
+    selectedCharacters.length > 0 && !hasAdultCharacter
   const plan = config
     ? usesCharacterImages
       ? {
@@ -492,7 +474,7 @@ export function VideoGenerationPage() {
           config,
           selectedCharacters.length > 0 ? "NORMAL" : quality,
           durationSec,
-          wantsFree && !isNsfw && selectedCharacters.length === 0,
+          wantsFree && selectedCharacters.length === 0,
         )
     : null
   const premiumBalance = coin.balance?.premiumCoinsBalance ?? null
@@ -587,12 +569,9 @@ export function VideoGenerationPage() {
         void refetchConfig()
         return toast(t`いま動画生成は停止中です`)
       case "prompt":
+        // api が断るのは、子どもを思わせる語と性的な内容の組み合わせだけ
         return toast(
-          contentMode === "allages" && nsfwAllowed
-            ? t`全年齢向けでは性的な内容は作れません。内容を「自動」か「NSFW」にしてください`
-            : isNsfw || nsfwAllowed
-              ? t`登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません`
-              : t`性的な内容は動画にできません。全年齢向けの内容にしてください`,
+          t`登場人物は成人だけにしてください。子どもを思わせる内容や同意のない内容は作れません`,
         )
       case "image":
         return toast(t`この画像は使えません。別の画像でお試しください`)
@@ -636,17 +615,9 @@ export function VideoGenerationPage() {
         aspect,
         prompt: applyVideoTaste(prompt, taste),
         startImageUrl,
-        useFreeSlot: isNsfw
-          ? false
-          : plan?.notFreeReason === null
-            ? wantsFree
-            : undefined,
-        // 内容を「全年齢向け」にしたときは、engine の後ろに ":allages" を付ける（api が成人向けに切り替えないようにする）
-        // Studio の本体が既定（Singularity）以外のときは ":dasiwa" / ":official" も付ける（"h3:dasiwa:allages"）
-        engine: `${withH3Model(isNsfw ? "h3" : config?.h3Available ? engine : "grok", h3Model)}${
-          contentMode === "allages" && nsfwAllowed ? ":allages" : ""
-        }`,
-        nsfw: isNsfw ? true : undefined,
+        useFreeSlot: plan?.notFreeReason === null ? wantsFree : undefined,
+        // Studio の本体が既定（Singularity）以外のときは ":dasiwa" / ":official" を付ける（"h3:dasiwa"）
+        engine: withH3Model(config?.h3Available ? engine : "grok", h3Model),
       }
       let createdNanoid: string | null = null
       if (characterIds.length > 0) {
@@ -842,13 +813,12 @@ export function VideoGenerationPage() {
   }
 
   /**
-   * 自動で NSFW にできなかった動画（無料枠・高画質で R18 の画像など）を、NSFW モードで作り直す。
-   * 同じ内容をフォームに入れて NSFW をオンにするまで。押して作るのは本人
+   * 以前の仕様で止まった動画（無料枠・高画質で R18 の画像など）を作り直す。今は api が自動で NSFW（Studio）にするので、
+   * 同じ内容をフォームに入れて標準画質にするまで。押して作るのは本人
    */
   const onRetryNsfw = (task: VideoTaskView) => {
-    // 画質などを戻す onReuse のあとに NSFW（標準画質）へ切り替える
     onReuse(task, true)
-    setContentMode("nsfw")
+    setQuality("NORMAL")
   }
 
   /**
@@ -857,7 +827,6 @@ export function VideoGenerationPage() {
    */
   const onRetryAllAges = (task: VideoTaskView) => {
     onReuse(task, true)
-    setContentMode("allages")
     setEngine("h3")
     setQuality("NORMAL")
     setWantsFree(false)
@@ -1076,11 +1045,6 @@ export function VideoGenerationPage() {
         durations={durations}
         quality={quality}
         onQualityChange={(next) => {
-          // NSFW は標準画質だけ
-          if (next === "PRO" && isNsfw) {
-            toast(t`NSFW の動画は標準画質だけです`)
-            return
-          }
           if (next === "PRO" && characterIds.length > 0) {
             toast(t`登場人物を使うときは標準画質です`)
             return
@@ -1089,11 +1053,9 @@ export function VideoGenerationPage() {
         }}
         maxSecPro={maxSecPro}
         taste={{ value: taste, onChange: setTaste }}
-        content={
-          nsfwAllowed ? { value: contentMode, onChange: setContentMode } : null
-        }
+        content={null}
         engine={
-          config?.h3Available && !isNsfw && characterIds.length === 0
+          config?.h3Available && characterIds.length === 0
             ? {
                 value: engine,
                 onChange: setEngine,
@@ -1102,11 +1064,11 @@ export function VideoGenerationPage() {
             : null
         }
         h3Model={
-          // Studio で作るときだけ（NSFW はいつも Studio。登場人物つきは従来モデル）
+          // Studio で作るときだけ（文章からは、性的な内容で自動で NSFW の Studio になるときに使う。登場人物つきは従来モデル）
           config?.h3Available &&
           characterIds.length === 0 &&
-          (isNsfw ||
-            (engine === "h3" && mode === "I2V" && quality === "NORMAL"))
+          ((engine === "h3" && mode === "I2V" && quality === "NORMAL") ||
+            (mode === "T2V" && nsfwAllowed))
             ? { value: h3Model, onChange: setH3Model }
             : null
         }
@@ -1115,9 +1077,9 @@ export function VideoGenerationPage() {
       {plan !== null && config !== null && (
         <VideoPricePanel
           plan={plan}
-          freeLeft={isNsfw ? 0 : config.freeLeftThisMonth}
+          freeLeft={config.freeLeftThisMonth}
           freeSlotMaxSec={config.freeSlotMaxSec}
-          wantsFree={wantsFree && !isNsfw}
+          wantsFree={wantsFree}
           onWantsFreeChange={setWantsFree}
           balance={premiumBalance}
           isBalanceLoading={coin.isLoading && premiumBalance === null}

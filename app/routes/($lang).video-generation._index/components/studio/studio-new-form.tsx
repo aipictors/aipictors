@@ -15,6 +15,7 @@ import {
   RectangleHorizontalIcon,
   Settings2Icon,
   SparklesIcon,
+  WandSparklesIcon,
 } from "lucide-react"
 import { type ReactNode, useEffect, useState } from "react"
 import { Button } from "~/components/ui/button"
@@ -22,6 +23,7 @@ import { Textarea } from "~/components/ui/textarea"
 import { cn } from "~/lib/utils"
 import { StudioProgress } from "~/routes/($lang).video-generation._index/components/studio/studio-progress"
 import { VideoCharacterField } from "~/routes/($lang).video-generation._index/components/video-character-field"
+import type { VideoH3Model } from "~/routes/($lang).video-generation._index/components/video-settings"
 import { analyzeMusicFile } from "~/routes/($lang).video-generation._index/utils/estimate-bpm"
 import {
   listVideoCharacters,
@@ -40,7 +42,6 @@ import {
   studioEtaSec,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 import { scriptProgress } from "~/routes/($lang).video-generation._index/utils/video-studio-progress"
-import type { VideoH3Model } from "~/routes/($lang).video-generation._index/components/video-settings"
 
 export type StudioNewInput = {
   /** "h3:dasiwa" / "h3:official" = Studio の本体を DaSiWa / 公式にする（印なしは既定の Singularity。api が settings.h3Model にする） */
@@ -58,10 +59,12 @@ export type StudioNewInput = {
   musicFile: File | null
   bpm: number
   musicDurationSec: number | null
-  /** NSFW（18 歳以上の作品） */
+  /** NSFW（18 歳以上の作品）。画面では選ばせない（いつも false。api がテーマ・脚本の内容から自動で決める） */
   nsfw: boolean
   /** シーンをつなげる（前のシーンの続きから順に作って、つなぎ目のない 1 本にする。Studio だけ） */
   seamless: boolean
+  /** 脚本ができたら、絵 → 動画 → 1 本につなげる まで自動で続ける（api には送らない） */
+  autoRun: boolean
 }
 
 /** 登場人物の登録の元にできる履歴の画像と、ファイルのアップロード（動画の画面から渡す） */
@@ -155,15 +158,12 @@ export function StudioNewForm(props: Props) {
   const [genre, setGenre] = useState<StudioGenre>("illustration")
   const [transition, setTransition] = useState<StudioTransition>("fade")
   const [dance, setDance] = useState(false)
-  const [nsfw, setNsfw] = useState(false)
   const [seamlessOn, setSeamlessOn] = useState(false)
   // シーンをつなげるは Studio（標準）を選んでいて、使える人だけ
   const canSeamless = props.usage.seamlessAvailable === true && isH3
   const seamless = canSeamless && seamlessOn
   // つなげるときは 1 シーン 5 秒に固定（続きの窓は 5 秒だけ。10 秒の窓は GPU が時間切れになる）
   const sceneSec = seamless ? 5 : sceneSecChoice
-  // NSFW のトグルは全年齢の表示のときも出す（押すと 18 歳以上かを確かめる）
-  const canNsfw = props.usage.nsfwAvailable === true
   const [musicFile, setMusicFile] = useState<File | null>(null)
   const [bpm, setBpm] = useState(120)
   const [musicSec, setMusicSec] = useState<number | null>(null)
@@ -243,6 +243,44 @@ export function StudioNewForm(props: Props) {
     t`雪の朝、ひとりの魔法使い見習いが初めての魔法に挑戦する`,
   ]
   const isReady = theme.trim().length >= 2 && llmLeft > 0
+
+  const isSubmitDisabled =
+    props.isSubmitting || !isReady || (dance && (!musicFile || isAnalyzing))
+  /** autoRun = 脚本ができたら絵・動画・つなぎまで自動で続ける */
+  const submit = (autoRun: boolean) =>
+    props.onSubmit({
+      theme,
+      // 書いた登場人物 + 選んだ人物（名前と見た目の説明）
+      characters: [
+        characters.trim(),
+        ...savedIds
+          .map((id) => savedCharacters.find((character) => character.id === id))
+          .filter((character): character is VideoCharacter =>
+            Boolean(character),
+          )
+          .map(toCharacterLine),
+      ]
+        .filter(Boolean)
+        .join("\n"),
+      totalSec,
+      sceneSec,
+      aspect,
+      quality,
+      genre,
+      transition,
+      engine: isH3
+        ? h3Model === "singularity"
+          ? "h3"
+          : (`h3:${h3Model}` as const)
+        : "grok",
+      dance,
+      musicFile: dance ? musicFile : null,
+      bpm,
+      musicDurationSec: musicSec,
+      nsfw: false,
+      seamless,
+      autoRun,
+    })
 
   return (
     <div
@@ -418,11 +456,7 @@ export function StudioNewForm(props: Props) {
                     key={item.value}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => {
-                      setEngine(item.value)
-                      // NSFW は Studio だけで作れる
-                      if (item.value === "grok") setNsfw(false)
-                    }}
+                    onClick={() => setEngine(item.value)}
                     className={cn(
                       "flex flex-col items-start rounded-xl border px-3 py-2 text-left transition-colors",
                       selected
@@ -511,34 +545,6 @@ export function StudioNewForm(props: Props) {
               onChange={(event) => setSeamlessOn(event.target.checked)}
               className="size-5 shrink-0 accent-violet-600"
               data-testid="studio-seamless-toggle"
-            />
-          </label>
-        )}
-
-        {canNsfw && (
-          <label
-            className="flex items-center justify-between gap-3 rounded-xl border border-rose-300/60 bg-rose-50/60 p-3 dark:bg-rose-950/30"
-            data-testid="studio-nsfw"
-          >
-            <span className="flex flex-col">
-              <span className="font-semibold text-sm">{t`NSFW（18歳以上）`}</span>
-              <span className="text-muted-foreground text-xs">
-                {t`成人向けの動画にします。登場人物は成人だけ・Studio（標準）で作ります。オンにすると、18歳以上であり、登場人物が全員成人（18歳以上）であることに同意したものとします。`}
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              role="switch"
-              aria-checked={nsfw}
-              checked={nsfw}
-              onChange={(event) => {
-                // 確認の画面は出さない（オンにすることが、注釈への同意）
-                setNsfw(event.target.checked)
-                // NSFW は Studio だけで作れる
-                if (event.target.checked) setEngine("h3")
-              }}
-              className="size-5 accent-rose-600"
-              data-testid="studio-nsfw-toggle"
             />
           </label>
         )}
@@ -765,59 +771,35 @@ export function StudioNewForm(props: Props) {
           </div>
         </details>
 
-        <Button
-          size="lg"
-          className="h-12 rounded-xl bg-gradient-to-r from-violet-500 to-violet-700 font-bold text-base text-white shadow-md"
-          disabled={
-            props.isSubmitting ||
-            !isReady ||
-            (dance && (!musicFile || isAnalyzing))
-          }
-          onClick={() =>
-            props.onSubmit({
-              theme,
-              // 書いた登場人物 + 選んだ人物（名前と見た目の説明）
-              characters: [
-                characters.trim(),
-                ...savedIds
-                  .map((id) =>
-                    savedCharacters.find((character) => character.id === id),
-                  )
-                  .filter((character): character is VideoCharacter =>
-                    Boolean(character),
-                  )
-                  .map(toCharacterLine),
-              ]
-                .filter(Boolean)
-                .join("\n"),
-              totalSec,
-              sceneSec,
-              aspect,
-              quality,
-              genre,
-              transition,
-              engine: isH3
-                ? h3Model === "singularity"
-                  ? "h3"
-                  : (`h3:${h3Model}` as const)
-                : "grok",
-              dance,
-              musicFile: dance ? musicFile : null,
-              bpm,
-              musicDurationSec: musicSec,
-              nsfw: canNsfw && nsfw,
-              seamless,
-            })
-          }
-          data-testid="studio-create"
-        >
-          {props.isSubmitting ? (
-            <Loader2Icon className="mr-2 size-5 animate-spin" />
-          ) : (
+        <div className="flex flex-col gap-2">
+          <Button
+            size="lg"
+            className="h-12 rounded-xl bg-gradient-to-r from-fuchsia-500 to-violet-700 font-bold text-base text-white shadow-md"
+            disabled={isSubmitDisabled}
+            onClick={() => submit(true)}
+            data-testid="studio-create-auto"
+          >
+            {props.isSubmitting ? (
+              <Loader2Icon className="mr-2 size-5 animate-spin" />
+            ) : (
+              <WandSparklesIcon className="mr-2 size-5" />
+            )}
+            {props.isSubmitting
+              ? t`脚本を作っています…`
+              : t`全部まとめて作る（脚本→絵→動画→完成）`}
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="h-11 rounded-xl font-bold"
+            disabled={isSubmitDisabled}
+            onClick={() => submit(false)}
+            data-testid="studio-create"
+          >
             <SparklesIcon className="mr-2 size-5" />
-          )}
-          {props.isSubmitting ? t`脚本を作っています…` : t`脚本を作成`}
-        </Button>
+            {t`脚本だけ作って、1ステップずつ確かめる`}
+          </Button>
+        </div>
         {props.isSubmitting && (
           <StudioProgress
             compact

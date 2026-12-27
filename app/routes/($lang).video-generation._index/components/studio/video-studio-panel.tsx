@@ -1,13 +1,13 @@
 import { useLingui } from "@lingui/react/macro"
 import {
   ArrowLeftIcon,
+  CheckIcon,
   DownloadIcon,
-  FilmIcon,
   FolderIcon,
-  ImagesIcon,
   Loader2Icon,
   PlusIcon,
   SendIcon,
+  SquareIcon,
   Trash2Icon,
   WandSparklesIcon,
 } from "lucide-react"
@@ -32,7 +32,6 @@ import {
   type CharacterSources,
   StudioNewForm,
   type StudioNewInput,
-  StudioSteps,
 } from "~/routes/($lang).video-generation._index/components/studio/studio-new-form"
 import { StudioProgress } from "~/routes/($lang).video-generation._index/components/studio/studio-progress"
 import {
@@ -96,6 +95,26 @@ const readResume = (): { id: string; action: StudioResumeAction } | null => {
   }
 }
 
+/** 「全部まとめて作る」を続けている作品（再読み込みしても続ける。タブを閉じたら終わり） */
+const AUTO_RUN_KEY = "aipictors.videoStudio.autoRun"
+
+const readAutoRun = (): string | null => {
+  try {
+    return window.sessionStorage.getItem(AUTO_RUN_KEY)
+  } catch {
+    return null
+  }
+}
+
+const writeAutoRun = (id: string | null) => {
+  try {
+    if (id) window.sessionStorage.setItem(AUTO_RUN_KEY, id)
+    else window.sessionStorage.removeItem(AUTO_RUN_KEY)
+  } catch {
+    // 覚えられないときは、この画面の間だけ続ける
+  }
+}
+
 const clearResume = () => {
   try {
     window.sessionStorage.removeItem(RESUME_KEY)
@@ -132,6 +151,17 @@ export function VideoStudioPanel(props: Props) {
   const [purchaseAmount, setPurchaseAmount] = useState<number | undefined>(
     undefined,
   )
+  // 「全部まとめて作る」: この作品は 絵 → 動画 → 1 本につなげる まで自動で続ける
+  const [autoRunId, setAutoRunIdState] = useState<string | null>(null)
+  const setAutoRunId = (id: string | null) => {
+    setAutoRunIdState(id)
+    writeAutoRun(id)
+  }
+  useEffect(() => {
+    setAutoRunIdState(readAutoRun())
+  }, [])
+  // 同じ状態のまま同じ操作を 2 回したら止める（コイン不足・失敗の繰り返しで回り続けないように）
+  const autoRunLastRef = useRef<string | null>(null)
 
   const errorMessage = useCallback(
     (result: { code: string; message: string | null }) =>
@@ -325,6 +355,7 @@ export function VideoStudioPanel(props: Props) {
         musicFile: _file,
         bpm: _bpm,
         musicDurationSec: _sec,
+        autoRun,
         ...rest
       } = input
       const result = await studioRequest<StudioProject>("create", {
@@ -339,6 +370,10 @@ export function VideoStudioPanel(props: Props) {
       )
       open(result.data.nanoid)
       setProject(result.data)
+      if (autoRun) {
+        autoRunLastRef.current = null
+        setAutoRunId(result.data.nanoid)
+      }
     } finally {
       setIsCreating(false)
     }
@@ -580,6 +615,11 @@ export function VideoStudioPanel(props: Props) {
     }
   }
 
+  const concat = () =>
+    project
+      ? run("concat", "concat", { transition: project.settings.transition })
+      : Promise.resolve(false)
+
   // 購入から戻ってきた・購入画面を閉じたあと、残高が足りていれば控えた操作を続ける
   const balanceKey = `${freeBalance}:${premiumBalance}`
   useEffect(() => {
@@ -598,6 +638,64 @@ export function VideoStudioPanel(props: Props) {
     if (resume.action === "keyframes") keyframes.resume()
     // 残高・作品が変わったときだけ見る
   }, [project?.nanoid, balanceKey, isCoinDialogOpen])
+
+  // 「全部まとめて作る」: 今の状態から次の 1 歩を自動で進める（絵 → 動画 → 1 本につなげる → 完成で終わり）
+  const drawingNow =
+    Object.keys(keyframes.pending).length +
+    Object.values(keyframes.queued).filter(Boolean).length
+  const errorCount = Object.keys(keyframes.errors).length
+  useEffect(() => {
+    if (!project || autoRunId !== project.nanoid) return
+    if (busy !== null || isCoinDialogOpen || keyframes.blocked) return
+    if (project.status === "done" && project.resultUrl) {
+      setAutoRunId(null)
+      toast(t`全部できました。完成した動画を確かめてください`)
+      return
+    }
+    if (isRendering || drawingNow > 0) return
+    const withEndFrame = usesEndFrame(project) && keyframes.canEndFrame
+    const missing = project.scenes.filter(
+      (scene) => !scene.image || (withEndFrame && !scene.endImage),
+    ).length
+    const done = project.scenes.filter(
+      (scene) => scene.video?.status === "done" && !scene.video.stale,
+    ).length
+    const action =
+      missing > 0
+        ? "draw"
+        : done < project.scenes.length
+          ? "render"
+          : project.status !== "done"
+            ? "concat"
+            : null
+    if (action === null) return
+    if (action === "draw" && !keyframes.model) return
+    // 同じ状態で同じ操作を 2 回目に押すことになったら、自動を止めて本人に任せる
+    const signature = `${action}:${missing}:${done}:${errorCount}:${project.status}`
+    if (autoRunLastRef.current === signature) {
+      setAutoRunId(null)
+      toast(
+        t`自動で続けられなかったところがあります。下のボタンから続きを進めてください`,
+      )
+      return
+    }
+    autoRunLastRef.current = signature
+    if (action === "draw") drawAll()
+    else if (action === "render") void render()
+    else void concat()
+    // 作品・作業中の数・ダイアログが変わったときだけ見る
+  }, [
+    project,
+    autoRunId,
+    busy,
+    isCoinDialogOpen,
+    keyframes.blocked,
+    keyframes.model,
+    keyframes.canEndFrame,
+    isRendering,
+    drawingNow,
+    errorCount,
+  ])
 
   const remove = async () => {
     if (!project) return
@@ -766,14 +864,18 @@ export function VideoStudioPanel(props: Props) {
   const doneCount = project.scenes.filter(
     (scene) => scene.video?.status === "done" && !scene.video.stale,
   ).length
-  const step =
-    project.resultUrl && project.status === "done"
-      ? 4
-      : doneCount > 0 || isRendering
-        ? 3
-        : missingImages === 0
-          ? 2
-          : 1
+  const videosBusy = project.scenes.some((scene) =>
+    ["wait", "generating"].includes(scene.video?.status ?? ""),
+  )
+  const isDone = project.status === "done" && project.resultUrl !== null
+  const imagesReady = missingImages === 0 && drawingCount === 0
+  const canRender =
+    !locked &&
+    imagesReady &&
+    !videosBusy &&
+    (project.cost.pending > 0 || (project.cost.freeScenes ?? 0) > 0)
+  const canConcat = !locked && allVideosDone && !isDone
+  const isAutoRunning = autoRunId === project.nanoid
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 py-3 pb-24">
@@ -823,9 +925,6 @@ export function VideoStudioPanel(props: Props) {
           {t`削除`}
         </Button>
       </div>
-
-      {/* 手順（01 脚本 › 02 シーン › 03 動画。完成したら全部にチェック） */}
-      <StudioSteps current={step} />
 
       {project.resultUrl && (
         <div className="flex flex-col gap-2 rounded-2xl border bg-card p-3">
@@ -981,99 +1080,167 @@ export function VideoStudioPanel(props: Props) {
       {/* 進み具合（動画・つなぎを作っている間は必ず出す） */}
       {progressView && <StudioProgress view={progressView} />}
 
-      {/* 次にすること */}
-      <div className="sticky top-14 z-20 flex flex-wrap items-center gap-2 rounded-2xl border bg-background/95 p-3 shadow-sm backdrop-blur">
-        {locked ? (
-          <p className="flex items-center gap-2 text-sm">
-            <Loader2Icon className="size-4 animate-spin" />
-            {project.status === "rendering"
-              ? t`動画を作っています（${doneCount}/${project.scenes.length}）`
-              : t`シーンをつなげています…`}
-          </p>
-        ) : missingImages > 0 ? (
-          <>
-            <Button
-              onClick={drawAll}
-              disabled={toDraw === 0 || !keyframes.model}
-              data-testid="studio-draw-all"
-            >
-              <ImagesIcon className="mr-1 size-4" />
-              {drawingCount > 0 && toDraw === 0
-                ? t`絵を作っています（あと ${drawingCount} 枚）`
-                : t`絵をまとめて作る（${toDraw} 枚）`}
-              {imageCoins !== null && toDraw > 0 && (
-                <span className="ml-1 opacity-80">{t`${imageCoins * toDraw} コイン`}</span>
-              )}
-            </Button>
-            <p className="text-muted-foreground text-xs">
-              {t`絵を確かめて、気に入らないシーンは描き直してから動画にします`}
-            </p>
-          </>
-        ) : project.cost.pending > 0 || (project.cost.freeScenes ?? 0) > 0 ? (
-          <>
-            <Button
-              className="bg-gradient-to-r from-fuchsia-500 to-violet-500 font-bold text-white"
-              onClick={() => void render()}
-              disabled={busy !== null || drawingCount > 0}
-              data-testid="studio-render"
-            >
-              <WandSparklesIcon className="mr-1 size-4" />
-              {project.cost.pending > 0
-                ? t`動画にする（${project.cost.pending} プレミアムコイン）`
-                : t`動画にする（今月の無料）`}
-            </Button>
-            {renderEtaMin !== null && (
+      {/* 手順のボタン（① 絵 → ② 動画 → ③ 1 本にする）と、残りを全部まとめて作るボタン。いつも全部並べて、今押せるものだけ押せる */}
+      <div
+        className="sticky top-14 z-20 flex flex-col gap-2 rounded-2xl border bg-background/95 p-3 shadow-sm backdrop-blur"
+        data-testid="studio-actions"
+      >
+        <div className="grid gap-2 sm:grid-cols-3">
+          <StudioStepButton
+            number={1}
+            label={t`絵を作る`}
+            state={
+              missingImages === 0 && drawingCount === 0
+                ? "done"
+                : drawingCount > 0
+                  ? "working"
+                  : "ready"
+            }
+            detail={
+              missingImages === 0 && drawingCount === 0
+                ? t`全シーンの絵ができました`
+                : drawingCount > 0 && toDraw === 0
+                  ? t`作っています（あと ${drawingCount} 枚）`
+                  : imageCoins !== null
+                    ? t`${toDraw} 枚・${imageCoins * toDraw} コイン`
+                    : t`${toDraw} 枚`
+            }
+            disabled={locked || toDraw === 0 || !keyframes.model}
+            onClick={drawAll}
+            testId="studio-draw-all"
+          />
+          <StudioStepButton
+            number={2}
+            label={t`動画にする`}
+            state={
+              allVideosDone
+                ? "done"
+                : videosBusy || project.status === "rendering"
+                  ? "working"
+                  : canRender
+                    ? "ready"
+                    : "waiting"
+            }
+            detail={
+              allVideosDone
+                ? t`全シーンの動画ができました`
+                : videosBusy || project.status === "rendering"
+                  ? t`作っています（${doneCount}/${project.scenes.length}）`
+                  : !imagesReady
+                    ? t`先に①で絵を作ります`
+                    : project.cost.pending > 0
+                      ? t`${project.cost.pending} プレミアムコイン`
+                      : t`今月の無料`
+            }
+            disabled={!canRender || busy !== null}
+            onClick={() => void render()}
+            highlight={canRender}
+            testId="studio-render"
+          />
+          <StudioStepButton
+            number={3}
+            label={t`1本につなげる`}
+            state={
+              isDone
+                ? "done"
+                : project.status === "concatenating" ||
+                    project.status === "decoding"
+                  ? "working"
+                  : canConcat
+                    ? "ready"
+                    : "waiting"
+            }
+            detail={
+              isDone
+                ? t`完成しました`
+                : canConcat
+                  ? t`無料`
+                  : t`②の動画ができたら押せます`
+            }
+            disabled={!canConcat || busy !== null}
+            onClick={() => void concat()}
+            highlight={canConcat}
+            testId="studio-concat"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {isAutoRunning ? (
+            <>
               <p
-                className="text-muted-foreground text-xs"
-                data-testid="studio-render-eta"
+                className="flex items-center gap-2 font-semibold text-sm text-violet-700 dark:text-violet-200"
+                data-testid="studio-auto-running"
               >
-                {project.settings.seamless
-                  ? t`完成まで目安 約${renderEtaMin}分（シーンをつなげるぶん長め）`
-                  : t`完成まで目安 約${renderEtaMin}分`}
+                <Loader2Icon className="size-4 animate-spin" />
+                {t`全部まとめて作っています。完成まで自動で進みます（このページを開いたままにしてください）`}
               </p>
-            )}
-            {(project.cost.freeScenes ?? 0) > 0 && (
-              <p className="font-semibold text-emerald-700 text-xs dark:text-emerald-300">
-                {t`サブスクの無料: ${project.cost.freeScenes} シーン分は無料（今月あと ${project.cost.freeSecLeft ?? 0} 秒）`}
-              </p>
-            )}
-            <p className="text-muted-foreground text-xs">
-              {premiumBalance !== null &&
-                t`残り ${premiumBalance} プレミアムコイン`}
-            </p>
-          </>
-        ) : allVideosDone ? (
-          <>
-            <Button
-              onClick={() =>
-                void run("concat", "concat", {
-                  transition: project.settings.transition,
-                })
-              }
-              disabled={
-                busy !== null ||
-                (project.status === "done" && project.resultUrl !== null)
-              }
-              data-testid="studio-concat"
+              <Button
+                size="sm"
+                variant="outline"
+                className="ml-auto"
+                onClick={() => setAutoRunId(null)}
+              >
+                <SquareIcon className="mr-1 size-3.5" />
+                {t`自動を止める`}
+              </Button>
+            </>
+          ) : (
+            !isDone && (
+              <Button
+                className="bg-gradient-to-r from-fuchsia-500 to-violet-600 font-bold text-white"
+                disabled={busy !== null}
+                onClick={() => {
+                  autoRunLastRef.current = null
+                  setAutoRunId(project.nanoid)
+                }}
+                data-testid="studio-auto-run"
+              >
+                <WandSparklesIcon className="mr-1 size-4" />
+                {t`残りを全部まとめて作る`}
+                {premiumNeed > 0 && (
+                  <span className="ml-1 opacity-80">
+                    {t`（目安 ${premiumNeed} プレミアムコイン）`}
+                  </span>
+                )}
+              </Button>
+            )
+          )}
+          {!isAutoRunning && !isDone && renderEtaMin !== null && (
+            <p
+              className="text-muted-foreground text-xs"
+              data-testid="studio-render-eta"
             >
-              <FilmIcon className="mr-1 size-4" />
-              {project.status === "done"
-                ? t`完成しています`
-                : t`つなげて1本にする（無料）`}
-            </Button>
+              {project.settings.seamless
+                ? t`動画の完成まで目安 約${renderEtaMin}分（シーンをつなげるぶん長め）`
+                : t`動画の完成まで目安 約${renderEtaMin}分`}
+            </p>
+          )}
+          {canConcat && (
             <select
               value={project.settings.transition}
               onChange={(event) =>
-                void run("concat", "concat", { transition: event.target.value })
+                void run("save", "update", {
+                  settings: { transition: event.target.value },
+                })
               }
-              className="h-9 rounded-md border bg-background px-2 text-sm"
+              className="ml-auto h-9 rounded-md border bg-background px-2 text-sm"
               aria-label={t`シーンのつなぎ`}
             >
               <option value="fade">{t`フェードでつなぐ`}</option>
               <option value="cut">{t`カットでつなぐ`}</option>
             </select>
-          </>
-        ) : null}
+          )}
+        </div>
+        {(project.cost.freeScenes ?? 0) > 0 && !allVideosDone && (
+          <p className="font-semibold text-emerald-700 text-xs dark:text-emerald-300">
+            {t`サブスクの無料: ${project.cost.freeScenes} シーン分は無料（今月あと ${project.cost.freeSecLeft ?? 0} 秒）`}
+          </p>
+        )}
+        {!imagesReady && !isAutoRunning && (
+          <p className="text-muted-foreground text-xs">
+            {t`絵を確かめて、気に入らないシーンは描き直してから②で動画にできます`}
+          </p>
+        )}
       </div>
 
       <div
@@ -1141,7 +1308,7 @@ export function VideoStudioPanel(props: Props) {
       </div>
 
       <p className="text-muted-foreground text-xs">
-        {t`作成日 ${new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)}・動画は全年齢向けの内容だけ作れます`}
+        {t`作成日 ${new Date(project.createdAt * 1000).toLocaleDateString(i18n.locale)}`}
       </p>
 
       <LazyPurchasePremiumCoinsDialog
@@ -1158,6 +1325,68 @@ export function VideoStudioPanel(props: Props) {
         hideTrigger
       />
     </div>
+  )
+}
+
+/** 手順のボタン 1 つ（番号・名前・状態・説明）。できた手順はチェック、作っている手順はくるくる */
+function StudioStepButton(props: {
+  number: number
+  label: string
+  state: "done" | "working" | "ready" | "waiting"
+  detail: string
+  disabled: boolean
+  onClick: () => void
+  highlight?: boolean
+  testId: string
+}) {
+  return (
+    <button
+      type="button"
+      onClick={props.onClick}
+      disabled={props.disabled}
+      data-testid={props.testId}
+      data-state={props.state}
+      className={cn(
+        "flex items-center gap-3 rounded-xl border px-3 py-2 text-left transition-colors disabled:cursor-default",
+        props.state === "done"
+          ? "border-emerald-300 bg-emerald-50 dark:bg-emerald-950/30"
+          : props.highlight
+            ? "border-violet-500 bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white shadow-sm hover:opacity-90"
+            : props.state === "ready" && !props.disabled
+              ? "border-violet-400 bg-violet-50 hover:bg-violet-100 dark:bg-violet-950/40"
+              : "bg-muted/40 text-muted-foreground",
+      )}
+    >
+      <span
+        className={cn(
+          "flex size-8 shrink-0 items-center justify-center rounded-full font-bold text-sm",
+          props.state === "done"
+            ? "bg-emerald-500 text-white"
+            : props.highlight
+              ? "bg-white/25 ring-1 ring-white/60"
+              : "bg-background ring-1 ring-border",
+        )}
+      >
+        {props.state === "done" ? (
+          <CheckIcon className="size-4" />
+        ) : props.state === "working" ? (
+          <Loader2Icon className="size-4 animate-spin" />
+        ) : (
+          props.number
+        )}
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="font-bold text-sm">{props.label}</span>
+        <span
+          className={cn(
+            "truncate text-xs",
+            props.highlight ? "text-white/90" : "text-muted-foreground",
+          )}
+        >
+          {props.detail}
+        </span>
+      </span>
+    </button>
   )
 }
 
