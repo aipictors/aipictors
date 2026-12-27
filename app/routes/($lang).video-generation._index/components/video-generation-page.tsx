@@ -155,7 +155,7 @@ export function VideoGenerationPage() {
   // 動画のエンジン（標準は Studio = MiniMax H3。従来モデルも選べる。選んだものは覚える）
   const [engine, setEngineState] = useState<VideoEngine>("h3")
   // Studio の本体（標準 / DaSiWa）。選んだものは覚える
-  const [h3Model, setH3ModelState] = useState<VideoH3Model>("default")
+  const [h3Model, setH3ModelState] = useState<VideoH3Model>("singularity")
   // 内容: auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け（Studio だけ）
   const [contentMode, setContentModeState] = useState<VideoContentMode>("auto")
   const [aspect, setAspect] = useState<VideoAspect>("LANDSCAPE")
@@ -360,7 +360,7 @@ export function VideoGenerationPage() {
   const setH3Model = (next: VideoH3Model) => {
     setH3ModelState(next)
     try {
-      if (next === "dasiwa")
+      if (next !== "singularity")
         window.localStorage.setItem(H3_MODEL_STORAGE_KEY, next)
       else window.localStorage.removeItem(H3_MODEL_STORAGE_KEY)
     } catch {
@@ -406,8 +406,10 @@ export function VideoGenerationPage() {
       if (window.localStorage.getItem(ENGINE_STORAGE_KEY) === "grok") {
         setEngineState("grok")
       }
-      if (window.localStorage.getItem(H3_MODEL_STORAGE_KEY) === "dasiwa") {
-        setH3ModelState("dasiwa")
+      // 選んだ本体を戻す（何も選んでいなければ既定の Singularity）
+      const savedH3Model = window.localStorage.getItem(H3_MODEL_STORAGE_KEY)
+      if (savedH3Model === "dasiwa" || savedH3Model === "official") {
+        setH3ModelState(savedH3Model)
       }
     } catch {
       // 標準のまま
@@ -640,7 +642,7 @@ export function VideoGenerationPage() {
             ? wantsFree
             : undefined,
         // 内容を「全年齢向け」にしたときは、engine の後ろに ":allages" を付ける（api が成人向けに切り替えないようにする）
-        // Studio の本体が DaSiWa のときは ":dasiwa" も付ける（"h3:dasiwa:allages"）
+        // Studio の本体が既定（Singularity）以外のときは ":dasiwa" / ":official" も付ける（"h3:dasiwa:allages"）
         engine: `${withH3Model(isNsfw ? "h3" : config?.h3Available ? engine : "grok", h3Model)}${
           contentMode === "allages" && nsfwAllowed ? ":allages" : ""
         }`,

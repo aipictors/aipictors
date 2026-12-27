@@ -66,7 +66,7 @@ type Props = {
     /** いまの作り方・画質で H3 が使われるか（文章から・高画質は従来モデル） */
     applies: boolean
   } | null
-  /** Studio の本体（標準 / DaSiWa）。Studio で作るときだけ渡す */
+  /** Studio の本体（Singularity / 公式 / DaSiWa）。Studio で作るときだけ渡す */
   h3Model?: {
     value: VideoH3Model
     onChange: (model: VideoH3Model) => void
@@ -86,14 +86,21 @@ type Props = {
 export type VideoEngine = "h3" | "grok"
 
 /**
- * Studio（H3）の本体。default = 公式 / dasiwa = DaSiWa GXS3 v6 Turbo（アニメ表現・アクション寄り。コインは同じ）。
- * api には engine の後ろに ":dasiwa" を付けて送る
+ * Studio（H3）の本体（コインはどれも同じ）。
+ * singularity = SingularityV3 × 10ErosMax（既定。カット割り・動き・体の形が安定）/ official = 公式 / dasiwa = DaSiWa GXS3 v6 Turbo（アニメ表現・アクション寄り）。
+ * api には engine の後ろに印を付けて送る（既定は印なし、":official" / ":dasiwa"）
  */
-export type VideoH3Model = "default" | "dasiwa"
+export type VideoH3Model = "singularity" | "official" | "dasiwa"
 
-/** engine に Studio の本体の印を付ける（Studio 以外・公式はそのまま） */
+export const VIDEO_H3_MODELS: VideoH3Model[] = [
+  "singularity",
+  "official",
+  "dasiwa",
+]
+
+/** engine に Studio の本体の印を付ける（Studio 以外・既定はそのまま） */
 export const withH3Model = (engine: string, model: VideoH3Model) =>
-  engine === "h3" && model === "dasiwa" ? "h3:dasiwa" : engine
+  engine === "h3" && model !== "singularity" ? `h3:${model}` : engine
 
 /**
  * 内容の選び方。auto = 全年齢向けで作り、R18 などと判断されたら自動で NSFW（Studio）/ allages = 成人向けにしない / nsfw = 成人向け
@@ -149,27 +156,35 @@ export function VideoSettings(props: Props) {
             <p className="text-muted-foreground text-xs">
               {props.h3Model.value === "dasiwa"
                 ? t`DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）。Powered by MiniMax H3`
-                : t`標準は絵柄を保ったまま自然に動かします`}
+                : props.h3Model.value === "official"
+                  ? t`公式は MiniMax H3 そのままのモデルです（コインは同じ）`
+                  : t`Singularity はカット割り・動き・体の形が安定しやすい派生モデルです（おすすめ。コインは同じ）。Powered by MiniMax H3`}
             </p>
           }
         >
-          <button
-            type="button"
-            aria-pressed={props.h3Model.value === "default"}
-            onClick={() => props.h3Model?.onChange("default")}
-            className={chipClass(props.h3Model.value === "default")}
-          >
-            {t`標準`}
-          </button>
-          <button
-            type="button"
-            aria-pressed={props.h3Model.value === "dasiwa"}
-            onClick={() => props.h3Model?.onChange("dasiwa")}
-            className={chipClass(props.h3Model.value === "dasiwa")}
-          >
-            DaSiWa
-            <span className="ml-1 text-xs opacity-80">{t`アニメ・アクション`}</span>
-          </button>
+          {VIDEO_H3_MODELS.map((model) => (
+            <button
+              key={model}
+              type="button"
+              aria-pressed={props.h3Model?.value === model}
+              onClick={() => props.h3Model?.onChange(model)}
+              className={chipClass(props.h3Model?.value === model)}
+            >
+              {model === "singularity" ? (
+                <>
+                  Singularity
+                  <span className="ml-1 text-xs opacity-80">{t`おすすめ`}</span>
+                </>
+              ) : model === "official" ? (
+                t`公式`
+              ) : (
+                <>
+                  DaSiWa
+                  <span className="ml-1 text-xs opacity-80">{t`アニメ・アクション`}</span>
+                </>
+              )}
+            </button>
+          ))}
         </Field>
       )}
       {props.taste && (

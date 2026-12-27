@@ -40,10 +40,11 @@ import {
   studioEtaSec,
 } from "~/routes/($lang).video-generation._index/utils/video-studio-api"
 import { scriptProgress } from "~/routes/($lang).video-generation._index/utils/video-studio-progress"
+import type { VideoH3Model } from "~/routes/($lang).video-generation._index/components/video-settings"
 
 export type StudioNewInput = {
-  /** "h3:dasiwa" = Studio の本体を DaSiWa にする（api が settings.h3Model にする） */
-  engine: StudioEngine | "h3:dasiwa"
+  /** "h3:dasiwa" / "h3:official" = Studio の本体を DaSiWa / 公式にする（印なしは既定の Singularity。api が settings.h3Model にする） */
+  engine: StudioEngine | "h3:dasiwa" | "h3:official"
   theme: string
   characters: string
   totalSec: number
@@ -149,8 +150,8 @@ export function StudioNewForm(props: Props) {
     props.usage.h3Available ? "h3" : "grok",
   )
   const isH3 = engine === "h3" && props.usage.h3Available === true
-  // Studio の本体（標準 / DaSiWa。コインは同じ）
-  const [dasiwa, setDasiwa] = useState(false)
+  // Studio の本体（Singularity / 公式 / DaSiWa。コインは同じ）
+  const [h3Model, setH3Model] = useState<VideoH3Model>("singularity")
   const [genre, setGenre] = useState<StudioGenre>("illustration")
   const [transition, setTransition] = useState<StudioTransition>("fade")
   const [dance, setDance] = useState(false)
@@ -444,18 +445,19 @@ export function StudioNewForm(props: Props) {
               >
                 {(
                   [
-                    { value: false, label: t`標準` },
-                    { value: true, label: t`DaSiWa（アニメ・アクション）` },
+                    { value: "singularity", label: t`Singularity（おすすめ）` },
+                    { value: "official", label: t`公式` },
+                    { value: "dasiwa", label: t`DaSiWa（アニメ・アクション）` },
                   ] as const
                 ).map((item) => (
                   <button
-                    key={String(item.value)}
+                    key={item.value}
                     type="button"
-                    aria-pressed={dasiwa === item.value}
-                    onClick={() => setDasiwa(item.value)}
+                    aria-pressed={h3Model === item.value}
+                    onClick={() => setH3Model(item.value)}
                     className={cn(
                       "rounded-full border px-3 py-1 text-xs transition-colors",
-                      dasiwa === item.value
+                      h3Model === item.value
                         ? "border-violet-500 bg-violet-50 font-bold ring-1 ring-violet-500 dark:bg-violet-950/50"
                         : "bg-background hover:border-violet-300",
                     )}
@@ -467,9 +469,11 @@ export function StudioNewForm(props: Props) {
             )}
             <span className="text-muted-foreground text-xs">
               {isH3
-                ? dasiwa
+                ? h3Model === "dasiwa"
                   ? t`DaSiWa はアニメの表現・アクション・映像美を強めた派生モデルです（コインは同じ）`
-                  : t`最初と最後の絵の間を自然に動かします`
+                  : h3Model === "official"
+                    ? t`公式は MiniMax H3 そのままのモデルです（コインは同じ）`
+                    : t`Singularity はカット割り・動き・体の形が安定しやすい派生モデルです（おすすめ。コインは同じ）`
                 : t`従来モデルは出来上がりが速い代わりに、動きが崩れることがあります`}
             </span>
           </div>
@@ -792,7 +796,11 @@ export function StudioNewForm(props: Props) {
               quality,
               genre,
               transition,
-              engine: isH3 ? (dasiwa ? "h3:dasiwa" : "h3") : "grok",
+              engine: isH3
+                ? h3Model === "singularity"
+                  ? "h3"
+                  : (`h3:${h3Model}` as const)
+                : "grok",
               dance,
               musicFile: dance ? musicFile : null,
               bpm,

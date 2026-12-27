@@ -4561,6 +4561,8 @@ msgstr "🎉 ยินดีด้วยกับโพสต์แรก!"
 #: app/routes/($lang).events.$event._index/route.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-model-section.tsx
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "公式"
 msgstr "ทางการ"
 
@@ -5544,6 +5546,11 @@ msgstr "ต้องเข้าสู่ระบบเพื่อเพิ่
 #: app/routes/($lang).events.$event._index/route.tsx
 msgid "AIイラスト企画「{eventTitle}」開催中！{mainTagText} を付けて投稿すると参加できます"
 msgstr "กำลังจัดอีเวนต์ภาพ AI “{eventTitle}”! โพสต์พร้อมติด {mainTagText} เพื่อเข้าร่วมได้เลย"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "公式は MiniMax H3 そのままのモデルです（コインは同じ）"
+msgstr "ทางการคือโมเดล MiniMax H3 ดั้งเดิม (เหรียญเท่ากัน)"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "選んでいる日"
@@ -12529,6 +12536,10 @@ msgctxt "Move"
 msgid "移動"
 msgstr "ย้าย"
 
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
+msgid "Singularity はカット割り・動き・体の形が安定しやすい派生モデルです（おすすめ。コインは同じ）。Powered by MiniMax H3"
+msgstr "Singularity เป็นโมเดลดัดแปลงที่การตัดฉาก การเคลื่อนไหว และรูปร่างคงที่กว่า (แนะนำ เหรียญเท่ากัน). Powered by MiniMax H3"
+
 #: app/routes/($lang).generation._index/components/generation-task-editable-card.tsx
 msgid "削除しました。"
 msgstr "ลบแล้ว"
@@ -13664,6 +13675,10 @@ msgstr "ข้อมูลที่จะถูกลบ"
 msgid "GitHubで確認"
 msgstr "ดูบน GitHub"
 
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "Singularity はカット割り・動き・体の形が安定しやすい派生モデルです（おすすめ。コインは同じ）"
+msgstr "Singularity เป็นโมเดลดัดแปลงที่การตัดฉาก การเคลื่อนไหว และรูปร่างคงที่กว่า (แนะนำ เหรียญเท่ากัน)"
+
 #: app/routes/($lang).generation_.studio/utils/studio-object-library.ts
 msgid "キッチン・家電"
 msgstr "ครัวและเครื่องใช้ไฟฟ้า"
@@ -14307,7 +14322,6 @@ msgstr "รางวัลครีเอเตอร์ (ถอนเงิน)
 #: app/routes/($lang).generation_.studio/utils/studio-doll-shape.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 #: app/routes/($lang).generation._index/components/config-view/generation-config-output.tsx
-#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-detail-dialog.tsx
 msgid "標準"
@@ -16591,8 +16605,8 @@ msgid "待ち時間が減って、作れる枚数が増える"
 msgstr "รอน้อยลง สร้างได้มากขึ้น"
 
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
-msgid "標準は絵柄を保ったまま自然に動かします"
-msgstr "มาตรฐานจะขยับภาพอย่างเป็นธรรมชาติโดยคงลายเส้นไว้"
+#~ msgid "標準は絵柄を保ったまま自然に動かします"
+#~ msgstr "มาตรฐานจะขยับภาพอย่างเป็นธรรมชาติโดยคงลายเส้นไว้"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "いいねした作品"
@@ -22409,8 +22423,8 @@ msgid "R18 の小説・コラムの一覧（/r/novels・/r/notes）を追加"
 msgstr "เพิ่มรายการนิยายและบทความ R18 (/r/novels, /r/notes)"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
-msgid "最初と最後の絵の間を自然に動かします"
-msgstr "สร้างการเคลื่อนไหวที่นุ่มนวลระหว่างภาพแรกและภาพสุดท้าย"
+#~ msgid "最初と最後の絵の間を自然に動かします"
+#~ msgstr "สร้างการเคลื่อนไหวที่นุ่มนวลระหว่างภาพแรกและภาพสุดท้าย"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "11月21日から作品が並びます。最初の1枚を投稿してみませんか？"
@@ -26171,6 +26185,7 @@ msgstr "ทดลองใช้ {plan} ฟรี (หลังทดลอง {
 #: app/routes/($lang)._main.styles._index/components/styles-page.tsx
 #: app/routes/($lang).generation_.studio/components/studio-guide-mode.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+#: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "おすすめ"
 msgstr "แนะนำ"
 
@@ -33686,6 +33701,10 @@ msgstr "จำนวนการซื้อ"
 #: app/routes/($lang)._main.pictor-chan.run._index/components/pictor-run-landing.tsx
 msgid "ランキングにのるには？"
 msgstr "ทำอย่างไรถึงจะติดอันดับ?"
+
+#: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
+msgid "Singularity（おすすめ）"
+msgstr "Singularity (แนะนำ)"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "ネオンピンク"
@@ -43264,6 +43283,10 @@ msgstr "ดอกกุหลาบและช่อลอเรลสีทอ
 #: app/routes/($lang)._main.gacha.rates/route.tsx
 msgid "（獲得済み）"
 msgstr "(ได้รับแล้ว)"
+
+#: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
+msgid "Studio（Singularity）"
+msgstr "Studio (Singularity)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "生成の順番"

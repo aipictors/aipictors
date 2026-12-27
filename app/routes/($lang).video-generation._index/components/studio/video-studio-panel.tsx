@@ -801,7 +801,9 @@ export function VideoStudioPanel(props: Props) {
           {project.settings.engine === "h3"
             ? project.settings.h3Model === "dasiwa"
               ? t`Studio（DaSiWa）`
-              : t`Studio（MiniMax H3）`
+              : project.settings.h3Model === "singularity"
+                ? t`Studio（Singularity）`
+                : t`Studio（MiniMax H3）`
             : project.settings.quality === "pro"
               ? t`従来モデル・高品質`
               : t`従来モデル・お手軽`}
