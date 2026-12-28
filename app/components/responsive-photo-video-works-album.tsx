@@ -86,6 +86,9 @@ export function ResponsivePhotoVideoWorksAlbum(props: Props): React.ReactNode {
         targetRowHeight={
           props.targetRowHeight !== undefined ? props.targetRowHeight : 240
         }
+        // 1 段しかないとき（動画が数本の人のページ）は幅いっぱいに広げず、この高さまでにする。
+        // 縦長 2 本が高さ 940px に引き伸ばされてぼけていた
+        rowConstraints={{ singleRowMaxHeight: 400 }}
         sizes={{
           size: "calc(100vw - 240px)",
           sizes: [{ viewport: "(max-width: 960px)", size: "100vw" }],
