@@ -494,7 +494,14 @@ export const createEdgePageCache = (version: string) => {
           edgeTtl.ttl - (storedAt ? (Date.now() - storedAt) / 1000 : 0),
         )
       : 0
-    if (edgeTtl && remaining > 0 && canShareAcrossEdge(request)) {
+    // クローラー向けの控え（BOT-*）は前の版の HTML のことがある。配信のキャッシュは UA で分けないので、保存すると
+    // ふつうの閲覧者にもデプロイで消えた manifest を指すページが出て、ボタン（動画の再生など）を押すと再読み込みを繰り返す
+    if (
+      edgeTtl &&
+      remaining > 0 &&
+      !state.startsWith("BOT-") &&
+      canShareAcrossEdge(request)
+    ) {
       headers.set(
         "CDN-Cache-Control",
         `public, max-age=${remaining}, stale-while-revalidate=${Math.min(edgeTtl.swr, MAX_EDGE_SWR_SECONDS)}`,
