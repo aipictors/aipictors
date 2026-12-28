@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from "bun:test"
+import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { createEdgePageCache } from "~/lib/edge-page-cache"
 import { getGridLayout } from "~/utils/grid-layout"
 import { getLayoutHint } from "~/utils/layout-hint"
@@ -16,6 +16,11 @@ beforeEach(() => {
       delete: async (request: Request) => store.delete(request.url),
     },
   }
+})
+
+// 他のテストファイルに偽のキャッシュを残さない（検索のテストが偽のキャッシュに当たって落ちる）
+afterEach(() => {
+  delete (globalThis as unknown as { caches?: unknown }).caches
 })
 
 const GOOGLEBOT =
