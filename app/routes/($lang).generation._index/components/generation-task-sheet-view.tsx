@@ -309,15 +309,20 @@ export function GenerationTaskSheetView(props: Props) {
       return
     }
 
-    await protectTask({
-      variables: {
-        input: {
-          nanoid: taskNanoid,
-          isProtected: !isProtected,
+    // 上限に届いているときなどはサーバーが断る。以前は何も出ず、押しても読み込みのあと鍵がかからないだけに見えていた
+    try {
+      await protectTask({
+        variables: {
+          input: {
+            nanoid: taskNanoid,
+            isProtected: !isProtected,
+          },
         },
-      },
-    })
-    setIsProtected(!isProtected)
+      })
+      setIsProtected(!isProtected)
+    } catch (error) {
+      toast(toLocalizedErrorMessage(i18n, error, t`エラーが発生しました`))
+    }
   }
 
   /**

@@ -6,22 +6,17 @@ import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { useGenerationQuery } from "~/routes/($lang).generation._index/hooks/use-generation-query"
 
-/** サーバーの 1 回の上限（aipictors-system の graphql.limitMax） */
-const PAGE_SIZE = 128
-
 /**
- * 保護している生成履歴（nanoid とメモ）。プレミアムは 200 枚まで保護できるので、2 ページ目はプレミアムのときだけ取る
+ * 保護している生成履歴（nanoid とメモ）。保護だけの一覧はサーバーが継続特典を足した上限（500 枚）まで 1 回で返す
+ * （aipictors-system の PROTECTED_IMAGE_GENERATION_RESULTS_LIMIT_MAX）。
+ * 以前は 128 枚ずつ 2 回取っていたが、aipictors-api が 1 回 100 件で切っていて 101〜128 枚目が抜け、
+ * 150 枚保護している人に 122 枚と出て、上限に届いているのに保護できない理由が分からなかった
  */
 export const viewerProtectedImageGenerationResultsQuery = graphql(
-  `query ViewerProtectedImageGenerationResults($isSecondPage: Boolean!) {
+  `query ViewerProtectedImageGenerationResults {
     viewer {
       id
-      protectedFirst: imageGenerationResults(offset: 0, limit: 128, where: { isProtected: true }) {
-        id
-        nanoid
-        memo
-      }
-      protectedSecond: imageGenerationResults(offset: 128, limit: 128, where: { isProtected: true }) @include(if: $isSecondPage) {
+      imageGenerationResults(offset: 0, limit: 500, where: { isProtected: true }) {
         id
         nanoid
         memo
@@ -69,14 +64,12 @@ export function useProtectedGenerationResults(
     viewerProtectedImageGenerationResultsQuery,
     {
       skip: authContext.isLoading || authContext.isNotLoggedIn,
-      variables: { isSecondPage: maxProtectedCount > PAGE_SIZE },
       fetchPolicy: props.fetchPolicy ?? "cache-and-network",
     },
   )
-  const results: ProtectedResult[] = [
-    ...(data?.viewer?.protectedFirst ?? []),
-    ...(data?.viewer?.protectedSecond ?? []),
-  ].flatMap((result) =>
+  const results: ProtectedResult[] = (
+    data?.viewer?.imageGenerationResults ?? []
+  ).flatMap((result) =>
     typeof result.nanoid === "string"
       ? [{ nanoid: result.nanoid, memo: result.memo ?? null }]
       : [],
