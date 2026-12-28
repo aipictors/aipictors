@@ -219,8 +219,13 @@ export function PostImageFormUploader(props: Props) {
       }
 
       if (nextItems.length === 0 && file.type === "image/png") {
-        const pngInfo = await getExtractInfoFromPNG(file)
-        props.onChangeImageInformation(pngInfo)
+        // PNG 情報が読めない画像（拡張子だけ PNG など）でも画像の読み込みは続ける
+        try {
+          const pngInfo = await getExtractInfoFromPNG(file)
+          props.onChangeImageInformation(pngInfo)
+        } catch (error) {
+          console.error(error)
+        }
       }
 
       try {

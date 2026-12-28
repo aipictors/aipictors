@@ -73,6 +73,13 @@ const extractInfoFromPNG = (file: File): Promise<PNGChunk[]> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
     reader.onload = () => {
+      try {
+        parseChunks()
+      } catch (error) {
+        reject(error)
+      }
+    }
+    const parseChunks = () => {
       const buffer = reader.result as ArrayBuffer
       const view = new DataView(buffer)
 
