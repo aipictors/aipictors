@@ -7429,7 +7429,7 @@ msgstr "Ao registrar tags usadas com frequência, como nomes de personagens, voc
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "特典の一覧"
-msgstr ""
+msgstr "Lista de benefícios"
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
@@ -7538,7 +7538,7 @@ msgstr "Tenho 18 anos ou mais (necessário para vender/sacar produtos R-18)."
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "年間カレンダー"
-msgstr ""
+msgstr "Calendário anual"
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).requests.new/route.tsx
@@ -17666,7 +17666,7 @@ msgstr "Falha ao processar a exclusão da conta."
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。"
-msgstr ""
+msgstr "Crie um calendário de 12 meses com suas próprias obras e salve como imagem para impressão."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
@@ -25622,7 +25622,7 @@ msgstr "Excluir {0} obras?"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "投稿した作品で楽しめるアイテムです。使いたいものを選んでください。"
-msgstr ""
+msgstr "Itens para curtir com suas obras publicadas. Escolha o que deseja usar."
 
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
@@ -35279,7 +35279,7 @@ msgstr "O que você deseja"
 #: app/config.ts
 msgctxt "meta"
 msgid "Items you can enjoy with your own works"
-msgstr ""
+msgstr "Itens para curtir com suas próprias obras"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の記録"
@@ -45104,7 +45104,7 @@ msgstr "Não foi possível verificar as informações de compra do Google Play."
 #: app/config.ts
 msgctxt "meta"
 msgid "特典"
-msgstr ""
+msgstr "Benefícios"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "追加するタグを入力"
@@ -47259,7 +47259,7 @@ msgstr "Conquistas de {name} Nv.{level} ({unlockedCount}/{totalCount})"
 #: app/routes/($lang).my/components/my-contents.tsx
 msgctxt "Perks"
 msgid "特典"
-msgstr ""
+msgstr "Benefícios"
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx
