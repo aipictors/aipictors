@@ -23,6 +23,10 @@ import {
   SelectValue,
 } from "~/components/ui/select"
 import {
+  isAuthorshipComplete,
+  UserModelAuthorshipFields,
+} from "~/components/user-models/user-model-authorship-fields"
+import {
   useMyUserModels,
   userModelsQueryKeys,
 } from "~/components/user-models/use-user-models"
@@ -70,6 +74,9 @@ type Draft = {
   baseModel: UserModelBaseModel
   rating: UserModelRating
   triggerWords: string
+  isOriginal: boolean | null
+  sourceUrl: string | null
+  sourceCreator: string | null
 }
 
 /**
@@ -87,6 +94,9 @@ export function ModelLibraryUploadDialog(props: Props) {
     baseModel: "SDXL",
     rating: "G",
     triggerWords: "",
+    isOriginal: null,
+    sourceUrl: null,
+    sourceCreator: null,
   })
 
   useEffect(() => {
@@ -109,6 +119,9 @@ export function ModelLibraryUploadDialog(props: Props) {
         rating: "G",
         triggerWords:
           kind === "LORA" ? (result?.triggerWords ?? []).join(", ") : "",
+        isOriginal: null,
+        sourceUrl: null,
+        sourceCreator: null,
       })
     })
     return () => {
@@ -130,6 +143,10 @@ export function ModelLibraryUploadDialog(props: Props) {
       toast(t`名前を入力してください`)
       return
     }
+    if (!isAuthorshipComplete(draft)) {
+      toast(t`作者を選んでください（他の人のモデルは元の URL と作者名も）`)
+      return
+    }
     const fields: UserModelEditableFields = {
       name: draft.name.trim(),
       description: "",
@@ -140,6 +157,11 @@ export function ModelLibraryUploadDialog(props: Props) {
       tags: [],
       thumbnailUrl: null,
       sampleImageUrls: [],
+      isOriginal: draft.isOriginal,
+      sourceUrl: draft.isOriginal ? null : draft.sourceUrl?.trim() || null,
+      sourceCreator: draft.isOriginal
+        ? null
+        : draft.sourceCreator?.trim() || null,
     }
     enqueueUserModelUpload({
       file,
@@ -341,6 +363,13 @@ export function ModelLibraryUploadDialog(props: Props) {
               </div>
             )}
 
+            <UserModelAuthorshipFields
+              value={draft}
+              onChange={(authorship) =>
+                setDraft((current) => ({ ...current, ...authorship }))
+              }
+            />
+
             <p className="text-muted-foreground text-xs leading-relaxed">
               <Trans>
                 自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。
@@ -359,7 +388,11 @@ export function ModelLibraryUploadDialog(props: Props) {
           <Button
             onClick={onSubmit}
             disabled={
-              isLoading || isUnreadable || isTooLarge || !draft.name.trim()
+              isLoading ||
+              isUnreadable ||
+              isTooLarge ||
+              !draft.name.trim() ||
+              !isAuthorshipComplete(draft)
             }
           >
             {t`アップロード`}
