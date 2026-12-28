@@ -92,11 +92,12 @@ export const meta: MetaFunction<typeof loader> = (props) => {
     )
   }
   const name = data.detail?.name ?? data.lora?.name ?? ""
+  const familyLabel = data.detail?.baseModel === "Anima" ? "Anima" : "SDXL"
   const title = data.detail
-    ? `${data.detail.ja.displayName}（SDXL 用 LoRA）`
+    ? `${data.detail.ja.displayName}（${familyLabel} 用 LoRA）`
     : `${name}（LoRA）`
   const enTitle = data.detail
-    ? `${data.detail.en.displayName} (SDXL LoRA)`
+    ? `${data.detail.en.displayName} (${familyLabel} LoRA)`
     : `${name} (LoRA)`
   const description = data.detail
     ? `${data.detail.ja.summary} Aipictors の画像生成でそのまま使えます。`
