@@ -5970,7 +5970,7 @@ msgstr "표시 안 함"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前日（0:00〜24:00）に付いたいいねの数で順位が決まります。対象は前々日の 0:00 以降に投稿された作品です。"
-msgstr ""
+msgstr "전일(0:00~24:00)에 받은 ‘좋아요’ 수로 순위가 결정됩니다. 대상은 전전일 0:00 이후에 게시된 작품입니다."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -11336,7 +11336,7 @@ msgstr "그해 가장 사랑받은 작품"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 1 作品まで入ります（いちばんいいねの多い作品）。"
-msgstr ""
+msgstr "1인당 1개 작품까지 포함됩니다(‘좋아요’를 가장 많이 받은 작품)."
 
 #: app/config.ts
 msgctxt "meta"
@@ -15351,7 +15351,7 @@ msgstr "앞으로 {userLeft}회"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "毎朝 4 時ごろ（日本時間）に更新されます。"
-msgstr ""
+msgstr "매일 아침 4시경(일본 시간)에 갱신됩니다."
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
@@ -17529,7 +17529,7 @@ msgstr "연동했어요! 무료 코인 {bonus}개를 선물했어요"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の月に付いたいいねの数で順位が決まります。対象はその 1 か月前の 1 日以降に投稿された作品です。"
-msgstr ""
+msgstr "지난달에 받은 ‘좋아요’ 수로 순위가 결정됩니다. 대상은 해당 1개월 전 1일 이후에 게시된 작품입니다."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -17557,7 +17557,7 @@ msgstr "켜면 업적을 달성해도 화면에 카드를 띄우지 않아요(�
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "いいねの数が同じときは、先に投稿された作品が上になります。"
-msgstr ""
+msgstr "‘좋아요’ 수가 같을 때는 먼저 게시된 작품이 상위에 표시됩니다."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。"
@@ -22633,7 +22633,7 @@ msgstr "모두가 게시한 작품을 검색하고 참고해서 생성할 수 �
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "ランキングの決まり"
-msgstr ""
+msgstr "랭킹 선정 기준"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -38405,7 +38405,7 @@ msgstr "유카타를 입고 참배하러 온"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の週（月曜〜日曜）に付いたいいねの数で順位が決まります。対象はその 1 週前の月曜以降に投稿された作品です。"
-msgstr ""
+msgstr "지난주(월요일~일요일)에 받은 ‘좋아요’ 수로 순위가 결정됩니다. 대상은 해당 1주 전 월요일 이후에 게시된 작품입니다."
 
 #: app/components/images-preview.tsx
 #: app/components/market/market-work-viewer.tsx
@@ -42024,7 +42024,7 @@ msgstr "불·얼음·우주"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 2 作品まで入ります。"
-msgstr ""
+msgstr "1인당 2개 작품까지 포함됩니다."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53868,7 +53868,7 @@ msgstr "추천 있음"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "運営のアカウントの作品は入りません。"
-msgstr ""
+msgstr "운영 계정의 작품은 제외됩니다."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"

@@ -5970,7 +5970,7 @@ msgstr "Không hiển thị"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前日（0:00〜24:00）に付いたいいねの数で順位が決まります。対象は前々日の 0:00 以降に投稿された作品です。"
-msgstr ""
+msgstr "Thứ hạng được xác định bởi số lượt thích nhận được trong ngày hôm trước (0:00–24:00). Phạm vi tính là các tác phẩm được đăng từ 0:00 ngày trước nữa trở đi."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -11337,7 +11337,7 @@ msgstr "Các tác phẩm được yêu thích nhất trong năm"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 1 作品まで入ります（いちばんいいねの多い作品）。"
-msgstr ""
+msgstr "Mỗi người dùng chỉ được tính 1 tác phẩm (tác phẩm có nhiều lượt thích nhất)."
 
 #: app/config.ts
 msgctxt "meta"
@@ -15352,7 +15352,7 @@ msgstr "Còn {userLeft} lần"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "毎朝 4 時ごろ（日本時間）に更新されます。"
-msgstr ""
+msgstr "Cập nhật hàng ngày vào khoảng 4 giờ sáng (giờ Nhật Bản)."
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
@@ -17530,7 +17530,7 @@ msgstr "Đã liên kết! Bạn nhận được {bonus} xu miễn phí"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の月に付いたいいねの数で順位が決まります。対象はその 1 か月前の 1 日以降に投稿された作品です。"
-msgstr ""
+msgstr "Thứ hạng được xác định bởi số lượt thích nhận được trong tháng trước. Phạm vi tính là các tác phẩm được đăng từ ngày 1 của tháng đó trở đi."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -17558,7 +17558,7 @@ msgstr "Bật để không hiện thẻ trên màn hình khi đạt thành tích
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "いいねの数が同じときは、先に投稿された作品が上になります。"
-msgstr ""
+msgstr "Nếu số lượt thích bằng nhau, tác phẩm được đăng sớm hơn sẽ xếp trên."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。"
@@ -22635,7 +22635,7 @@ msgstr "Bạn có thể tìm kiếm các tác phẩm mọi người đã đăng 
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "ランキングの決まり"
-msgstr ""
+msgstr "Quy tắc bảng xếp hạng"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -38407,7 +38407,7 @@ msgstr "Mặc Yukata đi lễ chùa"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の週（月曜〜日曜）に付いたいいねの数で順位が決まります。対象はその 1 週前の月曜以降に投稿された作品です。"
-msgstr ""
+msgstr "Thứ hạng được xác định bởi số lượt thích nhận được trong tuần trước (thứ Hai–Chủ Nhật). Phạm vi tính là các tác phẩm được đăng từ thứ Hai của tuần đó trở đi."
 
 #: app/components/images-preview.tsx
 #: app/components/market/market-work-viewer.tsx
@@ -42026,7 +42026,7 @@ msgstr "Lửa, Băng, Vũ trụ"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 2 作品まで入ります。"
-msgstr ""
+msgstr "Mỗi người dùng được tính tối đa 2 tác phẩm."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53870,7 +53870,7 @@ msgstr "Đề xuất"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "運営のアカウントの作品は入りません。"
-msgstr ""
+msgstr "Các tác phẩm từ tài khoản quản trị không được tính."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"

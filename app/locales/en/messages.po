@@ -5977,7 +5977,7 @@ msgstr "Nothing"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前日（0:00〜24:00）に付いたいいねの数で順位が決まります。対象は前々日の 0:00 以降に投稿された作品です。"
-msgstr ""
+msgstr "The ranking is determined by the number of likes received the previous day (0:00–24:00). It covers works posted since 0:00 on the day before the previous day."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -11343,7 +11343,7 @@ msgstr "Most-loved works by year"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 1 作品まで入ります（いちばんいいねの多い作品）。"
-msgstr ""
+msgstr "Only one work per user is included (the one with the most likes)."
 
 #: app/config.ts
 msgctxt "meta"
@@ -15358,7 +15358,7 @@ msgstr "{userLeft} left"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "毎朝 4 時ごろ（日本時間）に更新されます。"
-msgstr ""
+msgstr "Updated daily around 4:00 AM (JST)."
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
@@ -17536,7 +17536,7 @@ msgstr "Linked! You received {bonus} free coins"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の月に付いたいいねの数で順位が決まります。対象はその 1 か月前の 1 日以降に投稿された作品です。"
-msgstr ""
+msgstr "The ranking is determined by the number of likes received in the previous month. It covers works posted since the 1st of that month."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -17564,7 +17564,7 @@ msgstr "No pop-up when you unlock an achievement (you still get the coins)"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "いいねの数が同じときは、先に投稿された作品が上になります。"
-msgstr ""
+msgstr "If the number of likes is the same, the work posted earlier ranks higher."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。"
@@ -22640,7 +22640,7 @@ msgstr "Search everyone's posted works and generate based on their references! I
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "ランキングの決まり"
-msgstr ""
+msgstr "Ranking Rules"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -38413,7 +38413,7 @@ msgstr "Visiting a shrine wearing yukata"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の週（月曜〜日曜）に付いたいいねの数で順位が決まります。対象はその 1 週前の月曜以降に投稿された作品です。"
-msgstr ""
+msgstr "The ranking is determined by the number of likes received during the previous week (Monday–Sunday). It covers works posted since Monday of that week."
 
 #: app/components/images-preview.tsx
 #: app/components/market/market-work-viewer.tsx
@@ -42032,7 +42032,7 @@ msgstr "Elements"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 2 作品まで入ります。"
-msgstr ""
+msgstr "Up to 2 works per user are included."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53876,7 +53876,7 @@ msgstr "Suggested"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "運営のアカウントの作品は入りません。"
-msgstr ""
+msgstr "Works from official management accounts are excluded."
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"

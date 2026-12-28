@@ -5970,7 +5970,7 @@ msgstr "कुछ नहीं"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前日（0:00〜24:00）に付いたいいねの数で順位が決まります。対象は前々日の 0:00 以降に投稿された作品です。"
-msgstr ""
+msgstr "रैंकिंग पिछले दिन (0:00 से 24:00) मिले लाइक्स की संख्या से तय होती है। इसमें उससे पहले के दिन 0:00 बजे के बाद पोस्ट की गई कृतियाँ शामिल हैं।"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
@@ -11336,7 +11336,7 @@ msgstr "उस साल की सबसे पसंदीदा कृति�
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 1 作品まで入ります（いちばんいいねの多い作品）。"
-msgstr ""
+msgstr "प्रति यूज़र केवल एक कृति शामिल है (वह कृति जिस पर सबसे अधिक लाइक्स हैं)।"
 
 #: app/config.ts
 msgctxt "meta"
@@ -15351,7 +15351,7 @@ msgstr "{userLeft} और बचे हैं"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "毎朝 4 時ごろ（日本時間）に更新されます。"
-msgstr ""
+msgstr "हर सुबह लगभग 4 बजे (जापानी समयानुसार) अपडेट किया जाता है।"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
@@ -17529,7 +17529,7 @@ msgstr "लिंक हो गया! आपको {bonus} फ़्री क�
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の月に付いたいいねの数で順位が決まります。対象はその 1 か月前の 1 日以降に投稿された作品です。"
-msgstr ""
+msgstr "रैंकिंग पिछले महीने मिले लाइक्स की संख्या से तय होती है। इसमें उस महीने की 1 तारीख के बाद पोस्ट की गई कृतियाँ शामिल हैं।"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
@@ -17557,7 +17557,7 @@ msgstr "उपलब्धि अनलॉक होने पर पॉप-अ�
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "いいねの数が同じときは、先に投稿された作品が上になります。"
-msgstr ""
+msgstr "यदि लाइक्स की संख्या समान है, तो जो कृति पहले पोस्ट की गई थी, उसे ऊपर रखा जाता है।"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。"
@@ -22633,7 +22633,7 @@ msgstr "सबकी पोस्ट की गई कृतियाँ खो�
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "ランキングの決まり"
-msgstr ""
+msgstr "रैंकिंग के नियम"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -38405,7 +38405,7 @@ msgstr "युकाटा पहनकर मंदिर आए हैं"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "前の週（月曜〜日曜）に付いたいいねの数で順位が決まります。対象はその 1 週前の月曜以降に投稿された作品です。"
-msgstr ""
+msgstr "रैंकिंग पिछले सप्ताह (सोमवार से रविवार) मिले लाइक्स की संख्या से तय होती है। इसमें उस सप्ताह सोमवार के बाद पोस्ट की गई कृतियाँ शामिल हैं।"
 
 #: app/components/images-preview.tsx
 #: app/components/market/market-work-viewer.tsx
@@ -42024,7 +42024,7 @@ msgstr "एलीमेंट्स"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "1 人 2 作品まで入ります。"
-msgstr ""
+msgstr "प्रति यूज़र अधिकतम 2 कृतियाँ शामिल हैं।"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53868,7 +53868,7 @@ msgstr "सुझाव है"
 
 #: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
 msgid "運営のアカウントの作品は入りません。"
-msgstr ""
+msgstr "मैनेजमेंट अकाउंट की कृतियाँ शामिल नहीं हैं।"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"
