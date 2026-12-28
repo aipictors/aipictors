@@ -1,3 +1,4 @@
+import { blurPixels } from "~/routes/($lang).my.calendar/utils/blur-pixels"
 import {
   getCalendarMonthGrid,
   type WeekStart,
@@ -165,7 +166,8 @@ function drawCell(
 }
 
 /**
- * 余白を同じ絵のぼかしで埋める。ctx.filter は Safari で効かないので、小さく縮めてから引き伸ばしてぼかす
+ * 余白を同じ絵のぼかしで埋める。ctx.filter は Safari で効かないので、小さい絵の画素を自前でぼかしてから引き伸ばす。
+ * 縮めて引き伸ばすだけだと、iPhone では引き伸ばしたところが階段状に見えていた
  */
 function drawBlurredBackground(
   ctx: CanvasRenderingContext2D,
@@ -173,10 +175,10 @@ function drawBlurredBackground(
   image: ImageBitmap,
 ) {
   const small = document.createElement("canvas")
-  const scale = 32 / Math.max(rect.width, rect.height)
+  const scale = 240 / Math.max(rect.width, rect.height)
   small.width = Math.max(1, Math.round(rect.width * scale))
   small.height = Math.max(1, Math.round(rect.height * scale))
-  const smallCtx = small.getContext("2d")
+  const smallCtx = small.getContext("2d", { willReadFrequently: true })
   if (smallCtx !== null) {
     const placement = getImagePlacement(
       { x: 0, y: 0, width: small.width, height: small.height },
@@ -192,6 +194,9 @@ function drawBlurredBackground(
       placement.width,
       placement.height,
     )
+    const pixels = smallCtx.getImageData(0, 0, small.width, small.height)
+    blurPixels(pixels.data, small.width, small.height, 8)
+    smallCtx.putImageData(pixels, 0, 0)
     ctx.drawImage(small, rect.x, rect.y, rect.width, rect.height)
   }
   small.width = 0
