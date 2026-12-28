@@ -72,6 +72,8 @@ export type SendChatMessageInput = {
   maxLoras: number
   canImageToImage: boolean
   canControlNet: boolean
+  /** 提案をすぐ生成するか（AI の返事の言い方が変わる） */
+  autoGenerate: boolean
 }
 
 /**
@@ -183,6 +185,7 @@ export function useGenerationChat(props: { initialSessionId: string | null }) {
           maxLoras: input.maxLoras,
           canImageToImage: input.canImageToImage,
           canControlNet: input.canControlNet,
+          autoGenerate: input.autoGenerate,
         },
       })
       sendingRef.current = false

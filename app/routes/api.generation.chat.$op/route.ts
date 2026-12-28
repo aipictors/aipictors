@@ -227,6 +227,7 @@ export async function action({
             maxLoras: Math.min(3, Math.max(0, Number(body.maxLoras) || 0)),
             canImageToImage: body.canImageToImage === true,
             canControlNet: body.canControlNet !== false,
+            autoGenerate: body.autoGenerate !== false,
             current: {
               modelId: currentModelId,
               modelName: str(current.modelName, 60),

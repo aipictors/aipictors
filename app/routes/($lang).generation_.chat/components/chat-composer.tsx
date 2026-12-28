@@ -15,6 +15,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "~/components/ui/dropdown-menu"
+import { Switch } from "~/components/ui/switch"
 import { cn } from "~/lib/utils"
 import type { GenerationChatSourceKind } from "~/routes/($lang).generation_.chat/types/generation-chat"
 
@@ -42,6 +43,9 @@ type Props = {
   /** Enter で送る（PC）。スマホは改行 */
   submitOnEnter: boolean
   onFocus?: () => void
+  /** 送ったらすぐ生成する（オフなら提案の「この内容で生成」を押すまで作らない） */
+  autoGenerate: boolean
+  onAutoGenerateChange: (value: boolean) => void
 }
 
 /**
@@ -194,11 +198,26 @@ export function ChatComposer(props: Props) {
         </button>
       </form>
       <p className="flex justify-between px-2 text-[10px] text-muted-foreground">
-        <span className="min-w-0 truncate">
-          <span className="hidden sm:inline">
-            {t`会話ではコインを使いません。生成するときだけ、確認してからコインを使います`}
+        <span className="flex min-w-0 items-center gap-2">
+          <label className="flex shrink-0 cursor-pointer items-center gap-1">
+            <Switch
+              checked={props.autoGenerate}
+              onCheckedChange={props.onAutoGenerateChange}
+              className="h-4 w-7 [&>span]:size-3 [&>span]:data-[state=checked]:translate-x-3"
+              data-testid="chat-auto-generate"
+            />
+            {t`送ったらすぐ生成`}
+          </label>
+          <span className="min-w-0 truncate">
+            <span className="hidden sm:inline">
+              {props.autoGenerate
+                ? t`会話は無料。提案はそのまま生成してコインを使います`
+                : t`会話は無料。「この内容で生成」を押したときだけコインを使います`}
+            </span>
+            <span className="sm:hidden">
+              {props.autoGenerate ? t`提案をそのまま生成` : t`押すまで生成しない`}
+            </span>
           </span>
-          <span className="sm:hidden">{t`会話は無料・生成のときだけコイン`}</span>
         </span>
         <span
           className={cn(

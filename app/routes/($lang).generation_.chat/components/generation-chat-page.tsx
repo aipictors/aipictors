@@ -16,7 +16,7 @@ import {
   useState,
 } from "react"
 import { toast } from "sonner"
-import { useMediaQuery } from "usehooks-ts"
+import { useLocalStorage, useMediaQuery } from "usehooks-ts"
 import text from "~/assets/terms.md?raw"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Button } from "~/components/ui/button"
@@ -99,7 +99,8 @@ type PendingSubmit = {
  * 対話で作る（/generation/chat）。
  * - PC: 左に会話の履歴、真ん中に会話と生成結果、右に生成の設定（生成画面と同じもの）
  * - スマホ: 会話が主役。入力欄は下に固定、設定は下から出るシート、履歴は横から出るシート
- * 送った発言への返事に提案があれば、今までの生成ボタンと同じ処理（コイン・プラン・規約の確認）を通してそのまま作る。「もう一度生成」も同じ処理
+ * 送った発言への返事に提案があれば、今までの生成ボタンと同じ処理（コイン・プラン・規約の確認）を通してそのまま作る。「もう一度生成」も同じ処理。
+ * 入力欄の「送ったらすぐ生成」をオフにすると、提案の「この内容で生成」を押すまで作らない
  */
 export function GenerationChatPage() {
   const { t } = useLingui()
@@ -144,6 +145,12 @@ export function GenerationChatPage() {
   )
   const [pendingSubmit, setPendingSubmit] = useState<PendingSubmit | null>(null)
   const [submitTarget, setSubmitTarget] = useState<HTMLDivElement | null>(null)
+  /** 送ったらすぐ生成する（オフなら提案の「この内容で生成」を押すまで作らない。端末ごとに覚える） */
+  const [autoGenerate, setAutoGenerate] = useLocalStorage(
+    "generation.chat.autoGenerate",
+    true,
+    { initializeWithValue: false },
+  )
   /** 送った発言への返事に提案があれば、そのまま生成する（送ったときの最後の返事・元の画像） */
   const autoGenerateRef = useRef<{
     afterMessageId: number | null
@@ -329,10 +336,9 @@ export function GenerationChatPage() {
   ) => {
     const usedSource = overrideSource === undefined ? source : overrideSource
     // 返事に提案があれば、そのまま生成する（送った時点の最後の返事より新しいものだけ）
-    autoGenerateRef.current = {
-      afterMessageId: lastAssistantIdRef.current,
-      source: usedSource,
-    }
+    autoGenerateRef.current = autoGenerate
+      ? { afterMessageId: lastAssistantIdRef.current, source: usedSource }
+      : null
     const ok = await chat.send({
       text: value,
       current: {
@@ -352,6 +358,7 @@ export function GenerationChatPage() {
       maxLoras,
       canImageToImage: isLitePlus,
       canControlNet: keepModel !== null && isStableDiffusionModel(keepModel),
+      autoGenerate,
     })
     if (ok) setInput("")
     else autoGenerateRef.current = null
@@ -966,6 +973,8 @@ export function GenerationChatPage() {
               }
               submitOnEnter={isDesktop}
               onFocus={() => window.setTimeout(() => scrollToBottom(), 300)}
+              autoGenerate={autoGenerate}
+              onAutoGenerateChange={setAutoGenerate}
             />
           </div>
         </main>
