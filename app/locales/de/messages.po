@@ -5968,6 +5968,10 @@ msgstr "Seitlich sitzend"
 msgid "出さない"
 msgstr "Nichts"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "前日（0:00〜24:00）に付いたいいねの数で順位が決まります。対象は前々日の 0:00 以降に投稿された作品です。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "変更度"
@@ -11330,6 +11334,10 @@ msgstr "Noch keine Favoriten"
 msgid "その年いちばん愛された作品"
 msgstr "Die beliebtesten Werke des Jahres"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "1 人 1 作品まで入ります（いちばんいいねの多い作品）。"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can create your profile"
@@ -15341,6 +15349,10 @@ msgstr "Für alle Altersgruppen"
 msgid "あと {userLeft} 回"
 msgstr "noch {userLeft}"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "毎朝 4 時ごろ（日本時間）に更新されます。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
 msgstr "Mit {planLabel} wiederherstellen"
@@ -17515,6 +17527,10 @@ msgstr "Modell-URL"
 msgid "連携しました！フリーコイン {bonus} 枚をプレゼントしました"
 msgstr "Verknüpft! Du hast {bonus} Gratis-Münzen erhalten"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "前の月に付いたいいねの数で順位が決まります。対象はその 1 か月前の 1 日以降に投稿された作品です。"
+msgstr ""
+
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "E-Mail-Authentifizierung fehlgeschlagen."
@@ -17538,6 +17554,10 @@ msgstr "Upload unvollständig"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "オンにすると、実績を達成しても画面にカードを出しません（コインは今までどおり届きます）"
 msgstr "Kein Pop-up, wenn du einen Erfolg freischaltest (die Münzen bekommst du trotzdem)"
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "いいねの数が同じときは、先に投稿された作品が上になります。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。"
@@ -22610,6 +22630,10 @@ msgstr "Suche nach veröffentlichten Werken anderer und nutze sie als Referenz z
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "詳しい条件は元のモデルのページで確認してください"
 #~ msgstr "Bitte überprüfe die ursprüngliche Modellseite für detaillierte Bedingungen."
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "ランキングの決まり"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -38380,6 +38404,10 @@ msgstr "Benachrichtigungen für Likes erhalten"
 msgid "浴衣でお参りに来た"
 msgstr "Im Yukata zum Schrein gekommen"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "前の週（月曜〜日曜）に付いたいいねの数で順位が決まります。対象はその 1 週前の月曜以降に投稿された作品です。"
+msgstr ""
+
 #: app/components/images-preview.tsx
 #: app/components/market/market-work-viewer.tsx
 #: app/components/release/release-image-lightbox.tsx
@@ -41994,6 +42022,10 @@ msgstr "Person, die den Arm umlegt"
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "Feuer, Eis, Weltraum"
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "1 人 2 作品まで入ります。"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53834,6 +53866,10 @@ msgstr "Eine Liste von R18-KI-Künstlern, die Bilder im Stil von {style} für Nu
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"
 msgstr "Vorschlag vorhanden"
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "運営のアカウントの作品は入りません。"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"

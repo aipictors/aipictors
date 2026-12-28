@@ -25,6 +25,7 @@ import { useHideCoinSupport } from "~/hooks/use-hide-coin-support"
 import { useLocale } from "~/hooks/use-locale"
 import { Link, useNavigate } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { RankingRulesNote } from "~/routes/($lang)._main.rankings._index/components/ranking-rules-note"
 import {
   getLatestPublishedWeeklyPeriod,
   getWeeklyRankingPeriod,
@@ -605,6 +606,12 @@ export function RankingHeader(props: Props) {
           </Link>
         ))}
       </div>
+      {isWorksActive && (
+        <RankingRulesNote
+          period={viewType}
+          isSensitive={isSensitiveRankingPage}
+        />
+      )}
     </div>
   )
 }

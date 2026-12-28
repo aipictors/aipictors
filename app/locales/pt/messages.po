@@ -5968,6 +5968,10 @@ msgstr "Sentado de lado"
 msgid "出さない"
 msgstr "Nenhum"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "前日（0:00〜24:00）に付いたいいねの数で順位が決まります。対象は前々日の 0:00 以降に投稿された作品です。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
 #: app/routes/($lang).generation._index/components/generation-source-images.tsx
 msgid "変更度"
@@ -11330,6 +11334,10 @@ msgstr "Nenhum favorito ainda"
 msgid "その年いちばん愛された作品"
 msgstr "Obras mais amadas do ano"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "1 人 1 作品まで入ります（いちばんいいねの多い作品）。"
+msgstr ""
+
 #: app/config.ts
 msgctxt "meta"
 msgid "You can create your profile"
@@ -15341,6 +15349,10 @@ msgstr "Livre"
 msgid "あと {userLeft} 回"
 msgstr "Mais {userLeft}"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "毎朝 4 時ごろ（日本時間）に更新されます。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
 msgid "{planLabel}で復活"
 msgstr "Restaurar com {planLabel}"
@@ -17515,6 +17527,10 @@ msgstr "URL do modelo"
 msgid "連携しました！フリーコイン {bonus} 枚をプレゼントしました"
 msgstr "Conta vinculada! Você recebeu {bonus} moedas grátis"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "前の月に付いたいいねの数で順位が決まります。対象はその 1 か月前の 1 日以降に投稿された作品です。"
+msgstr ""
+
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "メール認証に失敗しました。"
 msgstr "A autenticação por e-mail falhou."
@@ -17538,6 +17554,10 @@ msgstr "Upload incompleto"
 #: app/components/achievements/achievement-settings-card.tsx
 msgid "オンにすると、実績を達成しても画面にカードを出しません（コインは今までどおり届きます）"
 msgstr "Sem pop-up ao desbloquear uma conquista (você continua recebendo as moedas)"
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "いいねの数が同じときは、先に投稿された作品が上になります。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-notice.tsx
 msgid "終わるまで生成できません。作品の閲覧・投稿などはふだんどおりご利用いただけます。"
@@ -22610,6 +22630,10 @@ msgstr "Pesquise as obras publicadas por todos e as use como referência para ge
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 #~ msgid "詳しい条件は元のモデルのページで確認してください"
 #~ msgstr "Confira a página original do modelo para mais detalhes."
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "ランキングの決まり"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 msgid "右の足指"
@@ -38380,6 +38404,10 @@ msgstr "Receber notificações de curtidas"
 msgid "浴衣でお参りに来た"
 msgstr "Visitando um santuário usando yukata"
 
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "前の週（月曜〜日曜）に付いたいいねの数で順位が決まります。対象はその 1 週前の月曜以降に投稿された作品です。"
+msgstr ""
+
 #: app/components/images-preview.tsx
 #: app/components/market/market-work-viewer.tsx
 #: app/components/release/release-image-lightbox.tsx
@@ -41994,6 +42022,10 @@ msgstr "Quem passa o braço pelos ombros"
 #: app/utils/user-avatar-frame.ts
 msgid "炎・氷・宇宙"
 msgstr "Elementos"
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "1 人 2 作品まで入ります。"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -53834,6 +53866,10 @@ msgstr "Para usuários com mais de 18 anos, apresentamos uma lista de criadores 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "おすすめあり"
 msgstr "Com sugestão"
+
+#: app/routes/($lang)._main.rankings._index/components/ranking-rules-note.tsx
+msgid "運営のアカウントの作品は入りません。"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "作れます。日本語の文章で、動かしたい内容や雰囲気を書いてください。画像から作るときは、動かしたい動きを短く書くとうまくいきやすいです。"
