@@ -12744,6 +12744,10 @@ msgstr "अपने 2026 को याद करें"
 msgid "Aipictorsのサービス概要、機能、料金、運営情報、よくある質問をご案内します。"
 msgstr "हम आपको Aipictors की सर्विस ओवरव्यू, फीचर्स, प्राइसिंग, ऑपरेटिंग जानकारी और अक्सर पूछे जाने वाले सवालों से अवगत कराते हैं।"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式の絵にロゴを入れる"
+msgstr "आधिकारिक चित्रों पर लोगो जोड़ें"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "プラン加入"
 msgstr "प्लान के साथ"
@@ -43653,6 +43657,10 @@ msgstr "बैंगनी आँखें"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "क्या मुझे AI ग्रेव्योर इमेज मिल सकती हैं?"
 
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ロゴあり"
+msgstr "लोगो के साथ"
+
 #: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
@@ -44077,6 +44085,10 @@ msgstr "इस दिन के लिए कोई रूकी रैंकि
 #: app/components/market/market-linked-works.tsx
 msgid "「{0}」の公開範囲を変える"
 msgstr "\"{0}\" की विजिबिलिटी बदलें"
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ロゴなし"
+msgstr "बिना लोगो"
 
 #: app/lib/market/market-api.ts
 msgid "マンガ"
@@ -49798,6 +49810,10 @@ msgstr "Stripe से शुल्क जाँचा जा रहा है…
 #: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
 msgstr "क्रिसमस की शुभकामनाएँ! आज हम ढेर सारी क्रिसमस कृतियाँ दिखा रहे हैं"
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "Aipictors のロゴ"
+msgstr "Aipictors का लोगो"
 
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"

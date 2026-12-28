@@ -12745,6 +12745,10 @@ msgstr "Ripercorri il tuo 2026"
 msgid "Aipictorsのサービス概要、機能、料金、運営情報、よくある質問をご案内します。"
 msgstr "Panoramica dei servizi, funzioni, prezzi, informazioni di gestione e domande frequenti su Aipictors."
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式の絵にロゴを入れる"
+msgstr "Aggiungi il logo alle illustrazioni ufficiali"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "プラン加入"
 msgstr "Con piano"
@@ -43656,6 +43660,10 @@ msgstr "Occhi viola"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "Posso trovare immagini IA in stile gravure?"
 
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ロゴあり"
+msgstr "Con logo"
+
 #: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
@@ -44080,6 +44088,10 @@ msgstr "Nessuna classifica per debuttanti per questo giorno"
 #: app/components/market/market-linked-works.tsx
 msgid "「{0}」の公開範囲を変える"
 msgstr "Cambia visibilità di \"{0}\""
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ロゴなし"
+msgstr "Senza logo"
 
 #: app/lib/market/market-api.ts
 msgid "マンガ"
@@ -49801,6 +49813,10 @@ msgstr "Controllo dell'addebito con Stripe..."
 #: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
 msgstr "Buon Natale! Oggi mettiamo in evidenza tante opere natalizie"
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "Aipictors のロゴ"
+msgstr "Logo Aipictors"
 
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"

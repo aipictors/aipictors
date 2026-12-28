@@ -12,13 +12,13 @@ export const toWorkPageUrl = (workId: string) =>
     : `https://www.aipictors.com/posts/${workId}`
 
 /**
- * コマの右下に QR コードを描く。1 マスを整数の px にして、印刷したときに境目がにじまないようにする
+ * コマの右下に QR コードを描き、その左端の位置を返す。1 マスを整数の px にして、印刷したときに境目がにじまないようにする
  */
 export function drawQrCode(
   ctx: CanvasRenderingContext2D,
   text: string,
   cell: Rect,
-) {
+): number {
   const qr = qrcode(0, "M")
   qr.addData(text)
   qr.make()
@@ -44,4 +44,5 @@ export function drawQrCode(
       )
     }
   }
+  return left
 }

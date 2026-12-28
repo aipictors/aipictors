@@ -12745,6 +12745,10 @@ msgstr "Nhìn lại năm 2026 của chính bạn"
 msgid "Aipictorsのサービス概要、機能、料金、運営情報、よくある質問をご案内します。"
 msgstr "Giới thiệu tổng quan về dịch vụ, tính năng, giá cả, thông tin vận hành và câu hỏi thường gặp của Aipictors."
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式の絵にロゴを入れる"
+msgstr "Thêm logo vào tranh chính thức"
+
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
 msgid "プラン加入"
 msgstr "Tham gia gói"
@@ -43655,6 +43659,10 @@ msgstr "Mắt tím"
 msgid "AIグラビアの作品は見られますか？"
 msgstr "Tôi có thể xem các tác phẩm gravure AI không?"
 
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ロゴあり"
+msgstr "Có logo"
+
 #: app/components/checkout-recovery-dialog.tsx
 #: app/components/support-button.tsx
 #: app/hooks/use-member-plan-change.ts
@@ -44079,6 +44087,10 @@ msgstr "Không có bảng xếp hạng lính mới cho ngày này"
 #: app/components/market/market-linked-works.tsx
 msgid "「{0}」の公開範囲を変える"
 msgstr "Thay đổi quyền truy cập \"{0}\""
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ロゴなし"
+msgstr "Không có logo"
 
 #: app/lib/market/market-api.ts
 msgid "マンガ"
@@ -49800,6 +49812,10 @@ msgstr "Đang kiểm tra hóa đơn với Stripe..."
 #: app/routes/($lang)._main._index/components/christmas/christmas-hero.tsx
 msgid "素敵なクリスマスを。今日はクリスマスの作品をたくさん並べています"
 msgstr "Chúc bạn Giáng sinh vui vẻ! Hôm nay có thật nhiều tác phẩm Giáng sinh"
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "Aipictors のロゴ"
+msgstr "Logo Aipictors"
 
 #: app/routes/($lang).items/route.tsx
 msgid "条件に合う商品が見つかりませんでした"

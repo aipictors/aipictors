@@ -12,6 +12,7 @@ const createCalendar = (year = 2027): SavedCalendar => ({
   weekStart: "SUNDAY",
   showCaption: false,
   showQrCode: false,
+  showOfficialLogo: false,
   pages: Array.from({ length: 12 }, () => createCalendarPage(null)),
 })
 

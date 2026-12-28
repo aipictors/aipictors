@@ -29,6 +29,7 @@ const createCalendar = (year: number): SavedCalendar => ({
   weekStart: "MONDAY",
   showCaption: true,
   showQrCode: true,
+  showOfficialLogo: false,
   pages: Array.from({ length: 12 }, () =>
     changeLayout(createCalendarPage(work), "GRID_6", []),
   ),
@@ -57,6 +58,14 @@ describe("カレンダーの一覧", () => {
     expect(library?.entries).toEqual([
       { id: "single", name: null, number: 1, calendar },
     ])
+  })
+
+  test("ロゴの設定ができる前に残したものは、ロゴありで読む", () => {
+    const { showOfficialLogo: _, ...calendar } = createCalendar(2027)
+    window.localStorage.setItem("my-calendar:v1:1", JSON.stringify(calendar))
+    expect(
+      loadCalendarLibrary("1")?.entries[0].calendar.showOfficialLogo,
+    ).toBe(true)
   })
 
   test("壊れた 1 件だけを捨て、開いていたものがなければ先頭を開く", () => {

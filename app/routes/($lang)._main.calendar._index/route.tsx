@@ -5,7 +5,9 @@ import type {
   MetaFunction,
 } from "@remix-run/cloudflare"
 import { DownloadIcon, PencilIcon } from "lucide-react"
+import { useState } from "react"
 import { Button } from "~/components/ui/button"
+import { ToggleGroup, ToggleGroupItem } from "~/components/ui/toggle-group"
 import { config, META } from "~/config"
 import { Link } from "~/lib/app/locale-router"
 import { createMeta } from "~/utils/create-meta"
@@ -14,7 +16,17 @@ const YEAR = 2027
 /** PDF・見本を差し替えたら上げる（ブラウザに 30 日残る古いファイルを出さないため） */
 const ASSETS_VERSION = 2
 const ASSETS_URL = `https://assets.aipictors.com/calendar/${YEAR}`
-const PDF_URL = `${ASSETS_URL}/pictorchan-calendar-${YEAR}.pdf?v=${ASSETS_VERSION}`
+/** PDF と見本の置き場所（絵の右下の Aipictors のロゴあり・なし） */
+const EDITIONS = {
+  LOGO: {
+    pdfUrl: `${ASSETS_URL}/pictorchan-calendar-${YEAR}-logo.pdf?v=${ASSETS_VERSION}`,
+    previewUrl: `${ASSETS_URL}/logo`,
+  },
+  PLAIN: {
+    pdfUrl: `${ASSETS_URL}/pictorchan-calendar-${YEAR}.pdf?v=${ASSETS_VERSION}`,
+    previewUrl: ASSETS_URL,
+  },
+}
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
 export const meta: MetaFunction = (props) => {
@@ -35,6 +47,8 @@ export const headers: HeadersFunction = () => ({
  */
 export default function OfficialCalendar() {
   const { t } = useLingui()
+  const [edition, setEdition] = useState<keyof typeof EDITIONS>("LOGO")
+  const { pdfUrl, previewUrl } = EDITIONS[edition]
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-2 py-6">
@@ -45,9 +59,22 @@ export default function OfficialCalendar() {
         <p className="mx-auto max-w-2xl text-muted-foreground text-sm sm:text-base">
           {t`公式マスコット「ぴくたーちゃん」の 12 か月分のカレンダーです。日本の祝日入り・A4 縦で、そのまま印刷できます。無料で、ログインもいりません。`}
         </p>
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          value={edition}
+          onValueChange={(value) => {
+            if (value === "LOGO" || value === "PLAIN") setEdition(value)
+          }}
+          className="justify-center"
+          aria-label={t`Aipictors のロゴ`}
+        >
+          <ToggleGroupItem value="LOGO">{t`ロゴあり`}</ToggleGroupItem>
+          <ToggleGroupItem value="PLAIN">{t`ロゴなし`}</ToggleGroupItem>
+        </ToggleGroup>
         <div className="flex flex-wrap justify-center gap-2">
           <Button asChild size="lg">
-            <a href={PDF_URL}>
+            <a href={pdfUrl}>
               <DownloadIcon className="mr-2 size-5" />
               {t`PDFをダウンロード（約13MB）`}
             </a>
@@ -64,7 +91,7 @@ export default function OfficialCalendar() {
         {MONTHS.map((month) => (
           <li key={month}>
             <img
-              src={`${ASSETS_URL}/${String(month).padStart(2, "0")}.webp?v=${ASSETS_VERSION}`}
+              src={`${previewUrl}/${String(month).padStart(2, "0")}.webp?v=${ASSETS_VERSION}`}
               alt={t`${YEAR}年${month}月のぴくたーちゃんカレンダー`}
               width={720}
               height={1018}

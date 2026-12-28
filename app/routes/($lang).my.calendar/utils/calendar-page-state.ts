@@ -151,6 +151,8 @@ export const savedCalendarSchema = v.object({
   weekStart: v.picklist(["SUNDAY", "MONDAY"]),
   showCaption: v.boolean(),
   showQrCode: v.boolean(),
+  /** 公式の絵に Aipictors のロゴを入れる（この設定ができる前に残したものは入れる） */
+  showOfficialLogo: v.optional(v.boolean(), true),
   pages: v.pipe(v.array(pageSchema), v.length(12)),
 })
 

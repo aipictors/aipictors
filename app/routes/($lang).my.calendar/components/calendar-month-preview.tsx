@@ -11,6 +11,7 @@ type Props = Readonly<{
   page: CalendarPageState
   caption: string | null
   showQrCode: boolean
+  showOfficialLogo: boolean
 }>
 
 /**
@@ -23,7 +24,11 @@ const PREVIEW_SCALE = 0.25
  */
 export function CalendarMonthPreview(props: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const frame = useCalendarFrameOptions(props.page, props.showQrCode)
+  const frame = useCalendarFrameOptions(
+    props.page,
+    props.showQrCode,
+    props.showOfficialLogo,
+  )
 
   useEffect(() => {
     const canvas = canvasRef.current

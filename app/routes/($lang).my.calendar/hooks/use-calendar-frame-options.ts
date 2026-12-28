@@ -6,7 +6,9 @@ import {
   getVisibleCells,
 } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
 import type { CalendarFrameOptions } from "~/routes/($lang).my.calendar/utils/draw-calendar-page"
+import { OFFICIAL_LOGO_URL } from "~/routes/($lang).my.calendar/utils/draw-official-logo"
 import { toWorkPageUrl } from "~/routes/($lang).my.calendar/utils/draw-qr-code"
+import { isOfficialCalendarWork } from "~/routes/($lang).my.calendar/utils/official-calendar-works"
 
 /**
  * 画面に出す絵の枠の中身（サムネイルの絵で描く。書き出しは元の絵で描き直す）
@@ -14,18 +16,21 @@ import { toWorkPageUrl } from "~/routes/($lang).my.calendar/utils/draw-qr-code"
 export function useCalendarFrameOptions(
   page: CalendarPageState,
   showQrCode: boolean,
+  showOfficialLogo: boolean,
 ): CalendarFrameOptions {
   const { t } = useLingui()
   const cells = getVisibleCells(page)
-  const images = useCalendarImages(
-    cells.flatMap((cell) => cell.work?.largeThumbnailImageURL ?? []),
-  )
+  const images = useCalendarImages([
+    ...cells.flatMap((cell) => cell.work?.largeThumbnailImageURL ?? []),
+    ...(showOfficialLogo ? [OFFICIAL_LOGO_URL] : []),
+  ])
   const emptyText = t`作品を選んでください`
   const loadingText = t`読み込み中…`
   const failedText = t`読み込めませんでした`
 
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const logo = images.get(OFFICIAL_LOGO_URL)
+    return {
       layout: page.layout,
       margin: page.margin,
       marginColor: page.marginColor,
@@ -49,9 +54,24 @@ export function useCalendarFrameOptions(
             showQrCode && cell.work !== null
               ? toWorkPageUrl(cell.work.id)
               : null,
+          logo:
+            showOfficialLogo &&
+            cell.work !== null &&
+            isOfficialCalendarWork(cell.work.id) &&
+            logo !== undefined &&
+            logo !== "FAILED"
+              ? logo
+              : null,
         }
       }),
-    }),
-    [page, images, showQrCode, emptyText, loadingText, failedText],
-  )
+    }
+  }, [
+    page,
+    images,
+    showQrCode,
+    showOfficialLogo,
+    emptyText,
+    loadingText,
+    failedText,
+  ])
 }

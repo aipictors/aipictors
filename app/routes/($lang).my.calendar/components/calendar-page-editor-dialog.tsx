@@ -51,6 +51,7 @@ type Props = Readonly<{
   month: number
   page: CalendarPageState
   showQrCode: boolean
+  showOfficialLogo: boolean
   /** 分け方を増やしたときに空いたコマへ入れる作品 */
   candidates: CalendarWork[]
   onChange(page: CalendarPageState): void
@@ -102,7 +103,11 @@ export function CalendarPageEditorDialog(props: Props) {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [picker, setPicker] = useState<"CELL" | "ALL" | null>(null)
 
-  const frame = useCalendarFrameOptions(page, props.showQrCode)
+  const frame = useCalendarFrameOptions(
+    page,
+    props.showQrCode,
+    props.showOfficialLogo,
+  )
   const cells = getVisibleCells(page)
   const activeIndex = Math.min(selectedIndex, cells.length - 1)
   const activeCell = cells[activeIndex] ?? EMPTY_CELL

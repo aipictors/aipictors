@@ -15,6 +15,7 @@ import {
   type Rect,
 } from "~/routes/($lang).my.calendar/utils/calendar-layouts"
 import type { CalendarMargin } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
+import { drawOfficialLogo } from "~/routes/($lang).my.calendar/utils/draw-official-logo"
 import { drawQrCode } from "~/routes/($lang).my.calendar/utils/draw-qr-code"
 import { getJapaneseHolidaysOfMonth } from "~/routes/($lang).my.calendar/utils/japanese-holidays"
 
@@ -36,6 +37,8 @@ export type CalendarFrameCell = {
   placeholder: string
   /** 右下に入れる QR コードの中身（入れないときは null） */
   qrText: string | null
+  /** 右下に入れる Aipictors のロゴ（公式の絵だけ。入れないときは null） */
+  logo: ImageBitmap | null
 }
 
 export type CalendarFrameOptions = {
@@ -161,7 +164,12 @@ function drawCell(
     placement.height,
   )
   ctx.shadowColor = "transparent"
-  if (cell.qrText !== null) drawQrCode(ctx, cell.qrText, rect)
+  const qrLeft =
+    cell.qrText === null ? null : drawQrCode(ctx, cell.qrText, rect)
+  if (cell.logo !== null) {
+    const right = qrLeft === null ? rect.x + rect.width - 24 : qrLeft - 16
+    drawOfficialLogo(ctx, cell.logo, rect, right)
+  }
   ctx.restore()
 }
 

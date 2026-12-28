@@ -54,7 +54,10 @@ import {
   type SavedCalendar,
   setCellWorks,
 } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
-import { OFFICIAL_CALENDAR_WORKS } from "~/routes/($lang).my.calendar/utils/official-calendar-works"
+import {
+  isOfficialCalendarWork,
+  OFFICIAL_CALENDAR_WORKS,
+} from "~/routes/($lang).my.calendar/utils/official-calendar-works"
 import {
   createImagePdf,
   type PdfPageImage,
@@ -64,8 +67,12 @@ import {
   type CalendarPageOptions,
   renderCalendarPage,
 } from "~/routes/($lang).my.calendar/utils/draw-calendar-page"
+import { OFFICIAL_LOGO_URL } from "~/routes/($lang).my.calendar/utils/draw-official-logo"
 import { toWorkPageUrl } from "~/routes/($lang).my.calendar/utils/draw-qr-code"
-import { loadCalendarImage } from "~/routes/($lang).my.calendar/utils/load-calendar-image"
+import {
+  loadCalendarImage,
+  loadCalendarPreviewImage,
+} from "~/routes/($lang).my.calendar/utils/load-calendar-image"
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
@@ -106,8 +113,12 @@ const createCalendar = (pages: CalendarPageState[]): SavedCalendar => ({
   weekStart: "SUNDAY",
   showCaption: false,
   showQrCode: false,
+  showOfficialLogo: true,
   pages,
 })
+
+const isOfficialCell = (cell: CalendarPageState["cells"][number]) =>
+  cell.work !== null && isOfficialCalendarWork(cell.work.id)
 
 /**
  * 載せた作品のタイトル（同じ作品は 1 回だけ）
@@ -143,7 +154,7 @@ async function loadWorkImage(work: CalendarWork): Promise<ImageBitmap> {
 type PageSettings = Pick<
   CalendarPageOptions,
   "year" | "month" | "weekStart" | "caption"
-> & { showQrCode: boolean; placeholder: string }
+> & { showQrCode: boolean; showOfficialLogo: boolean; placeholder: string }
 
 /**
  * 原寸（2480×3508）の版下を元の絵で描いて画像にする
@@ -167,6 +178,11 @@ async function renderFullSizePage(
         qrText:
           settings.showQrCode && cell.work !== null
             ? toWorkPageUrl(cell.work.id)
+            : null,
+        // プレビューと同じものを使い回すので close しない
+        logo:
+          settings.showOfficialLogo && isOfficialCell(cell)
+            ? await loadCalendarPreviewImage(OFFICIAL_LOGO_URL)
             : null,
       })
     }
@@ -202,7 +218,17 @@ export function CalendarMaker() {
   } = useCalendarLibrary(() =>
     createCalendar(MONTHS.map(() => createCalendarPage(null))),
   )
-  const { year, weekStart, showCaption, showQrCode, pages } = calendar
+  const {
+    year,
+    weekStart,
+    showCaption,
+    showQrCode,
+    showOfficialLogo,
+    pages,
+  } = calendar
+  const hasOfficialWork = pages.some((page) =>
+    getVisibleCells(page).some(isOfficialCell),
+  )
   const updateCalendar = (patch: Partial<SavedCalendar>) =>
     setCalendar((previous) => ({ ...previous, ...patch }))
   const setPages = (
@@ -310,6 +336,7 @@ export function CalendarMaker() {
         weekStart,
         caption: showCaption ? captionOf(page) : null,
         showQrCode,
+        showOfficialLogo,
         placeholder: t`作品を選んでください`,
       },
       type,
@@ -491,6 +518,20 @@ export function CalendarMaker() {
           />
           <Label htmlFor="calendar-qr-code">{t`作品のQRコードを入れる`}</Label>
         </div>
+        {hasOfficialWork && (
+          <div className="flex h-10 items-center gap-2">
+            <Switch
+              id="calendar-official-logo"
+              checked={showOfficialLogo}
+              onCheckedChange={(value) =>
+                updateCalendar({ showOfficialLogo: value })
+              }
+            />
+            <Label htmlFor="calendar-official-logo">
+              {t`公式の絵にロゴを入れる`}
+            </Label>
+          </div>
+        )}
         <div className="ml-auto flex flex-wrap gap-2">
           <Button
             variant="secondary"
@@ -551,6 +592,7 @@ export function CalendarMaker() {
               page={pages[month - 1]}
               caption={showCaption ? captionOf(pages[month - 1]) : null}
               showQrCode={showQrCode}
+              showOfficialLogo={showOfficialLogo}
             />
             <div className="flex gap-1">
               <Button
@@ -602,6 +644,7 @@ export function CalendarMaker() {
           month={editingMonth}
           page={pages[editingMonth - 1]}
           showQrCode={showQrCode}
+          showOfficialLogo={showOfficialLogo}
           candidates={candidatesOf(editingMonth, 1)}
           onChange={(page) => updatePage(editingMonth, page)}
           onApplyToAll={() => applyToAll(pages[editingMonth - 1])}
