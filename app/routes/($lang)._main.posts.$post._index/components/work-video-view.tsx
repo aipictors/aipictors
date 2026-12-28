@@ -27,6 +27,7 @@ import { canUseNativeHls } from "~/utils/native-hls"
 import {
   getVideoUidFromWorkUrl,
   type HqVideoInfo,
+  isHqVideoLighter,
   shouldAutoPlayHqVideo,
   writeHqVideoStalled,
 } from "~/utils/video-hq"
@@ -49,6 +50,23 @@ type Props = {
   caption?: ReactNode
   /** 動画の幅 / 高さ（サムネイルの縦横比）。あれば再生前から同じ大きさの枠を取る */
   aspectRatio?: number
+}
+
+/** 最初の再生を始めるのに、先に読み込んでおく秒数 */
+const START_BUFFER_SECONDS = 3
+
+/** 今の位置から先に読み込めている秒数 */
+function bufferedAheadSeconds(video: HTMLVideoElement) {
+  const { buffered, currentTime } = video
+  for (let i = 0; i < buffered.length; i++) {
+    if (
+      buffered.start(i) <= currentTime + 0.1 &&
+      currentTime < buffered.end(i)
+    ) {
+      return buffered.end(i) - currentTime
+    }
+  }
+  return 0
 }
 
 const STREAM_READY_CACHE_TTL_MS = 1000 * 60 * 60 * 6
@@ -214,6 +232,8 @@ function VideoPlayer({
   const stallCountRef = useRef(0)
   const pendingResumeRef = useRef<{ time: number; play: boolean } | null>(null)
   const fileSrc = isHq && hqInfo !== null ? hqInfo.url : videoUrl
+  // 元のファイルの方が軽い版より軽い（長い動画で多い）。読み込み待ちで重い軽い版へ戻しても速くならないので戻さない
+  const isHqLighter = hqInfo !== null && isHqVideoLighter(hqInfo)
 
   useEffect(() => {
     setHqInfo(null)
@@ -321,7 +341,7 @@ function VideoPlayer({
     setSlow(false)
     const timer = window.setTimeout(() => {
       if (video.readyState >= 2 || video.currentTime > 0) return
-      if (isHq && !isHqManualRef.current) {
+      if (isHq && !isHqManualRef.current && !isHqLighter) {
         writeHqVideoStalled()
         setIsHq(false)
       } else {
@@ -329,7 +349,7 @@ function VideoPlayer({
       }
     }, 15000)
     return () => window.clearTimeout(timer)
-  }, [hasRequestedPlayback, streamReady, failed, attempt, isHq])
+  }, [hasRequestedPlayback, streamReady, failed, attempt, isHq, isHqLighter])
 
   const toggleQuality = () => {
     setFailed(false)
@@ -340,7 +360,7 @@ function VideoPlayer({
 
   // 再生中に読み込み待ちが 1.5 秒続くか 3 回起きたら、軽い版に戻してこのタブでは高画質を自動で選ばない
   const onFileWaiting = (event: SyntheticEvent<HTMLVideoElement>) => {
-    if (!isHq || isHqManualRef.current) return
+    if (!isHq || isHqManualRef.current || isHqLighter) return
     if (event.currentTarget.currentTime <= 0) return
     stallCountRef.current += 1
     const fallback = () => {
@@ -353,6 +373,19 @@ function VideoPlayer({
     }
     clearStallTimer()
     stallTimerRef.current = window.setTimeout(fallback, 1500)
+  }
+
+  // autoplay 任せだと、ブラウザは「最後まで止まらず再生できる」と見込めるまで始めない。
+  // 動画のビットレートより回線が遅いと 20 秒以上始まらず、ずっと読み込み中に見える（長い動画で多い）。
+  // 最初の再生だけ、先が数秒たまった時点でこちらから始める
+  const hasStartedRef = useRef(false)
+  const onFileBuffered = (event: SyntheticEvent<HTMLVideoElement>) => {
+    if (hasStartedRef.current) return
+    const video = event.currentTarget
+    if (!video.paused || video.readyState < 3) return
+    if (bufferedAheadSeconds(video) < START_BUFFER_SECONDS) return
+    hasStartedRef.current = true
+    void video.play().catch(() => {})
   }
 
   const onLoadedMetadata = (event: SyntheticEvent<HTMLVideoElement>) => {
@@ -547,6 +580,7 @@ function VideoPlayer({
     saveVideoAutoPlay(next)
     // 音なしで自動再生している途中なら、先の場面を見せないように再生ボタンの画面に戻す
     if (!next && isAutoPlayback && !hasStartedWithSound) {
+      hasStartedRef.current = false
       setFailed(false)
       setSlow(false)
       setIsAutoPlayback(false)
@@ -752,7 +786,12 @@ function VideoPlayer({
           preload="metadata"
           onVolumeChange={onVolumeChange}
           onWaiting={onFileWaiting}
-          onPlaying={clearStallTimer}
+          onPlaying={() => {
+            hasStartedRef.current = true
+            clearStallTimer()
+          }}
+          onCanPlay={onFileBuffered}
+          onProgress={onFileBuffered}
           onLoadedMetadata={onLoadedMetadata}
         >
           <track kind="captions" srcLang="en" label="English" />

@@ -1,9 +1,55 @@
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare"
 import { toHqVideoIndexKey } from "~/lib/server/hq-video-upload.server"
-import type { HqVideoInfo } from "~/utils/video-hq"
+import {
+  type HqVideoInfo,
+  isMp4FastStart,
+  toStandardBitrate,
+} from "~/utils/video-hq"
 
 type FilesBucket = {
-  get(key: string): Promise<{ text(): Promise<string> } | null>
+  get(
+    key: string,
+    options?: { range: { offset: number; length: number } },
+  ): Promise<{
+    text(): Promise<string>
+    arrayBuffer(): Promise<ArrayBuffer>
+    size: number
+  } | null>
+  head?(key: string): Promise<{ size: number } | null>
+}
+
+/**
+ * 軽い版のビットレートと、元のファイルがすぐ再生を始められる形か（moov が先頭）を読む。
+ * 元のファイルは先頭 4KB だけ読む（大きさも一緒に分かる）。軽い版は head。結果は拠点で 1 日使い回す
+ */
+const readStandardInfo = async (
+  bucket: FilesBucket,
+  uid: string,
+  info: HqVideoInfo,
+): Promise<Pick<HqVideoInfo, "standardBitrate" | "isFastStart">> => {
+  if (typeof bucket.head !== "function") return {}
+  const hqKey = info.url.slice("https://files.aipictors.com/".length)
+  const [hq, standard] = await Promise.all([
+    bucket
+      .get(hqKey, { range: { offset: 0, length: 4096 } })
+      .then(async (object) =>
+        object === null
+          ? null
+          : {
+              size: object.size,
+              isFastStart: isMp4FastStart(
+                new Uint8Array(await object.arrayBuffer()),
+              ),
+            },
+      )
+      .catch(() => null),
+    bucket.head(`videos/${uid}.mp4`).catch(() => null),
+  ])
+  if (hq === null || standard === null) return {}
+  return {
+    standardBitrate: toStandardBitrate(info.bitrate, hq.size, standard.size),
+    isFastStart: hq.isFastStart,
+  }
 }
 
 const respond = (data: HqVideoInfo | null) =>
@@ -31,10 +77,13 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   if (object === null) return respond(null)
   try {
     const info = JSON.parse(await object.text()) as HqVideoInfo
-    return typeof info.url === "string" &&
-      info.url.startsWith("https://files.aipictors.com/videos/hq/")
-      ? respond(info)
-      : respond(null)
+    if (
+      typeof info.url !== "string" ||
+      !info.url.startsWith("https://files.aipictors.com/videos/hq/")
+    ) {
+      return respond(null)
+    }
+    return respond({ ...info, ...(await readStandardInfo(bucket, uid, info)) })
   } catch {
     return respond(null)
   }

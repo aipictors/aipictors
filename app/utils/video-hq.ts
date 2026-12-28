@@ -199,7 +199,55 @@ export type HqVideoInfo = {
   width: number
   height: number
   bitrate: number
+  /** 軽い版（videos/<uid>.mp4）のビットレート。/api/hq-video がファイルの大きさの比から出す（分からなければ無し） */
+  standardBitrate?: number
+  /** 元のファイルの moov が mdat より前にあるか（無いと末尾を読むまで再生が始まらず、遅い回線で 20 秒近く待つ） */
+  isFastStart?: boolean
 }
+
+/**
+ * MP4 の先頭の箱を順に見て、moov が mdat より前にあるか（faststart）。
+ * 先頭の数 KB だけで決まる。分からなければ undefined
+ */
+export const isMp4FastStart = (head: Uint8Array): boolean | undefined => {
+  const view = new DataView(head.buffer, head.byteOffset, head.byteLength)
+  let offset = 0
+  while (offset + 8 <= head.byteLength) {
+    const type = String.fromCharCode(...head.subarray(offset + 4, offset + 8))
+    if (type === "moov") return true
+    if (type === "mdat") return false
+    let size = view.getUint32(offset)
+    if (size === 1) {
+      if (offset + 16 > head.byteLength) return undefined
+      size = Number(view.getBigUint64(offset + 8))
+    }
+    if (size < 8) return undefined
+    offset += size
+  }
+  return undefined
+}
+
+/** 軽い版のビットレート。長さは同じなので、元のファイル（ビットレートが分かっている）との大きさの比から出す */
+export const toStandardBitrate = (
+  hqBitrate: number,
+  hqSize: number,
+  standardSize: number,
+) =>
+  hqBitrate > 0 && hqSize > 0 && standardSize > 0
+    ? Math.round((hqBitrate * standardSize) / hqSize)
+    : undefined
+
+/**
+ * 元のファイルの方が軽い版より軽いか。
+ * Stream が作る軽い版は 1080p で 4〜7Mbps になることがあり、元のファイル（3.5Mbps など）より重い。
+ * そのときは元のファイルを使う方が読み込みが速く、画質も良い（moov が先頭にあるものだけ。末尾だと始まるまで遅い）
+ */
+export const isHqVideoLighter = (info: HqVideoInfo) =>
+  info.isFastStart === true &&
+  typeof info.standardBitrate === "number" &&
+  info.standardBitrate > 0 &&
+  info.bitrate > 0 &&
+  info.bitrate <= info.standardBitrate
 
 /** 作品の url（Stream か、R2 に移したあと）から Stream の uid を取る */
 export const getVideoUidFromWorkUrl = (url: string | null | undefined) => {
@@ -251,13 +299,16 @@ export const shouldAutoPlayHqVideo = async (
 ) => {
   const nav = env.navigator
   if (!nav) return false
-  if (readHqVideoStalled()) return false
+  // 元のファイルの方が軽いときは、回線が細くても（細いほど）そちらが良いので、端末で再生できるかだけ確かめる
+  const isLighter = isHqVideoLighter(info)
+  if (!isLighter && readHqVideoStalled()) return false
 
   const connection = (
     nav as Navigator & { connection?: NetworkInformationLike }
   ).connection
-  if (connection?.saveData === true) return false
+  if (!isLighter && connection?.saveData === true) return false
   if (
+    !isLighter &&
     connection?.effectiveType !== undefined &&
     connection.effectiveType !== "4g"
   ) {
@@ -265,6 +316,7 @@ export const shouldAutoPlayHqVideo = async (
   }
   // Chrome の downlink は 10Mbps で頭打ちなので、10 なら足りるとみなす
   if (
+    !isLighter &&
     typeof connection?.downlink === "number" &&
     connection.downlink < 10 &&
     connection.downlink * 1_000_000 < info.bitrate * 1.5
