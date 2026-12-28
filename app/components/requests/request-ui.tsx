@@ -4,6 +4,7 @@ import { useLingui } from "@lingui/react/macro"
 import { CalendarClock, Check, Images, RefreshCcw } from "lucide-react"
 import { PremiumCoinIcon } from "~/components/premium-coin-icon"
 import { RequestMediaThumb } from "~/components/requests/request-media-thumb"
+import { RequestR18Mosaic } from "~/components/requests/request-r18-mosaic"
 import { useAutoTranslation } from "~/hooks/use-auto-translation"
 import { useLocale } from "~/hooks/use-locale"
 import { Link } from "~/lib/app/locale-router"
@@ -87,6 +88,8 @@ export function RequestPlanCard(props: {
   user?: RequestUser | null
   compact?: boolean
   showStatus?: boolean
+  /** R18 可のプランの見本をモザイクにする（全年齢のユーザーページ） */
+  isR18Mosaic?: boolean
 }) {
   const { t: tl, i18n } = useLingui()
   const { plan } = props
@@ -97,6 +100,9 @@ export function RequestPlanCard(props: {
     plan.activeCount !== undefined && plan.activeCount >= plan.maxActive
   const closed = !plan.isAccepting || full
   const cover = planImageUrls(plan)[0]
+  // 見本がないプランに出る投稿作品は全年齢だけなので、そのまま出す
+  const isMosaic =
+    props.isR18Mosaic && plan.allowsR18 && plan.sampleImageUrls.length > 0
   return (
     <Link
       to={`/requests/plans/${plan.id}`}
@@ -106,7 +112,9 @@ export function RequestPlanCard(props: {
       )}
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
-        {cover ? (
+        {isMosaic ? (
+          <RequestR18Mosaic src={`/api/requests/mosaic?planId=${plan.id}`} />
+        ) : cover ? (
           <img
             src={cover}
             alt=""

@@ -138,7 +138,7 @@ export default function UserLayout() {
   return (
     <div className="flex w-full flex-col justify-center pb-10">
       <div className="w-full space-y-10">
-        <UserRequestPlansSection userId={data.user.id} />
+        <UserRequestPlansSection userId={data.user.id} isSensitive />
         <UserPickupContents
           userPickupWorks={data.user.featuredSensitiveWorks ?? []}
           userNewWorks={data.user.works ?? []}

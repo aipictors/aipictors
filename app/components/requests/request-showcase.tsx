@@ -2,6 +2,7 @@ import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { BadgeCheck, ChevronRight, EyeOff, Loader2 } from "lucide-react"
 import { useState } from "react"
+import { RequestR18Mosaic } from "~/components/requests/request-r18-mosaic"
 import {
   RequestUserChip,
   type RequestUsers,
@@ -197,9 +198,12 @@ export const writeAgeConfirmed = (remember: boolean) => {
   } catch {}
 }
 
+/** モザイクで出す R18 の実績の数（api.requests.mosaic の上限と同じ） */
+const MAX_MOSAIC_ITEMS = 12
+
 /**
  * R18 の実績。最初は件数のボタンだけ出し、押して年齢を確かめてから（確認済みならそのまま）R18 の実績を読む。
- * 画像の URL は確認のあとまでページに含めない
+ * 画像の URL は確認のあとまでページに含めない（isMosaic のときは、サーバーで縮めたモザイクも並べる）
  */
 export function RequestShowcaseR18Section(props: {
   count: number
@@ -208,6 +212,8 @@ export function RequestShowcaseR18Section(props: {
   users?: RequestUsers
   showCreator?: boolean
   scroll?: boolean
+  /** 件数のボタンの上に全体モザイクを並べる（全年齢のユーザーページ。userId が必要） */
+  isMosaic?: boolean
 }) {
   const { t: tl } = useLingui()
   const [confirming, setConfirming] = useState(false)
@@ -257,8 +263,32 @@ export function RequestShowcaseR18Section(props: {
     )
   }
 
+  const mosaicUserId = props.isMosaic ? props.userId : null
+  const countLabel = tl`${plural(count, { other: `R18 の実績が ${count} 件あります` })}`
+
   return (
     <>
+      {mosaicUserId && (
+        <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+          {Array.from({ length: Math.min(count, MAX_MOSAIC_ITEMS) }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={open}
+              disabled={loading}
+              aria-label={countLabel}
+              className="relative aspect-square w-40 shrink-0 snap-start overflow-hidden rounded-2xl transition-opacity hover:opacity-90"
+            >
+              <RequestR18Mosaic
+                src={`/api/requests/mosaic?showcaseUserId=${encodeURIComponent(mosaicUserId)}&i=${i}`}
+              />
+              <span className="absolute top-2 right-2 rounded-full bg-rose-500 px-2 py-0.5 font-bold text-[11px] text-white">
+                R18
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
       <button
         type="button"
         onClick={open}
@@ -271,9 +301,7 @@ export function RequestShowcaseR18Section(props: {
           <EyeOff className="size-5 shrink-0 text-rose-500" />
         )}
         <span className="flex-1">
-          <b>
-            {tl`${plural(count, { other: `R18 の実績が ${count} 件あります` })}`}
-          </b>
+          <b>{countLabel}</b>
           <span className="block text-muted-foreground text-xs">
             {tl`18 歳以上であることを確認してから表示します`}
           </span>

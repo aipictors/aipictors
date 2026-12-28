@@ -25,8 +25,13 @@ import {
 /**
  * マイページのプラン欄: プランの横スクロールのカード、リクエストの実績（透かし入り・「プランで制作」の印）、「リクエストする」ボタン。
  * プランも自由リクエストも実績もない人には何も出さない（本人には作る入口だけ小さく出す）
+ * 全年齢のページでは、R18 可のプランの見本と R18 の実績をモザイクで出す
  */
-export function UserRequestPlansSection(props: { userId: string }) {
+export function UserRequestPlansSection(props: {
+  userId: string
+  /** R18 のページ（/r/users/:user）。モザイクにしない */
+  isSensitive?: boolean
+}) {
   const { t: tl } = useLingui()
   const locale = useLocale()
   const auth = useContext(AuthContext)
@@ -128,6 +133,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
                 user={user}
                 compact
                 showStatus={isOwner}
+                isR18Mosaic={!props.isSensitive}
               />
             </div>
           ))}
@@ -162,6 +168,7 @@ export function UserRequestPlansSection(props: { userId: string }) {
             userId={props.userId}
             users={profile.users}
             scroll
+            isMosaic={!props.isSensitive}
           />
         </div>
       )}
