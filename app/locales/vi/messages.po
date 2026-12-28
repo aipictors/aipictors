@@ -2574,7 +2574,7 @@ msgstr "Anime"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "左右に 3 枚"
-msgstr ""
+msgstr "3 ảnh cạnh nhau"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の閲覧・生成・投稿は18歳以上の方だけです。"
@@ -5460,7 +5460,7 @@ msgstr "{liteDailyCoins}~{premiumDailyCoins} xu miễn phí mỗi ngày. Có th�
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "調整を元に戻す"
-msgstr ""
+msgstr "Đặt lại các điều chỉnh"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインできない・アカウントが別になった"
@@ -6114,7 +6114,7 @@ msgstr "Cõng"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "左右の位置"
-msgstr ""
+msgstr "Vị trí ngang"
 
 #: app/components/login-dialog-content.tsx
 msgid "続けると"
@@ -6482,7 +6482,7 @@ msgstr "Xem tác phẩm đã đăng"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "左 1 枚・右 3 枚"
-msgstr ""
+msgstr "1 trái, 3 phải"
 
 #: app/routes/($lang).events.posts._index/route.tsx
 msgid "開催中優先"
@@ -8261,7 +8261,7 @@ msgstr "Bạn đã đạt giới hạn dung lượng lưu trữ mô hình của 
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "作品のQRコードを入れる"
-msgstr ""
+msgstr "Thêm mã QR vào tác phẩm"
 
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "スタンプのページで「マイスタンプに追加」を押すと、自分のスタンプになります。"
@@ -10653,7 +10653,7 @@ msgstr "Dùng thử ngay"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "分け方と余白を全部の月に反映しました"
-msgstr ""
+msgstr "Đã áp dụng bố cục và lề cho tất cả các tháng"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾されるまでは取り下げられます。取り下げるとコインは全額戻ります。"
@@ -11257,7 +11257,7 @@ msgstr "Chọn từ ảnh tư liệu"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "余白"
-msgstr ""
+msgstr "Lề"
 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "クリエイターの実績として公開してOK"
@@ -11714,7 +11714,7 @@ msgstr "Các tác phẩm chủ đề sẽ được hiển thị cùng nhau trên
 
 #: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
 msgid "PDF ができました"
-msgstr ""
+msgstr "PDF của bạn đã sẵn sàng"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "Aipictors+ なら実績のコインが2倍"
@@ -12794,7 +12794,7 @@ msgstr "Đang đăng nhập…"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "最初に戻す"
-msgstr ""
+msgstr "Làm lại từ đầu"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "保存に失敗しました"
@@ -13094,7 +13094,7 @@ msgstr "Bạn có thể lên lịch thời gian xuất bản. Ngay cả sau khi 
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "上 2 枚・下 1 枚"
-msgstr ""
+msgstr "2 trên, 1 dưới"
 
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
@@ -13259,7 +13259,7 @@ msgstr "Gửi thất bại. Vui lòng thử lại sau."
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "4 枚"
-msgstr ""
+msgstr "4 ảnh"
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "特典のフリーコインは、受け取ってから{REFERRAL_COIN_TTL_DAYS}日間使えます。"
@@ -14668,7 +14668,7 @@ msgstr "Chưa có bình luận văn bản nào"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "左 2 枚・右 1 枚"
-msgstr ""
+msgstr "2 trái, 1 phải"
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "この回答で解決しましたか？"
@@ -16000,7 +16000,7 @@ msgstr "Hiển thị {value} cột"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "絵の調整"
-msgstr ""
+msgstr "Điều chỉnh ảnh"
 
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "向きの箱（面を押すとその向きから見ます）"
@@ -16864,7 +16864,7 @@ msgstr "Sự kiện Valentine AI VTuber × Aipictors"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "絵をドラッグすると位置を動かせます。枠にぴったりの絵は「大きさ」を上げると動かせます。"
-msgstr ""
+msgstr "Kéo ảnh để thay đổi vị trí. Nếu ảnh vừa khít với khung, hãy tăng \"Kích thước\" trước để có thể di chuyển."
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
@@ -16952,7 +16952,7 @@ msgstr "Chọn hình ảnh hoặc video"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "分け方"
-msgstr ""
+msgstr "Bố cục"
 
 #. placeholder {0}: rewards.signup.toLocaleString()
 #. placeholder {1}: maxPerFriend.toLocaleString()
@@ -18990,7 +18990,7 @@ msgstr "Dừng ở đây và về sảnh"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "上下の位置"
-msgstr ""
+msgstr "Vị trí dọc"
 
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #~ msgid "つなげて1本にする（無料）"
@@ -20112,7 +20112,7 @@ msgstr "Chặn và làm câm, làm mờ hình ảnh nội dung nhạy cảm, th�
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "すきまの色"
-msgstr ""
+msgstr "Màu khoảng cách"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgctxt "Works list"
@@ -20742,7 +20742,7 @@ msgstr "Ngày tạo"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "絵の間のすきま"
-msgstr ""
+msgstr "Khoảng cách giữa các ảnh"
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
@@ -21382,7 +21382,7 @@ msgstr "Xem bảng xếp hạng tân binh"
 #. placeholder {0}: activeIndex + 1
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "{0} 枚目の作品を選ぶ"
-msgstr ""
+msgstr "Chọn tác phẩm thứ {0}"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -27143,7 +27143,7 @@ msgstr "Bạn có thể đặt tối đa {maxStudioPeople} người."
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "1 枚"
-msgstr ""
+msgstr "1 ảnh"
 
 #: app/components/user/follow-relation-view.tsx
 msgid "相互フォローで絞り込む"
@@ -27941,7 +27941,7 @@ msgstr "Chuyển thành riêng tư"
 #. placeholder {1}: props.maxCount
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "{0} / {1} 枚（選んだ順に入ります）"
-msgstr ""
+msgstr "{0} / {1} (ảnh được đặt theo thứ tự bạn chọn)"
 
 #: app/lib/user-models/upload-queue.ts
 msgid "取り込みを開始できませんでした"
@@ -28478,7 +28478,7 @@ msgstr "Báo cáo chủ đề này"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "ぼかした絵"
-msgstr ""
+msgstr "Ảnh làm mờ"
 
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "まだ人物がいません。「履歴から」か「アップロード」で、画像を登録してください"
@@ -28913,7 +28913,7 @@ msgstr "Búp bê vẽ mẫu (biến dạng)"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "{month}月を保存"
-msgstr ""
+msgstr "Lưu tháng {month}"
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
@@ -28933,7 +28933,7 @@ msgstr "Bố cục 3D"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "6 枚"
-msgstr ""
+msgstr "6 ảnh"
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "10 連"
@@ -29882,7 +29882,7 @@ msgstr "Bao gồm {0} tác phẩm Aipictors. Sau khi mua, bạn có thể xem t�
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgctxt "Calendar margin"
 msgid "色"
-msgstr ""
+msgstr "Màu sắc"
 
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
@@ -30234,7 +30234,7 @@ msgstr "Chủ đề R18"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "まとめて選ぶ"
-msgstr ""
+msgstr "Chọn tất cả cùng lúc"
 
 #: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
 msgid "メモあり"
@@ -30580,7 +30580,7 @@ msgstr "Đã thay đổi hình ảnh"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "12か月分のPDFを作る"
-msgstr ""
+msgstr "Tạo PDF 12 tháng"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "画像を選ぶか、文章を書く"
@@ -33560,7 +33560,7 @@ msgstr "Các phong cách cùng hệ thống"
 #. placeholder {0}: index + 1
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "{0} 枚目の絵"
-msgstr ""
+msgstr "Ảnh thứ {0}"
 
 #: app/utils/leave-survey.ts
 msgid "どんな作品を、どれくらい投稿していましたか"
@@ -34890,7 +34890,7 @@ msgstr "Chính sách về mục đích sử dụng thông tin cá nhân thu th�
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "上 1 枚・下 3 枚"
-msgstr ""
+msgstr "1 trên, 3 dưới"
 
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "走ろう！"
@@ -36489,7 +36489,7 @@ msgstr "Sự kiện sắp diễn ra"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "余白の色"
-msgstr ""
+msgstr "Màu lề"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "円柱"
@@ -37228,7 +37228,7 @@ msgstr "Đã hết hạn"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。編集の内容もこの端末に残ります。"
-msgstr ""
+msgstr "Hình ảnh được lưu ở kích thước 2480×3508px (A4 dọc, 300dpi). Các ngày lễ được tính toán theo luật định, vì vậy các thay đổi ngày lễ bất thường sẽ không được cập nhật. Lịch được tạo trên thiết bị này và không được công khai ở bất kỳ đâu. Các chỉnh sửa cũng được lưu trên thiết bị này."
 
 #: app/utils/leave-survey.ts
 msgid "自分の PC（WebUI・ComfyUI など）"
@@ -38126,7 +38126,7 @@ msgstr "Súng"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "PNG で保存"
-msgstr ""
+msgstr "Lưu dưới dạng PNG"
 
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
@@ -38929,7 +38929,7 @@ msgstr "Xem bảng xếp hạng {periodLabel} đến Top 200"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PDF か PNG で保存できます。"
-msgstr ""
+msgstr "Bạn có thể tạo lịch hàng năm (A4 dọc, 300dpi, 12 tháng) với các tác phẩm của riêng bạn. Lịch bao gồm các ngày lễ của Nhật Bản và có thể được lưu dưới dạng PDF hoặc PNG sẵn sàng để in."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "猫（座る）"
@@ -39440,7 +39440,7 @@ msgstr "Hiển thị tác phẩm của bạn ở vị trí nổi bật nhất tr
 #. placeholder {0}: props.month
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "{0}月の絵を編集"
-msgstr ""
+msgstr "Chỉnh sửa ảnh cho tháng {0}"
 
 #: app/utils/request-notification-text.ts
 msgid "新しいリクエスト{title}が届きました"
@@ -40024,7 +40024,7 @@ msgstr "Xem các gói (từ Lite)"
 
 #: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
 msgid "「PDF を表示」で中身を確かめられます。"
-msgstr ""
+msgstr "Nhấn “Xem PDF” để kiểm tra."
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"
@@ -40747,7 +40747,7 @@ msgstr "Vui lòng chọn giới hạn độ tuổi"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "左右に 2 枚"
-msgstr ""
+msgstr "2 ảnh cạnh nhau"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-motion.tsx
 msgid "{year}年{monthText}月"
@@ -40790,7 +40790,7 @@ msgstr "Đang ẩn {hiddenUnusableCount} LoRA không khớp với mô hình hi�
 #. placeholder {0}: progress.count
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "作成中 {0}/12"
-msgstr ""
+msgstr "Đang tạo {0}/12"
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
@@ -41192,7 +41192,7 @@ msgstr "Về tính năng tạo"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "{month}月を編集"
-msgstr ""
+msgstr "Chỉnh sửa tháng {month}"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ライト・スタンダード・プレミアムがあるよ"
@@ -42840,7 +42840,7 @@ msgstr "Đang tạm dừng…"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "分け方と余白を全部の月に使う"
-msgstr ""
+msgstr "Áp dụng bố cục và lề này cho tất cả các tháng"
 
 #: app/components/market/market-sell-guide.tsx
 msgid "高画質の元データ・差分"
@@ -44826,7 +44826,7 @@ msgstr "Đã rút lại"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "すきまの広さ"
-msgstr ""
+msgstr "Độ rộng khoảng cách"
 
 #: app/components/style-creators/style-names.ts
 msgid "メカ・ロボ・SF"
@@ -44921,7 +44921,7 @@ msgstr "Xóa sticker thất bại."
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "編集した内容を消して、最初の状態に戻しますか？"
-msgstr ""
+msgstr "Hủy các chỉnh sửa của bạn và bắt đầu lại từ đầu?"
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
@@ -47908,7 +47908,7 @@ msgstr "Module"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "左 1 枚・右 2 枚"
-msgstr ""
+msgstr "1 trái, 2 phải"
 
 #. placeholder {0}: scene.usesCount
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
@@ -50058,7 +50058,7 @@ msgstr "Xem trang sản phẩm"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "上 1 枚・下 2 枚"
-msgstr ""
+msgstr "1 trên, 2 dưới"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "モデルの一覧"
@@ -52386,7 +52386,7 @@ msgstr "Bạn cũng có thể tạm dừng thay vì xóa tài khoản"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "PDF を作る"
-msgstr ""
+msgstr "Tạo PDF"
 
 #: app/components/market/market-age-gate.tsx
 msgid "AIで作ったイラスト・マンガなどを、プレミアムコインで売り買いできるマーケットです。"
@@ -53231,7 +53231,7 @@ msgstr "Các mục trong trang của tôi"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr ""
+msgstr "Bạn có thể tạo lịch 12 tháng với các tác phẩm của riêng mình và lưu dưới dạng PDF hoặc hình ảnh để in."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"
@@ -54394,7 +54394,7 @@ msgstr "Rộng"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "PNGをZIPで保存"
-msgstr ""
+msgstr "Lưu PNG dưới dạng ZIP"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
@@ -54486,7 +54486,7 @@ msgstr "Bạn có thể trò chuyện trực tiếp với Pictor-chan được �
 
 #: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
 msgid "PDF を表示"
-msgstr ""
+msgstr "Xem PDF"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgctxt "Host this theme"
@@ -54798,7 +54798,7 @@ msgstr "2.5D"
 
 #: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
 msgid "PDF を保存"
-msgstr ""
+msgstr "Lưu PDF"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "空いている日を探しています"
@@ -54974,7 +54974,7 @@ msgstr "Nhìn từ trên xuống"
 
 #: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "上下に 2 枚"
-msgstr ""
+msgstr "2 ảnh chồng lên nhau"
 
 #: app/components/market/market-product-editor.tsx
 msgid "販売する中身"
@@ -55548,7 +55548,7 @@ msgstr "Không có đề xuất nào phù hợp"
 #. placeholder {0}: props.maxCount
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "選べるのは {0} 枚までです"
-msgstr ""
+msgstr "Bạn có thể chọn tối đa {0} ảnh"
 
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開すると、プロフィール・作品・コメントがまたほかの人に見えるようになります（停止する前に非公開だった作品は非公開のままです）。"
