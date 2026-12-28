@@ -34020,6 +34020,10 @@ msgstr "Visa mer ({0} mynt)"
 msgid "広告を作成しました"
 msgstr "Annons har skapats"
 
+#: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
+msgid "Anima・Anima Turbo のモデルで効きます。ほかのモデルでは反映されません。"
+msgstr "Fungerar med modellerna Anima och Anima Turbo. Har ingen effekt på andra modeller."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "人前で開くときに画像を隠せますか？"
 msgstr "Kan jag dölja bilder när andra ser?"

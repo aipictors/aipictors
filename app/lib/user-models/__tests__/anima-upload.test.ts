@@ -98,12 +98,13 @@ describe("Anima のみんなのモデル", () => {
     expect(loraFamilyLabel("ANIMA").message).toBe("Anima")
   })
 
-  test("登録できる種類は LoRA・チェックポイントの両方。生成はできない", () => {
+  test("登録できる種類は LoRA・チェックポイントの両方。生成できるのは LoRA だけ", () => {
     expect(baseModelSupportsKind("ANIMA", "LORA")).toBe(true)
     expect(baseModelSupportsKind("ANIMA", "CHECKPOINT")).toBe(true)
-    expect(isBaseModelGenerable("ANIMA")).toBe(false)
-    expect(isBaseModelGenerable("OTHER")).toBe(false)
-    expect(isBaseModelGenerable("ZIMAGE")).toBe(true)
+    expect(isBaseModelGenerable("ANIMA", "LORA")).toBe(true)
+    expect(isBaseModelGenerable("ANIMA", "CHECKPOINT")).toBe(false)
+    expect(isBaseModelGenerable("OTHER", "LORA")).toBe(false)
+    expect(isBaseModelGenerable("ZIMAGE", "LORA")).toBe(true)
     expect(userModelBaseModelsFor("LORA").map((i) => i.value)).toContain(
       "ANIMA",
     )

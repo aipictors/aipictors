@@ -21,8 +21,8 @@ import type { UserModelBaseModel } from "~/lib/user-models/types"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import {
+  ditLoraFamily,
   findDitModelLabel,
-  isLoraCapableDit,
 } from "~/routes/($lang).generation._index/utils/dit-models"
 
 export type SelectedLoraCompat = {
@@ -49,9 +49,10 @@ export const imageModelLoraFamily = (model: {
   name: string
 }): CheckpointLoraFamily | null => {
   const ditLabel = findDitModelLabel(model.name)
-  // Z-Image は Z-Image 用の LoRA（みんなのモデル、ベースモデル ZIMAGE）だけが効く（生成サーバーの AipictorsDiTLoraLoader）。
+  // Z-Image・Anima はそれぞれ専用の LoRA だけが効く（生成サーバーの AipictorsDiTLoraLoader）。
   // DB の type は SDXL だが SDXL・SD1.5 の LoRA は効かないので、独立した系統として扱う
-  if (isLoraCapableDit(ditLabel)) return "ZIMAGE"
+  const ditFamily = ditLoraFamily(ditLabel)
+  if (ditFamily !== null) return ditFamily
   return officialCheckpointLoraFamily({
     type: model.type,
     isDit: ditLabel !== null,
@@ -94,6 +95,25 @@ export const pickLoraRecommendedModels = <
       .map((entry) => entry.model)
       .slice(0, props.limit ?? 8)
   )
+}
+
+/**
+ * いちばん多い系統（同じ数なら SDXL を先に）。分かるものが無ければ null
+ */
+export const findMainLoraFamily = (
+  families: (LoraFamily | null)[],
+): LoraFamily | null => {
+  const order: LoraFamily[] = ["SDXL", "SD1", "ZIMAGE", "ANIMA"]
+  let main: LoraFamily | null = null
+  let mainCount = 0
+  for (const family of order) {
+    const count = families.filter((item) => item === family).length
+    if (count > mainCount) {
+      main = family
+      mainCount = count
+    }
+  }
+  return main
 }
 
 /**
@@ -177,14 +197,7 @@ export function useLoraCompatibility() {
 
   // 合わない LoRA があればそれに合わせ、なければ選択中の LoRA に合わせる（多いほう）
   const familyBase = unusable.length > 0 ? unusable : selected
-  const sd1Count = familyBase.filter((lora) => lora.family === "SD1").length
-  const sdxlCount = familyBase.filter((lora) => lora.family === "SDXL").length
-  const targetFamily: LoraFamily | null =
-    sd1Count === 0 && sdxlCount === 0
-      ? null
-      : sd1Count > sdxlCount
-        ? "SD1"
-        : "SDXL"
+  const targetFamily = findMainLoraFamily(familyBase.map((lora) => lora.family))
 
   // 同じベースモデル（Illustrious など）の LoRA があれば、そのモデルを先に出す
   const preferredBase =

@@ -2795,5 +2795,320 @@
       ],
       "license": "Per the creator's terms on Civitai (use on generation services allowed)"
     }
+  },
+  {
+    "name": "turbo_anima",
+    "source": {
+      "kind": "civitai",
+      "url": "https://civitai.com/models/2560840?modelVersionId=2979642",
+      "label": "Civitai"
+    },
+    "creator": "circlestone_labs",
+    "baseModel": "Anima",
+    "versionName": "v0.2",
+    "publishedAt": "2026-05-26",
+    "triggerWords": [],
+    "weight": {
+      "recommended": 1,
+      "min": 0.7,
+      "max": 1
+    },
+    "images": [
+      "https://assets.aipictors.com/loras/turbo_anima/0.webp",
+      "https://assets.aipictors.com/loras/turbo_anima/1.webp"
+    ],
+    "imagesByAipictors": true,
+    "ja": {
+      "displayName": "Anima 高速化（Anima Turbo LoRA）",
+      "description": "Animaを約10ステップで描けるようにする高速化LoRAです。",
+      "summary": "Anima を少ないステップで仕上げる、開発元 CircleStone Labs の高速化 LoRA です。体の形や絵柄が安定しやすくなります。",
+      "features": [
+        "少ないステップで速く仕上がる",
+        "体の形や絵柄が安定しやすい"
+      ],
+      "tips": [
+        "ステップ数は 10、CFG は 1 に自動で固定されます",
+        "CFG 1 ではネガティブプロンプトは効きません",
+        "もともと高速な Anima Turbo では何も起きません。Anima で使ってください",
+        "絵が整いすぎると感じたら、強さを 0.7 くらいまで下げてください"
+      ],
+      "license": "配布元の利用条件に従います（生成サービスでの利用可）"
+    },
+    "en": {
+      "displayName": "Anima Turbo LoRA",
+      "description": "Speeds up Anima to about 10 steps.",
+      "summary": "The official speed-up LoRA from CircleStone Labs, the makers of Anima. It finishes images in few steps and makes anatomy and style more stable.",
+      "features": ["Finishes in fewer steps", "More stable anatomy and style"],
+      "tips": [
+        "Steps are fixed to 10 and CFG to 1 automatically",
+        "Negative prompts have no effect at CFG 1",
+        "It does nothing on Anima Turbo, which is already fast; use it with Anima",
+        "If images look too polished, lower the strength to around 0.7"
+      ],
+      "license": "Per the creator's terms on Civitai (use on generation services allowed)"
+    }
+  },
+  {
+    "name": "masterpiece_quality_anima",
+    "source": {
+      "kind": "civitai",
+      "url": "https://civitai.com/models/929497?modelVersionId=2961717",
+      "label": "Civitai"
+    },
+    "creator": "motimalu",
+    "baseModel": "Anima",
+    "versionName": "v5.1 [anima-base-1]",
+    "publishedAt": "2026-05-20",
+    "triggerWords": ["masterpiece", "very aesthetic"],
+    "weight": {
+      "recommended": 0.8,
+      "min": null,
+      "max": null
+    },
+    "images": [
+      "https://assets.aipictors.com/loras/masterpiece_quality_anima/0.webp",
+      "https://assets.aipictors.com/loras/masterpiece_quality_anima/1.webp"
+    ],
+    "imagesByAipictors": true,
+    "ja": {
+      "displayName": "画質アップ（Aesthetic Quality Modifiers - Masterpiece）",
+      "description": "光や色の仕上がりを整えて、画質を底上げするLoRAです。",
+      "summary": "評価の高い絵だけで学習した品質向上 LoRA です。構図を大きく変えずに、光や色の仕上がりを整えます。",
+      "features": [
+        "全体の仕上がりを底上げ",
+        "ほかの画風 LoRA と組み合わせやすい"
+      ],
+      "tips": [
+        "プロンプトの先頭に masterpiece, best quality, very aesthetic を入れてください",
+        "強さは 0.8 くらいから試してください。強すぎると過剰な仕上がりになります",
+        "Anima・Anima Turbo 専用です。SDXL や SD1.5 のモデルでは効きません"
+      ],
+      "license": "配布元の利用条件に従います（生成サービスでの利用可）"
+    },
+    "en": {
+      "displayName": "Aesthetic Quality Modifiers - Masterpiece",
+      "description": "Lifts overall quality with better light and color.",
+      "summary": "A quality LoRA trained only on highly rated images. It refines light and color without changing the composition much.",
+      "features": [
+        "Raises the overall finish",
+        "Easy to combine with style LoRAs"
+      ],
+      "tips": [
+        "Start the prompt with masterpiece, best quality, very aesthetic",
+        "Start around strength 0.8; too strong looks overdone",
+        "For Anima and Anima Turbo only; it has no effect on SDXL or SD1.5 models"
+      ],
+      "license": "Per the creator's terms on Civitai (use on generation services allowed)"
+    }
+  },
+  {
+    "name": "detail_tweaker_anima",
+    "source": {
+      "kind": "civitai",
+      "url": "https://civitai.com/models/2620171?modelVersionId=2945421",
+      "label": "Civitai"
+    },
+    "creator": "lse14",
+    "baseModel": "Anima",
+    "versionName": "context_detailer_base10",
+    "publishedAt": "2026-05-14",
+    "triggerWords": [],
+    "weight": {
+      "recommended": 0.5,
+      "min": -0.75,
+      "max": 0.75
+    },
+    "images": [
+      "https://assets.aipictors.com/loras/detail_tweaker_anima/0.webp",
+      "https://assets.aipictors.com/loras/detail_tweaker_anima/1.webp"
+    ],
+    "imagesByAipictors": true,
+    "ja": {
+      "displayName": "描き込み調整（Anima Detail Tweaker）",
+      "description": "絵柄や構図をあまり変えずに、描き込みの量を調整するLoRAです。",
+      "summary": "元の絵柄や構図への影響を抑えながら、服や小物などの描き込みを増やしたり減らしたりできる LoRA です。",
+      "features": ["描き込みの量を調整できる", "絵柄や構図が変わりにくい"],
+      "tips": [
+        "強さは -0.75〜0.75 の間で使ってください",
+        "プラスで描き込みが増え、マイナスで減ります",
+        "Anima・Anima Turbo 専用です。SDXL や SD1.5 のモデルでは効きません"
+      ],
+      "license": "配布元の利用条件に従います（生成サービスでの利用可）"
+    },
+    "en": {
+      "displayName": "Anima Detail Tweaker",
+      "description": "Adjusts the amount of detail while keeping style and composition.",
+      "summary": "A slider LoRA that adds or removes detail in clothing and objects with little effect on the original style and composition.",
+      "features": [
+        "Adjustable amount of detail",
+        "Keeps style and composition close to the original"
+      ],
+      "tips": [
+        "Use a strength between -0.75 and 0.75",
+        "Positive values add detail, negative values reduce it",
+        "For Anima and Anima Turbo only; it has no effect on SDXL or SD1.5 models"
+      ],
+      "license": "Per the creator's terms on Civitai (use on generation services allowed)"
+    }
+  },
+  {
+    "name": "gpt_image2_style_anima",
+    "source": {
+      "kind": "civitai",
+      "url": "https://civitai.com/models/2564225?modelVersionId=2998634",
+      "label": "Civitai"
+    },
+    "creator": "AgileNumbers",
+    "baseModel": "Anima",
+    "versionName": "Anima-base1 v1.1",
+    "publishedAt": "2026-06-03",
+    "triggerWords": ["@gpt-image-2"],
+    "weight": {
+      "recommended": 0.8,
+      "min": null,
+      "max": null
+    },
+    "images": [
+      "https://assets.aipictors.com/loras/gpt_image2_style_anima/0.webp",
+      "https://assets.aipictors.com/loras/gpt_image2_style_anima/1.webp"
+    ],
+    "imagesByAipictors": true,
+    "ja": {
+      "displayName": "GPT Image 2 風（Style > gpt-image-2）",
+      "description": "GPT Image 2 のような光と質感に近づけるLoRAです。",
+      "summary": "GPT Image 2 の雰囲気に寄せて、細部・光・質感を強める LoRA です。ほかの画風 LoRA に重ねる画質の補強にも使えます。",
+      "features": ["細部・光・質感を強める", "画風 LoRA の補強にも使える"],
+      "tips": [
+        "プロンプトに @gpt-image-2 を入れてください",
+        "強さを下げると、元の画風を残しやすくなります",
+        "Anima・Anima Turbo 専用です。SDXL や SD1.5 のモデルでは効きません"
+      ],
+      "license": "配布元の利用条件に従います（生成サービスでの利用可）"
+    },
+    "en": {
+      "displayName": "Style > gpt-image-2",
+      "description": "Brings lighting and texture closer to GPT Image 2.",
+      "summary": "Steers Anima toward the look of GPT Image 2 with stronger detail, lighting and texture. Also works as an enhancer on top of other style LoRAs.",
+      "features": [
+        "Stronger detail, lighting and texture",
+        "Works as an enhancer for style LoRAs"
+      ],
+      "tips": [
+        "Add @gpt-image-2 to your prompt",
+        "Lower the strength to keep more of the original style",
+        "For Anima and Anima Turbo only; it has no effect on SDXL or SD1.5 models"
+      ],
+      "license": "Per the creator's terms on Civitai (use on generation services allowed)"
+    }
+  },
+  {
+    "name": "niji_sweet_spot_anima",
+    "source": {
+      "kind": "civitai",
+      "url": "https://civitai.com/models/2554999?modelVersionId=3256481",
+      "label": "Civitai"
+    },
+    "creator": "ZaeY",
+    "baseModel": "Anima",
+    "versionName": "Anima_v5.0",
+    "publishedAt": "2026-08-22",
+    "triggerWords": ["@NJSW33T"],
+    "weight": {
+      "recommended": 0.7,
+      "min": 0.4,
+      "max": 1
+    },
+    "images": [
+      "https://assets.aipictors.com/loras/niji_sweet_spot_anima/0.webp",
+      "https://assets.aipictors.com/loras/niji_sweet_spot_anima/1.webp"
+    ],
+    "imagesByAipictors": true,
+    "ja": {
+      "displayName": "シネマ風セミリアル（Niji Sweet Spot）",
+      "description": "映画のような光と印象的な瞳の、セミリアル画風LoRAです。",
+      "summary": "ドラマチックな光と影、印象的な瞳、浅いピントが特徴のセミリアル画風 LoRA です。顔のアップやポートレートに向いています。",
+      "features": [
+        "映画のような光と影",
+        "瞳と顔の細かな描写",
+        "アップ・ポートレート向き"
+      ],
+      "tips": [
+        "プロンプトに @NJSW33T を入れてください",
+        "強さは 0.6〜0.8 が目安です。1 では強すぎることがあります",
+        "Anima・Anima Turbo 専用です。SDXL や SD1.5 のモデルでは効きません"
+      ],
+      "license": "配布元の利用条件に従います（生成サービスでの利用可）"
+    },
+    "en": {
+      "displayName": "Niji Sweet Spot",
+      "description": "A semi-realistic style with cinematic light and striking eyes.",
+      "summary": "A semi-realistic style LoRA with dramatic light and shadow, striking eyes and shallow depth of field. Best for close-ups and portraits.",
+      "features": [
+        "Cinematic light and shadow",
+        "Fine eye and face detail",
+        "Great for close-ups and portraits"
+      ],
+      "tips": [
+        "Add @NJSW33T to your prompt",
+        "0.6 to 0.8 is a good range; 1 can be too strong",
+        "For Anima and Anima Turbo only; it has no effect on SDXL or SD1.5 models"
+      ],
+      "license": "Per the creator's terms on Civitai (use on generation services allowed)"
+    }
+  },
+  {
+    "name": "anime_in_real_anima",
+    "source": {
+      "kind": "civitai",
+      "url": "https://civitai.com/models/1979448?modelVersionId=3202009",
+      "label": "Civitai"
+    },
+    "creator": "Zoropaton",
+    "baseModel": "Anima",
+    "versionName": "v1.5 - Anima",
+    "publishedAt": "2026-08-07",
+    "triggerWords": ["@Ani3rel"],
+    "weight": {
+      "recommended": 0.8,
+      "min": null,
+      "max": null
+    },
+    "images": [
+      "https://assets.aipictors.com/loras/anime_in_real_anima/0.webp",
+      "https://assets.aipictors.com/loras/anime_in_real_anima/1.webp"
+    ],
+    "imagesByAipictors": true,
+    "ja": {
+      "displayName": "実写背景×アニメキャラ（Anime in real）",
+      "description": "実写のような背景に、アニメ調のキャラクターを描くLoRAです。",
+      "summary": "背景は写真のように、キャラクターはアニメ調のまま描く LoRA です。1 人の絵や、背景をぼかした構図と相性が良いです。",
+      "features": [
+        "写真のような背景とアニメキャラの組み合わせ",
+        "ぼけた背景と相性が良い"
+      ],
+      "tips": [
+        "プロンプトに @Ani3rel を必ず入れてください",
+        "solo, depth of field, blurry background と一緒に使うのがおすすめです",
+        "顔が暗くなるときは、明るい光の言葉を足すか強さを下げてください",
+        "Anima・Anima Turbo 専用です。SDXL や SD1.5 のモデルでは効きません"
+      ],
+      "license": "配布元の利用条件に従います（生成サービスでの利用可）"
+    },
+    "en": {
+      "displayName": "Anime in real",
+      "description": "Draws anime characters on photo-like backgrounds.",
+      "summary": "Keeps the character in an anime style while the background looks like a photo. Works well with a single character and a blurred background.",
+      "features": [
+        "Photo-like backgrounds with anime characters",
+        "Works well with blurred backgrounds"
+      ],
+      "tips": [
+        "Always add @Ani3rel to your prompt",
+        "Try it with solo, depth of field, blurry background",
+        "If the face gets dark, add bright lighting words or lower the strength",
+        "For Anima and Anima Turbo only; it has no effect on SDXL or SD1.5 models"
+      ],
+      "license": "Per the creator's terms on Civitai (use on generation services allowed)"
+    }
   }
 ]

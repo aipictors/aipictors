@@ -57,14 +57,15 @@ export const extractDroppedUrl = (data: {
 }
 
 /**
- * 今の生成サーバーで使えない可能性がある系統（その他・Anima など）の注意書き
+ * 今の生成サーバーで使えない可能性がある系統（その他・Anima のチェックポイントなど）の注意書き
  */
 export const unsupportedBaseNoteText = (
   i18n: I18n,
   baseModel: UserModelBaseModel,
+  kind: UserModelKind,
   source: string | null | undefined,
 ): string | null => {
-  if (isBaseModelGenerable(baseModel)) return null
+  if (isBaseModelGenerable(baseModel, kind)) return null
   // 元の系統名（Civitai の名前）が無いときは、画面のベースモデル名（Anima など）を出す
   const sourceBaseModel =
     source ?? (baseModel === "OTHER" ? null : baseModelLabel(baseModel))

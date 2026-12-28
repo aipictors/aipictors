@@ -34020,6 +34020,10 @@ msgstr "Xem thêm ({0} xu)"
 msgid "広告を作成しました"
 msgstr "Đã tạo quảng cáo"
 
+#: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
+msgid "Anima・Anima Turbo のモデルで効きます。ほかのモデルでは反映されません。"
+msgstr "Hoạt động với các mô hình Anima và Anima Turbo. Không có tác dụng với mô hình khác."
+
 #: app/components/genre-works/genre-works-config.ts
 msgid "人前で開くときに画像を隠せますか？"
 msgstr "Có thể ẩn hình ảnh khi mở ở nơi công cộng không?"

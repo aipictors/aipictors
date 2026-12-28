@@ -65,13 +65,18 @@ describe("extractDroppedUrl", () => {
 
 describe("注意書き", () => {
   test("OTHER の系統は元の系統名を入れて注意を出す", () => {
-    expect(unsupportedBaseNoteText(i18n, "OTHER", "Anima")).toBe(
+    expect(unsupportedBaseNoteText(i18n, "OTHER", "LORA", "Anima")).toBe(
       "この系統（Anima）は今の生成サーバーでは生成できない場合があります",
     )
-    expect(unsupportedBaseNoteText(i18n, "OTHER", null)).toBeNull()
+    expect(unsupportedBaseNoteText(i18n, "OTHER", "LORA", null)).toBeNull()
     expect(
-      unsupportedBaseNoteText(i18n, "ILLUSTRIOUS", "Illustrious"),
+      unsupportedBaseNoteText(i18n, "ILLUSTRIOUS", "LORA", "Illustrious"),
     ).toBeNull()
+    // Anima は LoRA だけ生成できる
+    expect(unsupportedBaseNoteText(i18n, "ANIMA", "LORA", "Anima")).toBeNull()
+    expect(unsupportedBaseNoteText(i18n, "ANIMA", "CHECKPOINT", "Anima")).toBe(
+      "この系統（Anima）は今の生成サーバーでは生成できない場合があります",
+    )
   })
 })
 

@@ -228,6 +228,7 @@ function UserModelSource(props: { model: UserModel; isOwner: boolean }) {
   const baseNote = unsupportedBaseNoteText(
     i18n,
     model.baseModel,
+    model.kind,
     model.sourceBaseModel,
   )
   const creatorUrl = model.sourceCreator

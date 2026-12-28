@@ -61,7 +61,8 @@ export function OfficialLoraArticle(props: Props) {
   const title = text?.displayName ?? name
   const description = text?.description ?? props.lora?.description ?? ""
   const family = officialLoraFamily(name)
-  const familyLabel = family === "SDXL" ? "SDXL" : "SD1.5"
+  const familyLabel =
+    family === "ANIMA" ? "Anima" : family === "SDXL" ? "SDXL" : "SD1.5"
 
   const images =
     props.detail && props.detail.images.length > 0
@@ -211,9 +212,11 @@ export function OfficialLoraArticle(props: Props) {
           <div className="flex flex-wrap items-center gap-1.5">
             <Badge variant="secondary">{tl`公式 LoRA`}</Badge>
             <Badge variant="outline">{familyLabel}</Badge>
-            {props.detail && props.detail.baseModel !== "SDXL 1.0" && (
-              <Badge variant="outline">{props.detail.baseModel}</Badge>
-            )}
+            {props.detail &&
+              props.detail.baseModel !== "SDXL 1.0" &&
+              props.detail.baseModel !== familyLabel && (
+                <Badge variant="outline">{props.detail.baseModel}</Badge>
+              )}
             {props.lora?.genre && (
               <Badge variant="outline">{props.lora.genre}</Badge>
             )}
@@ -262,6 +265,11 @@ export function OfficialLoraArticle(props: Props) {
               <Link to="/models/library">{tl`ほかの LoRA を探す`}</Link>
             </Button>
           </div>
+          {family === "ANIMA" && (
+            <p className="text-muted-foreground text-xs">
+              {tl`Anima・Anima Turbo のモデルで効きます。ほかのモデルでは反映されません。`}
+            </p>
+          )}
           {family === "SDXL" && (
             <p className="text-muted-foreground text-xs">
               {tl`SDXL 系（SDXL・Illustrious・NoobAI など）のモデルで効きます。SD1.5・SD2 や Z-Image などのモデルでは反映されません。`}

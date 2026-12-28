@@ -13,8 +13,8 @@ import {
 } from "~/lib/model-genre"
 import { baseModelLabel } from "~/lib/user-models/constants"
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
-import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-models"
 import type { UserModel, UserModelBaseModel } from "~/lib/user-models/types"
+import { findDitModelLabel } from "~/routes/($lang).generation._index/utils/dit-models"
 
 /**
  * 公式モデルの種類と名前からベースモデルを推定する
@@ -75,9 +75,10 @@ export const fromOfficialLora = (
   model: OfficialLora,
   favoriteIds: number[] = [],
 ): ModelLibraryItem => {
-  // 公式 LoRA は SD1.5 用が大半（SDXL 用は lora-compat の一覧）
+  // 公式 LoRA は SD1.5 用が大半（SDXL 用・Anima 用は lora-compat で見分ける）
+  const loraFamily = officialLoraFamily(model.name)
   const loraBaseModel: UserModelBaseModel =
-    officialLoraFamily(model.name) === "SDXL" ? "SDXL" : "SD1.5"
+    loraFamily === "SD1" ? "SD1.5" : loraFamily
   return {
     key: officialLoraKey(model.name),
     source: "official",

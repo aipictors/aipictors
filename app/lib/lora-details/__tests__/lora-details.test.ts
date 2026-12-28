@@ -8,11 +8,13 @@ import {
 import { officialLoraFamily } from "~/lib/user-models/lora-compat"
 
 describe("lora-details", () => {
-  test("紹介のある公式 LoRA はすべて SDXL 用として扱われる（SD1.5 のモデルに付けたときに警告が出る）", () => {
+  test("紹介のある公式 LoRA は SDXL 用か Anima 用として扱われる（合わないモデルに付けたときに警告が出る）", () => {
     const details = listLoraDetails()
     expect(details.length).toBeGreaterThan(0)
     for (const detail of details) {
-      expect(officialLoraFamily(detail.name)).toBe("SDXL")
+      expect(officialLoraFamily(detail.name)).toBe(
+        detail.baseModel === "Anima" ? "ANIMA" : "SDXL",
+      )
     }
   })
 

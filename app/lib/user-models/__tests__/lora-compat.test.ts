@@ -16,6 +16,8 @@ describe("lora-compat", () => {
     expect(officialLoraFamily("pictorchan_sd15")).toBe("SD1")
     expect(officialLoraFamily("pictorchan_ilxl20")).toBe("SDXL")
     expect(officialLoraFamily("deltamon_beta")).toBe("SDXL")
+    expect(officialLoraFamily("turbo_anima")).toBe("ANIMA")
+    expect(officialLoraFamily("anime_in_real_anima.safetensors")).toBe("ANIMA")
   })
 
   test("みんなのモデルはベースモデルで決まり、その他は分からない", () => {
@@ -113,7 +115,7 @@ describe("DiT のモデルを足したときの取りこぼし防止", () => {
       "Z-Image Turbo": { name: "z_image_turbo", family: "ZIMAGE" },
       "MOSS Image": { name: "moss_image", family: "NONE" },
       "Jib Mix Moss": { name: "moss_jibmix_v3", family: "NONE" },
-      Anima: { name: "anima", family: "NONE" },
+      Anima: { name: "anima", family: "ANIMA" },
     }
     for (const model of DIT_MODELS) {
       const example = examples[model.label]

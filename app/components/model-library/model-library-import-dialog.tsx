@@ -1,4 +1,3 @@
-import { ModelPermissionNotice } from "~/components/user-models/model-permission-notice"
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
   AlertTriangleIcon,
@@ -27,6 +26,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
+import { ModelPermissionNotice } from "~/components/user-models/model-permission-notice"
 import { useModelImageUploader } from "~/components/user-models/use-image-uploader"
 import { Link } from "~/lib/app/locale-router"
 import {
@@ -208,7 +208,12 @@ export function ModelLibraryImportDialog(props: Props) {
     preview !== null && !preview.thumbnailUrl && !thumbnailUrl
 
   const baseNote = preview
-    ? unsupportedBaseNoteText(i18n, preview.baseModel, preview.sourceBaseModel)
+    ? unsupportedBaseNoteText(
+        i18n,
+        preview.baseModel,
+        preview.kind,
+        preview.sourceBaseModel,
+      )
     : null
 
   return (

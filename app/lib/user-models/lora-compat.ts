@@ -5,7 +5,7 @@ import type { UserModelBaseModel, UserModelKind } from "~/lib/user-models/types"
 /**
  * LoRA が効くモデルの系統。SD1.5 の LoRA は SD1.5 のモデルだけ、SDXL の LoRA は SDXL 系
  * （SDXL・Illustrious・NoobAI・Pony）のモデルだけ、Z-Image の LoRA は Z-Image Turbo だけで効く。
- * Anima の LoRA は Anima のモデルだけ（今の生成サーバーには Anima が無いので、どの公式モデルでも効かない）。
+ * Anima の LoRA は公式の Anima・Anima Turbo だけで効く。
  * 合わない組み合わせは生成サーバーが黙って無視する
  */
 export type LoraFamily = "SD1" | "SDXL" | "ZIMAGE" | "ANIMA"
@@ -23,10 +23,14 @@ export type CheckpointLoraFamily = LoraFamily | "NONE"
  */
 const OFFICIAL_SDXL_LORAS = new Set(["pictorchan_ilxl20", "deltamon_beta"])
 
+/** 公式の Anima 用 LoRA は名前を _anima で終える（animagine などの SDXL と区別するため末尾だけ見る） */
+const ANIMA_NAME_PATTERN = /_anima$/i
+
 const SDXL_NAME_PATTERN = /(^|[_\-\s])(sdxl|xl|ilxl|illustrious|noobai?|pony)/i
 
 export const officialLoraFamily = (name: string): LoraFamily => {
   const normalized = name.replace(/\.safetensors$/i, "")
+  if (ANIMA_NAME_PATTERN.test(normalized)) return "ANIMA"
   if (OFFICIAL_SDXL_LORAS.has(normalized)) return "SDXL"
   if (SDXL_NAME_PATTERN.test(normalized)) return "SDXL"
   return "SD1"
@@ -82,10 +86,13 @@ export const baseModelSupportsKind = (
 
 /**
  * 今の生成サーバーで生成できる系統か（できないものは取り込み・詳細で注意を出す）。
- * その他（系統が分からない）と Anima は生成できない
+ * その他（系統が分からない）は生成できない。Anima は LoRA だけ（公式の Anima に掛ける）
  */
-export const isBaseModelGenerable = (baseModel: UserModelBaseModel): boolean =>
-  baseModel !== "OTHER" && baseModel !== "ANIMA"
+export const isBaseModelGenerable = (
+  baseModel: UserModelBaseModel,
+  kind: UserModelKind,
+): boolean =>
+  baseModel !== "OTHER" && !(baseModel === "ANIMA" && kind === "CHECKPOINT")
 
 /**
  * みんなのモデル（LoRA・チェックポイント）の系統。その他は分からないので null（警告しない）
