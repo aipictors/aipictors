@@ -861,6 +861,19 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: true,
   },
+  CALENDAR: {
+    title: msg({
+      message: "ぴくたーちゃんカレンダー 2027年版（無料PDF）",
+      context: "meta",
+    }),
+    description: msg({
+      message:
+        "Aipictors公式マスコット「ぴくたーちゃん」の2027年カレンダーを無料でダウンロードできます。A4縦・12か月分・祝日入りのPDFで、ログインは不要です。",
+      context: "meta",
+    }),
+    image: "https://assets.aipictors.com/calendar/2027/ogp.jpg",
+    isIndex: true,
+  },
   PRESSKIT: {
     title: msg({ message: "プレスキット", context: "meta" }),
     description: msg({

@@ -205,9 +205,14 @@ export function MyContents(props: Props) {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
+      {/* PC のヘッダーは背景がなく、スクロールすると項目の行の上に中身が見えていた */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-x-0 top-0 z-20 hidden h-16 bg-background md:block"
+      />
       <nav
         aria-label={tl`マイページの項目`}
-        className="-mx-2 sticky top-14 z-20 border-b bg-background/90 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/70 md:top-16"
+        className="-mx-2 sticky top-14 z-20 border-b bg-background/90 px-2 backdrop-blur supports-[backdrop-filter]:bg-background/70 md:top-16 md:bg-background md:supports-[backdrop-filter]:bg-background"
       >
         <ul
           ref={scroller.ref}

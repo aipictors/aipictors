@@ -146,7 +146,7 @@ const pageSchema = v.object({
   gapColor: colorSchema,
 })
 
-const savedCalendarSchema = v.object({
+export const savedCalendarSchema = v.object({
   year: v.pipe(v.number(), v.integer()),
   weekStart: v.picklist(["SUNDAY", "MONDAY"]),
   showCaption: v.boolean(),
@@ -156,7 +156,8 @@ const savedCalendarSchema = v.object({
 
 export type SavedCalendar = v.InferOutput<typeof savedCalendarSchema>
 
-const storageKeyOf = (userId: string) => `my-calendar:v1:${userId}`
+/** 1 つしか残せなかった頃の置き場所（今は calendar-library.ts） */
+export const storageKeyOf = (userId: string) => `my-calendar:v1:${userId}`
 
 /** この端末に残した編集の途中（壊れている・ないときは null） */
 export function loadSavedCalendar(userId: string): SavedCalendar | null {
@@ -167,13 +168,5 @@ export function loadSavedCalendar(userId: string): SavedCalendar | null {
     return result.success ? result.output : null
   } catch {
     return null
-  }
-}
-
-export function saveCalendar(userId: string, calendar: SavedCalendar) {
-  try {
-    window.localStorage.setItem(storageKeyOf(userId), JSON.stringify(calendar))
-  } catch {
-    // 保存できない端末（容量切れ・プライベートモード）でも作成は続けられる
   }
 }

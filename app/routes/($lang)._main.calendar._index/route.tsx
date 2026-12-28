@@ -1,0 +1,77 @@
+import { useLingui } from "@lingui/react/macro"
+import type {
+  HeadersFunction,
+  LoaderFunctionArgs,
+  MetaFunction,
+} from "@remix-run/cloudflare"
+import { DownloadIcon, PencilIcon } from "lucide-react"
+import { Button } from "~/components/ui/button"
+import { config, META } from "~/config"
+import { Link } from "~/lib/app/locale-router"
+import { createMeta } from "~/utils/create-meta"
+
+const YEAR = 2027
+const ASSETS_URL = `https://assets.aipictors.com/calendar/${YEAR}`
+const PDF_URL = `${ASSETS_URL}/pictorchan-calendar-${YEAR}.pdf`
+const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
+
+export const meta: MetaFunction = (props) => {
+  return createMeta(META.CALENDAR, undefined, props.params.lang)
+}
+
+export async function loader(_props: LoaderFunctionArgs) {
+  return {}
+}
+
+export const headers: HeadersFunction = () => ({
+  "Cache-Control": config.cacheControl.oneDay,
+})
+
+/**
+ * 公式ぴくたーちゃんのカレンダーの配布（ログインなしで保存できる）。
+ * PDF は /my/calendar の「公式ぴくたーちゃんで作る」で書き出したもの
+ */
+export default function OfficialCalendar() {
+  const { t } = useLingui()
+
+  return (
+    <div className="mx-auto w-full max-w-6xl space-y-8 px-2 py-6">
+      <div className="space-y-4 text-center">
+        <h1 className="font-bold text-2xl sm:text-3xl">
+          {t`ぴくたーちゃんカレンダー ${YEAR}年版`}
+        </h1>
+        <p className="mx-auto max-w-2xl text-muted-foreground text-sm sm:text-base">
+          {t`公式マスコット「ぴくたーちゃん」の 12 か月分のカレンダーです。日本の祝日入り・A4 縦で、そのまま印刷できます。無料で、ログインもいりません。`}
+        </p>
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button asChild size="lg">
+            <a href={PDF_URL}>
+              <DownloadIcon className="mr-2 size-5" />
+              {t`PDFをダウンロード（約13MB）`}
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="secondary">
+            <Link to="/my/calendar">
+              <PencilIcon className="mr-2 size-5" />
+              {t`自分の作品で作る（要ログイン）`}
+            </Link>
+          </Button>
+        </div>
+      </div>
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+        {MONTHS.map((month) => (
+          <li key={month}>
+            <img
+              src={`${ASSETS_URL}/${String(month).padStart(2, "0")}.webp`}
+              alt={t`${YEAR}年${month}月のぴくたーちゃんカレンダー`}
+              width={720}
+              height={1018}
+              loading={month > 4 ? "lazy" : undefined}
+              className="h-auto w-full rounded-sm border bg-white shadow-sm"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

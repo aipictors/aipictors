@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from "bun:test"
+import { describe, expect, test } from "bun:test"
 import {
   CALENDAR_LAYOUT_IDS,
   CALENDAR_LAYOUTS,
@@ -9,8 +9,6 @@ import {
   changeLayout,
   createCalendarPage,
   getVisibleCells,
-  loadSavedCalendar,
-  saveCalendar,
   setCellWorks,
   updateCell,
 } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
@@ -78,31 +76,5 @@ describe("分け方", () => {
     page = updateCell(updateCell(page, 0, { zoom: 2 }), 1, { zoom: 3 })
     const next = setCellWorks(page, [work("1"), work("9")])
     expect(getVisibleCells(next).map((cell) => cell.zoom)).toEqual([2, 1])
-  })
-})
-
-describe("端末への保存", () => {
-  beforeEach(() => window.localStorage.clear())
-
-  test("保存した内容を読み戻す。人ごとに分ける", () => {
-    const calendar = {
-      year: 2027,
-      weekStart: "MONDAY" as const,
-      showCaption: true,
-      showQrCode: true,
-      pages: Array.from({ length: 12 }, () =>
-        changeLayout(createCalendarPage(work("1")), "GRID_6", [work("2")]),
-      ),
-    }
-    saveCalendar("1", calendar)
-    expect(loadSavedCalendar("1")).toEqual(calendar)
-    expect(loadSavedCalendar("2")).toBeNull()
-  })
-
-  test("壊れた内容は使わない", () => {
-    window.localStorage.setItem("my-calendar:v1:1", "{")
-    expect(loadSavedCalendar("1")).toBeNull()
-    window.localStorage.setItem("my-calendar:v1:1", '{"year":2027}')
-    expect(loadSavedCalendar("1")).toBeNull()
   })
 })

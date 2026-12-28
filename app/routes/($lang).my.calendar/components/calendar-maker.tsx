@@ -12,7 +12,7 @@ import {
   ShuffleIcon,
   SparklesIcon,
 } from "lucide-react"
-import { useContext, useEffect, useRef, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import {
@@ -33,6 +33,7 @@ import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { revokeObjectUrlLater } from "~/routes/($lang).generation._index/utils/download-image-file"
+import { CalendarLibraryBar } from "~/routes/($lang).my.calendar/components/calendar-library-bar"
 import { CalendarMonthPreview } from "~/routes/($lang).my.calendar/components/calendar-month-preview"
 import { CalendarPageEditorDialog } from "~/routes/($lang).my.calendar/components/calendar-page-editor-dialog"
 import {
@@ -43,15 +44,14 @@ import {
   type CalendarWork,
   calendarWorksQuery,
 } from "~/routes/($lang).my.calendar/components/calendar-work-fragment"
-import type { WeekStart } from "~/routes/($lang).my.calendar/utils/calendar-month-grid"
+import { useCalendarLibrary } from "~/routes/($lang).my.calendar/hooks/use-calendar-library"
 import { calendarWorksWhere } from "~/routes/($lang).my.calendar/utils/calendar-works-where"
 import {
   type CalendarPageState,
   changeLayout,
   createCalendarPage,
   getVisibleCells,
-  loadSavedCalendar,
-  saveCalendar,
+  type SavedCalendar,
   setCellWorks,
 } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
 import { OFFICIAL_CALENDAR_WORKS } from "~/routes/($lang).my.calendar/utils/official-calendar-works"
@@ -100,6 +100,14 @@ const createPages = (works: CalendarWork[]): CalendarPageState[] =>
     : MONTHS.map((_, index) =>
         createCalendarPage(rotate(works.slice(0, 12), index)[0] ?? null),
       )
+
+const createCalendar = (pages: CalendarPageState[]): SavedCalendar => ({
+  year: getDefaultYear(),
+  weekStart: "SUNDAY",
+  showCaption: false,
+  showQrCode: false,
+  pages,
+})
 
 /**
  * 載せた作品のタイトル（同じ作品は 1 回だけ）
@@ -184,14 +192,24 @@ export function CalendarMaker() {
   const authContext = useContext(AuthContext)
 
   const currentYear = new Date().getFullYear()
-  const [year, setYear] = useState(getDefaultYear)
-  const [weekStart, setWeekStart] = useState<WeekStart>("SUNDAY")
-  const [showCaption, setShowCaption] = useState(false)
-  const [showQrCode, setShowQrCode] = useState(false)
-  const [pages, setPages] = useState<CalendarPageState[]>(() =>
-    MONTHS.map(() => createCalendarPage(null)),
+  const {
+    calendar,
+    setCalendar,
+    library,
+    isSaveFailed,
+    initialize,
+    ...libraryActions
+  } = useCalendarLibrary(() =>
+    createCalendar(MONTHS.map(() => createCalendarPage(null))),
   )
-  const [isInitialized, setIsInitialized] = useState(false)
+  const { year, weekStart, showCaption, showQrCode, pages } = calendar
+  const updateCalendar = (patch: Partial<SavedCalendar>) =>
+    setCalendar((previous) => ({ ...previous, ...patch }))
+  const setPages = (
+    update: (previous: CalendarPageState[]) => CalendarPageState[],
+  ) =>
+    setCalendar((previous) => ({ ...previous, pages: update(previous.pages) }))
+  const isInitialized = library !== null
   const [editingMonth, setEditingMonth] = useState<number | null>(null)
   const [exportingMonth, setExportingMonth] = useState<number | null>(null)
   /** まとめて作っているときの、できた月の数 */
@@ -222,34 +240,8 @@ export function CalendarMaker() {
   // 前に編集した内容があればその続きから。なければ、いいねが多い作品から順に入れておく
   useEffect(() => {
     if (isInitialized || data === undefined || userId === null) return
-    const saved = loadSavedCalendar(userId)
-    if (saved !== null) {
-      // 年の選択肢（下の years）にない古い年は使わない
-      if (saved.year >= new Date().getFullYear() - 1) setYear(saved.year)
-      setWeekStart(saved.weekStart)
-      setShowCaption(saved.showCaption)
-      setShowQrCode(saved.showQrCode)
-      setPages(saved.pages)
-    } else {
-      setPages(createPages(data.works))
-    }
-    setIsInitialized(true)
+    initialize(userId, () => createCalendar(createPages(data.works)))
   }, [data, isInitialized, userId])
-
-  // 絵をドラッグしている間は何度も変わるので、止まってから保存する。
-  // 開いただけのときは保存しない（保存すると、後から投稿した作品が最初の割り当てに入らなくなる）
-  const isFirstStateRef = useRef(true)
-  useEffect(() => {
-    if (!isInitialized || userId === null) return
-    if (isFirstStateRef.current) {
-      isFirstStateRef.current = false
-      return
-    }
-    const timer = setTimeout(() => {
-      saveCalendar(userId, { year, weekStart, showCaption, showQrCode, pages })
-    }, 500)
-    return () => clearTimeout(timer)
-  }, [isInitialized, userId, year, weekStart, showCaption, showQrCode, pages])
 
   const updatePage = (month: number, page: CalendarPageState) =>
     setPages((previous) =>
@@ -281,8 +273,8 @@ export function CalendarMaker() {
       ;[pool[index], pool[swap]] = [pool[swap], pool[index]]
     }
     let start = 0
-    setPages(
-      pages.map((page) => {
+    setPages((previous) =>
+      previous.map((page) => {
         const works = rotate(pool, start)
         start += getVisibleCells(page).length
         return setCellWorks(page, works)
@@ -294,7 +286,7 @@ export function CalendarMaker() {
     if (!window.confirm(t`編集した内容を消して、最初の状態に戻しますか？`)) {
       return
     }
-    setPages(createPages(topWorks))
+    setPages(() => createPages(topWorks))
   }
 
   const fillWithOfficial = () => {
@@ -305,7 +297,7 @@ export function CalendarMaker() {
     ) {
       return
     }
-    setPages(createOfficialPages())
+    setPages(createOfficialPages)
   }
 
   const renderMonth = (month: number, type: "image/png" | "image/jpeg") => {
@@ -399,7 +391,16 @@ export function CalendarMaker() {
     }
   }
 
-  const years = [currentYear - 1, currentYear, currentYear + 1, currentYear + 2]
+  // 前に作ったカレンダーの年も選べるようにしておく
+  const years = [
+    ...new Set([
+      year,
+      currentYear - 1,
+      currentYear,
+      currentYear + 1,
+      currentYear + 2,
+    ]),
+  ].sort((a, b) => a - b)
 
   return (
     <div className="flex flex-col gap-6 pb-12">
@@ -420,12 +421,28 @@ export function CalendarMaker() {
         </p>
       </div>
 
+      <CalendarLibraryBar
+        library={library}
+        year={year}
+        isSaveFailed={isSaveFailed}
+        isDisabled={isBusy}
+        onSelect={libraryActions.select}
+        onCreate={(name) =>
+          libraryActions.add(createCalendar(createPages(topWorks)), name)
+        }
+        onCopy={(name) => libraryActions.add(calendar, name)}
+        onRename={libraryActions.rename}
+        onRemove={() =>
+          libraryActions.remove(() => createCalendar(createPages(topWorks)))
+        }
+      />
+
       <div className="flex flex-wrap items-end gap-4 rounded-lg border p-4">
         <div className="space-y-1">
           <Label>{t`年`}</Label>
           <Select
             value={String(year)}
-            onValueChange={(value) => setYear(Number(value))}
+            onValueChange={(value) => updateCalendar({ year: Number(value) })}
           >
             <SelectTrigger className="w-28">
               <SelectValue />
@@ -444,7 +461,9 @@ export function CalendarMaker() {
           <Select
             value={weekStart}
             onValueChange={(value) => {
-              if (value === "SUNDAY" || value === "MONDAY") setWeekStart(value)
+              if (value === "SUNDAY" || value === "MONDAY") {
+                updateCalendar({ weekStart: value })
+              }
             }}
           >
             <SelectTrigger className="w-32">
@@ -460,7 +479,7 @@ export function CalendarMaker() {
           <Switch
             id="calendar-caption"
             checked={showCaption}
-            onCheckedChange={setShowCaption}
+            onCheckedChange={(value) => updateCalendar({ showCaption: value })}
           />
           <Label htmlFor="calendar-caption">{t`作品のタイトルを入れる`}</Label>
         </div>
@@ -468,7 +487,7 @@ export function CalendarMaker() {
           <Switch
             id="calendar-qr-code"
             checked={showQrCode}
-            onCheckedChange={setShowQrCode}
+            onCheckedChange={(value) => updateCalendar({ showQrCode: value })}
           />
           <Label htmlFor="calendar-qr-code">{t`作品のQRコードを入れる`}</Label>
         </div>
@@ -574,7 +593,7 @@ export function CalendarMaker() {
       </div>
 
       <p className="text-muted-foreground text-xs">
-        {t`保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。編集の内容もこの端末に残ります。`}
+        {t`保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。保存したカレンダーもこの端末（ブラウザ）にだけ残り、ほかの端末には引き継がれません。`}
       </p>
 
       {editingMonth !== null && (

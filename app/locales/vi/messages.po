@@ -3767,6 +3767,7 @@ msgstr "Cụ thể là gì?"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-light-panel.tsx
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "複製"
 msgstr "Nhân bản"
 
@@ -9077,6 +9078,10 @@ msgstr "Tùy chọn nâng cao"
 msgid "交換 pt {0}・かけら {1}"
 msgstr "Điểm đổi {0} / Mảnh vỡ {1}"
 
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "新しく作る"
+msgstr ""
+
 #: app/components/first-steps-card.tsx
 msgid "フォローした人の新しい作品がホームに届きます"
 msgstr "Tác phẩm mới của người bạn theo dõi sẽ xuất hiện trên trang chủ"
@@ -9186,6 +9191,10 @@ msgstr "Danh sách"
 #: app/components/model-library/model-library-upload-dialog.tsx
 msgid "自分が権利を持っている（再配布できる）モデルだけをアップロードしてください。実在の人物を再現するモデルは使えません。<0>利用規約</0>"
 msgstr "Chỉ tải lên những mô hình mà bạn có bản quyền (có thể phân phối lại). Không thể sử dụng mô hình tái tạo người thật. <0>Điều khoản sử dụng</0>"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "名前（任意）"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "参考画像の板"
@@ -16108,6 +16117,11 @@ msgstr "Trang này hướng dẫn cách xóa tài khoản và dữ liệu liên 
 msgid "絵柄でさがす"
 msgstr "Tìm kiếm theo phong cách"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "Aipictors公式マスコット「ぴくたーちゃん」の2027年カレンダーを無料でダウンロードできます。A4縦・12か月分・祝日入りのPDFで、ログインは不要です。"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "3か月"
 msgstr "3 tháng"
@@ -17058,6 +17072,10 @@ msgstr "Nhảy múa"
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "順番待ち {queueLength}本"
 msgstr "Đang chờ: {queueLength}"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "カレンダーの名前を変える"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 msgid "プロンプトから「{words}」も外しました"
@@ -18374,6 +18392,10 @@ msgstr "Khi bạn đăng nhập, các sản phẩm mới từ những nhà sáng
 #: app/routes/($lang)._main._index/components/home-quick-preview-bar.tsx
 #~ msgid " ・ "
 #~ msgstr " · "
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "PDFをダウンロード（約13MB）"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
@@ -20975,6 +20997,10 @@ msgstr "Kích thước"
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
 msgid "削除の手順"
 msgstr "Các bước xóa tài khoản"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "空のままにすると、自動で名前が付きます。"
+msgstr ""
 
 #. placeholder {0}: unusableCount.toLocaleString()
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -24067,6 +24093,10 @@ msgstr "Tạo hồ sơ"
 #: app/components/user-models/user-model-browser.tsx
 msgid "モデル名・タグ・作者で検索"
 msgstr "Tìm theo tên mô hình, thẻ hoặc tác giả"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "保存したカレンダー"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "ドラッグで回せます・タップでジャンプ"
@@ -27202,6 +27232,7 @@ msgid "スタンプのページを見る"
 msgstr "Xem trang sticker"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "名前を変える"
 msgstr "Đổi tên"
 
@@ -28343,6 +28374,10 @@ msgstr "Xóa các hình ảnh đã chọn"
 #: app/routes/($lang).products.$id_.view/route.tsx
 msgid "購入者に見えるページ（本人の確認用）"
 msgstr "Xem trước trang cho người mua"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "「{activeName}」を削除しますか？元に戻せません。"
+msgstr ""
 
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
@@ -30702,6 +30737,7 @@ msgstr "Sticker của {0}"
 #: app/routes/($lang).my._index/components/select-created-sensitive-works-dialog.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
@@ -30899,6 +30935,10 @@ msgstr "Chi tiết ủng hộ miễn phí"
 #: app/components/market/market-product-editor.tsx
 msgid "表紙とサンプル"
 msgstr "Ảnh bìa và ảnh mẫu"
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "公式マスコット「ぴくたーちゃん」の 12 か月分のカレンダーです。日本の祝日入り・A4 縦で、そのまま印刷できます。無料で、ログインもいりません。"
+msgstr ""
 
 #: app/lib/generation-sampler.ts
 msgid "やわらかい絵柄。同じ Seed でも毎回少し変わる"
@@ -32794,6 +32834,10 @@ msgstr "Tôi có thể tạo video R18 (dành cho người lớn) không?"
 msgid "納品する画像を選んでください"
 msgstr "Vui lòng chọn hình ảnh để giao"
 
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "{YEAR}年{month}月のぴくたーちゃんカレンダー"
+msgstr ""
+
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "構図から生成（3D）"
 msgstr "Tạo từ bố cục (3D)"
@@ -33300,6 +33344,10 @@ msgstr "Báo cáo / Liên hệ nếu gặp sự cố"
 #: app/routes/($lang).generation._index/components/generation-view/generation-mobile-view.tsx
 msgid "履歴に戻る"
 msgstr "Về lịch sử"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "カレンダーを複製する"
+msgstr ""
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねの取り消しに失敗しました"
@@ -33864,6 +33912,10 @@ msgstr "Đây là phản hồi từ một người dùng đã bị tắt tiếng
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "画像のほか、小説・コラム・動画も投稿できます。タグと年齢区分を正しく付けると、見てほしい人に届きやすくなります。"
 msgstr "Ngoài hình ảnh, bạn cũng có thể đăng truyện, bài viết và video. Gắn thẻ và phân loại độ tuổi chính xác giúp tác phẩm của bạn dễ dàng tiếp cận đúng đối tượng."
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "この端末に保存できませんでした。ブラウザの空き容量やプライベートモードを確認してください。"
+msgstr ""
 
 #. placeholder {0}: props.charCount.toLocaleString()
 #: app/components/book-reader/book-reader.tsx
@@ -34467,6 +34519,10 @@ msgstr "Tạo bằng mô hình đã chọn"
 #: app/components/videos/video-search-page.tsx
 msgid "条件に合う動画が見つかりませんでした"
 msgstr "Không tìm thấy video phù hợp"
+
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "編集した内容は自動で保存されます。{MAX_CALENDARS}件まで残せます。"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
@@ -37235,8 +37291,8 @@ msgid "有効期限切れ"
 msgstr "Đã hết hạn"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。編集の内容もこの端末に残ります。"
-msgstr "Hình ảnh được lưu ở kích thước 2480×3508px (A4 dọc, 300dpi). Các ngày lễ được tính toán theo luật định, vì vậy các thay đổi ngày lễ bất thường sẽ không được cập nhật. Lịch được tạo trên thiết bị này và không được công khai ở bất kỳ đâu. Các chỉnh sửa cũng được lưu trên thiết bị này."
+#~ msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。編集の内容もこの端末に残ります。"
+#~ msgstr "Hình ảnh được lưu ở kích thước 2480×3508px (A4 dọc, 300dpi). Các ngày lễ được tính toán theo luật định, vì vậy các thay đổi ngày lễ bất thường sẽ không được cập nhật. Lịch được tạo trên thiết bị này và không được công khai ở bất kỳ đâu. Các chỉnh sửa cũng được lưu trên thiết bị này."
 
 #: app/utils/leave-survey.ts
 msgid "自分の PC（WebUI・ComfyUI など）"
@@ -38124,6 +38180,7 @@ msgid "もうすぐ始まる"
 msgstr "Sắp bắt đầu"
 
 #: app/routes/($lang)._main.users.$user._index/components/user-login-edit-dialog.tsx
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "変更する"
 msgstr "Thay đổi"
 
@@ -38861,6 +38918,10 @@ msgstr "Đã cập nhật trạng thái"
 msgid "{activeCount, plural, other {{activeCount} 件を取り込み中}}"
 msgstr "{activeCount, plural, other {Đang nhập {activeCount} mô hình}}"
 
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "自分の作品で作る（要ログイン）"
+msgstr ""
+
 #: app/routes/($lang).items/route.tsx
 msgid "条件をすべてはずす"
 msgstr "Xóa tất cả bộ lọc"
@@ -39530,6 +39591,10 @@ msgstr "Bỏ qua chờ đợi và nhận 4 ảnh mỗi lần — dùng thử Lit
 msgctxt "Pick a model"
 msgid "モデルを選ぶ"
 msgstr "Chọn mô hình"
+
+#: app/routes/($lang)._main.calendar._index/route.tsx
+msgid "ぴくたーちゃんカレンダー {YEAR}年版"
+msgstr ""
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てられませんでした"
@@ -41749,6 +41814,11 @@ msgstr "Người có thể xem"
 #: app/routes/($lang)._main.posts.$post.draft/components/draft-work-article.tsx
 msgid "対象年齢"
 msgstr "Độ tuổi"
+
+#. placeholder {0}: entry.number
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "{year}年のカレンダー {0}"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバーをズームして切り抜く"
@@ -44521,6 +44591,7 @@ msgstr "Mùa hè"
 
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "作成する"
 msgstr "Tạo"
 
@@ -48897,6 +48968,10 @@ msgstr "Ẩn tác phẩm thất bại"
 msgid "自分の振り返りを見る"
 msgstr "Xem tổng kết của chính bạn"
 
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgid "新しいカレンダーを作る"
+msgstr ""
+
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "人気のタグ・押すだけで追加できます"
 msgstr "Thẻ phổ biến · chạm để thêm"
@@ -50577,6 +50652,11 @@ msgstr "Hy vọng sẽ có nhiều người xem!"
 msgid "あなたは18歳以上ですか？"
 msgstr "Bạn đã đủ 18 tuổi chưa?"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "ぴくたーちゃんカレンダー 2027年版（無料PDF）"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgctxt "Frame gacha"
 msgid "スペシャル枠ガチャ"
@@ -50636,6 +50716,10 @@ msgstr "Thay đổi tác phẩm"
 #: app/routes/($lang).settings._index/components/settings-navigation.tsx
 msgid "プロフィール・アイコン枠・ヘッダー枠"
 msgstr "Hồ sơ, khung ảnh đại diện & khung ảnh bìa"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。保存したカレンダーもこの端末（ブラウザ）にだけ残り、ほかの端末には引き継がれません。"
+msgstr ""
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "ショップの紹介文"
@@ -53416,6 +53500,11 @@ msgstr "năm"
 msgid "年齢区分を偽ったもの・説明と中身が違うもの"
 msgstr "Các mặt hàng có phân loại độ tuổi sai lệch hoặc nội dung khác với mô tả"
 
+#: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
+msgctxt "Delete calendar"
+msgid "削除"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "SNS向け"
 msgstr "Dành cho mạng xã hội"
@@ -55143,6 +55232,10 @@ msgstr "Đặt nhân vật minh họa vào ảnh thực tế"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "残高 {amountText}"
 msgstr "Số dư {amountText}"
+
+#: app/routes/($lang).my/components/official-calendar-link.tsx
+msgid "公式ぴくたーちゃんの 2027 年カレンダー（PDF）は、ログインなしでダウンロードできます"
+msgstr ""
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "好きな食べ物"
