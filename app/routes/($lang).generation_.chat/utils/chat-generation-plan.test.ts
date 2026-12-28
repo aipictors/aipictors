@@ -6,6 +6,7 @@ import {
   findChatKeepModel,
   isChatSelectableModel,
   removeNsfwTag,
+  shouldResetChatModel,
   toChatAspect,
 } from "~/routes/($lang).generation_.chat/utils/chat-generation-plan"
 import { findBatchSiblings } from "~/routes/($lang).generation_.chat/utils/chat-result-siblings"
@@ -333,5 +334,13 @@ describe("成人向け（R18）の提案", () => {
       removeNsfwTag("nsfw, worst quality, low quality, (nsfw:1.2), bad hands"),
     ).toBe("worst quality, low quality, bad hands")
     expect(removeNsfwTag("worst quality")).toBe("worst quality")
+  })
+})
+
+describe("みんなのモデルを選んでいるとき", () => {
+  test("裏の公式モデルが提案と同じでも、モデルを入れ直してみんなのモデルを外す", () => {
+    expect(shouldResetChatModel({ isModelChanged: false }, true)).toBe(true)
+    expect(shouldResetChatModel({ isModelChanged: true }, false)).toBe(true)
+    expect(shouldResetChatModel({ isModelChanged: false }, false)).toBe(false)
   })
 })

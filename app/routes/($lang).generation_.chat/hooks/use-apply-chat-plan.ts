@@ -1,7 +1,10 @@
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useGenerationScheduler } from "~/routes/($lang).generation._index/hooks/use-generation-scheduler"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
-import type { ChatGenerationPlan } from "~/routes/($lang).generation_.chat/utils/chat-generation-plan"
+import {
+  type ChatGenerationPlan,
+  shouldResetChatModel,
+} from "~/routes/($lang).generation_.chat/utils/chat-generation-plan"
 
 /**
  * 提案を生成画面の設定（右のパネルと同じもの）に入れる。
@@ -13,8 +16,8 @@ export function useApplyChatPlan() {
   const userModelSelection = useUserModelSelection()
 
   return (plan: ChatGenerationPlan, sourceImage: string | null) => {
-    if (plan.isModelChanged) {
-      // みんなのモデル（チェックポイント）を選んでいたら外す（公式モデルで作る）
+    if (shouldResetChatModel(plan, userModelSelection.checkpoint !== null)) {
+      // みんなのモデル（チェックポイント）を選んでいたら外す（提案のカードに出した公式モデルで作る）
       if (userModelSelection.checkpoint) {
         userModelSelection.clearCheckpoint({ restore: false })
       }

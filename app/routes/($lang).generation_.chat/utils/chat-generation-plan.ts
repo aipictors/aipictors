@@ -395,6 +395,16 @@ export const buildChatGenerationPlan = (props: {
 }
 
 /**
+ * 提案を入れるときに、モデルとおすすめの設定を入れ直すか。
+ * 生成画面で「みんなのモデル」を選んでいると、裏の公式モデルが提案と同じでも、そのままでは
+ * みんなのモデルで作られてしまう（提案のカードの表示・コインとずれる）ので、外して入れ直す
+ */
+export const shouldResetChatModel = (
+  plan: Pick<ChatGenerationPlan, "isModelChanged">,
+  isUserCheckpointActive: boolean,
+): boolean => plan.isModelChanged || isUserCheckpointActive
+
+/**
  * 提案のまま生成したときのコインの見込み（生成ボタンと同じ計算の関数を使う。実際の確認は生成ボタンの処理でする）
  */
 export const estimateChatPlanCoins = (props: {
