@@ -10,6 +10,7 @@ import {
   PencilIcon,
   RotateCcwIcon,
   ShuffleIcon,
+  SparklesIcon,
 } from "lucide-react"
 import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -53,6 +54,7 @@ import {
   saveCalendar,
   setCellWorks,
 } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
+import { OFFICIAL_CALENDAR_WORKS } from "~/routes/($lang).my.calendar/utils/official-calendar-works"
 import {
   createImagePdf,
   type PdfPageImage,
@@ -83,12 +85,21 @@ const rotate = <T,>(items: T[], start: number): T[] =>
     : items.map((_, index) => items[(start + index) % items.length])
 
 /**
- * いいねが多い作品から順に 1 月〜12 月へ入れる（12 件より少ないときは繰り返す）
+ * 公式のぴくたーちゃんの絵を 1 月〜12 月へ入れる
+ */
+const createOfficialPages = (): CalendarPageState[] =>
+  OFFICIAL_CALENDAR_WORKS.map(createCalendarPage)
+
+/**
+ * いいねが多い作品から順に 1 月〜12 月へ入れる（12 件より少ないときは繰り返す）。
+ * 作品がまだない人は公式のぴくたーちゃんにする
  */
 const createPages = (works: CalendarWork[]): CalendarPageState[] =>
-  MONTHS.map((_, index) =>
-    createCalendarPage(rotate(works.slice(0, 12), index)[0] ?? null),
-  )
+  works.length === 0
+    ? createOfficialPages()
+    : MONTHS.map((_, index) =>
+        createCalendarPage(rotate(works.slice(0, 12), index)[0] ?? null),
+      )
 
 /**
  * 載せた作品のタイトル（同じ作品は 1 回だけ）
@@ -177,7 +188,9 @@ export function CalendarMaker() {
   const [weekStart, setWeekStart] = useState<WeekStart>("SUNDAY")
   const [showCaption, setShowCaption] = useState(false)
   const [showQrCode, setShowQrCode] = useState(false)
-  const [pages, setPages] = useState<CalendarPageState[]>(() => createPages([]))
+  const [pages, setPages] = useState<CalendarPageState[]>(() =>
+    MONTHS.map(() => createCalendarPage(null)),
+  )
   const [isInitialized, setIsInitialized] = useState(false)
   const [editingMonth, setEditingMonth] = useState<number | null>(null)
   const [exportingMonth, setExportingMonth] = useState<number | null>(null)
@@ -282,6 +295,17 @@ export function CalendarMaker() {
       return
     }
     setPages(createPages(topWorks))
+  }
+
+  const fillWithOfficial = () => {
+    if (
+      !window.confirm(
+        t`12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？`,
+      )
+    ) {
+      return
+    }
+    setPages(createOfficialPages())
   }
 
   const renderMonth = (month: number, type: "image/png" | "image/jpeg") => {
@@ -457,6 +481,14 @@ export function CalendarMaker() {
             <ShuffleIcon className="mr-1 size-4" />
             {t`作品を入れ替える`}
           </Button>
+          <Button
+            variant="secondary"
+            onClick={fillWithOfficial}
+            disabled={isBusy}
+          >
+            <SparklesIcon className="mr-1 size-4" />
+            {t`公式ぴくたーちゃんで作る`}
+          </Button>
           <Button variant="ghost" onClick={reset} disabled={isBusy}>
             <RotateCcwIcon className="mr-1 size-4" />
             {t`最初に戻す`}
@@ -486,7 +518,7 @@ export function CalendarMaker() {
 
       {isInitialized && !loading && topWorks.length === 0 && (
         <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground text-sm">
-          {t`カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。`}
+          {t`公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。`}
         </p>
       )}
 

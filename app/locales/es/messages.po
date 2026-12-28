@@ -6879,6 +6879,10 @@ msgstr "Ajustes de las notas del historial"
 msgid "マイページを共有する"
 msgstr "Compartir mi página"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
@@ -15882,6 +15886,10 @@ msgstr "Miniatura de {0}"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの最近の提案"
 msgstr "Tus recientes"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんで作る"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -37679,8 +37687,8 @@ msgid "キャプションを入力してください"
 msgstr "Escribe una descripción"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
-msgstr "Aún no tienes obras disponibles para el calendario. Puedes usarlas publicando imágenes (para todas las edades o R15)."
+#~ msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+#~ msgstr "Aún no tienes obras disponibles para el calendario. Puedes usarlas publicando imágenes (para todas las edades o R15)."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
@@ -38384,6 +38392,10 @@ msgstr "No se pueden usar etiquetas que puedan confundirse con las oficiales"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "Sonido: activado"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44043,6 +44055,11 @@ msgstr "¡Faltan {remaining} tiradas para un intercambio! Lo alcanzarás con tu 
 msgid "ピンクのスカート"
 msgstr "Falda rosa"
 
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -47830,6 +47847,10 @@ msgstr "La descripción y las condiciones de uso entran en conflicto. Por favor,
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "No pudimos abrir la página para cambiar tu método de pago."
 
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "公式ぴくたーちゃん"
+msgstr ""
+
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
@@ -48779,6 +48800,10 @@ msgstr "Cuántas veces generar seguidas con los mismos ajustes. Si supera el lí
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "Error al actualizar los ajustes de bloqueo"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
+msgstr ""
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
@@ -53229,8 +53254,8 @@ msgid "マイページの項目"
 msgstr "Secciones de mi página"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr "Crea un calendario de 12 meses con tus propias obras y guárdalo como PDF o imagen lista para imprimir."
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+#~ msgstr "Crea un calendario de 12 meses con tus propias obras y guárdalo como PDF o imagen lista para imprimir."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"

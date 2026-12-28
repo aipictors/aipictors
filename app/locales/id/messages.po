@@ -6879,6 +6879,10 @@ msgstr "Pengaturan memo riwayat"
 msgid "マイページを共有する"
 msgstr "Bagikan Halaman Saya"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
@@ -15883,6 +15887,10 @@ msgstr "Thumbnail {0}"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの最近の提案"
 msgstr "Saran terbaru Anda"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんで作る"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -37681,8 +37689,8 @@ msgid "キャプションを入力してください"
 msgstr "Masukkan keterangan"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
-msgstr "Anda belum memiliki karya yang dapat digunakan. Posting karya gambar (semua umur atau R15) untuk menggunakannya."
+#~ msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+#~ msgstr "Anda belum memiliki karya yang dapat digunakan. Posting karya gambar (semua umur atau R15) untuk menggunakannya."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
@@ -38386,6 +38394,10 @@ msgstr "Tag yang dapat disalahartikan sebagai tag resmi tidak diizinkan"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "Suara: nyala"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44045,6 +44057,11 @@ msgstr "{remaining} tarikan lagi menuju penukaran! Tercapai dengan 10 tarikan be
 msgid "ピンクのスカート"
 msgstr "Rok merah muda"
 
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -47832,6 +47849,10 @@ msgstr "Deskripsi dan ketentuan penggunaan tidak selaras. Harap periksa ketentua
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "Gagal membuka layar ubah metode pembayaran."
 
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "公式ぴくたーちゃん"
+msgstr ""
+
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
@@ -48781,6 +48802,10 @@ msgstr "Berapa kali Anda ingin membuat gambar berturut-turut dengan pengaturan y
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "Gagal memperbarui pengaturan blokir"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
+msgstr ""
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
@@ -53231,8 +53256,8 @@ msgid "マイページの項目"
 msgstr "Bagian Halaman Saya"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr "Buat kalender 12 bulan yang menampilkan karya Anda sendiri dan simpan sebagai PDF siap cetak atau gambar."
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+#~ msgstr "Buat kalender 12 bulan yang menampilkan karya Anda sendiri dan simpan sebagai PDF siap cetak atau gambar."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"

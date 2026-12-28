@@ -6879,6 +6879,10 @@ msgstr "Verlaufsnotiz-Einstellungen"
 msgid "マイページを共有する"
 msgstr "Meine Seite teilen"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
@@ -15882,6 +15886,10 @@ msgstr "{0}-Thumbnail"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの最近の提案"
 msgstr "Deine neuesten Vorschläge"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんで作る"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -37680,8 +37688,8 @@ msgid "キャプションを入力してください"
 msgstr "Bildunterschrift eingeben"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
-msgstr "Du hast noch keine Werke, die verwendet werden können. Veröffentliche Bild-Werke (für alle Altersgruppen oder R15), um diese Funktion zu nutzen."
+#~ msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+#~ msgstr "Du hast noch keine Werke, die verwendet werden können. Veröffentliche Bild-Werke (für alle Altersgruppen oder R15), um diese Funktion zu nutzen."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
@@ -38385,6 +38393,10 @@ msgstr "Tags, die als offiziell missverstanden werden könnten, sind nicht erlau
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "Ton: an"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44044,6 +44056,11 @@ msgstr "Noch {remaining} Ziehungen bis zum Tausch! Mit deiner nächsten 10er-Zie
 msgid "ピンクのスカート"
 msgstr "Pinker Rock"
 
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -47831,6 +47848,10 @@ msgstr "Die Beschreibung und die Nutzungsbedingungen widersprechen sich. Bitte p
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "Die Seite zum Ändern deiner Zahlungsmethode konnte nicht geöffnet werden."
 
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "公式ぴくたーちゃん"
+msgstr ""
+
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
@@ -48780,6 +48801,10 @@ msgstr "Gibt an, wie oft mit denselben Einstellungen nacheinander generiert wird
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "Blockierungseinstellung konnte nicht aktualisiert werden"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
+msgstr ""
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
@@ -53230,8 +53255,8 @@ msgid "マイページの項目"
 msgstr "Bereiche von „Meine Seite“"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr "Erstelle einen 12-Monats-Kalender mit deinen eigenen Werken und speichere ihn als druckfertiges PDF oder Bild."
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+#~ msgstr "Erstelle einen 12-Monats-Kalender mit deinen eigenen Werken und speichere ihn als druckfertiges PDF oder Bild."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"

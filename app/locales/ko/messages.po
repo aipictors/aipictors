@@ -6879,6 +6879,10 @@ msgstr "내역 메모 설정"
 msgid "マイページを共有する"
 msgstr "마이페이지 공유하기"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
@@ -15882,6 +15886,10 @@ msgstr "{0} 썸네일"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの最近の提案"
 msgstr "최근 내 제안"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんで作る"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -37679,8 +37687,8 @@ msgid "キャプションを入力してください"
 msgstr "캡션을 입력하세요"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
-msgstr "달력에 넣을 수 있는 작품이 아직 없습니다. 이미지 작품(전체 이용가・R15)을 게시하면 사용할 수 있습니다."
+#~ msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+#~ msgstr "달력에 넣을 수 있는 작품이 아직 없습니다. 이미지 작품(전체 이용가・R15)을 게시하면 사용할 수 있습니다."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
@@ -38384,6 +38392,10 @@ msgstr "공식으로 오인될 수 있는 태그는 사용할 수 없습니다."
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "소리: 켜짐"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44043,6 +44055,11 @@ msgstr "앞으로 {remaining}번이면 교환! 다음 10연차로 도달해요"
 msgid "ピンクのスカート"
 msgstr "핑크 스커트"
 
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -47830,6 +47847,10 @@ msgstr "설명란과 이용 조건이 서로 다릅니다. 원본 페이지의 �
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "결제 수단 변경 페이지를 열지 못했어요."
 
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "公式ぴくたーちゃん"
+msgstr ""
+
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
@@ -48779,6 +48800,10 @@ msgstr "같은 설정으로 몇 번 연속 생성할지 정해요. 동시에 진
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "차단 설정에 실패했어요"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
+msgstr ""
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
@@ -53229,8 +53254,8 @@ msgid "マイページの項目"
 msgstr "마이페이지 항목"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr "자신의 작품을 넣은 12개월분 달력을 만들어 인쇄용 PDF나 이미지로 저장할 수 있습니다."
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+#~ msgstr "자신의 작품을 넣은 12개월분 달력을 만들어 인쇄용 PDF나 이미지로 저장할 수 있습니다."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"

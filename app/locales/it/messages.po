@@ -6879,6 +6879,10 @@ msgstr "Impostazioni memo cronologia"
 msgid "マイページを共有する"
 msgstr "Condividi la mia pagina"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
@@ -15883,6 +15887,10 @@ msgstr "Miniatura di {0}"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの最近の提案"
 msgstr "Le tue proposte recenti"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんで作る"
+msgstr ""
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -37682,8 +37690,8 @@ msgid "キャプションを入力してください"
 msgstr "Inserisci la didascalia"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
-msgstr "Le immagini vengono salvate a 2480×3508 px (A4 verticale, 300 dpi). I giorni festivi sono calcolati secondo la normativa vigente, pertanto le modifiche occasionali ai giorni festivi non sono previste. Il calendario viene generato sul dispositivo e non viene pubblicato da nessuna parte."
+#~ msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+#~ msgstr "Le immagini vengono salvate a 2480×3508 px (A4 verticale, 300 dpi). I giorni festivi sono calcolati secondo la normativa vigente, pertanto le modifiche occasionali ai giorni festivi non sono previste. Il calendario viene generato sul dispositivo e non viene pubblicato da nessuna parte."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
@@ -38387,6 +38395,10 @@ msgstr "I tag che potrebbero essere confusi con quelli ufficiali non sono consen
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "Audio: attivo"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44046,6 +44058,11 @@ msgstr "Ancora {remaining} estrazioni per lo scambio! Lo raggiungerai con le pro
 msgid "ピンクのスカート"
 msgstr "Gonna rosa"
 
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -47833,6 +47850,10 @@ msgstr "La descrizione e le condizioni d'uso sono in conflitto. Verifica le cond
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "Impossibile aprire la pagina per cambiare il metodo di pagamento."
 
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "公式ぴくたーちゃん"
+msgstr ""
+
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
@@ -48782,6 +48803,10 @@ msgstr "Indica quante volte generare in sequenza con le stesse impostazioni. Se 
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "Impossibile aggiornare le impostazioni di blocco"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
+msgstr ""
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
@@ -53232,8 +53257,8 @@ msgid "マイページの項目"
 msgstr "Sezioni della mia pagina"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr "Crea un calendario di 12 mesi con le tue opere e salvalo come PDF pronto per la stampa o come immagini."
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+#~ msgstr "Crea un calendario di 12 mesi con le tue opere e salvalo come PDF pronto per la stampa o come immagini."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"

@@ -1,11 +1,15 @@
 import qrcode from "qrcode-generator"
 import type { Rect } from "~/routes/($lang).my.calendar/utils/calendar-layouts"
+import { isOfficialCalendarWork } from "~/routes/($lang).my.calendar/utils/official-calendar-works"
 
 /** 読み取りに必要な周りの白い余白（マスの数） */
 const QUIET_ZONE = 4
 
+/** 作品のページ（公式のぴくたーちゃんの絵は、ぴくたーちゃんのページ） */
 export const toWorkPageUrl = (workId: string) =>
-  `https://www.aipictors.com/posts/${workId}`
+  isOfficialCalendarWork(workId)
+    ? "https://www.aipictors.com/pictor-chan"
+    : `https://www.aipictors.com/posts/${workId}`
 
 /**
  * コマの右下に QR コードを描く。1 マスを整数の px にして、印刷したときに境目がにじまないようにする

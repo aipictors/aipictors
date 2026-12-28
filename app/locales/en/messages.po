@@ -6886,6 +6886,10 @@ msgstr "History memo settings"
 msgid "マイページを共有する"
 msgstr "Share My Page"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
+msgstr "Replace all 12 months with official Pictor-chan art? Your current edits will be lost."
+
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-three-column-view.tsx
@@ -15889,6 +15893,10 @@ msgstr "{0} thumbnail"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "あなたの最近の提案"
 msgstr "Your recent"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんで作る"
+msgstr "Use official Pictor-chan"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -37687,8 +37695,8 @@ msgid "キャプションを入力してください"
 msgstr "Enter caption"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
-msgstr "You have no works that can be used yet. Post image works (all ages or R15) to use this."
+#~ msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+#~ msgstr "You have no works that can be used yet. Post image works (all ages or R15) to use this."
 
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
@@ -38392,6 +38400,10 @@ msgstr "Tags that could be mistaken for official ones are not allowed"
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "音: オン"
 msgstr "Sound: on"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr "Make a 12-month calendar with your own works or official Pictor-chan art and save it as a print-ready PDF or images."
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44051,6 +44063,11 @@ msgstr "{remaining} more pulls to an exchange! Your next 10-pull gets you there"
 msgid "ピンクのスカート"
 msgstr "Pink skirt"
 
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月"
+msgstr "Month {0}"
+
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
 #: app/routes/($lang)._main._index/components/home-works-users-recommended-section.tsx
@@ -47838,6 +47855,10 @@ msgstr "The description and usage conditions conflict. Please check the conditio
 msgid "お支払い方法の変更画面を開けませんでした。"
 msgstr "We couldn't open the page to change your payment method."
 
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "公式ぴくたーちゃん"
+msgstr "Official Pictor-chan"
+
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.generation.about/components/generation-about-count-section.tsx
@@ -48787,6 +48808,10 @@ msgstr "If you specify more than the number of images generated at the same time
 #: app/routes/($lang)._main.users.$user._index/components/user-block-button.tsx
 msgid "ブロックの設定に失敗しました"
 msgstr "Failed to update block setting"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
+msgstr "We've prepared an official Pictor-chan calendar for you. Post image works (all ages or R15) to make one with your own works."
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
@@ -53237,8 +53262,8 @@ msgid "マイページの項目"
 msgstr "My page sections"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr "Make a 12-month calendar featuring your own works and save it as a print-ready PDF or images."
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+#~ msgstr "Make a 12-month calendar featuring your own works and save it as a print-ready PDF or images."
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"
