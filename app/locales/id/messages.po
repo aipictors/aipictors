@@ -6881,7 +6881,7 @@ msgstr "Bagikan Halaman Saya"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
-msgstr ""
+msgstr "Ganti 12 bulan dengan gambar resmi Pictor-chan. Hasil edit Anda saat ini akan hilang. Anda yakin?"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -15890,7 +15890,7 @@ msgstr "Saran terbaru Anda"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんで作る"
-msgstr ""
+msgstr "Buat dengan Pictor-chan resmi"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -38397,7 +38397,7 @@ msgstr "Suara: nyala"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr ""
+msgstr "Buat kalender 12 bulan dengan karya Anda sendiri atau gambar resmi Pictor-chan dan simpan sebagai PDF atau gambar siap cetak."
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44060,7 +44060,7 @@ msgstr "Rok merah muda"
 #. placeholder {0}: index + 1
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "{0}月"
-msgstr ""
+msgstr "Bulan {0}"
 
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
@@ -47851,7 +47851,7 @@ msgstr "Gagal membuka layar ubah metode pembayaran."
 
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "公式ぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan resmi"
 
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
@@ -48805,7 +48805,7 @@ msgstr "Gagal memperbarui pengaturan blokir"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
-msgstr ""
+msgstr "Kami telah menyiapkan kalender resmi Pictor-chan untuk Anda. Unggah karya gambar (semua umur atau R15) untuk membuatnya dengan karya Anda sendiri."
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"

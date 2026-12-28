@@ -6881,7 +6881,7 @@ msgstr "分享我的主页"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
-msgstr ""
+msgstr "将12个月份全部替换为官方 Pictor-chan 的插画。当前的编辑内容将会丢失，确定要这样做吗？"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -15889,7 +15889,7 @@ msgstr "你最近的提案"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんで作る"
-msgstr ""
+msgstr "使用官方 Pictor-chan"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -38396,7 +38396,7 @@ msgstr "声音：开"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr ""
+msgstr "你可以制作包含自己作品或官方 Pictor-chan 插画的12个月日历，并保存为可打印的 PDF 或图片。"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44059,7 +44059,7 @@ msgstr "粉色裙子"
 #. placeholder {0}: index + 1
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "{0}月"
-msgstr ""
+msgstr "{0}月"
 
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
@@ -47850,7 +47850,7 @@ msgstr "无法打开更改付款方式的页面。"
 
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "公式ぴくたーちゃん"
-msgstr ""
+msgstr "官方 Pictor-chan"
 
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
@@ -48804,7 +48804,7 @@ msgstr "屏蔽设置失败"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
-msgstr ""
+msgstr "我们为你准备了官方 Pictor-chan 日历。发布你的作品（全年龄或 R15）后，也可以用自己的作品来制作。"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"

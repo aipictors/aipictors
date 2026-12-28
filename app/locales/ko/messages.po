@@ -6881,7 +6881,7 @@ msgstr "마이페이지 공유하기"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
-msgstr ""
+msgstr "12개월분을 공식 Pictor-chan의 그림으로 교체합니다. 현재 편집 내용은 사라집니다. 괜찮으신가요?"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -15889,7 +15889,7 @@ msgstr "최근 내 제안"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんで作る"
-msgstr ""
+msgstr "공식 Pictor-chan으로 만들기"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -38395,7 +38395,7 @@ msgstr "소리: 켜짐"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr ""
+msgstr "자신의 작품이나 공식 Pictor-chan 그림을 넣은 12개월분 달력을 만들어, 인쇄용 PDF나 이미지로 저장할 수 있습니다."
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44058,7 +44058,7 @@ msgstr "핑크 스커트"
 #. placeholder {0}: index + 1
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "{0}月"
-msgstr ""
+msgstr "{0}월"
 
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
@@ -47849,7 +47849,7 @@ msgstr "결제 수단 변경 페이지를 열지 못했어요."
 
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "公式ぴくたーちゃん"
-msgstr ""
+msgstr "공식 Pictor-chan"
 
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
@@ -48803,7 +48803,7 @@ msgstr "차단 설정에 실패했어요"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
-msgstr ""
+msgstr "공식 Pictor-chan 달력을 준비했습니다. 이미지 작품(전체 이용가·R15)을 게시하면 자신의 작품으로도 만들 수 있습니다."
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"

@@ -6881,7 +6881,7 @@ msgstr "Partager ma page"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
-msgstr ""
+msgstr "Voulez-vous remplacer les 12 mois par les illustrations officielles de Pictor-chan ? Vos modifications actuelles seront perdues."
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -15890,7 +15890,7 @@ msgstr "Vos propositions récentes"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんで作る"
-msgstr ""
+msgstr "Utiliser l'illustration officielle de Pictor-chan"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -38397,7 +38397,7 @@ msgstr "Son : activé"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr ""
+msgstr "Créez un calendrier de 12 mois avec vos propres œuvres ou les illustrations officielles de Pictor-chan et enregistrez-le au format PDF ou image pour l'impression."
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44060,7 +44060,7 @@ msgstr "Jupe rose"
 #. placeholder {0}: index + 1
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "{0}月"
-msgstr ""
+msgstr "{0} mois"
 
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
@@ -47851,7 +47851,7 @@ msgstr "Impossible d'ouvrir la page de modification du mode de paiement."
 
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "公式ぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan officiel"
 
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
@@ -48805,7 +48805,7 @@ msgstr "Échec de la mise à jour des paramètres de blocage"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
-msgstr ""
+msgstr "Nous avons préparé un calendrier officiel Pictor-chan. Publiez des images (tout public ou R15) pour créer le vôtre avec vos propres œuvres."
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"

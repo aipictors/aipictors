@@ -6881,7 +6881,7 @@ msgstr "แชร์หน้าของฉัน"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "12か月分を公式ぴくたーちゃんの絵に入れ替えます。今の編集内容は消えます。よろしいですか？"
-msgstr ""
+msgstr "แทนที่ทั้ง 12 เดือนด้วยรูปภาพ Pictor-chan อย่างเป็นทางการหรือไม่? สิ่งที่แก้ไขไว้ในปัจจุบันจะหายไป ยืนยันหรือไม่?"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-side-tabs-view.tsx
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
@@ -15890,7 +15890,7 @@ msgstr "ข้อเสนอล่าสุดของคุณ"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんで作る"
-msgstr ""
+msgstr "สร้างด้วย Pictor-chan อย่างเป็นทางการ"
 
 #: app/components/book-reader/book-reader.tsx
 msgid "1行ずつ空いた文章を、本のように詰めて表示します"
@@ -38398,7 +38398,7 @@ msgstr "เสียง: เปิด"
 
 #: app/routes/($lang).my.perks/route.tsx
 msgid "自分の作品や公式ぴくたーちゃんの絵を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
-msgstr ""
+msgstr "สร้างปฏิทิน 12 เดือนด้วยผลงานของคุณเองหรือรูปภาพ Pictor-chan อย่างเป็นทางการ และบันทึกเป็นไฟล์ PDF สำหรับพิมพ์หรือรูปภาพได้"
 
 #: app/routes/($lang).generation_.studio/components/studio-body-map.tsx
 msgid "前後に曲げる"
@@ -44061,7 +44061,7 @@ msgstr "กระโปรงสีชมพู"
 #. placeholder {0}: index + 1
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "{0}月"
-msgstr ""
+msgstr "เดือน {0}"
 
 #: app/routes/($lang)._main._index/components/home-promotion-strip.tsx
 #: app/routes/($lang)._main._index/components/home-sensitive-works-users-recommended-section.tsx
@@ -47852,7 +47852,7 @@ msgstr "ไม่สามารถเปิดหน้าจอเปลี่
 
 #: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "公式ぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan อย่างเป็นทางการ"
 
 #: app/components/guides/guide-features.tsx
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
@@ -48806,7 +48806,7 @@ msgstr "ตั้งค่าการบล็อกล้มเหลว"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "公式ぴくたーちゃんのカレンダーを用意しました。画像の作品（全年齢・R15）を投稿すると、自分の作品でも作れます。"
-msgstr ""
+msgstr "เราได้จัดเตรียมปฏิทิน Pictor-chan อย่างเป็นทางการไว้ให้คุณแล้ว โพสต์ผลงานรูปภาพ (ทุกวัยหรือ R15) เพื่อสร้างปฏิทินด้วยผลงานของคุณเองได้เลย"
 
 #: app/routes/($lang)._main.$user.albums.$album._index/route.tsx
 msgctxt "meta"
