@@ -333,8 +333,8 @@ msgstr "Perubahan paket telah diterima."
 #~ msgstr "Buat naskah"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "Obrolan gratis, koin hanya untuk pembuatan"
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "Obrolan gratis, koin hanya untuk pembuatan"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9880,6 +9880,10 @@ msgstr "Minta ulang penilaian AI"
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "Dipromosikan oleh {userName}"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "Chat gratis. Saran akan langsung dibuat menggunakan koin"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22163,6 +22167,10 @@ msgstr "Ya. Paket gratis memberikan 100 koin setiap hari (cukup untuk 10 gambar 
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "Ke halaman masuk"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "Langsung buat setelah dikirim"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38100,8 +38108,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "Membawa Anda ke layar pembayaran untuk {planName}..."
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "Mengobrol tidak menggunakan koin. Koin hanya digunakan setelah Anda mengonfirmasi pembuatan gambar."
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "Mengobrol tidak menggunakan koin. Koin hanya digunakan setelah Anda mengonfirmasi pembuatan gambar."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44454,6 +44462,10 @@ msgstr "Jelajahi paket"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "Postingan mengikuti peringkat minggu ini dengan tag \"{0}\"."
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "Jangan buat sampai tombol ditekan"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "Video 10bit atau sejenisnya"
@@ -48110,6 +48122,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "tayangan"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "Chat gratis. Koin hanya digunakan saat Anda menekan \"Buat dengan konten ini\""
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "Prompt postingan dimuat."
@@ -50387,6 +50403,10 @@ msgstr "Dukungan gratis diterima"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "Misal: 7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "Langsung buat saran"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"

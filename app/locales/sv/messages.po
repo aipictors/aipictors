@@ -333,8 +333,8 @@ msgstr "Din abonnemangsändring har tagits emot."
 #~ msgstr "Skapa skript"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "Chatt är gratis, mynt används endast för generering"
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "Chatt är gratis, mynt används endast för generering"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9880,6 +9880,10 @@ msgstr "Begär AI-bedömning"
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "Marknadsförs av {userName}"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "Chatt är gratis. Förslag genereras direkt och kostar mynt."
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22163,6 +22167,10 @@ msgstr "Ja. Gratisabonnemanget ger dig 100 mynt varje dag (motsvarande 10 vanlig
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "Gå till inloggningssidan"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "Generera direkt vid skickande"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38100,8 +38108,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "Tar dig till kassan för {planName}..."
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "Att chatta kostar inga mynt. Mynt används endast när du bekräftar en generering"
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "Att chatta kostar inga mynt. Mynt används endast när du bekräftar en generering"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44454,6 +44462,10 @@ msgstr "Bläddra bland abonnemang"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "Om du publicerar deltar du i veckans topplista med taggen ”{0}”."
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "Generera inte förrän jag trycker på knappen"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "10-bitars video eller liknande"
@@ -48110,6 +48122,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "visningar"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "Chatt är gratis. Mynt används endast när du trycker på ”Generera med detta innehåll”."
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "Laddade inläggets prompt."
@@ -50387,6 +50403,10 @@ msgstr "Mottog gratis stöd"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "t.ex. 7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "Generera förslag direkt"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"

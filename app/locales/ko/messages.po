@@ -333,8 +333,8 @@ msgstr "플랜 변경 요청이 접수되었어요."
 #~ msgstr "스크립트 작성"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "대화는 무료입니다. 생성 시에만 코인이 소모됩니다."
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "대화는 무료입니다. 생성 시에만 코인이 소모됩니다."
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9879,6 +9879,10 @@ msgstr "AI 판정 다시 요청"
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "{userName} 님이 홍보한 작품"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "대화는 무료입니다. 제안은 즉시 생성되며 코인이 사용됩니다"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22161,6 +22165,10 @@ msgstr "네. 무료 플랜에서도 매일 100코인(일반 생성 기준 10장�
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "로그인 페이지로"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "전송 시 즉시 생성"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38098,8 +38106,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "{planName} 결제 화면으로 이동하는 중…"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "대화 시에는 코인을 사용하지 않습니다. 생성할 때만 확인 후 코인을 사용합니다"
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "대화 시에는 코인을 사용하지 않습니다. 생성할 때만 확인 후 코인을 사용합니다"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44452,6 +44460,10 @@ msgstr "플랜 둘러보기"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "‘{0}’ 태그로 게시하면 이번 주 랭킹에 참여할 수 있어요."
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "버튼을 누를 때까지 생성하지 않음"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "10bit 등의 동영상"
@@ -48108,6 +48120,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "조회"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "대화는 무료입니다. ‘이 내용으로 생성’을 누를 때만 코인이 사용됩니다"
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "작품의 프롬프트를 불러왔어요."
@@ -50385,6 +50401,10 @@ msgstr "무료 응원 받음"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "예: 7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "제안을 즉시 생성"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"

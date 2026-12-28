@@ -333,8 +333,8 @@ msgstr "Le changement de votre offre a été pris en compte."
 #~ msgstr "Créer le scénario"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "La discussion est gratuite, les pièces ne sont nécessaires que pour la génération"
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "La discussion est gratuite, les pièces ne sont nécessaires que pour la génération"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9880,6 +9880,10 @@ msgstr "Demander une évaluation IA"
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "Promu par {userName}"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "Discuter est gratuit. Les suggestions sont générées immédiatement et utilisent des pièces."
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22163,6 +22167,10 @@ msgstr "Oui. Avec le forfait gratuit, vous recevez 100 pièces par jour (équiva
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "Aller à la page de connexion"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "Générer dès l'envoi"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38100,8 +38108,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "Redirection vers le paiement pour {planName}..."
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "Le chat n'utilise pas de pièces. Les pièces ne sont utilisées que lorsque vous confirmez une génération."
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "Le chat n'utilise pas de pièces. Les pièces ne sont utilisées que lorsque vous confirmez une génération."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44454,6 +44462,10 @@ msgstr "Parcourir les offres"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "Publiez pour participer au classement de cette semaine avec le tag « {0} »."
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "Ne pas générer avant d'appuyer sur le bouton"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "Vidéo 10 bits ou similaire"
@@ -48110,6 +48122,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "Vues"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "Discuter est gratuit. Les pièces ne sont utilisées qu'en appuyant sur « Générer avec ce contenu »."
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "Prompt de la publication chargé."
@@ -50387,6 +50403,10 @@ msgstr "Soutien gratuit reçu"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "Ex. : 7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "Générer les suggestions immédiatement"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"

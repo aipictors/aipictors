@@ -340,8 +340,8 @@ msgstr "Your plan change has been received."
 #~ msgstr "Create script"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "Chat is free, coins are only for generation"
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "Chat is free, coins are only for generation"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9886,6 +9886,10 @@ msgstr "Request AI analysis"
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "Promoted by {userName}"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "Chatting is free. Suggestions will be generated immediately using coins."
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22168,6 +22172,10 @@ msgstr "Yes. The free plan gives you 100 coins every day (10 standard images), a
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "Go to login page"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "Generate immediately upon sending"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38106,8 +38114,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "Taking you to checkout for {planName}…"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "Chatting uses no coins. Coins are used only when you confirm a generation"
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "Chatting uses no coins. Coins are used only when you confirm a generation"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44460,6 +44468,10 @@ msgstr "Browse plans"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr " Posts join this week's ranking with the tag \"{0}\"."
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "Do not generate until I press the button"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "10-bit or similar video"
@@ -48116,6 +48128,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "views"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "Chatting is free. Coins are used only when you press \"Generate with this content\"."
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "Loaded the post's prompt."
@@ -50393,6 +50409,10 @@ msgstr "Received free support"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "e.g. 7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "Generate suggestions immediately"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"

@@ -333,8 +333,8 @@ msgstr "आपका प्लान बदलने का अनुरोध �
 #~ msgstr "स्क्रिप्ट बनाएँ"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "चैट फ़्री है, कॉइन केवल जनरेशन के लिए हैं"
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "चैट फ़्री है, कॉइन केवल जनरेशन के लिए हैं"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9879,6 +9879,10 @@ msgstr "AI रेटिंग का फिर से अनुरोध कर�
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "{userName} द्वारा प्रमोट किया गया"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "बातचीत मुफ़्त है। सुझाव सीधे जनरेट करने पर कॉइन का उपयोग होगा"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22161,6 +22165,10 @@ msgstr "हाँ। फ़्री प्लान के साथ भी आ
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "लॉग इन पेज पर जाएँ"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "भेजते ही जनरेट करें"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38098,8 +38106,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "आपको {planName} के चेकआउट पर ले जाया जा रहा है…"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "चैट करने के लिए कोई कॉइन खर्च नहीं होते। कॉइन केवल तब इस्तेमाल होते हैं जब आप जनरेशन की पुष्टि करते हैं"
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "चैट करने के लिए कोई कॉइन खर्च नहीं होते। कॉइन केवल तब इस्तेमाल होते हैं जब आप जनरेशन की पुष्टि करते हैं"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44452,6 +44460,10 @@ msgstr "प्लान देखें"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr "टैग \"{0}\" के साथ पोस्ट करने पर आपकी कृति इस हफ़्ते की रैंकिंग में शामिल होगी।"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "बटन दबाने तक जनरेट न करें"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "10bit जैसी वीडियो"
@@ -48108,6 +48120,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "व्यूज़"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "बातचीत मुफ़्त है। केवल \"इस सामग्री के साथ जनरेट करें\" दबाने पर ही कॉइन का उपयोग होगा"
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "पोस्ट का प्रॉम्प्ट लोड कर लिया गया है।"
@@ -50385,6 +50401,10 @@ msgstr "मुफ़्त सपोर्ट मिला"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "उदा. 7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "सुझावों को सीधे जनरेट करें"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"

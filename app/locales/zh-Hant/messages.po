@@ -333,8 +333,8 @@ msgstr "已受理你的方案變更。"
 #~ msgstr "建立劇本"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話は無料・生成のときだけコイン"
-msgstr "對話免費，僅在生成時需要金幣"
+#~ msgid "会話は無料・生成のときだけコイン"
+#~ msgstr "對話免費，僅在生成時需要金幣"
 
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、それまでに出た案の中から、いいねがいちばん多い案を採用します（同じ数のときはぴくたーちゃんが選びます）。採用されるとお題ページにあなたの名前が載ります。"
@@ -9879,6 +9879,10 @@ msgstr "重新申請 AI 判定"
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "{userName} 的宣傳作品"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。提案はそのまま生成してコインを使います"
+msgstr "對話免費。建議將會直接生成並消耗金幣。"
 
 #: app/utils/leave-survey.ts
 msgid "どんなところが気になりましたか？"
@@ -22161,6 +22165,10 @@ msgstr "是的。即使是免費方案，每天也會發送 100 金幣（足夠�
 #: app/routes/($lang)._main.account.recovery/components/account-recovery.tsx
 msgid "ログイン画面へ"
 msgstr "前往登入頁面"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "送ったらすぐ生成"
+msgstr "發送後立即生成"
 
 #: app/lib/generation-sampler.ts
 msgid "turbo・lightning 用"
@@ -38099,8 +38107,8 @@ msgid "{planName}の決済画面へ進みます…"
 msgstr "正在前往 {planName} 的結帳頁面…"
 
 #: app/routes/($lang).generation_.chat/components/chat-composer.tsx
-msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
-msgstr "對話時不消耗金幣。僅在執行生成時，經確認後才會消耗金幣。"
+#~ msgid "会話ではコインを使いません。生成するときだけ、確認してからコインを使います"
+#~ msgstr "對話時不消耗金幣。僅在執行生成時，經確認後才會消耗金幣。"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "カスタムトークンによるログインに失敗しました:"
@@ -44453,6 +44461,10 @@ msgstr "尋找方案"
 msgid "投稿するとタグ「{0}」で今週のランキングに参加できます。"
 msgstr " 發布時加上標籤「{0}」即可參加本週排行榜。"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "押すまで生成しない"
+msgstr "按下按鈕前不進行生成"
+
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-hq.tsx
 msgid "10bitなどの動画"
 msgstr "10bit 等格式之影片"
@@ -48109,6 +48121,10 @@ msgctxt "views"
 msgid "閲覧"
 msgstr "瀏覽"
 
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "会話は無料。「この内容で生成」を押したときだけコインを使います"
+msgstr "對話免費。僅在按下「使用此內容生成」時才會消耗金幣。"
+
 #: app/routes/($lang).generation._index/components/generation-config-restoration.tsx
 msgid "作品のプロンプトを読み込みました。"
 msgstr "已載入作品的提示詞。"
@@ -50386,6 +50402,10 @@ msgstr "收到免費金幣應援"
 #: app/components/user-models/user-model-recommended-settings-fields.tsx
 msgid "例: 7"
 msgstr "例：7"
+
+#: app/routes/($lang).generation_.chat/components/chat-composer.tsx
+msgid "提案をそのまま生成"
+msgstr "直接生成建議"
 
 #: app/routes/($lang).generation._index/components/generation-task-sheet-view-content.tsx
 msgid "生成日時"
