@@ -7427,6 +7427,10 @@ msgstr "허용 범위:"
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
 msgstr "마이 캐릭터 이름 등 자주 사용하는 태그를 등록해 두면, 다음부터는 이곳을 누르는 것만으로 추가할 수 있습니다"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "特典の一覧"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "공개하면 스티커 광장에 올라가고, 누구나 내 스티커에 추가해서 사용할 수 있어요."
@@ -7531,6 +7535,10 @@ msgstr "이번 주 기록이 각 플레이어가 도달한 지점에 표지판�
 #: app/components/market/market-seller-onboarding.tsx
 msgid "18歳以上です（R-18 の商品を出品・換金するのに必要です）"
 msgstr "만 18세 이상입니다(R-18 상품 출품·현금화에 필요합니다)"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "年間カレンダー"
+msgstr ""
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).requests.new/route.tsx
@@ -17656,6 +17664,10 @@ msgctxt "server-error"
 msgid "退会処理に失敗しました。"
 msgstr "탈퇴 처리에 실패했습니다."
 
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
 msgstr "게시할 때 “홍보 작품” 항목에서 메인 페이지에 어떻게 보이는지 미리 볼 수 있어요."
@@ -25607,6 +25619,10 @@ msgstr "주제 제안 및 사용자 주최 주제 생성 금지 조치가 해제
 msgid "{0}件の作品を削除しますか？"
 msgstr "작품 {0}개를 삭제할까요?"
 
+#: app/routes/($lang).my.perks/route.tsx
+msgid "投稿した作品で楽しめるアイテムです。使いたいものを選んでください。"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規ユーザ"
@@ -27510,7 +27526,6 @@ msgid "元にした画像"
 msgstr "원본 이미지"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-#: app/routes/($lang).my/components/my-contents.tsx
 msgid "カレンダーを作る"
 msgstr "달력 만들기"
 
@@ -35259,6 +35274,11 @@ msgstr "남은 코인"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "描いてほしいもの"
 msgstr "그려 줬으면 하는 것"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Items you can enjoy with your own works"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の記録"
@@ -45080,6 +45100,11 @@ msgctxt "server-error"
 msgid "Google Play の購入情報を確認できませんでした"
 msgstr "Google Play 구매 정보를 확인할 수 없었습니다."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "特典"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "追加するタグを入力"
 msgstr "추가할 태그 입력"
@@ -47228,6 +47253,12 @@ msgstr "답장"
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんの実績 Lv.{level}（{unlockedCount}/{totalCount}）"
 msgstr "{name}님의 업적 Lv.{level}({unlockedCount}/{totalCount})"
+
+#: app/routes/($lang).my.perks/route.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgctxt "Perks"
+msgid "特典"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx

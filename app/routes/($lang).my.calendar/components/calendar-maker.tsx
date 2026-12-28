@@ -3,6 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import { zipSync } from "fflate"
 import {
   CalendarDaysIcon,
+  ChevronLeftIcon,
   DownloadIcon,
   ImageIcon,
   Loader2Icon,
@@ -21,6 +22,7 @@ import {
 } from "~/components/ui/select"
 import { Switch } from "~/components/ui/switch"
 import { AuthContext } from "~/contexts/auth-context"
+import { Link } from "~/lib/app/locale-router"
 import { revokeObjectUrlLater } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { CalendarMonthPreview } from "~/routes/($lang).my.calendar/components/calendar-month-preview"
 import {
@@ -218,6 +220,13 @@ export function CalendarMaker() {
   return (
     <div className="flex flex-col gap-6 pb-12">
       <div className="space-y-2">
+        <Link
+          to="/my/perks"
+          className="inline-flex items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
+        >
+          <ChevronLeftIcon className="size-4" />
+          {t`特典の一覧`}
+        </Link>
         <h1 className="flex items-center gap-2 font-bold text-xl">
           <CalendarDaysIcon className="size-6" />
           {t`カレンダーを作る`}

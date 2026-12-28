@@ -7427,6 +7427,10 @@ msgstr "容許範圍："
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
 msgstr "註冊角色名稱等經常使用的標籤，下次點擊這裡即可快速加入"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "特典の一覧"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "公開後會出現在貼圖廣場，任何人都能加入我的貼圖並使用。"
@@ -7531,6 +7535,10 @@ msgstr "本週紀錄會以看板形式立在每位玩家跑到的地點"
 #: app/components/market/market-seller-onboarding.tsx
 msgid "18歳以上です（R-18 の商品を出品・換金するのに必要です）"
 msgstr "我已滿 18 歲（販售或提領 R-18 商品銷售額所需）"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "年間カレンダー"
+msgstr ""
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).requests.new/route.tsx
@@ -17656,6 +17664,10 @@ msgctxt "server-error"
 msgid "退会処理に失敗しました。"
 msgstr "取消帳號程序失敗。"
 
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
 msgstr "可在發布畫面的「宣傳作品」欄位預覽首頁上的呈現效果。"
@@ -25608,6 +25620,10 @@ msgstr "已解除對建議主題及建立使用者舉辦主題的限制。"
 msgid "{0}件の作品を削除しますか？"
 msgstr "要刪除 {0} 件作品嗎？"
 
+#: app/routes/($lang).my.perks/route.tsx
+msgid "投稿した作品で楽しめるアイテムです。使いたいものを選んでください。"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規ユーザ"
@@ -27511,7 +27527,6 @@ msgid "元にした画像"
 msgstr "原始圖片"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-#: app/routes/($lang).my/components/my-contents.tsx
 msgid "カレンダーを作る"
 msgstr "製作月曆"
 
@@ -35260,6 +35275,11 @@ msgstr "剩餘金幣"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "描いてほしいもの"
 msgstr "想請人畫的內容"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Items you can enjoy with your own works"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の記録"
@@ -45081,6 +45101,11 @@ msgctxt "server-error"
 msgid "Google Play の購入情報を確認できませんでした"
 msgstr "無法驗證 Google Play 的購買資訊"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "特典"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "追加するタグを入力"
 msgstr "輸入要新增的標籤"
@@ -47229,6 +47254,12 @@ msgstr "回覆"
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんの実績 Lv.{level}（{unlockedCount}/{totalCount}）"
 msgstr "{name}的成就 Lv.{level}（{unlockedCount}/{totalCount}）"
+
+#: app/routes/($lang).my.perks/route.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgctxt "Perks"
+msgid "特典"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx

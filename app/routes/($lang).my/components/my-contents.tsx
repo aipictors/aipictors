@@ -7,11 +7,11 @@ import {
   BellIcon,
   BookmarkIcon,
   CalendarDaysIcon,
-  CalendarRangeIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   EyeIcon,
   FolderIcon,
+  GiftIcon,
   HandCoinsIcon,
   HeartIcon,
   HistoryIcon,
@@ -38,6 +38,8 @@ type NavItem = {
   to: string
   label: MessageDescriptor
   icon: React.ComponentType<{ className?: string }>
+  /** この項目の中のページ（to の下にない URL。開いているときも項目に色を付ける） */
+  paths?: string[]
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -97,7 +99,12 @@ const NAV_ITEMS: NavItem[] = [
   },
   { to: "/my/views", label: msg`閲覧履歴`, icon: EyeIcon },
   { to: "/my/events", label: msg`イベント`, icon: CalendarDaysIcon },
-  { to: "/my/calendar", label: msg`カレンダーを作る`, icon: CalendarRangeIcon },
+  {
+    to: "/my/perks",
+    label: msg({ message: `特典`, context: "Perks" }),
+    icon: GiftIcon,
+    paths: ["/my/calendar"],
+  },
   { to: "/my/histories", label: msg`操作履歴`, icon: HistoryIcon },
 ]
 
@@ -207,7 +214,9 @@ export function MyContents(props: Props) {
           className="flex gap-1 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {NAV_ITEMS.map((item) => {
-            const active = isActive(location.pathname, item.to)
+            const active = [item.to, ...(item.paths ?? [])].some((to) =>
+              isActive(location.pathname, to),
+            )
             const Icon = item.icon
             return (
               <li key={item.to} className="shrink-0">

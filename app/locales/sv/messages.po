@@ -7428,6 +7428,10 @@ msgstr "Tolerans:"
 msgid "マイキャラの名前など、よく使うタグを登録しておくと、次からここを押すだけで追加できます"
 msgstr "Spara taggar du använder ofta, som namn på dina karaktärer, och lägg till dem med ett tryck nästa gång."
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "特典の一覧"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "公開するとスタンプ広場に並び、誰でもマイスタンプに追加して使えるようになります。"
 msgstr "När det har publicerats visas det på klistermärkestorget och vem som helst kan lägga till och använda det."
@@ -7532,6 +7536,10 @@ msgstr "Veckans rekord visas som skyltar där varje spelare nådde"
 #: app/components/market/market-seller-onboarding.tsx
 msgid "18歳以上です（R-18 の商品を出品・換金するのに必要です）"
 msgstr "Jag är 18 år eller äldre (krävs för att sälja/växla ut R-18-produkter)."
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "年間カレンダー"
+msgstr ""
 
 #: app/lib/requests-api.ts
 #: app/routes/($lang).requests.new/route.tsx
@@ -17657,6 +17665,10 @@ msgctxt "server-error"
 msgid "退会処理に失敗しました。"
 msgstr "Misslyckades med att behandla kontoborttagning."
 
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
 msgstr "Förhandsgranska hur det ser ut på startsidan från fältet ”Marknadsfört verk” när du publicerar."
@@ -25609,6 +25621,10 @@ msgstr "Avstängningen från att föreslå teman och skapa användarvärdade tem
 msgid "{0}件の作品を削除しますか？"
 msgstr "Vill du radera {0} verk?"
 
+#: app/routes/($lang).my.perks/route.tsx
+msgid "投稿した作品で楽しめるアイテムです。使いたいものを選んでください。"
+msgstr ""
+
 #: app/routes/($lang)._main._index/components/home-new-tab-content.tsx
 #: app/routes/($lang).r._index/route.tsx
 msgid "新規ユーザ"
@@ -27512,7 +27528,6 @@ msgid "元にした画像"
 msgstr "Källbild"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-#: app/routes/($lang).my/components/my-contents.tsx
 msgid "カレンダーを作る"
 msgstr "Skapa kalender"
 
@@ -35261,6 +35276,11 @@ msgstr "Återstående mynt"
 #: app/routes/($lang).requests.open.new/route.tsx
 msgid "描いてほしいもの"
 msgstr "Vad du vill ha"
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Items you can enjoy with your own works"
+msgstr ""
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "振込の記録"
@@ -45082,6 +45102,11 @@ msgctxt "server-error"
 msgid "Google Play の購入情報を確認できませんでした"
 msgstr "Det gick inte att verifiera köpinformationen från Google Play."
 
+#: app/config.ts
+msgctxt "meta"
+msgid "特典"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post._index/components/work-tag-input.tsx
 msgid "追加するタグを入力"
 msgstr "Ange taggar att lägga till"
@@ -47230,6 +47255,12 @@ msgstr "Svara"
 #: app/routes/($lang)._main.achievements._index/route.tsx
 msgid "{name}さんの実績 Lv.{level}（{unlockedCount}/{totalCount}）"
 msgstr "{name}s prestationer Lv.{level} ({unlockedCount}/{totalCount})"
+
+#: app/routes/($lang).my.perks/route.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgctxt "Perks"
+msgid "特典"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-batch-discount-note.tsx

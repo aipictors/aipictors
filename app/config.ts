@@ -1770,6 +1770,14 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: false,
   },
+  MY_PERKS: {
+    title: msg({ message: "特典", context: "meta" }),
+    description: msg({
+      message: "Items you can enjoy with your own works",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   MY_CALENDAR: {
     title: msg({ message: "カレンダーを作る", context: "meta" }),
     description: msg({
