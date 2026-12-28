@@ -1073,6 +1073,7 @@ msgid "パステルのふんわり"
 msgstr "Pasteles suaves"
 
 #: app/components/achievements/achievement-settings-card.tsx
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "おまかせ"
 msgstr "Automático"
 
@@ -1260,6 +1261,10 @@ msgstr "¡Un me gusta lo dice todo!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "{0}枚で{days}日間宣伝する"
 msgstr "Promocionar {days} días ({0} monedas)"
+
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "絵を入れない"
+msgstr ""
 
 #: app/components/hidden-coin-support-notice.tsx
 msgid "推し・推しランキングを表示しない設定になっています。"
@@ -7441,6 +7446,10 @@ msgstr "Si está vacío, se mostrará el texto anterior tal cual"
 msgid "{0}ページ目"
 msgstr "Página {0}"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PNG で保存できます。"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する（付けると、その画像から動画を作ります）"
 msgstr "Referenciar una imagen (si se añade, el video se creará a partir de dicha imagen)"
@@ -11714,6 +11723,10 @@ msgstr "Marcos exclusivos del plan y placa de verificación. También puedes usa
 msgid "以前のデフォルトのスタンプも使う"
 msgstr "Usar también los stickers por defecto anteriores"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品のタイトルを入れる"
+msgstr ""
+
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgid "の作品"
 msgstr "obras"
@@ -12472,6 +12485,7 @@ msgstr "Ilustraciones animadas y videos"
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "新しい順"
 msgstr "Más recientes"
 
@@ -12653,6 +12667,7 @@ msgid "コインの残高はどうなりますか？"
 msgstr "¿Qué pasará con mi saldo de monedas?"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "年"
 msgstr "Año"
 
@@ -13723,6 +13738,10 @@ msgstr "Cocina y electrodomésticos"
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "「{0}」のユーザーは見つかりませんでした。名前やユーザー ID の一部でも探せますよ！"
 msgstr "No se encontraron usuarios para “{0}”. ¡También sirve parte del nombre o del ID!"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作成中 {zipProgress}/12"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "とにかくたくさん生成したい方に"
@@ -17498,6 +17517,10 @@ msgstr "Los modelos importados desde una URL mostrarán un enlace al modelo orig
 #: app/routes/($lang).products.$id/route.tsx
 msgid "この商品はいま販売していません"
 msgstr "Este producto no está a la venta actualmente."
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品を選んでください"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "物語調の説明文を生成（デフォルト）"
@@ -24816,6 +24839,7 @@ msgstr "Eventos pasados"
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "読み込み中…"
 msgstr "Cargando…"
 
@@ -27485,6 +27509,11 @@ msgstr "Deportes"
 msgid "元にした画像"
 msgstr "Imagen original"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "カレンダーを作る"
+msgstr ""
+
 #. placeholder {0}: auth.displayName ?? ""
 #. placeholder {0}: user.name
 #: app/components/market/market-shop-preview.tsx
@@ -28542,6 +28571,10 @@ msgstr "Evento Wakiaiai 3 confirmado"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "ツールで作る"
 msgstr "Crear con herramienta"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "絵の入れ方"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -30262,6 +30295,10 @@ msgstr "Seleccionar mes"
 msgid "描いたときのカメラ"
 msgstr "Cámara al momento de dibujar"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "画像を作れませんでした。時間をおいてもう一度お試しください"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "年齢区分の誤り・権利の侵害・不快な内容などを運営に知らせます"
 msgstr "Notifica a la administración sobre clasificaciones de edad incorrectas, infracciones de derechos de autor o contenido ofensivo."
@@ -31382,6 +31419,11 @@ msgstr "NUEVO"
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
 msgstr "Poses para tipos de cuerpo adulto. Por favor, sigue los ajustes de R18 y los términos de uso al generar."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Make a yearly calendar with your own works"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -33646,6 +33688,10 @@ msgstr "Si sales, los apoyos futuros se recibirán como monedas. Las recompensas
 msgid "プレイ中 <0>{playingCount}</0> 人"
 msgstr "Jugando <0>{playingCount}</0>"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{option}年"
+msgstr ""
+
 #: app/components/official-badge.tsx
 msgid "公式アカウント"
 msgstr "Cuenta oficial"
@@ -35309,6 +35355,10 @@ msgstr "Inicia sesión en Aipictors y disfruta de dar me gusta a obras, seguir a
 msgid "確認メールを送りました"
 msgstr "Revisa tu correo"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{month}月を PNG で保存"
+msgstr ""
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
@@ -35603,6 +35653,10 @@ msgstr "El usuario no existe"
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "吹き出しを表示"
 msgstr "Mostrar bocadillo"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "絵の全体を入れる"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -36120,6 +36174,10 @@ msgstr "Buscar"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "{minCoinsText} コイン以上にしてください"
 msgstr "Introduce al menos {minCoinsText} monedas"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "週のはじまり"
+msgstr ""
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできませんでした"
@@ -37465,6 +37523,10 @@ msgstr "No pude encontrar a “{search}”. ¡Prueba buscar solo una parte del n
 msgid "キャプションを入力してください"
 msgstr "Escribe una descripción"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
 msgstr "Interior de una tienda de conveniencia"
@@ -37965,6 +38027,11 @@ msgstr "Iniciar sesión para ver"
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "空いています"
 msgstr "Libre"
+
+#. placeholder {0}: props.month
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月に入れる作品を選ぶ"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "画像修正（予約）"
@@ -39259,6 +39326,11 @@ msgstr "Anillo pintado y pincel, Pictor-chan saludando"
 msgid "この中割りを消す"
 msgstr "Eliminar este fotograma intermedio"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "カレンダーを作る"
+msgstr ""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
 msgid "R18作品を見られるようにする（18歳以上）"
@@ -40399,6 +40471,10 @@ msgstr "Desde texto y alta calidad se crean con el modelo clásico"
 msgid "購入済み"
 msgstr "Comprado"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品を入れ替える"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "無料でも生成できます。プランに加入すると、生成できる枚数と使える機能が増えます。"
 msgstr "Gratis basta para empezar. Los planes te dan más imágenes y más herramientas."
@@ -40572,6 +40648,10 @@ msgstr "Esta escena ya no está guardada en este navegador"
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
 msgstr "Puedes tener hasta 20 planes"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分をZIPで保存"
+msgstr ""
 
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedCoins ?? 0)
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
@@ -41229,6 +41309,10 @@ msgstr "(ajustes)"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "「{0}」の提案を取り消します。"
 msgstr "Esto retira “{0}”."
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "月曜日"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像を使いません。"
@@ -42616,6 +42700,10 @@ msgstr "Logros"
 #: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
 msgid "選んだ画像の保護を外します（保存期間が来ると消えるようになります）"
 msgstr "Quitar la protección de las imágenes seleccionadas (se borrarán una vez finalice el periodo de almacenamiento)"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
@@ -44512,6 +44600,10 @@ msgstr "Mostrar un ranking de me gusta"
 msgid "R18 2D AIイラスト"
 msgstr "Ilustraciones 2D con IA R18"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "日曜日"
+msgstr ""
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付けに失敗しました"
 msgstr "Error al vincular la cuenta"
@@ -44864,6 +44956,10 @@ msgstr "¿Qué pasa si el creador no responde?"
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "画像生成のメニュー"
 msgstr "Menú de generación"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{month}月の作品"
+msgstr ""
 
 #: app/components/model-library/model-library.tsx
 msgid "ユーザーが公開している LoRA・チェックポイントです"
@@ -47337,6 +47433,7 @@ msgid "コメントの通知を受け取る"
 msgstr "Recibir notificaciones de comentarios"
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "いいねが多い順"
 msgstr "Más me gusta"
 
@@ -49408,6 +49505,10 @@ msgstr "Ej.: Alguien del trabajo descubrió mi cuenta"
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
 msgstr "Imágenes generadas que puedes proteger: {favoriteHistories} (límite gratuito: 56)"
+
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "入れられる作品がありません（全年齢・R15 の画像の作品が対象です）"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"
@@ -52717,6 +52818,10 @@ msgstr "Borrador"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "No se cobra nada por ahora."
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "枠いっぱいに切り抜く"
+msgstr ""
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開に戻す"

@@ -1770,6 +1770,14 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: false,
   },
+  MY_CALENDAR: {
+    title: msg({ message: "カレンダーを作る", context: "meta" }),
+    description: msg({
+      message: "Make a yearly calendar with your own works",
+      context: "meta",
+    }),
+    isIndex: false,
+  },
   MY_FOLDERS: {
     title: msg({ message: "コレクション一覧", context: "meta" }),
     description: msg({

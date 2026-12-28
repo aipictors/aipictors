@@ -7,6 +7,7 @@ import {
   BellIcon,
   BookmarkIcon,
   CalendarDaysIcon,
+  CalendarRangeIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   EyeIcon,
@@ -96,6 +97,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   { to: "/my/views", label: msg`閲覧履歴`, icon: EyeIcon },
   { to: "/my/events", label: msg`イベント`, icon: CalendarDaysIcon },
+  { to: "/my/calendar", label: msg`カレンダーを作る`, icon: CalendarRangeIcon },
   { to: "/my/histories", label: msg`操作履歴`, icon: HistoryIcon },
 ]
 

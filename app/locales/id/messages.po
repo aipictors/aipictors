@@ -1073,6 +1073,7 @@ msgid "パステルのふんわり"
 msgstr "Pastel lembut"
 
 #: app/components/achievements/achievement-settings-card.tsx
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "おまかせ"
 msgstr "Otomatis"
 
@@ -1260,6 +1261,10 @@ msgstr "Sampaikan perasaan dengan suka!"
 #: app/routes/($lang)._main.posts.$post._index/components/work-promotion-button.tsx
 msgid "{0}枚で{days}日間宣伝する"
 msgstr "Promosikan selama {days} hari ({0} koin)"
+
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "絵を入れない"
+msgstr ""
 
 #: app/components/hidden-coin-support-notice.tsx
 msgid "推し・推しランキングを表示しない設定になっています。"
@@ -7442,6 +7447,10 @@ msgstr "Jika kosong, teks di atas akan ditampilkan apa adanya"
 msgid "{0}ページ目"
 msgstr "Halaman {0}"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PNG で保存できます。"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する（付けると、その画像から動画を作ります）"
 msgstr "Referensi gambar (jika dilampirkan, video akan dibuat dari gambar tersebut)"
@@ -11715,6 +11724,10 @@ msgstr "Bingkai eksklusif paket dan lencana terverifikasi. Gunakan GIF atau WebP
 msgid "以前のデフォルトのスタンプも使う"
 msgstr "Gunakan juga stiker bawaan sebelumnya"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品のタイトルを入れる"
+msgstr ""
+
 #: app/routes/($lang).posts.gallery.$workId/route.tsx
 msgid "の作品"
 msgstr "Karya"
@@ -12473,6 +12486,7 @@ msgstr "Ilustrasi bergerak dan video atau animasi"
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 #: app/routes/($lang).my._index/components/folders-list-container.tsx
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "新しい順"
 msgstr "Terbaru"
 
@@ -12654,6 +12668,7 @@ msgid "コインの残高はどうなりますか？"
 msgstr "Bagaimana dengan saldo koin saya?"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "年"
 msgstr "Tahun"
 
@@ -13724,6 +13739,10 @@ msgstr "Dapur & Peralatan"
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "「{0}」のユーザーは見つかりませんでした。名前やユーザー ID の一部でも探せますよ！"
 msgstr "Pengguna \"{0}\" tidak ditemukan. Sebagian nama atau ID juga bisa digunakan untuk mencari!"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作成中 {zipProgress}/12"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "とにかくたくさん生成したい方に"
@@ -17499,6 +17518,10 @@ msgstr "Model yang diimpor dari URL akan menampilkan tautan ke model asli dan pe
 #: app/routes/($lang).products.$id/route.tsx
 msgid "この商品はいま販売していません"
 msgstr "Produk ini sedang tidak dijual."
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品を選んでください"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/content-type-selector.tsx
 msgid "物語調の説明文を生成（デフォルト）"
@@ -24818,6 +24841,7 @@ msgstr "Event sebelumnya"
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "読み込み中…"
 msgstr "Memuat…"
 
@@ -27487,6 +27511,11 @@ msgstr "Olahraga"
 msgid "元にした画像"
 msgstr "Gambar sumber"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my/components/my-contents.tsx
+msgid "カレンダーを作る"
+msgstr ""
+
 #. placeholder {0}: auth.displayName ?? ""
 #. placeholder {0}: user.name
 #: app/components/market/market-shop-preview.tsx
@@ -28544,6 +28573,10 @@ msgstr "Event Wakiaiai 3 Dikonfirmasi"
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
 msgid "ツールで作る"
 msgstr "Buat dengan alat"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "絵の入れ方"
+msgstr ""
 
 #: app/config.ts
 msgctxt "meta"
@@ -30264,6 +30297,10 @@ msgstr "Pilih bulan"
 msgid "描いたときのカメラ"
 msgstr "Kamera saat menggambar"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "画像を作れませんでした。時間をおいてもう一度お試しください"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "年齢区分の誤り・権利の侵害・不快な内容などを運営に知らせます"
 msgstr "Beritahu admin mengenai peringkat usia yang salah, pelanggaran hak cipta, atau konten ofensif."
@@ -31384,6 +31421,11 @@ msgstr "BARU"
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "成人体型の人形のポーズです。生成するときは R18 の設定・利用規約に従ってください"
 msgstr "Pose untuk tipe tubuh dewasa. Harap ikuti pengaturan R18 dan ketentuan penggunaan saat melakukan pembuatan."
+
+#: app/config.ts
+msgctxt "meta"
+msgid "Make a yearly calendar with your own works"
+msgstr ""
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -33648,6 +33690,10 @@ msgstr "Setelah berhenti, dukungan selanjutnya diterima sebagai koin. Uang yang 
 msgid "プレイ中 <0>{playingCount}</0> 人"
 msgstr "Sedang bermain <0>{playingCount}</0> orang"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{option}年"
+msgstr ""
+
 #: app/components/official-badge.tsx
 msgid "公式アカウント"
 msgstr "Akun resmi"
@@ -35311,6 +35357,10 @@ msgstr "Masuk ke akun Aipictors Anda dan nikmati memberi suka, mengikuti, membua
 msgid "確認メールを送りました"
 msgstr "Email konfirmasi telah dikirim"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{month}月を PNG で保存"
+msgstr ""
+
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-browser.tsx
 #: app/routes/($lang)._main.models.upload/route.tsx
@@ -35605,6 +35655,10 @@ msgstr "Pengguna tidak ditemukan"
 #: app/routes/($lang).generation_.studio/components/studio-floating-toolbar.tsx
 msgid "吹き出しを表示"
 msgstr "Tampilkan balon ucapan"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "絵の全体を入れる"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-model.tsx
 msgid "モデル名に改行や使えない文字が入っています"
@@ -36122,6 +36176,10 @@ msgstr "Cari"
 #: app/routes/($lang).requests.new/route.tsx
 msgid "{minCoinsText} コイン以上にしてください"
 msgstr "Harap masukkan setidaknya {minCoinsText} koin"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "週のはじまり"
+msgstr ""
 
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "アップロードできませんでした"
@@ -37467,6 +37525,10 @@ msgstr "Pengguna “{search}” tidak ditemukan. Anda dapat mencari dengan sebag
 msgid "キャプションを入力してください"
 msgstr "Masukkan keterangan"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "コンビニの店内"
 msgstr "Di dalam minimarket"
@@ -37967,6 +38029,11 @@ msgstr "Masuk untuk melihat"
 #: app/routes/($lang).generation._index/components/submission-view/generation-server-status-badge.tsx
 msgid "空いています"
 msgstr "Tidak sibuk"
+
+#. placeholder {0}: props.month
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0}月に入れる作品を選ぶ"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "画像修正（予約）"
@@ -39261,6 +39328,11 @@ msgstr "Cincin dan kuas lukis, Pictor-chan melambaikan tangan"
 msgid "この中割りを消す"
 msgstr "Hapus in-between ini"
 
+#: app/config.ts
+msgctxt "meta"
+msgid "カレンダーを作る"
+msgstr ""
+
 #: app/routes/($lang).settings._index/utils/settings-search.ts
 msgctxt "Allow R18 works (18+)"
 msgid "R18作品を見られるようにする（18歳以上）"
@@ -40401,6 +40473,10 @@ msgstr "Teks ke video dan kualitas tinggi dibuat dengan model klasik"
 msgid "購入済み"
 msgstr "Dimiliki"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品を入れ替える"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "無料でも生成できます。プランに加入すると、生成できる枚数と使える機能が増えます。"
 msgstr "Gratis cukup untuk memulai. Berlangganan paket akan menambah jumlah gambar dan fitur yang bisa Anda gunakan."
@@ -40574,6 +40650,10 @@ msgstr "Scene ini tidak lagi tersimpan di browser ini"
 #: app/lib/requests-api.ts
 msgid "プランは 20 個までです"
 msgstr "Anda dapat memiliki hingga 20 paket"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分をZIPで保存"
+msgstr ""
 
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedCoins ?? 0)
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
@@ -41231,6 +41311,10 @@ msgstr "(pengaturan)"
 #: app/routes/($lang)._main.themes.proposals._index/components/theme-proposal-card.tsx
 msgid "「{0}」の提案を取り消します。"
 msgstr "Ini akan membatalkan usulan \"{0}\"."
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "月曜日"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
 msgid "参照画像を使いません。"
@@ -42618,6 +42702,10 @@ msgstr "Pencapaian"
 #: app/routes/($lang).generation._index/components/task-view/generation-tasks-protect-button.tsx
 msgid "選んだ画像の保護を外します（保存期間が来ると消えるようになります）"
 msgstr "Hapus perlindungan gambar yang dipilih (gambar akan dihapus setelah masa penyimpanan berakhir)"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
@@ -44514,6 +44602,10 @@ msgstr "Tampilkan peringkat suka"
 msgid "R18 2D AIイラスト"
 msgstr "Ilustrasi AI 2D R18"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "日曜日"
+msgstr ""
+
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "紐付けに失敗しました"
 msgstr "Gagal menautkan akun"
@@ -44866,6 +44958,10 @@ msgstr "Bagaimana jika kreator tidak merespons?"
 #: app/routes/($lang).generation._index/components/generation-view/generation-side-nav.tsx
 msgid "画像生成のメニュー"
 msgstr "Menu pembuatan gambar"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{month}月の作品"
+msgstr ""
 
 #: app/components/model-library/model-library.tsx
 msgid "ユーザーが公開している LoRA・チェックポイントです"
@@ -47339,6 +47435,7 @@ msgid "コメントの通知を受け取る"
 msgstr "Terima notifikasi untuk komentar"
 
 #: app/routes/($lang).my._index/components/works-settings.tsx
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "いいねが多い順"
 msgstr "Paling banyak suka"
 
@@ -49410,6 +49507,10 @@ msgstr "Misal: Orang dari tempat kerja menemukan akun saya"
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "保護できる生成画像 {favoriteHistories}枚（無料は56枚）"
 msgstr "Lindungi {favoriteHistories} gambar yang dibuat (batas gratis: 56)"
+
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "入れられる作品がありません（全年齢・R15 の画像の作品が対象です）"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠以外で、作品の説明に有料の商品を書いてもいい？"
@@ -52719,6 +52820,10 @@ msgstr "Penghapus"
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "Tidak ada tagihan saat ini."
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "枠いっぱいに切り抜く"
+msgstr ""
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開に戻す"
