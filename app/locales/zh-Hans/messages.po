@@ -1073,7 +1073,7 @@ msgid "パステルのふんわり"
 msgstr "柔和粉彩"
 
 #: app/components/achievements/achievement-settings-card.tsx
-#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "おまかせ"
 msgstr "自动"
 
@@ -1946,6 +1946,7 @@ msgstr "免费生成动漫风格的 AI 画作，并与喜欢的人分享吧"
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list-actions.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "完了"
 msgstr "已完成"
 
@@ -2571,6 +2572,10 @@ msgstr "开发里程碑"
 msgid "アニメ"
 msgstr "动漫"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "左右に 3 枚"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R18の閲覧・生成・投稿は18歳以上の方だけです。"
 msgstr "R18 内容的浏览、生成和发布仅限 18 岁及以上用户。"
@@ -3111,6 +3116,7 @@ msgstr "正在重新打开注册页面……"
 #: app/routes/($lang).generation_.studio/components/studio-prompt-box.tsx
 #: app/routes/($lang).generation._index/components/config-view/generation-config-control-net.tsx
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-editor.tsx
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
 msgid "決定"
 msgstr "应用"
 
@@ -4139,6 +4145,7 @@ msgstr "我们还提供 Pictor-chan 的 3D 模型，个人、企业均可免费�
 #: app/routes/($lang)._main.posts.$post._index/components/work-video-view.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).generation_.studio/components/studio-shared-browser.tsx
+#: app/routes/($lang).my.calendar/hooks/use-calendar-frame-options.ts
 #: app/routes/($lang).my.comments/components/my-comment-history.tsx
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
@@ -5451,6 +5458,10 @@ msgstr "躺下"
 msgid "毎日{liteDailyCoins}〜{premiumDailyCoins}フリーコイン。推しやリクエストに使える"
 msgstr "每天{liteDailyCoins}〜{premiumDailyCoins}免费金币。可用于应援和约稿"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "調整を元に戻す"
+msgstr ""
+
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "ログインできない・アカウントが別になった"
 msgstr "无法登录、变成其他账号了"
@@ -6101,6 +6112,10 @@ msgstr "登录并切换至 R-18 显示模式即可查看。"
 msgid "おんぶ"
 msgstr "背人"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "左右の位置"
+msgstr ""
+
 #: app/components/login-dialog-content.tsx
 msgid "続けると"
 msgstr "继续即表示你同意 "
@@ -6464,6 +6479,10 @@ msgstr "你可以注销你的账号"
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "投稿された作品を見る"
 msgstr "查看已发布的作品"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "左 1 枚・右 3 枚"
+msgstr ""
 
 #: app/routes/($lang).events.posts._index/route.tsx
 msgid "開催中優先"
@@ -7451,8 +7470,8 @@ msgid "{0}ページ目"
 msgstr "第 {0} 页"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PNG で保存できます。"
-msgstr "你可以制作一份包含自己作品的年度日历（A4 竖向，300dpi，共 12 个月）。包含节假日，并可保存为可直接打印的 PNG 文件。"
+#~ msgid "自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PNG で保存できます。"
+#~ msgstr "你可以制作一份包含自己作品的年度日历（A4 竖向，300dpi，共 12 个月）。包含节假日，并可保存为可直接打印的 PNG 文件。"
 
 #: app/routes/($lang).video-generation._index/components/video-prompt-box.tsx
 msgid "画像を参照する（付けると、その画像から動画を作ります）"
@@ -8238,6 +8257,10 @@ msgstr "从所选图片的提示词中，使用地点、时间、天气等背景
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "今月登録できるモデルの容量の上限に達しています"
 msgstr "已达到本月可添加模型容量的上限"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作品のQRコードを入れる"
+msgstr ""
 
 #: app/routes/($lang)._main.stickers._index/route.tsx
 msgid "スタンプのページで「マイスタンプに追加」を押すと、自分のスタンプになります。"
@@ -10627,6 +10650,10 @@ msgstr "保存"
 msgid "まずはお試し"
 msgstr "先试试看"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "分け方と余白を全部の月に反映しました"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "承諾されるまでは取り下げられます。取り下げるとコインは全額戻ります。"
 msgstr "在被接受前可以撤回。撤回后将全额退还金币。"
@@ -11227,6 +11254,10 @@ msgstr " 即可参加排行榜"
 msgid "素材の写真から選ぶ"
 msgstr "从素材照片中选择"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "余白"
+msgstr ""
+
 #: app/routes/($lang).requests.new/route.tsx
 msgid "クリエイターの実績として公開してOK"
 msgstr "允许作为创作者的约稿作品公开"
@@ -11679,6 +11710,10 @@ msgstr "用户推荐的作品列表。"
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "お題の作品はお題のページにまとめて表示されます"
 msgstr "主题作品会集中展示在主题页面上"
+
+#: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
+msgid "PDF ができました"
+msgstr ""
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "Aipictors+ なら実績のコインが2倍"
@@ -12756,6 +12791,10 @@ msgstr "{uploadSpeed}/s，剩余 {remainingTime}"
 msgid "ログインしています…"
 msgstr "正在登录…"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "最初に戻す"
+msgstr ""
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "保存に失敗しました"
 msgstr "保存失败"
@@ -13052,6 +13091,10 @@ msgstr "没有已静音的用户"
 msgid "公開する日時を予約できます。投稿したあとも、編集画面で画像を 1 枚ずつ外す・追加する・並べ替えることができます。"
 msgstr "可以预约发布时间。发布后，还可以在编辑界面逐张移除、添加和调整图片顺序。"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "上 2 枚・下 1 枚"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-character-words.ts
 #: app/routes/($lang).generation_.studio/utils/studio-expression.ts
 msgid "ジト目"
@@ -13212,6 +13255,10 @@ msgstr "或拖放"
 #: app/components/comment-send-error.tsx
 msgid "送信に失敗しました。しばらくしてから再度お試しください。"
 msgstr "发送失败。请稍后再试。"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "4 枚"
+msgstr ""
 
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "特典のフリーコインは、受け取ってから{REFERRAL_COIN_TTL_DAYS}日間使えます。"
@@ -13748,8 +13795,8 @@ msgid "「{0}」のユーザーは見つかりませんでした。名前やユ�
 msgstr "未找到“{0}”的用户。输入名字或用户 ID 的一部分也可以搜索哦！"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "作成中 {zipProgress}/12"
-msgstr "制作中 {zipProgress}/12"
+#~ msgid "作成中 {zipProgress}/12"
+#~ msgstr "制作中 {zipProgress}/12"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 msgid "とにかくたくさん生成したい方に"
@@ -14219,6 +14266,7 @@ msgstr "再试一次"
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-linked-works.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 #: app/routes/($lang).settings.profile/components/setting-profile-form.tsx
 msgid "作品を選ぶ"
 msgstr "选择作品"
@@ -14616,6 +14664,10 @@ msgstr "无法打开作品"
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "テキストコメントがまだありません"
 msgstr "还没有文字评论"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "左 2 枚・右 1 枚"
+msgstr ""
 
 #: app/routes/($lang)._main.support.chat/components/support-desk.tsx
 msgid "この回答で解決しましたか？"
@@ -15945,6 +15997,10 @@ msgstr "本周热门 2D 作品"
 msgid "{value} 列で表示"
 msgstr "显示 {value} 列"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "絵の調整"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-camera-panel.tsx
 msgid "向きの箱（面を押すとその向きから見ます）"
 msgstr "方向盒（点击面即可从该角度查看）"
@@ -16805,6 +16861,10 @@ msgstr "紧急情况下请通过<0>联系表单</0>联系"
 msgid "AI VTuber × Aipictors バレンタインイベント"
 msgstr "AI VTuber × Aipictors 情人节活动"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "絵をドラッグすると位置を動かせます。枠にぴったりの絵は「大きさ」を上げると動かせます。"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
 #: app/routes/($lang).generation.demonstration/components/submission-view/generation-demo-submit-view.tsx
 msgid "モデルが見つかりません、再度モデルを選択しなおしてください。"
@@ -16888,6 +16948,10 @@ msgstr "此页面汇集以 R18 分级和“写实”风格发布的作品。"
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "画像や動画を選ぶ"
 msgstr "选择图片或视频"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "分け方"
+msgstr ""
 
 #. placeholder {0}: rewards.signup.toLocaleString()
 #. placeholder {1}: maxPerFriend.toLocaleString()
@@ -17527,6 +17591,7 @@ msgid "この商品はいま販売していません"
 msgstr "该商品目前未在销售"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my.calendar/hooks/use-calendar-frame-options.ts
 msgid "作品を選んでください"
 msgstr "请选择作品"
 
@@ -17665,8 +17730,8 @@ msgid "退会処理に失敗しました。"
 msgstr "退会处理失败。"
 
 #: app/routes/($lang).my.perks/route.tsx
-msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。"
-msgstr "你可以制作包含自己作品的 12 个月日历，并保存为适合打印的图片。"
+#~ msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。"
+#~ msgstr "你可以制作包含自己作品的 12 个月日历，并保存为适合打印的图片。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "投稿画面の「宣伝作品」の欄で、ホームでの見え方をプレビューできます。"
@@ -18921,6 +18986,10 @@ msgstr "对于未附带构图的作品（生成信息非公开的作品或在其
 msgid "ここでやめてロビーへ"
 msgstr "到此为止，前往大厅"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "上下の位置"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 #~ msgid "つなげて1本にする（無料）"
 #~ msgstr "连接成1个视频（免费）"
@@ -20039,6 +20108,10 @@ msgstr "创建方案后，它将展示在个人主页和方案列表中，并可
 msgid "ブロック・ミュート、センシティブな画像のぼかし、匿名のいいねなど、気持ちよく使うための設定がそろっています。"
 msgstr "屏蔽和静音、模糊敏感图片、匿名点赞——让使用体验更舒适的设置。"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "すきまの色"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgctxt "Works list"
 msgid "作品一覧"
@@ -20664,6 +20737,10 @@ msgstr "是的。繁忙时，生成顺序为 Standard 和 Premium → Lite → �
 #: app/routes/($lang).events.$event._index/components/event-works-list-sortable-setting.tsx
 msgid "日付順"
 msgstr "按日期排序"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "絵の間のすきま"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-doll-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
@@ -21299,6 +21376,11 @@ msgstr "免费注册"
 #: app/routes/($lang)._main.new.image/components/post-next-steps.tsx
 msgid "ルーキーランキングを見る"
 msgstr "查看新人排行榜"
+
+#. placeholder {0}: activeIndex + 1
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "{0} 枚目の作品を選ぶ"
+msgstr ""
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/anniversary-4th-labels.ts
 msgctxt "4th anniversary stats"
@@ -24852,7 +24934,7 @@ msgstr "已结束的活动与企划"
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 #: app/routes/($lang).my._index/components/select-created-works-dialog-with-ids.tsx
-#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my.calendar/hooks/use-calendar-frame-options.ts
 msgid "読み込み中…"
 msgstr "加载中…"
 
@@ -27058,6 +27140,10 @@ msgstr "我们按角色、标签、模型统计了热门作品的提示词"
 msgid "人物は {maxStudioPeople} 人まで置けます"
 msgstr "最多可放置 {maxStudioPeople} 人。"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "1 枚"
+msgstr ""
+
 #: app/components/user/follow-relation-view.tsx
 msgid "相互フォローで絞り込む"
 msgstr "筛选互相关注的用户"
@@ -27850,6 +27936,12 @@ msgctxt "Make private"
 msgid "非公開にする"
 msgstr "设为私密"
 
+#. placeholder {0}: selectedWorks.length
+#. placeholder {1}: props.maxCount
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "{0} / {1} 枚（選んだ順に入ります）"
+msgstr ""
+
 #: app/lib/user-models/upload-queue.ts
 msgid "取り込みを開始できませんでした"
 msgstr "无法开始导入"
@@ -28383,6 +28475,10 @@ msgstr "本页面是发布和公开 R18 / R18G 作品时适用的附加规则。
 msgid "このお題を通報する"
 msgstr "举报此主题"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "ぼかした絵"
+msgstr ""
+
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "まだ人物がいません。「履歴から」か「アップロード」で、画像を登録してください"
 msgstr "暂无角色。请通过“从历史记录”或“上传”功能注册图片"
@@ -28589,8 +28685,8 @@ msgid "ツールで作る"
 msgstr "使用工具制作"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "絵の入れ方"
-msgstr "图片放入方式"
+#~ msgid "絵の入れ方"
+#~ msgstr "图片放入方式"
 
 #: app/config.ts
 msgctxt "meta"
@@ -28814,6 +28910,10 @@ msgstr "。"
 msgid "デッサン人形（デフォルメ）"
 msgstr "素描人偶（Q 版）"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{month}月を保存"
+msgstr ""
+
 #: app/routes/($lang)._main.invite/components/invite-note-list.tsx
 msgid "自分自身の紹介、同じ端末や同じ回線からの複数アカウントの登録など、不正と判断した紹介は対象外になり、特典を取り消すことがあります。"
 msgstr "邀请自己以及来自同一设备或网络的多个账号不符合条件，相关奖励可能会被撤销。"
@@ -28829,6 +28929,10 @@ msgstr "AI 评分日榜"
 #: app/routes/($lang).generation._index/components/scene-3d/scene-3d-button.tsx
 msgid "3Dで構図"
 msgstr "3D 构图"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "6 枚"
+msgstr ""
 
 #: app/routes/($lang)._main.gacha._index/components/special-gacha-page.tsx
 msgid "10 連"
@@ -29774,6 +29878,11 @@ msgstr "眼睛"
 msgid "Aipictors の作品 {0} 点が入っています。購入すると、このマーケットの専用ページで全部の画像を見られます。"
 msgstr "包含 {0} 个 Aipictors 作品。购买后，您可以在本市场的专属页面中查看所有图片。"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgctxt "Calendar margin"
+msgid "色"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-mode-switch.tsx
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "マイプロジェクト"
@@ -30122,6 +30231,10 @@ msgstr "请遵守准则和条款。年龄分级错误或侵犯他人权利的作
 msgid "R18 お題"
 msgstr "R18 主题"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "まとめて選ぶ"
+msgstr ""
+
 #: app/routes/($lang).generation._index/components/generation-protected-badge.tsx
 msgid "メモあり"
 msgstr "含备注"
@@ -30463,6 +30576,10 @@ msgstr "应援与收益"
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "画像を差し替えました"
 msgstr "已替换图片"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "12か月分のPDFを作る"
+msgstr ""
 
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "画像を選ぶか、文章を書く"
@@ -33438,6 +33555,12 @@ msgstr "弹窗"
 msgid "同じ系統のスタイル"
 msgstr "同系列风格"
 
+#. placeholder {0}: activeIndex + 1
+#. placeholder {0}: index + 1
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "{0} 枚目の絵"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "どんな作品を、どれくらい投稿していましたか"
 msgstr "发布过什么样的作品，频率如何？"
@@ -34764,6 +34887,10 @@ msgstr "金币将在交易完成前被暂时冻结。如果约稿被拒绝、3�
 msgid "取得した個人情報の利用目的と、第三者に開示する場合についての方針です。"
 msgstr "个人信息的使用方式，以及可能向第三方披露的情形。"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "上 1 枚・下 3 枚"
+msgstr ""
+
 #: app/components/pictor-run/pictor-run-lobby.ts
 msgid "走ろう！"
 msgstr "一起跑吧"
@@ -35377,8 +35504,8 @@ msgid "確認メールを送りました"
 msgstr "请查收邮件"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "{month}月を PNG で保存"
-msgstr "将{month}月保存为 PNG"
+#~ msgid "{month}月を PNG で保存"
+#~ msgstr "将{month}月保存为 PNG"
 
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-browser.tsx
@@ -35675,7 +35802,7 @@ msgstr "用户不存在"
 msgid "吹き出しを表示"
 msgstr "显示对话框"
 
-#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "絵の全体を入れる"
 msgstr "放入完整图片"
 
@@ -36358,6 +36485,10 @@ msgstr "女性 AI"
 #: app/routes/($lang).events._index/route.tsx
 msgid "開催予定のイベント・企画"
 msgstr "即将举办的活动、企划"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "余白の色"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "円柱"
@@ -37093,6 +37224,10 @@ msgstr "未找到活动"
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "有効期限切れ"
 msgstr "已过期"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。編集の内容もこの端末に残ります。"
+msgstr ""
 
 #: app/utils/leave-survey.ts
 msgid "自分の PC（WebUI・ComfyUI など）"
@@ -37988,6 +38123,10 @@ msgctxt "prompt-keyword"
 msgid "銃"
 msgstr "枪"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "PNG で保存"
+msgstr ""
+
 #. placeholder {0}: props.worksCount.toLocaleString()
 #: app/routes/($lang)._main.models.$model/components/ai-model-header.tsx
 #: app/routes/($lang).my._index/components/works-list.tsx
@@ -38050,7 +38189,7 @@ msgid "空いています"
 msgstr "空闲"
 
 #. placeholder {0}: props.month
-#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "{0}月に入れる作品を選ぶ"
 msgstr "为{0}月选择作品"
 
@@ -38787,6 +38926,10 @@ msgstr "新用户可免费 {TRIAL_DAYS} 天"
 msgid "{periodLabel}ランキングを 200 位まで見る"
 msgstr "查看完整{periodLabel}排行榜"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PDF か PNG で保存できます。"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "猫（座る）"
 msgstr "猫（坐下）"
@@ -39292,6 +39435,11 @@ msgstr " 限定"
 #: app/routes/($lang)._main.promotion._index/components/promotion-guide-page.tsx
 msgid "あなたの作品を、ホームの一番目立つ場所に"
 msgstr "让你的作品展现在主页最醒目的位置"
+
+#. placeholder {0}: props.month
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "{0}月の絵を編集"
+msgstr ""
 
 #: app/utils/request-notification-text.ts
 msgid "新しいリクエスト{title}が届きました"
@@ -39872,6 +40020,10 @@ msgstr "主Logo"
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "プランを見る（ライト以上）"
 msgstr "查看套餐（Lite 及以上）"
+
+#: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
+msgid "「PDF を表示」で中身を確かめられます。"
+msgstr ""
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "絵柄・テーマから探す"
@@ -40592,6 +40744,10 @@ msgstr "2. 在评论中使用"
 msgid "年齢制限を選択してください"
 msgstr "请选择年龄分级"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "左右に 2 枚"
+msgstr ""
+
 #: app/routes/($lang).events.aipictors-4th-anniversary/components/anniversary-motion.tsx
 msgid "{year}年{monthText}月"
 msgstr "{year}年{monthText}月"
@@ -40629,6 +40785,11 @@ msgstr "汇聚了AI插画、AI照片、AI视频与AI小说。请选择类型，�
 #: app/components/model-library/model-library.tsx
 msgid "今のモデルに合わない LoRA を {hiddenUnusableCount} 件隠しています"
 msgstr "已隐藏 {hiddenUnusableCount} 个与当前模型不匹配的 LoRA"
+
+#. placeholder {0}: progress.count
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "作成中 {0}/12"
+msgstr ""
 
 #. placeholder {0}: confirmedPremiumCoins.toLocaleString()
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-premium-result-dialog.tsx
@@ -40671,8 +40832,8 @@ msgid "プランは 20 個までです"
 msgstr "最多可创建 20 个方案"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "12か月分をZIPで保存"
-msgstr "将 12 个月保存为 ZIP"
+#~ msgid "12か月分をZIPで保存"
+#~ msgstr "将 12 个月保存为 ZIP"
 
 #. placeholder {0}: formatNumber(supportSummary?.cumulativeReceivedCoins ?? 0)
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
@@ -41027,6 +41188,10 @@ msgstr "正文请输入不超过50000个字符"
 #: app/routes/($lang).generation._index/components/generation-form-footer.tsx
 msgid "生成機能について"
 msgstr "关于图片生成"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "{month}月を編集"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "ライト・スタンダード・プレミアムがあるよ"
@@ -42672,6 +42837,10 @@ msgstr "编辑修改"
 msgid "停止しています…"
 msgstr "正在暂停…"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "分け方と余白を全部の月に使う"
+msgstr ""
+
 #: app/components/market/market-sell-guide.tsx
 msgid "高画質の元データ・差分"
 msgstr "高清原始数据与不同版本（差分）"
@@ -42723,8 +42892,8 @@ msgid "選んだ画像の保護を外します（保存期間が来ると消え�
 msgstr "取消选中图片的保护（保存期过后将自动删除）"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。"
-msgstr "保存的图片尺寸为 2480×3508px（A4 竖向，300dpi）。节假日根据法律规定计算，不支持临时的特殊节假日调整。日历会在本设备内制作，不会公开。"
+#~ msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。"
+#~ msgstr "保存的图片尺寸为 2480×3508px（A4 竖向，300dpi）。节假日根据法律规定计算，不支持临时的特殊节假日调整。日历会在本设备内制作，不会公开。"
 
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "描画に入れた写真は共有されません"
@@ -44654,6 +44823,10 @@ msgctxt "Withdrawn"
 msgid "取り消し"
 msgstr "撤回"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "すきまの広さ"
+msgstr ""
+
 #: app/components/style-creators/style-names.ts
 msgid "メカ・ロボ・SF"
 msgstr "机甲、机器人、科幻"
@@ -44744,6 +44917,10 @@ msgstr "查看此方案"
 msgctxt "server-error"
 msgid "スタンプの削除に失敗しました。"
 msgstr "删除贴纸失败。"
+
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "編集した内容を消して、最初の状態に戻しますか？"
+msgstr ""
 
 #. placeholder {0}: product.title
 #: app/routes/products.$id/route.tsx
@@ -44979,8 +45156,8 @@ msgid "画像生成のメニュー"
 msgstr "图片生成菜单"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
-msgid "{month}月の作品"
-msgstr "{month}月的作品"
+#~ msgid "{month}月の作品"
+#~ msgstr "{month}月的作品"
 
 #: app/components/model-library/model-library.tsx
 msgid "ユーザーが公開している LoRA・チェックポイントです"
@@ -47728,6 +47905,10 @@ msgstr "Lite 方案"
 msgid "Module"
 msgstr "模块"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "左 1 枚・右 2 枚"
+msgstr ""
+
 #. placeholder {0}: scene.usesCount
 #: app/routes/($lang)._main.generation.studio.scenes.$nanoid/components/studio-scene-detail-page.tsx
 msgid "{0} 人が使いました"
@@ -49874,6 +50055,10 @@ msgstr "全部插入正文（{0} 张）"
 msgid "商品ページを見る"
 msgstr "查看商品页面"
 
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "上 1 枚・下 2 枚"
+msgstr ""
+
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "モデルの一覧"
 msgstr "模型列表"
@@ -50448,6 +50633,7 @@ msgstr "Pictor-chan 是 Aipictors 的官方吉祥物。可以在大厅和大家�
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation._index/components/photo-composite/photo-placement-editor.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "大きさ"
 msgstr "大小"
 
@@ -52197,6 +52383,10 @@ msgstr "下一张图片（D / →）"
 msgid "退会の代わりに、一時停止もできます"
 msgstr "你也可以选择暂停账号，而不是注销"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "PDF を作る"
+msgstr ""
+
 #: app/components/market/market-age-gate.tsx
 msgid "AIで作ったイラスト・マンガなどを、プレミアムコインで売り買いできるマーケットです。"
 msgstr "这是一个可以使用高级金币购买或出售 AI 生成的插画、漫画等作品的市场。"
@@ -52851,7 +53041,7 @@ msgstr "橡皮擦"
 msgid "今回は即時請求は発生しません。"
 msgstr "本次不会立即扣款。"
 
-#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
 msgid "枠いっぱいに切り抜く"
 msgstr "裁剪以填满边框"
 
@@ -53037,6 +53227,10 @@ msgstr "彩虹色的九尾与狐耳，以及环绕的狐火"
 #: app/routes/($lang).my/components/my-contents.tsx
 msgid "マイページの項目"
 msgstr "我的主页项目"
+
+#: app/routes/($lang).my.perks/route.tsx
+msgid "自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。"
+msgstr ""
 
 #: app/components/button/follow-button.tsx
 msgid "フォローを解除しますか？"
@@ -54197,6 +54391,10 @@ msgstr "正在用日语输入"
 msgid "広い"
 msgstr "宽松"
 
+#: app/routes/($lang).my.calendar/components/calendar-maker.tsx
+msgid "PNGをZIPで保存"
+msgstr ""
+
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 msgid "URLに使う識別子です。入力欄の外をクリックするか、Tabキーで次の項目へ移動すると、末尾に重複防止用のランダムIDが自動で付きます。"
 msgstr "用于 URL 的标识符。点击输入框外部或按 Tab 键移动到下一项时，末尾会自动添加随机 ID 以防止重复。"
@@ -54284,6 +54482,10 @@ msgstr "例：工作太忙，暂时无法创作"
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "AipictorsのDiscordサーバーにある専用チャンネルで、AIで動いているぴくたーちゃんと直接会話できます。"
 msgstr "在 Aipictors Discord 服务器的专属频道中，可以直接与 AI 驱动的 Pictor-chan 对话。"
+
+#: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
+msgid "PDF を表示"
+msgstr ""
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgctxt "Host this theme"
@@ -54593,6 +54795,10 @@ msgstr "Standard 或 Premium 用户可在发布时使用“推广作品”栏。
 msgid "2.5D"
 msgstr "2.5D"
 
+#: app/routes/($lang).my.calendar/components/calendar-pdf-dialog.tsx
+msgid "PDF を保存"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "空いている日を探しています"
 msgstr "正在寻找可用日期"
@@ -54764,6 +54970,10 @@ msgstr "广告列表"
 #: app/routes/($lang).generation_.studio/components/studio-camera-controls.tsx
 msgid "上から見る"
 msgstr "俯视"
+
+#: app/routes/($lang).my.calendar/components/calendar-page-editor-dialog.tsx
+msgid "上下に 2 枚"
+msgstr ""
 
 #: app/components/market/market-product-editor.tsx
 msgid "販売する中身"
@@ -55333,6 +55543,11 @@ msgstr "金币的余额、记录、有效期及使用方法"
 #: app/routes/($lang)._main.themes.proposals._index/route.tsx
 msgid "条件に合う提案はありません"
 msgstr "没有符合条件的提案"
+
+#. placeholder {0}: props.maxCount
+#: app/routes/($lang).my.calendar/components/calendar-work-picker-dialog.tsx
+msgid "選べるのは {0} 枚までです"
+msgstr ""
 
 #: app/components/account-pause/account-pause-watcher.tsx
 msgid "再開すると、プロフィール・作品・コメントがまたほかの人に見えるようになります（停止する前に非公開だった作品は非公開のままです）。"

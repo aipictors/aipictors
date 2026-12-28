@@ -26,7 +26,7 @@ const PERKS: Perk[] = [
   {
     to: "/my/calendar",
     title: msg`年間カレンダー`,
-    description: msg`自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の画像で保存できます。`,
+    description: msg`自分の作品を載せた 12 か月分のカレンダーを作って、印刷用の PDF や画像で保存できます。`,
     image: "/images/perks/calendar.webp",
   },
 ]

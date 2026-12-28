@@ -5,13 +5,21 @@ import {
   CalendarDaysIcon,
   ChevronLeftIcon,
   DownloadIcon,
-  ImageIcon,
+  FileTextIcon,
   Loader2Icon,
+  PencilIcon,
+  RotateCcwIcon,
   ShuffleIcon,
 } from "lucide-react"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "~/components/ui/dropdown-menu"
 import { Label } from "~/components/ui/label"
 import {
   Select,
@@ -25,18 +33,36 @@ import { AuthContext } from "~/contexts/auth-context"
 import { Link } from "~/lib/app/locale-router"
 import { revokeObjectUrlLater } from "~/routes/($lang).generation._index/utils/download-image-file"
 import { CalendarMonthPreview } from "~/routes/($lang).my.calendar/components/calendar-month-preview"
+import { CalendarPageEditorDialog } from "~/routes/($lang).my.calendar/components/calendar-page-editor-dialog"
+import {
+  type CalendarPdf,
+  CalendarPdfDialog,
+} from "~/routes/($lang).my.calendar/components/calendar-pdf-dialog"
 import {
   type CalendarWork,
   calendarWorksQuery,
 } from "~/routes/($lang).my.calendar/components/calendar-work-fragment"
-import { CalendarWorkPickerDialog } from "~/routes/($lang).my.calendar/components/calendar-work-picker-dialog"
 import type { WeekStart } from "~/routes/($lang).my.calendar/utils/calendar-month-grid"
 import { calendarWorksWhere } from "~/routes/($lang).my.calendar/utils/calendar-works-where"
 import {
-  type CalendarImageFit,
+  type CalendarPageState,
+  changeLayout,
+  createCalendarPage,
+  getVisibleCells,
+  loadSavedCalendar,
+  saveCalendar,
+  setCellWorks,
+} from "~/routes/($lang).my.calendar/utils/calendar-page-state"
+import {
+  createImagePdf,
+  type PdfPageImage,
+} from "~/routes/($lang).my.calendar/utils/create-image-pdf"
+import {
+  CALENDAR_PAGE,
   type CalendarPageOptions,
   renderCalendarPage,
 } from "~/routes/($lang).my.calendar/utils/draw-calendar-page"
+import { toWorkPageUrl } from "~/routes/($lang).my.calendar/utils/draw-qr-code"
 import { loadCalendarImage } from "~/routes/($lang).my.calendar/utils/load-calendar-image"
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
@@ -49,16 +75,31 @@ function getDefaultYear(now = new Date()): number {
 }
 
 /**
- * 作品を 12 か月に割り当てる（12 件より少ないときは繰り返す）
+ * start 番目から並べ直す（足りなければ先頭に戻る）
  */
-function assignWorks(works: CalendarWork[]): (CalendarWork | null)[] {
-  return MONTHS.map((_, index) =>
-    works.length === 0 ? null : works[index % works.length],
-  )
-}
+const rotate = <T,>(items: T[], start: number): T[] =>
+  items.length === 0
+    ? []
+    : items.map((_, index) => items[(start + index) % items.length])
 
-const fileNameOf = (year: number, month: number) =>
-  `Calendar_${year}_${String(month).padStart(2, "0")}.png`
+/**
+ * いいねが多い作品から順に 1 月〜12 月へ入れる（12 件より少ないときは繰り返す）
+ */
+const createPages = (works: CalendarWork[]): CalendarPageState[] =>
+  MONTHS.map((_, index) =>
+    createCalendarPage(rotate(works.slice(0, 12), index)[0] ?? null),
+  )
+
+/**
+ * 載せた作品のタイトル（同じ作品は 1 回だけ）
+ */
+const captionOf = (page: CalendarPageState): string | null =>
+  [
+    ...new Set(getVisibleCells(page).flatMap((cell) => cell.work?.title ?? [])),
+  ].join(" / ") || null
+
+const fileNameOf = (year: number, month: number, extension: "png" | "pdf") =>
+  `Calendar_${year}_${String(month).padStart(2, "0")}.${extension}`
 
 function saveBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
@@ -71,37 +112,53 @@ function saveBlob(blob: Blob, fileName: string) {
   revokeObjectUrlLater(url)
 }
 
+async function loadWorkImage(work: CalendarWork): Promise<ImageBitmap> {
+  try {
+    return await loadCalendarImage(work.imageURL)
+  } catch {
+    // 元の絵が読めないときはサムネイル（大）で描く
+    return await loadCalendarImage(work.largeThumbnailImageURL)
+  }
+}
+
+type PageSettings = Pick<
+  CalendarPageOptions,
+  "year" | "month" | "weekStart" | "caption"
+> & { showQrCode: boolean; placeholder: string }
+
 /**
- * 原寸（2480×3508）の版下を元の絵で描いて PNG にする
+ * 原寸（2480×3508）の版下を元の絵で描いて画像にする
  */
-async function renderFullSizePng(
-  options: Omit<CalendarPageOptions, "image" | "imageWidth" | "imageHeight">,
-  work: CalendarWork | null,
+async function renderFullSizePage(
+  page: CalendarPageState,
+  settings: PageSettings,
+  type: "image/png" | "image/jpeg",
 ): Promise<Blob> {
-  let image: ImageBitmap | null = null
+  const images: ImageBitmap[] = []
   const canvas = document.createElement("canvas")
   try {
-    if (work !== null) {
-      try {
-        image = await loadCalendarImage(work.imageURL)
-      } catch {
-        // 元の絵が読めないときはサムネイル（大）で描く
-        image = await loadCalendarImage(work.largeThumbnailImageURL)
-      }
+    const cells: CalendarPageOptions["cells"] = []
+    for (const cell of getVisibleCells(page)) {
+      const image = cell.work === null ? null : await loadWorkImage(cell.work)
+      if (image !== null) images.push(image)
+      cells.push({
+        image,
+        adjust: cell,
+        placeholder: settings.placeholder,
+        qrText:
+          settings.showQrCode && cell.work !== null
+            ? toWorkPageUrl(cell.work.id)
+            : null,
+      })
     }
-    renderCalendarPage(canvas, {
-      ...options,
-      image,
-      imageWidth: image?.width ?? 0,
-      imageHeight: image?.height ?? 0,
-    })
+    renderCalendarPage(canvas, { ...page, ...settings, cells })
     const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, "image/png"),
+      canvas.toBlob(resolve, type, 0.93),
     )
-    if (blob === null) throw new Error("PNG を作れませんでした")
+    if (blob === null) throw new Error("画像を作れませんでした")
     return blob
   } finally {
-    image?.close()
+    for (const image of images) image.close()
     // 原寸の canvas は約 35MB あるのですぐ解放する
     canvas.width = 0
     canvas.height = 0
@@ -118,15 +175,18 @@ export function CalendarMaker() {
   const currentYear = new Date().getFullYear()
   const [year, setYear] = useState(getDefaultYear)
   const [weekStart, setWeekStart] = useState<WeekStart>("SUNDAY")
-  const [fit, setFit] = useState<CalendarImageFit>("AUTO")
   const [showCaption, setShowCaption] = useState(false)
-  const [assignments, setAssignments] = useState<(CalendarWork | null)[]>(() =>
-    MONTHS.map(() => null),
-  )
+  const [showQrCode, setShowQrCode] = useState(false)
+  const [pages, setPages] = useState<CalendarPageState[]>(() => createPages([]))
   const [isInitialized, setIsInitialized] = useState(false)
-  const [pickerMonth, setPickerMonth] = useState<number | null>(null)
+  const [editingMonth, setEditingMonth] = useState<number | null>(null)
   const [exportingMonth, setExportingMonth] = useState<number | null>(null)
-  const [zipProgress, setZipProgress] = useState<number | null>(null)
+  /** まとめて作っているときの、できた月の数 */
+  const [progress, setProgress] = useState<{
+    type: "ZIP" | "PDF"
+    count: number
+  } | null>(null)
+  const [pdf, setPdf] = useState<CalendarPdf | null>(null)
 
   const { data, loading } = useQuery(calendarWorksQuery, {
     skip:
@@ -144,12 +204,56 @@ export function CalendarMaker() {
 
   const topWorks = data?.works ?? []
 
-  // 最初は、いいねが多い作品から順に 1 月〜12 月へ入れておく
+  const userId = authContext.userId ?? null
+
+  // 前に編集した内容があればその続きから。なければ、いいねが多い作品から順に入れておく
   useEffect(() => {
-    if (isInitialized || data === undefined) return
-    setAssignments(assignWorks(data.works.slice(0, 12)))
+    if (isInitialized || data === undefined || userId === null) return
+    const saved = loadSavedCalendar(userId)
+    if (saved !== null) {
+      // 年の選択肢（下の years）にない古い年は使わない
+      if (saved.year >= new Date().getFullYear() - 1) setYear(saved.year)
+      setWeekStart(saved.weekStart)
+      setShowCaption(saved.showCaption)
+      setShowQrCode(saved.showQrCode)
+      setPages(saved.pages)
+    } else {
+      setPages(createPages(data.works))
+    }
     setIsInitialized(true)
-  }, [data, isInitialized])
+  }, [data, isInitialized, userId])
+
+  // 絵をドラッグしている間は何度も変わるので、止まってから保存する
+  useEffect(() => {
+    if (!isInitialized || userId === null) return
+    const timer = setTimeout(() => {
+      saveCalendar(userId, { year, weekStart, showCaption, showQrCode, pages })
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [isInitialized, userId, year, weekStart, showCaption, showQrCode, pages])
+
+  const updatePage = (month: number, page: CalendarPageState) =>
+    setPages((previous) =>
+      previous.map((current, index) => (index === month - 1 ? page : current)),
+    )
+
+  /** 空いたコマに入れる作品の順番（月ごとにずらして、同じ作品ばかりにならないようにする） */
+  const candidatesOf = (month: number, cellCount: number) =>
+    rotate(topWorks, (month - 1) * cellCount)
+
+  const applyToAll = (source: CalendarPageState) => {
+    const { layout, margin, marginColor, gap, gapColor } = source
+    const cellCount = getVisibleCells(source).length
+    setPages((previous) =>
+      previous.map((page, index) => ({
+        ...changeLayout(page, layout, candidatesOf(index + 1, cellCount)),
+        margin,
+        marginColor,
+        gap,
+        gapColor,
+      })),
+    )
+  }
 
   const shuffle = () => {
     const pool = [...topWorks]
@@ -157,50 +261,84 @@ export function CalendarMaker() {
       const swap = Math.floor(Math.random() * (index + 1))
       ;[pool[index], pool[swap]] = [pool[swap], pool[index]]
     }
-    setAssignments(assignWorks(pool.slice(0, 12)))
+    let start = 0
+    setPages(
+      pages.map((page) => {
+        const works = rotate(pool, start)
+        start += getVisibleCells(page).length
+        return setCellWorks(page, works)
+      }),
+    )
   }
 
-  const pageOptions = (month: number) => ({
-    year,
-    month,
-    weekStart,
-    fit,
-    caption: showCaption ? (assignments[month - 1]?.title ?? null) : null,
-    placeholder: t`作品を選んでください`,
-  })
+  const reset = () => {
+    if (!window.confirm(t`編集した内容を消して、最初の状態に戻しますか？`)) {
+      return
+    }
+    setPages(createPages(topWorks))
+  }
 
-  const isBusy = exportingMonth !== null || zipProgress !== null
+  const renderMonth = (month: number, type: "image/png" | "image/jpeg") => {
+    const page = pages[month - 1]
+    return renderFullSizePage(
+      page,
+      {
+        year,
+        month,
+        weekStart,
+        caption: showCaption ? captionOf(page) : null,
+        showQrCode,
+        placeholder: t`作品を選んでください`,
+      },
+      type,
+    )
+  }
 
-  const downloadMonth = async (month: number) => {
+  const renderPdfPage = async (month: number): Promise<PdfPageImage> => {
+    const blob = await renderMonth(month, "image/jpeg")
+    return {
+      jpeg: new Uint8Array(await blob.arrayBuffer()),
+      width: CALENDAR_PAGE.width,
+      height: CALENDAR_PAGE.height,
+    }
+  }
+
+  const showPdf = (images: PdfPageImage[], fileName: string) =>
+    setPdf({ url: URL.createObjectURL(createImagePdf(images)), fileName })
+
+  const isBusy = !isInitialized || exportingMonth !== null || progress !== null
+
+  const showExportError = () =>
+    toast(t`画像を作れませんでした。時間をおいてもう一度お試しください`)
+
+  const exportMonth = async (month: number, type: "png" | "pdf") => {
     setExportingMonth(month)
     try {
-      const blob = await renderFullSizePng(
-        pageOptions(month),
-        assignments[month - 1],
-      )
-      saveBlob(blob, fileNameOf(year, month))
+      const fileName = fileNameOf(year, month, type)
+      if (type === "png") {
+        saveBlob(await renderMonth(month, "image/png"), fileName)
+      } else {
+        showPdf([await renderPdfPage(month)], fileName)
+      }
     } catch {
-      toast(t`画像を作れませんでした。時間をおいてもう一度お試しください`)
+      showExportError()
     } finally {
       setExportingMonth(null)
     }
   }
 
   const downloadZip = async () => {
-    setZipProgress(0)
+    setProgress({ type: "ZIP", count: 0 })
     try {
       const files: Record<string, [Uint8Array, { level: 0 }]> = {}
       for (const month of MONTHS) {
-        const blob = await renderFullSizePng(
-          pageOptions(month),
-          assignments[month - 1],
-        )
+        const blob = await renderMonth(month, "image/png")
         // PNG はもう圧縮されているので ZIP では圧縮しない
-        files[fileNameOf(year, month)] = [
+        files[fileNameOf(year, month, "png")] = [
           new Uint8Array(await blob.arrayBuffer()),
           { level: 0 },
         ]
-        setZipProgress(month)
+        setProgress({ type: "ZIP", count: month })
       }
       // Blob に渡せる ArrayBuffer の型にする（fflate は ArrayBufferLike で返す）
       const zipped = new Uint8Array(zipSync(files))
@@ -209,9 +347,25 @@ export function CalendarMaker() {
         `Calendar_${year}.zip`,
       )
     } catch {
-      toast(t`画像を作れませんでした。時間をおいてもう一度お試しください`)
+      showExportError()
     } finally {
-      setZipProgress(null)
+      setProgress(null)
+    }
+  }
+
+  const createYearPdf = async () => {
+    setProgress({ type: "PDF", count: 0 })
+    try {
+      const images: PdfPageImage[] = []
+      for (const month of MONTHS) {
+        images.push(await renderPdfPage(month))
+        setProgress({ type: "PDF", count: month })
+      }
+      showPdf(images, `Calendar_${year}.pdf`)
+    } catch {
+      showExportError()
+    } finally {
+      setProgress(null)
     }
   }
 
@@ -232,7 +386,7 @@ export function CalendarMaker() {
           {t`カレンダーを作る`}
         </h1>
         <p className="text-muted-foreground text-sm">
-          {t`自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PNG で保存できます。`}
+          {t`自分の作品を載せた年間カレンダー（A4 縦・300dpi、12 か月分）を作れます。祝日入りで、そのまま印刷できる PDF か PNG で保存できます。`}
         </p>
       </div>
 
@@ -272,30 +426,6 @@ export function CalendarMaker() {
             </SelectContent>
           </Select>
         </div>
-        <div className="space-y-1">
-          <Label>{t`絵の入れ方`}</Label>
-          <Select
-            value={fit}
-            onValueChange={(value) => {
-              if (
-                value === "AUTO" ||
-                value === "COVER" ||
-                value === "CONTAIN"
-              ) {
-                setFit(value)
-              }
-            }}
-          >
-            <SelectTrigger className="w-44">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="AUTO">{t`おまかせ`}</SelectItem>
-              <SelectItem value="COVER">{t`枠いっぱいに切り抜く`}</SelectItem>
-              <SelectItem value="CONTAIN">{t`絵の全体を入れる`}</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
         <div className="flex h-10 items-center gap-2">
           <Switch
             id="calendar-caption"
@@ -303,6 +433,14 @@ export function CalendarMaker() {
             onCheckedChange={setShowCaption}
           />
           <Label htmlFor="calendar-caption">{t`作品のタイトルを入れる`}</Label>
+        </div>
+        <div className="flex h-10 items-center gap-2">
+          <Switch
+            id="calendar-qr-code"
+            checked={showQrCode}
+            onCheckedChange={setShowQrCode}
+          />
+          <Label htmlFor="calendar-qr-code">{t`作品のQRコードを入れる`}</Label>
         </div>
         <div className="ml-auto flex flex-wrap gap-2">
           <Button
@@ -313,20 +451,34 @@ export function CalendarMaker() {
             <ShuffleIcon className="mr-1 size-4" />
             {t`作品を入れ替える`}
           </Button>
-          <Button onClick={downloadZip} disabled={isBusy || loading}>
-            {zipProgress !== null ? (
+          <Button variant="ghost" onClick={reset} disabled={isBusy}>
+            <RotateCcwIcon className="mr-1 size-4" />
+            {t`最初に戻す`}
+          </Button>
+          <Button variant="secondary" onClick={downloadZip} disabled={isBusy}>
+            {progress?.type === "ZIP" ? (
               <Loader2Icon className="mr-1 size-4 animate-spin" />
             ) : (
               <DownloadIcon className="mr-1 size-4" />
             )}
-            {zipProgress !== null
-              ? t`作成中 ${zipProgress}/12`
-              : t`12か月分をZIPで保存`}
+            {progress?.type === "ZIP"
+              ? t`作成中 ${progress.count}/12`
+              : t`PNGをZIPで保存`}
+          </Button>
+          <Button onClick={createYearPdf} disabled={isBusy}>
+            {progress?.type === "PDF" ? (
+              <Loader2Icon className="mr-1 size-4 animate-spin" />
+            ) : (
+              <FileTextIcon className="mr-1 size-4" />
+            )}
+            {progress?.type === "PDF"
+              ? t`作成中 ${progress.count}/12`
+              : t`12か月分のPDFを作る`}
           </Button>
         </div>
       </div>
 
-      {isInitialized && topWorks.length === 0 && (
+      {isInitialized && !loading && topWorks.length === 0 && (
         <p className="rounded-lg border border-dashed p-6 text-center text-muted-foreground text-sm">
           {t`カレンダーに入れられる作品がまだありません。画像の作品（全年齢・R15）を投稿すると使えます。`}
         </p>
@@ -339,60 +491,74 @@ export function CalendarMaker() {
               year={year}
               month={month}
               weekStart={weekStart}
-              fit={fit}
-              showCaption={showCaption}
-              work={assignments[month - 1]}
-              placeholder={t`作品を選んでください`}
-              loadingText={t`読み込み中…`}
+              page={pages[month - 1]}
+              caption={showCaption ? captionOf(pages[month - 1]) : null}
+              showQrCode={showQrCode}
             />
             <div className="flex gap-1">
               <Button
                 variant="secondary"
                 size="sm"
                 className="flex-1"
-                onClick={() => setPickerMonth(month)}
+                onClick={() => setEditingMonth(month)}
                 disabled={isBusy}
               >
-                <ImageIcon className="mr-1 size-4" />
-                {t`${month}月の作品`}
+                <PencilIcon className="mr-1 size-4" />
+                {t`${month}月を編集`}
               </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => downloadMonth(month)}
-                disabled={isBusy}
-                aria-label={t`${month}月を PNG で保存`}
-              >
-                {exportingMonth === month ? (
-                  <Loader2Icon className="size-4 animate-spin" />
-                ) : (
-                  <DownloadIcon className="size-4" />
-                )}
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={isBusy}
+                    aria-label={t`${month}月を保存`}
+                  >
+                    {exportingMonth === month ? (
+                      <Loader2Icon className="size-4 animate-spin" />
+                    ) : (
+                      <DownloadIcon className="size-4" />
+                    )}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem onSelect={() => exportMonth(month, "png")}>
+                    {t`PNG で保存`}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => exportMonth(month, "pdf")}>
+                    {t`PDF を作る`}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         ))}
       </div>
 
       <p className="text-muted-foreground text-xs">
-        {t`保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。`}
+        {t`保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。編集の内容もこの端末に残ります。`}
       </p>
 
-      {pickerMonth !== null && (
-        <CalendarWorkPickerDialog
-          isOpen={pickerMonth !== null}
-          onOpenChange={(isOpen) => {
-            if (!isOpen) setPickerMonth(null)
-          }}
-          month={pickerMonth}
-          selectedWorkId={assignments[pickerMonth - 1]?.id ?? null}
-          onSelect={(work) => {
-            const month = pickerMonth
-            setAssignments((previous) =>
-              previous.map((current, index) =>
-                index === month - 1 ? work : current,
-              ),
-            )
+      {editingMonth !== null && (
+        <CalendarPageEditorDialog
+          key={editingMonth}
+          month={editingMonth}
+          page={pages[editingMonth - 1]}
+          showQrCode={showQrCode}
+          candidates={candidatesOf(editingMonth, 1)}
+          onChange={(page) => updatePage(editingMonth, page)}
+          onApplyToAll={() => applyToAll(pages[editingMonth - 1])}
+          onClose={() => setEditingMonth(null)}
+        />
+      )}
+
+      {pdf !== null && (
+        <CalendarPdfDialog
+          pdf={pdf}
+          onClose={() => {
+            // 新しいタブで開いた・保存している途中かもしれないので、少し待ってから捨てる
+            revokeObjectUrlLater(pdf.url)
+            setPdf(null)
           }}
         />
       )}

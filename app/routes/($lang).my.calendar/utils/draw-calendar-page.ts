@@ -3,6 +3,18 @@ import {
   type WeekStart,
   weekdayOfColumn,
 } from "~/routes/($lang).my.calendar/utils/calendar-month-grid"
+import {
+  type CalendarImageAdjust,
+  getImagePlacement,
+  resolveImageAdjust,
+} from "~/routes/($lang).my.calendar/utils/calendar-image-placement"
+import {
+  type CalendarLayoutId,
+  getLayoutRects,
+  type Rect,
+} from "~/routes/($lang).my.calendar/utils/calendar-layouts"
+import type { CalendarMargin } from "~/routes/($lang).my.calendar/utils/calendar-page-state"
+import { drawQrCode } from "~/routes/($lang).my.calendar/utils/draw-qr-code"
 import { getJapaneseHolidaysOfMonth } from "~/routes/($lang).my.calendar/utils/japanese-holidays"
 
 /**
@@ -14,24 +26,33 @@ export const CALENDAR_PAGE = {
   frame: { x: 100, y: 100, width: 2280, height: 1710 },
 } as const
 
-/**
- * イラストの入れ方。AUTO は枠とだいたい同じ形なら切り抜き、縦長などは全体を入れて余白をぼかした絵で埋める
- */
-export type CalendarImageFit = "AUTO" | "COVER" | "CONTAIN"
+/** 絵の枠の 1 コマに描くもの */
+export type CalendarFrameCell = {
+  /** null はまだ選んでいない・読み込み中 */
+  image: ImageBitmap | null
+  adjust: CalendarImageAdjust
+  /** 絵がないときにコマに出す文 */
+  placeholder: string
+  /** 右下に入れる QR コードの中身（入れないときは null） */
+  qrText: string | null
+}
 
-export type CalendarPageOptions = {
+export type CalendarFrameOptions = {
+  layout: CalendarLayoutId
+  cells: CalendarFrameCell[]
+  margin: CalendarMargin
+  marginColor: string
+  gap: number
+  gapColor: string
+}
+
+export type CalendarPageOptions = CalendarFrameOptions & {
   year: number
   /** 1〜12 */
   month: number
   weekStart: WeekStart
-  image: CanvasImageSource | null
-  imageWidth: number
-  imageHeight: number
-  fit: CalendarImageFit
-  /** 右下に入れる作品のタイトル（入れないときは null） */
+  /** 枠の右下に入れる作品のタイトル（入れないときは null） */
   caption: string | null
-  /** 絵がないときに枠に出す文 */
-  placeholder: string
 }
 
 const FONT_FAMILY =
@@ -67,103 +88,79 @@ const font = (size: number, weight = 400) =>
   `${weight} ${size}px ${FONT_FAMILY}`
 
 /**
- * 枠に対して絵を切り抜くか（AUTO は縦横比が 0.75〜1.4 倍なら切り抜く。16:9 も切り抜く）
+ * 絵の枠（分け方のコマすべて）を描く。編集の画面ではこの枠だけを大きく出す
  */
-export function shouldCoverImage(
-  fit: CalendarImageFit,
-  imageWidth: number,
-  imageHeight: number,
-): boolean {
-  if (fit === "COVER") return true
-  if (fit === "CONTAIN") return false
-  if (imageWidth <= 0 || imageHeight <= 0) return true
-  const frameRatio = CALENDAR_PAGE.frame.width / CALENDAR_PAGE.frame.height
-  const ratio = imageWidth / imageHeight / frameRatio
-  return ratio > 0.75 && ratio < 1.4
-}
-
-/**
- * 切り抜くときに使う元の絵の範囲。縦長の絵は顔が上にあることが多いので、上から 1/4 の位置を中心にする
- */
-export function getCoverSourceRect(
-  imageWidth: number,
-  imageHeight: number,
-  frameWidth: number,
-  frameHeight: number,
-): { sx: number; sy: number; sw: number; sh: number } {
-  const scale = Math.max(frameWidth / imageWidth, frameHeight / imageHeight)
-  const sw = frameWidth / scale
-  const sh = frameHeight / scale
-  return {
-    sx: (imageWidth - sw) / 2,
-    sy: (imageHeight - sh) * 0.25,
-    sw,
-    sh,
-  }
-}
-
-function drawImageInFrame(
+export function drawCalendarFrame(
   ctx: CanvasRenderingContext2D,
-  options: CalendarPageOptions,
+  options: CalendarFrameOptions,
 ) {
   const { frame } = CALENDAR_PAGE
-  const { image, imageWidth, imageHeight } = options
+  const rects = getLayoutRects(options.layout, frame, options.gap)
+  ctx.save()
+  ctx.fillStyle = options.gapColor
+  ctx.fillRect(frame.x, frame.y, frame.width, frame.height)
+  rects.forEach((rect, index) => {
+    const cell = options.cells[index]
+    if (cell !== undefined) drawCell(ctx, rect, cell, options)
+  })
+  ctx.restore()
+}
 
-  if (image === null || imageWidth <= 0 || imageHeight <= 0) {
+function drawCell(
+  ctx: CanvasRenderingContext2D,
+  rect: Rect,
+  cell: CalendarFrameCell,
+  options: CalendarFrameOptions,
+) {
+  const { image } = cell
+  if (image === null || image.width <= 0 || image.height <= 0) {
     ctx.fillStyle = COLORS.frameEmpty
-    ctx.fillRect(frame.x, frame.y, frame.width, frame.height)
+    ctx.fillRect(rect.x, rect.y, rect.width, rect.height)
     ctx.fillStyle = COLORS.sub
-    ctx.font = font(72)
+    ctx.font = font(Math.min(72, rect.width / 14))
     ctx.textAlign = "center"
     ctx.textBaseline = "middle"
     ctx.fillText(
-      options.placeholder,
-      frame.x + frame.width / 2,
-      frame.y + frame.height / 2,
+      cell.placeholder,
+      rect.x + rect.width / 2,
+      rect.y + rect.height / 2,
     )
     return
   }
 
   ctx.save()
   ctx.beginPath()
-  ctx.rect(frame.x, frame.y, frame.width, frame.height)
+  ctx.rect(rect.x, rect.y, rect.width, rect.height)
   ctx.clip()
   ctx.imageSmoothingEnabled = true
   ctx.imageSmoothingQuality = "high"
 
-  if (shouldCoverImage(options.fit, imageWidth, imageHeight)) {
-    const { sx, sy, sw, sh } = getCoverSourceRect(
-      imageWidth,
-      imageHeight,
-      frame.width,
-      frame.height,
-    )
-    ctx.drawImage(
-      image,
-      sx,
-      sy,
-      sw,
-      sh,
-      frame.x,
-      frame.y,
-      frame.width,
-      frame.height,
-    )
-  } else {
-    drawBlurredBackground(ctx, options)
-    const scale = Math.min(frame.width / imageWidth, frame.height / imageHeight)
-    const width = imageWidth * scale
-    const height = imageHeight * scale
+  const placement = getImagePlacement(
+    rect,
+    image.width,
+    image.height,
+    resolveImageAdjust(cell.adjust, options.cells.length),
+  )
+  const hasMargin =
+    placement.width < rect.width - 1 || placement.height < rect.height - 1
+  if (hasMargin && options.margin === "BLUR") {
+    drawBlurredBackground(ctx, rect, image)
     ctx.shadowColor = "rgba(0, 0, 0, 0.35)"
     ctx.shadowBlur = 40
-    ctx.drawImage(
-      image,
-      frame.x + (frame.width - width) / 2,
-      frame.y + (frame.height - height) / 2,
-      width,
-      height,
-    )
+  } else {
+    // 透明な部分がある絵の下地にもなる
+    ctx.fillStyle = options.marginColor
+    ctx.fillRect(rect.x, rect.y, rect.width, rect.height)
   }
+  ctx.drawImage(
+    image,
+    placement.x,
+    placement.y,
+    placement.width,
+    placement.height,
+  )
+  ctx.shadowColor = "transparent"
+  if (cell.qrText !== null) drawQrCode(ctx, cell.qrText, rect)
   ctx.restore()
 }
 
@@ -172,30 +169,35 @@ function drawImageInFrame(
  */
 function drawBlurredBackground(
   ctx: CanvasRenderingContext2D,
-  options: CalendarPageOptions,
+  rect: Rect,
+  image: ImageBitmap,
 ) {
-  const { frame } = CALENDAR_PAGE
-  const { image, imageWidth, imageHeight } = options
-  if (image === null) return
   const small = document.createElement("canvas")
-  small.width = 32
-  small.height = 24
+  const scale = 32 / Math.max(rect.width, rect.height)
+  small.width = Math.max(1, Math.round(rect.width * scale))
+  small.height = Math.max(1, Math.round(rect.height * scale))
   const smallCtx = small.getContext("2d")
   if (smallCtx !== null) {
-    const { sx, sy, sw, sh } = getCoverSourceRect(
-      imageWidth,
-      imageHeight,
-      small.width,
-      small.height,
+    const placement = getImagePlacement(
+      { x: 0, y: 0, width: small.width, height: small.height },
+      image.width,
+      image.height,
+      { fit: "COVER", zoom: 1, positionX: null, positionY: null },
     )
     smallCtx.imageSmoothingQuality = "high"
-    smallCtx.drawImage(image, sx, sy, sw, sh, 0, 0, small.width, small.height)
-    ctx.drawImage(small, frame.x, frame.y, frame.width, frame.height)
+    smallCtx.drawImage(
+      image,
+      placement.x,
+      placement.y,
+      placement.width,
+      placement.height,
+    )
+    ctx.drawImage(small, rect.x, rect.y, rect.width, rect.height)
   }
   small.width = 0
   small.height = 0
   ctx.fillStyle = "rgba(0, 0, 0, 0.18)"
-  ctx.fillRect(frame.x, frame.y, frame.width, frame.height)
+  ctx.fillRect(rect.x, rect.y, rect.width, rect.height)
 }
 
 /**
@@ -262,7 +264,7 @@ export function drawCalendarPage(
   ctx.fillStyle = "#ffffff"
   ctx.fillRect(0, 0, width, height)
 
-  drawImageInFrame(ctx, options)
+  drawCalendarFrame(ctx, options)
 
   // 作品のタイトル（枠の下の右寄せ）
   if (options.caption) {
@@ -271,8 +273,8 @@ export function drawCalendarPage(
     ctx.textAlign = "right"
     ctx.textBaseline = "top"
     const caption =
-      options.caption.length > 40
-        ? `${options.caption.slice(0, 40)}…`
+      options.caption.length > 60
+        ? `${options.caption.slice(0, 60)}…`
         : options.caption
     ctx.fillText(caption, right, frame.y + frame.height + 20)
   }
@@ -401,4 +403,21 @@ export function renderCalendarPage(
   if (ctx === null) return
   ctx.setTransform(scale, 0, 0, scale, 0, 0)
   drawCalendarPage(ctx, options)
+}
+
+/**
+ * 絵の枠だけを canvas に描く（編集の画面用）
+ */
+export function renderCalendarFrame(
+  canvas: HTMLCanvasElement,
+  options: CalendarFrameOptions,
+  scale: number,
+) {
+  const { frame } = CALENDAR_PAGE
+  canvas.width = Math.round(frame.width * scale)
+  canvas.height = Math.round(frame.height * scale)
+  const ctx = canvas.getContext("2d")
+  if (ctx === null) return
+  ctx.setTransform(scale, 0, 0, scale, -frame.x * scale, -frame.y * scale)
+  drawCalendarFrame(ctx, options)
 }
