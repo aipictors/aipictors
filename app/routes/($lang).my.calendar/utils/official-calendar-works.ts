@@ -3,7 +3,7 @@ import type { CalendarWork } from "~/routes/($lang).my.calendar/components/calen
 const ID_PREFIX = "official-"
 
 /** 絵を差し替えたら上げる（ブラウザに残った古い絵を出さないため） */
-const IMAGE_VERSION = 2
+const IMAGE_VERSION = 3
 
 /**
  * 公式のぴくたーちゃんの絵（1 月〜12 月。4:3 で枠とぴったり同じ大きさ）。
