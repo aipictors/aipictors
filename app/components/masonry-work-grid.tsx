@@ -10,6 +10,7 @@ import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { Link } from "~/lib/app/locale-router"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
 import { splitMasonryBlocks } from "~/utils/split-masonry-columns"
+import { toResizedImageUrl, toThumbnailSrcSet } from "~/utils/resized-image-url"
 
 type Props = {
   works: FragmentOf<typeof PhotoAlbumWorkFragment>[]
@@ -234,6 +235,12 @@ function WorkItem(props: WorkItemProps) {
   const aspectRatio =
     work.smallThumbnailImageHeight / work.smallThumbnailImageWidth
   const imageHeight = Math.min(Math.max(aspectRatio * 240, 180), 400)
+  // 描かれる幅。高さを固定した枠に切り抜くので、列が狭いときは高さに合わせた幅になる
+  const minWidth = `${Math.round(imageHeight / aspectRatio) || 240}px`
+  const sizes =
+    wideAspectRatio !== undefined
+      ? "(min-width: 1280px) 34vw, (min-width: 1024px) 40vw, (min-width: 768px) 50vw, (min-width: 640px) 67vw, 100vw"
+      : `(min-width: 1280px) max(17vw, ${minWidth}), (min-width: 1024px) max(20vw, ${minWidth}), (min-width: 768px) max(25vw, ${minWidth}), (min-width: 640px) max(33vw, ${minWidth}), max(50vw, ${minWidth})`
 
   return (
     <Link
@@ -251,7 +258,22 @@ function WorkItem(props: WorkItemProps) {
       >
         {/* ここが重要：block + absolute inset-0 で下余白を完全排除 */}
         <OptimizedImage
-          src={work.smallThumbnailImageURL}
+          src={
+            toResizedImageUrl(work.smallThumbnailImageURL, 480) ??
+            work.smallThumbnailImageURL
+          }
+          srcSet={toThumbnailSrcSet(
+            {
+              url: work.smallThumbnailImageURL,
+              width: work.smallThumbnailImageWidth,
+            },
+            {
+              url: work.largeThumbnailImageURL,
+              width: work.largeThumbnailImageWidth,
+            },
+            { minWidth: 240 },
+          )}
+          sizes={sizes}
           alt={t.workTitle(work.title, work.enTitle, work)}
           width={work.smallThumbnailImageWidth}
           height={work.smallThumbnailImageHeight}

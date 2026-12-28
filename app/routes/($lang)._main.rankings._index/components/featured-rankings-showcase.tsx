@@ -261,6 +261,7 @@ function FeaturedRankingBlock(props: {
                   {item.imageUrl ? (
                     <img
                       src={toResizedImageUrl(item.imageUrl, 240)}
+                      srcSet={toResizedImageDensitySrcSet(item.imageUrl, 240)}
                       alt={item.title}
                       className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                       loading="lazy"

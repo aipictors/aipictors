@@ -151,6 +151,15 @@ export function HomeWorksShelf(props: {
       <ul className={gridClassName}>
         {works.map((work, index) => {
           const title = t.workTitle(work.title, work.enTitle, work)
+          // 正方形に切り抜くので、横長の絵は枠より横に広く描かれる分だけ大きい版にする
+          const imageWidth = Math.round(
+            (props.imageWidth ?? 240) *
+              Math.max(
+                1,
+                work.smallThumbnailImageWidth /
+                  work.smallThumbnailImageHeight || 1,
+              ),
+          )
           return (
             // どの画面幅でも最後の段に穴を空けない（埋まらない分はその幅でだけ隠す）
             <li
@@ -174,13 +183,13 @@ export function HomeWorksShelf(props: {
                       src={
                         toResizedImageUrl(
                           work.smallThumbnailImageURL,
-                          props.imageWidth ?? 240,
+                          imageWidth,
                         ) ?? work.smallThumbnailImageURL
                       }
                       // 2 倍・3 倍の画面では大きい版（同じ版だと引き伸ばされてぼける）
                       srcSet={toResizedImageDensitySrcSet(
                         work.smallThumbnailImageURL,
-                        props.imageWidth ?? 240,
+                        imageWidth,
                       )}
                       alt={title}
                       loading="lazy"

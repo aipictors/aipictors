@@ -370,3 +370,40 @@ export function toMainImageSrcSetOptions(
   const maxWidth = toOriginalImageMaxWidth(hint?.width)
   return maxWidth ? { minWidth, maxWidth, large: true } : { minWidth }
 }
+
+type ThumbnailWork = {
+  smallThumbnailImageURL: string
+  smallThumbnailImageWidth?: number | null
+  smallThumbnailImageHeight?: number | null
+  largeThumbnailImageURL?: string | null
+  largeThumbnailImageWidth?: number | null
+}
+
+/**
+ * 作品のサムネイルを枠（縦横比 frameAspectRatio）いっぱいに切り抜いて出す <img> の src・srcSet・sizes。
+ * sizes には枠の幅を書く。枠より横長の絵は横にはみ出して描かれる分を足し、
+ * 小さいサムネイルで足りない大きさのときは大きいサムネイルの版を選ばせる
+ */
+export function toCoverThumbnailProps(
+  work: ThumbnailWork,
+  sizes: string,
+  frameAspectRatio = 1,
+): { src: string | undefined; srcSet?: string; sizes?: string } {
+  const srcSet = toThumbnailSrcSet(
+    { url: work.smallThumbnailImageURL, width: work.smallThumbnailImageWidth },
+    { url: work.largeThumbnailImageURL, width: work.largeThumbnailImageWidth },
+    { minWidth: 160 },
+  )
+  return {
+    src: toResizedImageUrl(work.smallThumbnailImageURL, 240),
+    srcSet,
+    sizes: srcSet
+      ? scaleCoverImageSizes(
+          sizes,
+          (work.smallThumbnailImageWidth ?? 0) /
+            (work.smallThumbnailImageHeight || 1),
+          frameAspectRatio,
+        )
+      : undefined,
+  }
+}

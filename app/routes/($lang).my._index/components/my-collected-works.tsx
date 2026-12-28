@@ -34,7 +34,10 @@ import { Input } from "~/components/ui/input"
 import { Skeleton } from "~/components/ui/skeleton"
 import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toCoverThumbnailProps,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 
 const PER_PAGE = 40
 
@@ -500,7 +503,10 @@ function WorkGridItem(props: ItemProps) {
       <div className="relative overflow-hidden rounded-xl bg-muted">
         <Link to={`/posts/${work.id}`} aria-label={work.title}>
           <img
-            src={toResizedImageUrl(work.smallThumbnailImageURL, 320) ?? ""}
+            {...toCoverThumbnailProps(
+              work,
+              "(min-width: 1024px) 20vw, (min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw",
+            )}
             alt=""
             loading="lazy"
             decoding="async"
@@ -782,6 +788,10 @@ const MyCollectedWorkFragment = graphql(
     type
     rating
     smallThumbnailImageURL
+    smallThumbnailImageWidth
+    smallThumbnailImageHeight
+    largeThumbnailImageURL
+    largeThumbnailImageWidth
     likesCount
     bookmarksCount
     commentsCount

@@ -45,7 +45,10 @@ import {
 import { cn } from "~/lib/utils"
 import { MyStatsTimeline } from "~/routes/($lang).my._index/components/my-stats-timeline"
 import { SupportRankingSection } from "~/routes/($lang).settings.points/components/support-ranking-section"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
 type MyEventsPreviewQueryData = {
@@ -180,6 +183,10 @@ export function DashboardHomeContents() {
               {user ? (
                 <img
                   src={toResizedImageUrl(withIconUrlFallback(user.iconUrl), 96)}
+                  srcSet={toResizedImageDensitySrcSet(
+                    withIconUrlFallback(user.iconUrl),
+                    96,
+                  )}
                   alt={user.name}
                   className="size-full object-cover"
                   width={96}

@@ -33,7 +33,7 @@ import { AuthContext } from "~/contexts/auth-context"
 import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { toCoverThumbnailProps } from "~/utils/resized-image-url"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
 
 type Kind = "following" | "followers"
@@ -87,6 +87,10 @@ export const FollowRelationWorkFragment = graphql(
     titleTranslations { locale text }
     sourceLocale
     smallThumbnailImageURL
+    smallThumbnailImageWidth
+    smallThumbnailImageHeight
+    largeThumbnailImageURL
+    largeThumbnailImageWidth
     isLiked
     user {
       id
@@ -386,24 +390,24 @@ export function FollowRelationView(props: Props) {
       {users !== undefined &&
         total === 0 &&
         !(isFiltered && props.filteredCount === undefined) && (
-        <div className="flex flex-col items-center gap-3 py-20 text-center">
-          <UsersIcon className="size-10 text-muted-foreground" />
-          <p className="text-muted-foreground text-sm">
-            {isFiltered
-              ? t`条件に合うユーザーはいません`
-              : kind === "following"
-                ? t`まだ誰もフォローしていません`
-                : t`まだフォロワーはいません`}
-          </p>
-          {kind === "following" && !isFiltered && (
-            <Button asChild variant="secondary">
-              <Link to="/">
-                {t({ message: `作品を見に行く`, context: "Explore works" })}
-              </Link>
-            </Button>
-          )}
-        </div>
-      )}
+          <div className="flex flex-col items-center gap-3 py-20 text-center">
+            <UsersIcon className="size-10 text-muted-foreground" />
+            <p className="text-muted-foreground text-sm">
+              {isFiltered
+                ? t`条件に合うユーザーはいません`
+                : kind === "following"
+                  ? t`まだ誰もフォローしていません`
+                  : t`まだフォロワーはいません`}
+            </p>
+            {kind === "following" && !isFiltered && (
+              <Button asChild variant="secondary">
+                <Link to="/">
+                  {t({ message: `作品を見に行く`, context: "Explore works" })}
+                </Link>
+              </Button>
+            )}
+          </div>
+        )}
 
       {users !== undefined && params.mode === "default" && (
         <div className="space-y-3">
@@ -584,7 +588,10 @@ function RelationCard(props: { user: RelationUser; kind: Kind }) {
                 <img
                   className="aspect-square w-full rounded-md bg-muted object-cover"
                   alt={t.workTitle(work.title, work.enTitle, work)}
-                  src={toResizedImageUrl(work.smallThumbnailImageURL, 240)}
+                  {...toCoverThumbnailProps(
+                    work,
+                    "(min-width: 768px) 160px, 96px",
+                  )}
                   loading="lazy"
                   decoding="async"
                   width={240}

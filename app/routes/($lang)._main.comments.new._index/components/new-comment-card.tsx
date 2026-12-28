@@ -6,7 +6,10 @@ import { cn } from "~/lib/utils"
 import { toDateTimeText } from "~/utils/to-date-time-text"
 import { toElapsedTimeEnText } from "~/utils/to-elapsed-time-en-text"
 import { toElapsedTimeText } from "~/utils/to-elapsed-time-text"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 import { toThumbnailObjectPosition } from "~/utils/thumbnail-object-position"
 import { withIconUrlFallback } from "~/utils/with-icon-url-fallback"
 
@@ -92,6 +95,10 @@ export function NewCommentCard(props: Props) {
           {item.work.smallThumbnailImageURL ? (
             <img
               src={toResizedImageUrl(item.work.smallThumbnailImageURL, 240)}
+              srcSet={toResizedImageDensitySrcSet(
+                item.work.smallThumbnailImageURL,
+                240,
+              )}
               alt=""
               loading="lazy"
               decoding="async"

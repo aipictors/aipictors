@@ -138,6 +138,7 @@ const hotTagsQuery = graphql(`
       worksCount
       firstWork {
         smallThumbnailImageURL
+        largeThumbnailImageURL
         rating
       }
     }
@@ -147,6 +148,7 @@ const hotTagsQuery = graphql(`
       worksCount
       firstWork {
         smallThumbnailImageURL
+        largeThumbnailImageURL
         rating
       }
     }

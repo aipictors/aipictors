@@ -24,6 +24,10 @@ import {
 } from "~/routes/($lang)._main.tags.$tag._index/tag-page-query"
 import { ALL_AGES_SWITCH_LINK_ATTRIBUTE } from "~/utils/content-mode"
 import { getPathLocale, toLocalePathPrefix } from "~/utils/locale-path"
+import {
+  toResizedImageDensitySrcSet,
+  toResizedImageUrl,
+} from "~/utils/resized-image-url"
 
 type TagName = { name: string; enName: string | null }
 
@@ -52,7 +56,8 @@ function TagImageCard(props: {
     >
       {props.thumbnailUrl && (
         <img
-          src={props.thumbnailUrl}
+          src={toResizedImageUrl(props.thumbnailUrl, 480)}
+          srcSet={toResizedImageDensitySrcSet(props.thumbnailUrl, 480)}
           alt=""
           loading={props.isPriority ? "eager" : "lazy"}
           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"

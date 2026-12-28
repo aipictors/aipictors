@@ -13,6 +13,7 @@ import { isSensitiveUserModelRating } from "~/lib/user-models/constants"
 import { formatCount } from "~/lib/user-models/generation"
 import type { UserModel } from "~/lib/user-models/types"
 import { cn } from "~/lib/utils"
+import { toCivitaiImageSrcSet } from "~/utils/dedupe-model-images"
 import {
   toResizedImageSrcSet,
   toResizedImageUrl,
@@ -47,11 +48,13 @@ export function UserModelCard(props: Props) {
             src={toResizedImageUrl(model.thumbnailUrl, 480, {
               generative: true,
             })}
-            srcSet={toResizedImageSrcSet(model.thumbnailUrl, {
-              generative: true,
-              minWidth: 240,
-              maxWidth: 800,
-            })}
+            srcSet={
+              toResizedImageSrcSet(model.thumbnailUrl, {
+                generative: true,
+                minWidth: 240,
+                maxWidth: 800,
+              }) ?? toCivitaiImageSrcSet(model.thumbnailUrl)
+            }
             // 一覧は 2〜6 列（元画像は 1MB 前後のこともあるので縮小版を選ばせる）
             sizes="(min-width: 1280px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
             alt={model.name}

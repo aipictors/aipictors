@@ -4,12 +4,17 @@
  */
 export const toHotTagThumbnailUrl = (
   firstWork:
-    | { smallThumbnailImageURL: string; rating: string | null }
+    | {
+        smallThumbnailImageURL: string
+        largeThumbnailImageURL?: string | null
+        rating: string | null
+      }
     | null
     | undefined,
   isSensitive: boolean,
 ) => {
   if (!firstWork) return null
   if (!isSensitive && firstWork.rating !== "G") return null
-  return firstWork.smallThumbnailImageURL
+  // カードは 200px ほどあり、小さいサムネイルだと高精細な画面でぼける
+  return firstWork.largeThumbnailImageURL || firstWork.smallThumbnailImageURL
 }

@@ -19,3 +19,14 @@ export const dedupeModelImages = (urls: string[]) => {
   }
   return Array.from(byKey.values(), (item) => item.url)
 }
+
+/**
+ * Civitai の画像（/width=450/ のもの）の srcset。横長の絵を縦長の枠に切り抜くと 450px 版では足りずぼけるので、
+ * 2 倍の画面では大きい版を選ばせる。Civitai の画像でなければ undefined
+ */
+export const toCivitaiImageSrcSet = (url: string) => {
+  if (!url.startsWith("https://image.civitai.com/")) return undefined
+  const width = Number(url.match(WIDTH_SEGMENT)?.[1])
+  if (!width || width >= 900) return undefined
+  return `${url} ${width}w, ${url.replace(WIDTH_SEGMENT, "/width=900/")} 900w`
+}

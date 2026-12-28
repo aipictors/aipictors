@@ -12,6 +12,7 @@ import { useContentText } from "~/hooks/use-content-text"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
+  scaleCoverImageSizes,
   toResizedImageSrcSet,
   toResizedImageUrl,
 } from "~/utils/resized-image-url"
@@ -158,6 +159,11 @@ export function VideoSearchCard(props: Props) {
       ? work.largeThumbnailImageWidth
       : work.smallThumbnailImageWidth) || undefined
 
+  const imageAspectRatio =
+    work.smallThumbnailImageWidth && work.smallThumbnailImageHeight
+      ? work.smallThumbnailImageWidth / work.smallThumbnailImageHeight
+      : undefined
+
   return (
     <article
       ref={cardRef}
@@ -182,7 +188,12 @@ export function VideoSearchCard(props: Props) {
               minWidth: 240,
               maxWidth: imageWidth,
             })}
-            sizes="(min-width: 1280px) 19vw, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
+            // 縦長の枠に切り抜くので、横長の動画は枠より横に広く描かれる
+            sizes={scaleCoverImageSizes(
+              "(min-width: 1280px) 19vw, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw",
+              imageAspectRatio,
+              3 / 4,
+            )}
             alt=""
             loading={props.isPriority ? "eager" : "lazy"}
             fetchPriority={props.isPriority ? "high" : undefined}

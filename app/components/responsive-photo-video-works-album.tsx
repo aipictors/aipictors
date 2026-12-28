@@ -4,7 +4,7 @@ import SSR from "react-photo-album/ssr"
 import { useContentText } from "~/hooks/use-content-text"
 import { useViewerHiddenUserIds } from "~/hooks/use-viewer-hidden-user-ids"
 import { filterWorksByHiddenUsers } from "~/utils/hidden-user-works"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { toResizedImageUrl, toThumbnailSrcSet } from "~/utils/resized-image-url"
 import "react-photo-album/rows.css"
 import { HeartGlyph } from "~/components/heart-glyph"
 import { LikeButton } from "~/components/like-button"
@@ -24,6 +24,15 @@ type Props = {
   isShowingHiddenUsersWorks?: boolean
 }
 
+const toVideoThumbnailSrcSet = (
+  work: FragmentOf<typeof PhotoAlbumVideoWorkFragment>,
+) =>
+  toThumbnailSrcSet(
+    { url: work.smallThumbnailImageURL, width: work.smallThumbnailImageWidth },
+    { url: work.largeThumbnailImageURL, width: work.largeThumbnailImageWidth },
+    { minWidth: 240 },
+  )
+
 /**
  * レスポンシブ対応の作品一覧
  */
@@ -42,7 +51,10 @@ export function ResponsivePhotoVideoWorksAlbum(props: Props): React.ReactNode {
             className="max-h-32 overflow-hidden rounded"
           >
             <img
-              src={toResizedImageUrl(works[0].smallThumbnailImageURL, 240)}
+              src={toResizedImageUrl(works[0].smallThumbnailImageURL, 480)}
+              srcSet={toVideoThumbnailSrcSet(works[0])}
+              // 高さ 288px（max-h-72）までに全体を収める
+              sizes={`${Math.round((288 * works[0].smallThumbnailImageWidth) / (works[0].smallThumbnailImageHeight || 1)) || 288}px`}
               alt={works[0].title}
               className="max-h-72 w-full overflow-hidden rounded object-contain"
             />
@@ -158,6 +170,15 @@ export function ResponsivePhotoVideoWorksAlbum(props: Props): React.ReactNode {
                   >
                     <img
                       {...props}
+                      src={
+                        toResizedImageUrl(
+                          context.photo.context.smallThumbnailImageURL,
+                          480,
+                        ) ?? props.src
+                      }
+                      srcSet={toVideoThumbnailSrcSet(context.photo.context)}
+                      // 作品が少ない行は幅いっぱいに広がるので、並べ方を計算した結果の幅で選ばせる
+                      sizes={`${Math.round(context.width)}px`}
                       alt={props.alt}
                       className="h-full w-full overflow-hidden rounded"
                     />
@@ -190,6 +211,8 @@ export const PhotoAlbumVideoWorkFragment = graphql(
     smallThumbnailImageHeight
     smallThumbnailImageWidth
     smallThumbnailImageURL
+    largeThumbnailImageURL
+    largeThumbnailImageWidth
     likesCount
     isLiked
     user {

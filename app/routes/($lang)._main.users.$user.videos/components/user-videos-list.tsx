@@ -77,6 +77,8 @@ export const UserVideosItemFragment = graphql(
     smallThumbnailImageHeight
     smallThumbnailImageWidth
     smallThumbnailImageURL
+    largeThumbnailImageURL
+    largeThumbnailImageWidth
     likesCount
     isLiked
     user {
