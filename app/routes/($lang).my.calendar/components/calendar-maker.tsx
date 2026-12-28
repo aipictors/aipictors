@@ -11,7 +11,7 @@ import {
   RotateCcwIcon,
   ShuffleIcon,
 } from "lucide-react"
-import { useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import {
@@ -223,9 +223,15 @@ export function CalendarMaker() {
     setIsInitialized(true)
   }, [data, isInitialized, userId])
 
-  // 絵をドラッグしている間は何度も変わるので、止まってから保存する
+  // 絵をドラッグしている間は何度も変わるので、止まってから保存する。
+  // 開いただけのときは保存しない（保存すると、後から投稿した作品が最初の割り当てに入らなくなる）
+  const isFirstStateRef = useRef(true)
   useEffect(() => {
     if (!isInitialized || userId === null) return
+    if (isFirstStateRef.current) {
+      isFirstStateRef.current = false
+      return
+    }
     const timer = setTimeout(() => {
       saveCalendar(userId, { year, weekStart, showCaption, showQrCode, pages })
     }, 500)
