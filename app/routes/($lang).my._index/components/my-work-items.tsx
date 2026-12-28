@@ -29,7 +29,7 @@ import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 import type { SortType } from "~/types/sort-type"
-import { toResizedImageUrl } from "~/utils/resized-image-url"
+import { toResizedImageUrl, toThumbnailSrcSet } from "~/utils/resized-image-url"
 import { toThumbnailObjectPosition } from "~/utils/thumbnail-object-position"
 import { toAccessTypeText } from "~/utils/work/to-access-type-text"
 import { toWorkTypeText } from "~/utils/work/to-work-type-text"
@@ -50,6 +50,8 @@ export type MyWork = {
   smallThumbnailImageURL: string
   smallThumbnailImageWidth?: number | null
   smallThumbnailImageHeight?: number | null
+  largeThumbnailImageURL?: string | null
+  largeThumbnailImageWidth?: number | null
   thumbnailImagePosition?: number | null
 }
 
@@ -258,10 +260,35 @@ function EditButton(props: { work: MyWork }) {
   )
 }
 
-function Thumbnail(props: { work: MyWork; className?: string }) {
+/** グリッドの 1 枚の幅（列数は WorksGrid の grid-cols と同じ。余白ぶんは見込まない） */
+const GRID_THUMBNAIL_SIZES =
+  "(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+
+function Thumbnail(props: {
+  work: MyWork
+  className?: string
+  /** 大きく出すとき（グリッド）だけ付ける。PC・Retina で 240px 版が引き伸ばされてぼけるため、大きい版も候補にする */
+  sizes?: string
+}) {
   return (
     <img
       src={toResizedImageUrl(props.work.smallThumbnailImageURL, 240)}
+      srcSet={
+        props.sizes
+          ? toThumbnailSrcSet(
+              {
+                url: props.work.smallThumbnailImageURL,
+                width: props.work.smallThumbnailImageWidth,
+              },
+              {
+                url: props.work.largeThumbnailImageURL,
+                width: props.work.largeThumbnailImageWidth,
+              },
+              { minWidth: 240 },
+            )
+          : undefined
+      }
+      sizes={props.sizes}
       alt=""
       loading="lazy"
       decoding="async"
@@ -538,7 +565,11 @@ export function WorksGrid(props: SharedProps) {
           >
             <div className="relative">
               <Link to={toPostUrl(work)} className="block">
-                <Thumbnail work={work} className="aspect-square w-full" />
+                <Thumbnail
+                  work={work}
+                  className="aspect-square w-full"
+                  sizes={GRID_THUMBNAIL_SIZES}
+                />
               </Link>
               {props.isSelectable && (
                 <Checkbox
@@ -584,6 +615,8 @@ export const MyWorkListItemFragment = graphql(
     smallThumbnailImageURL
     smallThumbnailImageWidth
     smallThumbnailImageHeight
+    largeThumbnailImageURL
+    largeThumbnailImageWidth
     thumbnailImagePosition
     likesCount
     rating
