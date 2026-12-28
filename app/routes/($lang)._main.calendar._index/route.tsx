@@ -11,8 +11,10 @@ import { Link } from "~/lib/app/locale-router"
 import { createMeta } from "~/utils/create-meta"
 
 const YEAR = 2027
+/** PDF・見本を差し替えたら上げる（ブラウザに 30 日残る古いファイルを出さないため） */
+const ASSETS_VERSION = 2
 const ASSETS_URL = `https://assets.aipictors.com/calendar/${YEAR}`
-const PDF_URL = `${ASSETS_URL}/pictorchan-calendar-${YEAR}.pdf`
+const PDF_URL = `${ASSETS_URL}/pictorchan-calendar-${YEAR}.pdf?v=${ASSETS_VERSION}`
 const MONTHS = Array.from({ length: 12 }, (_, index) => index + 1)
 
 export const meta: MetaFunction = (props) => {
@@ -62,7 +64,7 @@ export default function OfficialCalendar() {
         {MONTHS.map((month) => (
           <li key={month}>
             <img
-              src={`${ASSETS_URL}/${String(month).padStart(2, "0")}.webp`}
+              src={`${ASSETS_URL}/${String(month).padStart(2, "0")}.webp?v=${ASSETS_VERSION}`}
               alt={t`${YEAR}年${month}月のぴくたーちゃんカレンダー`}
               width={720}
               height={1018}
