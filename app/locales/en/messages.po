@@ -48437,6 +48437,7 @@ msgstr "Google sign-in may not work in in-app browsers. If it fails, open this p
 msgid "AI IDOL PROJECTとは？"
 msgstr "What is AI IDOL PROJECT?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "Choose the author (for someone else's model, also enter the original URL and author name)"

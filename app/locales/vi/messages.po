@@ -48431,6 +48431,7 @@ msgstr "Trình duyệt trong ứng dụng có thể không hỗ trợ đăng nh�
 msgid "AI IDOL PROJECTとは？"
 msgstr "AI IDOL PROJECT là gì?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "Chọn tác giả (đối với mô hình của người khác, hãy nhập URL gốc và tên tác giả)"

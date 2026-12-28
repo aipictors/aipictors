@@ -48429,6 +48429,7 @@ msgstr "Es posible que el inicio de sesión con Google no funcione en navegadore
 msgid "AI IDOL PROJECTとは？"
 msgstr "¿Qué es AI IDOL PROJECT?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "Elige al autor (para el modelo de otra persona, introduce también la URL original y el nombre del autor)"

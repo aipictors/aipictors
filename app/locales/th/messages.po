@@ -48432,6 +48432,7 @@ msgstr "การเข้าสู่ระบบด้วย Google อาจ�
 msgid "AI IDOL PROJECTとは？"
 msgstr "AI IDOL PROJECT คืออะไร?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "เลือกผู้สร้าง (สำหรับโมเดลของคนอื่น ให้ระบุ URL ต้นฉบับและชื่อผู้สร้างด้วย)"

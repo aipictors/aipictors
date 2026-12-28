@@ -48431,6 +48431,7 @@ msgstr "La connexion Google peut ne pas fonctionner dans les navigateurs intégr
 msgid "AI IDOL PROJECTとは？"
 msgstr "Qu'est-ce que l'AI IDOL PROJECT ?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "Choisissez l'auteur (pour le modèle d'un tiers, indiquez aussi l'URL originale et le nom de l'auteur)"

@@ -48431,6 +48431,7 @@ msgstr "Masuk dengan Google mungkin tidak berfungsi di browser dalam aplikasi. J
 msgid "AI IDOL PROJECTとは？"
 msgstr "Apa itu AI IDOL PROJECT?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "Pilih pembuat (untuk model orang lain, masukkan juga URL asli dan nama pembuat)"

@@ -48429,6 +48429,7 @@ msgstr "इन-ऐप ब्राउज़र में Google साइन-इ
 msgid "AI IDOL PROJECTとは？"
 msgstr "AI IDOL PROJECT क्या है?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "लेखक चुनें (किसी और के मॉडल के लिए, असली URL और लेखक का नाम भी दर्ज करें)"

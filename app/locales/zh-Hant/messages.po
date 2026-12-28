@@ -48430,6 +48430,7 @@ msgstr "在 App 內建瀏覽器中可能無法使用 Google 登入。若登入�
 msgid "AI IDOL PROJECTとは？"
 msgstr "AI IDOL PROJECT 是什麼？"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "請選擇作者（若是他人的模型，也請輸入原始 URL 與作者名稱）"

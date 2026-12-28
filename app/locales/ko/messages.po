@@ -48429,6 +48429,7 @@ msgstr "앱 내 브라우저에서는 Google 로그인이 안 될 수 있어요.
 msgid "AI IDOL PROJECTとは？"
 msgstr "AI IDOL PROJECT란?"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.models.upload/components/user-model-upload-form.tsx
 msgid "作者を選んでください（他の人のモデルは元の URL と作者名も）"
 msgstr "작성자를 선택해 주세요(다른 사람의 모델인 경우 원본 URL과 작성자명도 입력)"
