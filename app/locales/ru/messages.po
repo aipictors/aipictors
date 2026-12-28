@@ -9079,7 +9079,7 @@ msgstr "Очки обмена {0} / Осколки {1}"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "新しく作る"
-msgstr ""
+msgstr "Создать новый"
 
 #: app/components/first-steps-card.tsx
 msgid "フォローした人の新しい作品がホームに届きます"
@@ -9193,7 +9193,7 @@ msgstr "Загружайте только те модели, на которые
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "名前（任意）"
-msgstr ""
+msgstr "Имя (необязательно)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "参考画像の板"
@@ -16119,7 +16119,7 @@ msgstr "Поиск по стилю"
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictors公式マスコット「ぴくたーちゃん」の2027年カレンダーを無料でダウンロードできます。A4縦・12か月分・祝日入りのPDFで、ログインは不要です。"
-msgstr ""
+msgstr "Скачайте бесплатный календарь на 2027 год с официальным маскотом Aipictors «Пиктар-чан». PDF-файл формата A4 (вертикальный), 12 месяцев, включает японские праздники. Вход не требуется."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "3か月"
@@ -17074,7 +17074,7 @@ msgstr "В очереди: {queueLength}"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "カレンダーの名前を変える"
-msgstr ""
+msgstr "Переименовать календарь"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 msgid "プロンプトから「{words}」も外しました"
@@ -18394,7 +18394,7 @@ msgstr "После входа в систему здесь будут отобр
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "PDFをダウンロード（約13MB）"
-msgstr ""
+msgstr "Скачать PDF (около 13 МБ)"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
@@ -20998,7 +20998,7 @@ msgstr "Как удалить аккаунт"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "空のままにすると、自動で名前が付きます。"
-msgstr ""
+msgstr "Если оставить пустым, имя будет назначено автоматически."
 
 #. placeholder {0}: unusableCount.toLocaleString()
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -24094,7 +24094,7 @@ msgstr "Поиск по названию модели, тегу или авто�
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "保存したカレンダー"
-msgstr ""
+msgstr "Сохраненные календари"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "ドラッグで回せます・タップでジャンプ"
@@ -28375,7 +28375,7 @@ msgstr "Вид для покупателя (предпросмотр)"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "「{activeName}」を削除しますか？元に戻せません。"
-msgstr ""
+msgstr "Удалить «{activeName}»? Это действие нельзя отменить."
 
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
@@ -30936,7 +30936,7 @@ msgstr "Обложка и образцы"
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "公式マスコット「ぴくたーちゃん」の 12 か月分のカレンダーです。日本の祝日入り・A4 縦で、そのまま印刷できます。無料で、ログインもいりません。"
-msgstr ""
+msgstr "Календарь на 12 месяцев с официальным маскотом «Пиктар-чан». Формат A4 (вертикальный), включает японские праздники, готов к печати. Бесплатно, вход не требуется."
 
 #: app/lib/generation-sampler.ts
 msgid "やわらかい絵柄。同じ Seed でも毎回少し変わる"
@@ -32834,7 +32834,7 @@ msgstr "Пожалуйста, выберите изображения для с�
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "{YEAR}年{month}月のぴくたーちゃんカレンダー"
-msgstr ""
+msgstr "Календарь «Пиктар-чан» на {month}/{YEAR}"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "構図から生成（3D）"
@@ -33345,7 +33345,7 @@ msgstr "Вернуться к истории"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "カレンダーを複製する"
-msgstr ""
+msgstr "Дублировать календарь"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねの取り消しに失敗しました"
@@ -33913,7 +33913,7 @@ msgstr "Публикуйте не только изображения, но и �
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "この端末に保存できませんでした。ブラウザの空き容量やプライベートモードを確認してください。"
-msgstr ""
+msgstr "Не удалось сохранить на этом устройстве. Проверьте объем свободного места в браузере или режим инкогнито."
 
 #. placeholder {0}: props.charCount.toLocaleString()
 #: app/components/book-reader/book-reader.tsx
@@ -34520,7 +34520,7 @@ msgstr "Видео по этим условиям не найдено"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "編集した内容は自動で保存されます。{MAX_CALENDARS}件まで残せます。"
-msgstr ""
+msgstr "Редактируемые данные сохраняются автоматически. Можно сохранить до {MAX_CALENDARS} шт."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
@@ -38918,7 +38918,7 @@ msgstr "{activeCount, plural, one {Импортируется # модель} fe
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "自分の作品で作る（要ログイン）"
-msgstr ""
+msgstr "Создать со своими работами (требуется вход)"
 
 #: app/routes/($lang).items/route.tsx
 msgid "条件をすべてはずす"
@@ -39592,7 +39592,7 @@ msgstr "Выбрать модель"
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "ぴくたーちゃんカレンダー {YEAR}年版"
-msgstr ""
+msgstr "Календарь «Пиктар-чан» {YEAR} года"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てられませんでした"
@@ -41816,7 +41816,7 @@ msgstr "Возрастное ограничение"
 #. placeholder {0}: entry.number
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "{year}年のカレンダー {0}"
-msgstr ""
+msgstr "Календарь на {year} год {0}"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバーをズームして切り抜く"
@@ -48968,7 +48968,7 @@ msgstr "Посмотреть свои итоги"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "新しいカレンダーを作る"
-msgstr ""
+msgstr "Создать новый календарь"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "人気のタグ・押すだけで追加できます"
@@ -50653,7 +50653,7 @@ msgstr "Вам есть 18 лет?"
 #: app/config.ts
 msgctxt "meta"
 msgid "ぴくたーちゃんカレンダー 2027年版（無料PDF）"
-msgstr ""
+msgstr "Календарь «Пиктар-чан» на 2027 год (бесплатный PDF)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgctxt "Frame gacha"
@@ -50717,7 +50717,7 @@ msgstr "Профиль, рамка аватара и хедера"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。保存したカレンダーもこの端末（ブラウザ）にだけ残り、ほかの端末には引き継がれません。"
-msgstr ""
+msgstr "Изображения сохраняются в формате 2480×3508 пикселей (A4 вертикальный, 300 dpi). Праздники рассчитываются согласно законодательству, поэтому временные изменения праздничных дней не учитываются. Календарь создается локально на вашем устройстве и нигде не публикуется. Сохраненные календари остаются только на этом устройстве (в браузере) и не переносятся на другие."
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "ショップの紹介文"
@@ -53501,7 +53501,7 @@ msgstr "Товары с неверным возрастным рейтингом
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgctxt "Delete calendar"
 msgid "削除"
-msgstr ""
+msgstr "Удалить"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "SNS向け"
@@ -55233,7 +55233,7 @@ msgstr "Баланс {amountText}"
 
 #: app/routes/($lang).my/components/official-calendar-link.tsx
 msgid "公式ぴくたーちゃんの 2027 年カレンダー（PDF）は、ログインなしでダウンロードできます"
-msgstr ""
+msgstr "Официальный календарь «Пиктар-чан» на 2027 год (PDF) можно скачать без входа в аккаунт"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "好きな食べ物"

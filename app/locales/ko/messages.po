@@ -9079,7 +9079,7 @@ msgstr "교환 pt {0} · 조각 {1}"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "新しく作る"
-msgstr ""
+msgstr "새로 만들기"
 
 #: app/components/first-steps-card.tsx
 msgid "フォローした人の新しい作品がホームに届きます"
@@ -9193,7 +9193,7 @@ msgstr "자신이 권리를 가진(재배포할 수 있는) 모델만 업로드�
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "名前（任意）"
-msgstr ""
+msgstr "이름 (선택 사항)"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "参考画像の板"
@@ -16119,7 +16119,7 @@ msgstr "화풍으로 찾기"
 #: app/config.ts
 msgctxt "meta"
 msgid "Aipictors公式マスコット「ぴくたーちゃん」の2027年カレンダーを無料でダウンロードできます。A4縦・12か月分・祝日入りのPDFで、ログインは不要です。"
-msgstr ""
+msgstr "Aipictors 공식 마스코트 ‘Pictor-chan’의 2027년 달력을 무료로 다운로드할 수 있습니다. A4 세로, 12개월분, 공휴일이 포함된 PDF이며 로그인이 필요 없습니다."
 
 #: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
 msgid "3か月"
@@ -17074,7 +17074,7 @@ msgstr "대기 {queueLength}개"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "カレンダーの名前を変える"
-msgstr ""
+msgstr "달력 이름 변경"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-model-library-provider.tsx
 msgid "プロンプトから「{words}」も外しました"
@@ -18394,7 +18394,7 @@ msgstr "로그인하면 팔로우 중인 크리에이터의 새로운 상품이 
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "PDFをダウンロード（約13MB）"
-msgstr ""
+msgstr "PDF 다운로드 (약 13MB)"
 
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
 #: app/routes/($lang)._main.plus._index/components/plus-sticky-cta.tsx
@@ -20998,7 +20998,7 @@ msgstr "계정 삭제 절차"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "空のままにすると、自動で名前が付きます。"
-msgstr ""
+msgstr "빈칸으로 두면 자동으로 이름이 지정됩니다."
 
 #. placeholder {0}: unusableCount.toLocaleString()
 #: app/routes/($lang).settings.sticker/components/my-stickers-list.tsx
@@ -24094,7 +24094,7 @@ msgstr "모델명, 태그, 크리에이터로 검색"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "保存したカレンダー"
-msgstr ""
+msgstr "저장한 달력"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-viewer.tsx
 msgid "ドラッグで回せます・タップでジャンプ"
@@ -28375,7 +28375,7 @@ msgstr "구매자에게 보이는 페이지(본인 확인용)"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "「{activeName}」を削除しますか？元に戻せません。"
-msgstr ""
+msgstr "‘{activeName}’을(를) 삭제하시겠습니까? 되돌릴 수 없습니다."
 
 #. placeholder {0}: progress.pityCount
 #: app/components/gacha/gacha-pity-meter.tsx
@@ -30936,7 +30936,7 @@ msgstr "표지와 샘플"
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "公式マスコット「ぴくたーちゃん」の 12 か月分のカレンダーです。日本の祝日入り・A4 縦で、そのまま印刷できます。無料で、ログインもいりません。"
-msgstr ""
+msgstr "공식 마스코트 ‘Pictor-chan’의 12개월분 달력입니다. 일본 공휴일 포함, A4 세로 사이즈로 바로 인쇄할 수 있습니다. 무료이며 로그인도 필요 없습니다."
 
 #: app/lib/generation-sampler.ts
 msgid "やわらかい絵柄。同じ Seed でも毎回少し変わる"
@@ -32834,7 +32834,7 @@ msgstr "납품할 이미지를 선택해 주세요"
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "{YEAR}年{month}月のぴくたーちゃんカレンダー"
-msgstr ""
+msgstr "{YEAR}년 {month}월 Pictor-chan 달력"
 
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
 msgid "構図から生成（3D）"
@@ -33345,7 +33345,7 @@ msgstr "내역으로 돌아가기"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "カレンダーを複製する"
-msgstr ""
+msgstr "달력 복제"
 
 #: app/routes/($lang)._main.comments.new._index/components/new-comments-page-content.tsx
 msgid "いいねの取り消しに失敗しました"
@@ -33913,7 +33913,7 @@ msgstr "이미지, 소설, 칼럼, 동영상을 게시할 수 있어요. 태그�
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "この端末に保存できませんでした。ブラウザの空き容量やプライベートモードを確認してください。"
-msgstr ""
+msgstr "이 기기에 저장할 수 없었습니다. 브라우저의 사용 가능한 용량이나 개인 정보 보호 모드 여부를 확인해 주세요."
 
 #. placeholder {0}: props.charCount.toLocaleString()
 #: app/components/book-reader/book-reader.tsx
@@ -34520,7 +34520,7 @@ msgstr "조건에 맞는 동영상을 찾지 못했습니다"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "編集した内容は自動で保存されます。{MAX_CALENDARS}件まで残せます。"
-msgstr ""
+msgstr "편집한 내용은 자동으로 저장됩니다. 최대 {MAX_CALENDARS}개까지 보관할 수 있습니다."
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 msgid "帯をなぞるかクリックしてコマを選べます。← → で1コマずつ、Shift を押しながらで1秒ずつ動かせます"
@@ -38918,7 +38918,7 @@ msgstr "{activeCount, plural, other {{activeCount}건을 가져오는 중}}"
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "自分の作品で作る（要ログイン）"
-msgstr ""
+msgstr "내 작품으로 만들기 (로그인 필요)"
 
 #: app/routes/($lang).items/route.tsx
 msgid "条件をすべてはずす"
@@ -39592,7 +39592,7 @@ msgstr "모델 선택"
 
 #: app/routes/($lang)._main.calendar._index/route.tsx
 msgid "ぴくたーちゃんカレンダー {YEAR}年版"
-msgstr ""
+msgstr "Pictor-chan 달력 {YEAR}년 버전"
 
 #: app/routes/($lang)._main.themes.new/route.tsx
 msgid "お題を立てられませんでした"
@@ -41816,7 +41816,7 @@ msgstr "대상 연령"
 #. placeholder {0}: entry.number
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "{year}年のカレンダー {0}"
-msgstr ""
+msgstr "{year}년 달력 {0}"
 
 #: app/routes/($lang)._main.new.image/components/post-text-cover-crop-button.tsx
 msgid "カバーをズームして切り抜く"
@@ -48968,7 +48968,7 @@ msgstr "나의 돌아보기 보기"
 
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgid "新しいカレンダーを作る"
-msgstr ""
+msgstr "새 달력 만들기"
 
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
 msgid "人気のタグ・押すだけで追加できます"
@@ -50653,7 +50653,7 @@ msgstr "만 18세 이상인가요?"
 #: app/config.ts
 msgctxt "meta"
 msgid "ぴくたーちゃんカレンダー 2027年版（無料PDF）"
-msgstr ""
+msgstr "Pictor-chan 달력 2027년 버전 (무료 PDF)"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgctxt "Frame gacha"
@@ -50717,7 +50717,7 @@ msgstr "프로필·아이콘 프레임·헤더 프레임"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "保存される画像は 2480×3508px（A4 縦・300dpi）です。祝日は法律の決まりから計算しているため、特別な祝日の変更には対応していません。カレンダーはこの端末の中で作られ、どこにも公開されません。保存したカレンダーもこの端末（ブラウザ）にだけ残り、ほかの端末には引き継がれません。"
-msgstr ""
+msgstr "저장되는 이미지는 2480×3508px (A4 세로, 300dpi)입니다. 공휴일은 법규에 따라 계산되므로 특별 공휴일 변경은 반영되지 않습니다. 달력은 이 기기 내에서 생성되며 어디에도 공개되지 않습니다. 저장한 달력은 이 기기(브라우저)에만 남으며 다른 기기로는 이전되지 않습니다."
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "ショップの紹介文"
@@ -53501,7 +53501,7 @@ msgstr "연령 구분을 속인 것·설명과 내용물이 다른 것"
 #: app/routes/($lang).my.calendar/components/calendar-library-bar.tsx
 msgctxt "Delete calendar"
 msgid "削除"
-msgstr ""
+msgstr "삭제"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "SNS向け"
@@ -55233,7 +55233,7 @@ msgstr "잔액 {amountText}"
 
 #: app/routes/($lang).my/components/official-calendar-link.tsx
 msgid "公式ぴくたーちゃんの 2027 年カレンダー（PDF）は、ログインなしでダウンロードできます"
-msgstr ""
+msgstr "공식 Pictor-chan 2027년 달력(PDF)은 로그인 없이 다운로드할 수 있습니다"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "好きな食べ物"
