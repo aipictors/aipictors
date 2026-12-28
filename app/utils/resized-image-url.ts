@@ -147,6 +147,37 @@ export function toResizedImageDensitySrcSet(
   return entries.length > 1 ? entries.join(", ") : undefined
 }
 
+/** 生成履歴のサムネイルを差し替える大きさ（縮小の Worker の幅） */
+const HISTORY_IMAGE_WIDTHS = [480, 800, 1280] as const
+
+/**
+ * 生成履歴のサムネイル（横 240px）が、枠に対して画素が足りないときに代わりに出す画像の URL。足りていれば null。
+ * 枠の中に全体を収める（object-contain）ので、必要な幅は枠と絵の縦横比で決まる。
+ * 本人だけが見る画像なので、縮小版を R2 に残さない ?temp=1 を付ける。
+ * 画素密度は 2 倍まで（3 倍のスマホは 2 倍ぶんあれば十分細かく見え、通信量を増やさない）
+ */
+export function toSharperHistoryImageUrl(props: {
+  imageUrl: string | null | undefined
+  naturalWidth: number
+  naturalHeight: number
+  frameWidth: number
+  frameHeight: number
+  devicePixelRatio: number
+}): string | null {
+  const key = resizeKeyOf(props.imageUrl, true)
+  if (!key?.startsWith(GENERATIVE_KEY_PREFIX)) return null
+  if (props.naturalWidth <= 0 || props.naturalHeight <= 0) return null
+  const scale =
+    Math.min(
+      props.frameWidth / props.naturalWidth,
+      props.frameHeight / props.naturalHeight,
+    ) * Math.min(2, Math.max(1, props.devicePixelRatio))
+  // 1 割までの引き伸ばしは見分けがつかないので差し替えない
+  if (scale <= 1.1) return null
+  const width = pickWidth(props.naturalWidth * scale, HISTORY_IMAGE_WIDTHS)
+  return `${RESIZE_WORKER_PREFIX}${width}/${key}?temp=1`
+}
+
 /**
  * 縮小版の URL が読めなかったときに次に試す URL。
  * R2 に無い縮小版 → 縮小の Worker（作って返す）→ 元の画像。それ以外は null

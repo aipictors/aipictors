@@ -29,7 +29,11 @@ import { Link } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
 import type { SortType } from "~/types/sort-type"
-import { toResizedImageUrl, toThumbnailSrcSet } from "~/utils/resized-image-url"
+import {
+  scaleCoverImageSizes,
+  toResizedImageUrl,
+  toThumbnailSrcSet,
+} from "~/utils/resized-image-url"
 import { toThumbnailObjectPosition } from "~/utils/thumbnail-object-position"
 import { toAccessTypeText } from "~/utils/work/to-access-type-text"
 import { toWorkTypeText } from "~/utils/work/to-work-type-text"
@@ -120,7 +124,7 @@ function WorkBadges(props: { work: MyWork; className?: string }) {
             "bg-violet-500/15 text-violet-700 dark:text-violet-300",
           )}
         >
-          {t({ message: `予約投稿`, context: "Scheduled" })}
+          {t({ message: "予約投稿", context: "Scheduled" })}
         </span>
       ) : (
         <span className={cn(badgeClassName, ACCESS_STYLES[work.accessType])}>
@@ -158,7 +162,7 @@ function WorkStats(props: { work: MyWork }) {
     [
       HeartIcon,
       props.work.likesCount,
-      t({ message: `いいね`, context: "Likes" }),
+      t({ message: "いいね", context: "Likes" }),
     ],
     [BookmarkIcon, props.work.bookmarksCount, t`ブックマーク`],
     [MessageCircleIcon, props.work.commentsCount, t`コメント`],
@@ -288,7 +292,17 @@ function Thumbnail(props: {
             )
           : undefined
       }
-      sizes={props.sizes}
+      // 正方形に切り抜くので、横長の絵は枠より広く描かれる分だけ大きい版を選ばせる
+      sizes={
+        props.sizes
+          ? scaleCoverImageSizes(
+              props.sizes,
+              (props.work.smallThumbnailImageWidth ?? 0) /
+                (props.work.smallThumbnailImageHeight || 1),
+              1,
+            )
+          : undefined
+      }
       alt=""
       loading="lazy"
       decoding="async"
@@ -382,7 +396,7 @@ export function WorksTable(
     onSort: props.onSort,
   }
   const numberColumns = [
-    ["LIKES_COUNT", t({ message: `いいね`, context: "Likes" })],
+    ["LIKES_COUNT", t({ message: "いいね", context: "Likes" })],
     ["BOOKMARKS_COUNT", t`ブックマーク`],
     ["COMMENTS_COUNT", t`コメント`],
     ["VIEWS_COUNT", t`閲覧`],
@@ -408,7 +422,7 @@ export function WorksTable(
               </th>
             )}
             <SortHeader
-              label={t({ message: `作品`, context: "Work" })}
+              label={t({ message: "作品", context: "Work" })}
               value="NAME"
               {...sortProps}
             />

@@ -13,6 +13,7 @@ import { Button } from "~/components/ui/button"
 import { Skeleton } from "~/components/ui/skeleton"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { cn } from "~/lib/utils"
+import { GenerationHistoryThumbnail } from "~/routes/($lang).generation._index/components/generation-history-thumbnail"
 import { GenerationTaskDeleteButton } from "~/routes/($lang).generation._index/components/generation-task-delete-button"
 import { GenerationTaskDownloadButton } from "~/routes/($lang).generation._index/components/generation-task-download-button"
 import {
@@ -464,7 +465,8 @@ export function GenerationTaskEditableCard(props: Props) {
             width={props.task.width ?? 0}
             height={props.task.height ?? 0}
           >
-            <img
+            <GenerationHistoryThumbnail
+              originalUrl={normalizedImageUrl}
               // 縦長・横長でも切り取らず、正方形の枠の中に全体を収める
               className={cn(
                 `generation-image-${props.taskNanoid}`,
