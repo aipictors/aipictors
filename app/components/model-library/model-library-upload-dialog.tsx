@@ -1,8 +1,13 @@
 import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useQueryClient } from "@tanstack/react-query"
-import { FileBoxIcon, Loader2Icon, WandSparklesIcon } from "lucide-react"
-import { useEffect, useState } from "react"
+import {
+  FileBoxIcon,
+  ImageIcon,
+  Loader2Icon,
+  WandSparklesIcon,
+} from "lucide-react"
+import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { Button } from "~/components/ui/button"
 import {
@@ -22,6 +27,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "~/components/ui/select"
+import { useModelImageUploader } from "~/components/user-models/use-image-uploader"
 import {
   isAuthorshipComplete,
   UserModelAuthorshipFields,
@@ -54,6 +60,7 @@ import {
 } from "~/lib/user-models/upload-engine"
 import { enqueueUserModelUpload } from "~/lib/user-models/upload-queue"
 import { cn } from "~/lib/utils"
+import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 
 type Props = {
   /**
@@ -99,11 +106,36 @@ export function ModelLibraryUploadDialog(props: Props) {
     sourceCreator: null,
   })
 
+  const uploader = useModelImageUploader()
+  // サーバーはサムネイルのないモデルを登録しないので、ここで選んでもらう
+  const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null)
+  const [isUploadingThumbnail, setIsUploadingThumbnail] = useState(false)
+  const thumbnailInputRef = useRef<HTMLInputElement>(null)
+
+  const onSelectThumbnail = async (selected: File | undefined) => {
+    if (!selected) return
+    setIsUploadingThumbnail(true)
+    try {
+      setThumbnailUrl(await uploader.upload(selected))
+    } catch (error) {
+      toast(
+        toLocalizedErrorMessage(
+          i18n,
+          error,
+          t`画像のアップロードに失敗しました`,
+        ),
+      )
+    } finally {
+      setIsUploadingThumbnail(false)
+    }
+  }
+
   useEffect(() => {
     const file = props.file
     if (!file) return
     let isCanceled = false
     setInfo("loading")
+    setThumbnailUrl(null)
     readSafetensorsInfo(file).then((result) => {
       if (isCanceled) return
       setInfo(result)
@@ -147,6 +179,10 @@ export function ModelLibraryUploadDialog(props: Props) {
       toast(t`作者を選んでください（他の人のモデルは元の URL と作者名も）`)
       return
     }
+    if (!thumbnailUrl) {
+      toast(t`サムネイルにする画像を選んでください`)
+      return
+    }
     const fields: UserModelEditableFields = {
       name: draft.name.trim(),
       description: "",
@@ -155,7 +191,7 @@ export function ModelLibraryUploadDialog(props: Props) {
       baseModel: draft.baseModel,
       rating: draft.rating,
       tags: [],
-      thumbnailUrl: null,
+      thumbnailUrl,
       sampleImageUrls: [],
       isOriginal: draft.isOriginal,
       sourceUrl: draft.isOriginal ? null : draft.sourceUrl?.trim() || null,
@@ -363,6 +399,46 @@ export function ModelLibraryUploadDialog(props: Props) {
               </div>
             )}
 
+            <div className="grid gap-1.5">
+              <Label>{t`サムネイル`}</Label>
+              <div className="flex items-center gap-3">
+                <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted">
+                  {thumbnailUrl ? (
+                    <img
+                      src={thumbnailUrl}
+                      alt=""
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <ImageIcon className="size-5 text-muted-foreground" />
+                  )}
+                </div>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  disabled={!uploader.isReady || isUploadingThumbnail}
+                  onClick={() => thumbnailInputRef.current?.click()}
+                >
+                  {isUploadingThumbnail
+                    ? t`アップロード中…`
+                    : thumbnailUrl
+                      ? t`画像を選び直す`
+                      : t`画像を選ぶ`}
+                </Button>
+                <input
+                  ref={thumbnailInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                  onChange={(event) => {
+                    onSelectThumbnail(event.target.files?.[0])
+                    event.target.value = ""
+                  }}
+                />
+              </div>
+            </div>
+
             <UserModelAuthorshipFields
               value={draft}
               onChange={(authorship) =>
@@ -392,6 +468,8 @@ export function ModelLibraryUploadDialog(props: Props) {
               isUnreadable ||
               isTooLarge ||
               !draft.name.trim() ||
+              !thumbnailUrl ||
+              isUploadingThumbnail ||
               !isAuthorshipComplete(draft)
             }
           >
