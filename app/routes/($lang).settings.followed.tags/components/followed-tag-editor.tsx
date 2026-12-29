@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -62,9 +63,7 @@ export function FollowedTagEditor(props: Props) {
       toast(t`#${name} を追加しました`)
     } catch (e) {
       toast.error(
-        e instanceof Error
-          ? e.message
-          : t({ message: `追加できませんでした`, context: "Failed" }),
+        toDisplayErrorMessage(e, t({ message: `追加できませんでした`, context: "Failed" })),
       )
     }
   }

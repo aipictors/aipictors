@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useMutation } from "@apollo/client/index"
@@ -249,7 +250,7 @@ export function usePostTextSubmit(props: Props) {
       toast(i18n._(msg`作品を投稿しました`))
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
       const promises = uploadedImageUrls.map((url) => {
         return deleteUploadedImage(url)

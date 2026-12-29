@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -144,7 +145,7 @@ export function SettingAdvertisementsForm() {
       })
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }
@@ -279,7 +280,7 @@ export function SettingAdvertisementsForm() {
       setViewMode("list")
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }
@@ -294,7 +295,7 @@ export function SettingAdvertisementsForm() {
       toast(t`広告を削除しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

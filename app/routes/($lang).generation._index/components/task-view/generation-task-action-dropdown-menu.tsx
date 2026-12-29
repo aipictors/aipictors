@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -58,7 +59,7 @@ export function GenerationTaskActionDropdownMenu(props: Props) {
       toast(t`予約タスクを削除しました`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useContext, useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -82,9 +83,7 @@ export function usePrepaidPass() {
       window.location.assign(json.data.url)
     } catch (error) {
       toast(
-        isDefaultLocale && error instanceof Error
-          ? error.message
-          : t`エラーが発生しました。`,
+        toDisplayErrorMessage(error, t`エラーが発生しました。`),
       )
     } finally {
       setLoadingKey(null)

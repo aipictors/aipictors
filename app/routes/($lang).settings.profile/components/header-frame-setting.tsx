@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { CheckIcon, Loader2Icon, LockIcon, SparklesIcon } from "lucide-react"
@@ -84,12 +85,10 @@ export function HeaderFrameSetting(props: Props) {
       )
     } catch (error) {
       toast.error(
-        error instanceof Error && error.message
-          ? error.message
-          : t({
+        toDisplayErrorMessage(error, t({
               message: "変更できませんでした",
               context: "Couldn't change the frame",
-            }),
+            })),
       )
     } finally {
       setPendingSlug(undefined)

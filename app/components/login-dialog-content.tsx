@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { gql, useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { RiGoogleFill, RiTwitterXFill } from "@remixicon/react"
@@ -126,7 +127,7 @@ export function LoginDialogContent(): React.ReactNode {
       toast(t`ログインしました。`)
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : t`ログインに失敗しました。`,
+        toDisplayErrorMessage(error, t`ログインに失敗しました。`),
       )
       setIsPasswordFailed(true)
     }
@@ -154,7 +155,7 @@ export function LoginDialogContent(): React.ReactNode {
       setResendSeconds(RESEND_SECONDS)
     } catch (error) {
       setErrorMessage(
-        error instanceof Error ? error.message : t`メールを送れませんでした。`,
+        toDisplayErrorMessage(error, t`メールを送れませんでした。`),
       )
     }
   }

@@ -181,7 +181,7 @@ beforeEach(() => {
     uploadCount += 1
     if (uploadCount === failUploadAt) {
       return Response.json(
-        { error: "upload failed", data: null },
+        { error: "画像を送れませんでした", data: null },
         { status: 500 },
       )
     }
@@ -304,7 +304,7 @@ test("どのアップロードで失敗しても createWork を送らず、失�
     expect(createWork).not.toHaveBeenCalled()
     // アップロードは同時に始めるので、失敗しても 4 回とも送っている
     expect(uploadCount).toBe(4)
-    expect(toastMock).toHaveBeenCalledWith("upload failed")
+    expect(toastMock).toHaveBeenCalledWith("画像を送れませんでした")
     expect(actions.at(-1)).toEqual({ type: "SET_PROGRESS", payload: 0 })
     expect(doneActions()).toHaveLength(0)
     expect(isPostingRef.current).toBe(false)
@@ -377,7 +377,7 @@ test("作品の有無を確かめられないときは createWork を送らな�
     throw new Error("response lost")
   })
   checkWorkByImageHash.mockImplementation(async () => ({
-    error: new Error("check failed"),
+    error: new Error("作品を確かめられませんでした"),
   }))
 
   const isPostingRef = await post()
@@ -385,7 +385,7 @@ test("作品の有無を確かめられないときは createWork を送らな�
   expect(createWork).toHaveBeenCalledTimes(1)
   expect(checkWorkByImageHash).toHaveBeenCalledTimes(3)
   expect(doneActions()).toHaveLength(0)
-  expect(toastMock).toHaveBeenCalledWith("check failed")
+  expect(toastMock).toHaveBeenCalledWith("作品を確かめられませんでした")
   expect(isPostingRef.current).toBe(false)
 })
 

@@ -16,6 +16,7 @@ import {
   createHttpLink,
   InMemoryCache,
   type NormalizedCacheObject,
+  Observable,
   split,
 } from "@apollo/client/index"
 import { BatchHttpLink } from "@apollo/client/link/batch-http"
@@ -25,8 +26,12 @@ import { getMainDefinition } from "@apollo/client/utilities"
 import { getApps } from "firebase/app"
 import { getAuth, getIdToken } from "firebase/auth"
 import { config } from "~/config"
+import { createAuthRetryLink } from "~/lib/auth-retry-link"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
+import {
+  recoverAuthSession,
+  waitForSignedInUser,
+} from "~/lib/recover-auth-session"
 import {
   ORIGINAL_MESSAGE_KEY,
   serverErrorFallbackMessage,
@@ -98,7 +103,12 @@ const contextSetter: ContextSetter = async (operation, context) => {
   }
 
   // ログインの控えを書き戻している途中なら、戻るのを待ってからトークンを付ける
-  if (getAuth().currentUser === null) await waitForAuthRestore()
+  if (getAuth().currentUser === null) {
+    // 書き込みは、ページを開いた直後のログインの準備も待つ（読み取りまで待つとページの表示が遅れる）
+    await (isBatchable(operation.query)
+      ? waitForAuthRestore()
+      : waitForSignedInUser())
+  }
 
   const currentUser = getAuth().currentUser
   if (!currentUser) {
@@ -127,6 +137,11 @@ const contextSetter: ContextSetter = async (operation, context) => {
 }
 
 const authLink = setContext(contextSetter)
+
+const authRetryLink = createAuthRetryLink({
+  recoverSession: (operation) =>
+    recoverAuthSession(Boolean(operation.getContext().headers?.authorization)),
+})
 
 const errorLink = onError(({ graphQLErrors, networkError, operation }) => {
   if (!import.meta.env.DEV) return
@@ -160,37 +175,62 @@ const errorLink = onError(({ graphQLErrors, networkError, operation }) => {
 })
 
 /**
- * サーバーが日本語で返すエラー文を、画面の言語にする（toast などに error.message がそのまま出る）。
+ * API のエラー文を、画面の言語にする（toast などに error.message がそのまま出る）。通信の失敗の英語の文も同じ。
  * 元の文は extensions.originalMessage に残す（コインの不足などを文で見分けるコードが使う）
  */
-const serverErrorTranslationLink = new ApolloLink((operation, forward) =>
-  forward(operation).map((result) => {
-    if (!result.errors || result.errors.length === 0) return result
-    if (typeof window === "undefined") return result
-    const locale = getPathLocale(window.location.pathname)
-    if (locale === DEFAULT_LOCALE) return result
-    const i18n = getLinguiI18n(locale)
-    return {
-      ...result,
-      errors: result.errors.map((error) => {
-        const message = translateServerErrorMessage(
-          i18n,
-          error.message,
-          serverErrorFallbackMessage,
-        )
-        if (message === error.message) return error
-        return {
-          ...error,
-          message,
-          extensions: {
-            ...error.extensions,
-            [ORIGINAL_MESSAGE_KEY]: error.message,
-          },
+const serverErrorTranslationLink = new ApolloLink((operation, forward) => {
+  if (typeof window === "undefined") return forward(operation)
+
+  const translate = (message: string) =>
+    translateServerErrorMessage(
+      getLinguiI18n(getPathLocale(window.location.pathname)),
+      message,
+      serverErrorFallbackMessage,
+    )
+
+  return new Observable((observer) => {
+    const subscription = forward(operation).subscribe({
+      next(result) {
+        if (!result.errors || result.errors.length === 0) {
+          observer.next(result)
+          return
         }
-      }),
-    }
-  }),
-)
+        observer.next({
+          ...result,
+          errors: result.errors.map((error) => {
+            const message = translate(error.message)
+            if (message === error.message) return error
+            return {
+              ...error,
+              message,
+              extensions: {
+                ...error.extensions,
+                [ORIGINAL_MESSAGE_KEY]: error.message,
+              },
+            }
+          }),
+        })
+      },
+      error(error) {
+        // まとめて送った問い合わせは同じ error を受け取るので、訳すのは 1 回だけ
+        if (error instanceof Error && !(ORIGINAL_MESSAGE_KEY in error)) {
+          const original = error.message
+          Object.defineProperty(error, ORIGINAL_MESSAGE_KEY, {
+            value: original,
+          })
+          Object.defineProperty(error, "message", {
+            value: translate(original),
+            configurable: true,
+            writable: true,
+          })
+        }
+        observer.error(error)
+      },
+      complete: () => observer.complete(),
+    })
+    return () => subscription.unsubscribe()
+  })
+})
 
 const cache = new InMemoryCache({ typePolicies })
 
@@ -216,6 +256,7 @@ export const apolloClient: ApolloClient<NormalizedCacheObject> =
     link: errorLink
       .concat(serverErrorTranslationLink)
       .concat(viewerFilterLink)
+      .concat(authRetryLink)
       .concat(retryQueryLink)
       .concat(authLink)
       .concat(httpLink),

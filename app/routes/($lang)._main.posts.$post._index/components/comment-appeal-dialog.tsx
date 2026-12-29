@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, gql } from "@apollo/client/index"
 import { MessageSquareWarning } from "lucide-react"
@@ -44,7 +45,7 @@ export function CommentAppealDialog(props: Props) {
       setOpen(false)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

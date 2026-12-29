@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
@@ -263,7 +264,7 @@ function StudioBody(props: Props & { onClose: () => void }) {
       })
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : tl`購入できませんでした`,
+        toDisplayErrorMessage(error, tl`購入できませんでした`),
       )
       return
     }

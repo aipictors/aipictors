@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -131,7 +132,7 @@ export function NewUserSettingsForm() {
 
       navigate("/new/tags")
     } catch (error) {
-      toast(error instanceof Error ? error.message : t`保存できませんでした。`)
+      toast(toDisplayErrorMessage(error, t`保存できませんでした。`))
     }
   }
 

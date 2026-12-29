@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { FolderIcon, Loader2Icon } from "lucide-react"
@@ -54,9 +55,7 @@ export function WorkActionBookmark(props: Props) {
     } catch (error) {
       setIsBookmarked(!next)
       toast(
-        error instanceof Error
-          ? error.message
-          : t`ブックマークを変更できませんでした`,
+        toDisplayErrorMessage(error, t`ブックマークを変更できませんでした`),
       )
     }
   }

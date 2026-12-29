@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -56,9 +57,7 @@ export function UserLoginEditDialog(props: Props) {
       navigate(`/users/${nextLogin}`, { replace: true })
     } catch (error) {
       toast(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : t`変更できませんでした。ほかの人が使っている ID かもしれません`,
+        toDisplayErrorMessage(error, t`変更できませんでした。ほかの人が使っている ID かもしれません`),
       )
     }
   }

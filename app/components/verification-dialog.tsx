@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { RiGoogleFill } from "@remixicon/react"
@@ -68,9 +69,10 @@ function GoogleVerificationButton() {
         )
       } else {
         toast.error(
-          error instanceof Error && !code
-            ? error.message
-            : t`本人確認できませんでした。しばらくしてからお試しください。`,
+          toDisplayErrorMessage(
+            code ? null : error,
+            t`本人確認できませんでした。しばらくしてからお試しください。`,
+          ),
         )
       }
       setIsVerifying(false)

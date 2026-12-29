@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { AlertCircle, RefreshCw } from "lucide-react"
@@ -63,7 +64,7 @@ export function WorkImageAnalysisRequestCard(props: Props) {
       toast.success(t`AI判定の再依頼を送信しました。`)
     } catch (error) {
       if (error instanceof Error) {
-        toast.error(error.message)
+        toast.error(toDisplayErrorMessage(error))
         return
       }
 

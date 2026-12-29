@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { useState } from "react"
@@ -55,9 +56,7 @@ export function ThemeProposalNoteEditDialog(props: Props) {
       props.onUpdated?.()
     } catch (error) {
       toast(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : t`備考の更新に失敗しました`,
+        toDisplayErrorMessage(error, t`備考の更新に失敗しました`),
       )
     }
   }

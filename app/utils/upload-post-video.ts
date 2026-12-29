@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { toast } from "sonner"
 import { HqVideoUploadError, uploadHqVideo } from "~/utils/upload-hq-video"
 import { uploadPublicVideo } from "~/utils/upload-public-video"
@@ -38,7 +39,7 @@ export const uploadPostVideo = async (
       if (!(error instanceof HqVideoUploadError)) throw error
       if (error.code === "rejected") throw error
       if (error.code === "limit") {
-        toast(options.messages.limitFallback(error.message))
+        toast(options.messages.limitFallback(toDisplayErrorMessage(error)))
       } else if (error.code === "failed") {
         toast(options.messages.failedFallback)
       }

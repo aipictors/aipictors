@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
@@ -94,7 +95,7 @@ export function UserEventReportDialog(props: Props) {
       setOpen(false)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

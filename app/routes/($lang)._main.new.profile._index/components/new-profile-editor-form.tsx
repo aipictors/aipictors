@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -129,7 +130,7 @@ export function NewProfileEditorForm() {
       navigate("/new/settings")
     } catch (error) {
       // 失敗しても入力は残す
-      toast(error instanceof Error ? error.message : t`保存できませんでした。`)
+      toast(toDisplayErrorMessage(error, t`保存できませんでした。`))
     }
   }
 

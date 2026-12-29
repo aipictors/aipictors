@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Textarea } from "~/components/ui/textarea"
@@ -66,7 +67,7 @@ export function WorkActionMenu(props: Props) {
 
       toast(t`作品をモデレーター権限で非公開にしました`)
     } catch (error) {
-      toast(error instanceof Error ? error.message : t`非公開化に失敗しました`)
+      toast(toDisplayErrorMessage(error, t`非公開化に失敗しました`))
     }
   }
 
@@ -91,7 +92,7 @@ export function WorkActionMenu(props: Props) {
       setModeratorMessage("")
       setIsModeratorMessageOpen(false)
     } catch (error) {
-      toast(error instanceof Error ? error.message : t`通知送信に失敗しました`)
+      toast(toDisplayErrorMessage(error, t`通知送信に失敗しました`))
     }
   }
 

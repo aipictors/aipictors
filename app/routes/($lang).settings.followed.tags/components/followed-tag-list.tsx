@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -51,7 +52,7 @@ export function FollowedTagList(props: Props) {
       await onChanged()
       setRemovedNames((names) => names.filter((name) => name !== tagName))
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : t`戻せませんでした`)
+      toast.error(toDisplayErrorMessage(e, t`戻せませんでした`))
     }
   }
 
@@ -69,9 +70,7 @@ export function FollowedTagList(props: Props) {
     } catch (e) {
       setRemovedNames((names) => names.filter((name) => name !== tagName))
       toast.error(
-        e instanceof Error
-          ? e.message
-          : t({ message: `解除できませんでした`, context: "Failed" }),
+        toDisplayErrorMessage(e, t({ message: `解除できませんでした`, context: "Failed" })),
       )
     }
   }

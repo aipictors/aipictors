@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -189,7 +190,7 @@ export function SupportReceivedSummaryPage() {
       setCoinSummary(coinJson.data)
     } catch (error) {
       if (error instanceof Error) {
-        toast.error(error.message)
+        toast.error(toDisplayErrorMessage(error))
       }
     } finally {
       setIsLoading(false)

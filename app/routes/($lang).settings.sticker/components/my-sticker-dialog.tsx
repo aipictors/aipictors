@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { Link } from "~/lib/app/locale-router"
@@ -118,7 +119,7 @@ export function MyStickerDialog(props: Props) {
       props.onClose()
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : t`更新できませんでした`,
+        toDisplayErrorMessage(error, t`更新できませんでした`),
       )
     }
   }
@@ -177,7 +178,7 @@ export function MyStickerDialog(props: Props) {
     } catch (error) {
       // 回数の上限などの文言は API が返す
       toast.error(
-        error instanceof Error ? error.message : t`編集できませんでした`,
+        toDisplayErrorMessage(error, t`編集できませんでした`),
       )
       if (uploadedImageUrl) {
         await deleteUploadedImage(uploadedImageUrl)
@@ -203,7 +204,7 @@ export function MyStickerDialog(props: Props) {
       props.onClose()
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : t`削除できませんでした`,
+        toDisplayErrorMessage(error, t`削除できませんでした`),
       )
     }
   }

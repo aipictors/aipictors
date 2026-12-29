@@ -900,6 +900,7 @@ msgid "限定 {0}種・合わせて {1}種"
 msgstr "한정 {0}종 · 총 {1}종"
 
 #: app/hooks/use-pass-checkout.ts
+#: app/lib/server-error-messages.ts
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "로그인이 필요해요. 로그인한 후 다시 시도해 주세요."
 
@@ -9312,6 +9313,7 @@ msgstr "원하지 않는 요소(뭉개진 손 등)는 네거티브 프롬프트�
 msgid "報酬に使えるプレミアムコイン"
 msgstr "보상에 사용할 수 있는 프리미엄 코인"
 
+#: app/lib/server-error-messages.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "통신에 실패했어요. 연결을 확인하고 다시 시도해 주세요."
@@ -9948,6 +9950,11 @@ msgstr "어떤 점이 신경 쓰였나요?"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "違反の通報"
 msgstr "위반 신고"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。"
+msgstr "로그인을 확인하지 못했습니다. 다시 시도해 주세요. 계속되면 페이지를 새로고침하거나 다시 로그인해 주세요."
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
@@ -12768,6 +12775,11 @@ msgstr "응원 보내기"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "설정 → 수익 받기에서 참여할 수 있어요. 만 18세 이상이어야 하며, 일본 내 은행 계좌와 주소가 필요해요."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リクエスト内容に問題があります。"
+msgstr "요청 내용에 문제가 있습니다."
 
 #: app/config.ts
 msgctxt "meta"
@@ -55040,6 +55052,11 @@ msgstr "{0}코인(장당 {1})"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
 msgstr "작품별로 사용한 모델, 프롬프트, 네거티브 프롬프트, 시드 등의 생성 정보를 공개하고 참고하실 수 있습니다."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お探しのものが見つかりませんでした。"
+msgstr "찾으시는 항목을 찾을 수 없습니다."
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

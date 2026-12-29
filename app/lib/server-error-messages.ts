@@ -339,6 +339,8 @@ const knownMessages: readonly [key: string, descriptor: MessageDescriptor][] = [
   ["かけらが足りません", msg({ message: "かけらが足りません", context: "server-error" })],
   ["コインが足りません", msg({ message: "コインが足りません", context: "server-error" })],
   ["作品が存在しません", msg({ message: "作品が存在しません", context: "server-error" })],
+  ["ログインが必要です", msg`ログインが必要です。ログインしてから、もう一度お試しください。`],
+  ["リクエスト内容に問題があります", msg({ message: "リクエスト内容に問題があります。", context: "server-error" })],
   ["同意に失敗しました", msg({ message: "同意に失敗しました。", context: "server-error" })],
   ["存在しない履歴です", msg({ message: "存在しない履歴です。", context: "server-error" })],
   ["対象範囲が不正です", msg({ message: "対象範囲が不正です。", context: "server-error" })],
@@ -358,24 +360,97 @@ const knownMessages: readonly [key: string, descriptor: MessageDescriptor][] = [
   ["上限", msg({ message: "上限", context: "server-error" })],
 ]
 
+const loginUnconfirmedMessage = msg({
+  message:
+    "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。",
+  context: "server-error",
+})
+
+const invalidRequestMessage = msg({
+  message: "リクエスト内容に問題があります。",
+  context: "server-error",
+})
+
+const notFoundMessage = msg({
+  message: "お探しのものが見つかりませんでした。",
+  context: "server-error",
+})
+
+const busyMessage = msg({
+  message: "アクセスが集中しています。少し待ってからもう一度お試しください。",
+  context: "server-error",
+})
+
+const networkMessage = msg`通信に失敗しました。接続を確認して、もう一度お試しください。`
+
+/**
+ * 英語で届くエラー文。サーバーの決まった文（aipictors-system の interface/errors）と、ブラウザ・Firebase の通信の失敗。
+ * ここに無い英語の文は、英語以外の画面では代わりの文になる
+ */
+const knownEnglishMessages: readonly [
+  pattern: RegExp,
+  descriptor: MessageDescriptor,
+][] = [
+  [/does not have valid authentication credentials/i, loginUnconfirmedMessage],
+  [
+    /^Login required$|^Unauthorized$/i,
+    msg`ログインが必要です。ログインしてから、もう一度お試しください。`,
+  ],
+  [
+    /does not have permission to execute/i,
+    msg({ message: "権限がありません", context: "server-error" }),
+  ],
+  [/^Some requested entity was not found/i, notFoundMessage],
+  [/^The client specified an invalid argument/i, invalidRequestMessage],
+  [
+    /overloaded|service is currently unavailable|deadline expired|resource has been exhausted|operation was aborted, typically/i,
+    busyMessage,
+  ],
+  [/^Insufficient coins/i, msg({ message: "コインが足りません", context: "server-error" })],
+  [
+    /^Failed to fetch$|^Load failed|^NetworkError when attempting|connection appears to be offline|network connection was lost|auth\/network-request-failed|^network error$/i,
+    networkMessage,
+  ],
+]
+
 const trimEnd = (value: string) => value.trim().replace(/[。.\s]+$/u, "")
 
 /** エラー文を元の日本語のまま保っておく場所（コードが文で原因を見分けるときに使う） */
 export const ORIGINAL_MESSAGE_KEY = "originalMessage"
 
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}]/u
+
 /**
- * サーバーのエラー文を画面の言語にする。日本語の画面は元の文のまま。
- * 日本語以外の画面で、訳がなく日本語を含む文は fallback（画面の言語の文）にする
+ * 画面の言語で書かれた文とみなせるか。
+ * 日本語・英語以外の画面では、英数字だけの文（英語の文・エラーのコード）と日本語の文を外す
+ */
+export const isScreenLanguageMessage = (locale: string, message: string) => {
+  if (locale === DEFAULT_LOCALE) return containsJapanese(message)
+  if (locale === "en") return !containsJapanese(message)
+  // 中国語の漢字は日本語と見分けられないので、かなで見る
+  const hasJapanese = locale.startsWith("zh")
+    ? KANA.test(message)
+    : containsJapanese(message)
+  return !hasJapanese && /[^\p{ASCII}]/u.test(message)
+}
+
+/**
+ * サーバーのエラー文を画面の言語にする。
+ * 訳がなく、画面の言語でもない文は fallback（画面の言語の文）にする
  */
 export const translateServerErrorMessage = (
   i18n: I18n,
   message: string,
   fallback: MessageDescriptor,
 ): string => {
-  if (i18n.locale === DEFAULT_LOCALE) return message
-  if (!containsJapanese(message)) return message
+  if (i18n.locale === DEFAULT_LOCALE && containsJapanese(message)) {
+    return message
+  }
   const descriptor = knownServerError(message)
-  return i18n._(descriptor ?? fallback)
+  if (descriptor !== null) return i18n._(descriptor)
+  return isScreenLanguageMessage(i18n.locale, message)
+    ? message
+    : i18n._(fallback)
 }
 
 // コメント欄では既知の文だけを表示し、通信例外の原文は出さない。
@@ -386,6 +461,9 @@ export function knownServerError(message: string) {
     if (normalized === key || (key.length >= 8 && normalized.includes(key))) {
       return descriptor
     }
+  }
+  for (const [pattern, descriptor] of knownEnglishMessages) {
+    if (pattern.test(normalized)) return descriptor
   }
   return null
 }

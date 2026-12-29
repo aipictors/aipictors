@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { Link } from "~/lib/app/locale-router"
@@ -68,7 +69,7 @@ export function StickerArticle(props: Props) {
       toast(t`マイスタンプに追加しました`)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : t`追加できませんでした`,
+        toDisplayErrorMessage(error, t`追加できませんでした`),
       )
     }
   }

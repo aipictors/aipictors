@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -111,9 +112,7 @@ function PickupEditContent(props: Props & { onClose: () => void }) {
       props.onClose()
     } catch (error) {
       toast(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : t`保存できませんでした`,
+        toDisplayErrorMessage(error, t`保存できませんでした`),
       )
     }
   }

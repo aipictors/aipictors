@@ -78,7 +78,7 @@ test("生の英文を表示せず、閉じる操作でエラーだけを消す",
       />
     </I18nProvider>,
   )
-  expect(view.getByRole("alert").textContent).toContain("送信に失敗しました")
+  expect(view.getByRole("alert").textContent).toContain("通信に失敗しました")
   fireEvent.click(view.getByRole("button", { name: "閉じる" }))
   expect(closed).toBe(true)
 })

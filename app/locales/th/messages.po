@@ -900,6 +900,7 @@ msgid "限定 {0}種・合わせて {1}種"
 msgstr "พิเศษ {0} แบบ รวมทั้งหมด {1} แบบ"
 
 #: app/hooks/use-pass-checkout.ts
+#: app/lib/server-error-messages.ts
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "ต้องเข้าสู่ระบบ กรุณาเข้าสู่ระบบแล้วลองอีกครั้ง"
 
@@ -9313,6 +9314,7 @@ msgstr "พรอมต์เชิงลบใช้สำหรับสิ่
 msgid "報酬に使えるプレミアムコイン"
 msgstr "เหรียญพรีเมียมที่ใช้เป็นรางวัลได้"
 
+#: app/lib/server-error-messages.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "การเชื่อมต่อล้มเหลว ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและลองอีกครั้ง"
@@ -9949,6 +9951,11 @@ msgstr "มีอะไรที่กวนใจคุณ?"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "違反の通報"
 msgstr "รายงานการละเมิด"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。"
+msgstr "ไม่สามารถยืนยันการเข้าสู่ระบบของคุณได้ กรุณาลองอีกครั้ง หากยังเกิดขึ้นอีก ให้โหลดหน้าใหม่หรือเข้าสู่ระบบอีกครั้ง"
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
@@ -12769,6 +12776,11 @@ msgstr "ส่งการสนับสนุน"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "เข้าร่วมจาก การตั้งค่า → รางวัลครีเอเตอร์ ต้องมีอายุ 18 ปีขึ้นไป และมีบัญชีธนาคารพร้อมที่อยู่ในญี่ปุ่น"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リクエスト内容に問題があります。"
+msgstr "คำขอมีปัญหา"
 
 #: app/config.ts
 msgctxt "meta"
@@ -55043,6 +55055,11 @@ msgstr "{0} เหรียญ (ใบละ {1})"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
 msgstr "สำหรับแต่ละผลงาน คุณสามารถเผยแพร่และดูข้อมูลการสร้าง เช่น โมเดล พรอมต์ พรอมต์เชิงลบ และซีดได้"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お探しのものが見つかりませんでした。"
+msgstr "ไม่พบสิ่งที่คุณกำลังมองหา"
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

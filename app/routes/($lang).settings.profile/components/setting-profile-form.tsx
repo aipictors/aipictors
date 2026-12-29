@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
@@ -334,9 +335,7 @@ export function SettingProfileForm(props: Props) {
       })
     } catch (error) {
       toast(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : tl`プロフィールの更新に失敗しました。`,
+        toDisplayErrorMessage(error, tl`プロフィールの更新に失敗しました。`),
       )
       return
     }

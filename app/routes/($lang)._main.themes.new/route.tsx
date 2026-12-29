@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
@@ -138,7 +139,7 @@ export default function NewUserThemePage() {
       navigate(`/events/${slug}`)
     } catch (error) {
       toast(
-        error instanceof Error ? error.message : t`お題を立てられませんでした`,
+        toDisplayErrorMessage(error, t`お題を立てられませんでした`),
       )
     }
   }

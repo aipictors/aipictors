@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -179,7 +180,7 @@ export function AddStickerDialog(props: Props) {
       onClose()
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
       await deleteUploadedImage(uploadedImageUrl)
     }

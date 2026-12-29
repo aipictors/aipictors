@@ -900,6 +900,7 @@ msgid "限定 {0}種・合わせて {1}種"
 msgstr "{0} exklusiva · totalt {1}"
 
 #: app/hooks/use-pass-checkout.ts
+#: app/lib/server-error-messages.ts
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "Vänligen logga in och försök igen."
 
@@ -9313,6 +9314,7 @@ msgstr "Använd negativ prompt för sådant du inte vill ha (som trasiga händer
 msgid "報酬に使えるプレミアムコイン"
 msgstr "Premiummynt du kan använda"
 
+#: app/lib/server-error-messages.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "Nätverksfel. Kontrollera din anslutning och försök igen."
@@ -9949,6 +9951,11 @@ msgstr "Vad störde dig?"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "違反の通報"
 msgstr "Rapportera överträdelser"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。"
+msgstr "Det gick inte att bekräfta din inloggning. Försök igen. Om det fortsätter, ladda om sidan eller logga in på nytt."
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
@@ -12769,6 +12776,11 @@ msgstr "Skicka stöd"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "Delta via Inställningar → Kreatörsbelöningar. Du måste vara 18 år eller äldre och ha ett japanskt bankkonto och adress."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リクエスト内容に問題があります。"
+msgstr "Det är något fel med begäran."
 
 #: app/config.ts
 msgctxt "meta"
@@ -55042,6 +55054,11 @@ msgstr "{0} mynt ({1} st)"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
 msgstr "För varje verk kan du publicera och se genereringsinformation som modell, prompt, negativ prompt och seed."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お探しのものが見つかりませんでした。"
+msgstr "Det du sökte kunde inte hittas."
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

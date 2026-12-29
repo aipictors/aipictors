@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation } from "@apollo/client/index"
 import { useSearchParams } from "@remix-run/react"
@@ -120,9 +121,7 @@ export function LoginForm() {
       .catch((error) => {
         console.error(tl`メール認証によるログインに失敗しました:`, error)
         setEmailTokenError(
-          error instanceof Error
-            ? error.message
-            : tl`メール認証に失敗しました。`,
+          toDisplayErrorMessage(error, tl`メール認証に失敗しました。`),
         )
       })
   }, [emailToken, loginWithEmailTokenMutation, navigate, t])

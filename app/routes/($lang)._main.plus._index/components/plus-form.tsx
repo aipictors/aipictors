@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLoyaltyStatus } from "~/lib/loyalty-perks"
 import { PlusLoyaltyPerks } from "~/routes/($lang)._main.plus._index/components/plus-loyalty-perks"
 import { useLingui } from "@lingui/react/macro"
@@ -318,7 +319,7 @@ export function PlusForm() {
       )
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsSubmitting(false)
@@ -378,9 +379,7 @@ export function PlusForm() {
       )
     } catch (error) {
       toast(
-        isDefaultLocale && error instanceof Error
-          ? error.message
-          : tl`休止の手続きに失敗しました。`,
+        toDisplayErrorMessage(error, tl`休止の手続きに失敗しました。`),
       )
     } finally {
       setIsSubmitting(false)
@@ -410,9 +409,7 @@ export function PlusForm() {
       toast(tl`休止を取り消しました。これまでどおり続きます。`)
     } catch (error) {
       toast(
-        isDefaultLocale && error instanceof Error
-          ? error.message
-          : tl`休止の取り消しに失敗しました。`,
+        toDisplayErrorMessage(error, tl`休止の取り消しに失敗しました。`),
       )
     } finally {
       setIsSubmitting(false)
@@ -461,7 +458,7 @@ export function PlusForm() {
       toast(tl`解約を取り消しました。引き続きご利用いただけます。`)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsSubmitting(false)
@@ -582,7 +579,7 @@ export function PlusForm() {
       }, 1200)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsSubmitting(false)
@@ -638,7 +635,7 @@ export function PlusForm() {
     } catch (error) {
       setIsPlanChangeDialogOpen(false)
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsPlanChangePreviewLoading(false)

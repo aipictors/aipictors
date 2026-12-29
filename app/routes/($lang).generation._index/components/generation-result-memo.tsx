@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
@@ -52,7 +53,7 @@ export function GenerationResultMemo(props: Props) {
       toast(memo.trim() === "" ? t`メモを消しました` : t`メモを保存しました`)
     } catch (error) {
       toast(
-        error instanceof Error ? error.message : t`メモを保存できませんでした`,
+        toDisplayErrorMessage(error, t`メモを保存できませんでした`),
       )
     }
   }

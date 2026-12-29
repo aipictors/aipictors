@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -52,7 +53,7 @@ export function FoldersList(props: Props) {
       toast(t`コレクションを削除しました`)
       props.refetch()
     } catch (error) {
-      toast(error instanceof Error ? error.message : t`削除できませんでした`)
+      toast(toDisplayErrorMessage(error, t`削除できませんでした`))
     }
     setDeletingFolder(null)
   }

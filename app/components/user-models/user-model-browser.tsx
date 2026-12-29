@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, SearchIcon, UploadIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
@@ -267,7 +268,7 @@ export function UserModelBrowser(props: Props) {
         <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
           <p className="font-medium">{t`モデルを読み込めませんでした`}</p>
           <p className="mt-1 text-muted-foreground">
-            {query.error instanceof Error ? query.error.message : ""}
+            {toDisplayErrorMessage(query.error)}
           </p>
           <Button
             size="sm"

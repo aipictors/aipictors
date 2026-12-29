@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { isApolloError } from "@apollo/client/errors"
 import { useMutation, useQuery } from "@apollo/client/index"
@@ -85,7 +86,7 @@ export function WithdrawAccountForm(props: {
       window.location.assign("/")
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
         return
       }
 

@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -228,7 +229,7 @@ function UserStatusDialog(props: {
       props.onClose()
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : tl`更新できませんでした`,
+        toDisplayErrorMessage(error, tl`更新できませんでした`),
       )
     }
   }

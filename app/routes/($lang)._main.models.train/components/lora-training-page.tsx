@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { Trans, useLingui } from "@lingui/react/macro"
 import {
   ClockIcon,
@@ -44,7 +45,7 @@ export function LoraTrainingPage() {
       setInfo(await fetchLoraTrainingInfo())
       setLoadError(null)
     } catch (error) {
-      setLoadError(error instanceof Error ? error.message : String(error))
+      setLoadError(toDisplayErrorMessage(error))
     }
   }
 
@@ -191,7 +192,7 @@ function LoraTrainingForm(props: {
         const url = await uploader.upload(file, TRAINING_IMAGE_MAX_SIZE)
         setImageUrls((urls) => (urls.includes(url) ? urls : [...urls, url]))
       } catch (error) {
-        toast(error instanceof Error ? error.message : String(error))
+        toast(toDisplayErrorMessage(error))
       } finally {
         setUploading((n) => n - 1)
       }
@@ -234,7 +235,7 @@ function LoraTrainingForm(props: {
       setIsPrivate(false)
       await props.onCreated()
     } catch (error) {
-      toast(error instanceof Error ? error.message : String(error))
+      toast(toDisplayErrorMessage(error))
     } finally {
       setSubmitting(false)
     }
@@ -496,7 +497,7 @@ function LoraTrainingJobs(props: {
       )
       await props.onChanged()
     } catch (error) {
-      toast(error instanceof Error ? error.message : String(error))
+      toast(toDisplayErrorMessage(error))
     } finally {
       setCanceling(null)
     }

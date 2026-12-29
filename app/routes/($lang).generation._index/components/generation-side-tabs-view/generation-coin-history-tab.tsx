@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -193,7 +194,7 @@ export function GenerationCoinHistoryTab() {
       setHasMore(ledger.length === INITIAL_LOAD_COUNT)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsLoading(false)
@@ -212,7 +213,7 @@ export function GenerationCoinHistoryTab() {
       setHasMore(ledger.length === LOAD_MORE_COUNT)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsLoadingMore(false)

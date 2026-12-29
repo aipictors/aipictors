@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { graphql } from "gql.tada"
@@ -48,9 +49,7 @@ export function WorkCreatorNote(props: {
       toast(t`作者コメントを保存しました`)
     } catch (error) {
       toast(
-        error instanceof Error && error.message !== ""
-          ? error.message
-          : t`保存できませんでした`,
+        toDisplayErrorMessage(error, t`保存できませんでした`),
       )
     }
   }

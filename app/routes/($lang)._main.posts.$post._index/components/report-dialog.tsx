@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import {
@@ -74,7 +75,7 @@ export function ReportDialog(props: Props) {
       })
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

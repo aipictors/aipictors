@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { isApolloError } from "@apollo/client/errors"
@@ -123,9 +124,9 @@ export function SNSConnectSection() {
       }
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast.error(error.message || t`紐付けに失敗しました`)
+        toast.error(toDisplayErrorMessage(error, t`紐付けに失敗しました`))
       } else if (error instanceof Error) {
-        toast.error(error.message)
+        toast.error(toDisplayErrorMessage(error))
       }
     } finally {
       setIsLinking(false)
@@ -145,7 +146,7 @@ export function SNSConnectSection() {
       toast.success(t`${provider?.name}アカウントの紐付けを解除しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast.error(error.message || t`紐付け解除に失敗しました`)
+        toast.error(toDisplayErrorMessage(error, t`紐付け解除に失敗しました`))
       }
     }
   }
@@ -172,9 +173,9 @@ export function SNSConnectSection() {
       )
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast.error(error.message)
+        toast.error(toDisplayErrorMessage(error))
       } else if (error instanceof Error) {
-        toast.error(error.message)
+        toast.error(toDisplayErrorMessage(error))
       }
     }
   }

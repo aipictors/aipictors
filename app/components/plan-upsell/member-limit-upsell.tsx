@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -80,9 +81,7 @@ export function MemberLimitUpsell(props: Props) {
       window.location.assign(url)
     } catch (error) {
       toast(
-        locale === DEFAULT_LOCALE && error instanceof Error
-          ? error.message
-          : tl`決済画面を開けませんでした。`,
+        toDisplayErrorMessage(error, tl`決済画面を開けませんでした。`),
       )
       setIsCoinLoading(false)
     }

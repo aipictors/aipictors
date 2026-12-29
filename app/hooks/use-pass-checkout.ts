@@ -1,9 +1,9 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { useState } from "react"
 import { toast } from "sonner"
-import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import { createTrialCheckout } from "~/lib/trial-api"
 import {
   hasViewerRequestSession,
@@ -34,7 +34,7 @@ type CheckoutOptions = {
  * /plus を経由せず、生成画面のダイアログなどからそのまま決済に進めるようにするため
  */
 export function usePassCheckout() {
-  const { t: tl, i18n } = useLingui()
+  const { t: tl } = useLingui()
 
   const [mutation] = useMutation(createPassCheckoutSessionMutation)
 
@@ -77,9 +77,7 @@ export function usePassCheckout() {
     } catch (error) {
       // 日本語ではエラーの文を出す
       toast(
-        i18n.locale === DEFAULT_LOCALE && error instanceof Error
-          ? error.message
-          : tl`エラーが発生しました。`,
+        toDisplayErrorMessage(error, tl`エラーが発生しました。`),
       )
     } finally {
       setLoadingKey(null)

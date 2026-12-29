@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useLocation, useSearchParams } from "@remix-run/react"
 import { useContext, useEffect, useRef, useState } from "react"
@@ -209,7 +210,7 @@ export function PointsSettingsForm() {
     } catch (error) {
       setHasLoadError(true)
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     } finally {
       setIsLoading(false)
@@ -372,7 +373,7 @@ export function PointsSettingsForm() {
       } catch (error) {
         setConfirmedPremiumCoins(null)
         setPremiumPurchaseError(
-          error instanceof Error ? error.message : tl`エラーが発生しました`,
+          toDisplayErrorMessage(error, tl`エラーが発生しました`),
         )
       } finally {
         setIsConfirmingPremiumPurchase(false)

@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { AppLoadingPage } from "~/components/app/app-loading-page"
 import { ChatMessageListContent } from "~/routes/($lang)._main.messages.$recipient/components/chat-message-list-content"
 import { MessageInput } from "~/routes/($lang)._main.support.chat/components/message-input"
@@ -25,7 +26,7 @@ export function ChatMessageView (props: Props) {
       })
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

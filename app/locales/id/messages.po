@@ -900,6 +900,7 @@ msgid "限定 {0}種・合わせて {1}種"
 msgstr "{0} eksklusif · total {1}"
 
 #: app/hooks/use-pass-checkout.ts
+#: app/lib/server-error-messages.ts
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "Masuk diperlukan. Silakan masuk, lalu coba lagi."
 
@@ -9313,6 +9314,7 @@ msgstr "Gunakan prompt negatif untuk hal-hal yang tidak Anda inginkan (seperti t
 msgid "報酬に使えるプレミアムコイン"
 msgstr "Koin premium yang dapat digunakan untuk hadiah"
 
+#: app/lib/server-error-messages.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi."
@@ -9949,6 +9951,11 @@ msgstr "Apa yang mengganggu Anda?"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "違反の通報"
 msgstr "Laporkan pelanggaran"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。"
+msgstr "Kami tidak dapat memastikan login Anda. Silakan coba lagi. Jika terus terjadi, muat ulang halaman atau login kembali."
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
@@ -12769,6 +12776,11 @@ msgstr "Kirim dukungan"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "Ikuti melalui Pengaturan → Hadiah kreator. Anda harus berusia 18+ dan memiliki rekening bank serta alamat di Jepang."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リクエスト内容に問題があります。"
+msgstr "Ada masalah dengan permintaan ini."
 
 #: app/config.ts
 msgctxt "meta"
@@ -55042,6 +55054,11 @@ msgstr "{0} koin ({1} per gambar)"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
 msgstr "Untuk setiap karya, Anda dapat mempublikasikan dan melihat informasi pembuatan seperti model, prompt, prompt negatif, dan seed yang digunakan."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お探しのものが見つかりませんでした。"
+msgstr "Yang Anda cari tidak ditemukan."
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

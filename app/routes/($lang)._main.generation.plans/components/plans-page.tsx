@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { markCheckoutStarted } from "~/utils/checkout-recovery-storage"
 import { PassPlanList } from "~/routes/($lang)._main.plus._index/components/pass-plan-list"
@@ -48,7 +49,7 @@ export function PlanPage() {
       window.location.assign(pageURL)
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

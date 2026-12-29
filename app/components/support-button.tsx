@@ -4,6 +4,7 @@
  * - 指定コイン数に対する消費内訳と獲得ptのプレビュー表示
  * - ポイント不足時にコイン購入決済ができる
  */
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -424,7 +425,7 @@ function SupportButtonContent({
       onSuccess?.()
     } catch (e) {
       if (e instanceof Error) {
-        toast.error(e.message)
+        toast.error(toDisplayErrorMessage(e))
       }
     } finally {
       isSubmittingRef.current = false

@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import {
@@ -179,9 +180,7 @@ export function usePremiumCheckoutConfirmation(args: {
       } catch (error) {
         setConfirmedPremiumCoins(null)
         const message =
-          error instanceof Error
-            ? error.message
-            : i18n._(msg`エラーが発生しました`)
+          toDisplayErrorMessage(error, i18n._(msg`エラーが発生しました`))
         setPremiumPurchaseError(message)
         toast.error(message)
       } finally {

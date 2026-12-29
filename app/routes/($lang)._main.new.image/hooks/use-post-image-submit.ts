@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLazyQuery, useMutation } from "@apollo/client/index"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
@@ -465,7 +466,7 @@ export function usePostImageSubmit(props: Props) {
         await clearPersistedPostDrafts()
       } catch (error) {
         if (error instanceof Error) {
-          toast(error.message)
+          toast(toDisplayErrorMessage(error))
         }
 
         await Promise.all(
@@ -517,7 +518,7 @@ export function usePostImageSubmit(props: Props) {
 
     const failPost = async (error: unknown) => {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
       await Promise.all(
         uploadedImageUrls.map((url) => deleteUploadedImage(url)),

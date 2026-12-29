@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { gql, useLazyQuery, useMutation, useQuery } from "@apollo/client/index"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
@@ -319,9 +320,7 @@ export default function NewThemeProposalPage() {
       navigate("/themes/proposals/mine")
     } catch (error) {
       toast.error(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : tl`送信できませんでした`,
+        toDisplayErrorMessage(error, tl`送信できませんでした`),
       )
     }
   }
@@ -419,7 +418,11 @@ export default function NewThemeProposalPage() {
                   (trimmedTheme.length >= 2 && !isDuplicateResultFresh)
                 }
                 isChecked={isDuplicateResultFresh}
-                error={duplicateCheck.error?.message ?? null}
+                error={
+                  duplicateCheck.error
+                    ? toDisplayErrorMessage(duplicateCheck.error)
+                    : null
+                }
                 duplicates={duplicateThemes}
                 isLoggedOut={authContext.isNotLoggedIn}
               />

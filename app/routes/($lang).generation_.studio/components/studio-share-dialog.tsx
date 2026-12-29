@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLazyQuery, useMutation } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import { Loader2Icon, RefreshCwIcon, XIcon } from "lucide-react"
@@ -178,7 +179,7 @@ export function StudioShareDialog(props: Props) {
       setTagText("")
       toast(t`公開しました`)
     } catch (error) {
-      toast(error instanceof Error ? error.message : t`公開できませんでした`)
+      toast(toDisplayErrorMessage(error, t`公開できませんでした`))
     } finally {
       setIsSubmitting(false)
     }

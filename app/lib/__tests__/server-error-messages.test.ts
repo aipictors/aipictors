@@ -62,6 +62,38 @@ describe("translateServerErrorMessage", () => {
   })
 })
 
+describe("英語で届くエラー文", () => {
+  const unauthenticated =
+    "The request does not have valid authentication credentials for the operation."
+
+  test("ログインの確認の失敗は、日本語の画面では日本語で出す", () => {
+    expect(translate("ja", unauthenticated)).toContain(
+      "ログインを確認できませんでした",
+    )
+  })
+
+  test("サーバーの決まった英語の文は、日本語の画面でどれも日本語になる", () => {
+    for (const message of [
+      "The operation was aborted, typically due to a concurrency issue such as a sequencer check failure or transaction abort.",
+      "The deadline expired before the operation could complete.",
+      "Some requested entity was not found.",
+      "The client specified an invalid argument.",
+      "The caller does not have permission to execute the specified operation.",
+      "The service is currently unavailable.",
+      "UNKONOW",
+      "D1_ERROR: D1 DB is overloaded.",
+      "Firebase: Error (auth/network-request-failed).",
+    ]) {
+      expect(translate("ja", message)).toMatch(/[ぁ-ん]/)
+    }
+  })
+
+  test("英語以外の画面では、知らない英語の文は代わりの文になる", () => {
+    const fallback = i18nOf("fr")._(serverErrorFallbackMessage)
+    expect(translate("fr", "Unexpected token in JSON")).toBe(fallback)
+  })
+})
+
 describe("getOriginalErrorMessage", () => {
   test("extensions に残した元の文を返す", () => {
     expect(

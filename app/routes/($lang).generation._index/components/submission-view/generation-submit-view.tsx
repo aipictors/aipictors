@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import {
   useApolloClient,
   useMutation,
@@ -219,7 +220,7 @@ export function GenerationSubmissionView(props: Props) {
       window.location.reload()
     } catch (error) {
       if (error instanceof Error) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }
@@ -680,7 +681,7 @@ export function GenerationSubmissionView(props: Props) {
           setIsGeminiLimitOpen(true)
           return
         }
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }

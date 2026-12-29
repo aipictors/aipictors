@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
@@ -34,9 +35,7 @@ export function LiteDayTrialCard(props: Props) {
       props.onStarted()
     } catch (error) {
       toast(
-        error instanceof Error && error.message
-          ? error.message
-          : t`始められませんでした`,
+        toDisplayErrorMessage(error, t`始められませんでした`),
       )
     }
   }

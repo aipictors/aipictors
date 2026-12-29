@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -185,7 +186,7 @@ export function WorkAutoModerationAppeal(props: { workId: string }) {
       setIsOpen(false)
       void refetch()
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : t`送れませんでした`)
+      toast.error(toDisplayErrorMessage(error, t`送れませんでした`))
     }
   }
 

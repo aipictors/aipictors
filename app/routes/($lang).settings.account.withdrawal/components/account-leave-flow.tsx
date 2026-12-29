@@ -1,5 +1,5 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
-import { isApolloError } from "@apollo/client/errors"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { AlertTriangle, PauseCircle, Trash2 } from "lucide-react"
@@ -89,9 +89,10 @@ export function AccountLeaveFlow(props: { initialStep?: Step }) {
       window.scrollTo({ top: 0 })
     } catch (error) {
       toast(
-        error instanceof Error && isApolloError(error)
-          ? error.message
-          : t`一時停止できませんでした。時間をおいてもう一度お試しください。`,
+        toDisplayErrorMessage(
+          error,
+          t`一時停止できませんでした。時間をおいてもう一度お試しください。`,
+        ),
       )
     }
   }

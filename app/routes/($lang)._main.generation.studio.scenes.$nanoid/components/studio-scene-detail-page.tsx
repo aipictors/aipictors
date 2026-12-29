@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { useLingui } from "@lingui/react/macro"
 import type { ResultOf } from "gql.tada"
@@ -105,7 +106,7 @@ export function StudioSceneDetailPage(props: Props) {
       setIsReportOpen(false)
       setReason("")
     } catch (error) {
-      toast(error instanceof Error ? error.message : t`通報できませんでした`)
+      toast(toDisplayErrorMessage(error, t`通報できませんでした`))
     }
   }
 

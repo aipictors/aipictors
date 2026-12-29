@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import type { MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -591,7 +592,7 @@ const useRemovedWorks = (works: Work[] | undefined) => {
         toast(message)
       } catch (error) {
         setRemovedIds((current) => current.filter((id) => id !== work.id))
-        toast.error(error instanceof Error ? error.message : String(error))
+        toast.error(toDisplayErrorMessage(error))
       }
     },
   }

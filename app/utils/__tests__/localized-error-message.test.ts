@@ -30,10 +30,27 @@ describe("toLocalizedErrorMessage", () => {
     ).toBe("Failed")
   })
 
-  test("日本語を含まない文はどの画面でも出す", () => {
+  test("画面の言語でない英語の文は出さない", () => {
+    const error = new Error("Something exploded")
+    expect(toLocalizedErrorMessage(i18nOf("ja"), error, "失敗")).toBe("失敗")
+    expect(toLocalizedErrorMessage(i18nOf("ko"), error, "실패")).toBe("실패")
+    expect(toLocalizedErrorMessage(i18nOf("en"), error, "Failed")).toBe(
+      "Something exploded",
+    )
+  })
+
+  test("通信の失敗は、画面の言語の文にする", () => {
     expect(
-      toLocalizedErrorMessage(i18nOf("ko"), new Error("Network error"), "실패"),
-    ).toBe("Network error")
+      toLocalizedErrorMessage(i18nOf("ja"), new TypeError("Load failed"), "失敗"),
+    ).toContain("通信に失敗しました")
+  })
+
+  test("GraphQL のエラーは訳してあるので、英数字だけの文でもそのまま出す", () => {
+    const error = new Error("Koin tidak cukup")
+    error.name = "ApolloError"
+    expect(toLocalizedErrorMessage(i18nOf("id"), error, "Gagal")).toBe(
+      "Koin tidak cukup",
+    )
   })
 
   test("文がないとき・Error でないときは代わりの文", () => {

@@ -900,6 +900,7 @@ msgid "限定 {0}種・合わせて {1}種"
 msgstr "{0} exclusifs · {1} au total"
 
 #: app/hooks/use-pass-checkout.ts
+#: app/lib/server-error-messages.ts
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "Connexion requise. Veuillez vous connecter, puis réessayez."
 
@@ -9313,6 +9314,7 @@ msgstr "Utilisez le prompt négatif pour ce que vous ne voulez pas voir (comme d
 msgid "報酬に使えるプレミアムコイン"
 msgstr "Pièces premium utilisables pour les récompenses"
 
+#: app/lib/server-error-messages.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "Erreur de réseau. Vérifiez votre connexion et réessayez."
@@ -9949,6 +9951,11 @@ msgstr "Qu'est-ce qui vous a dérangé ?"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "違反の通報"
 msgstr "Signaler une infraction"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。"
+msgstr "Impossible de confirmer votre connexion. Veuillez réessayer. Si le problème persiste, rechargez la page ou reconnectez-vous."
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
@@ -12769,6 +12776,11 @@ msgstr "Envoyer un soutien"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "Pour participer, allez dans « Paramètres → Réception des revenus ». Vous devez avoir plus de 18 ans et posséder un compte bancaire ainsi qu'une adresse au Japon."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リクエスト内容に問題があります。"
+msgstr "La requête contient une erreur."
 
 #: app/config.ts
 msgctxt "meta"
@@ -55042,6 +55054,11 @@ msgstr "{0} pièces ({1} par image)"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
 msgstr "Pour chaque œuvre, vous pouvez publier et consulter les informations de génération telles que le modèle, le prompt, le prompt négatif et la graine (seed)."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お探しのものが見つかりませんでした。"
+msgstr "Nous n'avons pas trouvé ce que vous cherchiez."
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

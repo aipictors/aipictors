@@ -900,6 +900,7 @@ msgid "限定 {0}種・合わせて {1}種"
 msgstr "Độc quyền {0} loại · Tổng cộng {1} loại"
 
 #: app/hooks/use-pass-checkout.ts
+#: app/lib/server-error-messages.ts
 msgid "ログインが必要です。ログインしてから、もう一度お試しください。"
 msgstr "Bạn cần đăng nhập. Vui lòng đăng nhập rồi thử lại."
 
@@ -9313,6 +9314,7 @@ msgstr "Trong negative prompt, hãy viết những gì bạn không muốn xuấ
 msgid "報酬に使えるプレミアムコイン"
 msgstr "Xu premium có thể dùng làm phần thưởng"
 
+#: app/lib/server-error-messages.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "Lỗi kết nối. Vui lòng kiểm tra mạng và thử lại."
@@ -9949,6 +9951,11 @@ msgstr "Điều gì làm bạn bận tâm?"
 #: app/routes/($lang)._main.help._index/components/help-parts.tsx
 msgid "違反の通報"
 msgstr "Báo cáo vi phạm"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "ログインを確認できませんでした。もう一度お試しください。続くときはページを再読み込みするか、ログインし直してください。"
+msgstr "Không thể xác nhận đăng nhập của bạn. Vui lòng thử lại. Nếu vẫn tiếp diễn, hãy tải lại trang hoặc đăng nhập lại."
 
 #: app/components/model-library/model-library.tsx
 msgid "生成時間は 1 枚の目安です。待ち人数による待ち時間は別にかかります"
@@ -12769,6 +12776,11 @@ msgstr "Gửi ủng hộ"
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "参加は「設定 → 収益の受け取り」から。18 歳以上で、日本の銀行口座と住所が必要です。"
 msgstr "Tham gia từ “Cài đặt → Nhận doanh thu”. Bạn phải từ 18 tuổi trở lên, có tài khoản ngân hàng và địa chỉ tại Nhật Bản."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "リクエスト内容に問題があります。"
+msgstr "Yêu cầu có vấn đề."
 
 #: app/config.ts
 msgctxt "meta"
@@ -55042,6 +55054,11 @@ msgstr "{0} xu ({1} mỗi ảnh)"
 #: app/routes/($lang)._main.about._index/route.tsx
 msgid "作品ごとに、使ったモデル・プロンプト・ネガティブプロンプト・シードなどの生成情報を公開・参照できます。"
 msgstr "Đối với mỗi tác phẩm, bạn có thể công khai và tham khảo thông tin tạo ảnh như mô hình, prompt, negative prompt và seed đã sử dụng."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "お探しのものが見つかりませんでした。"
+msgstr "Không tìm thấy nội dung bạn đang tìm."
 
 #. placeholder {0}: props.periodLabel
 #: app/routes/($lang)._main.rankings._index/components/support-period-ranking-list.tsx

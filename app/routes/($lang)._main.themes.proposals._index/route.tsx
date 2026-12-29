@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
@@ -232,9 +233,7 @@ export function ThemeProposalsPageContent(
       void statusCounts.refetch()
     } catch (error) {
       toast.error(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : tl`取り消せませんでした`,
+        toDisplayErrorMessage(error, tl`取り消せませんでした`),
       )
     }
   }
@@ -271,9 +270,7 @@ export function ThemeProposalsPageContent(
       }
     } catch (error) {
       toast.error(
-        error instanceof Error && error.message.length > 0
-          ? error.message
-          : tl`いいねできませんでした`,
+        toDisplayErrorMessage(error, tl`いいねできませんでした`),
       )
     } finally {
       setPendingLikeIds((ids) => ids.filter((id) => id !== proposal.id))

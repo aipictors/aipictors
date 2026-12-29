@@ -1,3 +1,4 @@
+import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
@@ -37,7 +38,7 @@ export function AccountPasswordForm() {
       toast(t`パスワードを変更しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
-        toast(error.message)
+        toast(toDisplayErrorMessage(error))
       }
     }
   }
