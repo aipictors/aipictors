@@ -212,23 +212,26 @@ export function HomeWorksShelf(props: {
                         {index + 1}
                       </span>
                     )}
-                    <span className="absolute right-1.5 bottom-1.5 flex items-center gap-0.5 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[11px] text-white tabular-nums">
+                    <span className="absolute bottom-1.5 left-1.5 flex items-center gap-0.5 rounded-full bg-black/55 px-1.5 py-0.5 font-bold text-[11px] text-white tabular-nums">
                       <HeartGlyph className="size-3 fill-pink-500 text-pink-500" />
                       {work.likesCount}
                     </span>
                   </div>
                   <p className="line-clamp-1 font-medium text-xs">{title}</p>
                 </Link>
-                {/* 一覧からそのままいいね（他の欄と同じ部品。リンクの外に置いて作品ページへ移らないように） */}
-                <div className="absolute top-0.5 right-0.5">
-                  <LikeButton
-                    size={44}
-                    targetWorkId={work.id}
-                    targetWorkOwnerUserId={work.user?.id ?? ""}
-                    defaultLikedCount={work.likesCount}
-                    isBackgroundNone={true}
-                    strokeWidth={2}
-                  />
+                {/* 一覧からそのままいいね（他の欄と同じ部品。リンクの外に置いて作品ページへ移らないように）。
+                    ほかの一覧とそろえて画像の右下に置く（下に題名があるので、画像と同じ正方形の枠を重ねて位置を決める） */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 aspect-square">
+                  <div className="pointer-events-auto absolute right-0 bottom-0">
+                    <LikeButton
+                      size={44}
+                      targetWorkId={work.id}
+                      targetWorkOwnerUserId={work.user?.id ?? ""}
+                      defaultLikedCount={work.likesCount}
+                      isBackgroundNone={true}
+                      strokeWidth={2}
+                    />
+                  </div>
                 </div>
               </div>
             </li>
