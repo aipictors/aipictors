@@ -139,8 +139,14 @@ const contextSetter: ContextSetter = async (operation, context) => {
 const authLink = setContext(contextSetter)
 
 const authRetryLink = createAuthRetryLink({
-  recoverSession: (operation) =>
-    recoverAuthSession(Boolean(operation.getContext().headers?.authorization)),
+  recoverSession: (operation) => {
+    const authorization = operation.getContext().headers?.authorization
+    return recoverAuthSession(
+      typeof authorization === "string"
+        ? authorization.replace("Bearer ", "")
+        : null,
+    )
+  },
 })
 
 const errorLink = onError(({ graphQLErrors, networkError, operation }) => {

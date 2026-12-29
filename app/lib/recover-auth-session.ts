@@ -26,17 +26,32 @@ export const waitForSignedInUser = async () => {
   await waitForAuthRestore()
 }
 
-/** API に「ログインしていない」と断られたとき、ログインを確かめ直す。送り直してよければ true */
-export const recoverAuthSession = async (hadToken: boolean) => {
+/** 取り直している途中のトークン。同時に断られた問い合わせは、1 回の取り直しを一緒に待つ */
+let pendingRefresh: Promise<string> | null = null
+
+/**
+ * API に「ログインしていない」と断られたとき、ログインを確かめ直す。送り直してよければ true
+ * @param sentToken 断られた問い合わせに付けていたトークン（付けていなければ null）
+ */
+export const recoverAuthSession = async (sentToken: string | null) => {
   if (getApps().length === 0) return false
   await waitForSignedInUser()
   const user = getAuth().currentUser
   if (user === null) return false
-  // トークンを付けずに送っていたなら、付けて送り直すだけでよい
-  if (!hadToken) return true
+  // トークンを付けずに送っていたか、送ったあとに新しくなっていれば、今のものを付けて送り直すだけでよい
+  if (sentToken === null) return true
+  const currentToken = await (pendingRefresh ?? getIdToken(user))
+  if (currentToken !== sentToken) return true
+  if (pendingRefresh !== null) {
+    await pendingRefresh
+    return true
+  }
   const now = Date.now()
   if (now - lastForceRefreshAt < FORCE_REFRESH_INTERVAL_MS) return false
   lastForceRefreshAt = now
-  await getIdToken(user, true)
+  pendingRefresh = getIdToken(user, true).finally(() => {
+    pendingRefresh = null
+  })
+  await pendingRefresh
   return true
 }
