@@ -467,10 +467,11 @@ export function GenerationTaskEditableCard(props: Props) {
           >
             <GenerationHistoryThumbnail
               originalUrl={normalizedImageUrl}
-              // 縦長・横長でも切り取らず、正方形の枠の中に全体を収める
+              // 縦長・横長でも切り取らず、正方形の枠の中に全体を収める。
+              // iPad の Safari では height:100% が効かず元の高さではみ出すので、枠いっぱいに絶対配置で敷く
               className={cn(
                 `generation-image-${props.taskNanoid}`,
-                "size-full object-contain",
+                "absolute inset-0 size-full object-contain",
               )}
               loading="lazy"
               decoding="async"

@@ -22,7 +22,7 @@ export function GenerationTransparencyFrame(props: Props) {
     <div className="flex size-full items-center justify-center">
       <div
         className={cn(
-          "generation-checker max-h-full max-w-full",
+          "generation-checker relative max-h-full max-w-full",
           props.width >= props.height ? "w-full" : "h-full",
         )}
         style={{ aspectRatio: `${props.width} / ${props.height}` }}
