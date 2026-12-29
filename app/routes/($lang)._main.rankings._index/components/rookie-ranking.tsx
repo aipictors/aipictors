@@ -165,6 +165,7 @@ export function RookieRanking(props: Props) {
           month={month ?? 0}
           day={day ?? null}
           weekIndex={null}
+          isFixedAwards
         />
       ) : (
         <RankingWorkList

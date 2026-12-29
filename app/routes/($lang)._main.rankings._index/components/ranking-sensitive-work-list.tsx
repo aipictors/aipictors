@@ -16,7 +16,16 @@ type Props = {
   weekIndex: number | null
   /** 日間で、お題の作品を除いた集計（DAILY_NO_THEME）を出す */
   isDailyNoTheme?: boolean
+  /** ルーキーランキングなど、渡した awards をそのまま出す（通常のランキングで取り直して上書きしない） */
+  isFixedAwards?: boolean
 }
+
+/** ログイン中は通常のランキングを取り直して（いいね済みなどを反映して）出す。固定の一覧は取り直さない */
+export const shouldRefetchSensitiveWorkAwards = (state: {
+  isLoading: boolean
+  isNotLoggedIn: boolean
+  isFixedAwards?: boolean
+}) => !state.isFixedAwards && !state.isLoading && !state.isNotLoggedIn
 
 export function RankingSensitiveWorkList(props: Props) {
   const appContext = useContext(AuthContext)
@@ -24,7 +33,11 @@ export function RankingSensitiveWorkList(props: Props) {
   const works = props.awards
 
   const { data: awardWorks } = useQuery(workAwardsQuery, {
-    skip: appContext.isLoading || appContext.isNotLoggedIn,
+    skip: !shouldRefetchSensitiveWorkAwards({
+      isLoading: appContext.isLoading,
+      isNotLoggedIn: appContext.isNotLoggedIn,
+      isFixedAwards: props.isFixedAwards,
+    }),
     variables: {
       offset: 0,
       limit: 200,
