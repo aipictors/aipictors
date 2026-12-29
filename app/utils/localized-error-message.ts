@@ -1,5 +1,5 @@
 import type { I18n } from "@lingui/core"
-import { containsJapanese } from "~/hooks/use-content-text"
+import { containsJapanese } from "~/utils/contains-japanese"
 import { getLinguiI18n } from "~/lib/i18n/lingui"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 import {

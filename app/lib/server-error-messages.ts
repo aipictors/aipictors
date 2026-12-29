@@ -1,6 +1,6 @@
 import type { I18n, MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
-import { containsJapanese } from "~/hooks/use-content-text"
+import { containsJapanese } from "~/utils/contains-japanese"
 import { DEFAULT_LOCALE } from "~/lib/i18n/locales"
 
 /**

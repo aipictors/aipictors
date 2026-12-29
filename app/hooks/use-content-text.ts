@@ -2,6 +2,7 @@ import { useLocation } from "@remix-run/react"
 import { DEFAULT_LOCALE, INTERNATIONAL_LOCALE } from "~/lib/i18n/locales"
 import { getPathLocale } from "~/utils/locale-path"
 
+// 同じ判定の関数が utils/contains-japanese.ts にもある（React に依存しない lib・utils はそちらを使う）
 const JAPANESE = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u
 
 export const containsJapanese = (text: string) => JAPANESE.test(text)
