@@ -10923,6 +10923,7 @@ msgid "登録できなかったものがあります。あとからでも追加�
 msgstr "Vissa kunde inte läggas till. Du kan lägga till dem senare."
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -33052,6 +33053,10 @@ msgctxt "gacha-prize"
 msgid "虹色のふちと紙吹雪、右下にふたりのぴくたーちゃん"
 msgstr "Regnbågsfärgad kant med konfetti, två Pictor-chan längst ner till höger"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
+msgid "サムネイルにする画像を選んでください"
+msgstr "Välj en bild att använda som miniatyr"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見る区分を選ぶには"
 msgstr "Hur man väljer kategori"
@@ -34993,6 +34998,7 @@ msgstr "ControlNet kan inte användas med {controlNetUnsupportedLabel}-modeller 
 msgid "着けました"
 msgstr "Utrustad"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -46310,6 +46316,7 @@ msgid "シーン・人物・ポーズ・カメラ・表情・プロンプトを�
 msgstr "Slumpar en scen, person, pose, kamera, uttryck och prompt. Den nuvarande kompositionen kommer att ersättas (du kan återställa den med \"Ångra\")."
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "画像を選び直す"
 msgstr "Välj en annan bild"
 
@@ -52867,6 +52874,7 @@ msgid "画像からキャラの特徴を読めませんでした。言葉で入�
 msgstr "Kunde inte läsa bilden. Beskriv karaktären med ord"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "アップロード中…"
 msgstr "Laddar upp…"
 
@@ -55703,6 +55711,7 @@ msgid "AIpictorsの歩みと展望 - これまでの軌跡と今後の開発計�
 msgstr "Aipictors resa och vision - Tidigare milstolpar och framtida utvecklingsplaner"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx

@@ -10922,6 +10922,7 @@ msgid "登録できなかったものがあります。あとからでも追加�
 msgstr "Einige konnten nicht hinzugefügt werden. Du kannst sie später hinzufügen."
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -33051,6 +33052,10 @@ msgctxt "gacha-prize"
 msgid "虹色のふちと紙吹雪、右下にふたりのぴくたーちゃん"
 msgstr "Regenbogenrand mit Konfetti, zwei Pictor-chan unten rechts"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
+msgid "サムネイルにする画像を選んでください"
+msgstr "Bitte wähle ein Bild als Miniaturansicht aus"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見る区分を選ぶには"
 msgstr "Wie man die Einstufung wählt"
@@ -34992,6 +34997,7 @@ msgstr "ControlNet ist für {controlNetUnsupportedLabel}-Modelle nicht verfügba
 msgid "着けました"
 msgstr "Angelegt"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -46309,6 +46315,7 @@ msgid "シーン・人物・ポーズ・カメラ・表情・プロンプトを�
 msgstr "Kombiniert Szene, Person, Pose, Kamera, Ausdruck und Prompt zufällig. Die aktuelle Komposition wird ersetzt (kann über „Rückgängig“ wiederhergestellt werden)."
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "画像を選び直す"
 msgstr "Anderes Bild auswählen"
 
@@ -52866,6 +52873,7 @@ msgid "画像からキャラの特徴を読めませんでした。言葉で入�
 msgstr "Die Charaktermerkmale konnten nicht aus dem Bild gelesen werden. Bitte beschreibe sie mit Worten"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "アップロード中…"
 msgstr "Wird hochgeladen …"
 
@@ -55702,6 +55710,7 @@ msgid "AIpictorsの歩みと展望 - これまでの軌跡と今後の開発計�
 msgstr "Aipictors Reise und Vision – Bisherige Meilensteine und zukünftige Entwicklungspläne"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx

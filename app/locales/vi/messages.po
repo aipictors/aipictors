@@ -10923,6 +10923,7 @@ msgid "登録できなかったものがあります。あとからでも追加�
 msgstr "Có một số thẻ không thể thêm. Bạn có thể thêm chúng sau."
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -33052,6 +33053,10 @@ msgctxt "gacha-prize"
 msgid "虹色のふちと紙吹雪、右下にふたりのぴくたーちゃん"
 msgstr "Viền cầu vồng với pháo giấy, hai Pictor-chan ở góc dưới bên phải"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
+msgid "サムネイルにする画像を選んでください"
+msgstr "Vui lòng chọn hình ảnh làm hình thu nhỏ"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見る区分を選ぶには"
 msgstr "Cách chọn phân loại xem"
@@ -34993,6 +34998,7 @@ msgstr "Không thể dùng ControlNet với mô hình {controlNetUnsupportedLabe
 msgid "着けました"
 msgstr "Đã trang bị"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -46310,6 +46316,7 @@ msgid "シーン・人物・ポーズ・カメラ・表情・プロンプトを�
 msgstr "Ngẫu nhiên sắp xếp cảnh, nhân vật, tư thế, camera, biểu cảm và prompt. Bố cục hiện tại sẽ bị thay thế (bạn có thể khôi phục bằng \"Hoàn tác\")"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "画像を選び直す"
 msgstr "Chọn hình ảnh khác"
 
@@ -52867,6 +52874,7 @@ msgid "画像からキャラの特徴を読めませんでした。言葉で入�
 msgstr "Không thể đọc đặc điểm nhân vật từ hình ảnh. Vui lòng nhập bằng lời"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "アップロード中…"
 msgstr "Đang tải lên…"
 
@@ -55703,6 +55711,7 @@ msgid "AIpictorsの歩みと展望 - これまでの軌跡と今後の開発計�
 msgstr "Hành trình và Tầm nhìn Aipictors - Cột mốc đã qua và kế hoạch phát triển tương lai"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx

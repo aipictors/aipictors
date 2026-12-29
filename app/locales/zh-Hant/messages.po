@@ -10922,6 +10922,7 @@ msgid "登録できなかったものがあります。あとからでも追加�
 msgstr "部分項目無法新增，之後也可以再新增。"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -33051,6 +33052,10 @@ msgctxt "gacha-prize"
 msgid "虹色のふちと紙吹雪、右下にふたりのぴくたーちゃん"
 msgstr "彩虹色邊緣與紙吹雪，右下角有兩位 Pictor-chan"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
+msgid "サムネイルにする画像を選んでください"
+msgstr "請選擇一張作為縮圖的圖片"
+
 #: app/routes/($lang)._main.help.ratings/route.tsx
 msgid "見る区分を選ぶには"
 msgstr "如何選擇分級"
@@ -34992,6 +34997,7 @@ msgstr "{controlNetUnsupportedLabel} 模型無法使用 ControlNet（仍可使�
 msgid "着けました"
 msgstr "已裝備"
 
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-item-video-thumbnail.tsx
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
@@ -46309,6 +46315,7 @@ msgid "シーン・人物・ポーズ・カメラ・表情・プロンプトを�
 msgstr "隨機組合場景、人物、姿勢、攝影機、表情與提示詞。目前的構圖將會被替換（可透過「還原」復原）"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "画像を選び直す"
 msgstr "重新選擇圖片"
 
@@ -52866,6 +52873,7 @@ msgid "画像からキャラの特徴を読めませんでした。言葉で入�
 msgstr "無法從圖片讀取角色特徵，請用文字輸入"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 msgid "アップロード中…"
 msgstr "上傳中…"
 
@@ -55702,6 +55710,7 @@ msgid "AIpictorsの歩みと展望 - これまでの軌跡と今後の開発計�
 msgstr "Aipictors 的歷程與展望 - 過去的軌跡與未來的開發計畫"
 
 #: app/components/model-library/model-library-import-dialog.tsx
+#: app/components/model-library/model-library-upload-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/add-sticker-dialog.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
