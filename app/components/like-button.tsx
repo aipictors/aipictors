@@ -37,6 +37,10 @@ type Props = {
   isUsedShortcutKey?: boolean
   isTargetUserBlocked?: boolean
   isChoiceDialogDisabled?: boolean
+  /** 作品ページの大きいボタン。ほかの操作（推薦・共有など）より目立つよう、ピンクにしてハートを大きくする */
+  isEmphasized?: boolean
+  /** 画像の上ではなく文字の横などに置くとき。ハートの影を付けない */
+  isShadowNone?: boolean
 }
 
 export function LikeButton(props: Props): React.ReactNode {
@@ -206,6 +210,8 @@ export function LikeButton(props: Props): React.ReactNode {
         }
         requestAchievementCheck()
       } else {
+        // 押し間違いが増えていないかを見る（ボタンを大きくしたとき）
+        logEvent("unlike", { source: "work" })
         await deleteWorkLike({
           variables: {
             input: {
@@ -276,6 +282,31 @@ export function LikeButton(props: Props): React.ReactNode {
 
   const width = Math.floor((props.size ?? 40) * 25)
   const size = props.size ?? 40
+  const heartSize = props.isEmphasized
+    ? Math.round(size * 0.54)
+    : Math.floor(size / 2)
+  const backgroundClassName = props.isBackgroundNone
+    ? undefined
+    : !props.isEmphasized
+      ? "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+      : isLiked
+        ? "bg-pink-200 hover:bg-pink-200/80 dark:bg-pink-900/70 dark:hover:bg-pink-900"
+        : "bg-pink-50 ring-1 ring-pink-200 ring-inset hover:bg-pink-100 dark:bg-pink-950/50 dark:ring-pink-900 dark:hover:bg-pink-950"
+  const heartStroke = isLiked || props.isEmphasized ? "#E2264D" : "#9CA3AF"
+  const heartFill = isLiked ? "#E2264D" : props.isEmphasized ? "none" : "white"
+  // 画像の上のハートは、明るい絵でも見えるように薄い影を付ける
+  const heartClassName = cn(
+    props.isBackgroundNone &&
+      !props.isShadowNone &&
+      "drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]",
+    clicked ? (isLiked ? "like-animation" : "like-animation-end") : "",
+  )
+  const textClassName = cn(
+    "whitespace-nowrap font-bold text-sm",
+    props.isEmphasized
+      ? "text-pink-700 dark:text-pink-200"
+      : "text-gray-700 dark:text-gray-300",
+  )
 
   if (authContext.isLoading || authContext.isNotLoggedIn) {
     return (
@@ -291,11 +322,8 @@ export function LikeButton(props: Props): React.ReactNode {
             className={cn(
               props.isParticle && "like-button",
               "relative flex cursor-pointer items-center justify-center rounded-md",
-              {
-                "bg-secondary text-secondary-foreground hover:bg-secondary/80":
-                  !props.isBackgroundNone,
-                "opacity-50": isCreateLoading || isDeleteLoading,
-              },
+              backgroundClassName,
+              { "opacity-50": isCreateLoading || isDeleteLoading },
             )}
             style={{
               height: `${size}px`,
@@ -323,23 +351,15 @@ export function LikeButton(props: Props): React.ReactNode {
               }}
             >
               <HeartGlyph
-                className={cn(
-                  clicked
-                    ? isLiked
-                      ? "like-animation"
-                      : "like-animation-end"
-                    : "",
-                )}
-                size={Math.floor(size / 2)}
+                className={heartClassName}
+                size={heartSize}
                 strokeWidth={1.5}
-                fill={isLiked ? "#E2264D" : "white"}
-                stroke={isLiked ? "#E2264D" : "#9CA3AF"}
+                fill={heartFill}
+                stroke={heartStroke}
               />
             </div>
             {displayText && (
-              <span className="whitespace-nowrap font-bold text-gray-700 text-sm dark:text-gray-300">
-                {displayText}
-              </span>
+              <span className={textClassName}>{displayText}</span>
             )}
           </div>
         }
@@ -352,11 +372,8 @@ export function LikeButton(props: Props): React.ReactNode {
       className={cn(
         props.isParticle && "like-button",
         "relative flex items-center justify-center rounded-md",
-        {
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80":
-            !props.isBackgroundNone,
-          "opacity-50": isCreateLoading || isDeleteLoading,
-        },
+        backgroundClassName,
+        { "opacity-50": isCreateLoading || isDeleteLoading },
       )}
       style={{
         height: `${size}px`,
@@ -387,20 +404,14 @@ export function LikeButton(props: Props): React.ReactNode {
         }}
       >
         <HeartGlyph
-          className={cn(
-            clicked ? (isLiked ? "like-animation" : "like-animation-end") : "",
-          )}
-          size={Math.floor(size / 2)}
+          className={heartClassName}
+          size={heartSize}
           strokeWidth={1.5}
-          fill={isLiked ? "#E2264D" : "white"}
-          stroke={isLiked ? "#E2264D" : "#9CA3AF"}
+          fill={heartFill}
+          stroke={heartStroke}
         />
       </div>
-      {displayText && (
-        <span className="whitespace-nowrap font-bold text-gray-700 text-sm dark:text-gray-300">
-          {displayText}
-        </span>
-      )}
+      {displayText && <span className={textClassName}>{displayText}</span>}
     </button>
   )
 }

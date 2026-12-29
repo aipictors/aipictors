@@ -96,7 +96,7 @@ export function WorkAction(props: Props) {
           // 幅が足りないときは折り返す（320px で いいね の左が画面の外に切れていた）
           props.mode === "dialogLikeOnly"
             ? "w-full"
-            : "flex min-w-0 flex-wrap justify-end gap-2"
+            : "flex min-w-0 flex-wrap items-center justify-end gap-2"
         }
       >
         {props.mode === "dialogLikeOnly" ? (
@@ -115,7 +115,8 @@ export function WorkAction(props: Props) {
           // 通常モード：全てのアクションボタンを表示
           <>
             <LikeButton
-              size={40}
+              size={48}
+              isEmphasized={true}
               countLabel={props.likeButtonLabel ?? t`いいね`}
               defaultLiked={props.defaultLiked}
               defaultLikedCount={props.workLikesCount}

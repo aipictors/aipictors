@@ -32,9 +32,7 @@ const renderButton = (options: {
   const link = new ApolloLink((operation) => {
     if (operation.variables.input !== undefined) {
       options.likeInputs?.push(operation.variables.input)
-      options.likeFetchOptions?.push(
-        operation.getContext().fetchOptions ?? {},
-      )
+      options.likeFetchOptions?.push(operation.getContext().fetchOptions ?? {})
       return new Observable((observer) => {
         observer.next({ data: { createWorkLike: null } })
         observer.complete()
@@ -179,9 +177,7 @@ describe("匿名いいね", () => {
     const likeFetchOptions: Record<string, unknown>[] = []
     renderButton({ workId: "2003", userId: "viewer", likeFetchOptions })
     fireEvent.click(screen.getByRole("button", { name: "いいね" }))
-    await waitFor(() =>
-      expect(likeFetchOptions).toEqual([{ keepalive: true }]),
-    )
+    await waitFor(() => expect(likeFetchOptions).toEqual([{ keepalive: true }]))
   })
 
   test("作品画面で設定から決めた匿名を送る", async () => {
@@ -196,5 +192,45 @@ describe("匿名いいね", () => {
     await waitFor(() =>
       expect(likeInputs).toEqual([{ workId: "2002", isAnonymous: true }]),
     )
+  })
+})
+
+describe("いいねボタンの見た目", () => {
+  const renderLook = (props: Partial<Parameters<typeof LikeButton>[0]>) => {
+    const client = new ApolloClient({
+      cache: new InMemoryCache(),
+      link: ApolloLink.empty(),
+    })
+    render(
+      <MemoryRouter>
+        <ApolloProvider client={client}>
+          <LikeButton
+            targetWorkId="2001"
+            targetWorkOwnerUserId="owner"
+            defaultLikedCount={0}
+            {...props}
+          />
+        </ApolloProvider>
+      </MemoryRouter>,
+    )
+    return screen.getByRole("button", { name: "いいね" })
+  }
+
+  test("作品ページの大きいボタンはピンクで、ハートも大きい", () => {
+    const button = renderLook({ size: 48, isEmphasized: true })
+    expect(button.className).toContain("bg-pink-50")
+    expect(button.querySelector("svg")?.getAttribute("width")).toBe("26")
+  })
+
+  test("画像の上のハートにだけ影を付ける", () => {
+    const heartOf = (button: HTMLElement) =>
+      button.querySelector("svg")?.getAttribute("class") ?? ""
+    expect(heartOf(renderLook({ isBackgroundNone: true }))).toContain(
+      "drop-shadow",
+    )
+    cleanup()
+    expect(
+      heartOf(renderLook({ isBackgroundNone: true, isShadowNone: true })),
+    ).not.toContain("drop-shadow")
   })
 })

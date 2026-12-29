@@ -600,7 +600,7 @@ function RelationCard(props: { user: RelationUser; kind: Kind }) {
               </Link>
               <div className="absolute right-0 bottom-0">
                 <LikeButton
-                  size={40}
+                  size={44}
                   targetWorkId={work.id}
                   targetWorkOwnerUserId={work.user?.id ?? ""}
                   defaultLiked={work.isLiked}

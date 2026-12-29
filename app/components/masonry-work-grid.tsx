@@ -308,7 +308,7 @@ function WorkItem(props: WorkItemProps) {
           }}
         >
           <LikeButton
-            size={32}
+            size={44}
             targetWorkId={work.id}
             targetWorkOwnerUserId={work.user?.id ?? ""}
             defaultLiked={work.isLiked}

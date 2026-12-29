@@ -83,7 +83,7 @@ export function WorkRelatedList(props: Props) {
             />
             <div className="absolute right-0 bottom-0">
               <LikeButton
-                size={32}
+                size={44}
                 targetWorkId={work.id}
                 targetWorkOwnerUserId={work.userId}
                 defaultLiked={work.isLiked}
@@ -363,7 +363,7 @@ function WorkAuthorWorks(props: {
       />
       <div className="absolute right-0 bottom-0">
         <LikeButton
-          size={32}
+          size={44}
           targetWorkId={work.id}
           targetWorkOwnerUserId={work.userId}
           defaultLiked={work.isLiked}

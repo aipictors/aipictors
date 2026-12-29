@@ -280,10 +280,11 @@ function PodiumCard(props: {
           className="mt-1 max-w-full justify-center text-[11px] md:text-xs"
         />
       )}
-      <div className="relative z-10 mt-1 flex items-center gap-1 text-xs">
+      <div className="relative z-10 -my-0.5 flex items-center text-xs">
         <LikesCount count={likesOf(props.item)} />
         <LikeButton
-          size={32}
+          size={44}
+          isShadowNone={true}
           targetWorkId={work.id}
           targetWorkOwnerUserId={work.user?.id ?? ""}
           defaultLiked={work.isLiked ?? false}
@@ -436,7 +437,8 @@ function RankingListItem(props: {
       </div>
       <div className="relative z-10 shrink-0 lg:absolute lg:right-1 lg:bottom-1">
         <LikeButton
-          size={36}
+          size={44}
+          isShadowNone={true}
           targetWorkId={work.id}
           targetWorkOwnerUserId={work.user?.id ?? ""}
           defaultLiked={work.isLiked ?? false}

@@ -42,7 +42,7 @@ export function PictorRunArtworks(props: Props): React.ReactNode {
                 className="aspect-square w-full object-cover"
               />
             </a>
-            <div className="flex items-center gap-1 px-1.5 py-1">
+            <div className="flex items-center pl-1.5">
               <p
                 className="min-w-0 flex-1 truncate text-left font-bold text-[10px] text-slate-700"
                 title={work.userName}
@@ -50,7 +50,8 @@ export function PictorRunArtworks(props: Props): React.ReactNode {
                 {work.userName}
               </p>
               <LikeButton
-                size={28}
+                size={44}
+                isShadowNone={true}
                 targetWorkId={work.id}
                 targetWorkOwnerUserId={work.userId}
                 defaultLiked={false}

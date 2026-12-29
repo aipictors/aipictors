@@ -222,7 +222,7 @@ export function HomeWorksShelf(props: {
                 {/* 一覧からそのままいいね（他の欄と同じ部品。リンクの外に置いて作品ページへ移らないように） */}
                 <div className="absolute top-0.5 right-0.5">
                   <LikeButton
-                    size={40}
+                    size={44}
                     targetWorkId={work.id}
                     targetWorkOwnerUserId={work.user?.id ?? ""}
                     defaultLikedCount={work.likesCount}
