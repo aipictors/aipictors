@@ -339,6 +339,8 @@ const knownMessages: readonly [key: string, descriptor: MessageDescriptor][] = [
   ["かけらが足りません", msg({ message: "かけらが足りません", context: "server-error" })],
   ["コインが足りません", msg({ message: "コインが足りません", context: "server-error" })],
   ["作品が存在しません", msg({ message: "作品が存在しません", context: "server-error" })],
+  ["英語のつづりはアルファベットで入力してください", msg({ message: "英語のつづりはアルファベットで入力してください", context: "server-error" })],
+  ["名前は2文字以上で入力してください", msg({ message: "名前は2文字以上で入力してください", context: "server-error" })],
   ["ログインが必要です", msg`ログインが必要です。ログインしてから、もう一度お試しください。`],
   ["リクエスト内容に問題があります", msg({ message: "リクエスト内容に問題があります。", context: "server-error" })],
   ["同意に失敗しました", msg({ message: "同意に失敗しました。", context: "server-error" })],

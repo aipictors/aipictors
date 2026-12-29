@@ -95,6 +95,11 @@ const SETTINGS_PAGES: {
     label: msg({ message: `スタンプ`, context: "Stickers" }),
     description: msg`コメントで使うスタンプと、自分で作ったスタンプ`,
   },
+  {
+    href: "/settings/translation-names",
+    label: msg`翻訳で使う名前`,
+    description: msg`キャラ名などが、作品の自動翻訳で違う訳にならないように登録します`,
+  },
 ]
 
 const toSettingsPath = (pathname: string) => {

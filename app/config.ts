@@ -1669,6 +1669,11 @@ export const META: { [key: string]: MetaData } = {
     }),
     isIndex: false,
   },
+  SETTINGS_TRANSLATION_NAMES: {
+    title: msg`翻訳で使う名前`,
+    description: msg`キャラ名などが、作品の自動翻訳で違う訳にならないように登録します`,
+    isIndex: false,
+  },
   SETTINGS_STICKERS: {
     title: msg({ message: "スタンプ設定", context: "meta" }),
     description: msg({

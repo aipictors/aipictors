@@ -13,6 +13,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   Gift,
+  LanguagesIcon,
   MessagesSquareIcon,
   PaletteIcon,
   Radio,
@@ -170,6 +171,11 @@ export function SettingsNavigation() {
           href: "/settings/sticker",
           icon: StickerIcon,
           label: t({ message: `スタンプ`, context: "Stickers" }),
+        },
+        {
+          href: "/settings/translation-names",
+          icon: LanguagesIcon,
+          label: t`翻訳で使う名前`,
         },
         {
           href: "/models/library?section=mine",

@@ -188,6 +188,10 @@ msgstr "Guardaroba"
 msgid "いま増えているタグ"
 msgstr "Tag di tendenza"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "読みをローマ字に"
+msgstr "Romanizzato secondo la lettura"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "表示する優先度（全体の数字で均等割りして確率を算出、高いほど確率が高くなる）"
 msgstr "Priorità di visualizzazione (numeri più alti aumentano la probabilità)"
@@ -645,6 +649,7 @@ msgstr "Funzionalità"
 msgid "LoRAで使用中: {pickupModelName}"
 msgstr "In uso come LoRA: {pickupModelName}"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録できませんでした"
 msgstr "Registrazione non riuscita"
@@ -5468,6 +5473,10 @@ msgstr "Ripristina modifiche"
 msgid "ログインできない・アカウントが別になった"
 msgstr "Non riesco ad accedere / Sono finito su un altro account"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」を登録しました"
+msgstr "“{name}” è stato aggiunto"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "ログインして話しかける"
 msgstr "Accedi per chattare"
@@ -7001,6 +7010,10 @@ msgstr "Solo informazioni"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プレミアムコインのみ"
 msgstr "Solo monete premium"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」を登録しました。この名前を含む作品 {count} 件を、しばらくすると新しい翻訳に差し替えます"
+msgstr "“{name}” è stato aggiunto. A breve verrà aggiornata la traduzione di {count} tue opere con questo nome"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "共有できませんでした"
@@ -8720,6 +8733,10 @@ msgstr "Il tuo ID di accesso, nome visualizzato, indirizzo email, URL e data di 
 msgid "同じ内容を入れました。必要なら変えて作れます"
 msgstr "Contenuto inserito. Puoi modificarlo se necessario."
 
+#: app/routes/($lang)._main.new.image/components/post-form-auto-translate-note.tsx
+msgid "キャラ名などの訳し方を登録"
+msgstr "Imposta la traduzione dei nomi dei personaggi"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真の読み込みに失敗しました。もう一度お試しください。"
 msgstr "Caricamento foto fallito. Riprova."
@@ -9237,6 +9254,10 @@ msgstr "Donna in kimono"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "最近 {0}件"
 msgstr "Ultime {0} opere"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "空欄なら、読みをローマ字にします"
+msgstr "Se lasci vuoto, viene romanizzata la lettura giapponese"
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
@@ -10128,6 +10149,7 @@ msgstr "dal 2° mese {litePrice}/mese (tasse incl.) {usd}"
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "名前"
@@ -15279,6 +15301,11 @@ msgstr "Se non riesci a tornare indietro con nessuno di questi metodi,"
 msgid "カバー画像は未設定です。"
 msgstr "Nessuna immagine di copertina impostata."
 
+#: app/config.ts
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "キャラ名などが、作品の自動翻訳で違う訳にならないように登録します"
+msgstr "Registra i nomi dei personaggi e altri nomi perché la traduzione automatica non li alteri"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "ネガティブ:"
 msgstr "Negativo:"
@@ -19557,6 +19584,10 @@ msgstr "Gratis: 10 immagini al giorno. Lite 480 ¥, Standard 1.980 ¥ e Premium 
 msgid "解約に失敗しました。"
 msgstr "Impossibile annullare il piano."
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "英語のつづり（任意）"
+msgstr "Grafia inglese (facoltativa)"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "黒線"
@@ -20650,6 +20681,11 @@ msgstr "Le monete gratuite valgono 1pt ciascuna, mentre le monete premium valgon
 #: app/routes/($lang)._main.themes._index/components/theme-proposal-cta.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用します。"
 msgstr "Tutti possono proporre temi del giorno da 31 giorni a 3 mesi in anticipo. Le proposte chiudono 30 giorni prima, e verrà adottata quella con più mi piace."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "名前は2文字以上で入力してください"
+msgstr "Il nome deve contenere almeno 2 caratteri"
 
 #: app/routes/($lang).generation._index/components/generation-update-setting-confirm-dialog.tsx
 msgid "選択した作品で復元しますか？"
@@ -26262,6 +26298,11 @@ msgstr "Inizia a seguire per ricevere subito le nuove opere"
 msgid "好きなクリエイターのプランからコインで依頼できます。"
 msgstr "Puoi inviare commissioni con le monete tramite i piani dei tuoi creator preferiti."
 
+#. placeholder {0}: term.source
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{0}」の登録を消す"
+msgstr "Rimuovi “{0}”"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャ好き"
 msgstr "Fan della gacha"
@@ -26383,6 +26424,10 @@ msgstr "Vedi opera"
 #: app/components/market/market-seller-onboarding.tsx
 msgid "全年齢・R-15 の売上は、クリエイター報酬（Stripe での振込）に参加していれば 1 コイン 0.5 円で換金できます。"
 msgstr "Le vendite per tutte le età e R-15 possono essere convertite in denaro a 0,5 JPY per moneta se hai aderito al programma Ricompense per i creator (trasferimento Stripe)."
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "登録した名前"
+msgstr "Nomi registrati"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "あなたの実績"
@@ -30759,6 +30804,7 @@ msgstr "Sticker di {0}"
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "Annulla"
@@ -31687,6 +31733,10 @@ msgstr "Pubblica le immagini selezionate"
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "生成も、推しも、ガチャも。"
 msgstr "Genera, supporta e fai gacha."
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "まだ名前を登録していません"
+msgstr "Nessun nome registrato"
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "プライバシーポリシーを見る"
@@ -35208,6 +35258,14 @@ msgstr "Ops, sono inciampata!"
 msgid "投稿済み"
 msgstr "Pubblicato"
 
+#: app/config.ts
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.translation-names/route.tsx
+msgid "翻訳で使う名前"
+msgstr "Nomi per la traduzione"
+
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
 msgstr "Per tutte le età"
@@ -37141,6 +37199,10 @@ msgstr "Nessuna pubblicità, spunta di verifica"
 msgid "生成が終わらない・途中で止まる"
 msgstr "La generazione non finisce o si blocca a metà"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」の登録を消しました"
+msgstr "“{name}” è stato rimosso"
+
 #. placeholder {0}: product.fileCount
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0} 個"
@@ -37280,6 +37342,10 @@ msgstr "Nessun tag silenziato"
 msgctxt "prompt-keyword"
 msgid "品質"
 msgstr "Qualità"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "自分で入力した英語のタイトル・説明は変わりません。登録を消しても、今ある翻訳はそのまま残ります。"
+msgstr "I titoli e le descrizioni in inglese che hai inserito non cambiano. Se rimuovi un nome, le traduzioni esistenti restano."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -37680,6 +37746,10 @@ msgstr "Stato attuale: "
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "累計受取 pt"
 msgstr "Pt totali ricevuti"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「さん」などの呼び方まで含めて名前なら、そのまま登録してください"
+msgstr "Se un appellativo come “san” fa parte del nome, includilo"
 
 #. placeholder {0}: fourImages.regular - fourImages.discounted
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
@@ -39178,6 +39248,11 @@ msgstr "Il passaggio a un piano superiore ha effetto immediato e paghi solo la d
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プレミアムコイン500枚で、作品を7日間トップの「おすすめ作品」の先頭に PR の印付きで。スタンダード以上なら週1作品が無料です。"
 msgstr "Con 500 monete premium la tua opera apparirà in cima alle “Opere consigliate” per 7 giorni, con il simbolo PR. Gratis una volta a settimana dal piano Standard in su."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "英語のつづりはアルファベットで入力してください"
+msgstr "Inserisci la grafia inglese in caratteri latini"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "さっそく生成する"
@@ -42124,6 +42199,7 @@ msgstr "Arredamento"
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "追加"
 msgstr "Aggiungi"
 
@@ -43912,6 +43988,7 @@ msgstr "Limite mensile raggiunto · Aggiorna il piano per continuare"
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "変更を保存"
 msgstr "Salva le modifiche"
 
@@ -47359,6 +47436,10 @@ msgstr "Spazio / ↑ / clicca: salta - P: pausa - M: muto - Esc: chiudi"
 msgid "生成キャンセルの返却"
 msgstr "Rimborso per generazione annullata"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "キャラ名などを登録すると、作品のタイトルと説明を自動で翻訳するときに、意味で訳さず名前として扱います"
+msgstr "I nomi registrati qui, come quelli dei personaggi, vengono trattati come nomi e non tradotti in base al significato quando titoli e descrizioni sono tradotti automaticamente"
+
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "Più fedeltà alla posa"
@@ -50084,6 +50165,11 @@ msgstr "Stiamo registrando i compensi del supporto"
 msgid "このカードが X や Discord に大きく表示されます"
 msgstr "Questa card appare in grande su X, Discord e altro"
 
+#. placeholder {0}: term.source
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{0}」を編集"
+msgstr "Modifica “{0}”"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを編集"
 msgstr "Modifica piano"
@@ -50790,6 +50876,7 @@ msgstr "Dimensione"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "消せませんでした"
 msgstr "Impossibile eliminare"
 
@@ -55162,6 +55249,10 @@ msgstr "Pubblicato"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "Limite di 500 file"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+#~ msgid "例: 犬スマホさん"
+#~ msgstr "Es.: 犬スマホさん"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"

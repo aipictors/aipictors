@@ -188,6 +188,10 @@ msgstr "वार्डरोब"
 msgid "いま増えているタグ"
 msgstr "ट्रेंडिंग टैग"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "読みをローマ字に"
+msgstr "उच्चारण के अनुसार रोमन में"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "表示する優先度（全体の数字で均等割りして確率を算出、高いほど確率が高くなる）"
 msgstr "डिस्प्ले प्राथमिकता (अधिक संख्या से संभावना बढ़ती है)"
@@ -645,6 +649,7 @@ msgstr "फ़ीचर"
 msgid "LoRAで使用中: {pickupModelName}"
 msgstr "LoRA में उपयोग हो रहा है: {pickupModelName}"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録できませんでした"
 msgstr "रजिस्ट्रेशन विफल रहा"
@@ -5468,6 +5473,10 @@ msgstr "समायोजन रीसेट करें"
 msgid "ログインできない・アカウントが別になった"
 msgstr "लॉग इन नहीं हो रहा / अकाउंट अलग हो गया"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」を登録しました"
+msgstr "“{name}” जोड़ा गया"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "ログインして話しかける"
 msgstr "चैट करने के लिए लॉग इन करें"
@@ -7001,6 +7010,10 @@ msgstr "केवल जानकारी"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プレミアムコインのみ"
 msgstr "केवल प्रीमियम कॉइन"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」を登録しました。この名前を含む作品 {count} 件を、しばらくすると新しい翻訳に差し替えます"
+msgstr "“{name}” जोड़ा गया। इस नाम वाली आपकी {count} कृतियों का अनुवाद थोड़ी देर में अपडेट हो जाएगा"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "共有できませんでした"
@@ -8719,6 +8732,10 @@ msgstr "अकाउंट छोड़ते समय आपकी लॉग �
 msgid "同じ内容を入れました。必要なら変えて作れます"
 msgstr "वही कंटेंट डाल दिया गया है। ज़रूरत पड़ने पर आप इसे बदलकर बना सकते हैं"
 
+#: app/routes/($lang)._main.new.image/components/post-form-auto-translate-note.tsx
+msgid "キャラ名などの訳し方を登録"
+msgstr "कैरेक्टर के नामों का अनुवाद तय करें"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真の読み込みに失敗しました。もう一度お試しください。"
 msgstr "इमेज लोड करने में विफल। कृपया दोबारा कोशिश करें।"
@@ -9236,6 +9253,10 @@ msgstr "किमोनो में महिला"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "最近 {0}件"
 msgstr "हाल ही की {0} कृतियाँ"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "空欄なら、読みをローマ字にします"
+msgstr "खाली छोड़ने पर जापानी उच्चारण रोमन में लिखा जाएगा"
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
@@ -10127,6 +10148,7 @@ msgstr "दूसरे महीने से {litePrice}/महीना (ट�
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "名前"
@@ -15278,6 +15300,11 @@ msgstr "यदि आप इनमें से किसी भी तरीक
 msgid "カバー画像は未設定です。"
 msgstr "कोई कवर इमेज सेट नहीं है।"
 
+#: app/config.ts
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "キャラ名などが、作品の自動翻訳で違う訳にならないように登録します"
+msgstr "कैरेक्टर आदि के नाम दर्ज करें, ताकि ऑटोमैटिक अनुवाद में वे गलत न हों"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "ネガティブ:"
 msgstr "नेगेटिव:"
@@ -19555,6 +19582,10 @@ msgstr "फ़्री: रोज़ 10 इमेज। Lite ¥480, Standard ¥
 msgid "解約に失敗しました。"
 msgstr "हम आपका प्लान रद्द नहीं कर सके।"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "英語のつづり（任意）"
+msgstr "अंग्रेज़ी वर्तनी (वैकल्पिक)"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "黒線"
@@ -20648,6 +20679,11 @@ msgstr "हर फ़्री कॉइन 1pt और हर प्रीमि
 #: app/routes/($lang)._main.themes._index/components/theme-proposal-cta.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用します。"
 msgstr "कोई भी 31 दिन से 3 महीने आगे तक की थीम का प्रस्ताव दे सकता है। प्रस्ताव थीम के दिन से 30 दिन पहले बंद हो जाते हैं, और सबसे ज़्यादा लाइक वाले प्रस्ताव को अपनाया जाता है।"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "名前は2文字以上で入力してください"
+msgstr "नाम में कम से कम 2 अक्षर होने चाहिए"
 
 #: app/routes/($lang).generation._index/components/generation-update-setting-confirm-dialog.tsx
 msgid "選択した作品で復元しますか？"
@@ -26259,6 +26295,11 @@ msgstr "उनकी नई कृतियाँ सबसे पहले प�
 msgid "好きなクリエイターのプランからコインで依頼できます。"
 msgstr "आप अपने पसंदीदा क्रिएटर्स के प्लान से कॉइन देकर कमीशन दे सकते हैं।"
 
+#. placeholder {0}: term.source
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{0}」の登録を消す"
+msgstr "“{0}” हटाएं"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャ好き"
 msgstr "गाचा फ़ैन"
@@ -26380,6 +26421,10 @@ msgstr "कृतियाँ देखें"
 #: app/components/market/market-seller-onboarding.tsx
 msgid "全年齢・R-15 の売上は、クリエイター報酬（Stripe での振込）に参加していれば 1 コイン 0.5 円で換金できます。"
 msgstr "यदि आपने क्रिएटर रिवॉर्ड प्रोग्राम (Stripe ट्रांसफर) जॉइन किया है, तो सभी उम्र और R-15 सेल की कमाई को 1 कॉइन के बदले 0.5 येन की दर से कैश आउट किया जा सकता है।"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "登録した名前"
+msgstr "दर्ज किए गए नाम"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "あなたの実績"
@@ -30756,6 +30801,7 @@ msgstr "{0} के स्टिकर"
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "रद्द करें"
@@ -31684,6 +31730,10 @@ msgstr "चुनी गई इमेज एक साथ पोस्ट कर
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "生成も、推しも、ガチャも。"
 msgstr "जनरेट करें, सपोर्ट करें, गाचा खेलें। हर दिन।"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "まだ名前を登録していません"
+msgstr "अभी कोई नाम दर्ज नहीं है"
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "プライバシーポリシーを見る"
@@ -35205,6 +35255,14 @@ msgstr "अरे, मैं गिर गई!"
 msgid "投稿済み"
 msgstr "पोस्ट किया गया"
 
+#: app/config.ts
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.translation-names/route.tsx
+msgid "翻訳で使う名前"
+msgstr "अनुवाद के लिए नाम"
+
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
 msgstr "सभी उम्र के लिए"
@@ -37138,6 +37196,10 @@ msgstr "बिना विज्ञापन, वेरिफ़ाइड ब�
 msgid "生成が終わらない・途中で止まる"
 msgstr "जनरेशन कभी खत्म नहीं होती या अटक जाती है"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」の登録を消しました"
+msgstr "“{name}” हटाया गया"
+
 #. placeholder {0}: product.fileCount
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0} 個"
@@ -37277,6 +37339,10 @@ msgstr "कोई म्यूट किया गया टैग नहीं 
 msgctxt "prompt-keyword"
 msgid "品質"
 msgstr "क्वालिटी"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "自分で入力した英語のタイトル・説明は変わりません。登録を消しても、今ある翻訳はそのまま残ります。"
+msgstr "आपके खुद लिखे अंग्रेज़ी शीर्षक और विवरण नहीं बदलेंगे। नाम हटाने पर भी मौजूदा अनुवाद बने रहेंगे।"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -37677,6 +37743,10 @@ msgstr "वर्तमान: "
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "累計受取 pt"
 msgstr "कुल प्राप्त pt"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「さん」などの呼び方まで含めて名前なら、そのまま登録してください"
+msgstr "अगर “सान” जैसा संबोधन नाम का हिस्सा है, तो उसे भी साथ में दर्ज करें"
 
 #. placeholder {0}: fourImages.regular - fourImages.discounted
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
@@ -39175,6 +39245,11 @@ msgstr "अपग्रेड तुरंत लागू होते है�
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プレミアムコイン500枚で、作品を7日間トップの「おすすめ作品」の先頭に PR の印付きで。スタンダード以上なら週1作品が無料です。"
 msgstr "500 प्रीमियम कॉइन से आपकी कृति 7 दिनों तक होम पेज पर \"सुझाई गई कृतियाँ\" में सबसे पहले PR मार्क के साथ दिखेगी। Standard और ऊपर पर हफ़्ते में एक कृति मुफ़्त।"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "英語のつづりはアルファベットで入力してください"
+msgstr "अंग्रेज़ी वर्तनी रोमन अक्षरों में लिखें"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "さっそく生成する"
@@ -42121,6 +42196,7 @@ msgstr "फ़र्नीचर"
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "追加"
 msgstr "जोड़ें"
 
@@ -43909,6 +43985,7 @@ msgstr "इस महीने की लिमिट पूरी हुई, �
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "変更を保存"
 msgstr "बदलाव सेव करें"
 
@@ -47356,6 +47433,10 @@ msgstr "Space / ↑ / क्लिक: जंप · P: पॉज़ · M: म्
 msgid "生成キャンセルの返却"
 msgstr "कैंसिल किए गए जनरेशन के लिए रिफ़ंड"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "キャラ名などを登録すると、作品のタイトルと説明を自動で翻訳するときに、意味で訳さず名前として扱います"
+msgstr "यहां दर्ज किए गए कैरेक्टर आदि के नाम, शीर्षक और विवरण के ऑटोमैटिक अनुवाद में अर्थ से अनुवादित नहीं होते, बल्कि नाम ही माने जाते हैं"
+
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "पोज़ के अधिक करीब"
@@ -50081,6 +50162,11 @@ msgstr "आपके द्वारा प्राप्त सपोर्ट
 msgid "このカードが X や Discord に大きく表示されます"
 msgstr "यह कार्ड X, Discord और अन्य जगहों पर बड़ा दिखता है"
 
+#. placeholder {0}: term.source
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{0}」を編集"
+msgstr "“{0}” संपादित करें"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを編集"
 msgstr "प्लान एडिट करें"
@@ -50787,6 +50873,7 @@ msgstr "साइज"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "消せませんでした"
 msgstr "हटाया नहीं जा सका"
 
@@ -55159,6 +55246,10 @@ msgstr "पब्लिश किया गया"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "500 फाइलों की सीमा"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+#~ msgid "例: 犬スマホさん"
+#~ msgstr "जैसे: 犬スマホさん"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"

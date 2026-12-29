@@ -188,6 +188,10 @@ msgstr "Lemari pakaian"
 msgid "いま増えているタグ"
 msgstr "Tag yang sedang tren"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "読みをローマ字に"
+msgstr "Diromanisasi sesuai bacaannya"
+
 #: app/routes/($lang).settings.advertisements/_components/setting-advertisements-form.tsx
 msgid "表示する優先度（全体の数字で均等割りして確率を算出、高いほど確率が高くなる）"
 msgstr "Prioritas tampilan (probabilitas dihitung dari total angka, makin tinggi makin besar probabilitasnya)"
@@ -645,6 +649,7 @@ msgstr "Fitur"
 msgid "LoRAで使用中: {pickupModelName}"
 msgstr "Sedang digunakan sebagai LoRA: {pickupModelName}"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "登録できませんでした"
 msgstr "Pendaftaran gagal"
@@ -5468,6 +5473,10 @@ msgstr "Atur ulang penyesuaian"
 msgid "ログインできない・アカウントが別になった"
 msgstr "Tidak dapat masuk / akun menjadi berbeda"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」を登録しました"
+msgstr "“{name}” telah ditambahkan"
+
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
 msgid "ログインして話しかける"
 msgstr "Masuk untuk mengobrol"
@@ -7001,6 +7010,10 @@ msgstr "Hanya info"
 #: app/routes/($lang).requests.plans.$plan/route.tsx
 msgid "プレミアムコインのみ"
 msgstr "Hanya koin premium"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」を登録しました。この名前を含む作品 {count} 件を、しばらくすると新しい翻訳に差し替えます"
+msgstr "“{name}” telah ditambahkan. Terjemahan {count} karya Anda yang memuat nama ini akan segera diperbarui"
 
 #: app/routes/($lang).generation._index/components/generation-view/generation-canvas-actions.tsx
 msgid "共有できませんでした"
@@ -8720,6 +8733,10 @@ msgstr "ID masuk, nama tampilan, alamat email, URL, dan tanggal pendaftaran Anda
 msgid "同じ内容を入れました。必要なら変えて作れます"
 msgstr "Konten yang sama telah dimasukkan. Anda dapat mengubahnya jika perlu."
 
+#: app/routes/($lang)._main.new.image/components/post-form-auto-translate-note.tsx
+msgid "キャラ名などの訳し方を登録"
+msgstr "Atur terjemahan nama karakter"
+
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "写真の読み込みに失敗しました。もう一度お試しください。"
 msgstr "Gagal memuat foto. Silakan coba lagi."
@@ -9237,6 +9254,10 @@ msgstr "Wanita berkimono"
 #: app/routes/($lang)._main.tags._index/components/tags-index-view.tsx
 msgid "最近 {0}件"
 msgstr "{0} karya terbaru"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "空欄なら、読みをローマ字にします"
+msgstr "Jika dikosongkan, bacaan Jepangnya akan diromanisasi"
 
 #: app/components/user-models/user-model-limit-upgrade-dialog.tsx
 #: app/routes/($lang)._main.plus._index/components/pass-plan-description.tsx
@@ -10128,6 +10149,7 @@ msgstr "mulai bulan kedua {litePrice}/bln (termasuk pajak) {usd}"
 #: app/components/model-library/model-library-upload-dialog.tsx
 #: app/components/user-models/user-model-metadata-fields.tsx
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/studio/studio-characters.tsx
 #: app/routes/($lang).video-generation._index/components/video-character-field.tsx
 msgid "名前"
@@ -15279,6 +15301,11 @@ msgstr "Jika Anda tidak dapat kembali menggunakan metode apa pun,"
 msgid "カバー画像は未設定です。"
 msgstr "Gambar sampul belum diatur."
 
+#: app/config.ts
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+msgid "キャラ名などが、作品の自動翻訳で違う訳にならないように登録します"
+msgstr "Daftarkan nama karakter dan nama lainnya agar tidak salah diterjemahkan secara otomatis"
+
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "ネガティブ:"
 msgstr "Negatif:"
@@ -19557,6 +19584,10 @@ msgstr "Gratis: 10 gambar sehari. Lite ¥480, Standard ¥1.980, dan Premium ¥3.
 msgid "解約に失敗しました。"
 msgstr "Gagal membatalkan paket Anda."
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "英語のつづり（任意）"
+msgstr "Ejaan bahasa Inggris (opsional)"
+
 #: app/components/mosaic-editor.tsx
 #: app/routes/($lang)._main.new.image/components/post-form-auto-mosaic-bar.tsx
 msgid "黒線"
@@ -20650,6 +20681,11 @@ msgstr "Koin gratis dihitung sebagai 1 poin, dan koin premium dihitung sebagai 1
 #: app/routes/($lang)._main.themes._index/components/theme-proposal-cta.tsx
 msgid "31日後〜3か月先のお題を誰でも提案できます。お題の日の30日前に締め切り、いいねがいちばん多い案を採用します。"
 msgstr "Siapa pun dapat menyarankan tema harian 31 hari hingga 3 bulan ke depan. Saran ditutup 30 hari sebelumnya, dan usulan dengan suka terbanyak akan digunakan."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "名前は2文字以上で入力してください"
+msgstr "Nama harus terdiri dari minimal 2 karakter"
 
 #: app/routes/($lang).generation._index/components/generation-update-setting-confirm-dialog.tsx
 msgid "選択した作品で復元しますか？"
@@ -26261,6 +26297,11 @@ msgstr "Ikuti untuk mendapatkan karya baru dengan cepat"
 msgid "好きなクリエイターのプランからコインで依頼できます。"
 msgstr "Anda dapat mengajukan komisi menggunakan koin dari paket kreator favorit Anda."
 
+#. placeholder {0}: term.source
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{0}」の登録を消す"
+msgstr "Hapus “{0}”"
+
 #: app/components/gacha/gacha-achievements.ts
 msgid "ガチャ好き"
 msgstr "Penggemar Gacha"
@@ -26382,6 +26423,10 @@ msgstr "Lihat karya"
 #: app/components/market/market-seller-onboarding.tsx
 msgid "全年齢・R-15 の売上は、クリエイター報酬（Stripe での振込）に参加していれば 1 コイン 0.5 円で換金できます。"
 msgstr "Pendapatan dari karya semua umur dan R-15 dapat dicairkan dengan kurs 0,5 JPY per koin jika Anda bergabung dengan program hadiah kreator (transfer Stripe)."
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "登録した名前"
+msgstr "Nama terdaftar"
 
 #: app/routes/($lang)._main.achievements._index/components/achievements-page.tsx
 msgid "あなたの実績"
@@ -30758,6 +30803,7 @@ msgstr "Stiker oleh {0}"
 #: app/routes/($lang).my.events/route.tsx
 #: app/routes/($lang).settings.advertisements/_components/settings-advertisements-delete-confirm-dialog.tsx
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 #: app/routes/($lang).video-generation._index/components/video-task-card.tsx
 msgid "キャンセル"
 msgstr "Batal"
@@ -31686,6 +31732,10 @@ msgstr "Posting gambar yang dipilih"
 #: app/routes/($lang)._main.plus._index/route.tsx
 msgid "生成も、推しも、ガチャも。"
 msgstr "Buat, dukung, dan gacha."
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "まだ名前を登録していません"
+msgstr "Belum ada nama yang didaftarkan"
 
 #: app/routes/($lang)._main.contact/route.tsx
 msgid "プライバシーポリシーを見る"
@@ -35207,6 +35257,14 @@ msgstr "Ups, aku tersandung!"
 msgid "投稿済み"
 msgstr "Telah diposting"
 
+#: app/config.ts
+#: app/routes/($lang).settings._index/components/settings-navigation.tsx
+#: app/routes/($lang).settings._index/utils/settings-pages.ts
+#: app/routes/($lang).settings._index/utils/settings-search.ts
+#: app/routes/($lang).settings.translation-names/route.tsx
+msgid "翻訳で使う名前"
+msgstr "Nama untuk terjemahan"
+
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "全年齢向け"
 msgstr "Semua umur"
@@ -37140,6 +37198,10 @@ msgstr "Bebas iklan, lencana verifikasi"
 msgid "生成が終わらない・途中で止まる"
 msgstr "Pembuatan tidak selesai / berhenti di tengah"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{name}」の登録を消しました"
+msgstr "“{name}” telah dihapus"
+
 #. placeholder {0}: product.fileCount
 #: app/routes/($lang).products.$id/route.tsx
 msgid "{0} 個"
@@ -37279,6 +37341,10 @@ msgstr "Tidak ada tag yang dibisukan"
 msgctxt "prompt-keyword"
 msgid "品質"
 msgstr "Kualitas"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "自分で入力した英語のタイトル・説明は変わりません。登録を消しても、今ある翻訳はそのまま残ります。"
+msgstr "Judul dan deskripsi bahasa Inggris yang Anda tulis sendiri tidak akan berubah. Jika nama dihapus, terjemahan yang ada tetap disimpan."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントを一時停止しました"
@@ -37679,6 +37745,10 @@ msgstr "Saat ini: "
 #: app/routes/($lang).settings.support-received/components/support-received-summary-page.tsx
 msgid "累計受取 pt"
 msgstr "Total pt diterima"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「さん」などの呼び方まで含めて名前なら、そのまま登録してください"
+msgstr "Jika sapaan seperti “san” merupakan bagian dari nama, sertakan juga"
 
 #. placeholder {0}: fourImages.regular - fourImages.discounted
 #: app/routes/($lang)._main.plus._index/components/plus-batch-discount.tsx
@@ -39177,6 +39247,11 @@ msgstr "Peningkatan ke paket yang lebih tinggi langsung berlaku, dan Anda hanya 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "プレミアムコイン500枚で、作品を7日間トップの「おすすめ作品」の先頭に PR の印付きで。スタンダード以上なら週1作品が無料です。"
 msgstr "Dengan 500 koin premium, karya Anda akan ditampilkan paling atas di \"Karya Direkomendasikan\" di beranda dengan tanda PR selama 7 hari. Gratis sekali seminggu untuk Standard ke atas."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "英語のつづりはアルファベットで入力してください"
+msgstr "Masukkan ejaan bahasa Inggris dengan huruf Latin"
 
 #: app/routes/($lang)._main.plus.success/route.tsx
 msgid "さっそく生成する"
@@ -42123,6 +42198,7 @@ msgstr "Furnitur"
 #: app/routes/($lang)._main.stickers._index/components/sticker-text-controls.tsx
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 #: app/routes/($lang).settings.followed.tags/components/followed-tag-editor.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "追加"
 msgstr "Tambah"
 
@@ -43911,6 +43987,7 @@ msgstr "Batas bulanan tercapai. Tingkatkan paket untuk melanjutkan"
 #: app/components/market/market-product-editor.tsx
 #: app/routes/($lang).settings.account.login/components/account-login-form.tsx
 #: app/routes/($lang).settings.account.password/components/setting-password-form.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "変更を保存"
 msgstr "Simpan Perubahan"
 
@@ -47358,6 +47435,10 @@ msgstr "Spasi / ↑ / Klik: Lompat, P: Jeda, M: Bisukan, Esc: Tutup"
 msgid "生成キャンセルの返却"
 msgstr "Pengembalian untuk pembuatan yang dibatalkan"
 
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "キャラ名などを登録すると、作品のタイトルと説明を自動で翻訳するときに、意味で訳さず名前として扱います"
+msgstr "Nama yang didaftarkan di sini, seperti nama karakter, akan diperlakukan sebagai nama dan tidak diterjemahkan menurut artinya saat judul dan deskripsi diterjemahkan otomatis"
+
 #: app/routes/($lang).generation_.studio/components/studio-task-scene-badge.tsx
 msgid "もっとポーズ通りに"
 msgstr "Lebih sesuai pose"
@@ -50083,6 +50164,11 @@ msgstr "Merekam hadiah dukungan"
 msgid "このカードが X や Discord に大きく表示されます"
 msgstr "Kartu ini tampil besar di X, Discord, dan lainnya"
 
+#. placeholder {0}: term.source
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+msgid "「{0}」を編集"
+msgstr "Edit “{0}”"
+
 #: app/routes/($lang).requests.my-plans/route.tsx
 msgid "プランを編集"
 msgstr "Edit paket"
@@ -50789,6 +50875,7 @@ msgstr "Ukuran"
 
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
 #: app/routes/($lang).generation_.chat/components/chat-session-list.tsx
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
 msgid "消せませんでした"
 msgstr "Tidak dapat menghapus"
 
@@ -55161,6 +55248,10 @@ msgstr "Telah dipublikasikan"
 #: app/lib/market/market-api.ts
 msgid "ファイルは 500 個までです"
 msgstr "Batas 500 file"
+
+#: app/routes/($lang).settings.translation-names/components/translation-names-form.tsx
+#~ msgid "例: 犬スマホさん"
+#~ msgstr "Contoh: 犬スマホさん"
 
 #: app/routes/($lang)._main.plus._index/components/plus-persona-benefits.tsx
 msgid "動画は1本{liteVideoMinutes}分・1日{liteVideoDailyMinutes}分まで投稿できる（無料は{freeVideoMinutes}分）"

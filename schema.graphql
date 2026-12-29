@@ -3858,6 +3858,12 @@ type ModerationStrikeNode {
 }
 
 type Mutation {
+  """自動翻訳で使う名前の登録を消す（今ある訳はそのまま）"""
+  deleteTranslationTerm(source: String!): Boolean!
+
+  """自動翻訳で使う名前を登録する（同じ名前があれば英語のつづりを変える）。名前を含む自分の作品を訳し直す"""
+  saveTranslationTerm(input: SaveTranslationTermInput!): SaveTranslationTermPayload!
+
   """モデレータ向けの一括コイン操作"""
   adminAdjustCoins(expiresAt: Int, freeDelta: Int, planType: String, premiumDelta: Int, targetScope: String!, userIds: [ID!]): AdminCoinOperationResult!
 
@@ -7998,6 +8004,9 @@ type VideoReplaceQuota {
 
 """ログイン中のユーザ"""
 type Viewer {
+  """作品の自動翻訳で使う名前（新しい順）"""
+  translationTerms: [TranslationTermNode!]!
+
   """
   一時停止の前の課金の状態（NONE / STRIPE_ACTIVE / STRIPE_CANCEL_SCHEDULED / STORE / PREPAID）
   """
@@ -9254,4 +9263,27 @@ type YearReviewNode {
 type YearReviewTagNode {
   count: Int!
   name: String!
+}
+
+input SaveTranslationTermInput {
+  """英語のつづり（60 文字まで。空なら読みをローマ字にする）"""
+  english: String
+
+  """元の名前（40 文字まで）"""
+  source: String!
+}
+
+type SaveTranslationTermPayload {
+  """この名前を含むので訳し直す作品の数"""
+  retranslatingCount: Int!
+  term: TranslationTermNode!
+}
+
+"""作品のタイトル・説明の自動翻訳で使う名前（キャラ名など）"""
+type TranslationTermNode {
+  """英語のつづり（空なら読みをローマ字にする）"""
+  english: String!
+
+  """元の名前"""
+  source: String!
 }
