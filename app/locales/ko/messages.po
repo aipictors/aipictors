@@ -2993,6 +2993,7 @@ msgstr "{count} 작품"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "적십자 마크는 법률상 사용할 수 없어요. 색을 바꾸거나 모자이크로 가려 주세요"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "뮤트 또는 차단한 사용자의 작품"

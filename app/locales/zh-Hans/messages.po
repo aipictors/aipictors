@@ -2993,6 +2993,7 @@ msgstr "{count} 件作品"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "法律禁止使用红十字标志。请更改颜色或使用马赛克遮挡"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "已静音或已屏蔽用户的作品"

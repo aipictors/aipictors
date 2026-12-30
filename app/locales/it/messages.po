@@ -2993,6 +2993,7 @@ msgstr "{count} opere"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "L’emblema della Croce Rossa non può essere usato per legge. Cambiane il colore o nascondilo con un mosaico"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Opera di un utente silenziato o bloccato"

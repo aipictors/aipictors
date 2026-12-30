@@ -2993,6 +2993,7 @@ msgstr "{count} कृतियाँ"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "कानून के अनुसार रेड क्रॉस चिह्न का इस्तेमाल नहीं किया जा सकता। कृपया इसका रंग बदलें या इसे मोज़ेक से छिपाएँ"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "म्यूट या ब्लॉक किए गए यूज़र की कृतियाँ"

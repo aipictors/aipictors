@@ -2993,6 +2993,7 @@ msgstr "{count} tác phẩm"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "Biểu tượng Chữ thập đỏ không được phép sử dụng theo luật pháp. Vui lòng đổi màu hoặc che bằng mosaic"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Tác phẩm của người dùng đã bị tắt tiếng hoặc chặn"

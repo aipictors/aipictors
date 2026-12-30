@@ -2993,6 +2993,7 @@ msgstr "{count} verk"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "Röda korset-märket får inte användas enligt lag. Ändra dess färg eller dölj det med mosaik"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Verk av en tystad eller blockerad användare"

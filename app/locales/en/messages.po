@@ -3000,6 +3000,7 @@ msgstr "{count} works"
 msgid "赤十字マークは法律で使えません。色を変えるか、モザイクで隠してください"
 msgstr "The Red Cross emblem can’t be used by law. Please change its color or hide it with a mosaic"
 
+#: app/components/hidden-work-placeholder.tsx
 #: app/components/ranking/ranking-awards-view.tsx
 msgid "ミュート・ブロック中のユーザーの作品"
 msgstr "Work by a muted or blocked user"
