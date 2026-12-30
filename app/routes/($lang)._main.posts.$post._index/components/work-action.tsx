@@ -115,7 +115,7 @@ export function WorkAction(props: Props) {
           // 通常モード：全てのアクションボタンを表示
           <>
             <LikeButton
-              size={48}
+              size={40}
               isEmphasized={true}
               countLabel={props.likeButtonLabel ?? t`いいね`}
               defaultLiked={props.defaultLiked}

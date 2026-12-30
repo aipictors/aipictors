@@ -37,7 +37,7 @@ type Props = {
   isUsedShortcutKey?: boolean
   isTargetUserBlocked?: boolean
   isChoiceDialogDisabled?: boolean
-  /** 作品ページの大きいボタン。ほかの操作（推薦・共有など）より目立つよう、ピンクにしてハートを大きくする */
+  /** 作品ページのボタン。大きさと色はとなりのボタン（推薦・共有など）にそろえ、いいね済みのときだけピンクにする */
   isEmphasized?: boolean
   /** 画像の上ではなく文字の横などに置くとき。ハートの影を付けない */
   isShadowNone?: boolean
@@ -285,14 +285,18 @@ export function LikeButton(props: Props): React.ReactNode {
   const heartSize = props.isEmphasized
     ? Math.round(size * 0.54)
     : Math.floor(size / 2)
+  // 作品ページのボタンは、いいね済みのときだけ色を付ける（押す前から色があると済みかどうか見分けにくい）
+  const isColored = props.isEmphasized === true && isLiked
   const backgroundClassName = props.isBackgroundNone
     ? undefined
-    : !props.isEmphasized
-      ? "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-      : isLiked
-        ? "bg-pink-200 hover:bg-pink-200/80 dark:bg-pink-900/70 dark:hover:bg-pink-900"
-        : "bg-pink-50 ring-1 ring-pink-200 ring-inset hover:bg-pink-100 dark:bg-pink-950/50 dark:ring-pink-900 dark:hover:bg-pink-950"
-  const heartStroke = isLiked || props.isEmphasized ? "#E2264D" : "#9CA3AF"
+    : isColored
+      ? "bg-pink-200 hover:bg-pink-200/80 dark:bg-pink-900/70 dark:hover:bg-pink-900"
+      : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
+  const heartStroke = isLiked
+    ? "#E2264D"
+    : props.isEmphasized
+      ? "currentColor"
+      : "#9CA3AF"
   const heartFill = isLiked ? "#E2264D" : props.isEmphasized ? "none" : "white"
   // 画像の上のハートは、明るい絵でも見えるように薄い影を付ける
   const heartClassName = cn(
@@ -303,9 +307,11 @@ export function LikeButton(props: Props): React.ReactNode {
   )
   const textClassName = cn(
     "whitespace-nowrap font-bold text-sm",
-    props.isEmphasized
+    isColored
       ? "text-pink-700 dark:text-pink-200"
-      : "text-gray-700 dark:text-gray-300",
+      : props.isEmphasized
+        ? "text-secondary-foreground"
+        : "text-gray-700 dark:text-gray-300",
   )
 
   if (authContext.isLoading || authContext.isNotLoggedIn) {

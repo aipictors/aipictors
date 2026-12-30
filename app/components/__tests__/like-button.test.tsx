@@ -216,10 +216,17 @@ describe("いいねボタンの見た目", () => {
     return screen.getByRole("button", { name: "いいね" })
   }
 
-  test("作品ページの大きいボタンはピンクで、ハートも大きい", () => {
-    const button = renderLook({ size: 48, isEmphasized: true })
-    expect(button.className).toContain("bg-pink-50")
-    expect(button.querySelector("svg")?.getAttribute("width")).toBe("26")
+  test("作品ページのボタンは、いいね済みのときだけピンクになる", () => {
+    const button = renderLook({ size: 40, isEmphasized: true })
+    expect(button.className).toContain("bg-secondary")
+    expect(button.className).not.toContain("bg-pink")
+    cleanup()
+    const liked = renderLook({
+      size: 40,
+      isEmphasized: true,
+      defaultLiked: true,
+    })
+    expect(liked.className).toContain("bg-pink-200")
   })
 
   test("画像の上のハートにだけ影を付ける", () => {
