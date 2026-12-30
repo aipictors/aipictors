@@ -13,6 +13,8 @@ let knownUserId: string | null = null
 const knownLikes = new Map<string, boolean>()
 const waiting = new Map<string, Array<(liked: boolean | null) => void>>()
 let timer: ReturnType<typeof setTimeout> | null = null
+/** 待っている問い合わせの相手（接続とユーザー） */
+let waitingFor: { client: Client; userId: string } | null = null
 
 const selectKnownUser = (userId: string) => {
   if (knownUserId === userId) return
@@ -101,9 +103,20 @@ export const fetchViewerWorkLike = (
     return Promise.resolve(cached.isLiked)
   }
 
+  // 接続やユーザーが変わったら、待っている分は元の相手に先に送る（混ぜると別の相手に問い合わせてしまう）
+  if (
+    timer !== null &&
+    waitingFor !== null &&
+    (waitingFor.client !== client || waitingFor.userId !== userId)
+  ) {
+    clearTimeout(timer)
+    flush(waitingFor.client, waitingFor.userId)
+  }
+
   return new Promise((resolve) => {
     waiting.set(workId, [...(waiting.get(workId) ?? []), resolve])
     if (timer === null) {
+      waitingFor = { client, userId }
       timer = setTimeout(() => flush(client, userId), BATCH_WAIT_MS)
     }
   })
