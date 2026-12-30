@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, expect, test } from "bun:test"
+import { afterEach, beforeAll, expect, mock, test } from "bun:test"
 import { i18n } from "@lingui/core"
 import { I18nProvider } from "@lingui/react"
 import { cleanup, fireEvent, render, renderHook } from "@testing-library/react"
@@ -11,6 +11,9 @@ import {
   closeGenerationPlanUpgrade,
   useGenerationPlanUpgradeRequest,
 } from "~/routes/($lang).generation._index/utils/generation-plan-upgrade-store"
+
+// ほかのテストの差し替え（locale-switcher.test.tsx の英語）が残っていても、日本語の日付で確かめる
+mock.module("~/hooks/use-locale", () => ({ useLocale: () => "ja" }))
 
 beforeAll(() => {
   i18n.loadAndActivate({ locale: "ja", messages: {} })
