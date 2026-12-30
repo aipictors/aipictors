@@ -95,7 +95,11 @@ export function EventSensitiveWorkList(props: Props) {
           onClickIsPromotionSortButton={props.onClickIsPromotionSortButton}
         />
       </div>
-      <ResponsivePhotoWorksAlbum works={workDisplayed} isShowProfile={true} />
+      <ResponsivePhotoWorksAlbum
+        works={workDisplayed}
+        isShowProfile={true}
+        isShowingHiddenWorkPlaceholder={true}
+      />
       <ResponsivePagination
         maxCount={Number(props.maxCount)}
         perPage={64}

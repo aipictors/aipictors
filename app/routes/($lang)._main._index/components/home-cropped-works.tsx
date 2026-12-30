@@ -1,5 +1,6 @@
 import type { FragmentOf } from "gql.tada"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
+import { HiddenWorkPlaceholder } from "~/components/hidden-work-placeholder"
 import { LikeButton } from "~/components/like-button"
 import type { PhotoAlbumListWorkFragment } from "~/components/responsive-photo-works-album"
 import { WorkPromotionMark } from "~/components/work/work-promotion"
@@ -35,6 +36,8 @@ type Props = {
   isMasonry?: boolean
   /** スマホの作品の画像の上に重ねるもの（おすすめの「興味なし」など。正方形の一覧と同じ） */
   renderItemOverlay?: (workId: string) => React.ReactNode
+  /** ここにある作者の作品は、画像を出さず「ミュート・ブロック中のユーザーの作品」の枠にする（スマホの一覧） */
+  hiddenPlaceholderUserIds?: ReadonlySet<string>
 }
 
 const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumListWorkFragment>) =>
@@ -70,6 +73,16 @@ export function HomeCroppedWorks(props: Props) {
     aspectRatio?: number,
     displayWidth?: string,
   ) => {
+    if (
+      work.user?.id != null &&
+      props.hiddenPlaceholderUserIds?.has(work.user.id)
+    ) {
+      return (
+        <div key={work.id} className="w-full">
+          <HiddenWorkPlaceholder aspectRatio={aspectRatio} />
+        </div>
+      )
+    }
     const square = (
       <CroppedWorkSquare
         isInsideInteractive={true}

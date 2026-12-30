@@ -39,7 +39,10 @@ export function EventAwardPagingWorkList (props: Props) {
 
   return (
     <>
-      <ResponsivePhotoWorksAlbum works={works} />
+      <ResponsivePhotoWorksAlbum
+        works={works}
+        isShowingHiddenWorkPlaceholder={true}
+      />
       {/* <ResponsivePagination
         maxCount={Number(props.maxCount)}
         perPage={64}

@@ -231,6 +231,7 @@ export function EventWorkList(props: Props) {
         works={works}
         isShowProfile={true}
         shouldMaskSensitiveWorks={!props.revealSensitiveThumbnails}
+        isShowingHiddenWorkPlaceholder={true}
       />
       {/* 1 ページに収まるときは出さない（下に固定すると作品に重なっていた） */}
       {Number(props.maxCount) > 64 && (

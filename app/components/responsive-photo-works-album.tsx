@@ -2,6 +2,7 @@ import { type FragmentOf, graphql } from "gql.tada"
 import { Heart, Images, MessageCircle } from "lucide-react"
 import { Fragment } from "react"
 import { CroppedWorkSquare } from "~/components/cropped-work-square"
+import { HiddenWorkPlaceholder } from "~/components/hidden-work-placeholder"
 import { HoverVideoImage } from "~/components/hover-video-image"
 import { LikeButton } from "~/components/like-button"
 import { Badge } from "~/components/ui/badge"
@@ -71,6 +72,11 @@ type Props = {
    * 省略時はログイン中の人の設定で外す。一覧の多くはサーバーで未ログインとして取ってキャッシュしているので、API の絞り込みが効かない
    */
   isShowingHiddenUsersWorks?: boolean
+  /**
+   * ブロックした人・ミュートした人の作品を一覧から外さず、「ミュート・ブロック中のユーザーの作品」の枠にする（ランキングと同じ。イベントの一覧など、並びを崩したくない一覧で使う）。
+   * isShowingHiddenUsersWorks が優先
+   */
+  isShowingHiddenWorkPlaceholder?: boolean
 }
 
 /** 正方形で並べるときの列数（スマホ 2・PC は画面幅に合わせて 4〜6） */
@@ -89,9 +95,15 @@ const isSensitiveWork = (work: FragmentOf<typeof PhotoAlbumListWorkFragment>) =>
  */
 export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
   const hiddenUserIds = useViewerHiddenUserIds()
-  const works = props.isShowingHiddenUsersWorks
-    ? props.works
-    : filterWorksByHiddenUsers(props.works, hiddenUserIds)
+  const usePlaceholder =
+    props.isShowingHiddenWorkPlaceholder === true &&
+    !props.isShowingHiddenUsersWorks
+  const works =
+    props.isShowingHiddenUsersWorks || usePlaceholder
+      ? props.works
+      : filterWorksByHiddenUsers(props.works, hiddenUserIds)
+  const isHiddenWork = (work: { user?: { id?: string | null } | null }) =>
+    usePlaceholder && work.user?.id != null && hiddenUserIds.has(work.user.id)
   const padWorksSource =
     props.isShowingHiddenUsersWorks || props.padWorks === undefined
       ? props.padWorks
@@ -137,6 +149,29 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
       >
         {[...works, ...padWorks].map((workItem, index) => {
           const after = props.renderAfterItem?.(index)
+          if (isHiddenWork(workItem)) {
+            return (
+              <Fragment key={workItem.id.toString()}>
+                <div
+                  className={cn(
+                    "min-w-0",
+                    props.fillRows &&
+                      !isFew &&
+                      (index < works.length
+                        ? rowClassNames.item(index)
+                        : rowClassNames.pad(index - works.length)),
+                  )}
+                >
+                  <HiddenWorkPlaceholder />
+                </div>
+                {after !== undefined && after !== null && after !== false && (
+                  <div className="col-span-full min-w-0 space-y-4 empty:hidden">
+                    {after}
+                  </div>
+                )}
+              </Fragment>
+            )
+          }
           return (
             <Fragment key={workItem.id.toString()}>
               <div
@@ -336,6 +371,20 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
                     { minWidth: 160 },
                   )
               const sizes = `${Math.round(ratio * targetRowHeight * 1.4)}px`
+              if (isHiddenWork(work)) {
+                return (
+                  <div
+                    key={work.id}
+                    className="min-w-0"
+                    style={{
+                      flexGrow: ratio * 100,
+                      flexBasis: `${Math.round(ratio * targetRowHeight)}px`,
+                    }}
+                  >
+                    <HiddenWorkPlaceholder aspectRatio={ratio} />
+                  </div>
+                )
+              }
               return (
                 <div
                   key={work.id}
@@ -547,6 +596,7 @@ export function ResponsivePhotoWorksAlbum(props: Props): React.ReactNode {
         <div className="block md:hidden">
           <HomeCroppedWorks
             works={works}
+            hiddenPlaceholderUserIds={usePlaceholder ? hiddenUserIds : undefined}
             priorityCount={props.priorityCount}
             isMobileOnly={true}
             isMasonry={true}
