@@ -12,6 +12,8 @@ import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs
 
 export type RetentionPlan = "FREE" | "LITE" | "STANDARD" | "PREMIUM"
 
+export type PaidRetentionPlan = Exclude<RetentionPlan, "FREE">
+
 export const RETENTION_DAYS: Record<RetentionPlan, number> = {
   FREE: 90,
   LITE: 180,
@@ -36,25 +38,52 @@ export type RetentionState =
   /** まだ余裕がある（保護したものもここ） */
   | { kind: "kept" }
   /** もうすぐ期限 */
-  | { kind: "expiring"; daysLeft: number; restorePlan: RetentionPlan | null }
+  | {
+      kind: "expiring"
+      daysLeft: number
+      restorePlan: PaidRetentionPlan | null
+    }
   /** 期限切れ。画像はまだ残っていて、プランで戻せる */
-  | { kind: "expired"; daysLeft: number; restorePlan: RetentionPlan | null }
+  | { kind: "expired"; daysLeft: number; restorePlan: PaidRetentionPlan | null }
   /** 画像を消す時期を過ぎた（生成情報だけ残る。片付けが済むまでは画像がまだ見えることがある） */
-  | { kind: "deleted"; restorePlan: RetentionPlan | null }
+  | { kind: "deleted"; restorePlan: PaidRetentionPlan | null }
 
 const toPlan = (plan: string | null | undefined): RetentionPlan =>
   PLANS.includes(plan as RetentionPlan) ? (plan as RetentionPlan) : "FREE"
 
-/** この画像を期限内に戻せるいちばん安いプラン（今より上のものだけ） */
+/**
+ * この画像を期限内に戻せるいちばん安いプラン（今より上のものだけ）
+ * 入ってもすぐまた期限が来るプランは、ほかにないときだけ返す（入ったのに「あと◯日」が残ってしまう）
+ */
 export function toRestorePlan(
   ageSeconds: number,
   plan: string | null | undefined,
-): RetentionPlan | null {
+): PaidRetentionPlan | null {
   const current = PLANS.indexOf(toPlan(plan))
+  const candidates = PLANS.slice(current + 1).filter(
+    (candidate): candidate is PaidRetentionPlan =>
+      candidate !== "FREE" &&
+      RETENTION_DAYS[candidate] * DAY_SECONDS > ageSeconds,
+  )
   return (
-    PLANS.slice(current + 1).find(
-      (candidate) => RETENTION_DAYS[candidate] * DAY_SECONDS > ageSeconds,
-    ) ?? null
+    candidates.find(
+      (candidate) =>
+        (RETENTION_DAYS[candidate] - RETENTION_WARN_DAYS) * DAY_SECONDS >=
+        ageSeconds,
+    ) ??
+    candidates[0] ??
+    null
+  )
+}
+
+/** そのプランでの、この画像の保存期限（秒）。消し始める日より前に期限が来るものは、その日を期限にする */
+export function toRetentionExpiresAt(
+  completedAt: number,
+  plan: string | null | undefined,
+): number {
+  return Math.max(
+    completedAt + RETENTION_DAYS[toPlan(plan)] * DAY_SECONDS,
+    RETENTION_ENFORCE_FROM,
   )
 }
 
@@ -67,11 +96,7 @@ export function toRetentionState(props: {
 }): RetentionState {
   if (props.isProtected || !props.completedAt) return { kind: "kept" }
   const plan = toPlan(props.plan)
-  // 消し始める日より前に期限が来るものは、その日を期限にする
-  const expiresAt = Math.max(
-    props.completedAt + RETENTION_DAYS[plan] * DAY_SECONDS,
-    RETENTION_ENFORCE_FROM,
-  )
+  const expiresAt = toRetentionExpiresAt(props.completedAt, plan)
   const deleteAt = expiresAt + RETENTION_GRACE_DAYS * DAY_SECONDS
   const restorePlan = toRestorePlan(props.nowSeconds - props.completedAt, plan)
   if (props.nowSeconds >= deleteAt) return { kind: "deleted", restorePlan }

@@ -5,6 +5,7 @@ import {
   isInfoOnlyHistory,
   RETENTION_ENFORCE_FROM,
   toRestorePlan,
+  toRetentionExpiresAt,
   toRetentionLockedTaskIds,
   toRetentionPeriodLabel,
   toRetentionState,
@@ -110,6 +111,42 @@ describe("toRestorePlan", () => {
     expect(toRestorePlan(800 * DAY, "FREE")).toBeNull()
     expect(toRestorePlan(100 * DAY, "PREMIUM")).toBeNull()
   })
+
+  test("入ってもすぐまた期限が来るプランは勧めない", () => {
+    // ライト（180 日）では残り 10 日しかないので、スタンダード
+    expect(toRestorePlan(170 * DAY, "FREE")).toBe("STANDARD")
+    expect(toRestorePlan(166 * DAY, "FREE")).toBe("LITE")
+    // ほかに延ばせるプランがなければ、短くても返す
+    expect(toRestorePlan(725 * DAY, "FREE")).toBe("PREMIUM")
+  })
+})
+
+test("6 か月より古い画像は、ライトに入る前も後もスタンダードを案内する", () => {
+  // 消し始める直前に、7 か月前の画像を見たとき
+  const image = {
+    completedAt: Date.parse("2026-06-01T12:00:00+09:00") / 1000,
+    isProtected: false,
+    nowSeconds: Date.parse("2026-12-30T12:00:00+09:00") / 1000,
+  }
+  const expected = {
+    kind: "expiring",
+    daysLeft: 2,
+    restorePlan: "STANDARD",
+  } as const
+  expect(toRetentionState({ ...image, plan: null })).toEqual(expected)
+  expect(toRetentionState({ ...image, plan: "LITE" })).toEqual(expected)
+  expect(toRetentionState({ ...image, plan: "STANDARD" })).toEqual({
+    kind: "kept",
+  })
+})
+
+test("toRetentionExpiresAt: 消し始める日より前に期限が来るものは、その日", () => {
+  const completedAt = RETENTION_ENFORCE_FROM - 200 * DAY
+  expect(toRetentionExpiresAt(completedAt, null)).toBe(RETENTION_ENFORCE_FROM)
+  expect(toRetentionExpiresAt(completedAt, "LITE")).toBe(RETENTION_ENFORCE_FROM)
+  expect(toRetentionExpiresAt(completedAt, "STANDARD")).toBe(
+    completedAt + 365 * DAY,
+  )
 })
 
 test("toRetentionPeriodLabel", () => {

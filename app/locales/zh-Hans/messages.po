@@ -8658,6 +8658,10 @@ msgstr "生成成功。开通方案可一次生成4张。Lite 方案可免费试
 msgid "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る"
 msgstr "点击手脚进行选择，通过拖拽进行弯曲。在空白处拖拽可旋转，双指捏合可缩放"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
+msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、保存期間の足りるプランに入ると戻せます（例: 生成から7か月の画像はスタンダード以上）。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
+msgstr "从2027年1月1日起，生成图片的保存期限将变为免费3个月、Lite 6个月、Standard 1年、Premium 2年（受保护的图片不会被删除）。过期图片将以灰色显示保留30天，加入保存期限足够的方案后即可恢复（例如：生成后7个月的图片需要 Standard 以上）。之后图片将被删除，但生成信息（提示词、设置）会保留在历史记录中。"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステージ {stageNumber}「{stageName}」まで到達"
 msgstr "已到达第 {stageNumber} 关：{stageName}"
@@ -10463,6 +10467,10 @@ msgstr "选择图片后会显示在3D画面后方，以便你调整人偶的位�
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞 {count} 回以上"
 msgstr "获奖 {count} 次以上"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "この画像を残すには{planLabel}プランが必要です"
+msgstr "要保留这张图片，需要 {planLabel} 方案"
 
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-draft.ts
 msgid "前回の投稿入力を復元しました"
@@ -14315,6 +14323,10 @@ msgstr "无法准备生成。请再试一次。"
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
 msgstr "再试一次"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "生成画像の保存期間 {period}（無料は{freePeriod}）"
+msgstr "生成图片的保存期限 {period}（免费为 {freePeriod}）"
 
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-linked-works.tsx
@@ -20368,8 +20380,8 @@ msgid "生成 約{seconds}秒"
 msgstr "生成约{seconds}秒"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
-msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
-msgstr "从2027年1月1日起，生成图片的保存期限将变为免费3个月、Lite 6个月、Standard 1年、Premium 2年（受保护的图片不会被删除）。过期图片将以灰色显示保留30天，加入方案后即可恢复。之后图片将被删除，但生成信息（提示词、设置）会保留在历史记录中。"
+#~ msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
+#~ msgstr "从2027年1月1日起，生成图片的保存期限将变为免费3个月、Lite 6个月、Standard 1年、Premium 2年（受保护的图片不会被删除）。过期图片将以灰色显示保留30天，加入方案后即可恢复。之后图片将被删除，但生成信息（提示词、设置）会保留在历史记录中。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "運営から修正を頼まれた作品はどう直せばいい？"
@@ -27020,6 +27032,10 @@ msgstr "🤫 请对达成条件保密哦"
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} 金币、¥{1}"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "この画像は{date}まで残ります"
+msgstr "这张图片可保留至 {date}"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "紫"
@@ -42548,8 +42564,8 @@ msgid "ホームの「おすすめ作品」の先頭に、PR の印付きで7日
 msgstr "可在首页的“推荐作品”最上方展示 7 天，带有 PR 标识"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
-msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
-msgstr "保存期限将近。加入方案可延长保存期"
+#~ msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
+#~ msgstr "保存期限将近。加入方案可延长保存期"
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "の「判定が違う」から運営にお知らせください。"
@@ -46054,8 +46070,8 @@ msgid "毎日のフリーコインで、1日にできることの目安"
 msgstr "每日免费金币一天大约能做什么"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
-msgid "{planLabel}プラン（保存{period}）に入ると、この画像が戻ります"
-msgstr "加入{planLabel}方案（保存{period}），即可恢复此图片"
+#~ msgid "{planLabel}プラン（保存{period}）に入ると、この画像が戻ります"
+#~ msgstr "加入{planLabel}方案（保存{period}），即可恢复此图片"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "表示を戻す"
@@ -49269,6 +49285,10 @@ msgstr "方案“{planTitle}”的作品"
 msgctxt "meta"
 msgid "R18 AIイラスト（2D）一覧"
 msgstr "R18 2D AI 插画"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "保存期限は{date}です。過ぎても30日間はグレーで残り、そのあいだに必要なプランに入れば戻ります。「保護」した画像は、今のプランのままでも消えません。"
+msgstr "保存期限为 {date}。过期后仍会以灰色保留30天，期间加入所需的方案即可恢复。受“保护”的图片，即使保持当前方案也不会被删除。"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Illustrious・NoobAI 系の、R18 の表現に強いモデル。アニメ塗り・厚塗り・ギャルゲー風まで幅広く作れます。"
@@ -53737,6 +53757,10 @@ msgstr "最优先"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "隠す"
 msgstr "隐藏"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "これで残せます"
+msgstr "这样就能保留"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "学習中（次は {nextRun}）"

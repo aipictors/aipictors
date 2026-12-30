@@ -140,6 +140,8 @@ export function GenerationTaskCard(props: Props) {
       {isExpired && (
         <GenerationRetentionExpiredOverlay
           daysLeft={retention.kind === "expired" ? retention.daysLeft : 0}
+          completedAt={props.task.completedAt ?? 0}
+          currentPlan={queryData.currentPass?.type}
           restorePlan={restorePlan}
           isCompact={isCompact}
           isEditMode={props.isEditMode || !canRestoreByPlan}
@@ -148,6 +150,9 @@ export function GenerationTaskCard(props: Props) {
       {retention.kind === "expiring" && !props.isEditMode && (
         <GenerationRetentionExpiringChip
           daysLeft={retention.daysLeft}
+          completedAt={props.task.completedAt ?? 0}
+          currentPlan={queryData.currentPass?.type}
+          restorePlan={retention.restorePlan}
           isCompact={isCompact}
         />
       )}

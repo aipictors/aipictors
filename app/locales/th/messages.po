@@ -8659,6 +8659,10 @@ msgstr "สร้างสำเร็จแล้ว! หากใช้แพ�
 msgid "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る"
 msgstr "แตะแขนขาเพื่อเลือกแล้วลากเพื่อดัด ลากพื้นที่ว่างเพื่อหมุน บีบนิ้วเพื่อซูม"
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
+msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、保存期間の足りるプランに入ると戻せます（例: 生成から7か月の画像はスタンダード以上）。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
+msgstr "ตั้งแต่วันที่ 1 มกราคม 2027 ระยะเวลาเก็บรักษารูปภาพที่สร้างคือ 3 เดือนสำหรับผู้ใช้ฟรี, 6 เดือนสำหรับ Lite, 1 ปีสำหรับ Standard และ 2 ปีสำหรับ Premium (รูปภาพที่ได้รับการปกป้องจะไม่ถูกลบ) รูปภาพที่หมดอายุจะกลายเป็นสีเทาและถูกเก็บไว้ 30 วัน ซึ่งสามารถกู้คืนได้เมื่อสมัครแพ็กเกจที่มีระยะเวลาเก็บเพียงพอ (เช่น รูปที่สร้างเมื่อ 7 เดือนก่อนต้องใช้ Standard ขึ้นไป) หลังจากนั้นรูปภาพจะถูกลบ แต่ข้อมูลการสร้าง (พรอมต์และการตั้งค่า) จะยังอยู่ในประวัติการใช้งาน"
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステージ {stageNumber}「{stageName}」まで到達"
 msgstr "ถึงสเตจ {stageNumber} “{stageName}”"
@@ -10464,6 +10468,10 @@ msgstr "เมื่อเลือกรูปภาพ รูปนั้น�
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞 {count} 回以上"
 msgstr "ได้รับรางวัล {count} ครั้งขึ้นไป"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "この画像を残すには{planLabel}プランが必要です"
+msgstr "ต้องใช้แพ็กเกจ {planLabel} เพื่อเก็บรูปนี้ไว้"
 
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-draft.ts
 msgid "前回の投稿入力を復元しました"
@@ -14316,6 +14324,10 @@ msgstr "ไม่สามารถเตรียมการสร้างไ
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
 msgstr "ลองอีกครั้ง"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "生成画像の保存期間 {period}（無料は{freePeriod}）"
+msgstr "เก็บรูปที่สร้างไว้ {period} (ฟรี: {freePeriod})"
 
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-linked-works.tsx
@@ -20370,8 +20382,8 @@ msgid "生成 約{seconds}秒"
 msgstr "ใช้เวลาสร้างประมาณ {seconds} วินาที"
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
-msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
-msgstr "ตั้งแต่วันที่ 1 มกราคม 2027 ระยะเวลาเก็บรักษารูปภาพที่สร้างคือ 3 เดือนสำหรับผู้ใช้ฟรี, 6 เดือนสำหรับ Lite, 1 ปีสำหรับ Standard และ 2 ปีสำหรับ Premium (รูปภาพที่ได้รับการปกป้องจะไม่ถูกลบ) รูปภาพที่หมดอายุจะกลายเป็นสีเทาและถูกเก็บไว้ 30 วัน ซึ่งสามารถกู้คืนได้เมื่อสมัครแพ็กเกจ หลังจากนั้นรูปภาพจะถูกลบ แต่ข้อมูลการสร้าง (พรอมต์และการตั้งค่า) จะยังอยู่ในประวัติการใช้งาน"
+#~ msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
+#~ msgstr "ตั้งแต่วันที่ 1 มกราคม 2027 ระยะเวลาเก็บรักษารูปภาพที่สร้างคือ 3 เดือนสำหรับผู้ใช้ฟรี, 6 เดือนสำหรับ Lite, 1 ปีสำหรับ Standard และ 2 ปีสำหรับ Premium (รูปภาพที่ได้รับการปกป้องจะไม่ถูกลบ) รูปภาพที่หมดอายุจะกลายเป็นสีเทาและถูกเก็บไว้ 30 วัน ซึ่งสามารถกู้คืนได้เมื่อสมัครแพ็กเกจ หลังจากนั้นรูปภาพจะถูกลบ แต่ข้อมูลการสร้าง (พรอมต์และการตั้งค่า) จะยังอยู่ในประวัติการใช้งาน"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "運営から修正を頼まれた作品はどう直せばいい？"
@@ -27022,6 +27034,10 @@ msgstr "🤫 เงื่อนไขเป็นความลับนะ"
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} เหรียญ ¥{1}"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "この画像は{date}まで残ります"
+msgstr "รูปนี้จะอยู่ถึง {date}"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "紫"
@@ -42550,8 +42566,8 @@ msgid "ホームの「おすすめ作品」の先頭に、PR の印付きで7日
 msgstr "สามารถนำไปแสดงที่ด้านบนของ \"ผลงานแนะนำ\" ในหน้าแรกพร้อมสัญลักษณ์ PR ได้เป็นเวลา 7 วัน"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
-msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
-msgstr "ใกล้ถึงกำหนดเวลาลบภาพแล้ว การสมัครแพ็กเกจจะช่วยยืดเวลาการเก็บรักษา"
+#~ msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
+#~ msgstr "ใกล้ถึงกำหนดเวลาลบภาพแล้ว การสมัครแพ็กเกจจะช่วยยืดเวลาการเก็บรักษา"
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "の「判定が違う」から運営にお知らせください。"
@@ -46056,8 +46072,8 @@ msgid "毎日のフリーコインで、1日にできることの目安"
 msgstr "สิ่งที่สามารถทำได้ต่อวันด้วยเหรียญฟรี"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
-msgid "{planLabel}プラン（保存{period}）に入ると、この画像が戻ります"
-msgstr "สมัครแพ็กเกจ {planLabel} (เก็บได้ {period}) แล้วรูปภาพนี้จะกลับมา"
+#~ msgid "{planLabel}プラン（保存{period}）に入ると、この画像が戻ります"
+#~ msgstr "สมัครแพ็กเกจ {planLabel} (เก็บได้ {period}) แล้วรูปภาพนี้จะกลับมา"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "表示を戻す"
@@ -49271,6 +49287,10 @@ msgstr "ผลงานจาก “{planTitle}”"
 msgctxt "meta"
 msgid "R18 AIイラスト（2D）一覧"
 msgstr "รายการภาพวาด AI (2D) R18"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "保存期限は{date}です。過ぎても30日間はグレーで残り、そのあいだに必要なプランに入れば戻ります。「保護」した画像は、今のプランのままでも消えません。"
+msgstr "รูปนี้จะหมดอายุ {date} หลังจากนั้นจะเป็นสีเทาอีก 30 วัน และจะกลับมาถ้าสมัครแพ็กเกจที่ต้องใช้ภายในช่วงนั้น รูปที่ปกป้องไว้จะไม่ถูกลบ แม้ใช้แพ็กเกจปัจจุบันต่อ"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Illustrious・NoobAI 系の、R18 の表現に強いモデル。アニメ塗り・厚塗り・ギャルゲー風まで幅広く作れます。"
@@ -53739,6 +53759,10 @@ msgstr "ความสำคัญสูงสุด"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "隠す"
 msgstr "ซ่อน"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "これで残せます"
+msgstr "เก็บรูปนี้ไว้ได้"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "学習中（次は {nextRun}）"

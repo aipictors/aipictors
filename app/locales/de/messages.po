@@ -8658,6 +8658,10 @@ msgstr "Generierung erfolgreich! Mit einem Tarif erhältst du 4 Bilder pro Durch
 msgid "手足をタップして選び、ドラッグで曲げます。何もない所のドラッグで回す・ピンチで寄る"
 msgstr "Tippe auf Gliedmaßen zum Auswählen und ziehe zum Biegen. Leeren Bereich ziehen zum Drehen, kneifen (Pinch) zum Zoomen."
 
+#: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
+msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、保存期間の足りるプランに入ると戻せます（例: 生成から7か月の画像はスタンダード以上）。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
+msgstr "Ab dem 1. Januar 2027 werden generierte Bilder bei Free 3 Monate, bei Lite 6 Monate, bei Standard 1 Jahr und bei Premium 2 Jahre gespeichert (geschützte Bilder werden nie gelöscht). Abgelaufene Bilder bleiben 30 Tage ausgegraut und können durch den Abschluss eines Tarifs wiederhergestellt werden, dessen Speicherdauer für ihr Alter ausreicht (z. B. braucht ein 7 Monate altes Bild Standard oder höher). Danach verschwinden die Bilder, aber die Generierungsinformationen (Prompt und Einstellungen) bleiben im Verlauf."
+
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "ステージ {stageNumber}「{stageName}」まで到達"
 msgstr "Stage {stageNumber} erreicht: {stageName}"
@@ -10463,6 +10467,10 @@ msgstr "Ein ausgewähltes Bild wird hinter der 3D-Ansicht angezeigt, sodass du F
 #: app/routes/($lang)._main.search/components/search-users-panel.tsx
 msgid "入賞 {count} 回以上"
 msgstr "{count}+ Auszeichnungen"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "この画像を残すには{planLabel}プランが必要です"
+msgstr "Um dieses Bild zu behalten, brauchst du den {planLabel}-Tarif"
 
 #: app/routes/($lang)._main.new.image/hooks/use-post-image-draft.ts
 msgid "前回の投稿入力を復元しました"
@@ -14315,6 +14323,10 @@ msgstr "Die Generierung konnte nicht vorbereitet werden. Bitte versuche es erneu
 #: app/routes/($lang).settings.discord/components/discord-link-page.tsx
 msgid "もう一度試す"
 msgstr "Erneut versuchen"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "生成画像の保存期間 {period}（無料は{freePeriod}）"
+msgstr "Bilder werden {period} gespeichert (kostenlos: {freePeriod})"
 
 #: app/components/market/market-home-page.tsx
 #: app/components/market/market-linked-works.tsx
@@ -20368,8 +20380,8 @@ msgid "生成 約{seconds}秒"
 msgstr "Generierung ca. {seconds} Sek."
 
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
-msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
-msgstr "Ab dem 1. Januar 2027 werden generierte Bilder bei Free 3 Monate, bei Lite 6 Monate, bei Standard 1 Jahr und bei Premium 2 Jahre gespeichert (geschützte Bilder werden nie gelöscht). Abgelaufene Bilder bleiben 30 Tage ausgegraut und können durch den Abschluss eines Tarifs wiederhergestellt werden. Danach verschwinden die Bilder, aber die Generierungsinformationen (Prompt und Einstellungen) bleiben im Verlauf."
+#~ msgid "2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。"
+#~ msgstr "Ab dem 1. Januar 2027 werden generierte Bilder bei Free 3 Monate, bei Lite 6 Monate, bei Standard 1 Jahr und bei Premium 2 Jahre gespeichert (geschützte Bilder werden nie gelöscht). Abgelaufene Bilder bleiben 30 Tage ausgegraut und können durch den Abschluss eines Tarifs wiederhergestellt werden. Danach verschwinden die Bilder, aber die Generierungsinformationen (Prompt und Einstellungen) bleiben im Verlauf."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "運営から修正を頼まれた作品はどう直せばいい？"
@@ -27020,6 +27032,10 @@ msgstr "🤫 Bitte halte die Bedingung geheim"
 #: app/components/gacha/gacha-coin-shortage-dialog.tsx
 msgid "{0} コイン ・¥{1}"
 msgstr "{0} Münzen · ¥{1}"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "この画像は{date}まで残ります"
+msgstr "Dieses Bild bleibt bis zum {date} erhalten"
 
 #: app/routes/($lang).generation._index/components/scene-3d/scene-light-editor.tsx
 msgid "紫"
@@ -42548,8 +42564,8 @@ msgid "ホームの「おすすめ作品」の先頭に、PR の印付きで7日
 msgstr "Präsentiere ein Werk 7 Tage lang mit einer PR-Markierung ganz oben auf der Startseite"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
-msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
-msgstr "Die Speicherfrist rückt näher. Mit einem Tarif verlängert sich die Speicherdauer."
+#~ msgid "保存期限が近づいています。プランに入ると保存期間が延びます"
+#~ msgstr "Die Speicherfrist rückt näher. Mit einem Tarif verlängert sich die Speicherdauer."
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "の「判定が違う」から運営にお知らせください。"
@@ -46054,8 +46070,8 @@ msgid "毎日のフリーコインで、1日にできることの目安"
 msgstr "Was deine täglichen Gratis-Münzen abdecken"
 
 #: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
-msgid "{planLabel}プラン（保存{period}）に入ると、この画像が戻ります"
-msgstr "Wechsle in den {planLabel}-Tarif (Speicherung für {period}), um dieses Bild zurückzuholen"
+#~ msgid "{planLabel}プラン（保存{period}）に入ると、この画像が戻ります"
+#~ msgstr "Wechsle in den {planLabel}-Tarif (Speicherung für {period}), um dieses Bild zurückzuholen"
 
 #: app/components/pictor-run/pictor-run-overlay.tsx
 msgid "表示を戻す"
@@ -49269,6 +49285,10 @@ msgstr "Referenzen aus „{planTitle}“"
 msgctxt "meta"
 msgid "R18 AIイラスト（2D）一覧"
 msgstr "R18 2D KI-Illustrationen"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "保存期限は{date}です。過ぎても30日間はグレーで残り、そのあいだに必要なプランに入れば戻ります。「保護」した画像は、今のプランのままでも消えません。"
+msgstr "Dieses Bild läuft am {date} ab. Danach bleibt es 30 Tage ausgegraut und kommt zurück, wenn du in dieser Zeit in den nötigen Tarif wechselst. Geschützte Bilder werden auch mit deinem aktuellen Tarif nicht gelöscht."
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "Illustrious・NoobAI 系の、R18 の表現に強いモデル。アニメ塗り・厚塗り・ギャルゲー風まで幅広く作れます。"
@@ -53737,6 +53757,10 @@ msgstr "Zuerst"
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "隠す"
 msgstr "Ausblenden"
+
+#: app/routes/($lang).generation._index/components/generation-retention-badges.tsx
+msgid "これで残せます"
+msgstr "Damit bleibt es erhalten"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "学習中（次は {nextRun}）"

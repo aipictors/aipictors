@@ -11,6 +11,7 @@ import { LoginDialogButton } from "~/components/login-dialog-button"
 import { config } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
 import { GenerationViewCard } from "~/routes/($lang).generation._index/components/generation-view-card"
+import { GenerationPlanUpgradeDialog } from "~/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog"
 import {
   GenerationTaskList,
   GenerationTaskListItemFragment,
@@ -527,6 +528,10 @@ export function GenerationTaskListView(props: Props) {
         />
       )}
       {/* </Suspense> */}
+      {/* 保存期限の印から開くプランの案内。履歴を全画面にすると生成ボタン（もう 1 つの置き場所）がなくなるので、ここにも置く */}
+      <GenerationPlanUpgradeDialog
+        passType={queryData.currentPass?.type ?? null}
+      />
     </GenerationViewCard>
   )
 }

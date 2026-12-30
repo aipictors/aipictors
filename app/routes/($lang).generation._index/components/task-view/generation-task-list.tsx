@@ -494,7 +494,7 @@ export function GenerationTaskList(props: Props) {
               disableScrollToTop={true}
             />
             <p className="mt-2 px-2 text-muted-foreground text-xs">
-              {tl`2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、プランに入ると戻せます。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。`}
+              {tl`2027年1月1日から、生成画像の保存期間は無料3か月・ライト6か月・スタンダード1年・プレミアム2年になります（保護した画像は消えません）。期限を過ぎた画像は30日間グレーで残り、保存期間の足りるプランに入ると戻せます（例: 生成から7か月の画像はスタンダード以上）。そのあと画像は消えますが、生成情報（プロンプト・設定）は履歴に残ります。`}
             </p>
             <PlanUpgradePrompt currentPlan={queryData.currentPass?.type} />
           </>

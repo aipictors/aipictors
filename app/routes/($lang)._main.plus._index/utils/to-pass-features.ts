@@ -5,6 +5,7 @@ import {
   getPlanSpec,
   type PlanSpec,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
+import { toRetentionPeriodLabel } from "~/routes/($lang).generation._index/utils/generation-retention"
 
 /** どのプランにもある特典（1 回の枚数・毎日のコイン） */
 const toBaseFeatures = (spec: PlanSpec, i18n: I18n) => {
@@ -15,6 +16,16 @@ const toBaseFeatures = (spec: PlanSpec, i18n: I18n) => {
     ),
     i18n._(msg`毎日${dailyFreeCoins}フリーコイン（1日${dailyImages}枚まで）`),
   ]
+}
+
+/** 生成画像の保存期間。どのプランなら古い画像が残るかを、選ぶ前に分かるようにする */
+const toRetentionFeature = (
+  passType: "LITE" | "STANDARD" | "PREMIUM",
+  i18n: I18n,
+) => {
+  const period = toRetentionPeriodLabel(passType, i18n)
+  const freePeriod = toRetentionPeriodLabel("FREE", i18n)
+  return i18n._(msg`生成画像の保存期間 ${period}（無料は${freePeriod}）`)
 }
 
 /**
@@ -58,6 +69,7 @@ export function toPassFeatures(
       i18n._(msg`LoRA の学習 毎月${loraTrainingFreePerMonth}回無料`),
       i18n._(msg`LoRA ${loraModels}個まで`),
       i18n._(msg`保護できる生成画像 ${favoriteHistories}枚（無料は56枚）`),
+      toRetentionFeature("LITE", i18n),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
       i18n._(msg`限定アイコン枠 ${avatarFrames}種`),
       i18n._(msg`動くアイコン・ヘッダー（GIF・アニメーション WebP）`),
@@ -90,6 +102,7 @@ export function toPassFeatures(
       i18n._(msg`LoRA の学習 毎月${loraTrainingFreePerMonth}回無料`),
       i18n._(msg`LoRA ${loraModels}個まで`),
       i18n._(msg`保護できる生成画像 ${favoriteHistories}枚（無料は56枚）`),
+      toRetentionFeature(passType, i18n),
       i18n._(msg`モデル登録 毎月${modelSlots}GBまで`),
       passType === "PREMIUM"
         ? i18n._(

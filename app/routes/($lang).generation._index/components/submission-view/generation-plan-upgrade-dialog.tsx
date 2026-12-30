@@ -145,6 +145,7 @@ export function GenerationPlanUpgradeDialog(props: Props) {
           <div className="space-y-2">
             {plans.map((plan, index) => {
               const isTrialPlan = isTrial && plan.type === "LITE"
+              const note = request?.planNotes?.[plan.type]
               return (
                 <button
                   type="button"
@@ -178,7 +179,7 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                       {i18n._(plan.name)}
                       {index === 0 && (
                         <span className="rounded-full bg-violet-600 px-2 py-0.5 font-normal text-white text-xs">
-                          {tl`これで使えます`}
+                          {request?.requiredPlanLabel ?? tl`これで使えます`}
                         </span>
                       )}
                       {isTrialPlan && (
@@ -188,6 +189,12 @@ export function GenerationPlanUpgradeDialog(props: Props) {
                       )}
                     </div>
                     <ul className="mt-1 space-y-0.5 text-muted-foreground text-xs">
+                      {note && (
+                        <li className="flex items-start gap-1 font-bold text-foreground">
+                          <Check className="mt-0.5 size-3 shrink-0 text-violet-500" />
+                          {note}
+                        </li>
+                      )}
                       {plan.features.map((feature) => (
                         <li key={feature.id} className="flex items-start gap-1">
                           <Check className="mt-0.5 size-3 shrink-0 text-violet-500" />

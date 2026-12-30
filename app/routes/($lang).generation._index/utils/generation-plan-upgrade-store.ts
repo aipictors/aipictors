@@ -2,11 +2,15 @@ import { useSyncExternalStore } from "react"
 
 export type GenerationPlanUpgradeRequest = {
   /** 使うのに必要ないちばん下のプラン */
-  requiredPlan: "LITE" | "STANDARD"
+  requiredPlan: "LITE" | "STANDARD" | "PREMIUM"
   /** ダイアログの見出し（例: 画像から生成はライト以上で使えます） */
   title: string
   /** 補足 */
   description?: string
+  /** 必要なプランに付ける印（省略時は「これで使えます」） */
+  requiredPlanLabel?: string
+  /** プランごとに添える 1 行（保存期限など、対象によって変わるもの） */
+  planNotes?: Partial<Record<"LITE" | "STANDARD" | "PREMIUM", string>>
   /** 計測用（どの制限から開いたか） */
   source: string
 }
