@@ -218,6 +218,7 @@ export function WorkArticle(props: Props) {
               return subWork.imageUrl ?? ""
             })}
           onSelectedImage={setSelectedImageUrl}
+          doubleTapLikeWorkId={props.work.id}
           alt={displayTitle || undefined}
           workImageAspectRatio={workImageAspectRatio}
           workImageWidth={props.work.imageWidth}

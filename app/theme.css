@@ -80,6 +80,30 @@ html {
   }
 }
 
+/** 作品の画像をダブルタップしていいねしたときの、真ん中のハート */
+.double-tap-heart {
+  animation: double-tap-heart 0.9s ease-out forwards;
+}
+@keyframes double-tap-heart {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  35%,
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
 @keyframes heart-beat {
   0% {
     transform: scale(1);

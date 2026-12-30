@@ -2,11 +2,12 @@ import { useLingui } from "@lingui/react/macro"
 import { useApolloClient, useMutation } from "@apollo/client/index"
 import { graphql } from "gql.tada"
 import { Heart } from "lucide-react"
-import { useCallback, useContext, useEffect, useState } from "react"
+import { useCallback, useContext, useEffect, useRef, useState } from "react"
 import { useLocation } from "react-router-dom"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { KeyCodes } from "~/config"
 import { AuthContext } from "~/contexts/auth-context"
+import { useDoubleTapLikeHandler } from "~/lib/double-tap-like"
 import { cn } from "~/lib/utils"
 import {
   fetchViewerWorkLike,
@@ -268,6 +269,39 @@ export function DialogLikeButton(props: Props): React.ReactNode {
     }
   }, [props.targetWorkId, props.isUsedShortcutKey, handleFavoritedKeyDown])
 
+  // 画像のダブルタップでいいねする。取り消しはしない（続けて押したときに消えないように）。
+  // ログインの確認が終わる前に押されたときは、終わってから行う
+  const buttonRef = useRef<HTMLDivElement>(null)
+  const isDoubleTapPendingRef = useRef(false)
+  const onDoubleTapLike = () => {
+    if (authContext.isLoading) {
+      isDoubleTapPendingRef.current = true
+      return false
+    }
+    if (authContext.isNotLoggedIn) {
+      // ログインの案内を開く
+      buttonRef.current?.click()
+      return false
+    }
+    if (!isLiked && !isCreateLoading && !isDeleteLoading) {
+      performLike()
+    }
+    return true
+  }
+  useDoubleTapLikeHandler({
+    workId: props.targetWorkId,
+    isEnabled:
+      props.isUsedShortcutKey === true &&
+      !isOwnWork &&
+      !props.isTargetUserBlocked,
+    onDoubleTap: onDoubleTapLike,
+  })
+  useEffect(() => {
+    if (authContext.isLoading || !isDoubleTapPendingRef.current) return
+    isDoubleTapPendingRef.current = false
+    if (!isOwnWork) onDoubleTapLike()
+  }, [authContext.isLoading])
+
   if (authContext.userId === props.targetWorkOwnerUserId) {
     return null
   }
@@ -281,7 +315,10 @@ export function DialogLikeButton(props: Props): React.ReactNode {
         isWidthFull={true}
         description={t`ログインして、いいねしてみましょう！`}
         triggerChildren={
-          <div className="flex w-full cursor-pointer items-center justify-center rounded-lg bg-secondary/30 py-2 transition-colors hover:bg-secondary/50">
+          <div
+            ref={buttonRef}
+            className="flex w-full cursor-pointer items-center justify-center rounded-lg bg-secondary/30 py-2 transition-colors hover:bg-secondary/50"
+          >
             <div className="flex items-center space-x-2">
               <Heart
                 size={20}

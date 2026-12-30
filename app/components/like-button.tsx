@@ -7,6 +7,7 @@ import { LoginDialogButton } from "~/components/login-dialog-button"
 import { AuthContext } from "~/contexts/auth-context"
 import { useFollowNudge } from "~/hooks/use-follow-nudge"
 import { requestAchievementCheck } from "~/lib/achievements/achievement-ui"
+import { useDoubleTapLikeHandler } from "~/lib/double-tap-like"
 import { isLikeShortcutKeyEvent } from "~/lib/is-like-shortcut-key-event"
 import { cn } from "~/lib/utils"
 import {
@@ -39,6 +40,8 @@ type Props = {
   isChoiceDialogDisabled?: boolean
   /** 作品ページのボタン。大きさと色はとなりのボタン（推薦・共有など）にそろえ、いいね済みのときだけピンクにする */
   isEmphasized?: boolean
+  /** ボタンの最小の幅などのクラス */
+  className?: string
   /** 画像の上ではなく文字の横などに置くとき。ハートの影を付けない */
   isShadowNone?: boolean
 }
@@ -171,7 +174,7 @@ export function LikeButton(props: Props): React.ReactNode {
     localStorageKey,
   ])
 
-  const performLike = async (isAnonymous?: boolean) => {
+  const performLike = async (isAnonymous?: boolean, source = "work") => {
     if (props.onClick) {
       props.onClick(!isLiked)
     }
@@ -194,7 +197,7 @@ export function LikeButton(props: Props): React.ReactNode {
 
     try {
       if (!isLiked) {
-        logEvent("like", { source: "work" })
+        logEvent("like", { source })
         await createWorkLike({
           variables: {
             input: {
@@ -268,6 +271,39 @@ export function LikeButton(props: Props): React.ReactNode {
     return () => document.removeEventListener("keydown", onKeyDown)
   }, [canUseShortcutKey])
 
+  // 画像のダブルタップでいいねする。取り消しはしない（続けて押したときに消えないように）。
+  // ログインの確認が終わる前に押されたときは、終わってから行う
+  const buttonRef = useRef<HTMLDivElement>(null)
+  const isDoubleTapPendingRef = useRef(false)
+  const onDoubleTapLike = () => {
+    if (authContext.isLoading) {
+      isDoubleTapPendingRef.current = true
+      return false
+    }
+    if (authContext.isNotLoggedIn) {
+      // ログインの案内を開く
+      buttonRef.current?.click()
+      return false
+    }
+    if (!isLiked && !isCreateLoading && !isDeleteLoading) {
+      performLike(props.isAnonymous, "double_tap")
+    }
+    return true
+  }
+  useDoubleTapLikeHandler({
+    workId: props.targetWorkId,
+    isEnabled:
+      props.isUsedShortcutKey === true &&
+      !isOwnWork &&
+      !props.isTargetUserBlocked,
+    onDoubleTap: onDoubleTapLike,
+  })
+  useEffect(() => {
+    if (authContext.isLoading || !isDoubleTapPendingRef.current) return
+    isDoubleTapPendingRef.current = false
+    if (!isOwnWork) onDoubleTapLike()
+  }, [authContext.isLoading])
+
   if (isOwnWork) {
     return null
   }
@@ -323,17 +359,19 @@ export function LikeButton(props: Props): React.ReactNode {
         description={t`ログインして、いいねしてみましょう！`}
         triggerChildren={
           <div
+            ref={buttonRef}
             role="button"
             aria-label={t`いいね`}
             className={cn(
               props.isParticle && "like-button",
               "relative flex cursor-pointer items-center justify-center rounded-md",
               backgroundClassName,
+              props.className,
               { "opacity-50": isCreateLoading || isDeleteLoading },
             )}
             style={{
               height: `${size}px`,
-              minWidth: displayText ? "auto" : `${size}px`,
+              minWidth: displayText ? undefined : `${size}px`,
               paddingLeft: displayText ? "0" : "0",
               paddingRight: displayText ? "12px" : "0",
             }}
@@ -379,11 +417,12 @@ export function LikeButton(props: Props): React.ReactNode {
         props.isParticle && "like-button",
         "relative flex items-center justify-center rounded-md",
         backgroundClassName,
+        props.className,
         { "opacity-50": isCreateLoading || isDeleteLoading },
       )}
       style={{
         height: `${size}px`,
-        minWidth: displayText ? "auto" : `${size}px`,
+        minWidth: displayText ? undefined : `${size}px`,
         paddingLeft: displayText ? "0" : "0",
         paddingRight: displayText ? "12px" : "0",
       }}

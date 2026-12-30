@@ -12,7 +12,19 @@ import type React from "react"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { useHydrated } from "remix-utils/use-hydrated"
+import { HeartGlyph } from "~/components/heart-glyph"
 import { Button } from "~/components/ui/button"
+import {
+  canDoubleTapLike,
+  DOUBLE_TAP_DISTANCE,
+  DOUBLE_TAP_MS,
+  doubleTapLike,
+  isDoubleTap,
+} from "~/lib/double-tap-like"
+import {
+  REPLAY_TAP_EVENT,
+  type ReplayTapDetail,
+} from "~/lib/replay-pending-click"
 import { cn } from "~/lib/utils"
 import {
   isSrcSetDisabled,
@@ -61,6 +73,8 @@ type Props = {
    * 渡すと最後の画像のあとに 1 枚目へ戻さず、これを出す
    */
   endCard?: React.ReactNode
+  /** 画像（拡大していないとき）を続けて 2 回タップしたらいいねする作品。1 回のタップは今までどおり拡大表示 */
+  doubleTapLikeWorkId?: string
 }
 
 type ZoomView = { scale: number; x: number; y: number }
@@ -86,11 +100,11 @@ type Gesture = {
 const INITIAL_VIEW: ZoomView = { scale: 1, x: 0, y: 0 }
 const MAX_SCALE = 6
 const DOUBLE_TAP_SCALE = 2.5
-const DOUBLE_TAP_MS = 300
-const DOUBLE_TAP_DISTANCE = 40
 const TAP_DURATION_MS = 350
 const TAP_MOVE_LIMIT = 10
 const SWIPE_DISTANCE = 50
+/** 指を離したあと、ブラウザが同じタップの mouseup を起こすまでの上限 */
+const MOUSE_AFTER_TOUCH_MS = 1000
 
 /** 読み込み後の展開を待つ上限 */
 const STAGE_IMAGE_DECODE_TIMEOUT_MS = 500
@@ -762,9 +776,75 @@ export function ImagesPreview(props: Props): React.ReactNode {
     }
   }, [isOpen])
 
+  // 拡大していない画像のタップ。1 回なら拡大表示、続けて 2 回ならいいね
+  const mainTouchRef = useRef({ time: 0, isMulti: false })
+  const mainLastTapRef = useRef<{ time: number; x: number; y: number } | null>(
+    null,
+  )
+  /** タップとして扱った時刻。このあとブラウザが起こす mouseup で二重に開かないように見る */
+  const mainTapHandledAtRef = useRef(0)
+  const mainTapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [likeHeartKey, setLikeHeartKey] = useState(0)
+
+  const cancelMainTap = () => {
+    mainLastTapRef.current = null
+    if (mainTapTimerRef.current !== null) {
+      clearTimeout(mainTapTimerRef.current)
+      mainTapTimerRef.current = null
+    }
+  }
+
+  const likeByDoubleTap = () => {
+    cancelMainTap()
+    if (props.doubleTapLikeWorkId === undefined) return
+    if (doubleTapLike(props.doubleTapLikeWorkId)) {
+      setLikeHeartKey((key) => key + 1)
+    }
+  }
+
+  const handleMainTap = (tap: { time: number; x: number; y: number }) => {
+    if (isDoubleTap(mainLastTapRef.current, tap)) {
+      likeByDoubleTap()
+      return
+    }
+    cancelMainTap()
+    mainLastTapRef.current = tap
+    mainTapTimerRef.current = setTimeout(
+      () => {
+        cancelMainTap()
+        openPreview()
+      },
+      Math.max(0, DOUBLE_TAP_MS - (Date.now() - tap.time)),
+    )
+  }
+
+  // 別の画像へ移ったら、待っているタップは忘れる
+  useEffect(() => cancelMainTap, [props.thumbnailUrl])
+
+  // hydration の前のタップ（app/lib/replay-pending-click.ts）
+  const mainRef = useRef<HTMLDivElement>(null)
+  const onReplayTapRef = useRef((_event: Event) => {})
+  onReplayTapRef.current = (event) => {
+    if (!canDoubleTapLike(props.doubleTapLikeWorkId)) return
+    const detail = (event as CustomEvent<ReplayTapDetail>).detail
+    event.preventDefault()
+    if (detail.isDouble) {
+      likeByDoubleTap()
+      return
+    }
+    handleMainTap({ time: detail.at, x: detail.x, y: detail.y })
+  }
+  useEffect(() => {
+    const element = mainRef.current ?? stageRef.current
+    if (!element) return
+    const onReplayTap = (event: Event) => onReplayTapRef.current(event)
+    element.addEventListener(REPLAY_TAP_EVENT, onReplayTap)
+    return () => element.removeEventListener(REPLAY_TAP_EVENT, onReplayTap)
+  }, [props.isFixedHeight])
+
   const handleMainTouchEnd: React.TouchEventHandler<HTMLDivElement> = (e) => {
     const deltaX = e.changedTouches[0].clientX - startCoord.current.x
-    const _deltaY = e.changedTouches[0].clientY - startCoord.current.y
+    const deltaY = e.changedTouches[0].clientY - startCoord.current.y
     const swipeDistance = Math.abs(deltaX)
 
     if (swipeDistance > 50) {
@@ -774,6 +854,18 @@ export function ImagesPreview(props: Props): React.ReactNode {
       } else {
         prevImage()
       }
+      return
+    }
+
+    const touch = e.changedTouches[0]
+    const isTap =
+      !mainTouchRef.current.isMulti &&
+      Date.now() - mainTouchRef.current.time < TAP_DURATION_MS &&
+      swipeDistance < TAP_MOVE_LIMIT &&
+      Math.abs(deltaY) < TAP_MOVE_LIMIT
+    if (isTap && canDoubleTapLike(props.doubleTapLikeWorkId)) {
+      mainTapHandledAtRef.current = Date.now()
+      handleMainTap({ time: Date.now(), x: touch.clientX, y: touch.clientY })
     }
   }
 
@@ -784,6 +876,10 @@ export function ImagesPreview(props: Props): React.ReactNode {
       x: e.touches[0].clientX,
       y: e.touches[0].clientY,
     }
+    mainTouchRef.current = {
+      time: Date.now(),
+      isMulti: e.touches.length > 1,
+    }
   }
 
   const handleMainMouseDown = (e: React.MouseEvent) => {
@@ -791,6 +887,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
   }
 
   const handleMainMouseUp: React.MouseEventHandler<HTMLDivElement> = (e) => {
+    // 指のタップは touchend で扱い終わっている
+    if (Date.now() - mainTapHandledAtRef.current < MOUSE_AFTER_TOUCH_MS) return
     const deltaX = e.clientX - startCoord.current.x
     const swipeDistance = Math.abs(deltaX)
 
@@ -988,6 +1086,25 @@ export function ImagesPreview(props: Props): React.ReactNode {
     </div>
   ) : null
 
+  // ダブルタップでいいねしたときに画像の真ん中に出すハート
+  const likeHeart =
+    likeHeartKey > 0 ? (
+      <span
+        key={likeHeartKey}
+        aria-hidden
+        data-double-tap-heart
+        className="double-tap-heart pointer-events-none absolute inset-0 z-[3] flex items-center justify-center"
+      >
+        <HeartGlyph
+          size={112}
+          fill="#E2264D"
+          stroke="white"
+          strokeWidth={1}
+          className="drop-shadow-lg"
+        />
+      </span>
+    ) : null
+
   if (props.isFixedHeight) {
     return (
       <>
@@ -1009,7 +1126,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
               <img
                 key={`${url}-${isSrcSetDisabled(srcSetFailedUrls, url) ? "original" : "resized"}`}
                 data-stage-url={url}
-                className={`absolute inset-0 size-full cursor-zoom-in object-contain ${isShown ? "" : "invisible"}`}
+                className={`absolute inset-0 size-full cursor-zoom-in touch-manipulation object-contain ${isShown ? "" : "invisible"}`}
                 draggable={false}
                 alt={
                   url === props.thumbnailUrl && props.alt
@@ -1059,6 +1176,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
               {endCardView}
             </div>
           )}
+          {likeHeart}
           <button
             type="button"
             aria-label={t`前の画像`}
@@ -1105,6 +1223,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
       <div className="flex flex-col space-y-4">
         <div className="relative">
           <div
+            ref={mainRef}
             className="relative m-auto flex h-full max-h-[64vh] w-full cursor-pointer justify-center overflow-hidden rounded-2xl bg-zinc-100 object-contain dark:bg-zinc-900"
             // 縦横比が分かれば、表示する大きさ（幅いっぱい・高さは 64vh まで）を最初から取っておく。
             // 以前は読み込むまで 64vh を取り、読み込んだら外していたので、横長の画像ではその分だけ下が詰まってずれていた（CLS）
@@ -1123,7 +1242,7 @@ export function ImagesPreview(props: Props): React.ReactNode {
                 className={cn(
                   // 高さを親の % にすると Safari で帯のように小さく出たり消えたりした
                   WORK_MAIN_IMAGE_SIZE_CLASS_NAME,
-                  "m-auto cursor-pointer bg-zinc-100 object-contain dark:bg-zinc-900",
+                  "m-auto cursor-pointer touch-manipulation bg-zinc-100 object-contain dark:bg-zinc-900",
                   isMainImageHidden && "invisible",
                 )}
                 // 元が小さい画像も枠いっぱいに広げる（w-auto だけだと元の大きさのまま小さく出る）
@@ -1172,6 +1291,8 @@ export function ImagesPreview(props: Props): React.ReactNode {
               />
             </div>
           </div>
+
+          {likeHeart}
 
           {/* キーボードショートカットヒント */}
           {props.imageURLs.length > 1 && showKeyboardHint && (

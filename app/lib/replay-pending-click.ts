@@ -1,7 +1,30 @@
 /** これより前に押されたものは押し直さない（忘れた頃に動くと驚くので） */
 const MAX_PENDING_MS = 8000
 
-type PendingClick = { el: HTMLElement; at: number }
+type PendingClick = {
+  el: HTMLElement
+  at: number
+  x?: number
+  y?: number
+  /** 続けて 2 回押された（指だけ） */
+  isDouble?: boolean
+}
+
+/**
+ * hydration の前の画像のタップを伝えるイベント。ダブルタップでいいねできる画像（ImagesPreview）が受け取る。
+ * 受け取った側が preventDefault したら、ふつうの押し直しはしない
+ */
+export const REPLAY_TAP_EVENT = "aipictors:replay-tap"
+
+export type ReplayTapDetail = {
+  at: number
+  x: number
+  y: number
+  isDouble: boolean
+}
+
+/** 2 回目のタップがまだ来るかもしれない時間 */
+const DOUBLE_TAP_WAIT_MS = 300
 
 declare global {
   interface Window {
@@ -23,6 +46,22 @@ export function replayPendingClick(now: number = Date.now()) {
   if (!pending || !pending.el.isConnected) return false
   if (now - pending.at > MAX_PENDING_MS) return false
   if (pending.el.dataset?.replayClick !== undefined) {
+    if (pending.isDouble || now - pending.at < DOUBLE_TAP_WAIT_MS) {
+      const detail: ReplayTapDetail = {
+        at: pending.at,
+        x: pending.x ?? 0,
+        y: pending.y ?? 0,
+        isDouble: pending.isDouble === true,
+      }
+      const isUnhandled = pending.el.dispatchEvent(
+        new CustomEvent(REPLAY_TAP_EVENT, {
+          bubbles: true,
+          cancelable: true,
+          detail,
+        }),
+      )
+      if (!isUnhandled) return true
+    }
     for (const type of ["mousedown", "mouseup"]) {
       pending.el.dispatchEvent(
         new MouseEvent(type, { bubbles: true, cancelable: true, button: 0 }),

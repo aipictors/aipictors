@@ -19,6 +19,8 @@ type Props = {
   endCard?: ReactNode
   /** メイン画像の代替テキスト（作品のタイトル） */
   alt?: string
+  /** 画像のダブルタップでいいねする作品 */
+  doubleTapLikeWorkId?: string
 }
 
 export function WorkImageView(props: Props) {
@@ -63,6 +65,7 @@ export function WorkImageView(props: Props) {
           imageSizeHint={imageSizeHint}
           caption={props.caption}
           endCard={props.endCard}
+          doubleTapLikeWorkId={props.doubleTapLikeWorkId}
           aspectRatio={
             allImageURLs[currentIndex] === props.workImageURL
               ? props.workImageAspectRatio
@@ -93,6 +96,7 @@ export function WorkImageView(props: Props) {
           aspectRatio={props.workImageAspectRatio}
           imageSizeHint={imageSizeHint}
           caption={props.caption}
+          doubleTapLikeWorkId={props.doubleTapLikeWorkId}
         />
       </div>
     )

@@ -117,6 +117,8 @@ export function WorkAction(props: Props) {
             <LikeButton
               size={40}
               isEmphasized={true}
+              // 「匿名いいね」のときと同じ幅にして押しやすくする（せまい画面では 1 行に収まるよう広げない）
+              className="min-[375px]:min-w-36"
               countLabel={props.likeButtonLabel ?? t`いいね`}
               defaultLiked={props.defaultLiked}
               defaultLikedCount={props.workLikesCount}
