@@ -119,7 +119,7 @@ afterEach(cleanup)
 
 describe("画像のダブルタップでいいね", () => {
   test("続けて 2 回タップするといいねし、拡大表示は開かない", async () => {
-    const { mutations } = renderWork({ workId: "3001" })
+    const { mutations } = renderWork({ workId: "double-tap-1" })
     tap()
     tap()
     await waitFor(() => expect(mutations).toEqual(["CreateWorkLike"]))
@@ -129,7 +129,7 @@ describe("画像のダブルタップでいいね", () => {
   })
 
   test("1 回のタップは今までどおり拡大表示を開く", async () => {
-    const { mutations } = renderWork({ workId: "3002" })
+    const { mutations } = renderWork({ workId: "double-tap-2" })
     tap()
     expect(isViewerOpen()).toBe(false)
     await wait(350)
@@ -138,14 +138,14 @@ describe("画像のダブルタップでいいね", () => {
   })
 
   test("マウスのクリックは待たずに拡大表示を開く", () => {
-    renderWork({ workId: "3003" })
+    renderWork({ workId: "double-tap-3" })
     fireEvent.mouseDown(image(), { clientX: 5, clientY: 5 })
     fireEvent.mouseUp(image(), { clientX: 5, clientY: 5 })
     expect(isViewerOpen()).toBe(true)
   })
 
   test("いいね済みの作品は取り消さず、ハートだけ出す", async () => {
-    const { mutations } = renderWork({ workId: "3004", liked: true })
+    const { mutations } = renderWork({ workId: "double-tap-4", liked: true })
     tap()
     tap()
     await wait(50)
@@ -154,7 +154,7 @@ describe("画像のダブルタップでいいね", () => {
   })
 
   test("自分の作品は待たずに拡大表示を開く", () => {
-    const { mutations } = renderWork({ workId: "3005", userId: "owner" })
+    const { mutations } = renderWork({ workId: "double-tap-5", userId: "owner" })
     tap()
     expect(isViewerOpen()).toBe(true)
     expect(mutations).toEqual([])
@@ -162,7 +162,7 @@ describe("画像のダブルタップでいいね", () => {
 
   test("画面の準備・ログインの確認が終わる前のダブルタップも、終わってからいいねする", async () => {
     const { mutations, finishLoading } = renderWork({
-      workId: "3006",
+      workId: "double-tap-6",
       isLoading: true,
     })
     const event = new CustomEvent(REPLAY_TAP_EVENT, {
