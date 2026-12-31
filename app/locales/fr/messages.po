@@ -622,7 +622,7 @@ msgstr "Lecture en cours"
 #: app/components/omikuji/omikuji-fortunes.ts
 msgctxt "omikuji"
 msgid "大吉"
-msgstr ""
+msgstr "Grande bénédiction (Daikichi)"
 
 #: app/lib/generation-sampler.ts
 msgid "SGM Uniform"
@@ -3048,7 +3048,7 @@ msgstr "Importer et publier"
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "{name}のぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan de {name}"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -3340,7 +3340,7 @@ msgstr "Pièces premium uniquement (les pièces gratuites ne sont pas acceptées
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "うまくいきませんでした。少し待ってからもう一度お試しください。"
-msgstr ""
+msgstr "Une erreur est survenue. Veuillez patienter un instant et réessayer."
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
@@ -4302,7 +4302,7 @@ msgstr "Échec de l'annulation de la réservation de génération."
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "1日1回、ぴくたーちゃんと運だめし。結果に応じてフリーコインがもらえます。"
-msgstr ""
+msgstr "Tentez votre chance avec Pictor-chan une fois par jour. Vous recevrez des pièces gratuites selon le résultat."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "プロンプトを書く"
@@ -6991,7 +6991,7 @@ msgstr "Verrouille la pose et l’emplacement avec un squelette (bonhomme allume
 
 #: app/components/omikuji/omikuji-fortunes.ts
 msgid "今日はここから上がるだけ！くじを木に結んで、厄を落としましょう。"
-msgstr ""
+msgstr "Ça ne peut aller qu'en s'améliorant ! Attachez votre tirage à l'arbre pour chasser la malchance."
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -7089,7 +7089,7 @@ msgstr "Œuvres au style anime et illustration pour les personnes de 18 ans et p
 
 #: app/components/omikuji/omikuji-fortunes.ts
 msgid "良い流れが来ています。できた作品を見せると、うれしい反応がありそうです。"
-msgstr ""
+msgstr "Une bonne dynamique s'installe. Partagez vos œuvres, vous pourriez recevoir des réactions enthousiastes."
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "予約公開日時がイベント開催期間外です。\n"
@@ -9202,7 +9202,7 @@ msgstr "Prompt négatif"
 #: app/components/omikuji/omikuji-fortunes.ts
 msgctxt "omikuji"
 msgid "小吉"
-msgstr ""
+msgstr "Petite bénédiction (Shokichi)"
 
 #: app/lib/user-models/lora-compat.ts
 msgid "SD1.5"
@@ -11788,7 +11788,7 @@ msgstr "Cœur"
 #: app/routes/($lang)._main.omikuji._index/route.tsx
 msgctxt "meta"
 msgid "毎日おみくじ"
-msgstr ""
+msgstr "Omikuji quotidien"
 
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgctxt "meta"
@@ -12235,7 +12235,7 @@ msgstr "Une image source est nécessaire pour ce contenu. Joignez une image ou a
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "次のおみくじは、日本時間の0時から引けます。"
-msgstr ""
+msgstr "Vous pourrez effectuer un nouveau tirage à partir de minuit, heure du Japon."
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "LoRA {loraModels}個まで"
@@ -16007,7 +16007,7 @@ msgstr "Tags associés (facultatif, jusqu'à 4)"
 
 #: app/components/omikuji/omikuji-fortunes.ts
 msgid "最高の一日！描きたかったあの作品に、今日こそ挑戦してみましょう。"
-msgstr ""
+msgstr "Une journée fantastique ! C'est le moment idéal pour vous lancer dans ce projet qui vous tient à cœur."
 
 #. placeholder {0}: normalizeLayerEffects(activeLayer.effects).blur
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
@@ -17255,7 +17255,7 @@ msgstr "URL de la configuration"
 
 #: app/components/omikuji/omikuji-tree.tsx
 msgid "{drawNumber}日目"
-msgstr ""
+msgstr "Jour {drawNumber}"
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -21912,7 +21912,7 @@ msgstr "Avec l'offre Lite, vous pouvez générer 4 images par clic, jusqu'à 50 
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "ひらめき運"
-msgstr ""
+msgstr "Inspiration"
 
 #: app/lib/open-requests-api.ts
 msgid "この募集は締め切られました"
@@ -22000,7 +22000,7 @@ msgstr "Cette page contient des œuvres pour adultes (18+). Avez-vous 18 ans ou 
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "特典はフリーコインです。もらった日から{ttlDays}日間使えます。"
-msgstr ""
+msgstr "La récompense consiste en des pièces gratuites, valables {ttlDays} jours à compter du jour où vous les recevez."
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます"
@@ -22270,7 +22270,7 @@ msgstr "Salle de classe"
 
 #: app/components/omikuji/omikuji-fortunes.ts
 msgid "いつもと違う色や構図を試すと、新しい発見がありそうです。"
-msgstr ""
+msgstr "Essayez des couleurs ou des compositions différentes pour découvrir de nouvelles choses."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
@@ -22841,7 +22841,7 @@ msgstr "Si la photo du document est signalée comme « floue » ou « illisible 
 
 #: app/components/omikuji/omikuji-tree.tsx
 msgid "引いたくじは、ここに結ばれていきます。"
-msgstr ""
+msgstr "Les tirages que vous effectuez sont accrochés ici."
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -23753,7 +23753,7 @@ msgstr "L'œuvre n'existe pas"
 
 #: app/components/new-year/new-year-gift-watcher.tsx
 msgid "🎍 お年玉 {coins} フリーコインをプレゼント！"
-msgstr ""
+msgstr "🎍 Cadeau du Nouvel An : {coins} pièces gratuites offertes !"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -24908,7 +24908,7 @@ msgstr "Standard : jusqu'à 50 pages"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "ログインしておみくじを引く"
-msgstr ""
+msgstr "Se connecter pour tirer un omikuji"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "プロフィールに載せる連絡先メールは、プロフィール設定で別に設定できます。"
@@ -29975,7 +29975,7 @@ msgstr "Administration"
 #: app/components/omikuji/omikuji-fortunes.ts
 msgctxt "omikuji"
 msgid "中吉"
-msgstr ""
+msgstr "Moyenne bénédiction (Chukichi)"
 
 #: app/routes/($lang)._main.plus._index/components/billing-interval-toggle.tsx
 msgid "支払い方法"
@@ -32199,7 +32199,7 @@ msgstr "Appuyez sur le bouton et choisissez « Autoriser » dans la fenêtre du 
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "特典 +{coins} フリーコイン"
-msgstr ""
+msgstr "Récompense : +{coins} pièces gratuites"
 
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "中"
@@ -32606,7 +32606,7 @@ msgstr "Veuillez sélectionner le même compte de réseau social qu'auparavant. 
 
 #: app/components/omikuji/omikuji-fortunes.ts
 msgid "あせらなくて大丈夫です。少しずつ続けたことが、あとで実を結びます。"
-msgstr ""
+msgstr "Rien ne sert de se précipiter. Ce que vous accomplissez petit à petit portera ses fruits plus tard."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
@@ -32727,7 +32727,7 @@ msgstr "Tenue"
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "創作運"
-msgstr ""
+msgstr "Création"
 
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
@@ -32807,7 +32807,7 @@ msgstr "Semi-réaliste"
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "{drawNumber}日目のおみくじは「{name}」"
-msgstr ""
+msgstr "Tirage du jour {drawNumber} : « {name} »"
 
 #: app/components/plus-member-notice.tsx
 msgid "高速生成モードと予約生成が使えます。順番も優先されます"
@@ -33304,7 +33304,7 @@ msgstr "Échec de la suppression du mémo de génération."
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 #: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
 msgid "毎日おみくじ"
-msgstr ""
+msgstr "Omikuji quotidien"
 
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "バリエーション"
@@ -33313,7 +33313,7 @@ msgstr "Variation"
 #: app/components/omikuji/omikuji-fortunes.ts
 msgctxt "omikuji"
 msgid "凶"
-msgstr ""
+msgstr "Malchance (Kyo)"
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -34963,7 +34963,7 @@ msgstr "Entrez un mot-clé ou choisissez un tag populaire"
 #: app/components/omikuji/omikuji-fortunes.ts
 msgctxt "omikuji"
 msgid "吉"
-msgstr ""
+msgstr "Bénédiction (Kichi)"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "退会したいときは？"
@@ -35055,7 +35055,7 @@ msgstr "Nouveautés"
 #: app/routes/($lang)._main.omikuji.$result/route.tsx
 msgctxt "meta"
 msgid "{drawNumber}日目のおみくじの結果は「{name}」"
-msgstr ""
+msgstr "Résultat du tirage {drawNumber} : « {name} »"
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "18歳以上の方向けに、埋もれてしまった作品を毎日選び直してご紹介します。いいねの多かった作品から、公開して30日以上たったものを選んでいます。"
@@ -35827,7 +35827,7 @@ msgstr "Trouvez vos favoris"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "同じ回線から何人も引いたときは、特典が付かないことがあります。"
-msgstr ""
+msgstr "Si plusieurs personnes tirent depuis la même connexion, la récompense peut ne pas être attribuée."
 
 #: app/components/plus-entry-notice.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で"
@@ -36617,7 +36617,7 @@ msgstr "Impossible de téléverser"
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "出会い運"
-msgstr ""
+msgstr "Rencontres"
 
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "推してくれた人・受け取った履歴"
@@ -36864,7 +36864,7 @@ msgstr "Thèmes"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "おみくじの箱を持ったぴくたーちゃん"
-msgstr ""
+msgstr "Pictor-chan tenant une boîte à omikuji"
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画名・説明・タグで検索"
@@ -39762,7 +39762,7 @@ msgstr "Modifier les images du mois de {0}"
 #: app/routes/($lang)._main.omikuji._index/route.tsx
 msgctxt "meta"
 msgid "1日1回引ける、Aipictorsのおみくじ。ぴくたーちゃんと今日の運勢を占って、結果に応じたフリーコインをもらおう。"
-msgstr ""
+msgstr "Tirez un omikuji sur Aipictors une fois par jour. Découvrez votre fortune du jour avec Pictor-chan et recevez des pièces gratuites selon le résultat."
 
 #: app/utils/request-notification-text.ts
 msgid "新しいリクエスト{title}が届きました"
@@ -39957,7 +39957,7 @@ msgstr "Les images animées sont ajoutées telles quelles (recadrage indisponibl
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "おみくじの特典"
-msgstr ""
+msgstr "Récompenses de l'omikuji"
 
 #: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
@@ -40908,7 +40908,7 @@ msgstr "Avancer rapidement dans l'historique (~1/3 des pages)"
 #: app/components/new-year/new-year-gift-watcher.tsx
 #: app/components/omikuji/omikuji-page.tsx
 msgid "おみくじを引く"
-msgstr ""
+msgstr "Tirer un omikuji"
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "いい感じ"
@@ -42948,11 +42948,11 @@ msgstr "Comment les œuvres 2D sont-elles sélectionnées ?"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "おみくじはお休み中です。"
-msgstr ""
+msgstr "L'omikuji est en pause."
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "【{drawNumber}日目】Aipictorsのおみくじの結果は「{name}」でした！"
-msgstr ""
+msgstr "【Jour {drawNumber}】Mon résultat à l'omikuji Aipictors est : « {name} » !"
 
 #: app/components/app/app-not-found-page.tsx
 msgid "猫"
@@ -43002,7 +43002,7 @@ msgstr "Veuillez vous connecter pour publier"
 #: app/components/omikuji/omikuji-fortunes.ts
 msgctxt "omikuji"
 msgid "末吉"
-msgstr ""
+msgstr "Bénédiction future (Suekichi)"
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -43460,7 +43460,7 @@ msgstr "Décrivez la scène souhaitée (ex. : une fille assise à un bureau prè
 
 #: app/components/omikuji/omikuji-fortunes.ts
 msgid "ひと休みも大切です。温かい飲みものと一緒に、好きな作品を眺めましょう。"
-msgstr ""
+msgstr "Prendre une pause est important. Profitez de vos œuvres favorites en dégustant une boisson chaude."
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -45523,7 +45523,7 @@ msgstr "Comment générer"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "結果をXにポストする"
-msgstr ""
+msgstr "Poster le résultat sur X"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "依頼したのに返事がないときは？"
@@ -47045,7 +47045,7 @@ msgstr "Conditions d'utilisation définies par l'auteur sur {0} (référence)"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "ガラガラ…"
-msgstr ""
+msgstr "Clac clac…"
 
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
@@ -47764,7 +47764,7 @@ msgstr "Le traitement de la génération de vidéo a échoué."
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"
-msgstr ""
+msgstr "Vous avez la garantie d'obtenir un Daikichi au moins une fois tous les {guarantee} tirages."
 
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
@@ -48220,7 +48220,7 @@ msgstr "Il y a une contradiction entre la description et les conditions d'utilis
 
 #: app/components/new-year/new-year-gift-watcher.tsx
 msgid "1月31日まで使えます。今日の運勢もおみくじで占ってみてください。"
-msgstr ""
+msgstr "Utilisable jusqu'au 31 janvier. Tentez votre chance avec l'omikuji du jour !"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "お支払い方法の変更画面を開けませんでした。"
@@ -53269,7 +53269,7 @@ msgstr "Passer à l'offre Standard (premier mois {standardFirstMonthLocalPrice})
 
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 msgid "1日1回コインがもらえる"
-msgstr ""
+msgstr "Pièces gratuites chaque jour"
 
 #: app/utils/leave-survey.ts
 msgid "ときどき"
@@ -53324,7 +53324,7 @@ msgstr "La suppression de l'offre {title} a été annulée"
 
 #: app/components/omikuji/omikuji-tree.tsx
 msgid "おみくじの木"
-msgstr ""
+msgstr "Arbre à omikuji"
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"
@@ -55670,7 +55670,7 @@ msgstr "Sœurs"
 #: app/routes/($lang)._main.omikuji.$result/route.tsx
 msgctxt "meta"
 msgid "Aipictorsの毎日おみくじ。1日1回、ぴくたーちゃんと運だめしをしてフリーコインをもらおう。"
-msgstr ""
+msgstr "Omikuji quotidien sur Aipictors. Tentez votre chance avec Pictor-chan une fois par jour et recevez des pièces gratuites."
 
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
