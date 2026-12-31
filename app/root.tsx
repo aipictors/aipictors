@@ -40,6 +40,11 @@ import { AppNotFoundPage } from "~/components/app/app-not-found-page"
 import { Toaster } from "~/components/app/app-sonner"
 import { ContentModeGuard } from "~/components/content-mode-guard"
 import { ContextProviders } from "~/components/context-providers"
+import {
+  getPreviewSeconds,
+  NEW_YEAR_AT,
+  NEW_YEAR_LEAD_MS,
+} from "~/components/new-year/new-year-clock"
 import { ProgressBar } from "~/components/progress-bar"
 import { ThemeProvider } from "~/components/theme-provider"
 import { config } from "~/config"
@@ -141,6 +146,13 @@ const AccountPauseWatcher = lazy(() =>
 const ReferralWatcher = lazy(() =>
   import("~/components/referral/referral-watcher").then((mod) => ({
     default: mod.ReferralWatcher,
+  })),
+)
+
+// 年越しのカウントダウンと花火（年越しの直前に開いている人だけ読み込む）
+const NewYearCountdown = lazy(() =>
+  import("~/components/new-year/new-year-countdown").then((mod) => ({
+    default: mod.NewYearCountdown,
   })),
 )
 
@@ -981,10 +993,38 @@ export default function App(): React.ReactNode {
           <Suspense fallback={null}>
             <AccountPauseWatcher />
           </Suspense>
+          <NewYearGate />
         </>
       )}
       <ProgressBar />
     </>
+  )
+}
+
+/**
+ * 2027 年の年越し: 0:00 の 5 分前になったら（それまで開いたままのページでも）カウントダウンの部品を読み込む
+ */
+function NewYearGate(): React.ReactNode {
+  const [isNear, setIsNear] = useState(false)
+
+  useEffect(() => {
+    if (getPreviewSeconds(window.location.search) !== null) {
+      setIsNear(true)
+      return
+    }
+    const remaining = NEW_YEAR_AT - Date.now()
+    if (remaining < -NEW_YEAR_LEAD_MS) return
+    // 時計を合わせる通信が同じ瞬間に集まらないように散らす
+    const delay = remaining - NEW_YEAR_LEAD_MS + Math.random() * 120_000
+    const timer = setTimeout(() => setIsNear(true), Math.max(0, delay))
+    return () => clearTimeout(timer)
+  }, [])
+
+  if (!isNear) return null
+  return (
+    <Suspense fallback={null}>
+      <NewYearCountdown />
+    </Suspense>
   )
 }
 
