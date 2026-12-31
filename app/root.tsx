@@ -156,6 +156,13 @@ const NewYearCountdown = lazy(() =>
   })),
 )
 
+// お年玉（2027/1/1〜1/5 にログインした人に 1 回だけ）
+const NewYearGiftWatcher = lazy(() =>
+  import("~/components/new-year/new-year-gift-watcher").then((mod) => ({
+    default: mod.NewYearGiftWatcher,
+  })),
+)
+
 const MAINTENANCE_STATUS_QUERY = `query MaintenanceStatus {
   maintenanceStatus {
     isMaintenanceModeWeb
@@ -994,6 +1001,9 @@ export default function App(): React.ReactNode {
             <AccountPauseWatcher />
           </Suspense>
           <NewYearGate />
+          <Suspense fallback={null}>
+            <NewYearGiftWatcher />
+          </Suspense>
         </>
       )}
       <ProgressBar />

@@ -619,6 +619,11 @@ msgstr "รายชื่อโมเดล"
 msgid "読み取り中"
 msgstr "กำลังอ่าน"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "大吉"
+msgstr ""
+
 #: app/lib/generation-sampler.ts
 msgid "SGM Uniform"
 msgstr "SGM Uniform"
@@ -3041,6 +3046,10 @@ msgstr "ความคิดเห็นที่คุณเคยโพสต
 msgid "アップロードして公開"
 msgstr "อัปโหลดและเผยแพร่"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "{name}のぴくたーちゃん"
+msgstr ""
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "七色に移ろう蓮の花びらと回る曼荼羅"
@@ -3328,6 +3337,10 @@ msgstr "ได้รับการสนับสนุนแล้ว!"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "เฉพาะเหรียญพรีเมียม (ใช้เหรียญฟรีไม่ได้)"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "うまくいきませんでした。少し待ってからもう一度お試しください。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
@@ -4286,6 +4299,10 @@ msgstr "สลับเป็นโหมดฟิลเตอร์"
 msgctxt "server-error"
 msgid "生成の予約キャンセルに失敗しました。"
 msgstr "การยกเลิกการจองการสร้างล้มเหลว"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "1日1回、ぴくたーちゃんと運だめし。結果に応じてフリーコインがもらえます。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "プロンプトを書く"
@@ -6972,6 +6989,10 @@ msgstr "-5 ซม."
 msgid "人形の骨格（棒人間）で、ポーズと配置を固定します。"
 msgstr "ล็อกท่าทางและตำแหน่งด้วยโครงร่างหุ่น (มนุษย์ก้างปลา)"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "今日はここから上がるだけ！くじを木に結んで、厄を落としましょう。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "メイド"
@@ -7065,6 +7086,10 @@ msgstr "เลเยอร์การวาด"
 #: app/components/genre-works/genre-works-config.ts
 msgid "18歳以上の方向けの、アニメ調・イラスト調の作品を集めました。今週の人気作品やタグから探せます。"
 msgstr "รวบรวมผลงานสไตล์อนิเมะและภาพประกอบสำหรับผู้ที่มีอายุ 18 ปีขึ้นไป ค้นหาจากผลงานและแท็กยอดนิยมประจำสัปดาห์นี้"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "良い流れが来ています。できた作品を見せると、うれしい反応がありそうです。"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "予約公開日時がイベント開催期間外です。\n"
@@ -9173,6 +9198,11 @@ msgstr "เสร็จสิ้น"
 msgctxt "Negative Prompts"
 msgid "ネガティブプロンプト"
 msgstr "พรอมต์เชิงลบ"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "小吉"
+msgstr ""
 
 #: app/lib/user-models/lora-compat.ts
 msgid "SD1.5"
@@ -11755,6 +11785,11 @@ msgstr "{0} นาที / {1} นาที"
 msgid "ハート"
 msgstr "หัวใจ"
 
+#: app/routes/($lang)._main.omikuji._index/route.tsx
+msgctxt "meta"
+msgid "毎日おみくじ"
+msgstr ""
+
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgctxt "meta"
 msgid "ユーザから推薦された作品一覧です。"
@@ -12197,6 +12232,10 @@ msgstr "ทดลองใช้งาน Lite 1 วัน"
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "この内容には元の画像が要ります。画像を添付するか、生成した絵の「これを元に」を押してから送ってください。"
 msgstr "เนื้อหานี้จำเป็นต้องมีรูปภาพต้นฉบับ โปรดแนบรูปภาพหรือกด \"ใช้สิ่งนี้\" บนรูปภาพที่สร้างขึ้นก่อนกดส่ง"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "次のおみくじは、日本時間の0時から引けます。"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "LoRA {loraModels}個まで"
@@ -15966,6 +16005,10 @@ msgstr "แสดงบรรทัดว่างให้แคบลงเห
 msgid "関連タグ（任意・4 個まで）"
 msgstr "แท็กที่เกี่ยวข้อง (ไม่บังคับ สูงสุด 4 แท็ก)"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "最高の一日！描きたかったあの作品に、今日こそ挑戦してみましょう。"
+msgstr ""
+
 #. placeholder {0}: normalizeLayerEffects(activeLayer.effects).blur
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "ブラー（{0}px）"
@@ -17209,6 +17252,10 @@ msgstr "ล้าง"
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
 msgstr "URL ของการตั้งค่า"
+
+#: app/components/omikuji/omikuji-tree.tsx
+msgid "{drawNumber}日目"
+msgstr ""
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -21863,6 +21910,10 @@ msgstr "อีเวนต์นี้ถูกซ่อนโดยฝ่าย
 msgid "ライトプランなら、毎日1回4枚・1日50枚まで作れます。"
 msgstr "ด้วยแพ็กเกจ Lite คุณสามารถสร้างรูปภาพได้ 4 ภาพต่อครั้ง สูงสุด 50 ภาพต่อวัน ทุกวัน"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "ひらめき運"
+msgstr ""
+
 #: app/lib/open-requests-api.ts
 msgid "この募集は締め切られました"
 msgstr "ปิดรับแล้ว"
@@ -21946,6 +21997,10 @@ msgstr "ตรวจสอบหน้าของผู้ซื้อ"
 #: app/components/sensitive/sensitive-age-gate.tsx
 msgid "このページは18歳以上向けの作品を含みます。あなたは18歳以上ですか？"
 msgstr "หน้านี้มีผลงานสำหรับผู้ที่มีอายุ 18 ปีขึ้นไป คุณอายุ 18 ปีขึ้นไปหรือไม่?"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "特典はフリーコインです。もらった日から{ttlDays}日間使えます。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます"
@@ -22212,6 +22267,10 @@ msgstr "งานขายสินค้า: ลานฝั่งตะวั�
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "教室"
 msgstr "ห้องเรียน"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "いつもと違う色や構図を試すと、新しい発見がありそうです。"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
@@ -22779,6 +22838,10 @@ msgstr "แม้จะมีการเปลี่ยนแปลงค่า
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
 msgstr "หากภาพถ่ายเอกสารแจ้งว่า \"เบลอ\" หรือ \"อ่านไม่ออก\""
+
+#: app/components/omikuji/omikuji-tree.tsx
+msgid "引いたくじは、ここに結ばれていきます。"
+msgstr ""
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -23688,6 +23751,10 @@ msgstr "รับ 500 ถึง 2,000 เหรียญต่อวัน ส�
 msgctxt "server-error"
 msgid "作品が存在しません"
 msgstr "ไม่พบผลงานนี้"
+
+#: app/components/new-year/new-year-gift-watcher.tsx
+msgid "🎍 お年玉 {coins} フリーコインをプレゼント！"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -24839,6 +24906,10 @@ msgstr "หุ่นวาดรูป (ชาย)"
 #: app/routes/($lang).generation._index/components/plan-upgrade-prompt.tsx
 msgid "スタンダードで50ページまで"
 msgstr "Standard: สูงสุด 50 หน้า"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "ログインしておみくじを引く"
+msgstr ""
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "プロフィールに載せる連絡先メールは、プロフィール設定で別に設定できます。"
@@ -29902,6 +29973,11 @@ msgctxt "Admin"
 msgid "管理"
 msgstr "จัดการ"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "中吉"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/billing-interval-toggle.tsx
 msgid "支払い方法"
 msgstr "วิธีการชำระเงิน"
@@ -32122,6 +32198,10 @@ msgstr "โพสต์วิดีโอ"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "เมื่อกดปุ่มและเลือก “อนุญาต” ในหน้าต่างยืนยันของเบราว์เซอร์ การแจ้งเตือนทดสอบจะส่งมาทันที"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "特典 +{coins} フリーコイン"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "中"
 msgstr "กลาง"
@@ -32525,6 +32605,10 @@ msgstr "รวบรวมผลงานที่ถูกโพสต์โด
 msgid "以前と同じSNSのアカウントを選んでください。別のアカウントを選んだときは、ログインせずにお知らせします。"
 msgstr "โปรดเลือกบัญชีโซเชียลเดิมที่คุณเคยใช้ หากเลือกบัญชีอื่น ระบบจะแจ้งให้ทราบโดยไม่เข้าสู่ระบบ"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "あせらなくて大丈夫です。少しずつ続けたことが、あとで実を結びます。"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
 msgid "作品を見る"
@@ -32642,6 +32726,10 @@ msgstr "กรุณารีเฟรชหน้าจอแล้วลอง
 msgid "服装"
 msgstr "ชุดเครื่องแต่งกาย"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "創作運"
+msgstr ""
+
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - เว็บไซต์โพสต์และสร้างภาพประกอบ AI และรูปภาพ AI"
@@ -32717,6 +32805,10 @@ msgstr "หากเปิดไว้ การสร้างรูปภา�
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "กึ่งสมจริง"
+
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "{drawNumber}日目のおみくじは「{name}」"
+msgstr ""
 
 #: app/components/plus-member-notice.tsx
 msgid "高速生成モードと予約生成が使えます。順番も優先されます"
@@ -32797,6 +32889,7 @@ msgid "文章から"
 msgstr "จากข้อความ"
 
 #: app/components/gacha/gacha-performance.tsx
+#: app/components/omikuji/omikuji-page.tsx
 msgid "音を出す"
 msgstr "เปิดเสียง"
 
@@ -33208,9 +33301,20 @@ msgctxt "server-error"
 msgid "生成メモの削除に失敗しました。"
 msgstr "ลบบันทึกการสร้างไม่สำเร็จ"
 
+#: app/components/omikuji/omikuji-page.tsx
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+msgid "毎日おみくじ"
+msgstr ""
+
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "バリエーション"
 msgstr "รูปแบบอื่น"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "凶"
+msgstr ""
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -34857,6 +34961,11 @@ msgstr "เอว, ข้อศอก/เข่า, คัดลอก"
 msgid "キーワードを入力するか、人気のタグから選んでください"
 msgstr "ป้อนคีย์เวิร์ดหรือเลือกจากแท็กยอดนิยม"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "吉"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "退会したいときは？"
 msgstr "หากต้องการลบบัญชีต้องทำอย่างไร?"
@@ -34943,6 +35052,11 @@ msgstr "หากยังไม่มีซีรีส์ สามารถ�
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 msgid "新しくできたこと"
 msgstr "ฟีเจอร์ใหม่"
+
+#: app/routes/($lang)._main.omikuji.$result/route.tsx
+msgctxt "meta"
+msgid "{drawNumber}日目のおみくじの結果は「{name}」"
+msgstr ""
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "18歳以上の方向けに、埋もれてしまった作品を毎日選び直してご紹介します。いいねの多かった作品から、公開して30日以上たったものを選んでいます。"
@@ -35711,6 +35825,10 @@ msgstr "กำลังรอการชำระเงินที่ร้า
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
 msgstr "ค้นหารายการโปรดของคุณ"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "同じ回線から何人も引いたときは、特典が付かないことがあります。"
+msgstr ""
 
 #: app/components/plus-entry-notice.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で"
@@ -36498,6 +36616,10 @@ msgstr "วันเริ่มต้นสัปดาห์"
 msgid "アップロードできませんでした"
 msgstr "อัปโหลดไม่สำเร็จ"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "出会い運"
+msgstr ""
+
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "推してくれた人・受け取った履歴"
 msgstr "ผู้สนับสนุนและประวัติการรับ"
@@ -36740,6 +36862,10 @@ msgstr "ลบโฟลเดอร์ไม่สำเร็จ"
 msgctxt "meta"
 msgid "お題"
 msgstr "หัวข้อ"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじの箱を持ったぴくたーちゃん"
+msgstr ""
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画名・説明・タグで検索"
@@ -39634,6 +39760,11 @@ msgstr "นำผลงานของคุณมาแสดงในจุด
 msgid "{0}月の絵を編集"
 msgstr "แก้ไขรูปภาพของเดือน {0}"
 
+#: app/routes/($lang)._main.omikuji._index/route.tsx
+msgctxt "meta"
+msgid "1日1回引ける、Aipictorsのおみくじ。ぴくたーちゃんと今日の運勢を占って、結果に応じたフリーコインをもらおう。"
+msgstr ""
+
 #: app/utils/request-notification-text.ts
 msgid "新しいリクエスト{title}が届きました"
 msgstr "คุณได้รับคอมมิชชันใหม่ {title}"
@@ -39824,6 +39955,10 @@ msgstr "เพศ (ใช้สำหรับแท็กจำนวนคน)
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "รูปภาพแอนิเมชันจะถูกบันทึกในรูปแบบแอนิเมชัน (ไม่สามารถครอบตัดได้)"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじの特典"
+msgstr ""
 
 #: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
@@ -40770,6 +40905,11 @@ msgstr "ตั้งค่าตามสไตล์คุณ"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "履歴を大きく進める（全ページの約1/3）"
 msgstr "ข้ามประวัติไปข้างหน้า (ประมาณ 1/3 ของหน้าทั้งหมด)"
+
+#: app/components/new-year/new-year-gift-watcher.tsx
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじを引く"
+msgstr ""
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "いい感じ"
@@ -42807,6 +42947,14 @@ msgstr "เผยแพร่ในโมเดลของชุมชนแล
 msgid "2Dの作品はどうやって分けていますか？"
 msgstr "แบ่งผลงาน 2D อย่างไร?"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじはお休み中です。"
+msgstr ""
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "【{drawNumber}日目】Aipictorsのおみくじの結果は「{name}」でした！"
+msgstr ""
+
 #: app/components/app/app-not-found-page.tsx
 msgid "猫"
 msgstr "แมว"
@@ -42851,6 +42999,11 @@ msgstr "หมาจิ้งจอก, แมวสวยงาม เป็น
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "公開するにはログインしてください"
 msgstr "โปรดเข้าสู่ระบบเพื่อเผยแพร่"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "末吉"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -43305,6 +43458,10 @@ msgstr "ท่าโพส (ตัวละคร)"
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "作りたい場面を文章で（例: 夕方の教室で窓際の机に座って振り返る女の子、少し俯瞰、手前に猫）"
 msgstr "อธิบายฉากที่ต้องการ (เช่น เด็กหญิงนั่งที่โต๊ะริมหน้าต่างในห้องเรียนช่วงเย็น หันกลับมามอง มุมสูงเล็กน้อย มีแมวอยู่ด้านหน้า)"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "ひと休みも大切です。温かい飲みものと一緒に、好きな作品を眺めましょう。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -45365,6 +45522,10 @@ msgstr "ไม่สามารถลบคำขอนี้ได้"
 msgid "生成のしかた"
 msgstr "วิธีสร้าง"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "結果をXにポストする"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "依頼したのに返事がないときは？"
 msgstr "ส่งคอมมิชชันไปแล้วแต่ไม่มีการตอบกลับทำอย่างไรดี?"
@@ -46883,6 +47044,10 @@ msgstr "[Touhou] คิริซาเมะ มาริสะ"
 msgid "{0} で作者が設定した利用条件（参考）"
 msgstr "เงื่อนไขการใช้งานที่ผู้สร้างตั้งค่าไว้บน {0} (อ้างอิง)"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "ガラガラ…"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
 msgstr "ส่งคอมมิชชันแล้ว"
@@ -47598,6 +47763,10 @@ msgstr "การประมวลผลการสร้างวิดีโ
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "กรอบเฮดเดอร์ \"มงกุฎดาราแห่งความภักดี\""
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
 msgstr "สติกเกอร์นี้ถูกยกเลิกการเผยแพร่แล้ว"
@@ -48049,6 +48218,10 @@ msgstr "เลือกพิกอัปได้สูงสุด {PICKUP_LIM
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "説明欄と利用条件が食い違っています。元ページの条件を確認してください"
 msgstr "คำอธิบายและเงื่อนไขการใช้งานขัดแย้งกัน โปรดตรวจสอบเงื่อนไขจากหน้าต้นทาง"
+
+#: app/components/new-year/new-year-gift-watcher.tsx
+msgid "1月31日まで使えます。今日の運勢もおみくじで占ってみてください。"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "お支払い方法の変更画面を開けませんでした。"
@@ -53095,6 +53268,10 @@ msgstr "ครีเอเตอร์ภาพประกอบ AI สไต�
 msgid "スタンダードに変更する（初月{standardFirstMonthLocalPrice}）"
 msgstr "เปลี่ยนเป็น Standard (เดือนแรก {standardFirstMonthLocalPrice})"
 
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "1日1回コインがもらえる"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "บางครั้ง"
@@ -53145,6 +53322,10 @@ msgstr "สัปดาห์นี้ยังไม่มีข้อมูล
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
 msgstr "ยกเลิกการลบแพ็กเกจ {title} แล้ว"
+
+#: app/components/omikuji/omikuji-tree.tsx
+msgid "おみくじの木"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"
@@ -54929,6 +55110,7 @@ msgid "LoRA「{itemName}」を外す"
 msgstr "นำ LoRA \"{itemName}\" ออก"
 
 #: app/components/gacha/gacha-performance.tsx
+#: app/components/omikuji/omikuji-page.tsx
 msgid "音を消す"
 msgstr "ปิดเสียง"
 
@@ -55486,6 +55668,11 @@ msgctxt "prompt-keyword"
 msgid "姉妹"
 msgstr "พี่น้องหญิง"
 
+#: app/routes/($lang)._main.omikuji.$result/route.tsx
+msgctxt "meta"
+msgid "Aipictorsの毎日おみくじ。1日1回、ぴくたーちゃんと運だめしをしてフリーコインをもらおう。"
+msgstr ""
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -55497,6 +55684,7 @@ msgid "プレミアムコインを購入"
 msgstr "ซื้อเหรียญพรีเมียม"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+#: app/components/omikuji/omikuji-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx

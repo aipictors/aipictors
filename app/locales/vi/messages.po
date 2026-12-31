@@ -619,6 +619,11 @@ msgstr "Danh sách mô hình"
 msgid "読み取り中"
 msgstr "Đang đọc"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "大吉"
+msgstr ""
+
 #: app/lib/generation-sampler.ts
 msgid "SGM Uniform"
 msgstr "SGM Uniform"
@@ -3041,6 +3046,10 @@ msgstr "Các bình luận bạn đã đăng và nhận được. Bạn cũng có
 msgid "アップロードして公開"
 msgstr "Tải lên và công khai"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "{name}のぴくたーちゃん"
+msgstr ""
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "七色に移ろう蓮の花びらと回る曼荼羅"
@@ -3328,6 +3337,10 @@ msgstr "Đã nhận được ủng hộ~!"
 #: app/routes/($lang).settings.profile/components/avatar-frame-studio.tsx
 msgid "プレミアムコイン限定（無料コインは使えません）"
 msgstr "Chỉ dành cho xu premium (không thể dùng xu miễn phí)"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "うまくいきませんでした。少し待ってからもう一度お試しください。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-bottom-bar.tsx
 #: app/routes/($lang).generation_.studio/components/studio-generation-status.tsx
@@ -4286,6 +4299,10 @@ msgstr "Chuyển sang chế độ bộ lọc"
 msgctxt "server-error"
 msgid "生成の予約キャンセルに失敗しました。"
 msgstr "Hủy đặt lịch tạo ảnh thất bại."
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "1日1回、ぴくたーちゃんと運だめし。結果に応じてフリーコインがもらえます。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgid "プロンプトを書く"
@@ -6972,6 +6989,10 @@ msgstr "−5cm"
 msgid "人形の骨格（棒人間）で、ポーズと配置を固定します。"
 msgstr "Cố định tư thế và vị trí bằng bộ xương hình nhân (người que)."
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "今日はここから上がるだけ！くじを木に結んで、厄を落としましょう。"
+msgstr ""
+
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
 msgid "メイド"
@@ -7065,6 +7086,10 @@ msgstr "Lớp vẽ"
 #: app/components/genre-works/genre-works-config.ts
 msgid "18歳以上の方向けの、アニメ調・イラスト調の作品を集めました。今週の人気作品やタグから探せます。"
 msgstr "Tuyển tập các tác phẩm phong cách anime và minh họa dành cho người từ 18 tuổi trở lên. Hãy khám phá qua thẻ và các tác phẩm phổ biến tuần này."
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "良い流れが来ています。できた作品を見せると、うれしい反応がありそうです。"
+msgstr ""
 
 #: app/routes/($lang)._main.new.image/utils/post-form-event.ts
 msgid "予約公開日時がイベント開催期間外です。\n"
@@ -9173,6 +9198,11 @@ msgstr "Hoàn tất"
 msgctxt "Negative Prompts"
 msgid "ネガティブプロンプト"
 msgstr "Negative prompt"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "小吉"
+msgstr ""
 
 #: app/lib/user-models/lora-compat.ts
 msgid "SD1.5"
@@ -11755,6 +11785,11 @@ msgstr "{0} phút / {1} phút"
 msgid "ハート"
 msgstr "Trái tim"
 
+#: app/routes/($lang)._main.omikuji._index/route.tsx
+msgctxt "meta"
+msgid "毎日おみくじ"
+msgstr ""
+
 #: app/routes/($lang)._main.home.recommended/route.tsx
 msgctxt "meta"
 msgid "ユーザから推薦された作品一覧です。"
@@ -12197,6 +12232,10 @@ msgstr "Trải nghiệm Lite 1 ngày"
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "この内容には元の画像が要ります。画像を添付するか、生成した絵の「これを元に」を押してから送ってください。"
 msgstr "Nội dung này cần hình ảnh gốc. Vui lòng đính kèm ảnh hoặc nhấn “Dựa trên ảnh này” ở bức tranh đã tạo trước khi gửi."
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "次のおみくじは、日本時間の0時から引けます。"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
 msgid "LoRA {loraModels}個まで"
@@ -15966,6 +16005,10 @@ msgstr "Hiển thị các dòng trống thu gọn như sách in"
 msgid "関連タグ（任意・4 個まで）"
 msgstr "Thẻ liên quan (tùy chọn, tối đa 4)"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "最高の一日！描きたかったあの作品に、今日こそ挑戦してみましょう。"
+msgstr ""
+
 #. placeholder {0}: normalizeLayerEffects(activeLayer.effects).blur
 #: app/routes/($lang)._main.stickers._index/components/sticker-effects-controls.tsx
 msgid "ブラー（{0}px）"
@@ -17209,6 +17252,10 @@ msgstr "Xóa nhập"
 #: app/routes/($lang).generation._index/components/generation-recipe-button.tsx
 msgid "構成のURL"
 msgstr "URL cấu hình"
+
+#: app/components/omikuji/omikuji-tree.tsx
+msgid "{drawNumber}日目"
+msgstr ""
 
 #: app/components/works-index/reading-works-config.ts
 msgid "小説の題名でさがす"
@@ -21863,6 +21910,10 @@ msgstr "Sự kiện này đã bị ẩn bởi ban quản trị. Vui lòng liên 
 msgid "ライトプランなら、毎日1回4枚・1日50枚まで作れます。"
 msgstr "Với gói Lite, bạn có thể tạo 4 ảnh mỗi lần và tối đa 50 ảnh mỗi ngày."
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "ひらめき運"
+msgstr ""
+
 #: app/lib/open-requests-api.ts
 msgid "この募集は締め切られました"
 msgstr "Yêu cầu này đã đóng"
@@ -21946,6 +21997,10 @@ msgstr "Xem trước trang của người mua"
 #: app/components/sensitive/sensitive-age-gate.tsx
 msgid "このページは18歳以上向けの作品を含みます。あなたは18歳以上ですか？"
 msgstr "Trang này chứa các tác phẩm dành cho người lớn (18+). Bạn đã đủ 18 tuổi chưa?"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "特典はフリーコインです。もらった日から{ttlDays}日間使えます。"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます"
@@ -22212,6 +22267,10 @@ msgstr "Sự kiện bán hàng: Quảng trường Tây ga Otagawa, Quảng trư�
 #: app/routes/($lang).generation._index/utils/photo-composite-catalog.ts
 msgid "教室"
 msgstr "Lớp học"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "いつもと違う色や構図を試すと、新しい発見がありそうです。"
+msgstr ""
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "生成に失敗したとき、コインはどうなりますか？"
@@ -22779,6 +22838,10 @@ msgstr "Ngay cả khi mức phí thay đổi trong thời gian sử dụng gói,
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "書類の写真が「ぼやけている」「読み取れない」と言われたら"
 msgstr "Nếu ảnh tài liệu của bạn bị báo là \"mờ\" hoặc \"không đọc được\""
+
+#: app/components/omikuji/omikuji-tree.tsx
+msgid "引いたくじは、ここに結ばれていきます。"
+msgstr ""
 
 #: app/lib/generation-sampler.ts
 msgid "標準。速くてきれい。迷ったらこれ"
@@ -23687,6 +23750,10 @@ msgstr "Mỗi ngày 500–2.000 xu, tạo 4 ảnh mỗi lần, ưu tiên tạo k
 msgctxt "server-error"
 msgid "作品が存在しません"
 msgstr "Tác phẩm không tồn tại"
+
+#: app/components/new-year/new-year-gift-watcher.tsx
+msgid "🎍 お年玉 {coins} フリーコインをプレゼント！"
+msgstr ""
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -24838,6 +24905,10 @@ msgstr "Búp bê vẽ mẫu (nam)"
 #: app/routes/($lang).generation._index/components/plan-upgrade-prompt.tsx
 msgid "スタンダードで50ページまで"
 msgstr "Standard: tối đa 50 trang"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "ログインしておみくじを引く"
+msgstr ""
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
 msgid "プロフィールに載せる連絡先メールは、プロフィール設定で別に設定できます。"
@@ -29901,6 +29972,11 @@ msgctxt "Admin"
 msgid "管理"
 msgstr "Quản lý"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "中吉"
+msgstr ""
+
 #: app/routes/($lang)._main.plus._index/components/billing-interval-toggle.tsx
 msgid "支払い方法"
 msgstr "Phương thức thanh toán"
@@ -32121,6 +32197,10 @@ msgstr "Đăng video"
 msgid "ボタンを押してブラウザの確認で「許可」を選ぶと、すぐにテスト通知が届きます。"
 msgstr "Hãy nhấn nút và chọn “Cho phép” trên thông báo của trình duyệt, bạn sẽ nhận được thông báo thử nghiệm ngay lập tức."
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "特典 +{coins} フリーコイン"
+msgstr ""
+
 #: app/routes/($lang).generation_.studio/components/studio-hand-editor.tsx
 msgid "中"
 msgstr "Giữa"
@@ -32524,6 +32604,10 @@ msgstr "Trang này tập hợp các tác phẩm được đăng với phân lo�
 msgid "以前と同じSNSのアカウントを選んでください。別のアカウントを選んだときは、ログインせずにお知らせします。"
 msgstr "Vui lòng chọn cùng tài khoản SNS như trước đây. Nếu bạn chọn một tài khoản khác, chúng tôi sẽ thông báo cho bạn mà không đăng nhập."
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "あせらなくて大丈夫です。少しずつ続けたことが、あとで実を結びます。"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgctxt "Browse works"
 msgid "作品を見る"
@@ -32641,6 +32725,10 @@ msgstr "Vui lòng tải lại trang và thử lại."
 msgid "服装"
 msgstr "Trang phục"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "創作運"
+msgstr ""
+
 #: app/routes/($lang)._main._index/route.tsx
 msgid "Aipictors（AIピクターズ）- AIイラスト・AI画像の投稿・生成サイト"
 msgstr "Aipictors - Trang web đăng và tạo ảnh minh họa, hình ảnh AI"
@@ -32716,6 +32804,10 @@ msgstr "Khi bật, quá trình tạo ảnh sẽ chỉ dùng xu miễn phí. Bạ
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "Bán thực tế"
+
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "{drawNumber}日目のおみくじは「{name}」"
+msgstr ""
 
 #: app/components/plus-member-notice.tsx
 msgid "高速生成モードと予約生成が使えます。順番も優先されます"
@@ -32796,6 +32888,7 @@ msgid "文章から"
 msgstr "Từ văn bản"
 
 #: app/components/gacha/gacha-performance.tsx
+#: app/components/omikuji/omikuji-page.tsx
 msgid "音を出す"
 msgstr "Bật âm thanh"
 
@@ -33207,9 +33300,20 @@ msgctxt "server-error"
 msgid "生成メモの削除に失敗しました。"
 msgstr "Không thể xóa ghi chú tạo ảnh."
 
+#: app/components/omikuji/omikuji-page.tsx
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+#: app/routes/($lang)._main._index/components/user-navigation-menu-content.tsx
+msgid "毎日おみくじ"
+msgstr ""
+
 #: app/routes/($lang).generation_.chat/components/chat-proposal-card.tsx
 msgid "バリエーション"
 msgstr "Biến thể"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "凶"
+msgstr ""
 
 #: app/lib/achievements/achievement-ui.ts
 #: app/routes/($lang)._main.themes._index/components/theme-hero.tsx
@@ -34856,6 +34960,11 @@ msgstr "Eo, khuỷu tay/đầu gối, sao chép"
 msgid "キーワードを入力するか、人気のタグから選んでください"
 msgstr "Nhập từ khóa hoặc chọn từ các thẻ phổ biến"
 
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "吉"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "退会したいときは？"
 msgstr "Làm thế nào để xóa tài khoản?"
@@ -34942,6 +35051,11 @@ msgstr "Nếu chưa có series, bạn có thể thêm từ trang Quản lý seri
 #: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
 msgid "新しくできたこと"
 msgstr "Có gì mới"
+
+#: app/routes/($lang)._main.omikuji.$result/route.tsx
+msgctxt "meta"
+msgid "{drawNumber}日目のおみくじの結果は「{name}」"
+msgstr ""
 
 #: app/routes/($lang)._main.archive._index/components/archive-page.tsx
 msgid "18歳以上の方向けに、埋もれてしまった作品を毎日選び直してご紹介します。いいねの多かった作品から、公開して30日以上たったものを選んでいます。"
@@ -35710,6 +35824,10 @@ msgstr "Đang chờ thanh toán tại cửa hàng tiện lợi. Xu sẽ được
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "お気に入りを見つけよう"
 msgstr "Tìm thứ bạn yêu thích"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "同じ回線から何人も引いたときは、特典が付かないことがあります。"
+msgstr ""
 
 #: app/components/plus-entry-notice.tsx
 msgid "ライトを{TRIAL_DAYS}日間無料で"
@@ -36497,6 +36615,10 @@ msgstr "Ngày bắt đầu tuần"
 msgid "アップロードできませんでした"
 msgstr "Không thể tải lên"
 
+#: app/components/omikuji/omikuji-result-card.tsx
+msgid "出会い運"
+msgstr ""
+
 #: app/routes/($lang).settings.points/components/coin-support-tab.tsx
 msgid "推してくれた人・受け取った履歴"
 msgstr "Người đã ủng hộ và lịch sử nhận"
@@ -36739,6 +36861,10 @@ msgstr "Xóa thư mục không thành công."
 msgctxt "meta"
 msgid "お題"
 msgstr "Chủ đề"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじの箱を持ったぴくたーちゃん"
+msgstr ""
 
 #: app/routes/($lang).events.user-events._index/route.tsx
 msgid "企画名・説明・タグで検索"
@@ -39633,6 +39759,11 @@ msgstr "Hiển thị tác phẩm của bạn ở vị trí nổi bật nhất tr
 msgid "{0}月の絵を編集"
 msgstr "Chỉnh sửa ảnh cho tháng {0}"
 
+#: app/routes/($lang)._main.omikuji._index/route.tsx
+msgctxt "meta"
+msgid "1日1回引ける、Aipictorsのおみくじ。ぴくたーちゃんと今日の運勢を占って、結果に応じたフリーコインをもらおう。"
+msgstr ""
+
 #: app/utils/request-notification-text.ts
 msgid "新しいリクエスト{title}が届きました"
 msgstr "Bạn đã nhận được đặt hàng mới {title}"
@@ -39823,6 +39954,10 @@ msgstr "Giới tính (dùng cho thẻ đếm số người)"
 #: app/components/crop-image-field.tsx
 msgid "アニメーション画像はアニメーションのまま登録します（切り抜きはできません）"
 msgstr "Hình ảnh động sẽ được giữ nguyên hiệu ứng động (không thể cắt)"
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじの特典"
+msgstr ""
 
 #: app/components/checkout-recovery-dialog.tsx
 #: app/hooks/use-member-plan-change.ts
@@ -40769,6 +40904,11 @@ msgstr "Cài đặt phù hợp với bạn"
 #: app/routes/($lang).generation._index/components/task-view/generation-task-list.tsx
 msgid "履歴を大きく進める（全ページの約1/3）"
 msgstr "Tiến xa trong lịch sử (khoảng 1/3 tổng số trang)"
+
+#: app/components/new-year/new-year-gift-watcher.tsx
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじを引く"
+msgstr ""
 
 #: app/components/ai-evaluation/ai-evaluation-personas.ts
 msgid "いい感じ"
@@ -42806,6 +42946,14 @@ msgstr "Đã công bố trên mô hình cộng đồng. Bạn có thể sử d�
 msgid "2Dの作品はどうやって分けていますか？"
 msgstr "Các tác phẩm 2D được phân loại như thế nào?"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "おみくじはお休み中です。"
+msgstr ""
+
+#: app/components/omikuji/omikuji-page.tsx
+msgid "【{drawNumber}日目】Aipictorsのおみくじの結果は「{name}」でした！"
+msgstr ""
+
 #: app/components/app/app-not-found-page.tsx
 msgid "猫"
 msgstr "Mèo"
@@ -42850,6 +42998,11 @@ msgstr "Ví dụ: cáo, con mèo đẹp..."
 #: app/routes/($lang).generation_.studio/components/studio-share-dialog.tsx
 msgid "公開するにはログインしてください"
 msgstr "Vui lòng đăng nhập để đăng công khai"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgctxt "omikuji"
+msgid "末吉"
+msgstr ""
 
 #: app/routes/($lang).generation._index/components/prompt-view/generation-prompt-view.tsx
 #: app/routes/($lang).generation.demonstration/components/prompt-view/generation-demo-prompt-view.tsx
@@ -43304,6 +43457,10 @@ msgstr "Tư thế (nhân vật)"
 #: app/routes/($lang).generation_.studio/components/studio-ai-compose.tsx
 msgid "作りたい場面を文章で（例: 夕方の教室で窓際の机に座って振り返る女の子、少し俯瞰、手前に猫）"
 msgstr "Mô tả khung cảnh muốn tạo (ví dụ: cô gái ngồi ở bàn cạnh cửa sổ trong lớp học lúc hoàng hôn và ngoái nhìn lại, góc máy hơi cao, có con mèo ở phía trước)"
+
+#: app/components/omikuji/omikuji-fortunes.ts
+msgid "ひと休みも大切です。温かい飲みものと一緒に、好きな作品を眺めましょう。"
+msgstr ""
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 #: app/routes/($lang).generation_.studio/components/studio-side-nav.tsx
@@ -45364,6 +45521,10 @@ msgstr "Yêu cầu này không thể xóa"
 msgid "生成のしかた"
 msgstr "Cách tạo"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "結果をXにポストする"
+msgstr ""
+
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "依頼したのに返事がないときは？"
 msgstr "Làm sao khi đã đặt hàng mà không được phản hồi?"
@@ -46882,6 +47043,10 @@ msgstr "[Touhou] Kirisame Marisa"
 msgid "{0} で作者が設定した利用条件（参考）"
 msgstr "Điều kiện sử dụng do tác giả thiết lập trên {0} (Tham khảo)"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "ガラガラ…"
+msgstr ""
+
 #: app/routes/($lang).requests.$request/route.tsx
 msgid "リクエストを送りました"
 msgstr "Đã gửi yêu cầu đặt hàng"
@@ -47597,6 +47762,10 @@ msgstr "Quá trình tạo video thất bại."
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Khung tiêu đề “Vương miện sao đồng hành”"
 
+#: app/components/omikuji/omikuji-page.tsx
+msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"
+msgstr ""
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "非公開済みのスタンプです。"
 msgstr "Đây là sticker đã ngừng công khai."
@@ -48048,6 +48217,10 @@ msgstr "Tối đa {PICKUP_LIMIT} mục nổi bật. Vui lòng gỡ bỏ một m�
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "説明欄と利用条件が食い違っています。元ページの条件を確認してください"
 msgstr "Phần mô tả và điều kiện sử dụng không khớp nhau. Vui lòng kiểm tra điều kiện trên trang gốc"
+
+#: app/components/new-year/new-year-gift-watcher.tsx
+msgid "1月31日まで使えます。今日の運勢もおみくじで占ってみてください。"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "お支払い方法の変更画面を開けませんでした。"
@@ -53094,6 +53267,10 @@ msgstr "Tác giả hình ảnh AI phong cách {style}"
 msgid "スタンダードに変更する（初月{standardFirstMonthLocalPrice}）"
 msgstr "Chuyển sang Standard (tháng đầu {standardFirstMonthLocalPrice})"
 
+#: app/routes/($lang)._main._index/components/home-whats-new-strip.tsx
+msgid "1日1回コインがもらえる"
+msgstr ""
+
 #: app/utils/leave-survey.ts
 msgid "ときどき"
 msgstr "Thỉnh thoảng"
@@ -53144,6 +53321,10 @@ msgstr "Chưa có dữ liệu cho tuần này."
 #: app/utils/request-notification-text.ts
 msgid "プラン{title}の削除は取り消されました"
 msgstr "Việc xóa gói {title} đã được hoàn tác"
+
+#: app/components/omikuji/omikuji-tree.tsx
+msgid "おみくじの木"
+msgstr ""
 
 #: app/routes/($lang).products.$id/route.tsx
 msgid "いまのプレミアムコイン"
@@ -54928,6 +55109,7 @@ msgid "LoRA「{itemName}」を外す"
 msgstr "Gỡ LoRA “{itemName}”"
 
 #: app/components/gacha/gacha-performance.tsx
+#: app/components/omikuji/omikuji-page.tsx
 msgid "音を消す"
 msgstr "Tắt tiếng"
 
@@ -55485,6 +55667,11 @@ msgctxt "prompt-keyword"
 msgid "姉妹"
 msgstr "Chị em gái"
 
+#: app/routes/($lang)._main.omikuji.$result/route.tsx
+msgctxt "meta"
+msgid "Aipictorsの毎日おみくじ。1日1回、ぴくたーちゃんと運だめしをしてフリーコインをもらおう。"
+msgstr ""
+
 #: app/routes/($lang)._main.models.$model/components/ai-model-detail-section.tsx
 #: app/routes/($lang)._main.models.lora.$name/components/official-lora-article.tsx
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
@@ -55496,6 +55683,7 @@ msgid "プレミアムコインを購入"
 msgstr "Mua xu premium"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
+#: app/components/omikuji/omikuji-page.tsx
 #: app/routes/($lang)._main.new.image/components/image-generation-selector-dialog.tsx
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 #: app/routes/($lang)._main.search/components/search-tags-panel.tsx

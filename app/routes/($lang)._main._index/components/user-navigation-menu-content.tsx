@@ -13,6 +13,7 @@ import {
   MedalIcon,
   MessageCircleIcon,
   MoonIcon,
+  ScrollTextIcon,
   SettingsIcon,
   ShoppingBagIcon,
   SquareKanbanIcon,
@@ -399,6 +400,11 @@ function UserNavigationMenuContent(props: Props) {
           href="/gacha"
           icon={<DicesIcon className={userNavigationStyles.menuIcon} />}
           label={t`スペシャル枠ガチャ`}
+        />
+        <MenuItemLink
+          href="/omikuji"
+          icon={<ScrollTextIcon className={userNavigationStyles.menuIcon} />}
+          label={t`毎日おみくじ`}
         />
         <MenuItemLink
           href="/invite"

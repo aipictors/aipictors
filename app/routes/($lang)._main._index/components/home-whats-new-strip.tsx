@@ -5,6 +5,7 @@ import {
   Gamepad2Icon,
   GiftIcon,
   HeartHandshakeIcon,
+  ScrollTextIcon,
   XIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
@@ -27,7 +28,7 @@ type Item = {
 
 /** 中身を変えたら版を上げる（閉じた人にもまた出す） */
 const dismissKey = "home-whats-new-dismissed"
-const version = "2026-12-08"
+const version = "2027-01-01"
 
 export function HomeWhatsNewStrip() {
   const { t } = useLingui()
@@ -40,6 +41,14 @@ export function HomeWhatsNewStrip() {
   if (isHidden) return null
 
   const items: Item[] = [
+    {
+      key: "omikuji",
+      to: "/omikuji",
+      label: t`毎日おみくじ`,
+      note: t`1日1回コインがもらえる`,
+      icon: ScrollTextIcon,
+      tone: "from-red-500 to-rose-600",
+    },
     {
       key: "video",
       to: "/video-generation",

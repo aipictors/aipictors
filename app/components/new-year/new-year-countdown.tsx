@@ -108,7 +108,7 @@ export function NewYearCountdown() {
     <div className="pointer-events-none fixed inset-0 z-[190] overflow-hidden">
       {phase.type === "celebrating" && (
         <>
-          <div className="fade-in absolute inset-0 animate-in bg-[#070618]/70 duration-700" />
+          <div className="fade-in absolute inset-0 animate-in bg-[#070618]/85 duration-700" />
           {!isMotionReduced && <NewYearFireworks />}
           <output className="fade-in zoom-in-90 absolute inset-0 flex animate-in flex-col items-center justify-center gap-3 px-4 text-center text-white duration-700">
             <span className="bg-gradient-to-b from-amber-100 via-amber-300 to-amber-500 bg-clip-text font-black text-8xl text-transparent tabular-nums drop-shadow-lg md:text-9xl">
