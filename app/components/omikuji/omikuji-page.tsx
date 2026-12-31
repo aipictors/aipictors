@@ -169,7 +169,7 @@ export function OmikujiPage(props: { shared?: OmikujiShare }) {
           <div className="overflow-hidden rounded-3xl shadow-xl">
             <img
               ref={heroRef}
-              src={`${OMIKUJI_IMAGE_ORIGIN}/miko.webp`}
+              src={`${OMIKUJI_IMAGE_ORIGIN}/miko-2.webp`}
               alt={t`おみくじの箱を持ったぴくたーちゃん`}
               width={1280}
               height={960}

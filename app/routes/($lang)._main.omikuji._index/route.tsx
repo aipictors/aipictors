@@ -13,7 +13,7 @@ export const meta: MetaFunction = (props) =>
           "1日1回引ける、Aipictorsのおみくじ。ぴくたーちゃんと今日の運勢を占って、結果に応じたフリーコインをもらおう。",
         context: "meta",
       }),
-      image: `${OMIKUJI_IMAGE_ORIGIN}/ogp.jpg`,
+      image: `${OMIKUJI_IMAGE_ORIGIN}/ogp-2.jpg`,
     },
     undefined,
     props.params.lang,
