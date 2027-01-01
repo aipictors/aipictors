@@ -1,4 +1,5 @@
 import { Textarea } from "~/components/ui/textarea"
+import { measureTextareaHeight } from "~/utils/measure-textarea-height"
 import { forwardRef, useState, useEffect, useCallback, useRef } from "react"
 
 type Props = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
@@ -41,27 +42,11 @@ export const AutoResizeTextarea = forwardRef<HTMLTextAreaElement, Props>(
       }
 
       if (element) {
-        // 高さを一度 auto に縮めると、iOS Safari が表示位置を先頭へ戻す。
-        // 縮める前の位置を覚えておき、測ったあとに戻す
-        const scrollingElement = document.scrollingElement
-        const pageScrollTop = scrollingElement?.scrollTop ?? 0
-        const textScrollTop = element.scrollTop
-        const previousHeight = element.style.height
-
-        element.style.height = "auto"
-        const updatedHeight = `${element.scrollHeight}px`
-
-        // 高さが変わらないときは元の値に戻すだけで、再描画を起こさない
-        element.style.height =
-          previousHeight === updatedHeight ? previousHeight : updatedHeight
-
-        if (scrollingElement && scrollingElement.scrollTop !== pageScrollTop) {
-          scrollingElement.scrollTop = pageScrollTop
+        // 入力欄を縮めて測ると iOS Safari が表示位置を先頭へ戻すので、見えない複製で測る
+        const updatedHeight = `${measureTextareaHeight(element)}px`
+        if (element.style.height !== updatedHeight) {
+          element.style.height = updatedHeight
         }
-        if (element.scrollTop !== textScrollTop) {
-          element.scrollTop = textScrollTop
-        }
-
         setTextAreaHeight((current) =>
           current === updatedHeight ? current : updatedHeight,
         )
