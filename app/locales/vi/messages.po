@@ -29076,6 +29076,10 @@ msgstr "Chỉnh sửa dựa trên ảnh gốc"
 msgid "低画質（軽い）"
 msgstr "Chất lượng thấp (nhanh)"
 
+#: app/routes/($lang)._main.new.image/utils/album-not-added-notice.ts
+msgid "作品は投稿できましたが、シリーズには追加できませんでした。シリーズの作品数が上限に達していないかご確認ください。"
+msgstr "Tác phẩm đã được đăng nhưng không thể thêm vào series. Vui lòng kiểm tra xem series đã đạt giới hạn số lượng tác phẩm chưa."
+
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "Dung lượng đăng ký mỗi tháng: Miễn phí {freeLimit}GB - Lite {liteLimit}GB - Standard {standardLimit}GB - Premium {premiumLimit}GB"

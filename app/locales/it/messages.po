@@ -29077,6 +29077,10 @@ msgstr "Modifica basata sull'originale"
 msgid "低画質（軽い）"
 msgstr "Bassa qualità (più veloce)"
 
+#: app/routes/($lang)._main.new.image/utils/album-not-added-notice.ts
+msgid "作品は投稿できましたが、シリーズには追加できませんでした。シリーズの作品数が上限に達していないかご確認ください。"
+msgstr "L'opera è stata pubblicata, ma non è stato possibile aggiungerla alla serie. Verifica se la serie ha raggiunto il numero massimo di opere consentite."
+
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "Archiviazione mensile: Gratis {freeLimit}GB · Lite {liteLimit}GB · Standard {standardLimit}GB · Premium {premiumLimit}GB"

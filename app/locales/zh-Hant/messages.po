@@ -29075,6 +29075,10 @@ msgstr "以原始圖片為基礎修改"
 msgid "低画質（軽い）"
 msgstr "低畫質（較快）"
 
+#: app/routes/($lang)._main.new.image/utils/album-not-added-notice.ts
+msgid "作品は投稿できましたが、シリーズには追加できませんでした。シリーズの作品数が上限に達していないかご確認ください。"
+msgstr "作品已成功發布，但無法加入該系列。請確認該系列是否已達到作品數量上限。"
+
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "每月可註冊容量：免費 {freeLimit}GB ／ Lite {liteLimit}GB ／ Standard {standardLimit}GB ／ Premium {premiumLimit}GB"

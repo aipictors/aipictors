@@ -29074,6 +29074,10 @@ msgstr "원본 그림을 바탕으로 수정"
 msgid "低画質（軽い）"
 msgstr "저화질(가벼움)"
 
+#: app/routes/($lang)._main.new.image/utils/album-not-added-notice.ts
+msgid "作品は投稿できましたが、シリーズには追加できませんでした。シリーズの作品数が上限に達していないかご確認ください。"
+msgstr "작품은 게시되었으나 시리즈에 추가하지 못했습니다. 시리즈의 최대 작품 수에 도달하지 않았는지 확인해 주세요."
+
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "1개월간 등록 가능한 용량: 무료 {freeLimit}GB · Lite {liteLimit}GB · Standard {standardLimit}GB · Premium {premiumLimit}GB"

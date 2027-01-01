@@ -29076,6 +29076,10 @@ msgstr "Redigera baserat på originalet"
 msgid "低画質（軽い）"
 msgstr "Låg (snabbare)"
 
+#: app/routes/($lang)._main.new.image/utils/album-not-added-notice.ts
+msgid "作品は投稿できましたが、シリーズには追加できませんでした。シリーズの作品数が上限に達していないかご確認ください。"
+msgstr "Ditt verk publicerades, men det gick inte att lägga till i serien. Kontrollera om serien har nått sitt maxantal."
+
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "1か月に登録できる容量：無料 {freeLimit}GB・ライト {liteLimit}GB・スタンダード {standardLimit}GB・プレミアム {premiumLimit}GB"
 msgstr "Månatlig lagring: Gratis {freeLimit} GB · Lite {liteLimit} GB · Standard {standardLimit} GB · Premium {premiumLimit} GB"
