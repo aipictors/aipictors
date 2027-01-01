@@ -41,17 +41,54 @@ export const AutoResizeTextarea = forwardRef<HTMLTextAreaElement, Props>(
       }
 
       if (element) {
+        // 高さを一度 auto に縮めると、iOS Safari が表示位置を先頭へ戻す。
+        // 縮める前の位置を覚えておき、測ったあとに戻す
+        const scrollingElement = document.scrollingElement
+        const pageScrollTop = scrollingElement?.scrollTop ?? 0
+        const textScrollTop = element.scrollTop
+        const previousHeight = element.style.height
+
         element.style.height = "auto"
         const updatedHeight = `${element.scrollHeight}px`
-        setTextAreaHeight(updatedHeight)
-        element.style.height = updatedHeight
+
+        // 高さが変わらないときは元の値に戻すだけで、再描画を起こさない
+        element.style.height =
+          previousHeight === updatedHeight ? previousHeight : updatedHeight
+
+        if (scrollingElement && scrollingElement.scrollTop !== pageScrollTop) {
+          scrollingElement.scrollTop = pageScrollTop
+        }
+        if (element.scrollTop !== textScrollTop) {
+          element.scrollTop = textScrollTop
+        }
+
+        setTextAreaHeight((current) =>
+          current === updatedHeight ? current : updatedHeight,
+        )
       }
     }, [autoResize])
 
     // テキストエリアの内容が変わった際に高さを調整する処理
+    // onChange と onInput の両方から呼ばれるので、同じフレームでは1回だけ測る
+    const frameRef = useRef<number | null>(null)
     const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-      adjustHeight(e.target)
+      const target = e.target
+      if (frameRef.current !== null) {
+        return
+      }
+      frameRef.current = requestAnimationFrame(() => {
+        frameRef.current = null
+        adjustHeight(target)
+      })
     }
+
+    useEffect(() => {
+      return () => {
+        if (frameRef.current !== null) {
+          cancelAnimationFrame(frameRef.current)
+        }
+      }
+    }, [])
 
     // refが設定されたときやvalueが変わったときに高さを調整
     useEffect(() => {
