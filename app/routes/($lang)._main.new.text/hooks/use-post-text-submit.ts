@@ -4,6 +4,7 @@ import { msg } from "@lingui/core/macro"
 import { useMutation } from "@apollo/client/index"
 import type { Dispatch } from "react"
 import { toast } from "sonner"
+import { notifyAlbumNotAdded } from "~/routes/($lang)._main.new.image/utils/album-not-added-notice"
 import { notifyAutoSilent } from "~/routes/($lang)._main.new.image/utils/auto-silent-notice"
 import type { SafeParseResult } from "valibot"
 import {
@@ -238,6 +239,7 @@ export function usePostTextSubmit(props: Props) {
       }
 
       notifyAutoSilent(i18n, inputState.accessType, work.data.createWork.accessType)
+      notifyAlbumNotAdded(i18n, inputState.albumId, work.data.createWork.album)
 
       dispatch({
         type: "MARK_AS_DONE",

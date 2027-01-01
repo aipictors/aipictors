@@ -176,6 +176,9 @@ export const CreateWorkMutation = graphql(
       accessType
       nanoid
       uuid
+      album {
+        id
+      }
     }
   }`,
 )

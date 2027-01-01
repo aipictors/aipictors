@@ -14,6 +14,7 @@ import type { UserModelPickup } from "~/lib/user-models/types"
 import type { PostImageFormAction } from "~/routes/($lang)._main.new.image/reducers/actions/post-image-form-action"
 import type { PostImageFormInputState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-input-state"
 import type { PostImageFormState } from "~/routes/($lang)._main.new.image/reducers/states/post-image-form-state"
+import { notifyAlbumNotAdded } from "~/routes/($lang)._main.new.image/utils/album-not-added-notice"
 import { notifyAutoSilent } from "~/routes/($lang)._main.new.image/utils/auto-silent-notice"
 import {
   CreateWorkMutation,
@@ -436,6 +437,11 @@ export function usePostImageSubmit(props: Props) {
           inputState.accessType,
           work.data.createWork.accessType,
         )
+        notifyAlbumNotAdded(
+          i18n,
+          inputState.albumId,
+          work.data.createWork.album,
+        )
 
         // 生成履歴に「投稿済み」の印を付ける（失敗しても投稿には関係ない）
         const generationNanoidsOfWork = state.items.flatMap((item) =>
@@ -705,6 +711,11 @@ export function usePostImageSubmit(props: Props) {
           i18n,
           postInputState.accessType,
           work.data.createWork.accessType,
+        )
+        notifyAlbumNotAdded(
+          i18n,
+          postInputState.albumId,
+          work.data.createWork.album,
         )
         await completePost(work.data.createWork.id, work.data.createWork.uuid)
       } catch (error) {

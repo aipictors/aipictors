@@ -10,7 +10,7 @@ import {
   RefreshCwIcon,
   Trash2Icon,
 } from "lucide-react"
-import { useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { CropImageField } from "~/components/crop-image-field"
 import { Button } from "~/components/ui/button"
@@ -26,7 +26,6 @@ import { AuthContext } from "~/contexts/auth-context"
 import { cn } from "~/lib/utils"
 import { StickerPublishFields } from "~/routes/($lang)._main.posts.$post._index/components/sticker-publish-fields"
 import { STICKER_ANIMATED_GIF_OPTIONS } from "~/utils/animated-gif-to-webp"
-import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
@@ -75,9 +74,8 @@ export function AddStickerDialog(props: Props) {
     createStickerMutation,
   )
 
-  const [createUserSticker, { loading: isCreatingUserSticker }] = useMutation(
-    createUserStickerMutation,
-  )
+  // 送った画像の URL。失敗して押し直したときは同じ URL を送る（サーバーは同じ画像なら前に作ったスタンプを返すので、増えない）
+  const uploadedImageRef = useRef<{ base64: string; url: string } | null>(null)
 
   const onCrop = async (croppedImage: string) => {
     const base64 = await getBase64FromImageUrl(croppedImage)
@@ -85,6 +83,7 @@ export function AddStickerDialog(props: Props) {
   }
 
   const resetForm = () => {
+    uploadedImageRef.current = null
     setImageBase64("")
     setTitle("")
     setTags([])
@@ -133,17 +132,20 @@ export function AddStickerDialog(props: Props) {
       return
     }
 
-    const uploadedImageUrl = await uploadPublicImage(
-      imageBase64,
-      token?.viewer?.token,
-    )
-
-    if (uploadedImageUrl === "") {
-      toast(t`画像のアップロードに失敗しました`)
-      return
-    }
-
     try {
+      const uploadedImageUrl =
+        uploadedImageRef.current?.base64 === imageBase64
+          ? uploadedImageRef.current.url
+          : await uploadPublicImage(imageBase64, token?.viewer?.token)
+
+      if (uploadedImageUrl === "") {
+        toast(t`画像のアップロードに失敗しました`)
+        return
+      }
+
+      uploadedImageRef.current = { base64: imageBase64, url: uploadedImageUrl }
+
+      // 自分のマイスタンプにもサーバーが一緒に入れる
       const newSticker = await createSticker({
         variables: {
           input: {
@@ -160,14 +162,6 @@ export function AddStickerDialog(props: Props) {
         return
       }
 
-      await createUserSticker({
-        variables: {
-          input: {
-            stickerId: newSticker.data.createSticker.id,
-          },
-        },
-      })
-
       if (props.onAddedSicker) {
         props.onAddedSicker(isPublic)
       }
@@ -182,13 +176,12 @@ export function AddStickerDialog(props: Props) {
       if (error instanceof Error) {
         toast(toDisplayErrorMessage(error))
       }
-      await deleteUploadedImage(uploadedImageUrl)
     }
   }
 
   const missingPublishField = isPublic && title.trim() === ""
 
-  const isBusy = isSubmitting || isLoading || isCreatingUserSticker
+  const isBusy = isSubmitting || isLoading
 
   const submitHint =
     imageBase64 === ""
@@ -436,14 +429,6 @@ const viewerTokenQuery = graphql(
 const createStickerMutation = graphql(
   `mutation CreateSticker($input: CreateStickerInput!) {
     createSticker(input: $input) {
-      id
-    }
-  }`,
-)
-
-const createUserStickerMutation = graphql(
-  `mutation CreateUserSticker($input: CreateUserStickerInput!) {
-    createUserSticker(input: $input) {
       id
     }
   }`,
