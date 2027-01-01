@@ -50,18 +50,13 @@ import {
   BlankLineParagraph,
   restoreBlankLines,
 } from "~/utils/markdown-blank-lines"
+import { countBodyChars } from "~/utils/count-body-chars"
 import { repairMarkdownHardBreaks } from "~/utils/repair-markdown-hard-breaks"
 import { toImageParagraphs } from "~/utils/text-editor-images"
 
 /** 保存済みの本文を入力欄に読み込む形にする */
 const toEditorContent = (md: string) =>
   restoreBlankLines(keepMarkdownIndent(repairMarkdownHardBreaks(md)))
-
-/** 本文の文字数（空白・改行・改ページの印を除く） */
-const countBodyChars = (text: string) => {
-  return text.replace(/[［[]\s*改ページ\s*[］\]]/g, "").replace(/\s/g, "")
-    .length
-}
 
 /**
  * 小説・コラムの本文エディタ

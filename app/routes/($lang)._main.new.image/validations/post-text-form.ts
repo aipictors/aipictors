@@ -1,6 +1,7 @@
 import type { I18n } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import {
+  check,
   maxLength,
   minLength,
   nullish,
@@ -15,6 +16,7 @@ import {
   EN_CAPTION_MAX_LENGTH,
   postFormMessages,
 } from "~/routes/($lang)._main.new.image/validations/post-image-form"
+import { countBodyChars } from "~/utils/count-body-chars"
 
 /** 画面の言語の文で入力チェックする */
 export const createPostTextFormSchema = (i18n: I18n) =>
@@ -42,7 +44,11 @@ export const createPostTextFormSchema = (i18n: I18n) =>
     md: pipe(
       string(),
       minLength(1, i18n._(msg`本文を入力してください`)),
-      maxLength(50000, i18n._(msg`本文は50000文字以内で入力してください`)),
+      // 入力欄の文字数表示と同じ数え方（空白・改行・空行の印は数えない）
+      check(
+        (md) => countBodyChars(md) <= 50000,
+        i18n._(msg`本文は50000文字以内で入力してください`),
+      ),
     ),
   })
 
