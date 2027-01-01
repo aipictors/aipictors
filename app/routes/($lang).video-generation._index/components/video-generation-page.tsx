@@ -454,7 +454,7 @@ export function VideoGenerationPage() {
     mode === "I2V"
       ? config?.nsfwAvailable === true
       : config?.nsfwT2vAvailable === true
-  // 人物の画像を参照して作るとき（成人向けの人物・NSFW では説明の文章を足すだけ）は、無料枠なしで 1 秒 30 コイン
+  // 人物の画像を参照して作るとき（成人向けの人物・NSFW では説明の文章を足すだけ）は、無料枠なしで 1 秒 55 コイン
   const selectedCharacters = characterIds
     .map((id) => characters.find((character) => character.id === id))
     .filter((character): character is VideoCharacter => Boolean(character))

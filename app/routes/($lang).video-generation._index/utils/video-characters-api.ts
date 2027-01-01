@@ -18,7 +18,7 @@ export type VideoCharacter = {
 export const VIDEO_CHARACTERS_PER_VIDEO = 4
 
 /** 人物の画像を参照して作るときの 1 秒あたりのコイン（標準 20 より高い。サーバーの VIDEO_COINS_PER_SEC_REF と合わせる） */
-export const VIDEO_CHARACTER_COINS_PER_SEC = 30
+export const VIDEO_CHARACTER_COINS_PER_SEC = 55
 
 type Result<T> =
   | { ok: true; data: T }
