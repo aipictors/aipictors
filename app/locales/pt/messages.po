@@ -53480,6 +53480,10 @@ msgstr "Forte: Grandes mudanças"
 msgid "消しゴム"
 msgstr "Borracha"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
+msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
+msgstr "Esta série atingiu o limite ({reachedLimit} obras), portanto não é possível adicionar novas obras. Selecione outra série."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "Nada é cobrado agora."

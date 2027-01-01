@@ -53479,6 +53479,10 @@ msgstr "강하게: 변화가 큼"
 msgid "消しゴム"
 msgstr "지우개"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
+msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
+msgstr "이 시리즈는 제한({reachedLimit}개 작품)에 도달하여 새로운 작품을 추가할 수 없습니다. 다른 시리즈를 선택해 주세요."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "지금은 결제되지 않아요."

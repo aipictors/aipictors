@@ -53481,6 +53481,10 @@ msgstr "Mạnh: Thay đổi lớn"
 msgid "消しゴム"
 msgstr "Cục tẩy"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
+msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
+msgstr "Series này đã đạt giới hạn ({reachedLimit} tác phẩm), vì vậy bạn không thể thêm tác phẩm mới. Vui lòng chọn series khác."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "Không có yêu cầu thanh toán ngay lúc này."

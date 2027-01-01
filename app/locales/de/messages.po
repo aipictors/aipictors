@@ -53480,6 +53480,10 @@ msgstr "Stark: Große Veränderungen"
 msgid "消しゴム"
 msgstr "Radiergummi"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
+msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
+msgstr "Diese Serie hat ihr Limit ({reachedLimit} Werke) erreicht, daher kannst du keine neuen Werke hinzufügen. Bitte wähle eine andere Serie."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "Im Moment wird nichts berechnet."

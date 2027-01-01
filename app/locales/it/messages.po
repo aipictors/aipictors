@@ -53482,6 +53482,10 @@ msgstr "Forte: grandi cambiamenti"
 msgid "消しゴム"
 msgstr "Gomma"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
+msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
+msgstr "Questa serie ha raggiunto il limite ({reachedLimit} opere), quindi non puoi aggiungere nuove opere. Seleziona un'altra serie."
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "Nessun addebito al momento."

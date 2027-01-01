@@ -53480,6 +53480,10 @@ msgstr "偏強：變化較大"
 msgid "消しゴム"
 msgstr "橡皮擦"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
+msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
+msgstr "此系列已達上限（{reachedLimit} 個作品），因此無法再新增作品。請選擇其他系列。"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
 msgstr "目前不會收取任何費用。"
