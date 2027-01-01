@@ -556,6 +556,7 @@ export function PostImageFormInput(props: Props) {
       <PostFormItemAlbum
         album={props.state.albumId}
         albums={albumOptions()}
+        isEditMode={props.isEditMode}
         setAlbumId={(albumId) => {
           props.dispatch({ type: "SET_ALBUM_ID", payload: albumId })
         }}

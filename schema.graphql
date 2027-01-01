@@ -382,6 +382,9 @@ type AlbumNode implements Node {
   """
   works(limit: Int!, offset: Int!, orderBy: AlbumWorkOrderBy, sort: Sort): [WorkNode!]!
 
+  """作品数が上限に達していて新しい作品を入れられないとき、上限の数（まだ入れられる・自分のシリーズでないときは null）"""
+  reachedWorksLimit: Int
+
   """作品数"""
   worksCount: Int!
 }
