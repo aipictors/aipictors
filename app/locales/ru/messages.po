@@ -53481,7 +53481,7 @@ msgstr "Ластик"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-album.tsx
 msgid "このシリーズは上限（{reachedLimit}作品）に達しているため、新しい作品を追加できません。ほかのシリーズを選んでください。"
-msgstr ""
+msgstr "Эта серия достигла лимита ({reachedLimit} раб.), поэтому вы не можете добавить новые работы. Пожалуйста, выберите другую серию."
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "今回は即時請求は発生しません。"
