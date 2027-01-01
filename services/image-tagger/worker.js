@@ -17,7 +17,14 @@ export class ImageTagger extends Container {
 
   async fetch(request) {
     await this.startAndWaitForPorts(8510, { portReadyTimeoutMS: 120_000 })
-    return this.containerFetch(request, 8510)
+    // 中身をここで読み切ってから返す。呼び出し側が読まずに終えると、ライブラリの処理中の数が減らず、
+    // sleepAfter が効かないまま 4GB で何時間も動き続ける（1/1 は 16 時から 8 時間以上）
+    const res = await this.containerFetch(
+      new Request(request, { signal: AbortSignal.timeout(180_000) }),
+      8510,
+    )
+    const body = await res.arrayBuffer()
+    return new Response(body, { status: res.status, headers: res.headers })
   }
 }
 
