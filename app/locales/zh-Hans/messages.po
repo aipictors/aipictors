@@ -8654,6 +8654,10 @@ msgstr "已取消"
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
 msgstr "可以从官方模型、社区模型、自己的模型中选择并用于生成。"
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "プランに入らなくても、選んだ画像の輪郭や配置を参考にして新しい絵を作れます。顔や色は引き継ぎません。"
+msgstr "不加入方案，也可以参考所选图片的轮廓和布局生成新图。不会沿用脸和颜色。"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "5・10・15秒と、標準／高画質、縦横比を選びます。料金は生成ボタンの近くに表示されます。"
 msgstr "选择 5、10、15 秒，以及标准／高画质和宽高比。费用将显示在生成按钮附近。"
@@ -25584,6 +25588,10 @@ msgstr "赠送 {0} 枚"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {resetText} に戻ります。登録したモデルは削除できません"
 msgstr "{0}每月最多可注册 {1}（数量不限，剩余 {2}）。配额将在 {resetText} 重置。已注册的模型无法删除"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "無料で続ける（構図だけ引き継ぐ）"
+msgstr "免费继续（仅沿用构图）"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "デジタルワールド"
@@ -47913,6 +47921,10 @@ msgstr "视频生成处理失败。"
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "头像框“连续星冠”"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "画像を構図の参考に設定しました。そのまま生成できます"
+msgstr "已将图片设为构图参考，可以直接生成"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"

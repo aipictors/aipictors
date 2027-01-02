@@ -4,6 +4,7 @@ import { Check, Loader2, Sparkles } from "lucide-react"
 import { useEffect, useRef } from "react"
 import { PlanChangeConfirm } from "~/components/plan-upsell/member-limit-upsell"
 import { TrialTerms } from "~/components/trial-terms"
+import { Button } from "~/components/ui/button"
 import {
   Dialog,
   DialogContent,
@@ -254,6 +255,25 @@ export function GenerationPlanUpgradeDialog(props: Props) {
               <p className="text-center text-[11px] text-muted-foreground">
                 {tl`いつでも解約できます`}
               </p>
+            )}
+            {request?.freeAlternative && (
+              <div className="space-y-1.5 border-t pt-3">
+                <p className="text-muted-foreground text-xs">
+                  {request.freeAlternative.description}
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-auto min-h-10 w-full whitespace-normal py-2"
+                  onClick={() => {
+                    trackGrowthEvent(`plan_gate_free_${source}`, userKind)
+                    request.freeAlternative?.onSelect()
+                    closeGenerationPlanUpgrade()
+                  }}
+                >
+                  {request.freeAlternative.label}
+                </Button>
+              </div>
             )}
           </div>
         )}

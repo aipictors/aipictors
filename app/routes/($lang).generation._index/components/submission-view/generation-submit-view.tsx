@@ -59,6 +59,11 @@ import {
   logInfo,
   logWarn,
 } from "~/routes/($lang).generation._index/utils/client-diagnostics-logger"
+import {
+  findFreeCompositionControlNet,
+  SHOW_CONTROL_NET_EVENT,
+} from "~/routes/($lang).generation._index/utils/controlnet-methods"
+import { isControlNetSupportedModel } from "~/routes/($lang).generation._index/utils/controlnet-support"
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
 import { findGenerationSubmitBlock } from "~/routes/($lang).generation._index/utils/find-generation-submit-block"
 import { publishGenerationCoinSummary } from "~/routes/($lang).generation._index/utils/generation-coin-store"
@@ -320,6 +325,24 @@ export function GenerationSubmissionView(props: Props) {
   const generatedCount = data?.viewer?.user.generatedCount ?? 0
 
   /**
+   * 「画像から生成」の画像を ControlNet に移す（無料で使える。構図だけ引き継ぐ）
+   */
+  const onUseImageAsComposition = () => {
+    const controlNet = findFreeCompositionControlNet(context.config.modelType)
+    const image = context.config.i2iImageBase64
+    context.changeI2iImageBase64("")
+    context.changeControlNetModuleAndModelAndImage(
+      controlNet.model,
+      controlNet.module,
+      image,
+      null,
+      controlNet.weight,
+    )
+    window.dispatchEvent(new Event(SHOW_CONTROL_NET_EVENT))
+    toast(tl`画像を構図の参考に設定しました。そのまま生成できます`)
+  }
+
+  /**
    * タスクを作成ボタンを押したときのコールバック
    */
   const onCreateTask = async () => {
@@ -408,18 +431,20 @@ export function GenerationSubmissionView(props: Props) {
       details: { generationType },
     })
 
+    const selectedModelName = toDitCheckModelName({
+      officialModelName: context.imageModels.find(
+        (model) => model.id === context.config.modelId,
+      )?.name,
+      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
+    })
+
     const submitBlock = findGenerationSubmitBlock({
       config: context.config,
       passType: context.currentPass?.type,
       generationType,
       inProgressImageGenerationTasksCount,
       maxTasksCount,
-      modelName: toDitCheckModelName({
-        officialModelName: context.imageModels.find(
-          (model) => model.id === context.config.modelId,
-        )?.name,
-        userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
-      }),
+      modelName: selectedModelName,
     })
 
     if (submitBlock !== null) {
@@ -429,6 +454,18 @@ export function GenerationSubmissionView(props: Props) {
           ...submitBlock.planGate,
           title: i18n._(submitBlock.planGate.title),
           description: i18n._(submitBlock.planGate.description),
+          freeAlternative:
+            submitBlock.planGate.source === "i2i" &&
+            isControlNetSupportedModel({
+              modelType: context.config.modelType,
+              modelName: selectedModelName,
+            })
+              ? {
+                  label: tl`無料で続ける（構図だけ引き継ぐ）`,
+                  description: tl`プランに入らなくても、選んだ画像の輪郭や配置を参考にして新しい絵を作れます。顔や色は引き継ぎません。`,
+                  onSelect: onUseImageAsComposition,
+                }
+              : undefined,
         })
         return
       }

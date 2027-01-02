@@ -8654,6 +8654,10 @@ msgstr "Cancelado"
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
 msgstr "Escolha entre modelos oficiais, modelos da comunidade e seus próprios modelos para usar na geração."
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "プランに入らなくても、選んだ画像の輪郭や配置を参考にして新しい絵を作れます。顔や色は引き継ぎません。"
+msgstr "Sem plano, você ainda pode criar uma nova imagem com base nos contornos e na disposição da sua. O rosto e as cores não são mantidos."
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "5・10・15秒と、標準／高画質、縦横比を選びます。料金は生成ボタンの近くに表示されます。"
 msgstr "Escolha 5, 10 ou 15 segundos, qualidade padrão ou alta e a proporção. O preço é exibido perto do botão de geração."
@@ -25584,6 +25588,10 @@ msgstr "{0} de bônus"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {resetText} に戻ります。登録したモデルは削除できません"
 msgstr "Com {0}, você pode registrar até {1} no total todo mês (sem limite no número de modelos; restam {2}). Sua cota será redefinida em {resetText}. Modelos registrados não podem ser excluídos"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "無料で続ける（構図だけ引き継ぐ）"
+msgstr "Continuar grátis (manter só a composição)"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "デジタルワールド"
@@ -47913,6 +47921,10 @@ msgstr "Falha no processamento da geração de vídeo."
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Moldura de cabeçalho: “Coroa de Estrela de Fidelidade”"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "画像を構図の参考に設定しました。そのまま生成できます"
+msgstr "Sua imagem foi definida como referência de composição. Já pode gerar"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"

@@ -13,6 +13,12 @@ export type GenerationPlanUpgradeRequest = {
   planNotes?: Partial<Record<"LITE" | "STANDARD" | "PREMIUM", string>>
   /** 計測用（どの制限から開いたか） */
   source: string
+  /** 無料のまま続けられる別の方法（プランの下に出す） */
+  freeAlternative?: {
+    label: string
+    description: string
+    onSelect: () => void
+  }
 }
 
 let current: GenerationPlanUpgradeRequest | null = null

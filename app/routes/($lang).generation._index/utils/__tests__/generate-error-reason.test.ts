@@ -23,5 +23,12 @@ test("サーバーの文言を短い種類にする", () => {
   expect(reason("Failed to fetch", new TypeError("Failed to fetch"))).toBe(
     "network",
   )
-  expect(reason("不明なエラーが発生しました")).toBe("other")
+  expect(reason("不明なエラーが発生しました")).toBe("server_unknown")
+  expect(reason("知らない文")).toBe("other")
+  expect(
+    toGenerateErrorReason({
+      message: "知らない文",
+      graphQLErrors: [{ extensions: { code: "INVALID_ARGUMENT" } }],
+    }),
+  ).toBe("other_invalid_argument")
 })

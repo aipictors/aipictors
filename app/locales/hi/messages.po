@@ -8654,6 +8654,10 @@ msgstr "रद्द किया गया"
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
 msgstr "जनरेशन के लिए आधिकारिक मॉडल, कम्युनिटी मॉडल और अपने मॉडल में से चुनें।"
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "プランに入らなくても、選んだ画像の輪郭や配置を参考にして新しい絵を作れます。顔や色は引き継ぎません。"
+msgstr "बिना प्लान के भी आप चुनी गई इमेज की रूपरेखा और जगह के आधार पर नई इमेज बना सकते हैं। चेहरा और रंग नहीं रखे जाते।"
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "5・10・15秒と、標準／高画質、縦横比を選びます。料金は生成ボタンの近くに表示されます。"
 msgstr "5, 10 या 15 सेकंड, स्टैंडर्ड/हाई क्वालिटी और आस्पेक्ट रेशियो चुनें। कीमत जनरेट बटन के पास दिखाई जाएगी।"
@@ -25583,6 +25587,10 @@ msgstr "{0} बोनस"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {resetText} に戻ります。登録したモデルは削除できません"
 msgstr "{0} के साथ, आप हर महीने कुल {1} तक रजिस्टर कर सकते हैं (मॉडल की संख्या पर कोई सीमा नहीं; {2} शेष)। आपका कोटा {resetText} पर रीसेट हो जाएगा। रजिस्टर किए गए मॉडल डिलीट नहीं किए जा सकते"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "無料で続ける（構図だけ引き継ぐ）"
+msgstr "मुफ़्त में जारी रखें (सिर्फ़ संरचना रखें)"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "デジタルワールド"
@@ -47912,6 +47920,10 @@ msgstr "वीडियो जनरेशन की प्रक्रिया
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "हेडर फ़्रेम \"लॉयल्टी का तारा मुकुट\""
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "画像を構図の参考に設定しました。そのまま生成できます"
+msgstr "आपकी इमेज संरचना के संदर्भ के रूप में सेट हो गई है। अब जनरेट कर सकते हैं"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"

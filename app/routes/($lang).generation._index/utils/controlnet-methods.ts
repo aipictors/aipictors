@@ -169,6 +169,24 @@ export const findControlNetModelName = (
   return (isSdxl(modelType) ? method.sdxlModel : method.sd1Model) ?? ""
 }
 
+/**
+ * 「画像から生成」を使えない無料の人が、選んだ画像の構図だけを引き継ぐときの手法
+ * （SD1.5 は輪郭のモデルが生成サーバーに無いので奥行き）
+ */
+export const findFreeCompositionControlNet = (
+  modelType: string | null | undefined,
+) => {
+  const module = isSdxl(modelType) ? "softedge_pidinet" : "depth_midas"
+  return {
+    module,
+    model: findControlNetModelName(module, modelType),
+    weight: 0.8,
+  }
+}
+
+/** 参照画像の欄を ControlNet に切り替えてもらうイベント */
+export const SHOW_CONTROL_NET_EVENT = "generation:show-control-net"
+
 /** 3D で作った画像を前処理なしでそのまま使うときの module */
 export const controlNetModuleWithoutPreprocess = "none"
 

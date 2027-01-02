@@ -22,16 +22,28 @@ const REASONS: [pattern: string, reason: string][] = [
   ["契約に同意", "agreement"],
   ["IPアドレス", "ip"],
   ["一時的に停止", "paused"],
+  ["valid authentication", "auth"],
+  ["プロフィールが取得できません", "profile"],
+  ["プランの取得に失敗", "plan_fetch"],
+  ["overloaded", "server_busy"],
+  ["システム内部でエラー", "server_internal"],
+  ["不明なエラー", "server_unknown"],
+  ["謎のエラー", "server_unknown"],
 ]
 
 export function toGenerateErrorReason(error: {
   message: string
   networkError?: unknown
+  graphQLErrors?: readonly { extensions?: { [key: string]: unknown } }[]
 }): string {
   for (const [pattern, reason] of REASONS) {
     if (getOriginalErrorMessage(error).includes(pattern)) return reason
   }
   // 通信が切れた・タイムアウト（スマホで画面を離れたときなど）
   if (error.networkError) return "network"
-  return "other"
+  // 知らない文でも、サーバーのエラーの種類（INTERNAL など）だけは残す
+  const code = error.graphQLErrors?.[0]?.extensions?.code
+  return typeof code === "string" && /^[A-Z_]{2,40}$/.test(code)
+    ? `other_${code.toLowerCase()}`
+    : "other"
 }

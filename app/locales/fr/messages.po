@@ -8655,6 +8655,10 @@ msgstr "Annulé"
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
 msgstr "Choisissez parmi les modèles officiels, les modèles de la communauté et vos propres modèles à utiliser pour la génération."
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "プランに入らなくても、選んだ画像の輪郭や配置を参考にして新しい絵を作れます。顔や色は引き継ぎません。"
+msgstr "Sans offre, vous pouvez créer une nouvelle image à partir des contours et de la disposition de la vôtre. Le visage et les couleurs ne sont pas conservés."
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "5・10・15秒と、標準／高画質、縦横比を選びます。料金は生成ボタンの近くに表示されます。"
 msgstr "Choisissez une durée de 5, 10 ou 15 secondes, la qualité (standard ou haute) ainsi que le format. Le tarif s'affiche près du bouton de génération."
@@ -25585,6 +25589,10 @@ msgstr "{0} en bonus"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {resetText} に戻ります。登録したモデルは削除できません"
 msgstr "Avec {0}, vous pouvez enregistrer jusqu'à {1} au total par mois (pas de limite sur le nombre de modèles ; il reste {2}). Votre quota est réinitialisé le {resetText}. Les modèles enregistrés ne peuvent pas être supprimés"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "無料で続ける（構図だけ引き継ぐ）"
+msgstr "Continuer gratuitement (garder seulement la composition)"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "デジタルワールド"
@@ -47914,6 +47922,10 @@ msgstr "Le traitement de la génération de vidéo a échoué."
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Cadre d'en-tête « Couronne d'étoiles de la fidélité »"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "画像を構図の参考に設定しました。そのまま生成できます"
+msgstr "Votre image sert maintenant de référence de composition. Vous pouvez générer"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"

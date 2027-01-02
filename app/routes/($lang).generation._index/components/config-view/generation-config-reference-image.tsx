@@ -11,6 +11,7 @@ import {
 import { Scene3dButton } from "~/routes/($lang).generation._index/components/scene-3d/scene-3d-button"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { SHOW_CONTROL_NET_EVENT } from "~/routes/($lang).generation._index/utils/controlnet-methods"
 import { findControlNetUnsupportedLabel } from "~/routes/($lang).generation._index/utils/controlnet-support"
 import { toDitCheckModelName } from "~/routes/($lang).generation._index/utils/dit-models"
 import { useGenerationPerkFocus } from "~/routes/($lang).generation._index/utils/generation-perk-focus"
@@ -65,6 +66,14 @@ export function GenerationConfigReferenceImage() {
     if (focusedPerk !== "i2i") return
     if (mode === "none") setMode("i2i")
   }, [focusedPerk])
+
+  // プランの案内で「無料で続ける」を選び、画像を ControlNet に移したとき
+  useEffect(() => {
+    const onShowControlNet = () => setMode("controlnet")
+    window.addEventListener(SHOW_CONTROL_NET_EVENT, onShowControlNet)
+    return () =>
+      window.removeEventListener(SHOW_CONTROL_NET_EVENT, onShowControlNet)
+  }, [])
 
   const clearI2i = () => {
     context.changeI2iImageBase64("")

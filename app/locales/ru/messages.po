@@ -8654,6 +8654,10 @@ msgstr "Отменено"
 msgid "公式モデル・みんなのモデル・自分のモデルから選んで生成に使えます"
 msgstr "Выбирайте из официальных моделей, моделей сообщества и ваших собственных моделей для использования в генерации."
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "プランに入らなくても、選んだ画像の輪郭や配置を参考にして新しい絵を作れます。顔や色は引き継ぎません。"
+msgstr "Без подписки можно создать новую картинку по контурам и расположению на вашем изображении. Лицо и цвета не сохраняются."
+
 #: app/routes/($lang).video-generation._index/components/video-generation-seo-section.tsx
 msgid "5・10・15秒と、標準／高画質、縦横比を選びます。料金は生成ボタンの近くに表示されます。"
 msgstr "Выберите длительность (5, 10 или 15 секунд), стандартное или высокое качество, а также соотношение сторон. Стоимость отображается рядом с кнопкой генерации."
@@ -25583,6 +25587,10 @@ msgstr "Бонус: {0}"
 #: app/components/user-models/user-model-limit-card.tsx
 msgid "{0}は毎月合計 {1} まで登録できます（個数は無制限・残り {2}）。枠は {resetText} に戻ります。登録したモデルは削除できません"
 msgstr "На тарифе {0} вы можете регистрировать до {1} каждый месяц (количество не ограничено; осталось {2}). Лимит обновится {resetText}. Зарегистрированные модели нельзя удалить"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "無料で続ける（構図だけ引き継ぐ）"
+msgstr "Продолжить бесплатно (только композиция)"
 
 #: app/components/pictor-run/pictor-run-stages.ts
 msgid "デジタルワールド"
@@ -47912,6 +47920,10 @@ msgstr "Ошибка обработки видеогенерации."
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "ヘッダー枠「継続の星冠」"
 #~ msgstr "Рамка профиля «Звездная корона лояльности»"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "画像を構図の参考に設定しました。そのまま生成できます"
+msgstr "Изображение задано как образец композиции. Можно генерировать"
 
 #: app/components/omikuji/omikuji-page.tsx
 msgid "{guarantee}回引くうちに、必ず1回は大吉が出ます。"
