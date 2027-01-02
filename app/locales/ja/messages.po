@@ -543,8 +543,8 @@ msgid "ファイルをダウンロードしなくても、モデルページの 
 msgstr "ファイルをダウンロードしなくても、モデルページの URL を貼るだけで取り込めます。ページを閉じても取り込みは続きます"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "退会後はログインが解除され、同じSNS連携で再登録しても新しいアカウントになることを理解しました。"
-msgstr "退会後はログインが解除され、同じSNS連携で再登録しても新しいアカウントになることを理解しました。"
+#~ msgid "退会後はログインが解除され、同じSNS連携で再登録しても新しいアカウントになることを理解しました。"
+#~ msgstr "退会後はログインが解除され、同じSNS連携で再登録しても新しいアカウントになることを理解しました。"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "参加お題"
@@ -2892,8 +2892,8 @@ msgid "いいねに失敗しました。"
 msgstr "いいねに失敗しました。"
 
 #: app/components/leave-survey-fields.tsx
-msgid "詳しい内容を書いてください"
-msgstr "詳しい内容を書いてください"
+#~ msgid "詳しい内容を書いてください"
+#~ msgstr "詳しい内容を書いてください"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R-18・R-18G の利用規約"
@@ -4341,8 +4341,8 @@ msgid "通報により非表示"
 msgstr "通報により非表示"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "やめる場合は"
-msgstr "やめる場合は"
+#~ msgid "やめる場合は"
+#~ msgstr "やめる場合は"
 
 #. placeholder {0}: ratingLabel(autoModeration.previousRating, i18n)
 #. placeholder {1}: ratingLabel(autoModeration.appliedRating, i18n)
@@ -4745,6 +4745,10 @@ msgstr "無料で遊べますか？"
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます（今のモデルには {0} 用の LoRA が効きます）"
 msgstr "画風やキャラクターを足せます（今のモデルには {0} 用の LoRA が効きます）"
+
+#: app/utils/link-sns-account.ts
+msgid "安全のため、一度ログアウトしてログインし直してから、もう一度お試しください。"
+msgstr "安全のため、一度ログアウトしてログインし直してから、もう一度お試しください。"
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "円"
@@ -6289,6 +6293,10 @@ msgstr "{succeeded}枚を保護しました。上限（{0}枚）のため、{1}�
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
 msgstr "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プランを解約しますか？"
+msgstr "プランを解約しますか？"
 
 #. placeholder {0}: formatDate(e.availableAt, locale)
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -8188,6 +8196,10 @@ msgstr "今日だけライトで続ける（無料）"
 msgid "クリップボードへのコピーに失敗しました:"
 msgstr "クリップボードへのコピーに失敗しました:"
 
+#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
+msgid "データを残したまま、しばらく非公開にすることもできます。"
+msgstr "データを残したまま、しばらく非公開にすることもできます。"
+
 #: app/utils/leave-survey.ts
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "いつ・どのモデルで・どれくらい待ちましたか"
@@ -9030,6 +9042,10 @@ msgstr "投稿画面の下の方にある「宣伝作品」で「宣伝作品に
 msgid "おそろいコーデ"
 msgstr "おそろいコーデ"
 
+#: app/routes/($lang)._main.help.withdrawal/route.tsx
+msgid "アカウントIDの先頭6文字を入力して「退会する」を押し、確認の画面でもう一度「退会する」を押します。"
+msgstr "アカウントIDの先頭6文字を入力して「退会する」を押し、確認の画面でもう一度「退会する」を押します。"
+
 #. placeholder {0}: time.toFixed(4)
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "生成中...({0}秒)"
@@ -9374,6 +9390,7 @@ msgid "報酬に使えるプレミアムコイン"
 msgstr "報酬に使えるプレミアムコイン"
 
 #: app/lib/server-error-messages.ts
+#: app/utils/link-sns-account.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "通信に失敗しました。接続を確認して、もう一度お試しください。"
@@ -10059,8 +10076,8 @@ msgid "PC はスペースキーかクリック、スマホは画面をタップ�
 msgstr "PC はスペースキーかクリック、スマホは画面をタップでジャンプします。空中でもう一度押すと 2 段ジャンプができます。ハートは 3 つで、障害物に 3 回ぶつかると終わりです。"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "上記を確認し、本当に退会することに同意します。"
-msgstr "上記を確認し、本当に退会することに同意します。"
+#~ msgid "上記を確認し、本当に退会することに同意します。"
+#~ msgstr "上記を確認し、本当に退会することに同意します。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
@@ -10711,8 +10728,8 @@ msgid "手持ち: フリー {freeBalance}・プレミアム {premiumBalance}"
 msgstr "手持ち: フリー {freeBalance}・プレミアム {premiumBalance}"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "退会する前に、理由を教えてください"
-msgstr "退会する前に、理由を教えてください"
+#~ msgid "退会する前に、理由を教えてください"
+#~ msgstr "退会する前に、理由を教えてください"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
@@ -10802,8 +10819,8 @@ msgid "前回はお支払いの途中で終わっていました。選んでい�
 msgstr "前回はお支払いの途中で終わっていました。選んでいた内容のまま、続きから進められます。"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
-msgstr "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
+#~ msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
+#~ msgstr "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
@@ -13000,6 +13017,10 @@ msgstr "フリーコイン {0} 枚"
 msgid "無料で使えますか？"
 msgstr "無料で使えますか？"
 
+#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
+msgid "アカウントの一時停止について"
+msgstr "アカウントの一時停止について"
+
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 msgid "モデルを検索"
@@ -13957,8 +13978,8 @@ msgid "連携を始めたときと別の Aipictors アカウントでログイ�
 msgstr "連携を始めたときと別の Aipictors アカウントでログインしています。同じアカウントでやり直してください"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
-msgstr "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
+#~ msgid "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
+#~ msgstr "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -14212,8 +14233,8 @@ msgid "二次創作と収益化についての運営の考え方"
 msgstr "二次創作と収益化についての運営の考え方"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "最終確認にチェックを入れてください"
-msgstr "最終確認にチェックを入れてください"
+#~ msgid "最終確認にチェックを入れてください"
+#~ msgstr "最終確認にチェックを入れてください"
 
 #: app/routes/($lang)._main.search/components/search-sidebar.tsx
 msgid "人気ランキング"
@@ -14321,8 +14342,8 @@ msgid "運営が確認中です（このチャットでお返事します）"
 msgstr "運営が確認中です（このチャットでお返事します）"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
-msgid "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
-msgstr "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
+#~ msgid "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
+#~ msgstr "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "2026年の振り返りカード"
@@ -14903,6 +14924,10 @@ msgstr "ルビ"
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページの2Dは、投稿するときにテイスト「イラスト」が選ばれた作品です。線と塗りで描かれたアニメ調・イラスト調の画像が中心で、キャラクターから背景まで幅広く投稿されています。"
 msgstr "このページの2Dは、投稿するときにテイスト「イラスト」が選ばれた作品です。線と塗りで描かれたアニメ調・イラスト調の画像が中心で、キャラクターから背景まで幅広く投稿されています。"
+
+#: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+msgid "ログイン方法がなくなるため、解除できません。先に別の方法（メールなど）を登録してください。"
+msgstr "ログイン方法がなくなるため、解除できません。先に別の方法（メールなど）を登録してください。"
 
 #: app/lib/generation-sampler.ts
 msgid "Normal"
@@ -16560,6 +16585,10 @@ msgstr "あなたのプランやコイン、最近の生成の記録、運営か
 msgid "購入済みです"
 msgstr "購入済みです"
 
+#: app/utils/link-sns-account.ts
+msgid "この{name}アカウントは、別のAipictorsアカウントで使われています。使っていないほうのアカウントを退会すると、ここに紐付けられます。"
+msgstr "この{name}アカウントは、別のAipictorsアカウントで使われています。使っていないほうのアカウントを退会すると、ここに紐付けられます。"
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}にメッセージが届きました"
 msgstr "リクエスト{title}にメッセージが届きました"
@@ -17017,10 +17046,6 @@ msgctxt "meta"
 msgid "スペシャル枠ガチャ"
 msgstr "スペシャル枠ガチャ"
 
-#: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
-msgid "SNSアカウントを紐付けけると、そのアカウントでログインできるようになります"
-msgstr "SNSアカウントを紐付けけると、そのアカウントでログインできるようになります"
-
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "ストーリーから長い動画を作る機能は準備中です"
 msgstr "ストーリーから長い動画を作る機能は準備中です"
@@ -17412,8 +17437,8 @@ msgid "対象年齢: {ratingsText}"
 msgstr "対象年齢: {ratingsText}"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "確認項目とアカウントID先頭6文字を入力してください"
-msgstr "確認項目とアカウントID先頭6文字を入力してください"
+#~ msgid "確認項目とアカウントID先頭6文字を入力してください"
+#~ msgstr "確認項目とアカウントID先頭6文字を入力してください"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠はどこから使えますか？"
@@ -17806,8 +17831,8 @@ msgid "AIモデルをさがす"
 msgstr "AIモデルをさがす"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "退会するとアカウント情報は元に戻せず、作品は非公開になることを理解しました。"
-msgstr "退会するとアカウント情報は元に戻せず、作品は非公開になることを理解しました。"
+#~ msgid "退会するとアカウント情報は元に戻せず、作品は非公開になることを理解しました。"
+#~ msgstr "退会するとアカウント情報は元に戻せず、作品は非公開になることを理解しました。"
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgctxt "About the generator"
@@ -18894,8 +18919,8 @@ msgid "日別"
 msgstr "日別"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "一時停止する（おすすめ）"
-msgstr "一時停止する（おすすめ）"
+#~ msgid "一時停止する（おすすめ）"
+#~ msgstr "一時停止する（おすすめ）"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "テイスト「セミリアル」で投稿する"
@@ -21079,7 +21104,6 @@ msgctxt "server-error"
 msgid "素材画像の取得に失敗しました。"
 msgstr "素材画像の取得に失敗しました。"
 
-#: app/components/leave-survey-fields.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
@@ -21939,8 +21963,8 @@ msgid "この募集は締め切られました"
 msgstr "この募集は締め切られました"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "← 一時停止にする"
-msgstr "← 一時停止にする"
+#~ msgid "← 一時停止にする"
+#~ msgstr "← 一時停止にする"
 
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 msgid "コレクションを共有する"
@@ -24512,8 +24536,8 @@ msgid "ユーザーエージェントをコピー"
 msgstr "ユーザーエージェントをコピー"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "解約する前に、理由を教えてください"
-msgstr "解約する前に、理由を教えてください"
+#~ msgid "解約する前に、理由を教えてください"
+#~ msgstr "解約する前に、理由を教えてください"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "素材の一覧を読み込んでいます…"
@@ -24956,9 +24980,9 @@ msgid "運営が確認して区分を設定"
 msgstr "運営が確認して区分を設定"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgctxt "Delete my account"
-msgid "退会する"
-msgstr "退会する"
+#~ msgctxt "Delete my account"
+#~ msgid "退会する"
+#~ msgstr "退会する"
 
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "フリーコインでの推しだけ受け付け、コインは受け取りません（推しの pt だけ付きます）"
@@ -25016,6 +25040,10 @@ msgstr "女の子"
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "{0}年{1}月"
 msgstr "{0}年{1}月"
+
+#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
+msgid "← 退会に戻る"
+msgstr "← 退会に戻る"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "画面右下の目のボタンで、作品の画像をまとめてぼかせます。設定はこの端末に記憶されます。"
@@ -26623,8 +26651,8 @@ msgid "領域（セグメント）"
 msgstr "領域（セグメント）"
 
 #: app/components/leave-survey-fields.tsx
-msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
-msgstr "必須の質問にすべて答えて、詳しい内容を書いてください"
+#~ msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
+#~ msgstr "必須の質問にすべて答えて、詳しい内容を書いてください"
 
 #: app/components/button/follow-button.tsx
 msgid "フォロー中（押すと解除）"
@@ -28291,8 +28319,8 @@ msgid "Push通知"
 msgstr "Push通知"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
-msgstr "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
+#~ msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
+#~ msgstr "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
 
 #: app/components/trial-terms.tsx
 msgid "今日のお支払いは ¥0"
@@ -29233,6 +29261,10 @@ msgstr "お試し中に解約すれば料金はかかりません。解約して
 msgid "斜体"
 msgstr "斜体"
 
+#: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+msgid "SNSアカウントを紐付けると、そのアカウントでログインできるようになります"
+msgstr "SNSアカウントを紐付けると、そのアカウントでログインできるようになります"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "氷晶の女王冠"
@@ -29458,7 +29490,6 @@ msgstr "生成の仕組みを変更しました"
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 #: app/routes/($lang).items/route.tsx
-#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "次へ"
 
@@ -31746,6 +31777,10 @@ msgstr "順位なし"
 msgid "男の子"
 msgstr "男の子"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "解約しても、今の期間の終わりまではそのまま使えます。"
+msgstr "解約しても、今の期間の終わりまではそのまま使えます。"
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "補足情報"
 msgstr "補足情報"
@@ -32836,6 +32871,11 @@ msgstr "オンにすると、画像生成はフリーコインだけで行いま
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "セミリアル"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
+msgid "よければ理由を教えてください（任意）"
+msgstr "よければ理由を教えてください（任意）"
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "{drawNumber}日目のおみくじは「{name}」"
@@ -38227,8 +38267,8 @@ msgid "検索する言葉（すべて含む）"
 msgstr "検索する言葉（すべて含む）"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
-msgstr "最終確認です。退会を実行すると、この操作は取り消せません。"
+#~ msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
+#~ msgstr "最終確認です。退会を実行すると、この操作は取り消せません。"
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -38776,8 +38816,8 @@ msgid "一覧から消す"
 msgstr "一覧から消す"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "続ける"
-msgstr "続ける"
+#~ msgid "続ける"
+#~ msgstr "続ける"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "履歴を消す"
@@ -40077,8 +40117,8 @@ msgid "深度"
 msgstr "深度"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "誤操作防止のため複数の確認が必要です"
-msgstr "誤操作防止のため複数の確認が必要です"
+#~ msgid "誤操作防止のため複数の確認が必要です"
+#~ msgstr "誤操作防止のため複数の確認が必要です"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立てを送信しました。確認までお待ちください。"
@@ -45201,6 +45241,7 @@ msgid "日曜日"
 msgstr "日曜日"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/link-sns-account.ts
 msgid "紐付けに失敗しました"
 msgstr "紐付けに失敗しました"
 
@@ -45596,6 +45637,10 @@ msgstr "ほかのサービスより見劣りする"
 #: app/routes/($lang).products.$id/route.tsx
 msgid "コインを購入しました。続けて商品を購入できます"
 msgstr "コインを購入しました。続けて商品を購入できます"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "解約しない"
+msgstr "解約しない"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "{asOfText} 時点"
@@ -46454,8 +46499,8 @@ msgid "ノイズ除去強度"
 msgstr "ノイズ除去強度"
 
 #: app/components/leave-survey-fields.tsx
-msgid "必須の質問それぞれで 1 つ以上選んでください"
-msgstr "必須の質問それぞれで 1 つ以上選んでください"
+#~ msgid "必須の質問それぞれで 1 つ以上選んでください"
+#~ msgstr "必須の質問それぞれで 1 つ以上選んでください"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
@@ -46474,8 +46519,8 @@ msgid "大きく変更（崩れやすいので注意）"
 msgstr "大きく変更（崩れやすいので注意）"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "トップに戻る"
-msgstr "トップに戻る"
+#~ msgid "トップに戻る"
+#~ msgstr "トップに戻る"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんを使用した作品をAipictorsに投稿する際は、「pictor-chan」「ぴくたーちゃん」タグなどを付けることを推奨いたします"
@@ -47980,8 +48025,8 @@ msgid "線画（Canny）"
 msgstr "線画（Canny）"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "退会の手続きに進む"
-msgstr "退会の手続きに進む"
+#~ msgid "退会の手続きに進む"
+#~ msgstr "退会の手続きに進む"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "持ち物"
@@ -48716,8 +48761,8 @@ msgstr "この画面からサブスクのキャンセル・プラン変更・お
 
 #. placeholder {0}: LEAVE_SURVEY_MIN_TEXT - textLength
 #: app/components/leave-survey-fields.tsx
-msgid "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
-msgstr "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
+#~ msgid "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
+#~ msgstr "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
 
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "タグ「{searchQuery}」の作品 {worksCountText}件"
@@ -49030,8 +49075,8 @@ msgid "登録したモデルは削除できません。公開をやめたいと�
 msgstr "登録したモデルは削除できません。公開をやめたいときは運営にご連絡ください"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
-msgstr "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
+#~ msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
+#~ msgstr "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で{stepsCoinCost40}コイン、50で{stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。"
@@ -52861,8 +52906,8 @@ msgid "次の画像（D / →）"
 msgstr "次の画像（D / →）"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "退会の代わりに、一時停止もできます"
-msgstr "退会の代わりに、一時停止もできます"
+#~ msgid "退会の代わりに、一時停止もできます"
+#~ msgstr "退会の代わりに、一時停止もできます"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "PDF を作る"
@@ -53855,8 +53900,8 @@ msgid "サンプル画像"
 msgstr "サンプル画像"
 
 #: app/components/leave-survey-fields.tsx
-msgid "（任意）"
-msgstr "（任意）"
+#~ msgid "（任意）"
+#~ msgstr "（任意）"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイルは必須です。選ばなかった場合は Civitai の作例から自動で設定し、見つからないときは登録の前に選んでもらいます。 このモデルで生成した画像を載せると、使ってもらいやすくなります。★ を押した画像がサムネイルになります。"
@@ -54747,8 +54792,8 @@ msgid "画像のアップロードに失敗しました（{0}）"
 msgstr "画像のアップロードに失敗しました（{0}）"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "現在のサブスクを解約します。よろしいですか？"
-msgstr "現在のサブスクを解約します。よろしいですか？"
+#~ msgid "現在のサブスクを解約します。よろしいですか？"
+#~ msgstr "現在のサブスクを解約します。よろしいですか？"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "誤判定だと思う理由を入力してください"
@@ -55602,6 +55647,7 @@ msgstr "コインが足りないため、絵の作成を一時停止していま
 msgid "月で"
 msgstr "月で"
 
+#: app/utils/link-sns-account.ts
 #: app/utils/login-flow.ts
 msgid "ログイン用の画面がブロックされました。ブラウザでポップアップを許可してから、もう一度お試しください。"
 msgstr "ログイン用の画面がブロックされました。ブラウザでポップアップを許可してから、もう一度お試しください。"

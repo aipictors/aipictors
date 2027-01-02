@@ -45,7 +45,6 @@ import { TrialStatusBanner } from "~/routes/($lang)._main.plus._index/components
 import type { SubscriptionPause } from "~/routes/api.stripe.subscription-pause/route"
 import {
   emptyLeaveSurveyAnswer,
-  isLeaveSurveyComplete,
   type LeaveSurveyAnswer,
   toLeaveSurveyDetails,
 } from "~/utils/leave-survey"
@@ -131,10 +130,6 @@ export function PlusForm() {
     emptyLeaveSurveyAnswer,
   )
   const cancelReason = cancelAnswer.reason as CancelReason | null
-  const isCancelAnswerComplete = isLeaveSurveyComplete(
-    "subscription",
-    cancelAnswer,
-  )
   // 1 か月休止の予約・休止中（解約の代わり）
   const [pause, setPause] = useState<SubscriptionPause>(null)
   // 未払い・休止がないと確かめられたか（ログイン前に選んだプランの決済を自動で続けてよいかの判定に使う）
@@ -249,17 +244,9 @@ export function PlusForm() {
     setIsSubmitting(false)
   }
 
-  const onCancelCurrentSubscription = async (reason?: CancelReason) => {
+  const onCancelCurrentSubscription = async (reason: CancelReason | null) => {
     if (isCancelScheduled) {
       toast(tl`すでに解約手続き済みです。次回更新日までは利用できます。`)
-      return
-    }
-
-    // 理由を選んだ画面から来たときは、その画面を確認とする
-    if (
-      !reason &&
-      !window.confirm(tl`現在のサブスクを解約します。よろしいですか？`)
-    ) {
       return
     }
 
@@ -270,7 +257,7 @@ export function PlusForm() {
         method: "POST",
         headers,
         body: JSON.stringify({
-          reason: reason ?? null,
+          reason,
           reasonNote:
             reason === "other" ? cancelAnswer.text.trim().slice(0, 500) : null,
           reasonDetails: reason
@@ -378,9 +365,7 @@ export function PlusForm() {
         tl`${pausedFrom} から1か月休止します。${resumesAt} に自動で再開します。`,
       )
     } catch (error) {
-      toast(
-        toDisplayErrorMessage(error, tl`休止の手続きに失敗しました。`),
-      )
+      toast(toDisplayErrorMessage(error, tl`休止の手続きに失敗しました。`))
     } finally {
       setIsSubmitting(false)
     }
@@ -408,9 +393,7 @@ export function PlusForm() {
       setPause(null)
       toast(tl`休止を取り消しました。これまでどおり続きます。`)
     } catch (error) {
-      toast(
-        toDisplayErrorMessage(error, tl`休止の取り消しに失敗しました。`),
-      )
+      toast(toDisplayErrorMessage(error, tl`休止の取り消しに失敗しました。`))
     } finally {
       setIsSubmitting(false)
     }
@@ -863,13 +846,14 @@ export function PlusForm() {
       <AlertDialog open={isRetentionOpen} onOpenChange={setIsRetentionOpen}>
         <AlertDialogContent className="max-h-[90dvh] overflow-y-auto">
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              {tl`解約する前に、理由を教えてください`}
-            </AlertDialogTitle>
+            <AlertDialogTitle>{tl`プランを解約しますか？`}</AlertDialogTitle>
             <AlertDialogDescription>
-              {tl`これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。`}
+              {tl`解約しても、今の期間の終わりまではそのまま使えます。`}
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <p className="font-medium text-sm">
+            {tl`よければ理由を教えてください（任意）`}
+          </p>
           <LeaveSurveyFields
             kind="subscription"
             value={cancelAnswer}
@@ -910,20 +894,18 @@ export function PlusForm() {
               }}
             />
           )}
-          <AlertDialogFooter>
+          {/* 理由を選んで長くなっても、解約のボタンはいつも見えるようにする */}
+          <AlertDialogFooter className="-mx-6 -mb-6 sticky bottom-[-1.5rem] gap-2 border-t bg-background px-6 py-4">
             <AlertDialogAction
               onClick={() => {
                 trackGrowthEvent("retention_keep", currentPass?.type ?? "")
               }}
             >
-              {tl`続ける`}
+              {tl`解約しない`}
             </AlertDialogAction>
             <AlertDialogCancel
-              disabled={
-                cancelReason === null || !isCancelAnswerComplete || isSubmitting
-              }
+              disabled={isSubmitting}
               onClick={() => {
-                if (!cancelReason || !isCancelAnswerComplete) return
                 trackGrowthEvent("retention_cancel", currentPass?.type ?? "")
                 onCancelCurrentSubscription(cancelReason)
               }}

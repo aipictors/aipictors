@@ -1,5 +1,6 @@
 /**
- * 解約・退会の理由のアンケート（主な理由 + 理由ごとの追加質問 + 詳しい説明。追加質問と詳しい説明はどの理由でも必須）
+ * 解約・退会の理由のアンケート（主な理由 + 理由ごとの追加質問 + 詳しい説明。すべて任意）
+ * - 答えなくても解約・退会できるようにする。必須にしない（手続きが長いという声があり、必須の欄も意味のない文字で埋められていた）
  * - 保存は aipictors-api（解約: subscription_cancel_reasons.details、退会: account_leave_reasons）。形は lib/leave-survey.ts の sanitizeLeaveDetails
  * - アプリ（aipictors/app の lib/v2/settings/leave_survey.dart）も同じ値を使う。値（value）は集計に使うので変えない。文言は変えてよい
  * - 理由を分けるときは新しい値を作り、古い値は LEGACY_QUALITY_REASON のように集計の表示用に残す（品質と不具合は 11/27 に quality → image_quality / bugs に分けた）
@@ -24,8 +25,8 @@ export type LeaveSurveyReason = {
   value: string
   label: Text
   groups: LeaveSurveyGroup[]
-  /** 理由の詳しい説明の欄（required なら minLength 文字以上で送れる） */
-  text?: { label: Text; placeholder: Text; required?: boolean }
+  /** 理由の詳しい説明の欄（任意） */
+  text?: { label: Text; placeholder: Text }
   /** やめなくても解決できる方法の案内（showIf があればその選択肢を選んだときだけ） */
   hints?: LeaveSurveyHint[]
 }
@@ -44,9 +45,6 @@ export type LeaveSurveyAnswer = {
   text: string
   improvement: string
 }
-
-/** 理由の詳しい説明（必須）の最低文字数 */
-export const LEAVE_SURVEY_MIN_TEXT = 10
 
 export const emptyLeaveSurveyAnswer = (): LeaveSurveyAnswer => ({
   reason: null,
@@ -231,7 +229,6 @@ const IMAGE_QUALITY_REASON: LeaveSurveyReason = {
   text: {
     label: msg`作りたかった絵と、実際の仕上がりの違いを教えてください`,
     placeholder: msg`例: アニメ調の全身絵で、指が6本になることが多い`,
-    required: true,
   },
 }
 
@@ -242,7 +239,6 @@ const BUG_REASON: LeaveSurveyReason = {
   text: {
     label: msg`どの画面で何をしたら、どうなりましたか（エラーの文があれば）`,
     placeholder: msg`例: スマホで高画質化を押すと「生成に失敗しました」と出て、コインだけ減った`,
-    required: true,
   },
 }
 
@@ -335,14 +331,13 @@ const SERVICE_GROUPS: LeaveSurveyGroup[] = [
 const SERVICE_TEXT: LeaveSurveyReason["text"] = {
   label: msg`移る先のサービス名と、そちらを選んだ理由を教えてください`,
   placeholder: msg`例: ○○。同じ値段で新しいモデルが使える`,
-  required: true,
 }
 
-/** 理由の詳しい説明（すべての理由で必須） */
+/** 理由の詳しい説明の欄 */
 const detailText = (
   label: Text,
   placeholder: Text,
-): LeaveSurveyReason["text"] => ({ label, placeholder, required: true })
+): LeaveSurveyReason["text"] => ({ label, placeholder })
 
 const PRICE_OK_GROUP: LeaveSurveyGroup = {
   id: "price_ok",
@@ -602,7 +597,6 @@ export const SUBSCRIPTION_LEAVE_REASONS: LeaveSurveyReason[] = [
     text: {
       label: msg`理由を教えてください`,
       placeholder: msg`例: しばらく忙しくなるため`,
-      required: true,
     },
   },
 ]
@@ -840,7 +834,6 @@ export const ACCOUNT_LEAVE_REASONS: LeaveSurveyReason[] = [
     text: {
       label: msg`理由を教えてください`,
       placeholder: msg`例: しばらく創作から離れるため`,
-      required: true,
     },
   },
 ]
@@ -869,35 +862,6 @@ export const visibleLeaveSurveyGroups = (
       !group.showIf ||
       (choices[group.showIf.group] ?? []).includes(group.showIf.value),
   )
-
-/** まだ答えていないもの（追加質問はどれも 1 つ以上、詳しい説明は LEAVE_SURVEY_MIN_TEXT 文字以上が必須） */
-export const leaveSurveyMissing = (
-  kind: LeaveSurveyKind,
-  answer: LeaveSurveyAnswer,
-) => {
-  const reason = leaveSurveyReasons(kind).find(
-    (item) => item.value === answer.reason,
-  )
-  if (!reason) return { reason: true, groups: [] as string[], text: false }
-  return {
-    reason: false,
-    groups: visibleLeaveSurveyGroups(reason, answer.choices)
-      .filter((group) => (answer.choices[group.id] ?? []).length === 0)
-      .map((group) => group.id),
-    text:
-      reason.text?.required === true &&
-      answer.text.trim().length < LEAVE_SURVEY_MIN_TEXT,
-  }
-}
-
-/** 送れる状態か（理由を選び、追加質問にすべて答え、詳しい説明を書いた） */
-export const isLeaveSurveyComplete = (
-  kind: LeaveSurveyKind,
-  answer: LeaveSurveyAnswer,
-) => {
-  const missing = leaveSurveyMissing(kind, answer)
-  return !missing.reason && missing.groups.length === 0 && !missing.text
-}
 
 /** aipictors-api に送る details（見えていない質問の答えは送らない） */
 export const toLeaveSurveyDetails = (

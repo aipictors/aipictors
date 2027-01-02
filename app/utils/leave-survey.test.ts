@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import {
+  emptyLeaveSurveyAnswer,
   leaveSurveyReasons,
+  toLeaveSurveyDetails,
   visibleLeaveSurveyHints,
 } from "~/utils/leave-survey"
 
@@ -47,5 +49,18 @@ describe("visibleLeaveSurveyHints", () => {
   test("案内のない理由では何も出さない", () => {
     expect(hintLinks("account", "harassment")).toEqual([])
     expect(visibleLeaveSurveyHints(undefined, {})).toEqual([])
+  })
+})
+
+describe("toLeaveSurveyDetails", () => {
+  test("理由だけ選んで、ほかに何も答えなくても送れる", () => {
+    for (const kind of ["account", "subscription"] as const) {
+      expect(
+        toLeaveSurveyDetails(kind, {
+          ...emptyLeaveSurveyAnswer(),
+          reason: "other",
+        }),
+      ).toEqual({ choices: {}, text: "", improvement: "", source: "web" })
+    }
   })
 })

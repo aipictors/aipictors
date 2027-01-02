@@ -3,13 +3,7 @@ import { useLingui } from "@lingui/react/macro"
 import { gql, useMutation, useSuspenseQuery } from "@apollo/client/index"
 import { isApolloError } from "@apollo/client/errors"
 import { graphql } from "gql.tada"
-import {
-  browserPopupRedirectResolver,
-  GoogleAuthProvider,
-  TwitterAuthProvider,
-  getAuth,
-  signInWithPopup,
-} from "firebase/auth"
+import { GoogleAuthProvider, TwitterAuthProvider } from "firebase/auth"
 import { RiGoogleFill, RiTwitterXFill } from "@remixicon/react"
 import { useEffect, useState } from "react"
 import { toast } from "sonner"
@@ -17,6 +11,11 @@ import { Button } from "~/components/ui/button"
 import { Input } from "~/components/ui/input"
 import { Separator } from "~/components/ui/separator"
 import { Link } from "~/lib/app/locale-router"
+import {
+  linkSnsAccount,
+  toLinkSnsErrorMessage,
+  unlinkSnsAccount,
+} from "~/utils/link-sns-account"
 
 const viewerUserProvidersQuery = graphql(`
   query ViewerUserProviders {
@@ -58,8 +57,8 @@ interface ProviderConfig {
 }
 
 export function SNSConnectSection() {
-  const { t } = useLingui()
-  const { data } = useSuspenseQuery(viewerUserProvidersQuery)
+  const { t, i18n } = useLingui()
+  const { data, refetch } = useSuspenseQuery(viewerUserProvidersQuery)
   const [linkMutation, { loading: linkLoading }] = useMutation(
     linkUserProviderMutation,
   )
@@ -104,37 +103,37 @@ export function SNSConnectSection() {
   const handleLinkProvider = async (providerConfig: ProviderConfig) => {
     try {
       setIsLinking(true)
-      const auth = getAuth()
-      const result = await signInWithPopup(
-        auth,
-        providerConfig.provider,
-        browserPopupRedirectResolver,
-      )
-
-      if (result.user.uid) {
-        await linkMutation({
-          variables: {
-            input: {
-              providerId: providerConfig.id,
-              providerUserUid: result.user.uid,
-            },
-          },
-        })
-        toast.success(t`${providerConfig.name}アカウントを紐付けました`)
-      }
+      const providerUserUid = await linkSnsAccount(providerConfig.provider)
+      await linkMutation({
+        variables: {
+          input: { providerId: providerConfig.id, providerUserUid },
+        },
+      })
+      await refetch()
+      toast.success(t`${providerConfig.name}アカウントを紐付けました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
         toast.error(toDisplayErrorMessage(error, t`紐付けに失敗しました`))
-      } else if (error instanceof Error) {
-        toast.error(toDisplayErrorMessage(error))
+        return
       }
+      const message = toLinkSnsErrorMessage(error, providerConfig.name, i18n)
+      if (message !== null) toast.error(message)
     } finally {
       setIsLinking(false)
     }
   }
 
   const handleUnlinkProvider = async (providerId: string) => {
+    // ログイン方法が 1 つもなくなると、自分のアカウントに入れなくなる
+    if (userProviders.length <= 1) {
+      toast.error(
+        t`ログイン方法がなくなるため、解除できません。先に別の方法（メールなど）を登録してください。`,
+      )
+      return
+    }
     try {
+      setIsLinking(true)
+      await unlinkSnsAccount(providerId)
       await unlinkMutation({
         variables: {
           input: {
@@ -142,12 +141,17 @@ export function SNSConnectSection() {
           },
         },
       })
+      await refetch()
       const provider = providers.find((p) => p.id === providerId)
       toast.success(t`${provider?.name}アカウントの紐付けを解除しました`)
     } catch (error) {
       if (error instanceof Error && isApolloError(error)) {
         toast.error(toDisplayErrorMessage(error, t`紐付け解除に失敗しました`))
+      } else {
+        toast.error(t`紐付け解除に失敗しました`)
       }
+    } finally {
+      setIsLinking(false)
     }
   }
 
@@ -185,7 +189,7 @@ export function SNSConnectSection() {
       <div>
         <h2 className="text-lg font-semibold">{t`SNSアカウント紐付け`}</h2>
         <p className="text-sm text-gray-600 mt-1">
-          {t`SNSアカウントを紐付けけると、そのアカウントでログインできるようになります`}
+          {t`SNSアカウントを紐付けると、そのアカウントでログインできるようになります`}
         </p>
       </div>
 

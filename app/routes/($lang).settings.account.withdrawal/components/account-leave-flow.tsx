@@ -2,10 +2,9 @@ import { toDisplayErrorMessage } from "~/utils/localized-error-message"
 import { useLingui } from "@lingui/react/macro"
 import { useMutation, useQuery } from "@apollo/client/index"
 import { graphql } from "gql.tada"
-import { AlertTriangle, PauseCircle, Trash2 } from "lucide-react"
+import { AlertTriangle, PauseCircle } from "lucide-react"
 import { useId, useState } from "react"
 import { toast } from "sonner"
-import { LeaveSurveyFields } from "~/components/leave-survey-fields"
 import { Alert, AlertDescription, AlertTitle } from "~/components/ui/alert"
 import {
   AlertDialog,
@@ -18,28 +17,26 @@ import {
 } from "~/components/ui/alert-dialog"
 import { Button } from "~/components/ui/button"
 import { Checkbox } from "~/components/ui/checkbox"
-import { Link } from "~/lib/app/locale-router"
-import { cn } from "~/lib/utils"
 import { WithdrawAccountForm } from "~/routes/($lang).settings.account.withdrawal/components/withdraw-account-form"
 import { logoutFirebase } from "~/utils/auth-session-backup"
 import {
   emptyLeaveSurveyAnswer,
-  isLeaveSurveyComplete,
   type LeaveSurveyAnswer,
   toLeaveSurveyDetails,
 } from "~/utils/leave-survey"
 import { resetCookieLoginToken } from "~/utils/reset-cookie-login-token"
 
-type Step = "survey" | "choose" | "withdraw" | "paused"
+type Step = "withdraw" | "pause" | "paused"
 
 /**
- * 退会の流れ: 理由のアンケート → 一時停止か退会かを選ぶ → （一時停止）課金の確認と停止 / （退会）今までの確認
+ * 退会の流れ: 最初から退会の画面を出す（ID の入力と最後の確認だけ。理由のアンケートは任意）。
+ * 一時停止は、画面の下の案内から選んだ人だけに出す。退会の前に一時停止を勧める画面をはさまない
  * 一時停止は system の pauseAccount（lib/account-pause.ts）。データは消さず、再びログインして再開できる
  */
 export function AccountLeaveFlow(props: { initialStep?: Step }) {
   const { t } = useLingui()
   const cancelSubscriptionId = useId()
-  const [step, setStep] = useState<Step>(props.initialStep ?? "survey")
+  const [step, setStep] = useState<Step>(props.initialStep ?? "withdraw")
   const [answer, setAnswer] = useState<LeaveSurveyAnswer>(
     emptyLeaveSurveyAnswer,
   )
@@ -55,7 +52,6 @@ export function AccountLeaveFlow(props: { initialStep?: Step }) {
   const storeProvider = data?.viewer?.currentPass?.paymentProvider
   const needsCancel = subscriptionState === "STRIPE_ACTIVE"
   const canPause = !needsCancel || agreeCancelSubscription
-  const isComplete = isLeaveSurveyComplete("account", answer)
 
   const sendSurvey = async (outcome: "pause" | "withdraw") => {
     if (!answer.reason) return
@@ -65,7 +61,9 @@ export function AccountLeaveFlow(props: { initialStep?: Step }) {
           reason: answer.reason,
           outcome,
           note:
-            answer.reason === "other" ? answer.text.trim().slice(0, 500) : null,
+            answer.reason === "other"
+              ? answer.text.trim().slice(0, 500) || null
+              : null,
           details: JSON.stringify(toLeaveSurveyDetails("account", answer)),
         },
       },
@@ -117,55 +115,45 @@ export function AccountLeaveFlow(props: { initialStep?: Step }) {
     )
   }
 
-  if (step === "survey") {
-    return (
-      <div className="space-y-4">
-        <div className="space-y-1">
-          <p className="font-semibold">
-            {t`退会する前に、理由を教えてください`}
-          </p>
-          <p className="text-muted-foreground text-sm">
-            {t`これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。`}
-          </p>
-        </div>
-        <LeaveSurveyFields kind="account" value={answer} onChange={setAnswer} />
-        <Button
-          className="w-full"
-          disabled={!isComplete}
-          onClick={() => {
-            setStep("choose")
-            window.scrollTo({ top: 0 })
-          }}
-        >
-          {t`次へ`}
-        </Button>
-      </div>
-    )
-  }
-
   if (step === "withdraw") {
     return (
-      <div className="space-y-4">
-        <button
-          type="button"
-          className="text-muted-foreground text-sm underline"
-          onClick={() => setStep("choose")}
-        >
-          {t`← 一時停止にする`}
-        </button>
-        <WithdrawAccountForm beforeWithdraw={() => sendSurvey("withdraw")} />
+      <div className="space-y-6">
+        <WithdrawAccountForm
+          answer={answer}
+          onAnswerChange={setAnswer}
+          beforeWithdraw={() => sendSurvey("withdraw")}
+        />
+        <div className="space-y-1 border-t pt-4 text-muted-foreground text-sm">
+          <p>{t`データを残したまま、しばらく非公開にすることもできます。`}</p>
+          <button
+            type="button"
+            className="underline"
+            onClick={() => {
+              setStep("pause")
+              window.scrollTo({ top: 0 })
+            }}
+          >
+            {t`アカウントの一時停止について`}
+          </button>
+        </div>
       </div>
     )
   }
 
   return (
     <div className="space-y-4">
-      <p className="font-semibold">{t`退会の代わりに、一時停止もできます`}</p>
+      <button
+        type="button"
+        className="text-muted-foreground text-sm underline"
+        onClick={() => setStep("withdraw")}
+      >
+        {t`← 退会に戻る`}
+      </button>
 
-      <div className="space-y-3 rounded-lg border border-sky-500/50 bg-sky-500/5 p-4 text-sm">
+      <div className="space-y-3 rounded-lg border p-4 text-sm">
         <p className="flex items-center gap-2 font-semibold">
           <PauseCircle className="size-4 text-sky-500" />
-          {t`一時停止する（おすすめ）`}
+          {t({ message: `一時停止する`, context: "Pause my account" })}
         </p>
         <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
           <li>
@@ -229,33 +217,6 @@ export function AccountLeaveFlow(props: { initialStep?: Step }) {
           {t({ message: `一時停止する`, context: "Pause my account" })}
         </Button>
       </div>
-
-      <div className={cn("space-y-2 rounded-lg border p-4 text-sm")}>
-        <p className="flex items-center gap-2 font-semibold">
-          <Trash2 className="size-4 text-destructive" />
-          {t({ message: `退会する`, context: "Delete my account" })}
-        </p>
-        <p className="text-muted-foreground">
-          {t`アカウント情報を削除し、作品は非公開になります。元には戻せません。`}
-        </p>
-        <Button
-          variant="outline"
-          className="w-full border-destructive/50 text-destructive"
-          onClick={() => {
-            setStep("withdraw")
-            window.scrollTo({ top: 0 })
-          }}
-        >
-          {t`退会の手続きに進む`}
-        </Button>
-      </div>
-
-      <p className="text-center text-muted-foreground text-xs">
-        {t`やめる場合は`}{" "}
-        <Link to="/" className="underline">
-          {t`トップに戻る`}
-        </Link>
-      </p>
 
       <AlertDialog
         open={isPauseConfirmOpen}

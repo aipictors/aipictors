@@ -543,8 +543,8 @@ msgid "ファイルをダウンロードしなくても、モデルページの 
 msgstr "Không cần tải tệp xuống, bạn có thể nhập mô hình chỉ bằng cách dán URL của trang mô hình. Quá trình nhập vẫn tiếp tục ngay cả khi bạn đóng trang."
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "退会後はログインが解除され、同じSNS連携で再登録しても新しいアカウントになることを理解しました。"
-msgstr "Tôi hiểu rằng sau khi hủy tài khoản, tôi sẽ bị đăng xuất và nếu đăng ký lại bằng cùng một liên kết MXH thì đó sẽ là một tài khoản mới."
+#~ msgid "退会後はログインが解除され、同じSNS連携で再登録しても新しいアカウントになることを理解しました。"
+#~ msgstr "Tôi hiểu rằng sau khi hủy tài khoản, tôi sẽ bị đăng xuất và nếu đăng ký lại bằng cùng một liên kết MXH thì đó sẽ là một tài khoản mới."
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-article.tsx
 msgid "参加お題"
@@ -2892,8 +2892,8 @@ msgid "いいねに失敗しました。"
 msgstr "Thích thất bại."
 
 #: app/components/leave-survey-fields.tsx
-msgid "詳しい内容を書いてください"
-msgstr "Vui lòng viết thêm chi tiết"
+#~ msgid "詳しい内容を書いてください"
+#~ msgstr "Vui lòng viết thêm chi tiết"
 
 #: app/routes/($lang)._main.generation.nsfw/components/nsfw-generation-page.tsx
 msgid "R-18・R-18G の利用規約"
@@ -4341,8 +4341,8 @@ msgid "通報により非表示"
 msgstr "Đã ẩn do bị báo cáo"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "やめる場合は"
-msgstr "Nếu bạn muốn hủy"
+#~ msgid "やめる場合は"
+#~ msgstr "Nếu bạn muốn hủy"
 
 #. placeholder {0}: ratingLabel(autoModeration.previousRating, i18n)
 #. placeholder {1}: ratingLabel(autoModeration.appliedRating, i18n)
@@ -4745,6 +4745,10 @@ msgstr "Có miễn phí không?"
 #: app/routes/($lang).generation._index/components/config-view/generation-lora-section.tsx
 msgid "画風やキャラクターを足せます（今のモデルには {0} 用の LoRA が効きます）"
 msgstr "Bạn có thể thêm phong cách hoặc nhân vật (mô hình hiện tại hỗ trợ LoRA dùng cho {0})"
+
+#: app/utils/link-sns-account.ts
+msgid "安全のため、一度ログアウトしてログインし直してから、もう一度お試しください。"
+msgstr "Để bảo mật, vui lòng đăng xuất, đăng nhập lại rồi thử lại."
 
 #: app/routes/($lang).my._index/components/my-home-contents.tsx
 msgid "円"
@@ -6289,6 +6293,10 @@ msgstr "Đã bảo vệ {succeeded} ảnh. {1} ảnh không được bảo vệ 
 #: app/routes/($lang)._main.plus._index/components/plus-faq.tsx
 msgid "自動更新なしの1か月・1年のパスとプレミアムコインは、PayPayで購入できるようにしています（現在、決済会社の審査中で、審査が終わりしだい決済画面にPayPayが出ます）。自動更新の月払い・年払いはクレジットカードのみです。パスは期限が来ると自動で終わり、期限の前にもう一度買うと期限が延びます。"
 msgstr "Các vé 1 tháng/1 năm không tự động gia hạn và xu premium có thể được thanh toán bằng PayPay (hiện đang trong quá trình xét duyệt của công ty thanh toán, khi xét duyệt xong PayPay sẽ xuất hiện trên màn hình thanh toán). Gói thanh toán theo tháng/năm tự động gia hạn chỉ chấp nhận thẻ tín dụng. Vé sẽ tự động kết thúc khi hết hạn, nếu bạn mua lại trước khi hết hạn, thời hạn sẽ được kéo dài."
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "プランを解約しますか？"
+msgstr "Hủy gói của bạn?"
 
 #. placeholder {0}: formatDate(e.availableAt, locale)
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
@@ -8188,6 +8196,10 @@ msgstr "Tiếp tục với Lite chỉ hôm nay (miễn phí)"
 msgid "クリップボードへのコピーに失敗しました:"
 msgstr "Sao chép vào khay nhớ tạm thất bại:"
 
+#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
+msgid "データを残したまま、しばらく非公開にすることもできます。"
+msgstr "Bạn cũng có thể tạm ẩn tài khoản mà vẫn giữ dữ liệu."
+
 #: app/utils/leave-survey.ts
 msgid "いつ・どのモデルで・どれくらい待ちましたか"
 msgstr "Khi nào, với mô hình nào và bạn đã chờ bao lâu?"
@@ -9031,6 +9043,10 @@ msgstr "Đánh dấu vào “Đặt làm tác phẩm quảng bá” trong phần
 msgid "おそろいコーデ"
 msgstr "Trang phục đôi"
 
+#: app/routes/($lang)._main.help.withdrawal/route.tsx
+msgid "アカウントIDの先頭6文字を入力して「退会する」を押し、確認の画面でもう一度「退会する」を押します。"
+msgstr "Nhập 6 ký tự đầu của ID tài khoản và nhấn \"Xóa tài khoản\", sau đó nhấn \"Xóa tài khoản\" một lần nữa ở màn hình xác nhận."
+
 #. placeholder {0}: time.toFixed(4)
 #: app/routes/($lang).generation.realtime/components/realtime-canvas.tsx
 msgid "生成中...({0}秒)"
@@ -9375,6 +9391,7 @@ msgid "報酬に使えるプレミアムコイン"
 msgstr "Xu premium có thể dùng làm phần thưởng"
 
 #: app/lib/server-error-messages.ts
+#: app/utils/link-sns-account.ts
 #: app/utils/login-flow.ts
 msgid "通信に失敗しました。接続を確認して、もう一度お試しください。"
 msgstr "Lỗi kết nối. Vui lòng kiểm tra mạng và thử lại."
@@ -10060,8 +10077,8 @@ msgid "PC はスペースキーかクリック、スマホは画面をタップ�
 msgstr "Nhấn phím Space hoặc click chuột trên PC, hoặc chạm vào màn hình điện thoại để nhảy. Nhấn thêm lần nữa trên không để nhảy kép. Bạn có 3 trái tim, trò chơi kết thúc nếu va vào chướng ngại vật 3 lần."
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "上記を確認し、本当に退会することに同意します。"
-msgstr "Tôi đã xem xét các thông tin trên và đồng ý xóa tài khoản."
+#~ msgid "上記を確認し、本当に退会することに同意します。"
+#~ msgstr "Tôi đã xem xét các thông tin trên và đồng ý xóa tài khoản."
 
 #: app/routes/($lang)._main.plus._index/components/plus-loyalty-perks.tsx
 #~ msgid "継続者だけのヘッダー枠「継続の月桂樹」・毎日のコイン +5%"
@@ -10712,8 +10729,8 @@ msgid "手持ち: フリー {freeBalance}・プレミアム {premiumBalance}"
 msgstr "Hiện có: miễn phí {freeBalance} · premium {premiumBalance}"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "退会する前に、理由を教えてください"
-msgstr "Trước khi rời đi, bạn có thể cho chúng tôi biết lý do không?"
+#~ msgid "退会する前に、理由を教えてください"
+#~ msgstr "Trước khi rời đi, bạn có thể cho chúng tôi biết lý do không?"
 
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 msgid "この画面は、新しいアカウントができたときに出ます。前と違う方法（Google・X・LINE・メール）でログインすると、作品のない別のアカウントになります。前のアカウントがある方は、元のアカウントに戻ってください。"
@@ -10803,8 +10820,8 @@ msgid "前回はお支払いの途中で終わっていました。選んでい�
 msgstr "Lần thanh toán trước chưa hoàn tất. Bạn có thể tiếp tục với lựa chọn cũ."
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
-msgstr "Câu trả lời của bạn sẽ giúp chúng tôi cải thiện hệ thống. Thay vì xóa tài khoản, bạn cũng có thể chọn “Tạm dừng” để giữ lại dữ liệu của mình."
+#~ msgid "これからの改善に使わせていただきます。退会の代わりに、データを残したまま「一時停止」することもできます。"
+#~ msgstr "Câu trả lời của bạn sẽ giúp chúng tôi cải thiện hệ thống. Thay vì xóa tài khoản, bạn cũng có thể chọn “Tạm dừng” để giữ lại dữ liệu của mình."
 
 #: app/components/market/market-home-page.tsx
 msgid "コインで買って、すぐ保存"
@@ -13001,6 +13018,10 @@ msgstr "{0} xu miễn phí"
 msgid "無料で使えますか？"
 msgstr "Có thể sử dụng miễn phí không?"
 
+#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
+msgid "アカウントの一時停止について"
+msgstr "Về việc tạm dừng tài khoản"
+
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
 msgid "モデルを検索"
@@ -13958,8 +13979,8 @@ msgid "連携を始めたときと別の Aipictors アカウントでログイ�
 msgstr "Bạn đang đăng nhập bằng một tài khoản Aipictors khác với tài khoản lúc bắt đầu liên kết. Vui lòng thực hiện lại với cùng một tài khoản"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
-msgstr "Chúng tôi sẽ dùng để cải thiện dịch vụ. Dù hủy, bạn vẫn có thể sử dụng gói đến hết kỳ hạn hiện tại."
+#~ msgid "これからの改善に使わせていただきます。解約しても、今の期間の終わりまではそのまま使えます。"
+#~ msgstr "Chúng tôi sẽ dùng để cải thiện dịch vụ. Dù hủy, bạn vẫn có thể sử dụng gói đến hết kỳ hạn hiện tại."
 
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
@@ -14213,8 +14234,8 @@ msgid "二次創作と収益化についての運営の考え方"
 msgstr "Quan điểm của ban quản trị về tác phẩm phái sinh và kiếm tiền"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "最終確認にチェックを入れてください"
-msgstr "Vui lòng đánh dấu vào phần xác nhận cuối cùng"
+#~ msgid "最終確認にチェックを入れてください"
+#~ msgstr "Vui lòng đánh dấu vào phần xác nhận cuối cùng"
 
 #: app/routes/($lang)._main.search/components/search-sidebar.tsx
 msgid "人気ランキング"
@@ -14322,8 +14343,8 @@ msgid "運営が確認中です（このチャットでお返事します）"
 msgstr "Ban quản trị đang kiểm tra (chúng tôi sẽ trả lời trong chat này)"
 
 #: app/routes/($lang)._main.help.withdrawal/route.tsx
-msgid "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
-msgstr "Nhập 6 ký tự đầu của ID tài khoản, đánh dấu vào các mục xác nhận và xóa tài khoản."
+#~ msgid "アカウントIDの先頭6文字を入力し、確認項目にチェックを入れて退会します。"
+#~ msgstr "Nhập 6 ký tự đầu của ID tài khoản, đánh dấu vào các mục xác nhận và xóa tài khoản."
 
 #: app/routes/($lang)._main.review-2026.$user/components/review-page.tsx
 msgid "2026年の振り返りカード"
@@ -14904,6 +14925,10 @@ msgstr "Ruby"
 #: app/components/genre-works/genre-works-config.ts
 msgid "このページの2Dは、投稿するときにテイスト「イラスト」が選ばれた作品です。線と塗りで描かれたアニメ調・イラスト調の画像が中心で、キャラクターから背景まで幅広く投稿されています。"
 msgstr "\"2D\" trên trang này là những tác phẩm được chọn phong cách \"Minh họa\" khi đăng. Chủ yếu là các hình ảnh theo phong cách anime, minh họa được vẽ bằng đường nét và tô màu, với nội dung đa dạng từ nhân vật đến bối cảnh."
+
+#: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+msgid "ログイン方法がなくなるため、解除できません。先に別の方法（メールなど）を登録してください。"
+msgstr "Không thể hủy liên kết vì bạn sẽ không còn cách nào để đăng nhập. Hãy thêm phương thức khác (như email) trước."
 
 #: app/lib/generation-sampler.ts
 msgid "Normal"
@@ -16561,6 +16586,10 @@ msgstr "AI sẽ trả lời sau khi kiểm tra gói, xu, lịch sử tạo gần
 msgid "購入済みです"
 msgstr "Đã mua"
 
+#: app/utils/link-sns-account.ts
+msgid "この{name}アカウントは、別のAipictorsアカウントで使われています。使っていないほうのアカウントを退会すると、ここに紐付けられます。"
+msgstr "Tài khoản {name} này đang được dùng cho một tài khoản Aipictors khác. Nếu xóa tài khoản bạn không dùng, bạn có thể liên kết tại đây."
+
 #: app/utils/request-notification-text.ts
 msgid "リクエスト{title}にメッセージが届きました"
 msgstr "Có tin nhắn mới cho đơn đặt hàng {title}"
@@ -17018,10 +17047,6 @@ msgctxt "meta"
 msgid "スペシャル枠ガチャ"
 msgstr "Gacha khung đặc biệt"
 
-#: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
-msgid "SNSアカウントを紐付けけると、そのアカウントでログインできるようになります"
-msgstr "Liên kết tài khoản SNS để có thể đăng nhập bằng tài khoản đó"
-
 #: app/routes/($lang).video-generation._index/components/studio/video-studio-panel.tsx
 msgid "ストーリーから長い動画を作る機能は準備中です"
 msgstr "Tính năng tạo video dài từ câu chuyện đang được chuẩn bị"
@@ -17413,8 +17438,8 @@ msgid "対象年齢: {ratingsText}"
 msgstr "Độ tuổi: {ratingsText}"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "確認項目とアカウントID先頭6文字を入力してください"
-msgstr "Hoàn tất xác nhận và nhập 6 ký tự đầu của ID tài khoản"
+#~ msgid "確認項目とアカウントID先頭6文字を入力してください"
+#~ msgstr "Hoàn tất xác nhận và nhập 6 ký tự đầu của ID tài khoản"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "宣伝枠はどこから使えますか？"
@@ -17807,8 +17832,8 @@ msgid "AIモデルをさがす"
 msgstr "Tìm mô hình AI"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "退会するとアカウント情報は元に戻せず、作品は非公開になることを理解しました。"
-msgstr "Tôi hiểu rằng khi xóa tài khoản sẽ không thể khôi phục, và các tác phẩm của tôi sẽ chuyển sang chế độ riêng tư."
+#~ msgid "退会するとアカウント情報は元に戻せず、作品は非公開になることを理解しました。"
+#~ msgstr "Tôi hiểu rằng khi xóa tài khoản sẽ không thể khôi phục, và các tác phẩm của tôi sẽ chuyển sang chế độ riêng tư."
 
 #: app/routes/($lang).generation._index/components/generation-seo-section.tsx
 msgctxt "About the generator"
@@ -18895,8 +18920,8 @@ msgid "日別"
 msgstr "Theo ngày"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "一時停止する（おすすめ）"
-msgstr "Tạm dừng tài khoản (khuyên dùng)"
+#~ msgid "一時停止する（おすすめ）"
+#~ msgstr "Tạm dừng tài khoản (khuyên dùng)"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "テイスト「セミリアル」で投稿する"
@@ -21080,7 +21105,6 @@ msgctxt "server-error"
 msgid "素材画像の取得に失敗しました。"
 msgstr "Lấy ảnh tư liệu thất bại."
 
-#: app/components/leave-survey-fields.tsx
 #: app/routes/($lang)._main.new.profile._index/components/new-profile-editor-form.tsx
 #: app/routes/($lang).events/components/user-event-editor-page.tsx
 #: app/routes/($lang).my._index/components/create-album-dialog.tsx
@@ -21940,8 +21964,8 @@ msgid "この募集は締め切られました"
 msgstr "Yêu cầu này đã đóng"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "← 一時停止にする"
-msgstr "← Tạm dừng"
+#~ msgid "← 一時停止にする"
+#~ msgstr "← Tạm dừng"
 
 #: app/routes/($lang)._main.collections.$collection/components/collection-header.tsx
 msgid "コレクションを共有する"
@@ -24513,8 +24537,8 @@ msgid "ユーザーエージェントをコピー"
 msgstr "Sao chép user agent"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "解約する前に、理由を教えてください"
-msgstr "Trước khi hủy, bạn có thể cho chúng tôi biết lý do không?"
+#~ msgid "解約する前に、理由を教えてください"
+#~ msgstr "Trước khi hủy, bạn có thể cho chúng tôi biết lý do không?"
 
 #: app/routes/($lang).generation_.studio/components/studio-asset-panel.tsx
 msgid "素材の一覧を読み込んでいます…"
@@ -24957,9 +24981,9 @@ msgid "運営が確認して区分を設定"
 msgstr "Phân loại được đặt bởi ban quản trị"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgctxt "Delete my account"
-msgid "退会する"
-msgstr "Xóa tài khoản của tôi"
+#~ msgctxt "Delete my account"
+#~ msgid "退会する"
+#~ msgstr "Xóa tài khoản của tôi"
 
 #: app/routes/($lang).settings/utils/support-receive-status.ts
 msgid "フリーコインでの推しだけ受け付け、コインは受け取りません（推しの pt だけ付きます）"
@@ -25017,6 +25041,10 @@ msgstr "Cô gái"
 #: app/routes/($lang)._main.themes._index/components/theme-list.tsx
 msgid "{0}年{1}月"
 msgstr "{1}/{0}"
+
+#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
+msgid "← 退会に戻る"
+msgstr "← Quay lại xóa tài khoản"
 
 #: app/components/genre-works/genre-works-config.ts
 msgid "画面右下の目のボタンで、作品の画像をまとめてぼかせます。設定はこの端末に記憶されます。"
@@ -26624,8 +26652,8 @@ msgid "領域（セグメント）"
 msgstr "Phân đoạn"
 
 #: app/components/leave-survey-fields.tsx
-msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
-msgstr "Vui lòng trả lời tất cả câu hỏi bắt buộc và viết nội dung chi tiết"
+#~ msgid "必須の質問にすべて答えて、詳しい内容を書いてください"
+#~ msgstr "Vui lòng trả lời tất cả câu hỏi bắt buộc và viết nội dung chi tiết"
 
 #: app/components/button/follow-button.tsx
 msgid "フォロー中（押すと解除）"
@@ -28292,8 +28320,8 @@ msgid "Push通知"
 msgstr "Thông báo Push"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
-msgstr "Thông tin tài khoản của bạn sẽ bị xóa và tác phẩm trở thành riêng tư. Không thể hoàn tác."
+#~ msgid "アカウント情報を削除し、作品は非公開になります。元には戻せません。"
+#~ msgstr "Thông tin tài khoản của bạn sẽ bị xóa và tác phẩm trở thành riêng tư. Không thể hoàn tác."
 
 #: app/components/trial-terms.tsx
 msgid "今日のお支払いは ¥0"
@@ -29234,6 +29262,10 @@ msgstr "Bạn sẽ không bị tính phí nếu hủy trong thời gian dùng th
 msgid "斜体"
 msgstr "In nghiêng"
 
+#: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+msgid "SNSアカウントを紐付けると、そのアカウントでログインできるようになります"
+msgstr "Liên kết tài khoản SNS để có thể đăng nhập bằng tài khoản đó"
+
 #: app/components/gacha/gacha-prize-messages.ts
 msgctxt "gacha-prize"
 msgid "氷晶の女王冠"
@@ -29459,7 +29491,6 @@ msgstr "Cơ chế tạo ảnh đã thay đổi"
 #: app/routes/($lang).events.user-events._index/route.tsx
 #: app/routes/($lang).generation_.studio/components/studio-onboarding.tsx
 #: app/routes/($lang).items/route.tsx
-#: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "次へ"
 msgstr "Tiếp theo"
 
@@ -31747,6 +31778,10 @@ msgstr "Không có hạng"
 msgid "男の子"
 msgstr "Bé trai"
 
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "解約しても、今の期間の終わりまではそのまま使えます。"
+msgstr "Sau khi hủy, bạn vẫn dùng được đến hết kỳ hiện tại."
+
 #: app/routes/($lang).generation_.studio/components/studio-scene-text.tsx
 msgid "補足情報"
 msgstr "Chi tiết bổ sung"
@@ -32837,6 +32872,11 @@ msgstr "Khi bật, quá trình tạo ảnh sẽ chỉ dùng xu miễn phí. Bạ
 #: app/routes/($lang).video-generation._index/components/video-settings.tsx
 msgid "セミリアル"
 msgstr "Bán thực tế"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+#: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
+msgid "よければ理由を教えてください（任意）"
+msgstr "Nếu được, hãy cho chúng tôi biết lý do (không bắt buộc)"
 
 #: app/components/omikuji/omikuji-result-card.tsx
 msgid "{drawNumber}日目のおみくじは「{name}」"
@@ -38228,8 +38268,8 @@ msgid "検索する言葉（すべて含む）"
 msgstr "Từ khóa tìm kiếm (bao gồm tất cả)"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
-msgstr "Xác nhận cuối cùng. Sau khi tiến hành xóa tài khoản, bạn không thể hoàn tác thao tác này."
+#~ msgid "最終確認です。退会を実行すると、この操作は取り消せません。"
+#~ msgstr "Xác nhận cuối cùng. Sau khi tiến hành xóa tài khoản, bạn không thể hoàn tác thao tác này."
 
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
@@ -38777,8 +38817,8 @@ msgid "一覧から消す"
 msgstr "Xóa khỏi danh sách"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "続ける"
-msgstr "Tiếp tục"
+#~ msgid "続ける"
+#~ msgstr "Tiếp tục"
 
 #: app/routes/($lang).generation._index/components/prompt-view/prompt-keyword-picker.tsx
 msgid "履歴を消す"
@@ -40078,8 +40118,8 @@ msgid "深度"
 msgstr "Chiều sâu"
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "誤操作防止のため複数の確認が必要です"
-msgstr "Cần xác nhận nhiều lần để tránh thao tác nhầm"
+#~ msgid "誤操作防止のため複数の確認が必要です"
+#~ msgstr "Cần xác nhận nhiều lần để tránh thao tác nhầm"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "異議申し立てを送信しました。確認までお待ちください。"
@@ -45202,6 +45242,7 @@ msgid "日曜日"
 msgstr "Chủ Nhật"
 
 #: app/routes/($lang).settings.account._index/components/sns-connect-section.tsx
+#: app/utils/link-sns-account.ts
 msgid "紐付けに失敗しました"
 msgstr "Liên kết thất bại"
 
@@ -45597,6 +45638,10 @@ msgstr "Kém hơn các dịch vụ khác"
 #: app/routes/($lang).products.$id/route.tsx
 msgid "コインを購入しました。続けて商品を購入できます"
 msgstr "Đã mua xu thành công. Bạn có thể tiếp tục mua sản phẩm"
+
+#: app/routes/($lang)._main.plus._index/components/plus-form.tsx
+msgid "解約しない"
+msgstr "Giữ gói"
 
 #: app/routes/($lang).events.aipictors-4th-anniversary/route.tsx
 msgid "{asOfText} 時点"
@@ -46455,8 +46500,8 @@ msgid "ノイズ除去強度"
 msgstr "Cường độ khử nhiễu"
 
 #: app/components/leave-survey-fields.tsx
-msgid "必須の質問それぞれで 1 つ以上選んでください"
-msgstr "Vui lòng chọn ít nhất một lựa chọn cho mỗi câu hỏi bắt buộc"
+#~ msgid "必須の質問それぞれで 1 つ以上選んでください"
+#~ msgstr "Vui lòng chọn ít nhất một lựa chọn cho mỗi câu hỏi bắt buộc"
 
 #: app/routes/($lang)._main.generation.about/components/generation-about-page.tsx
 msgid "高クオリティな画像を手軽に生成できる！"
@@ -46475,8 +46520,8 @@ msgid "大きく変更（崩れやすいので注意）"
 msgstr "Thay đổi nhiều (dễ bị vỡ hình, hãy lưu ý)"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "トップに戻る"
-msgstr "Trở về trang chủ"
+#~ msgid "トップに戻る"
+#~ msgstr "Trở về trang chủ"
 
 #: app/routes/($lang)._main.pictor-chan._index/components/pictor-chan-profile.tsx
 msgid "ぴくたーちゃんを使用した作品をAipictorsに投稿する際は、「pictor-chan」「ぴくたーちゃん」タグなどを付けることを推奨いたします"
@@ -47981,8 +48026,8 @@ msgid "線画（Canny）"
 msgstr "Nét vẽ (Canny)"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "退会の手続きに進む"
-msgstr "Tiếp tục xóa tài khoản"
+#~ msgid "退会の手続きに進む"
+#~ msgstr "Tiếp tục xóa tài khoản"
 
 #: app/routes/($lang).video-generation._index/components/studio/studio-scene-card.tsx
 msgid "持ち物"
@@ -48717,8 +48762,8 @@ msgstr "Bạn có thể hủy đăng ký, đổi gói hoặc thay đổi thẻ t
 
 #. placeholder {0}: LEAVE_SURVEY_MIN_TEXT - textLength
 #: app/components/leave-survey-fields.tsx
-msgid "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
-msgstr "Vui lòng nhập từ {LEAVE_SURVEY_MIN_TEXT} ký tự trở lên (còn thiếu {0} ký tự)"
+#~ msgid "{LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと{0}文字）"
+#~ msgstr "Vui lòng nhập từ {LEAVE_SURVEY_MIN_TEXT} ký tự trở lên (còn thiếu {0} ký tự)"
 
 #: app/routes/($lang)._main.search/components/search-page-header.tsx
 msgid "タグ「{searchQuery}」の作品 {worksCountText}件"
@@ -49031,8 +49076,8 @@ msgid "登録したモデルは削除できません。公開をやめたいと�
 msgstr "Mô hình đã đăng ký không thể xóa. Nếu bạn muốn hủy công khai, vui lòng liên hệ với ban quản trị."
 
 #: app/routes/($lang).settings.account.withdrawal/components/withdraw-account-form.tsx
-msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
-msgstr "Trước khi hủy tài khoản, bạn phải nhập 6 ký tự đầu của ID tài khoản và đồng ý với các bước xác nhận."
+#~ msgid "退会前に、アカウントIDの先頭6文字の入力と確認項目への同意が必要です。"
+#~ msgstr "Trước khi hủy tài khoản, bạn phải nhập 6 ký tự đầu của ID tài khoản và đồng ý với các bước xác nhận."
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-guide.tsx
 msgid "ステップ数（Steps）は50まで選べます。30まではこの表のとおりで、31以上は生成にかかる時間に合わせて1枚のコインが「ステップ数÷30」倍（切り上げ）になります（例：通常生成は40で{stepsCoinCost40}コイン、50で{stepsCoinCost50}コイン）。Z-Image Turbo など段数が決まっているモデルは変わりません。"
@@ -52862,8 +52907,8 @@ msgid "次の画像（D / →）"
 msgstr "Hình ảnh tiếp theo (D / →)"
 
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
-msgid "退会の代わりに、一時停止もできます"
-msgstr "Bạn cũng có thể tạm dừng thay vì xóa tài khoản"
+#~ msgid "退会の代わりに、一時停止もできます"
+#~ msgstr "Bạn cũng có thể tạm dừng thay vì xóa tài khoản"
 
 #: app/routes/($lang).my.calendar/components/calendar-maker.tsx
 msgid "PDF を作る"
@@ -53856,8 +53901,8 @@ msgid "サンプル画像"
 msgstr "Hình ảnh mẫu"
 
 #: app/components/leave-survey-fields.tsx
-msgid "（任意）"
-msgstr "(tuỳ chọn)"
+#~ msgid "（任意）"
+#~ msgstr "(tuỳ chọn)"
 
 #: app/components/user-models/user-model-metadata-fields.tsx
 msgid "サムネイルは必須です。選ばなかった場合は Civitai の作例から自動で設定し、見つからないときは登録の前に選んでもらいます。 このモデルで生成した画像を載せると、使ってもらいやすくなります。★ を押した画像がサムネイルになります。"
@@ -54748,8 +54793,8 @@ msgid "画像のアップロードに失敗しました（{0}）"
 msgstr "Tải hình ảnh lên thất bại ({0})"
 
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
-msgid "現在のサブスクを解約します。よろしいですか？"
-msgstr "Hủy gói đăng ký hiện tại của bạn. Bạn có chắc chắn không?"
+#~ msgid "現在のサブスクを解約します。よろしいですか？"
+#~ msgstr "Hủy gói đăng ký hiện tại của bạn. Bạn có chắc chắn không?"
 
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 msgid "誤判定だと思う理由を入力してください"
@@ -55603,6 +55648,7 @@ msgstr "Đã tạm dừng tạo ảnh vì không đủ xu"
 msgid "月で"
 msgstr "Theo tháng"
 
+#: app/utils/link-sns-account.ts
 #: app/utils/login-flow.ts
 msgid "ログイン用の画面がブロックされました。ブラウザでポップアップを許可してから、もう一度お試しください。"
 msgstr "Cửa sổ đăng nhập đã bị chặn. Vui lòng cho phép cửa sổ bật lên trong trình duyệt và thử lại."

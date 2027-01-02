@@ -3,17 +3,15 @@ import { LightbulbIcon } from "lucide-react"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
 import {
-  LEAVE_SURVEY_MIN_TEXT,
   type LeaveSurveyAnswer,
   type LeaveSurveyKind,
-  leaveSurveyMissing,
   leaveSurveyReasons,
   visibleLeaveSurveyGroups,
   visibleLeaveSurveyHints,
 } from "~/utils/leave-survey"
 
 /**
- * 解約・退会の理由のアンケート（主な理由 → 理由ごとの追加質問（複数選択・必須） → やめなくても解決できる案内 → 詳しい説明（必須） → 改善してほしいこと（任意））
+ * 解約・退会の理由のアンケート（主な理由 → 理由ごとの追加質問（複数選択） → やめなくても解決できる案内 → 詳しい説明 → 改善してほしいこと）。どれも任意
  * 質問の中身は app/utils/leave-survey.ts
  */
 export function LeaveSurveyFields(props: {
@@ -27,8 +25,6 @@ export function LeaveSurveyFields(props: {
   const reason = reasons.find((item) => item.value === props.value.reason)
   const groups = visibleLeaveSurveyGroups(reason, props.value.choices)
   const hints = visibleLeaveSurveyHints(reason, props.value.choices)
-  const textLength = props.value.text.trim().length
-  const missing = leaveSurveyMissing(props.kind, props.value)
 
   const toggle = (groupId: string, optionValue: string) => {
     const current = props.value.choices[groupId] ?? []
@@ -81,7 +77,6 @@ export function LeaveSurveyFields(props: {
             <div key={group.id} className="grid gap-1.5">
               <p className="font-medium text-sm">
                 {i18n._(group.question)}
-                <span className="ml-1 text-red-500 text-xs">{tl`必須`}</span>
                 <span className="ml-1 font-normal text-muted-foreground text-xs">
                   {tl`（いくつでも）`}
                 </span>
@@ -146,12 +141,7 @@ export function LeaveSurveyFields(props: {
           )}
           {reason.text && (
             <div className="grid gap-1.5">
-              <p className="font-medium text-sm">
-                {i18n._(reason.text.label)}
-                {reason.text.required && (
-                  <span className="ml-1 text-red-500 text-xs">{tl`必須`}</span>
-                )}
-              </p>
+              <p className="font-medium text-sm">{i18n._(reason.text.label)}</p>
               <textarea
                 value={props.value.text}
                 onChange={(event) =>
@@ -162,29 +152,10 @@ export function LeaveSurveyFields(props: {
                 placeholder={i18n._(reason.text.placeholder)}
                 className="w-full rounded-lg border bg-background px-3 py-2 text-sm"
               />
-              {reason.text.required && textLength < LEAVE_SURVEY_MIN_TEXT && (
-                <p className="text-muted-foreground text-xs">
-                  {tl`${LEAVE_SURVEY_MIN_TEXT}文字以上で入力してください（あと${LEAVE_SURVEY_MIN_TEXT - textLength}文字）`}
-                </p>
-              )}
             </div>
           )}
-          {(missing.groups.length > 0 || missing.text) && (
-            <p className="text-red-500 text-xs">
-              {missing.groups.length > 0 && missing.text
-                ? tl`必須の質問にすべて答えて、詳しい内容を書いてください`
-                : missing.groups.length > 0
-                  ? tl`必須の質問それぞれで 1 つ以上選んでください`
-                  : tl`詳しい内容を書いてください`}
-            </p>
-          )}
           <div className="grid gap-1.5">
-            <p className="font-medium text-sm">
-              {tl`改善してほしいこと`}
-              <span className="ml-1 font-normal text-muted-foreground text-xs">
-                {tl`（任意）`}
-              </span>
-            </p>
+            <p className="font-medium text-sm">{tl`改善してほしいこと`}</p>
             <textarea
               value={props.value.improvement}
               onChange={(event) =>
