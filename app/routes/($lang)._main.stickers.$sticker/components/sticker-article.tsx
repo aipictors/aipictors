@@ -17,6 +17,7 @@ import { useMutation, useQuery } from "@apollo/client/index"
 import { LoginDialogButton } from "~/components/login-dialog-button"
 import { Button } from "~/components/ui/button"
 import { XIntent } from "~/routes/($lang)._main.posts.$post._index/components/work-action-share-x"
+import { isStickerAdded } from "~/utils/is-sticker-added"
 import { toDateTimeText } from "~/utils/to-date-time-text"
 import { AuthContext } from "~/contexts/auth-context"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
@@ -47,14 +48,16 @@ export function StickerArticle(props: Props) {
     },
   })
 
-  const [isAdded, setIsAdded] = useState(false)
+  // 追加したスタンプの ID で持つ（同じ作者の別スタンプへ移っても部品は使い回され、true のままだとボタンが押せなくなる）
+  const [addedStickerId, setAddedStickerId] = useState<string | null>(null)
 
   const [createUserSticker, { loading: isAdding }] = useMutation(
     createUserStickerMutation,
   )
 
   const isDownloaded =
-    isAdded || viewerStickerResp?.sticker?.isDownloaded === true
+    isStickerAdded(addedStickerId, props.sticker.id) ||
+    viewerStickerResp?.sticker?.isDownloaded === true
 
   const onAdd = async () => {
     try {
@@ -65,7 +68,7 @@ export function StickerArticle(props: Props) {
           },
         },
       })
-      setIsAdded(true)
+      setAddedStickerId(props.sticker.id)
       toast(t`マイスタンプに追加しました`)
     } catch (error) {
       toast.error(
