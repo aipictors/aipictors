@@ -42,11 +42,10 @@ type AiTaskResult = {
 type Props = {
   isOpen: boolean
   onClose(): void
-  taskId: string
-  token: string
+  /** 直す画像の URL。手元の画像は data URL のまま渡してよい */
   imageUrl: string
-  userNanoid: string | null
-  originalPrompt?: string
+  /** 修正内容の欄に最初から入れておく文 */
+  initialInstruction?: string
   onTaskCreated?: (result: AiTaskResult) => void
 }
 
@@ -219,6 +218,12 @@ const fetchImageAsBase64 = async (props: { imageUrl: string }) => {
   return { base64, mimeType }
 }
 
+/** data URL を中身と MIME タイプに分ける。ふつうの URL なら null */
+const parseDataUrl = (url: string) => {
+  const match = url.match(/^data:([^;,]+);base64,(.+)$/s)
+  return match === null ? null : { mimeType: match[1], imageBase64: match[2] }
+}
+
 // ------------- コンソールログ用ユーティリティ -------------
 const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === "object" && value !== null
@@ -277,7 +282,7 @@ const summarizeError = (error: unknown) => {
  * AI画像修正ダイアログ
  */
 export function GeminiImageModificationDialog(props: Props) {
-  const [prompt, setPrompt] = useState("")
+  const [prompt, setPrompt] = useState(props.initialInstruction ?? "")
   const [isCreatingTask, setIsCreatingTask] = useState(false)
   const { t } = useLingui()
 
@@ -371,13 +376,11 @@ export function GeminiImageModificationDialog(props: Props) {
       source: "GeminiImageModification",
       message: "Submit start",
       details: {
-        imageUrl: props.imageUrl,
         imageUrlOrigin,
         promptLength: prompt.length,
       },
     })
     console.info("[GeminiImageModification] Submit start", {
-      imageUrl: props.imageUrl,
       imageUrlOrigin,
       promptLength: prompt.length,
     })
@@ -396,11 +399,12 @@ export function GeminiImageModificationDialog(props: Props) {
       })
       console.info("[GeminiImageModification] Decided size", { optimalSize })
 
-      // まずはimageUrlで作成を試行
+      // まずはimageUrlで作成を試行（手元の画像は URL が無いので、中身をそのまま送る）
+      const inlineImage = parseDataUrl(props.imageUrl)
       const variablesFirst = {
         input: {
           prompt: prompt,
-          imageUrl: props.imageUrl,
+          ...(inlineImage ?? { imageUrl: props.imageUrl }),
           size: optimalSize,
           ipaddress: ipInfo?.ip || null,
         },
@@ -440,7 +444,8 @@ export function GeminiImageModificationDialog(props: Props) {
           props.onTaskCreated(result.data.createGeminiImageGenerationTask)
         }
 
-        toast.success(t`画像修正リクエストを送信しました`)
+        window.dispatchEvent(new Event("generation:task-requested"))
+        toast.success(t`画像を修正しました。生成履歴で見られます`)
         props.onClose()
         return
       } catch (error) {
@@ -459,7 +464,8 @@ export function GeminiImageModificationDialog(props: Props) {
 
         // 画像取得失敗などの特定のエラーの場合のみ、base64フォールバックを試行
         const shouldRetryWithBase64 =
-          code === "BAD_USER_INPUT" || (isNetworkError && code === undefined)
+          inlineImage === null &&
+          (code === "BAD_USER_INPUT" || (isNetworkError && code === undefined))
 
         if (!shouldRetryWithBase64) {
           const message =
@@ -535,7 +541,8 @@ export function GeminiImageModificationDialog(props: Props) {
           props.onTaskCreated(result.data.createGeminiImageGenerationTask)
         }
 
-        toast.success(t`画像修正リクエストを送信しました`)
+        window.dispatchEvent(new Event("generation:task-requested"))
+        toast.success(t`画像を修正しました。生成履歴で見られます`)
         props.onClose()
       } catch (error) {
         const details = summarizeError(error)
@@ -577,6 +584,42 @@ export function GeminiImageModificationDialog(props: Props) {
     }
   }
 
+  const planNote = isPlanLocked ? (
+    <p className="text-left text-amber-600 text-sm dark:text-amber-400">
+      {t`AI画像修正はライト以上のプランの機能です。`}
+    </p>
+  ) : (
+    <p className="text-left text-muted-foreground text-sm">
+      {t`変えたいところと、そのまま残したいところを文章で書いてください。書いていないところは、元の画像に近いまま残りやすくなります。`}
+    </p>
+  )
+
+  const examples = [
+    t`背景を夕焼けの海に変えて、人物はそのまま`,
+    t`表情を笑顔に変えて、ほかはそのまま`,
+    t`服を冬のコートに変えて、顔と髪型はそのまま`,
+    t`この線画に色を塗って`,
+    t`写真のようなリアルな絵にして、ポーズはそのまま`,
+  ]
+
+  const exampleButtons = (
+    <div className="space-y-1.5">
+      <p className="text-muted-foreground text-xs">{t`例（押すと入ります）`}</p>
+      <div className="flex flex-wrap gap-1.5">
+        {examples.map((example) => (
+          <button
+            key={example}
+            type="button"
+            className="rounded-full border px-3 py-1 text-left text-xs transition hover:bg-muted"
+            onClick={() => setPrompt(example)}
+          >
+            {example}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+
   // ------- モバイルでは下部シート、デスクトップは従来のダイアログ -------
   if (isMobile) {
     return (
@@ -591,9 +634,7 @@ export function GeminiImageModificationDialog(props: Props) {
           <div className="flex h-full flex-col">
             <SheetHeader className="border-b p-4">
               <SheetTitle>{t`AI画像修正`}</SheetTitle>
-              <p className="pt-2 text-left text-amber-600 text-sm dark:text-amber-400">
-                {t`AI画像修正はライト以上のプランの機能です。`}
-              </p>
+              {planNote}
             </SheetHeader>
             <div
               ref={scrollRef}
@@ -627,6 +668,7 @@ export function GeminiImageModificationDialog(props: Props) {
                 <div className="text-right text-muted-foreground text-sm">
                   {prompt.length} / 2000
                 </div>
+                {exampleButtons}
               </div>
             </div>
             <div className="flex items-center justify-end gap-2 border-t p-4">
@@ -668,9 +710,7 @@ export function GeminiImageModificationDialog(props: Props) {
         </DialogHeader>
 
         <div className="space-y-4">
-          <p className="text-amber-600 text-sm dark:text-amber-400">
-            {t`AI画像修正はライト以上のプランの機能です。`}
-          </p>
+          {planNote}
           {/* 元画像プレビュー */}
           <div className="flex justify-center">
             <img
@@ -694,6 +734,7 @@ export function GeminiImageModificationDialog(props: Props) {
             <div className="text-right text-muted-foreground text-sm">
               {prompt.length} / 2000
             </div>
+            {exampleButtons}
           </div>
 
           {/* 操作ボタン */}

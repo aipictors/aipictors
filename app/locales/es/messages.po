@@ -2385,6 +2385,10 @@ msgstr "No se pudo generar el contenido"
 msgid "R15も表示"
 msgstr "Incluir R15"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "背景を夕焼けの海に変えて、人物はそのまま"
+msgstr "Cambia el fondo por un mar al atardecer y deja a la persona igual"
+
 #: app/components/login-dialog-content.tsx
 msgid "LINEで続ける"
 msgstr "Continuar con LINE"
@@ -6408,8 +6412,8 @@ msgid "巫女"
 msgstr "Sacerdotisa"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
-msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
-msgstr "Generar usando la imagen original como base (para mantener la composición o la atmósfera)."
+#~ msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
+#~ msgstr "Generar usando la imagen original como base (para mantener la composición o la atmósfera)."
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "選んでいる人物は"
@@ -8670,6 +8674,10 @@ msgstr "Se completa automáticamente"
 msgid "トリガーワード: {trigger}"
 msgstr "Palabra de activación: {trigger}"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "表情を笑顔に変えて、ほかはそのまま"
+msgstr "Cambia la expresión por una sonrisa y deja lo demás igual"
+
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "Push通知の設定"
 msgstr "Ajustes de notificaciones push"
@@ -8742,6 +8750,10 @@ msgstr "{count} ilustraciones con IA para mayores de 18 publicadas para el tema 
 #: app/components/videos/video-search-page.tsx
 msgid "「{0}」は {toolLabel} でつくった動画に絞り込みました（題名に名前がない動画も出ます）"
 msgstr "Mostrando vídeos hechos con {toolLabel} para «{0}» (también los que no lo mencionan en el título)"
+
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "いまのモデルはイラスト向きなので、写真を入れるとイラストになります。"
+msgstr "El modelo actual está pensado para ilustraciones, así que una foto se convertirá en ilustración."
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -9236,8 +9248,8 @@ msgstr "Sin una suscripción, el tamaño de salida está limitado a 2048×2048 (
 #~ msgstr "Lanzar hechizo"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
-msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
-msgstr "Con un plan, puedes generar directamente a partir de la imagen seleccionada. Para seguir generando gratis, quita la imagen."
+#~ msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
+#~ msgstr "Con un plan, puedes generar directamente a partir de la imagen seleccionada. Para seguir generando gratis, quita la imagen."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "認証に失敗いたしました、時間をおいて再度お試しください。"
@@ -10506,6 +10518,10 @@ msgstr "Nombre de la versión"
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
 msgstr "Importando {percent}% (continúa aunque cierres la página)"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "服を冬のコートに変えて、顔と髪型はそのまま"
+msgstr "Cambia la ropa por un abrigo de invierno y mantén la cara y el peinado"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "出品者のページに出ます"
@@ -18870,6 +18886,10 @@ msgstr "{0} (No compatible con el modelo actual)"
 msgid "少し混み合っています。自動で読み込み直しています…"
 msgstr "Estamos un poco saturados ahora. Recargando automáticamente…"
 
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "AI画像修正で直す"
+msgstr "Editar con la modificación por IA"
+
 #: app/utils/leave-survey.ts
 msgid "特定の機能がうまく動かない"
 msgstr "Una función específica no funciona bien"
@@ -21094,6 +21114,10 @@ msgstr "Doblez hacia adelante/atrás"
 msgid "1,000円くらい"
 msgstr "Unos ¥1,000"
 
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "この指示には「AI画像修正」が向いています"
+msgstr "Para esta instrucción es mejor la «Modificación de imágenes con IA»"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "一覧から消え、元に戻せません。"
 msgstr "Desaparecerá de tu lista y no se podrá restaurar."
@@ -22004,6 +22028,11 @@ msgstr "Generar imágenes NSFW gratis"
 msgid "生成する絵の縦横比と大きさです。3D の画面の白い枠が、この比率になります（生成画面と同じ設定）"
 msgstr "Relación de aspecto y tamaño de la imagen generada. El marco blanco en la pantalla 3D coincide con esta proporción (misma configuración que en la pantalla de generación)"
 
+#. placeholder {0}: GENERATION_COIN_COST.nanoBanana
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "「画像から生成」は選んだモデルの絵柄で描き直すので、顔や服も変わり、言葉の指示どおりにならないことがあります。元の画像を残して直すなら、AI画像修正を使ってください（どちらも{0}コイン）。"
+msgstr "«Generar desde imagen» vuelve a dibujar con el estilo del modelo elegido, así que la cara y la ropa pueden cambiar y quizá no siga las instrucciones escritas. Para conservar la imagen original y editarla, usa la modificación por IA (ambas cuestan {0} monedas)."
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "ロゴ素材"
 msgstr "Recursos del logo"
@@ -22719,6 +22748,10 @@ msgstr "Crea ilustraciones o fotos con el tema de “Halloween” para el evento
 #: app/routes/($lang).requests.new/route.tsx
 msgid "プレミアムコインを購入する"
 msgstr "Comprar monedas premium"
+
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "元の画像を残して、服や背景だけ変えたいときは"
+msgstr "¿Quieres conservar la imagen y cambiar solo la ropa o el fondo?"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
@@ -27777,6 +27810,10 @@ msgstr "Cancelado"
 msgid "イベントを作る"
 msgstr "Crear un evento"
 
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "「画像から生成」は、選んだモデルの絵柄で描き直します。顔や服も変わることがあります。"
+msgstr "«Generar desde imagen» vuelve a dibujar con el estilo del modelo elegido. La cara y la ropa también pueden cambiar."
+
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメントを書く"
@@ -29226,8 +29263,8 @@ msgid "アドレスバーの左にある鍵（またはサイト情報）のア�
 msgstr "Haz clic en el icono del candado (información del sitio) a la izquierda de la barra de direcciones, cambia “Notificaciones” a “Permitir” y vuelve a cargar la página."
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正リクエストを送信しました"
-msgstr "Se ha enviado la solicitud de modificación de imagen"
+#~ msgid "画像修正リクエストを送信しました"
+#~ msgstr "Se ha enviado la solicitud de modificación de imagen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
@@ -34251,6 +34288,10 @@ msgstr "PNG, JPG, WebP o GIF / APNG / WebP animado"
 msgid "このページはお散歩に出かけたみたいです。いっしょに別の作品を見ませんか？"
 msgstr "Parece que esta página se fue a pasear. ¿Miramos otras obras juntos?"
 
+#: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
+msgid "選んだ画像の構図を引き継いで、モデルの絵柄で描き直せます。顔や服を残したまま言葉で直す「AI画像修正」も使えます。無料のまま作るときは、画像を外してください。"
+msgstr "Conserva la composición de la imagen y la redibuja con el estilo del modelo. También puedes usar la «Modificación de imágenes con IA» para editar con palabras manteniendo la cara y la ropa. Para seguir gratis, quita la imagen."
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
@@ -34929,6 +34970,10 @@ msgstr "Aldea nevada"
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "Pausa"
+
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "このまま生成"
+msgstr "Generar igualmente"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物を使うときは標準画質です"
@@ -36649,6 +36694,10 @@ msgstr "Historial · {runningCount} generando"
 msgid "使えるバージョンがありません"
 msgstr "No hay versiones disponibles"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "写真のようなリアルな絵にして、ポーズはそのまま"
+msgstr "Hazlo realista como una foto y mantén la pose"
+
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
 #~ msgstr "URL copiada"
@@ -36791,6 +36840,10 @@ msgstr "Los me gusta pueden ser anónimos (se configura por separado para obras 
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "Discord の名前の横に、レベルやバッジを出します"
 msgstr "Muestra tu nivel y medallas junto a tu nombre de Discord"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "例（押すと入ります）"
+msgstr "Ejemplos (pulsa para rellenar)"
 
 #: app/utils/leave-survey.ts
 msgid "分からない・全体的に"
@@ -40788,6 +40841,10 @@ msgstr "Si cancelas, se devolverán todas tus monedas. Se cancelará automática
 #: app/utils/leave-survey.ts
 msgid "どの端末で使っていましたか？"
 msgstr "¿Qué dispositivo utilizabas?"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "画像を修正しました。生成履歴で見られます"
+msgstr "Imagen modificada. Puedes verla en el historial de generación"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "デバイス情報"
@@ -47785,6 +47842,10 @@ msgstr "Tienes suficientes monedas premium. Arriba, selecciona monedas premium."
 msgid "前のページ"
 msgstr "Anterior"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "変えたいところと、そのまま残したいところを文章で書いてください。書いていないところは、元の画像に近いまま残りやすくなります。"
+msgstr "Escribe qué quieres cambiar y qué quieres dejar igual. Lo que no menciones suele quedar parecido al original."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "リリース情報"
@@ -50603,6 +50664,7 @@ msgid "見た目だけを決めます。服・動作・持ち物は②の場面�
 msgstr "Define solo la apariencia. La ropa, la acción y los objetos se añadirán en la escena del paso 2. Si se deja en blanco, se usará la chica de muestra."
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "この線画に色を塗って"
 msgstr "Colorea este dibujo de líneas"
 
@@ -53251,6 +53313,11 @@ msgctxt "server-error"
 msgid "必要個所のモザイクが規定より薄いか、無加工のため、モザイクの追加を実施しました。詳細は規約をご覧ください。"
 msgstr "Se añadió mosaico porque las áreas requeridas eran más delgadas de lo regulado o no estaban editadas. Consulta los términos para más detalles."
 
+#. placeholder {0}: GENERATION_COIN_COST.nanoBanana
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "言葉で直す（AI画像修正・{0}コイン）"
+msgstr "Editar con palabras (modificación por IA, {0} monedas)"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "最高いいね数で順位付け"
 msgstr "Ordenado por más me gusta"
@@ -54224,6 +54291,10 @@ msgstr "Proteger las imágenes seleccionadas. Las imágenes protegidas no se bor
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
 msgstr "3. Personaje"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+msgid "元画像の構図や雰囲気を引き継いで、選んだモデルの絵柄で描き直します。"
+msgstr "Conserva la composición y el ambiente de la imagen original y la redibuja con el estilo del modelo elegido."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "サイドテーブル"

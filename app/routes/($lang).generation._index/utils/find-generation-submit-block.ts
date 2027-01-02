@@ -114,7 +114,7 @@ export const findGenerationSubmitBlock = (
       planGate: {
         requiredPlan: "LITE",
         title: msg`画像から生成（img2img）はライト以上で使えます`,
-        description: msg`プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。`,
+        description: msg`選んだ画像の構図を引き継いで、モデルの絵柄で描き直せます。顔や服を残したまま言葉で直す「AI画像修正」も使えます。無料のまま作るときは、画像を外してください。`,
         source: "i2i",
       },
     }

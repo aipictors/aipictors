@@ -2385,6 +2385,10 @@ msgstr "自動生成失敗"
 msgid "R15も表示"
 msgstr "包含 R15"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "背景を夕焼けの海に変えて、人物はそのまま"
+msgstr "把背景換成夕陽下的大海，人物保持不變"
+
 #: app/components/login-dialog-content.tsx
 msgid "LINEで続ける"
 msgstr "使用 LINE 繼續"
@@ -6408,8 +6412,8 @@ msgid "巫女"
 msgstr "巫女"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
-msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
-msgstr "以原圖為基礎生成（想沿用構圖或氛圍時）。"
+#~ msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
+#~ msgstr "以原圖為基礎生成（想沿用構圖或氛圍時）。"
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "選んでいる人物は"
@@ -8670,6 +8674,10 @@ msgstr "自動完成"
 msgid "トリガーワード: {trigger}"
 msgstr "觸發詞：{trigger}"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "表情を笑顔に変えて、ほかはそのまま"
+msgstr "把表情換成微笑，其他保持不變"
+
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "Push通知の設定"
 msgstr "推播通知設定"
@@ -8742,6 +8750,10 @@ msgstr "{date}的每日主題「{theme}」共有 {count} 件限 18 歲以上的 
 #: app/components/videos/video-search-page.tsx
 msgid "「{0}」は {toolLabel} でつくった動画に絞り込みました（題名に名前がない動画も出ます）"
 msgstr "已將「{0}」篩選為使用 {toolLabel} 製作的影片（標題中沒有名稱的影片也會顯示）"
+
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "いまのモデルはイラスト向きなので、写真を入れるとイラストになります。"
+msgstr "目前的模型適合插畫，放入照片會變成插畫。"
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -9236,8 +9248,8 @@ msgstr "未訂閱時，輸出尺寸上限為 2048×2048（約 400 萬像素）"
 #~ msgstr "施展魔法"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
-msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
-msgstr "訂閱方案後，可直接從所選圖片生成。若要免費生成，請移除圖片。"
+#~ msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
+#~ msgstr "訂閱方案後，可直接從所選圖片生成。若要免費生成，請移除圖片。"
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "認証に失敗いたしました、時間をおいて再度お試しください。"
@@ -10506,6 +10518,10 @@ msgstr "版本名稱"
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
 msgstr "正在匯入 {percent}%（關閉頁面也會繼續）"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "服を冬のコートに変えて、顔と髪型はそのまま"
+msgstr "把衣服換成冬季大衣，臉和髮型保持不變"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "出品者のページに出ます"
@@ -18870,6 +18886,10 @@ msgstr "{0}（目前的模型無法使用）"
 msgid "少し混み合っています。自動で読み込み直しています…"
 msgstr "目前有點忙碌，正在自動重新載入…"
 
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "AI画像修正で直す"
+msgstr "用 AI 圖片修改來調整"
+
 #: app/utils/leave-survey.ts
 msgid "特定の機能がうまく動かない"
 msgstr "特定功能無法正常運作"
@@ -21094,6 +21114,10 @@ msgstr "前後彎曲"
 msgid "1,000円くらい"
 msgstr "約 1,000 日圓"
 
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "この指示には「AI画像修正」が向いています"
+msgstr "這個指示更適合用「AI 圖片修改」"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "一覧から消え、元に戻せません。"
 msgstr "將從列表中消失，且無法復原。"
@@ -22004,6 +22028,11 @@ msgstr "免費生成色情圖片"
 msgid "生成する絵の縦横比と大きさです。3D の画面の白い枠が、この比率になります（生成画面と同じ設定）"
 msgstr "這是生成圖片的長寬比與尺寸。3D 畫面中的白色框即為此比例（與生成頁面設定相同）"
 
+#. placeholder {0}: GENERATION_COIN_COST.nanoBanana
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "「画像から生成」は選んだモデルの絵柄で描き直すので、顔や服も変わり、言葉の指示どおりにならないことがあります。元の画像を残して直すなら、AI画像修正を使ってください（どちらも{0}コイン）。"
+msgstr "「以圖生圖」會以所選模型的畫風重新繪製，臉和衣服也會改變，可能不會依照文字指示生成。想保留原圖進行修改，請使用 AI 圖片修改（兩者都是 {0} 金幣）。"
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "ロゴ素材"
 msgstr "標誌素材"
@@ -22719,6 +22748,10 @@ msgstr "徵件內容：請以「萬聖節」為主題，創作「Wakiaiai」的�
 #: app/routes/($lang).requests.new/route.tsx
 msgid "プレミアムコインを購入する"
 msgstr "購買進階金幣"
+
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "元の画像を残して、服や背景だけ変えたいときは"
+msgstr "想保留原圖，只改衣服或背景時"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
@@ -27778,6 +27811,10 @@ msgstr "已取消"
 msgid "イベントを作る"
 msgstr "建立活動"
 
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "「画像から生成」は、選んだモデルの絵柄で描き直します。顔や服も変わることがあります。"
+msgstr "「以圖生圖」會以所選模型的畫風重新繪製，臉和衣服也可能改變。"
+
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメントを書く"
@@ -29227,8 +29264,8 @@ msgid "アドレスバーの左にある鍵（またはサイト情報）のア�
 msgstr "請點選網址列左側的鎖頭（或網站資訊）圖示，將「通知」改為「允許」，然後重新載入頁面。"
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正リクエストを送信しました"
-msgstr "已送出圖片修改請求"
+#~ msgid "画像修正リクエストを送信しました"
+#~ msgstr "已送出圖片修改請求"
 
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
@@ -34252,6 +34289,10 @@ msgstr "PNG、JPG、WebP、動畫（GIF / APNG / WebP）"
 msgid "このページはお散歩に出かけたみたいです。いっしょに別の作品を見ませんか？"
 msgstr "這個頁面好像出門散步了。要不要一起看看其他作品？"
 
+#: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
+msgid "選んだ画像の構図を引き継いで、モデルの絵柄で描き直せます。顔や服を残したまま言葉で直す「AI画像修正」も使えます。無料のまま作るときは、画像を外してください。"
+msgstr "可以沿用所選圖片的構圖，以模型的畫風重新繪製。也可以使用「AI 圖片修改」，在保留臉和衣服的同時用文字修改。若要繼續免費生成，請移除圖片。"
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
@@ -34930,6 +34971,10 @@ msgstr "雪之村"
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "暫停"
+
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "このまま生成"
+msgstr "仍然生成"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物を使うときは標準画質です"
@@ -36650,6 +36695,10 @@ msgstr "紀錄／生成中 {runningCount}"
 msgid "使えるバージョンがありません"
 msgstr "沒有可用的版本"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "写真のようなリアルな絵にして、ポーズはそのまま"
+msgstr "改成像照片一樣寫實，姿勢保持不變"
+
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
 #~ msgstr "網址已複製"
@@ -36792,6 +36841,10 @@ msgstr "按讚也可以匿名（全年齡與敏感作品分別設定）。"
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "Discord の名前の横に、レベルやバッジを出します"
 msgstr "在 Discord 名稱旁顯示等級與徽章"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "例（押すと入ります）"
+msgstr "範例（點一下即可填入）"
 
 #: app/utils/leave-survey.ts
 msgid "分からない・全体的に"
@@ -40789,6 +40842,10 @@ msgstr "取消後金幣會全額退還。超過交期 3 天後會自動取消。
 #: app/utils/leave-survey.ts
 msgid "どの端末で使っていましたか？"
 msgstr "你使用的是哪種裝置？"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "画像を修正しました。生成履歴で見られます"
+msgstr "圖片已修改，可在生成紀錄中查看"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "デバイス情報"
@@ -47786,6 +47843,10 @@ msgstr "進階金幣餘額足夠。請在上方選擇進階金幣。"
 msgid "前のページ"
 msgstr "上一頁"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "変えたいところと、そのまま残したいところを文章で書いてください。書いていないところは、元の画像に近いまま残りやすくなります。"
+msgstr "請用文字寫出想改變的地方和想保留的地方。沒有寫到的部分通常會接近原圖。"
+
 #: app/config.ts
 msgctxt "meta"
 msgid "リリース情報"
@@ -50604,6 +50665,7 @@ msgid "見た目だけを決めます。服・動作・持ち物は②の場面�
 msgstr "僅決定外觀。服裝、動作與配件將在②場面中設定。若保持空白，則使用此範例女孩。"
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "この線画に色を塗って"
 msgstr "請為這張線稿上色"
 
@@ -53252,6 +53314,11 @@ msgctxt "server-error"
 msgid "必要個所のモザイクが規定より薄いか、無加工のため、モザイクの追加を実施しました。詳細は規約をご覧ください。"
 msgstr "因必要部位的馬賽克比規定薄，或未經處理，已補上馬賽克。詳細請參閱使用條款。"
 
+#. placeholder {0}: GENERATION_COIN_COST.nanoBanana
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "言葉で直す（AI画像修正・{0}コイン）"
+msgstr "用文字修改（AI 圖片修改・{0} 金幣）"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "最高いいね数で順位付け"
 msgstr "依最高讚數排名"
@@ -54225,6 +54292,10 @@ msgstr "保護選取的圖片。已保護的圖片不會在保存期限過後刪
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
 msgstr "③ 角色"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+msgid "元画像の構図や雰囲気を引き継いで、選んだモデルの絵柄で描き直します。"
+msgstr "沿用原圖的構圖和氛圍，以所選模型的畫風重新繪製。"
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "サイドテーブル"

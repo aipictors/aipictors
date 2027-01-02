@@ -4,8 +4,14 @@ import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { Link } from "~/lib/app/locale-router"
+import { AiImageEditCard } from "~/routes/($lang).generation._index/components/config-view/ai-image-edit-card"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
+import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
 import { parseGenerationSize } from "~/routes/($lang).generation._index/types/generation-size"
+import {
+  isPhotoCompositeActive,
+  usePhotoComposite,
+} from "~/routes/($lang).generation._index/utils/photo-composite"
 
 const CHANGE_STRENGTH_MIN = 0.1
 const CHANGE_STRENGTH_MAX = 1.0
@@ -26,8 +32,18 @@ function getChangeStrengthLabel(value: number) {
 /**
  * i2i向け画像設定
  */
-export function GenerationConfigI2i() {
+export function GenerationConfigI2i(props: {
+  /** 「3Dで構図」の合成（人形を重ねた絵）のとき */
+  isComposite?: boolean
+}) {
   const context = useGenerationContext()
+
+  const userModelSelection = useUserModelSelection()
+
+  const isPhotoComposite = isPhotoCompositeActive(
+    usePhotoComposite(),
+    context.config.i2iImageBase64,
+  )
 
   const size = parseGenerationSize(context.config.sizeType)
 
@@ -92,6 +108,21 @@ export function GenerationConfigI2i() {
         onCrop={onCrop}
         onCropToBase64={context.changeI2iImageBase64}
       />
+      {context.config.i2iImageBase64 !== "" &&
+        context.config.modelType !== "GEMINI" &&
+        !isPhotoComposite &&
+        !props.isComposite && (
+          <AiImageEditCard
+            imageBase64={context.config.i2iImageBase64}
+            promptText={context.config.promptText}
+            isIllustrationModel={
+              userModelSelection.checkpoint === null &&
+              context.imageModels.find(
+                (model) => model.id === context.config.modelId,
+              )?.style === "ILLUSTRATION"
+            }
+          />
+        )}
       {context.config.i2iImageBase64 !== "" &&
         context.config.modelType !== "GEMINI" && (
           <div className="flex flex-col gap-y-2">

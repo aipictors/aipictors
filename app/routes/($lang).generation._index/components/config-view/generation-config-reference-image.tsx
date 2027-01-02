@@ -138,7 +138,7 @@ export function GenerationConfigReferenceImage() {
     {
       value: "i2i",
       label: t({ message: "画像から生成", context: "Generate from image" }),
-      description: t`元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。`,
+      description: t`元画像の構図や雰囲気を引き継いで、選んだモデルの絵柄で描き直します。`,
     },
     ...(controlNetUnsupportedLabel === null
       ? [
@@ -216,7 +216,7 @@ export function GenerationConfigReferenceImage() {
       )}
 
       {(shownMode === "i2i" || shownMode === "composite") && (
-        <GenerationConfigI2i />
+        <GenerationConfigI2i isComposite={shownMode === "composite"} />
       )}
       {(shownMode === "controlnet" || shownMode === "composite") && (
         <GenerationConfigControlNet />

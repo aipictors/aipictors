@@ -76,11 +76,7 @@ export function GenerationTaskDialogButton(props: Props) {
             <GeminiImageModificationDialog
               isOpen={showAiModificationDialog}
               onClose={() => setShowAiModificationDialog(false)}
-              taskId={props.task.id}
-              token={props.userToken}
               imageUrl={normalizeGenerativeFileUrl(props.task.imageUrl)}
-              userNanoid={userNanoid}
-              originalPrompt={props.task.prompt || ""}
             />
           )}
         <Dialog

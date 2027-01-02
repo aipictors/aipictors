@@ -2385,6 +2385,10 @@ msgstr "Tự động tạo thất bại"
 msgid "R15も表示"
 msgstr "Hiển thị cả R15"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "背景を夕焼けの海に変えて、人物はそのまま"
+msgstr "Đổi nền thành biển lúc hoàng hôn, giữ nguyên người"
+
 #: app/components/login-dialog-content.tsx
 msgid "LINEで続ける"
 msgstr "Tiếp tục bằng LINE"
@@ -6408,8 +6412,8 @@ msgid "巫女"
 msgstr "Miko"
 
 #: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
-msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
-msgstr "Tạo dựa trên ảnh gốc (khi muốn giữ lại bố cục hoặc không khí)."
+#~ msgid "元画像をベースに生成します（構図や雰囲気を引き継ぎたいとき）。"
+#~ msgstr "Tạo dựa trên ảnh gốc (khi muốn giữ lại bố cục hoặc không khí)."
 
 #: app/routes/($lang).generation_.studio/components/studio-pose-library.tsx
 msgid "選んでいる人物は"
@@ -8671,6 +8675,10 @@ msgstr "Tự động hoàn thành"
 msgid "トリガーワード: {trigger}"
 msgstr "Từ khóa kích hoạt: {trigger}"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "表情を笑顔に変えて、ほかはそのまま"
+msgstr "Đổi biểu cảm thành nụ cười, giữ nguyên phần còn lại"
+
 #: app/routes/($lang).settings.notification/components/setting-notification-form.tsx
 msgid "Push通知の設定"
 msgstr "Cài đặt thông báo Push"
@@ -8743,6 +8751,10 @@ msgstr "{count} tranh minh họa AI dành cho người từ 18 tuổi được �
 #: app/components/videos/video-search-page.tsx
 msgid "「{0}」は {toolLabel} でつくった動画に絞り込みました（題名に名前がない動画も出ます）"
 msgstr "Đang lọc “{0}” thành video làm bằng {toolLabel} (kể cả video không có tên trong tiêu đề)"
+
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "いまのモデルはイラスト向きなので、写真を入れるとイラストになります。"
+msgstr "Mô hình hiện tại dành cho tranh minh họa, nên ảnh chụp sẽ thành tranh minh họa."
 
 #. placeholder {0}: (pixels / 1_000_000).toFixed(1)
 #: app/routes/($lang).generation._index/components/config-view/generation-config-custom-size.tsx
@@ -9237,8 +9249,8 @@ msgstr "Nếu không có gói đăng ký, kích thước tạo tối đa là 204
 #~ msgstr "Phù phép"
 
 #: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
-msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
-msgstr "Khi có gói, bạn có thể tạo ảnh trực tiếp từ hình ảnh đã chọn. Để tiếp tục tạo miễn phí, hãy bỏ hình ảnh đi."
+#~ msgid "プランに入ると、選んだ画像からそのまま生成できます。無料のまま作るときは、画像を外してください。"
+#~ msgstr "Khi có gói, bạn có thể tạo ảnh trực tiếp từ hình ảnh đã chọn. Để tiếp tục tạo miễn phí, hãy bỏ hình ảnh đi."
 
 #: app/routes/($lang)._main.login/components/login-form.tsx
 msgid "認証に失敗いたしました、時間をおいて再度お試しください。"
@@ -10507,6 +10519,10 @@ msgstr "Tên phiên bản"
 #: app/components/model-library/model-library-upload-panel.tsx
 msgid "取り込み中 {percent}%（ページを閉じても続きます）"
 msgstr "Đang nhập {percent}% (vẫn tiếp tục kể cả khi bạn đóng trang)"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "服を冬のコートに変えて、顔と髪型はそのまま"
+msgstr "Đổi quần áo thành áo khoác mùa đông, giữ nguyên khuôn mặt và kiểu tóc"
 
 #: app/components/market/market-seller-onboarding.tsx
 msgid "出品者のページに出ます"
@@ -18872,6 +18888,10 @@ msgstr "{0} (Không tương thích với mô hình hiện tại)"
 msgid "少し混み合っています。自動で読み込み直しています…"
 msgstr "Hệ thống đang hơi bận. Đang tự động tải lại…"
 
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "AI画像修正で直す"
+msgstr "Sửa bằng Chỉnh sửa ảnh AI"
+
 #: app/utils/leave-survey.ts
 msgid "特定の機能がうまく動かない"
 msgstr "Tính năng cụ thể không hoạt động tốt"
@@ -21096,6 +21116,10 @@ msgstr "Uốn cong trước/sau"
 msgid "1,000円くらい"
 msgstr "Khoảng 1.000 Yên"
 
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "この指示には「AI画像修正」が向いています"
+msgstr "\"Chỉnh sửa ảnh AI\" phù hợp hơn với yêu cầu này"
+
 #: app/routes/($lang).settings.sticker/components/my-sticker-dialog.tsx
 msgid "一覧から消え、元に戻せません。"
 msgstr "Sticker sẽ biến mất khỏi danh sách và không thể khôi phục."
@@ -22006,6 +22030,11 @@ msgstr "Tạo ảnh gợi cảm miễn phí"
 msgid "生成する絵の縦横比と大きさです。3D の画面の白い枠が、この比率になります（生成画面と同じ設定）"
 msgstr "Tỉ lệ khung hình và kích thước của ảnh tạo ra. Khung trắng trên màn hình 3D khớp với tỉ lệ này (cài đặt giống màn hình tạo ảnh)"
 
+#. placeholder {0}: GENERATION_COIN_COST.nanoBanana
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "「画像から生成」は選んだモデルの絵柄で描き直すので、顔や服も変わり、言葉の指示どおりにならないことがあります。元の画像を残して直すなら、AI画像修正を使ってください（どちらも{0}コイン）。"
+msgstr "\"Tạo từ hình ảnh\" vẽ lại theo phong cách của mô hình đã chọn, nên khuôn mặt và quần áo có thể thay đổi và có thể không theo đúng yêu cầu bằng lời. Nếu muốn giữ ảnh gốc và chỉnh sửa, hãy dùng Chỉnh sửa ảnh AI (cả hai đều tốn {0} xu)."
+
 #: app/routes/($lang)._main.presskit._index/route.tsx
 msgid "ロゴ素材"
 msgstr "Tài nguyên Logo"
@@ -22721,6 +22750,10 @@ msgstr "Nội dung tuyển chọn: Hãy tạo hình ảnh/ảnh AI \"Wakiaiai\" 
 #: app/routes/($lang).requests.new/route.tsx
 msgid "プレミアムコインを購入する"
 msgstr "Mua xu premium"
+
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "元の画像を残して、服や背景だけ変えたいときは"
+msgstr "Muốn giữ ảnh gốc và chỉ đổi quần áo hoặc nền?"
 
 #: app/components/ai-evaluation/ai-evaluation-history-sheet.tsx
 msgid "最高"
@@ -27779,6 +27812,10 @@ msgstr "Đã hủy"
 msgid "イベントを作る"
 msgstr "Tạo sự kiện"
 
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "「画像から生成」は、選んだモデルの絵柄で描き直します。顔や服も変わることがあります。"
+msgstr "\"Tạo từ hình ảnh\" vẽ lại theo phong cách của mô hình đã chọn. Khuôn mặt và quần áo cũng có thể thay đổi."
+
 #: app/components/pictor-run/pictor-run-chat.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-jump-button.tsx
 msgid "コメントを書く"
@@ -29228,8 +29265,8 @@ msgid "アドレスバーの左にある鍵（またはサイト情報）のア�
 msgstr "Nhấp vào biểu tượng ổ khóa (hoặc thông tin trang web) ở bên trái thanh địa chỉ, đổi “Thông báo” thành “Cho phép”, rồi tải lại trang."
 
 #: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
-msgid "画像修正リクエストを送信しました"
-msgstr "Đã gửi yêu cầu chỉnh sửa hình ảnh"
+#~ msgid "画像修正リクエストを送信しました"
+#~ msgstr "Đã gửi yêu cầu chỉnh sửa hình ảnh"
 
 #: app/routes/($lang)._main.plus._index/components/plus-promotion-showcase.tsx
 msgid "スタンダード・プレミアムの特典"
@@ -34253,6 +34290,10 @@ msgstr "PNG, JPG, WebP hoặc ảnh động (GIF / APNG / WebP)"
 msgid "このページはお散歩に出かけたみたいです。いっしょに別の作品を見ませんか？"
 msgstr "Trang này có vẻ đã đi dạo rồi. Bạn có muốn cùng xem các tác phẩm khác không?"
 
+#: app/routes/($lang).generation._index/utils/find-generation-submit-block.ts
+msgid "選んだ画像の構図を引き継いで、モデルの絵柄で描き直せます。顔や服を残したまま言葉で直す「AI画像修正」も使えます。無料のまま作るときは、画像を外してください。"
+msgstr "Giữ bố cục của ảnh và vẽ lại theo phong cách của mô hình. Bạn cũng có thể dùng \"Chỉnh sửa ảnh AI\" để sửa bằng lời mà vẫn giữ khuôn mặt và quần áo. Để tiếp tục miễn phí, hãy bỏ ảnh ra."
+
 #: app/routes/($lang)._main.posts.$post._index/components/comment-appeal-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/comment-report-dialog.tsx
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
@@ -34931,6 +34972,10 @@ msgstr "Làng tuyết"
 #: app/routes/($lang).generation_.studio/components/studio-motion-library-browser.tsx
 msgid "一時停止"
 msgstr "Tạm dừng"
+
+#: app/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog.tsx
+msgid "このまま生成"
+msgstr "Vẫn tạo"
 
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "登場人物を使うときは標準画質です"
@@ -36651,6 +36696,10 @@ msgstr "Lịch sử · {runningCount} đang tạo"
 msgid "使えるバージョンがありません"
 msgstr "Không có phiên bản nào khả dụng"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "写真のようなリアルな絵にして、ポーズはそのまま"
+msgstr "Làm cho chân thực như ảnh chụp, giữ nguyên tư thế"
+
 #: app/routes/products.$id/route.tsx
 #~ msgid "URL をコピーしました"
 #~ msgstr "Đã sao chép URL"
@@ -36793,6 +36842,10 @@ msgstr "Lượt thích có thể được ẩn danh (cài đặt riêng cho tác
 #: app/routes/($lang).settings._index/utils/settings-pages.ts
 msgid "Discord の名前の横に、レベルやバッジを出します"
 msgstr "Hiển thị cấp độ và huy hiệu bên cạnh tên Discord của bạn"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "例（押すと入ります）"
+msgstr "Ví dụ (chạm để điền)"
 
 #: app/utils/leave-survey.ts
 msgid "分からない・全体的に"
@@ -40790,6 +40843,10 @@ msgstr "Nếu bạn hủy, toàn bộ xu sẽ được hoàn lại. Sẽ tự đ
 #: app/utils/leave-survey.ts
 msgid "どの端末で使っていましたか？"
 msgstr "Dùng trên thiết bị nào?"
+
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "画像を修正しました。生成履歴で見られます"
+msgstr "Đã chỉnh sửa ảnh. Xem trong lịch sử tạo ảnh"
 
 #: app/routes/($lang).ip._index/route.tsx
 msgid "デバイス情報"
@@ -47787,6 +47844,10 @@ msgstr "Bạn có đủ xu premium. Vui lòng chọn xu premium ở trên."
 msgid "前のページ"
 msgstr "Trang trước"
 
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
+msgid "変えたいところと、そのまま残したいところを文章で書いてください。書いていないところは、元の画像に近いまま残りやすくなります。"
+msgstr "Hãy viết phần muốn thay đổi và phần muốn giữ nguyên. Những phần không nhắc đến thường vẫn gần giống ảnh gốc."
+
 #: app/config.ts
 msgctxt "meta"
 msgid "リリース情報"
@@ -50605,6 +50666,7 @@ msgid "見た目だけを決めます。服・動作・持ち物は②の場面�
 msgstr "Chỉ quyết định ngoại hình. Trang phục, hành động và vật phẩm sẽ được thêm ở bước ②. Nếu để trống, cô gái mẫu này sẽ được sử dụng."
 
 #: app/routes/($lang).generation_.chat/components/generation-chat-page.tsx
+#: app/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog.tsx
 msgid "この線画に色を塗って"
 msgstr "Hãy tô màu cho nét vẽ này"
 
@@ -53253,6 +53315,11 @@ msgctxt "server-error"
 msgid "必要個所のモザイクが規定より薄いか、無加工のため、モザイクの追加を実施しました。詳細は規約をご覧ください。"
 msgstr "Do các khu vực cần thiết bị mờ nhạt hơn quy định hoặc chưa được xử lý, chúng tôi đã thêm hiệu ứng làm mờ. Vui lòng xem điều khoản để biết thêm chi tiết."
 
+#. placeholder {0}: GENERATION_COIN_COST.nanoBanana
+#: app/routes/($lang).generation._index/components/config-view/ai-image-edit-card.tsx
+msgid "言葉で直す（AI画像修正・{0}コイン）"
+msgstr "Sửa bằng lời (Chỉnh sửa ảnh AI, {0} xu)"
+
 #: app/routes/($lang)._main.rankings._index/components/ranking-header.tsx
 msgid "最高いいね数で順位付け"
 msgstr "Xếp hạng theo lượt thích cao nhất"
@@ -54226,6 +54293,10 @@ msgstr "Bảo vệ các ảnh đã chọn. Ảnh đã bảo vệ sẽ không b�
 #: app/routes/($lang).generation._index/components/photo-composite/photo-composite-dialog.tsx
 msgid "③ キャラ"
 msgstr "③ Nhân vật"
+
+#: app/routes/($lang).generation._index/components/config-view/generation-config-reference-image.tsx
+msgid "元画像の構図や雰囲気を引き継いで、選んだモデルの絵柄で描き直します。"
+msgstr "Giữ bố cục và không khí của ảnh gốc, vẽ lại theo phong cách của mô hình đã chọn."
 
 #: app/routes/($lang).generation_.studio/utils/studio-catalog.ts
 msgid "サイドテーブル"

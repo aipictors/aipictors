@@ -18,6 +18,8 @@ import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 import { cn } from "~/lib/utils"
+import { AiImageEditSuggestionDialog } from "~/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog"
+import { GeminiImageModificationDialog } from "~/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog"
 import { GenerationCoinShortageDialog } from "~/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog"
 import { GenerationGeminiAllowanceNotice } from "~/routes/($lang).generation._index/components/submission-view/generation-gemini-allowance-notice"
 import { GenerationGeminiLimitDialog } from "~/routes/($lang).generation._index/components/submission-view/generation-gemini-limit-dialog"
@@ -31,6 +33,7 @@ import { GenerationPremiumCoinConfirmDialog } from "~/routes/($lang).generation.
 import { GenerationSubmitOperationParts } from "~/routes/($lang).generation._index/components/submission-view/generation-submit-operation-parts"
 import { LiteDayTrialFollowupDialog } from "~/routes/($lang).generation._index/components/submission-view/lite-day-trial-followup-dialog"
 import { GenerationMobileTabContext } from "~/routes/($lang).generation._index/contexts/generation-mobile-tab-context"
+import { useAiImageEditSuggestion } from "~/routes/($lang).generation._index/hooks/use-ai-image-edit-suggestion"
 import { useGeminiAllowance } from "~/routes/($lang).generation._index/hooks/use-gemini-allowance"
 import { useGenerationAutoSubmit } from "~/routes/($lang).generation._index/hooks/use-generation-auto-submit"
 import {
@@ -49,6 +52,7 @@ import { useGenerationTransparentBackground } from "~/routes/($lang).generation.
 import { useIsEditingTextField } from "~/routes/($lang).generation._index/hooks/use-is-editing-text-field"
 import { usePremiumCoinConfirm } from "~/routes/($lang).generation._index/hooks/use-premium-coin-confirm"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
+import { isImageEditInstruction } from "~/routes/($lang).generation._index/utils/ai-image-edit-suggestion"
 // 追加: 診断ログ
 import {
   logError,
@@ -89,6 +93,7 @@ import {
 } from "~/routes/($lang).generation._index/utils/premium-coin-confirm"
 import { requestGenerationTasks } from "~/routes/($lang).generation._index/utils/request-generation-tasks"
 import { usePremiumCoinGenerationSetting } from "~/routes/($lang).settings/components/premium-coin-generation-setting"
+import { trackGrowthEvent } from "~/utils/track-growth-event"
 import { uploadPublicImage } from "~/utils/upload-public-image"
 
 type Props = {
@@ -138,6 +143,10 @@ export function GenerationSubmissionView(props: Props) {
     settleGenerationNotice,
     confirmGenerationNotice,
   } = useGenerationNoticeConfirm()
+
+  const aiImageEditSuggestion = useAiImageEditSuggestion()
+
+  const [isAiImageEditOpen, setIsAiImageEditOpen] = useState(false)
 
   // 画像生成のメンテナンス中は生成ボタンを押せなくする（帯は生成画面の枠に出す）
   const generationMaintenance = useGenerationMaintenance()
@@ -429,6 +438,19 @@ export function GenerationSubmissionView(props: Props) {
         toast(i18n._(submitBlock.toast))
       }
       return
+    }
+
+    // 元の画像のどこを直すかを書いているなら、その指示が通る AI 画像修正を案内する
+    if (
+      generationType === "IMAGE_TO_IMAGE" &&
+      context.config.modelType !== "GEMINI" &&
+      context.config.controlNetImageBase64 === null &&
+      isImageEditInstruction(context.config.promptText)
+    ) {
+      const choice = await aiImageEditSuggestion.suggest()
+      trackGrowthEvent("ai_image_edit_suggestion", choice)
+      if (choice === "edit") setIsAiImageEditOpen(true)
+      if (choice !== "proceed") return
     }
 
     const userId = context.user?.id ?? null
@@ -953,6 +975,20 @@ export function GenerationSubmissionView(props: Props) {
         passType={subscription ?? null}
         resetsAt={geminiAllowance?.resetsAt ?? null}
       />
+      <AiImageEditSuggestionDialog
+        open={aiImageEditSuggestion.isOpen}
+        onEdit={() => aiImageEditSuggestion.settle("edit")}
+        onProceed={() => aiImageEditSuggestion.settle("proceed")}
+        onClose={() => aiImageEditSuggestion.settle("cancel")}
+      />
+      {isAiImageEditOpen && context.config.i2iImageBase64 !== "" && (
+        <GeminiImageModificationDialog
+          isOpen={isAiImageEditOpen}
+          onClose={() => setIsAiImageEditOpen(false)}
+          imageUrl={context.config.i2iImageBase64}
+          initialInstruction={context.config.promptText}
+        />
+      )}
       <GenerationNoticeDialog
         notice={generationNoticeDialogMode === null ? null : generationNotice}
         mode={generationNoticeDialogMode ?? "info"}

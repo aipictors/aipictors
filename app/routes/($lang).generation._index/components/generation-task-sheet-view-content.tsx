@@ -652,11 +652,7 @@ export function GenerationTaskSheetViewContent(props: Props) {
         <GeminiImageModificationDialog
           isOpen={props.showAiModificationDialog}
           onClose={() => props.setShowAiModificationDialog(false)}
-          taskId={props.task.id}
-          token={userToken}
           imageUrl={normalizeGenerativeFileUrl(props.task.imageUrl)}
-          userNanoid={props.userNanoid}
-          originalPrompt={props.task.prompt || ""}
         />
       )}
     </>
