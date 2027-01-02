@@ -46089,6 +46089,11 @@ msgstr "Feature requests and bug reports are welcome on Discord."
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} parts"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "We have just sent a verification email. Please check your inbox. If you do not receive it, please wait about a minute and try again."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47054,6 +47059,11 @@ msgstr "Lite day pass: up to 4 per run until midnight (JST)"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Embed code copied. Paste it into the HTML of your blog or site."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Too many verification emails have been sent. Please wait about an hour and try again."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

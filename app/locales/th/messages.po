@@ -46084,6 +46084,11 @@ msgstr "รับข้อเสนอแนะและแจ้งปัญห
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} ส่วน"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "ส่งอีเมลยืนยันแล้ว โปรดตรวจสอบกล่องจดหมายของคุณ หากไม่ได้รับอีเมล โปรดรอประมาณ 1 นาทีแล้วลองใหม่อีกครั้ง"
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47049,6 +47054,11 @@ msgstr "ทดลองใช้ Lite 1 วัน: สร้างได้ส�
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "คัดลอกโค้ดฝังแล้ว วางใน HTML ของบล็อกหรือเว็บไซต์ของคุณ"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "ส่งอีเมลยืนยันจำนวนครั้งมากเกินไป โปรดรอประมาณ 1 ชั่วโมงแล้วลองใหม่อีกครั้ง"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

@@ -46082,6 +46082,11 @@ msgstr "欢迎在 Discord 上提出功能需求和报告故障。"
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} 部分"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "已发送验证邮件。请检查你的邮箱。如果没有收到，请等待约 1 分钟后再次尝试。"
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47047,6 +47052,11 @@ msgstr "Lite 1日体验中：直到今晚24点，每次最多可生成4张"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "已复制嵌入代码。请粘贴到博客等网站的 HTML 中。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "验证邮件发送次数过多。请在 1 小时后再试。"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

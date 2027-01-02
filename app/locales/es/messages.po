@@ -46081,6 +46081,11 @@ msgstr "Las solicitudes de funciones y los reportes de errores son bienvenidos e
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} partes"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Acabamos de enviar un correo de verificación. Por favor, revisa tu bandeja de entrada. Si no lo recibes, espera un minuto e inténtalo de nuevo."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47046,6 +47051,11 @@ msgstr "Prueba de un día Lite: hasta 4 imágenes por vez hasta las 24:00 (JST) 
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Se copió el código para insertar. Pégalo en el HTML de tu blog o sitio."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Se han enviado demasiados correos de verificación. Por favor, espera una hora e inténtalo de nuevo."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

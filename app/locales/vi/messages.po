@@ -46083,6 +46083,11 @@ msgstr "Bạn cũng có thể gửi yêu cầu và báo lỗi trên Discord."
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} phần"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Chúng tôi vừa gửi email xác thực. Vui lòng kiểm tra hộp thư đến. Nếu bạn không nhận được, hãy đợi khoảng một phút rồi thử lại."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47048,6 +47053,11 @@ msgstr "Đang trải nghiệm Lite 1 ngày: có thể tạo tối đa 4 ảnh m�
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Đã sao chép mã nhúng. Vui lòng dán vào HTML của blog hoặc trang web."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Số lần gửi email xác thực đã vượt quá giới hạn. Vui lòng đợi khoảng một giờ rồi thử lại."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

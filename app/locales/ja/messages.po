@@ -46082,6 +46082,11 @@ msgstr "Discord では要望や不具合の報告も受け付けています。"
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} パート"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47047,6 +47052,11 @@ msgstr "ライト1日体験中：今日の24時まで1回4枚まで作れます"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

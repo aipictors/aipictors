@@ -46084,6 +46084,11 @@ msgstr "Richieste e segnalazioni di bug sono benvenute su Discord."
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} parti"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Abbiamo appena inviato un’email di verifica. Controlla la tua casella di posta. Se non la ricevi, attendi circa un minuto e riprova."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47049,6 +47054,11 @@ msgstr "Pass giornaliero Lite: puoi generare fino a 4 immagini alla volta fino a
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Codice di incorporamento copiato. Incollalo nell'HTML del tuo blog o sito."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Hai inviato troppe email di verifica. Attendi circa un’ora e riprova."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

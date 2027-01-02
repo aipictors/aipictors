@@ -46083,6 +46083,11 @@ msgstr "Les demandes de fonctionnalités et les signalements de bugs sont égale
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} parties"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Nous venons de vous envoyer un e-mail de vérification. Veuillez vérifier votre boîte de réception. Si vous ne le recevez pas, veuillez patienter une minute environ avant de réessayer."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47048,6 +47053,11 @@ msgstr "Essai Lite 1 jour : générez jusqu'à 4 images à la fois jusqu'à minu
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Code d'intégration copié. Collez-le dans le HTML de votre blog."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Trop d'e-mails de vérification ont été envoyés. Veuillez patienter environ une heure avant de réessayer."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

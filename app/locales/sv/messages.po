@@ -46083,6 +46083,11 @@ msgstr "Du är välkommen med funktionsförfrågningar och felrapporter på Disc
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} delar"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Vi har precis skickat ett verifieringsmejl. Vänligen kontrollera din inkorg. Om du inte får det, vänligen vänta ungefär en minut och försök igen."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47048,6 +47053,11 @@ msgstr "Lite-dagspass: upp till 4 åt gången fram till midnatt (JST)"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Inbäddningskod kopierad. Klistra in den i HTML-koden för din blogg eller webbplats."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "För många verifieringsmejl har skickats. Vänligen vänta ungefär en timme och försök igen."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

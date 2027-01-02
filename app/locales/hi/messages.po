@@ -46081,6 +46081,11 @@ msgstr "फ़ीचर के सुझाव और बग रिपोर्�
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} पार्ट्स"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "हमने अभी-अभी एक वेरिफिकेशन ईमेल भेजा है। कृपया अपना इनबॉक्स चेक करें। यदि आपको ईमेल नहीं मिलता है, तो कृपया एक मिनट रुकें और फिर से प्रयास करें।"
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47046,6 +47051,11 @@ msgstr "Lite 1-दिन पास: आधी रात (JST) तक एक ब�
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "एम्बेड कोड कॉपी हो गया है। इसे अपने ब्लॉग या साइट के HTML में पेस्ट करें।"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "बहुत अधिक बार वेरिफिकेशन ईमेल भेजे गए हैं। कृपया एक घंटे रुकें और फिर से प्रयास करें।"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

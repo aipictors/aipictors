@@ -46082,6 +46082,11 @@ msgstr "Solicitações de recursos e relatórios de bugs são bem-vindos no Disc
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} partes"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Enviamos um e-mail de verificação. Por favor, verifique sua caixa de entrada. Se você não recebê-lo, aguarde cerca de um minuto e tente novamente."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47047,6 +47052,11 @@ msgstr "Passe diário Lite: gere até 4 por vez até meia-noite de hoje (JST)"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Código de incorporação copiado. Cole-o no HTML do seu blog ou site."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "O número de e-mails de verificação enviados excedeu o limite. Por favor, aguarde cerca de uma hora e tente novamente."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

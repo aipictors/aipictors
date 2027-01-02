@@ -46081,6 +46081,11 @@ msgstr "В Discord можно оставлять пожелания и сооб�
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} частей"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Мы только что отправили письмо для подтверждения. Пожалуйста, проверьте свою электронную почту. Если письмо не пришло, подождите около минуты и попробуйте снова."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47046,6 +47051,11 @@ msgstr "Дневной пропуск Lite: до 4 изображений за �
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Код для встраивания скопирован. Вставьте его в HTML вашего блога или сайта."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Вы отправили слишком много писем для подтверждения. Пожалуйста, подождите около часа и попробуйте снова."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"

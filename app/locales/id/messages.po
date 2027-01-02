@@ -46083,6 +46083,11 @@ msgstr "Permintaan fitur dan laporan bug juga dapat dikirim melalui Discord."
 msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} bagian"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+msgstr "Email verifikasi baru saja dikirim. Silakan periksa kotak masuk Anda. Jika tidak menerimanya, harap tunggu sekitar satu menit lalu coba lagi."
+
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
 #: app/components/market/market-linked-works.tsx
@@ -47048,6 +47053,11 @@ msgstr "Uji coba harian Lite: Buat hingga 4 per kali hingga tengah malam ini"
 #: app/routes/($lang)._main.posts.$post._index/components/work-action-copy-embed.tsx
 msgid "埋め込みコードをコピーしました。ブログなどのHTMLに貼り付けてください。"
 msgstr "Kode sematan disalin. Tempelkan ke HTML blog atau situs Anda."
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送った回数が多すぎます。1 時間ほどおいてからお試しください"
+msgstr "Terlalu banyak email verifikasi yang dikirim. Harap tunggu sekitar satu jam lalu coba lagi."
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "金"
