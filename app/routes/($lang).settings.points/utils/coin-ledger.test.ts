@@ -113,6 +113,48 @@ describe("getLedgerLabel", () => {
   })
 })
 
+describe("推した相手", () => {
+  const supported = (id: number, userId: string, name: string | null) =>
+    row({
+      id,
+      reason: "coin support",
+      source: `profile-support:${id}`,
+      supportRecipient: { userId, name },
+    })
+
+  test("名前とその人のページを出し、名前が分からなければ今までの文にする", () => {
+    expect(getLedgerLabel(supported(1, "7", "ねこ"), t)).toBe(
+      "ねこさんを推した",
+    )
+    expect(getLedgerHref(supported(1, "7", "ねこ"))).toBe("/users/7")
+    expect(getLedgerLabel(supported(1, "7", null), t)).toBe("ユーザーを推した")
+    const comment = row({
+      reason: "work-comment-support",
+      source: "work-comment:55:x",
+      supportRecipient: { userId: "7", name: "ねこ" },
+    })
+    expect(getLedgerLabel(comment, t)).toBe("ねこさんをコメントで推した")
+    expect(getLedgerHref(comment)).toBe("/posts/55")
+  })
+
+  test("続けて推しても、相手が違えば 1 行にまとめない", () => {
+    const [day] = groupLedgerByDay(
+      [
+        supported(4, "7", "ねこ"),
+        supported(3, "7", "ねこ"),
+        supported(2, "8", "ねこ"),
+        supported(1, "9", "いぬ"),
+      ],
+      t,
+    )
+    expect(day.groups.map((g) => [g.label, g.href, g.count])).toEqual([
+      ["ねこさんを推した", "/users/7", 2],
+      ["ねこさんを推した", "/users/8", 1],
+      ["いぬさんを推した", "/users/9", 1],
+    ])
+  })
+})
+
 describe("formatExpiry", () => {
   test("00:00 ちょうどは前の日の 24:00 と出す", () => {
     // 2026-11-03 00:00 JST

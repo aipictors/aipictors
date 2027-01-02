@@ -4971,6 +4971,10 @@ msgstr "R18 ИИ-фото"
 msgid "新しいユーザID"
 msgstr "Новый ID пользователя"
 
+#: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
+msgid "{recipientName}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
 msgstr "У вас есть несохраненные изменения"
@@ -10919,6 +10923,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けに、過去に人気だったR18のAIイラストを毎日選び直して紹介します。年別・春夏秋冬・殿堂から探せます。"
 msgstr "Каждый день мы отбираем популярные в прошлом ИИ-иллюстрации R18 для пользователей старше 18 лет. Вы можете искать их по годам, сезонам или в Зале славы."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
 msgstr "Сортировать вручную"
@@ -16350,6 +16358,10 @@ msgstr "Восстановить"
 msgid "無題のストーリー"
 msgstr "История без названия"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
 msgstr "Связанные теги"
@@ -19683,6 +19695,10 @@ msgstr "Искать без «{word}»"
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
 msgstr "Специальные модели (Flux, Gemini) требуют слишком много монет"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ファイルから選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29031,6 +29047,10 @@ msgstr "Пример после вырезания"
 msgid "または"
 msgstr "или"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんをコメントで推した"
+msgstr ""
+
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
 #. placeholder {0}: request.planTitle
@@ -30994,6 +31014,10 @@ msgstr "Сбросить фильтры"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "モザイクが足りていません"
 msgstr "Недостаточно мозаики"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "ファイルから追加"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45319,6 +45343,10 @@ msgstr "Введите время по японскому стандартном
 msgid "ミュートしたユーザの作品を表示する"
 msgstr "Показывать работы заглушённых пользователей"
 
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "Каждый может предложить до 5 тем в месяц. Если 3 ваши темы за месяц уже приняты, приоритет отдается предложениям других пользователей."
@@ -48380,6 +48408,10 @@ msgstr "Текст для генерации"
 #: app/components/market/market-product-editor.tsx
 msgid "自分の商品だけ編集できます"
 msgstr "Вы можете редактировать только свои товары"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ドライブ・ダウンロードなど"
+msgstr ""
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"

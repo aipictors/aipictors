@@ -4971,6 +4971,10 @@ msgstr "Photos IA R18"
 msgid "新しいユーザID"
 msgstr "Nouvel ID utilisateur"
 
+#: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
+msgid "{recipientName}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
 msgstr "Vous avez des modifications non enregistrées"
@@ -10920,6 +10924,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けに、過去に人気だったR18のAIイラストを毎日選び直して紹介します。年別・春夏秋冬・殿堂から探せます。"
 msgstr "Illustrations IA R18 populaires du passé, sélectionnées chaque jour pour les plus de 18 ans. Parcourez par année, par saison ou depuis le panthéon."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
 msgstr "Ordre manuel"
@@ -16351,6 +16359,10 @@ msgstr "Restaurer"
 msgid "無題のストーリー"
 msgstr "Histoire sans titre"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
 msgstr "Tags associés"
@@ -19685,6 +19697,10 @@ msgstr "Rechercher sans « {word} »"
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
 msgstr "Les modèles spéciaux (Flux, Gemini) coûtent trop cher"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ファイルから選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29033,6 +29049,10 @@ msgstr "Exemple après détourage"
 msgid "または"
 msgstr "ou"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんをコメントで推した"
+msgstr ""
+
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
 #. placeholder {0}: request.planTitle
@@ -30996,6 +31016,10 @@ msgstr "Réinitialiser les filtres"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "モザイクが足りていません"
 msgstr "La mosaïque est insuffisante"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "ファイルから追加"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45321,6 +45345,10 @@ msgstr "Veuillez saisir l'heure du Japon (JST). Elle sera également enregistré
 msgid "ミュートしたユーザの作品を表示する"
 msgstr "Afficher les œuvres des utilisateurs masqués"
 
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "Jusqu'à 5 propositions de thème par personne et par mois. Si 3 de vos propositions sont adoptées dans le même mois, la priorité sera donnée aux propositions des autres personnes s'ils en ont une."
@@ -48382,6 +48410,10 @@ msgstr "Image à générer"
 #: app/components/market/market-product-editor.tsx
 msgid "自分の商品だけ編集できます"
 msgstr "Vous ne pouvez modifier que vos propres produits"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ドライブ・ダウンロードなど"
+msgstr ""
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"

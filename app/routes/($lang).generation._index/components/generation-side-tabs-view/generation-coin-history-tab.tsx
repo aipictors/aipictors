@@ -31,6 +31,8 @@ type LedgerItem = {
   reason: string | null
   source: string | null
   createdAt: number
+  /** 推した相手（推した行だけ） */
+  supportRecipient?: { userId: string; name: string | null }
 }
 
 type SummaryResponse = {
@@ -93,6 +95,11 @@ export function GenerationCoinHistoryTab() {
 
   const getHistoryDetail = (row: LedgerItem) => {
     const reason = row.reason ?? ""
+
+    const recipientName = row.supportRecipient?.name
+    if (recipientName) {
+      return t`${recipientName}さんを推した`
+    }
 
     if (reason === "image-generation:text_to_image") {
       return t({ message: `通常生成`, context: "Standard generation" })

@@ -4971,6 +4971,10 @@ msgstr "ภาพถ่าย AI R18"
 msgid "新しいユーザID"
 msgstr "ID ผู้ใช้ใหม่"
 
+#: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
+msgid "{recipientName}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
 msgstr "มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก"
@@ -10920,6 +10924,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けに、過去に人気だったR18のAIイラストを毎日選び直して紹介します。年別・春夏秋冬・殿堂から探せます。"
 msgstr "ภาพวาด AI R18 ยอดนิยมในอดีต คัดเลือกใหม่ทุกวันสำหรับผู้ที่มีอายุ 18 ปีขึ้นไป ค้นหาตามปี ฤดูกาล หรือหอเกียรติยศ"
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
 msgstr "เรียงด้วยตนเอง"
@@ -16351,6 +16359,10 @@ msgstr "กู้คืน"
 msgid "無題のストーリー"
 msgstr "เรื่องราวที่ไม่มีชื่อ"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
 msgstr "แท็กที่เกี่ยวข้อง"
@@ -19685,6 +19697,10 @@ msgstr "ค้นหาโดยไม่รวม \"{word}\""
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
 msgstr "ใช้เหรียญเยอะเกินไปสำหรับ Flux, Gemini ฯลฯ"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ファイルから選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29034,6 +29050,10 @@ msgstr "ตัวอย่างหลังตัดพื้นหลัง"
 msgid "または"
 msgstr "หรือ"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんをコメントで推した"
+msgstr ""
+
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
 #. placeholder {0}: request.planTitle
@@ -30997,6 +31017,10 @@ msgstr "รีเซ็ตตัวกรอง"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "モザイクが足りていません"
 msgstr "โมเสกไม่เพียงพอ"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "ファイルから追加"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45322,6 +45346,10 @@ msgstr "ระบุเวลาตามเวลาญี่ปุ่น (JST)
 msgid "ミュートしたユーザの作品を表示する"
 msgstr "แสดงผลงานของผู้ใช้ที่ปิดเสียง"
 
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "เสนอหัวข้อได้สูงสุด 5 รายการต่อคนในหนึ่งเดือน หากได้รับการคัดเลือก 3 รายการในเดือนเดียวกัน จะต้องให้สิทธิ์ผู้เสนอรายอื่นในวันที่มีข้อเสนออื่น"
@@ -48383,6 +48411,10 @@ msgstr "รูปภาพที่อยากสร้าง"
 #: app/components/market/market-product-editor.tsx
 msgid "自分の商品だけ編集できます"
 msgstr "คุณแก้ไขได้เฉพาะสินค้าของคุณเองเท่านั้น"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ドライブ・ダウンロードなど"
+msgstr ""
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"

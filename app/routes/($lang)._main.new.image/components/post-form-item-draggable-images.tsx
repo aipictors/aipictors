@@ -3,6 +3,7 @@ import {
   ArrowDownAZIcon,
   ArrowLeftRightIcon,
   CheckIcon,
+  FolderOpenIcon,
   LayoutGrid,
   LayoutPanelTop,
   PencilLineIcon,
@@ -36,6 +37,7 @@ import {
   type PNGInfo,
 } from "~/utils/get-extract-info-from-png"
 import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
+import { pickAnyFiles, toSupportedFiles } from "~/utils/pick-any-files"
 import { toPostImageDataUrl } from "~/utils/to-post-image-data-url"
 
 type Props = {
@@ -344,6 +346,21 @@ export function PostFormItemDraggableImages(props: Props) {
     }
   }
 
+  /** ドライブ・ダウンロードなどから足す（スマホの「画像を追加」は写真の画面しか出ない） */
+  const openFilePicker = () => {
+    pickAnyFiles((files) => {
+      const images = toSupportedFiles(files).filter((file) =>
+        file.type.startsWith("image/"),
+      )
+      if (images.length < files.length) {
+        toast(tl`JPEG・PNG・GIF・WEBP・BMP の画像を選んでください`)
+      }
+      if (images.length > 0) {
+        void handleAcceptedFiles(images)
+      }
+    })
+  }
+
   const replaceInputRef = useRef<HTMLInputElement>(null)
   const replaceTargetIdRef = useRef<number | null>(null)
 
@@ -461,6 +478,20 @@ export function PostFormItemDraggableImages(props: Props) {
             )}
           </button>
         )}
+        {props.items.length === 0 && !props.isOnlyMove && (
+          <div className="mb-4 flex justify-center">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="hidden h-9 [@media(any-pointer:coarse)]:inline-flex"
+              onClick={openFilePicker}
+            >
+              <FolderOpenIcon className="mr-1.5 size-4" />
+              {tl`ファイルから追加`}
+            </Button>
+          </div>
+        )}
         {props.items.length !== 0 && (
           <div className="flex flex-wrap items-center gap-2 px-2 pt-2">
             {props.items.length >= 2 && (
@@ -517,6 +548,19 @@ export function PostFormItemDraggableImages(props: Props) {
                 {tl`逆の順にする`}
               </Button>
             )}
+            {!props.isOnlyMove &&
+              props.items.length !== props.maxItemsCount && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="hidden h-9 [@media(any-pointer:coarse)]:inline-flex"
+                  onClick={openFilePicker}
+                >
+                  <FolderOpenIcon className="mr-1.5 size-4" />
+                  {tl`ファイルから追加`}
+                </Button>
+              )}
             <div className="ml-auto flex flex-wrap items-center justify-end gap-1">
               <fieldset className="relative mr-1 inline-flex rounded-full border bg-muted/40 p-0.5">
                 <legend className="sr-only">{tl`サムネイルの見せ方`}</legend>

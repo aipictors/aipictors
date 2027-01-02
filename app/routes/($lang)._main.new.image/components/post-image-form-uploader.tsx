@@ -1,6 +1,7 @@
 import { plural } from "@lingui/core/macro"
 import { useLingui } from "@lingui/react/macro"
 import {
+  FolderOpenIcon,
   ImageIcon,
   Loader2Icon,
   ShieldCheckIcon,
@@ -52,6 +53,7 @@ import {
 import { getImageItemsSizeText } from "~/utils/image-items-size-text"
 import { toLocalizedErrorMessage } from "~/utils/localized-error-message"
 import { notifyRejectedFiles } from "~/utils/notify-rejected-files"
+import { pickAnyFiles, toSupportedFiles } from "~/utils/pick-any-files"
 import { toPostImageDataUrl } from "~/utils/to-post-image-data-url"
 import {
   getVideoUploadLimits,
@@ -446,6 +448,21 @@ export function PostImageFormUploader(props: Props) {
     input.click()
   }
 
+  const openFilePicker = () => {
+    pickAnyFiles((files) => {
+      const supported = toSupportedFiles(files)
+      if (supported.length < files.length) {
+        toast(
+          tl`JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください`,
+        )
+      }
+      if (supported.length === 0) {
+        return
+      }
+      void handleMixedFiles(supported)
+    })
+  }
+
   useEffect(() => {
     const files = consumeDroppedImageFiles()
 
@@ -549,6 +566,24 @@ export function PostImageFormUploader(props: Props) {
                   <VideoIcon className="size-6" />
                 </div>
                 <span className="font-medium text-sm">{tl`動画を選択`}</span>
+              </button>
+              {/* スマホの「画像を選択」は写真の画面しか出ないので、ドライブなどから選ぶ入口を分ける。PC は同じ画面なので出さない */}
+              <button
+                type="button"
+                onClick={openFilePicker}
+                className="col-span-2 hidden items-center justify-center gap-3 rounded-xl border bg-background p-3 transition-colors hover:bg-muted sm:min-w-40 [@media(any-pointer:coarse)]:flex"
+              >
+                <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">
+                  <FolderOpenIcon className="size-5" />
+                </div>
+                <span className="text-left">
+                  <span className="block font-medium text-sm">
+                    {tl`ファイルから選ぶ`}
+                  </span>
+                  <span className="block text-muted-foreground text-xs">
+                    {tl`ドライブ・ダウンロードなど`}
+                  </span>
+                </span>
               </button>
             </div>
             <p className="text-muted-foreground text-xs leading-5">

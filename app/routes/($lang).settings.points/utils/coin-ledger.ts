@@ -15,6 +15,8 @@ export type LedgerItem = {
   reason: string | null
   source: string | null
   createdAt: number
+  /** 推した相手（推した行だけ。名前が取れなければ null） */
+  supportRecipient?: { userId: string; name: string | null }
 }
 
 export type LedgerFilter = "all" | "received" | "used" | "expired"
@@ -176,15 +178,19 @@ export const getLedgerLabel = (row: LedgerItem, i18n: I18n) => {
 
   if (reason === "work-comment-support") {
     // 受け取った側の行も同じ理由で入るので、増えた行は「推してもらった」
-    return row.delta > 0
-      ? i18n._(msg`コメントで推してもらった`)
+    if (row.delta > 0) return i18n._(msg`コメントで推してもらった`)
+    const name = row.supportRecipient?.name
+    return name
+      ? i18n._(msg`${name}さんをコメントで推した`)
       : i18n._(msg`コメントで推した`)
   }
 
   if (reason === "coin support" || source.startsWith("profile-support:")) {
     // 受け取った側の行も同じ理由で入るので、増えた行は「推してもらった」
-    return row.delta > 0
-      ? i18n._(msg`推してもらった`)
+    if (row.delta > 0) return i18n._(msg`推してもらった`)
+    const name = row.supportRecipient?.name
+    return name
+      ? i18n._(msg`${name}さんを推した`)
       : i18n._(msg`ユーザーを推した`)
   }
 
@@ -233,11 +239,12 @@ export const getLedgerLabel = (row: LedgerItem, i18n: I18n) => {
 
 /**
  * 行に関係するページ。コメントの推しは source が work-comment:<作品 ID>:… なので、その作品を開く
- * （コメントを消すと推しの行き先が分からなくなっていた）
+ * （コメントを消すと推しの行き先が分からなくなっていた）。プロフィールからの推しは、推した相手のページを開く
  */
 export const getLedgerHref = (row: LedgerItem): string | null => {
   const match = (row.source ?? "").match(/^work-comment:(\d+):/)
-  return match ? `/posts/${match[1]}` : null
+  if (match) return `/posts/${match[1]}`
+  return row.supportRecipient ? `/users/${row.supportRecipient.userId}` : null
 }
 
 export const matchesLedgerFilter = (row: LedgerItem, filter: LedgerFilter) => {

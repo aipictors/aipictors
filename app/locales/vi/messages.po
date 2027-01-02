@@ -4971,6 +4971,10 @@ msgstr "Ảnh AI R18"
 msgid "新しいユーザID"
 msgstr "ID người dùng mới"
 
+#: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
+msgid "{recipientName}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
 msgstr "Có thay đổi chưa được lưu"
@@ -10920,6 +10924,10 @@ msgctxt "meta"
 msgid "18歳以上の方向けに、過去に人気だったR18のAIイラストを毎日選び直して紹介します。年別・春夏秋冬・殿堂から探せます。"
 msgstr "Giới thiệu lại mỗi ngày những hình ảnh AI R18 nổi tiếng trước đây dành cho người trên 18 tuổi. Bạn có thể tìm theo năm, xuân hạ thu đông, hoặc đại sảnh danh vọng."
 
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
+msgstr ""
+
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
 msgstr "Sắp xếp thủ công"
@@ -16351,6 +16359,10 @@ msgstr "Khôi phục"
 msgid "無題のストーリー"
 msgstr "Câu chuyện chưa đặt tên"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんを推した"
+msgstr ""
+
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
 msgstr "Thẻ liên quan"
@@ -19685,6 +19697,10 @@ msgstr "Tìm kiếm không bao gồm \"{word}\""
 #: app/utils/leave-survey.ts
 msgid "Flux・Gemini などのコインが重い"
 msgstr "Tốn quá nhiều xu cho các mô hình như Flux, Gemini"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ファイルから選ぶ"
+msgstr ""
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29033,6 +29049,10 @@ msgstr "Ví dụ sau khi cắt"
 msgid "または"
 msgstr "hoặc"
 
+#: app/routes/($lang).settings.points/utils/coin-ledger.ts
+msgid "{name}さんをコメントで推した"
+msgstr ""
+
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
 #. placeholder {0}: request.planTitle
@@ -30996,6 +31016,10 @@ msgstr "Đặt lại bộ lọc"
 #: app/lib/moderation/moderation-report-guide.ts
 msgid "モザイクが足りていません"
 msgstr "Mosaic không đủ"
+
+#: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
+msgid "ファイルから追加"
+msgstr ""
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45321,6 +45345,10 @@ msgstr "Vui lòng nhập theo giờ Nhật Bản. Thời gian lưu cũng sẽ đ
 msgid "ミュートしたユーザの作品を表示する"
 msgstr "Hiển thị tác phẩm của người dùng đã tắt tiếng"
 
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
+msgstr ""
+
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
 msgstr "Mỗi người có thể đề xuất tối đa 5 chủ đề trong cùng một tháng. Nếu có 3 đề xuất của bạn được chọn trong tháng, bạn sẽ nhường quyền cho đề xuất của người khác vào những ngày có trùng đề xuất."
@@ -48382,6 +48410,10 @@ msgstr "Ảnh muốn tạo"
 #: app/components/market/market-product-editor.tsx
 msgid "自分の商品だけ編集できます"
 msgstr "Bạn chỉ có thể chỉnh sửa sản phẩm của chính mình"
+
+#: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
+msgid "ドライブ・ダウンロードなど"
+msgstr ""
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"
