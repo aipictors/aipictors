@@ -38,7 +38,7 @@ import {
 } from "~/utils/login-flow"
 
 /** 確認メールをもう一度送れるようになるまでの秒数 */
-const RESEND_SECONDS = 60
+const RESEND_SECONDS = 30
 
 function LastUsedBadge() {
   const { t } = useLingui()

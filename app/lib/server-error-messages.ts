@@ -23,7 +23,7 @@ const knownMessages: readonly [key: string, descriptor: MessageDescriptor][] = [
   ["アニメーションのアイコン・ヘッダーは Aipictors+（有料プラン）の特典です。静止画を選ぶか、プランに加入してからお試しください", msg({ message: "アニメーションのアイコン・ヘッダーは Aipictors+（有料プラン）の特典です。静止画を選ぶか、プランに加入してからお試しください。", context: "server-error" })],
   ["この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません", msg({ message: "この Google Play の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません", context: "server-error" })],
   ["この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません", msg({ message: "この App Store の購入は別の Aipictors アカウントに紐付いているため、このアカウントには反映できません", context: "server-error" })],
-  ["認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください", msg({ message: "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください", context: "server-error" })],
+  ["認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください", msg({ message: "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください", context: "server-error" })],
   ["お試し生成が終了しました、画面更新して再度実行し本人確認（Google または LINE）を完了してください", msg({ message: "お試し生成が終了しました、画面更新して再度実行し本人確認（Google または LINE）を完了してください。", context: "server-error" })],
   ["FANZA のサークルは、FANZA（dmm.co.jp）のサークルのページの URL で入力してください", msg({ message: "FANZA のサークルは、FANZA（dmm.co.jp）のサークルのページの URL で入力してください。", context: "server-error" })],
   ["児童ポルノと誤認される恐れがあったため、非公開とさせていただきました。判断例については規約をご参照ください", msg({ message: "児童ポルノと誤認される恐れがあったため、非公開とさせていただきました。判断例については規約をご参照ください。", context: "server-error" })],
