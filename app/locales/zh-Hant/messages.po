@@ -19944,6 +19944,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "有 {suggestedCount} 張圖片可能有需要打馬賽克的部分（建議的馬賽克尚未套用）。仍要發布嗎？\n"
 "（此為自動判定，可能有誤。按「取消」可返回）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "驗證信件已寄出。請檢查您的電子郵件信箱。若未收到，請稍候 30 秒後再試一次。"
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46083,9 +46088,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} 個部分"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "驗證信件已寄出，請查收您的信箱。若未收到，請稍候約 1 分鐘後再試一次。"
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "驗證信件已寄出，請查收您的信箱。若未收到，請稍候約 1 分鐘後再試一次。"
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

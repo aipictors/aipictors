@@ -19944,6 +19944,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "{suggestedCount} इमेज में ऐसे हिस्से हो सकते हैं जिन पर मोज़ेक की ज़रूरत है (सुझाया गया मोज़ेक लागू नहीं है)। फिर भी पोस्ट करें?\n"
 "(जाँच अपने आप होती है और गलत हो सकती है। वापस जाने के लिए रद्द करें)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "हमने अभी एक वेरिफिकेशन ईमेल भेजा है। कृपया अपना इनबॉक्स चेक करें। यदि आपको ईमेल नहीं मिलता है, तो कृपया 30 सेकंड प्रतीक्षा करें और पुनः प्रयास करें"
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46082,9 +46087,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} पार्ट्स"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "हमने अभी-अभी एक वेरिफिकेशन ईमेल भेजा है। कृपया अपना इनबॉक्स चेक करें। यदि आपको ईमेल नहीं मिलता है, तो कृपया एक मिनट रुकें और फिर से प्रयास करें।"
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "हमने अभी-अभी एक वेरिफिकेशन ईमेल भेजा है। कृपया अपना इनबॉक्स चेक करें। यदि आपको ईमेल नहीं मिलता है, तो कृपया एक मिनट रुकें और फिर से प्रयास करें।"
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

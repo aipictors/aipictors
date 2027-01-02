@@ -19951,6 +19951,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "{suggestedCount} image(s) may have areas that need a mosaic (the suggested mosaic is not applied). Post anyway?\n"
 "(The check is automatic and can be wrong. Cancel to go back)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "A verification email has just been sent. Please check your inbox. If you do not receive it, please wait about 30 seconds and try again."
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46090,9 +46095,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} parts"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "We have just sent a verification email. Please check your inbox. If you do not receive it, please wait about a minute and try again."
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "We have just sent a verification email. Please check your inbox. If you do not receive it, please wait about a minute and try again."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

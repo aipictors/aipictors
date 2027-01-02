@@ -19946,6 +19946,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "{suggestedCount} bild(er) kan ha områden som behöver mosaik (den föreslagna mosaiken har inte tillämpats). Vill du publicera ändå?\n"
 "(Kontrollen är automatisk och kan ha fel. Avbryt för att gå tillbaka)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "Ett verifieringsmejl har precis skickats. Vänligen kontrollera din inkorg. Om du inte får något mejl, vänta i cirka 30 sekunder och försök igen."
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46084,9 +46089,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} delar"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "Vi har precis skickat ett verifieringsmejl. Vänligen kontrollera din inkorg. Om du inte får det, vänligen vänta ungefär en minut och försök igen."
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "Vi har precis skickat ett verifieringsmejl. Vänligen kontrollera din inkorg. Om du inte får det, vänligen vänta ungefär en minut och försök igen."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

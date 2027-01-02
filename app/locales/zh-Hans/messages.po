@@ -19944,6 +19944,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "{suggestedCount} 张图片中可能有需要打码的部分（尚未应用建议的打码）。仍要发布吗？\n"
 "（这是自动检测，可能会有误判。取消将返回发布页面）"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "验证邮件已发送，请检查您的收件箱。如果未收到，请等待约30秒后重试。"
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46083,9 +46088,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} 部分"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "已发送验证邮件。请检查你的邮箱。如果没有收到，请等待约 1 分钟后再次尝试。"
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "已发送验证邮件。请检查你的邮箱。如果没有收到，请等待约 1 分钟后再次尝试。"
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

@@ -19944,6 +19944,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "이미지 {suggestedCount}장에 모자이크가 필요해 보이는 부분이 있어요(추천 모자이크는 아직 적용되지 않았어요). 그대로 게시할까요?\n"
 "(자동 판정이라 틀릴 수도 있어요. 취소하면 게시 화면으로 돌아가요)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "인증 메일을 전송했습니다. 메일함을 확인해 주세요. 메일을 받지 못했다면 30초 정도 기다린 후 다시 시도해 주세요."
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46082,9 +46087,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} 파트"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "인증 메일을 보냈습니다. 받은 메일을 확인해 주세요. 메일이 오지 않는다면 1분 정도 기다린 후 다시 시도해 주세요."
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "인증 메일을 보냈습니다. 받은 메일을 확인해 주세요. 메일이 오지 않는다면 1분 정도 기다린 후 다시 시도해 주세요."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

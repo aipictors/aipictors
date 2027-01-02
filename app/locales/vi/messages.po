@@ -19946,6 +19946,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "Phát hiện {suggestedCount} ảnh có thể cần làm mờ (chưa áp dụng làm mờ tự động). Bạn vẫn muốn đăng?\n"
 "(Đánh giá này là tự động nên có thể bị nhầm lẫn. Hãy hủy để quay lại màn hình đăng)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "Email xác thực vừa được gửi đi. Vui lòng kiểm tra hộp thư đến của bạn. Nếu không nhận được, hãy đợi khoảng 30 giây rồi thử lại."
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46084,9 +46089,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} phần"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "Chúng tôi vừa gửi email xác thực. Vui lòng kiểm tra hộp thư đến. Nếu bạn không nhận được, hãy đợi khoảng một phút rồi thử lại."
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "Chúng tôi vừa gửi email xác thực. Vui lòng kiểm tra hộp thư đến. Nếu bạn không nhận được, hãy đợi khoảng một phút rồi thử lại."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

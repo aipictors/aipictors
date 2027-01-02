@@ -19946,6 +19946,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "{suggestedCount} gambar mungkin memerlukan mozaik (mozaik yang disarankan belum diterapkan). Tetap posting?\n"
 "(Pemeriksaan dilakukan secara otomatis dan bisa saja salah. Batal untuk kembali)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "Email verifikasi baru saja dikirim. Silakan periksa kotak masuk Anda. Jika tidak menerimanya, silakan tunggu sekitar 30 detik lalu coba lagi."
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46084,9 +46089,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} bagian"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "Email verifikasi baru saja dikirim. Silakan periksa kotak masuk Anda. Jika tidak menerimanya, harap tunggu sekitar satu menit lalu coba lagi."
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "Email verifikasi baru saja dikirim. Silakan periksa kotak masuk Anda. Jika tidak menerimanya, harap tunggu sekitar satu menit lalu coba lagi."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

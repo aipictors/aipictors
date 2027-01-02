@@ -19946,6 +19946,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "พบว่ามี {suggestedCount} ภาพที่อาจต้องใส่เซนเซอร์ (ยังไม่ได้ใส่เซนเซอร์ที่แนะนำ) ต้องการโพสต์ต่อไปหรือไม่?\n"
 "(ระบบตรวจสอบอัตโนมัติอาจมีข้อผิดพลาด กดยกเลิกเพื่อกลับไปหน้าโพสต์)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "เราได้ส่งอีเมลยืนยันตัวตนไปให้คุณแล้ว โปรดตรวจสอบกล่องจดหมายของคุณ หากไม่ได้รับอีเมล โปรดรอประมาณ 30 วินาทีแล้วลองใหม่อีกครั้ง"
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46085,9 +46090,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} ส่วน"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "ส่งอีเมลยืนยันแล้ว โปรดตรวจสอบกล่องจดหมายของคุณ หากไม่ได้รับอีเมล โปรดรอประมาณ 1 นาทีแล้วลองใหม่อีกครั้ง"
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "ส่งอีเมลยืนยันแล้ว โปรดตรวจสอบกล่องจดหมายของคุณ หากไม่ได้รับอีเมล โปรดรอประมาณ 1 นาทีแล้วลองใหม่อีกครั้ง"
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx

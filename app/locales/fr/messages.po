@@ -19946,6 +19946,11 @@ msgid "{suggestedCount}枚に、モザイクが必要そうな所が見つかっ
 msgstr "{suggestedCount} image(s) pourrai(en)t nécessiter une mosaïque (la mosaïque suggérée n'est pas appliquée). Publier quand même ?\n"
 "(La vérification est automatique et peut comporter des erreurs. Annuler pour revenir)"
 
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、30 秒ほどおいてからもう一度お試しください"
+msgstr "Un e-mail de vérification vient de vous être envoyé. Veuillez vérifier votre boîte de réception. Si vous ne le recevez pas, veuillez attendre environ 30 secondes avant de réessayer."
+
 #. placeholder {0}: item.user.name
 #: app/components/pictor-run/pictor-run-ranking.tsx
 msgid "{0} さんのページを開く"
@@ -46084,9 +46089,9 @@ msgid "{completedParts}/{totalParts} パート"
 msgstr "{completedParts}/{totalParts} parties"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
-msgstr "Nous venons de vous envoyer un e-mail de vérification. Veuillez vérifier votre boîte de réception. Si vous ne le recevez pas, veuillez patienter une minute environ avant de réessayer."
+#~ msgctxt "server-error"
+#~ msgid "認証メールを送ったばかりです。届いたメールをご確認ください。届かないときは、1 分ほどおいてからもう一度お試しください"
+#~ msgstr "Nous venons de vous envoyer un e-mail de vérification. Veuillez vérifier votre boîte de réception. Si vous ne le recevez pas, veuillez patienter une minute environ avant de réessayer."
 
 #: app/components/achievements/achievement-settings-card.tsx
 #: app/components/drag/sortable-item.tsx
