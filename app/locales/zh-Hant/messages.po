@@ -4973,7 +4973,7 @@ msgstr "新的使用者 ID"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "{recipientName}さんを推した"
-msgstr ""
+msgstr "已應援 {recipientName}"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
@@ -10925,7 +10925,7 @@ msgstr "為 18 歲以上使用者每天重新挑選過去熱門的 R18 AI 插畫
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
-msgstr ""
+msgstr "請選擇 JPEG、PNG、GIF、WEBP 或 BMP 格式的圖片"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
@@ -16360,7 +16360,7 @@ msgstr "未命名故事"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんを推した"
-msgstr ""
+msgstr "已應援 {name}"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -19698,7 +19698,7 @@ msgstr "Flux、Gemini 等模型耗費的金幣太多"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ファイルから選ぶ"
-msgstr ""
+msgstr "從檔案中選擇"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29050,7 +29050,7 @@ msgstr "或"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんをコメントで推した"
-msgstr ""
+msgstr "透過留言應援了 {name}"
 
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
@@ -31018,7 +31018,7 @@ msgstr "馬賽克不足"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイルから追加"
-msgstr ""
+msgstr "從檔案中新增"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45346,7 +45346,7 @@ msgstr "顯示已靜音使用者的作品"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
-msgstr ""
+msgstr "請選擇 JPEG、PNG、GIF、WEBP、BMP 格式的圖片，或是 MP4 格式的影片"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
@@ -48412,7 +48412,7 @@ msgstr "僅能編輯你自己的商品"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ドライブ・ダウンロードなど"
-msgstr ""
+msgstr "雲端硬碟、下載項目等"
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"

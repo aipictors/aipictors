@@ -4973,7 +4973,7 @@ msgstr "Новый ID пользователя"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "{recipientName}さんを推した"
-msgstr ""
+msgstr "Поддержали {recipientName}"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
@@ -10925,7 +10925,7 @@ msgstr "Каждый день мы отбираем популярные в пр
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
-msgstr ""
+msgstr "Выберите изображение в формате JPEG, PNG, GIF, WEBP или BMP"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
@@ -16360,7 +16360,7 @@ msgstr "История без названия"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんを推した"
-msgstr ""
+msgstr "Поддержали {name}"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -19698,7 +19698,7 @@ msgstr "Специальные модели (Flux, Gemini) требуют сли
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ファイルから選ぶ"
-msgstr ""
+msgstr "Выбрать из файлов"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29049,7 +29049,7 @@ msgstr "или"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんをコメントで推した"
-msgstr ""
+msgstr "Поддержали {name} в комментарии"
 
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
@@ -31017,7 +31017,7 @@ msgstr "Недостаточно мозаики"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイルから追加"
-msgstr ""
+msgstr "Добавить из файлов"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45345,7 +45345,7 @@ msgstr "Показывать работы заглушённых пользов�
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
-msgstr ""
+msgstr "Выберите изображение в формате JPEG, PNG, GIF, WEBP, BMP или видео в формате MP4"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
@@ -48411,7 +48411,7 @@ msgstr "Вы можете редактировать только свои то�
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ドライブ・ダウンロードなど"
-msgstr ""
+msgstr "Диск, загрузки и т. д."
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"

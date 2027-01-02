@@ -4973,7 +4973,7 @@ msgstr "Neue Nutzer-ID"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "{recipientName}さんを推した"
-msgstr ""
+msgstr "{recipientName} unterstützt"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
@@ -10925,7 +10925,7 @@ msgstr "Beliebte R18-KI-Illustrationen aus der Vergangenheit, jeden Tag neu ausg
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
-msgstr ""
+msgstr "Wähle ein Bild im Format JPEG, PNG, GIF, WEBP oder BMP"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
@@ -16360,7 +16360,7 @@ msgstr "Unbenannte Geschichte"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんを推した"
-msgstr ""
+msgstr "{name} unterstützt"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -19698,7 +19698,7 @@ msgstr "Besondere Modelle (Flux, Gemini) kosten zu viel"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ファイルから選ぶ"
-msgstr ""
+msgstr "Aus Dateien wählen"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29050,7 +29050,7 @@ msgstr "oder"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんをコメントで推した"
-msgstr ""
+msgstr "{name} in einem Kommentar unterstützt"
 
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
@@ -31018,7 +31018,7 @@ msgstr "Das Mosaik ist unzureichend"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイルから追加"
-msgstr ""
+msgstr "Aus Dateien hinzufügen"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45346,7 +45346,7 @@ msgstr "Werke von stummgeschalteten Nutzern anzeigen"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
-msgstr ""
+msgstr "Wähle ein Bild im Format JPEG, PNG, GIF, WEBP oder BMP oder ein MP4-Video"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
@@ -48412,7 +48412,7 @@ msgstr "Du kannst nur deine eigenen Produkte bearbeiten."
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ドライブ・ダウンロードなど"
-msgstr ""
+msgstr "Drive, Downloads etc."
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"

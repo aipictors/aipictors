@@ -4973,7 +4973,7 @@ msgstr "새 사용자 ID"
 
 #: app/routes/($lang).generation._index/components/generation-side-tabs-view/generation-coin-history-tab.tsx
 msgid "{recipientName}さんを推した"
-msgstr ""
+msgstr "{recipientName}님을 응원했습니다"
 
 #: app/routes/($lang)._main.posts.$post.text.edit._index/route.tsx
 msgid "未保存の変更があります"
@@ -10925,7 +10925,7 @@ msgstr "18세 이상 이용자를 위해, 과거 인기 있었던 R18 AI 일러�
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像を選んでください"
-msgstr ""
+msgstr "JPEG, PNG, GIF, WEBP, BMP 형식의 이미지를 선택해주세요"
 
 #: app/routes/($lang).my._index/components/albums-settings.tsx
 msgid "手動で並べる"
@@ -16360,7 +16360,7 @@ msgstr "제목 없는 스토리"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんを推した"
-msgstr ""
+msgstr "{name}님을 응원했습니다"
 
 #: app/routes/($lang)._main.tags.$tag._index/components/tag-page-view.tsx
 msgid "関連タグ"
@@ -19698,7 +19698,7 @@ msgstr "Flux·Gemini 등의 코인 소모가 크다"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ファイルから選ぶ"
-msgstr ""
+msgstr "파일에서 선택"
 
 #: app/routes/($lang)._main.models.u.$id/components/user-model-detail.tsx
 msgid "作品を公開するとき、作者名の記載は求められていません"
@@ -29049,7 +29049,7 @@ msgstr "또는"
 
 #: app/routes/($lang).settings.points/utils/coin-ledger.ts
 msgid "{name}さんをコメントで推した"
-msgstr ""
+msgstr "{name}님을 댓글로 응원했습니다"
 
 #. placeholder {0}: item.planTitle
 #. placeholder {0}: r.planTitle
@@ -31017,7 +31017,7 @@ msgstr "모자이크가 부족해요"
 
 #: app/routes/($lang)._main.new.image/components/post-form-item-draggable-images.tsx
 msgid "ファイルから追加"
-msgstr ""
+msgstr "파일에서 추가"
 
 #: app/routes/($lang)._main.plus._index/components/plus-coin-uses.tsx
 msgid "使い道いっぱい！"
@@ -45345,7 +45345,7 @@ msgstr "뮤트한 사용자의 작품 표시하기"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "JPEG・PNG・GIF・WEBP・BMP の画像か、MP4 の動画を選んでください"
-msgstr ""
+msgstr "JPEG, PNG, GIF, WEBP, BMP 형식의 이미지나 MP4 동영상을 선택해주세요"
 
 #: app/routes/($lang)._main.themes.proposals.new/route.tsx
 msgid "同じ月のお題は1人5件まで提案できます。同じ月に3件採用された方は、ほかの方の案がある日はその案に譲ります。"
@@ -48411,7 +48411,7 @@ msgstr "본인의 상품만 편집할 수 있습니다"
 
 #: app/routes/($lang)._main.new.image/components/post-image-form-uploader.tsx
 msgid "ドライブ・ダウンロードなど"
-msgstr ""
+msgstr "드라이브, 다운로드 등"
 
 #: app/components/mosaic-editor.tsx
 msgid "ドラッグで移動・2本指で拡大"
