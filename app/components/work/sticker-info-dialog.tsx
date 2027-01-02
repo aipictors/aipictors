@@ -15,6 +15,7 @@ import {
 } from "~/components/ui/dialog"
 import { Link } from "~/lib/app/locale-router"
 import { getApolloErrorMessage } from "~/utils/get-apollo-error-message"
+import { writeStickerDownloadedCache } from "~/utils/write-sticker-downloaded-cache"
 
 type Props = {
   title: string
@@ -49,6 +50,8 @@ export function StickerInfoDialog(props: Props): React.ReactNode {
             stickerId: props.stickerId,
           },
         },
+        update: (cache) =>
+          writeStickerDownloadedCache(cache, props.stickerId, true),
       })
       setIsDownloaded(true)
       toast(t`マイスタンプに追加しました`)

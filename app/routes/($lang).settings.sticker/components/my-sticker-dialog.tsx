@@ -43,6 +43,7 @@ import { STICKER_ANIMATED_GIF_OPTIONS } from "~/utils/animated-gif-to-webp"
 import { deleteUploadedImage } from "~/utils/delete-uploaded-image"
 import { getBase64FromImageUrl } from "~/utils/get-base64-from-image-url"
 import { uploadPublicImage } from "~/utils/upload-public-image"
+import { writeStickerDownloadedCache } from "~/utils/write-sticker-downloaded-cache"
 
 export type MyStickerTab = "DOWNLOADED" | "PRIVATE_CREATED" | "PUBLIC_CREATED"
 
@@ -196,6 +197,8 @@ export function MyStickerDialog(props: Props) {
     try {
       await deleteUserSticker({
         variables: { input: { stickerId: props.sticker.id } },
+        update: (cache) =>
+          writeStickerDownloadedCache(cache, props.sticker.id, false),
       })
       toast(
         isCreated ? t`スタンプを削除しました` : t`マイスタンプから外しました`,

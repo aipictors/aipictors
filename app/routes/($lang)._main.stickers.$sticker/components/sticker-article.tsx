@@ -21,6 +21,7 @@ import { isStickerAdded } from "~/utils/is-sticker-added"
 import { toDateTimeText } from "~/utils/to-date-time-text"
 import { AuthContext } from "~/contexts/auth-context"
 import { toIconImageUrl } from "~/utils/with-icon-url-fallback"
+import { writeStickerDownloadedCache } from "~/utils/write-sticker-downloaded-cache"
 import { Avatar, AvatarImage, AvatarFallback } from "~/components/ui/avatar"
 import {
   toResizedImageSrcSet,
@@ -67,6 +68,8 @@ export function StickerArticle(props: Props) {
             stickerId: props.sticker.id,
           },
         },
+        update: (cache) =>
+          writeStickerDownloadedCache(cache, props.sticker.id, true),
       })
       setAddedStickerId(props.sticker.id)
       toast(t`マイスタンプに追加しました`)
@@ -236,6 +239,7 @@ export const StickerArticleFragment = graphql(
 const stickerQuery = graphql(
   `query Sticker($id: ID!) {
     sticker(id: $id) {
+      id
       isDownloaded
     }
   }`,
