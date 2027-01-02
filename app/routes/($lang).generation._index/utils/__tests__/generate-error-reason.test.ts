@@ -8,7 +8,7 @@ test("サーバーの文言を短い種類にする", () => {
   expect(reason("同時生成数の上限")).toBe("concurrent_limit")
   expect(
     reason(
-      "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。",
+      "画像修正はFreeプランでは1日3回まで、Liteプランでは1日10回までです。Standard / Premiumプランは回数制限なしで利用できます。",
     ),
   ).toBe("image_edit_limit")
   expect(reason("サブスクリプションユーザの場合、i2iを利用可能です。")).toBe(

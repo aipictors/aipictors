@@ -17,6 +17,7 @@ import { useMemberPlanChange } from "~/hooks/use-member-plan-change"
 import { usePassCheckout } from "~/hooks/use-pass-checkout"
 import { Link } from "~/lib/app/locale-router"
 import { cn } from "~/lib/utils"
+import { IMAGE_EDIT_DAILY_LIMIT } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import {
   closeGenerationPlanUpgrade,
   isGenerationPlanUpgradeHost,
@@ -37,14 +38,21 @@ const PLANS = [
     name: msg({ message: `ライト`, context: "Lite" }),
     price: "¥480",
     firstMonth: "¥240",
-    features: [msg`1日50枚・1回4枚`, msg`画像から生成（1日5回）・大きいサイズ`],
+    features: [
+      msg`1日50枚・1回4枚`,
+      msg`画像から生成（1日${IMAGE_EDIT_DAILY_LIMIT.LITE}回）・大きいサイズ`,
+    ],
   },
   {
     type: "STANDARD",
     name: msg`スタンダード`,
     price: "¥1,980",
     firstMonth: "¥990",
-    features: [msg`1日100枚・同時生成・予約生成`, msg`画像から生成の回数制限なし`, msg`優先生成・Nano Banana 2`],
+    features: [
+      msg`1日100枚・同時生成・予約生成`,
+      msg`画像から生成の回数制限なし`,
+      msg`優先生成・Nano Banana 2`,
+    ],
   },
   {
     type: "PREMIUM",

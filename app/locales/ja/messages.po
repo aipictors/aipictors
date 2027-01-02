@@ -482,9 +482,9 @@ msgid "Aipictors 4周年記念祭"
 msgstr "Aipictors 4周年記念祭"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
-msgstr "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+#~ msgctxt "server-error"
+#~ msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+#~ msgstr "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
@@ -5723,19 +5723,10 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "画像を選んでください"
 
-#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
-msgid "画像から生成（1日5回）・大きいサイズ"
-msgstr "画像から生成（1日5回）・大きいサイズ"
-
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "タグのフォロー解除に失敗しました。"
 msgstr "タグのフォロー解除に失敗しました。"
-
-#: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "登録すると、いいねも投稿も生成もできる！"
@@ -10156,6 +10147,11 @@ msgstr "商品の年齢区分（{0}）より上の作品が {1} 点あります�
 #: app/utils/work/to-access-type-text.ts
 msgid "限定公開"
 msgstr "限定公開"
+
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+msgid "画像から生成（1日{0}回）・大きいサイズ"
+msgstr "画像から生成（1日{0}回）・大きいサイズ"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 msgid "年齢種別を変更して通知する"
@@ -42187,6 +42183,11 @@ msgstr "重厚な異世界"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ログインの状態を確認しています。少し待ってからもう一度押してください"
 msgstr "ログインの状態を確認しています。少し待ってからもう一度押してください"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日10回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "画像修正はFreeプランでは1日3回まで、Liteプランでは1日10回までです。Standard / Premiumプランは回数制限なしで利用できます。"
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "このお知らせは画像の自動判定によるものです。"

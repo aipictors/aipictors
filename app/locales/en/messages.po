@@ -489,9 +489,9 @@ msgid "Aipictors 4周年記念祭"
 msgstr "Aipictors 4th Anniversary"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
-msgstr "Image editing is limited to 3 times per day on Free / Lite plans. Standard / Premium plans have unlimited access."
+#~ msgctxt "server-error"
+#~ msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+#~ msgstr "Image editing is limited to 3 times per day on Free / Lite plans. Standard / Premium plans have unlimited access."
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
@@ -5730,19 +5730,10 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "Select images"
 
-#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
-msgid "画像から生成（1日5回）・大きいサイズ"
-msgstr "Generate from image (5 per day), larger sizes"
-
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "タグのフォロー解除に失敗しました。"
 msgstr "Failed to unfollow the tag."
-
-#: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Image editing is limited to 3 times per day for the Free plan and 5 times per day for the Lite plan. Standard / Premium plans have no usage limits."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "登録すると、いいねも投稿も生成もできる！"
@@ -10163,6 +10154,11 @@ msgstr "{1} post(s) have a higher age rating than this listing ({0}). Raise the 
 #: app/utils/work/to-access-type-text.ts
 msgid "限定公開"
 msgstr "Limited"
+
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+msgid "画像から生成（1日{0}回）・大きいサイズ"
+msgstr "Generate from image ({0} per day), larger sizes"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 msgid "年齢種別を変更して通知する"
@@ -42194,6 +42190,11 @@ msgstr "Rich other worlds"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ログインの状態を確認しています。少し待ってからもう一度押してください"
 msgstr "Checking login status. Please wait a moment and try again"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日10回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "Image editing is limited to 3 times per day for the Free plan and 10 times per day for the Lite plan. Standard / Premium plans have no usage limits."
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "このお知らせは画像の自動判定によるものです。"

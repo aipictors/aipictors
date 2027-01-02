@@ -1507,7 +1507,7 @@ input CreateImageGenerationTaskInput {
   t2tInpaintingFillSize: String
   t2tMaskImageUrl: String
 
-  """生成の方式（画像修正はFreeプラン1日3回まで、Liteプラン1日5回まで。Standard / Premiumプランは回数制限なし）"""
+  """生成の方式（画像修正はFreeプラン1日3回まで、Liteプラン1日10回まで。Standard / Premiumプランは回数制限なし）"""
   type: ImageGenerationType!
 
   """アップスケールサイズ(x2, x4, x8)"""
@@ -1623,7 +1623,7 @@ input CreateReservedImageGenerationTaskInput {
   t2tInpaintingFillSize: String
   t2tMaskImageUrl: String
 
-  """生成の方式（画像修正はFreeプラン1日3回まで、Liteプラン1日5回まで。Standard / Premiumプランは回数制限なし）"""
+  """生成の方式（画像修正はFreeプラン1日3回まで、Liteプラン1日10回まで。Standard / Premiumプランは回数制限なし）"""
   type: ImageGenerationType!
 
   """アップスケールサイズ(x2, x4, x8)"""
@@ -3154,10 +3154,10 @@ input ImageGenerationTasksWhereInput {
 
 """画像生成の種類"""
 enum ImageGenerationType {
-  """画像から（画像修正。Freeは1日3回まで、Liteは1日5回まで、Standard / Premiumは無制限）"""
+  """画像から（画像修正。Freeは1日3回まで、Liteは1日10回まで、Standard / Premiumは無制限）"""
   IMAGE_TO_IMAGE
 
-  """画像から（部分修正。Freeは1日3回まで、Liteは1日5回まで、Standard / Premiumは無制限）"""
+  """画像から（部分修正。Freeは1日3回まで、Liteは1日10回まで、Standard / Premiumは無制限）"""
   INPAINTING
 
   """テキストから"""

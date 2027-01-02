@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test"
-import { getPlanSpec } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
+import {
+  GENERATION_COIN_COST,
+  getPlanSpec,
+} from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 
 describe("getPlanSpec の新しい特典", () => {
   test("動画生成の毎月の無料枠（aipictors-api の VIDEO_PLAN_LIMITS と同じ）", () => {
@@ -25,4 +28,12 @@ describe("getPlanSpec の新しい特典", () => {
       ),
     ).toEqual([200, 500, 1000, 1000])
   })
+})
+
+test("画像から生成・部分修正の 1 日の回数は、ライトの毎日のフリーコインで作れる数まで", () => {
+  const lite = getPlanSpec("LITE")
+  expect(lite.imageEditDailyLimit).toBe(10)
+  expect(lite.dailyFreeCoins / GENERATION_COIN_COST.imageToImage).toBe(10)
+  expect(getPlanSpec("STANDARD").imageEditDailyLimit).toBeNull()
+  expect(getPlanSpec("PREMIUM").imageEditDailyLimit).toBeNull()
 })

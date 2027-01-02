@@ -482,9 +482,9 @@ msgid "Aipictors 4周年記念祭"
 msgstr "Hari Jadi Aipictors ke-4"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
-msgstr "Pengeditan gambar dibatasi hingga 3 kali per hari untuk paket Free / Lite. Paket Standard / Premium memiliki akses tanpa batas."
+#~ msgctxt "server-error"
+#~ msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+#~ msgstr "Pengeditan gambar dibatasi hingga 3 kali per hari untuk paket Free / Lite. Paket Standard / Premium memiliki akses tanpa batas."
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
@@ -5723,19 +5723,10 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "Pilih gambar"
 
-#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
-msgid "画像から生成（1日5回）・大きいサイズ"
-msgstr "Buat dari gambar (5 per hari), ukuran besar"
-
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "タグのフォロー解除に失敗しました。"
 msgstr "Gagal berhenti mengikuti tag."
-
-#: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Pengeditan gambar dibatasi hingga 3 kali sehari untuk paket Free dan 5 kali sehari untuk paket Lite. Paket Standard / Premium tidak memiliki batasan penggunaan."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "登録すると、いいねも投稿も生成もできる！"
@@ -10157,6 +10148,11 @@ msgstr "Terdapat {1} karya dengan rating umur yang lebih tinggi dari listing ini
 #: app/utils/work/to-access-type-text.ts
 msgid "限定公開"
 msgstr "Terbatas"
+
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+msgid "画像から生成（1日{0}回）・大きいサイズ"
+msgstr "Buat dari gambar ({0} per hari), ukuran besar"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 msgid "年齢種別を変更して通知する"
@@ -42188,6 +42184,11 @@ msgstr "Dunia lain yang memukau"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ログインの状態を確認しています。少し待ってからもう一度押してください"
 msgstr "Memeriksa status masuk. Harap tunggu sebentar dan coba lagi"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日10回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "Pengeditan gambar dibatasi hingga 3 kali sehari untuk paket Free dan 10 kali sehari untuk paket Lite. Paket Standard / Premium tidak memiliki batasan penggunaan."
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "このお知らせは画像の自動判定によるものです。"

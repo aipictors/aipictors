@@ -482,9 +482,9 @@ msgid "Aipictors 4周年記念祭"
 msgstr "Lễ kỷ niệm 4 năm Aipictors"
 
 #: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
-msgstr "Chỉnh sửa hình ảnh giới hạn 3 lần mỗi ngày với gói Free / Lite. Các gói Standard / Premium được sử dụng không giới hạn."
+#~ msgctxt "server-error"
+#~ msgid "画像修正は Free / Lite プランでは1日3回までです。Standard / Premium プランは回数制限なしで利用できます。"
+#~ msgstr "Chỉnh sửa hình ảnh giới hạn 3 lần mỗi ngày với gói Free / Lite. Các gói Standard / Premium được sử dụng không giới hạn."
 
 #: app/routes/($lang)._main.models.train/components/lora-training-page.tsx
 msgid "自分の絵柄を覚えさせます。いろいろな題材の自作の絵をそろえてください"
@@ -5723,19 +5723,10 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "Vui lòng chọn hình ảnh"
 
-#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
-msgid "画像から生成（1日5回）・大きいサイズ"
-msgstr "Tạo từ hình ảnh (5 lần/ngày), kích thước lớn"
-
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "タグのフォロー解除に失敗しました。"
 msgstr "Không thể bỏ theo dõi thẻ này."
-
-#: app/lib/server-error-messages.ts
-msgctxt "server-error"
-msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日5回までです。Standard / Premiumプランは回数制限なしで利用できます。"
-msgstr "Chỉnh sửa ảnh được giới hạn 3 lần/ngày với gói Free và 5 lần/ngày với gói Lite. Gói Standard / Premium không giới hạn số lần sử dụng."
 
 #: app/routes/($lang)._main.help._index/components/help-sections.ts
 msgid "登録すると、いいねも投稿も生成もできる！"
@@ -10157,6 +10148,11 @@ msgstr "Có {1} tác phẩm có độ tuổi cao hơn mức phân loại của s
 #: app/utils/work/to-access-type-text.ts
 msgid "限定公開"
 msgstr "Hạn chế"
+
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+msgid "画像から生成（1日{0}回）・大きいサイズ"
+msgstr "Tạo từ hình ảnh ({0} lần/ngày), kích thước lớn"
 
 #: app/routes/($lang)._main.posts.$post._index/components/moderation-rating-report-dialog.tsx
 msgid "年齢種別を変更して通知する"
@@ -42188,6 +42184,11 @@ msgstr "Dị giới phong phú"
 #: app/routes/($lang).generation_.studio/components/studio-page.tsx
 msgid "ログインの状態を確認しています。少し待ってからもう一度押してください"
 msgstr "Đang kiểm tra trạng thái đăng nhập. Vui lòng đợi một lát và thử lại"
+
+#: app/lib/server-error-messages.ts
+msgctxt "server-error"
+msgid "画像修正はFreeプランでは1日3回まで、Liteプランでは1日10回までです。Standard / Premiumプランは回数制限なしで利用できます。"
+msgstr "Chỉnh sửa ảnh được giới hạn 3 lần/ngày với gói Free và 10 lần/ngày với gói Lite. Gói Standard / Premium không giới hạn số lần sử dụng."
 
 #: app/components/work/work-auto-moderation.tsx
 msgid "このお知らせは画像の自動判定によるものです。"
