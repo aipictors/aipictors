@@ -17,12 +17,11 @@ export function SearchPageHeader(props: {
   const { t: tl, i18n } = useLingui()
   const { data, navigateToSearch, pagePrefix } = props
   const searchQuery = data.searchQuery
-  const isOverLimit =
-    data.mode === "text" && data.worksCount >= TEXT_SEARCH_COUNT_LIMIT
+  const isOverLimit = data.mode === "text" && data.isTextWorksCountAtLeast
   // 日本語は上限を超えたら「上限の数件以上」、英語はいつも件数そのもの
   const worksCountText =
     isOverLimit && i18n.locale === DEFAULT_LOCALE
-      ? TEXT_SEARCH_COUNT_LIMIT.toLocaleString()
+      ? Math.min(data.worksCount, TEXT_SEARCH_COUNT_LIMIT).toLocaleString()
       : data.worksCount.toLocaleString()
 
   return (
@@ -33,7 +32,7 @@ export function SearchPageHeader(props: {
             ? `#${data.searchQuery}`
             : data.isSensitiveMode
               ? tl`R18 作品検索`
-              : tl({ message: `作品検索`, context: "Search" })}
+              : tl({ message: "作品検索", context: "Search" })}
         </h1>
         <p className="mt-1 text-muted-foreground text-sm">
           {data.searchQuery

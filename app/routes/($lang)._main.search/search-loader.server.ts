@@ -9,6 +9,7 @@ import {
   getSearchDb,
   searchWorkIdsByText,
 } from "~/lib/server/work-text-search.server"
+import { TEXT_SEARCH_COUNT_LIMIT } from "~/lib/work-text-search-constants"
 import {
   buildWorksWhere,
   chooseSearchMode,
@@ -29,6 +30,15 @@ import { isR18Path } from "~/utils/content-mode"
 import { buildSearchPath } from "~/utils/search-route"
 import { isFeaturableSensitiveTag } from "~/utils/sensitive-tag-filter"
 import { toListWorks } from "~/utils/to-list-works"
+
+/** GraphQL の works が未ログインで 1 回に返す上限 */
+const FILTER_CHUNK_SIZE = 64
+
+type TextSearchResult = {
+  ids: string[]
+  count: number
+  isCountAtLeast?: boolean
+}
 
 export async function searchLoader(props: LoaderFunctionArgs) {
   const url = new URL(props.request.url)
@@ -108,8 +118,8 @@ export async function searchLoader(props: LoaderFunctionArgs) {
     const where = {
       ...buildWorksWhere({
         rating,
-        style: "all",
-        prompt: "all",
+        style,
+        prompt,
         order,
         userId: filterUserId,
       }),
@@ -130,22 +140,76 @@ export async function searchLoader(props: LoaderFunctionArgs) {
       count: countResp.data.worksCount,
     }
   }
-  const textSearchPromise =
+  const isTextFiltered = style !== "all" || prompt !== "all"
+  /**
+   * 検索用の D1 には画風・プロンプトの有無がないので、上位 1,000 件（開けるページの範囲より多い）を
+   * GraphQL で絞ってからページに分ける。ID で引くだけなので軽い
+   */
+  const filterTextWorkIds = async (ids: string[]) => {
+    const chunks = Array.from(
+      { length: Math.ceil(ids.length / FILTER_CHUNK_SIZE) },
+      (_, index) =>
+        ids.slice(index * FILTER_CHUNK_SIZE, (index + 1) * FILTER_CHUNK_SIZE),
+    )
+    const responses = await Promise.all(
+      chunks.map((chunk) =>
+        loaderClient.query({
+          query: searchOwnWorkIdsQuery,
+          variables: {
+            offset: 0,
+            limit: chunk.length,
+            where: {
+              ...buildWorksWhere({ rating, style, prompt }),
+              ids: chunk,
+              isNowCreatedAt: true,
+            },
+          },
+        }),
+      ),
+    )
+    const matched = new Set(
+      responses.flatMap((resp) => resp.data.works.map((work) => work.id)),
+    )
+    return ids.filter((id) => matched.has(id))
+  }
+  const searchTextWorkIds = async (
+    db: NonNullable<typeof searchDb>,
+    query: string,
+  ) => {
+    const search = {
+      db,
+      kv: getSearchCacheKv(props.context),
+      skipShortScan: isbot(props.request.headers.get("user-agent")),
+      query,
+      rating,
+      order,
+    }
+    if (!isTextFiltered) {
+      return searchWorkIdsByText({
+        ...search,
+        offset: textOffset,
+        limit: RESULTS_LIMIT,
+      })
+    }
+    const all = await searchWorkIdsByText({
+      ...search,
+      offset: 0,
+      limit: TEXT_SEARCH_COUNT_LIMIT,
+    })
+    const ids = await filterTextWorkIds(all.ids)
+    return {
+      ids: ids.slice(textOffset, textOffset + RESULTS_LIMIT),
+      count: ids.length,
+      isCountAtLeast: all.count >= TEXT_SEARCH_COUNT_LIMIT,
+    }
+  }
+  const textSearchPromise: Promise<TextSearchResult> | null =
     searchQuery === null
       ? null
       : filterUserId !== null
         ? searchOwnWorkIds(searchQuery)
         : searchDb
-          ? searchWorkIdsByText({
-              db: searchDb,
-              kv: getSearchCacheKv(props.context),
-              skipShortScan: isbot(props.request.headers.get("user-agent")),
-              query: searchQuery,
-              rating,
-              order,
-              offset: textOffset,
-              limit: RESULTS_LIMIT,
-            })
+          ? searchTextWorkIds(searchDb, searchQuery)
           : null
   const textResultPromise = textSearchPromise
     ? textSearchPromise.catch((error) => {
@@ -274,6 +338,11 @@ export async function searchLoader(props: LoaderFunctionArgs) {
     mode,
     tagWorksCount,
     textWorksCount: textResult?.count ?? null,
+    /** キーワードの件数が上限まで数えた（または上限までの中から絞った）もので、実際はもっとあるか */
+    isTextWorksCountAtLeast:
+      textResult !== null &&
+      (textResult.isCountAtLeast ??
+        textResult.count >= TEXT_SEARCH_COUNT_LIMIT),
     worksCount: mode === "text" ? (textResult?.count ?? 0) : tagWorksCount,
   }
 }

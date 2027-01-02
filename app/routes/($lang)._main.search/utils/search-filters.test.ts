@@ -160,7 +160,7 @@ test("関連タグは 16 件まで、英字は大文字小文字を区別せず�
   ])
 })
 
-test("使っている絞り込みの数（年齢区分はページの既定と違うときだけ、画風・プロンプトはタグで探すときだけ）", () => {
+test("使っている絞り込みの数（年齢区分はページの既定と違うときだけ）", () => {
   const filters = {
     order: "popular" as const,
     prompt: "all" as const,
@@ -168,12 +168,8 @@ test("使っている絞り込みの数（年齢区分はページの既定と�
     style: "all" as const,
     userId: null,
   }
-  expect(
-    countActiveFilters({ filters, isSensitiveMode: false, mode: "tag" }),
-  ).toBe(0)
-  expect(
-    countActiveFilters({ filters, isSensitiveMode: true, mode: "tag" }),
-  ).toBe(1)
+  expect(countActiveFilters({ filters, isSensitiveMode: false })).toBe(0)
+  expect(countActiveFilters({ filters, isSensitiveMode: true })).toBe(1)
   const all = {
     ...filters,
     rating: "R15" as const,
@@ -181,10 +177,5 @@ test("使っている絞り込みの数（年齢区分はページの既定と�
     prompt: "with" as const,
     userId: "1",
   }
-  expect(
-    countActiveFilters({ filters: all, isSensitiveMode: false, mode: "tag" }),
-  ).toBe(4)
-  expect(
-    countActiveFilters({ filters: all, isSensitiveMode: false, mode: "text" }),
-  ).toBe(2)
+  expect(countActiveFilters({ filters: all, isSensitiveMode: false })).toBe(4)
 })

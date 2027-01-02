@@ -24,6 +24,7 @@ import {
   type SearchRatingFilter,
   type SearchStyleFilter,
 } from "~/routes/($lang)._main.search/utils/search-filters"
+import { trackGrowthEvent } from "~/utils/track-growth-event"
 
 type Draft = {
   rating: SearchRatingFilter
@@ -53,8 +54,6 @@ export function SearchFilterBar(props: {
   }
   const [draft, setDraft] = useState<Draft>(current)
 
-  // 画風・プロンプトはタグの一致で探すときだけ使える
-  const isTagMode = data.mode !== "text"
   const defaultRating: SearchRatingFilter = data.isSensitiveMode ? "R18" : "G"
   const activeCount = countActiveFilters(data)
 
@@ -62,6 +61,12 @@ export function SearchFilterBar(props: {
     ["popular", t`人気順`],
     ["new", t`新しい順`],
     ["old", t`古い順`],
+  ]
+
+  const styles: [SearchStyleFilter, string][] = [
+    ["all", t`すべて`],
+    ["ILLUSTRATION", t`AIイラスト`],
+    ["REAL", t`AIフォト`],
   ]
 
   const open = () => {
@@ -85,7 +90,7 @@ export function SearchFilterBar(props: {
 
   return (
     <>
-      <div className={cn("mb-4 items-center", appPillRowClassName)}>
+      <div className={cn("mb-2 items-center", appPillRowClassName)}>
         {orders.map(([value, label]) => (
           <button
             key={value}
@@ -110,6 +115,28 @@ export function SearchFilterBar(props: {
           <SlidersHorizontalIcon className="size-4" />
           {activeCount > 0 ? t`絞り込み ${activeCount}` : t`絞り込み`}
         </button>
+      </div>
+
+      {/* イラストと実写が混ざって見分けにくいので、画風は絞り込みを開かなくても選べるようにする */}
+      <div
+        role="group"
+        aria-label={t({ message: "画風", context: "Style" })}
+        className="mb-4 flex flex-wrap gap-2"
+      >
+        {styles.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={data.filters.style === value}
+            onClick={() => {
+              trackGrowthEvent("search_style", value)
+              navigateToSearch(data.searchQuery, { style: value })
+            }}
+            className={appFilterChipClassName(data.filters.style === value)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <Drawer
@@ -151,30 +178,22 @@ export function SearchFilterBar(props: {
               selected={draft.rating}
               onChange={(rating) => setDraft({ ...draft, rating })}
             />
-            {isTagMode && (
-              <ChoiceRow
-                title={t({ message: `画風`, context: "Style" })}
-                values={[
-                  ["all", t`すべて`],
-                  ["ILLUSTRATION", t`AIイラスト`],
-                  ["REAL", t`AIフォト`],
-                ]}
-                selected={draft.style}
-                onChange={(style) => setDraft({ ...draft, style })}
-              />
-            )}
-            {isTagMode && (
-              <ChoiceRow
-                title={t`プロンプト`}
-                values={[
-                  ["all", t`すべて`],
-                  ["with", t`プロンプトあり`],
-                  ["without", t`プロンプトなし`],
-                ]}
-                selected={draft.prompt}
-                onChange={(prompt) => setDraft({ ...draft, prompt })}
-              />
-            )}
+            <ChoiceRow
+              title={t({ message: "画風", context: "Style" })}
+              values={styles}
+              selected={draft.style}
+              onChange={(style) => setDraft({ ...draft, style })}
+            />
+            <ChoiceRow
+              title={t`プロンプト`}
+              values={[
+                ["all", t`すべて`],
+                ["with", t`プロンプトあり`],
+                ["without", t`プロンプトなし`],
+              ]}
+              selected={draft.prompt}
+              onChange={(prompt) => setDraft({ ...draft, prompt })}
+            />
             {canFilterMine && (
               <label className="flex min-h-12 cursor-pointer items-center justify-between gap-3 rounded-xl bg-muted px-4">
                 <span className="font-bold text-sm">{t`自分の作品だけ`}</span>

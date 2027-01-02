@@ -17,7 +17,7 @@ import { SearchRateLimitDialog } from "~/components/search/search-rate-limit-dia
 import { config } from "~/config"
 import { useSearchRateLimit } from "~/hooks/use-search-rate-limit"
 import { Link, useNavigate } from "~/lib/app/locale-router"
-import { TEXT_SEARCH_COUNT_LIMIT } from "~/lib/work-text-search-constants"
+import { usesEnglishContent } from "~/lib/i18n/locales"
 import { HomeHeaderContentToggle } from "~/routes/($lang)._main._index/components/home-header-content-toggle"
 import { SearchBox } from "~/routes/($lang)._main.search/components/search-box"
 import { SearchExplore } from "~/routes/($lang)._main.search/components/search-explore"
@@ -42,7 +42,6 @@ import {
 import { writeContentMode } from "~/utils/content-mode"
 import { rememberRecentSearch } from "~/utils/recent-searches"
 import { buildSearchPath } from "~/utils/search-route"
-import { usesEnglishContent } from "~/lib/i18n/locales"
 
 export async function loader(props: LoaderFunctionArgs) {
   return searchLoader(props)
@@ -192,8 +191,7 @@ export default function SearchRoute() {
                 query={data.searchQuery}
                 worksCount={data.worksCount}
                 isWorksCountAtLeast={
-                  data.mode === "text" &&
-                  data.worksCount >= TEXT_SEARCH_COUNT_LIMIT
+                  data.mode === "text" && data.isTextWorksCountAtLeast
                 }
               />
             )}
