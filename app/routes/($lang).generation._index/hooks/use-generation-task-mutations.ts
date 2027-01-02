@@ -15,7 +15,6 @@ import {
   viewerCurrentPassQuery,
 } from "~/routes/($lang).generation._index/utils/generation-submit-queries"
 import { trackFunnelEvent } from "~/utils/track-funnel-event"
-import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 
 /**
  * 生成タスクを作る mutation。失敗はトーストで伝える（コインの不足は案内を開く）
@@ -23,9 +22,36 @@ import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 export function useGenerationTaskMutations(props: {
   isDesktop: boolean
   setIsCoinShortageOpen: (isOpen: boolean) => void
+  /** お試しの枚数を使い切ったとき（本人確認の画面を開く） */
+  onVerifyRequired: () => void
+  /** 画像から生成・部分修正の 1 日の回数を使い切ったとき */
+  onImageEditLimit: () => void
 }) {
   const { t, i18n } = useLingui()
-  const { isDesktop, setIsCoinShortageOpen } = props
+  const {
+    isDesktop,
+    setIsCoinShortageOpen,
+    onVerifyRequired,
+    onImageEditLimit,
+  } = props
+
+  /** 次にすることがある失敗は、文を出すだけで終わらせず、その画面を開く */
+  const openNextStep = (error: Error) => {
+    const reason = toGenerateErrorReason(error)
+    if (reason === "coin_shortage") {
+      setIsCoinShortageOpen(true)
+      return true
+    }
+    if (reason === "verify_required") {
+      onVerifyRequired()
+      return true
+    }
+    if (reason === "image_edit_limit") {
+      onImageEditLimit()
+      return true
+    }
+    return false
+  }
 
   const showError = (error: Error) => {
     if (isDesktop) {
@@ -59,11 +85,7 @@ export function useGenerationTaskMutations(props: {
           kind: "standard",
           reason: toGenerateErrorReason(error),
         })
-        // コインが足りないときはトーストではなく、プラン・コイン購入の案内を出す
-        if (getOriginalErrorMessage(error).includes("コイン残高が不足")) {
-          setIsCoinShortageOpen(true)
-          return
-        }
+        if (openNextStep(error)) return
         showError(error)
       },
     },
@@ -159,6 +181,7 @@ export function useGenerationTaskMutations(props: {
           kind: "reserved",
           reason: toGenerateErrorReason(error),
         })
+        if (openNextStep(error)) return
         showError(error)
       },
     },

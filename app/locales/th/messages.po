@@ -808,8 +808,8 @@ msgid "画像がなくても、日本語の文章だけで動画を作れます�
 msgstr "สร้างวิดีโอได้ด้วยข้อความภาษาญี่ปุ่นอย่างเดียวโดยไม่ต้องใช้รูปภาพ เลือกอัตราส่วนภาพได้ทั้ง 16:9, 3:2, 4:3, 1:1, 3:4, 2:3 และ 9:16"
 
 #: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
-msgid "画像から生成（img2img・部分修正）・AI画像修正"
-msgstr "การสร้างจากรูปภาพ (img2img/inpaint) และการแก้ไขภาพด้วย AI"
+#~ msgid "画像から生成（img2img・部分修正）・AI画像修正"
+#~ msgstr "การสร้างจากรูปภาพ (img2img/inpaint) และการแก้ไขภาพด้วย AI"
 
 #: app/routes/($lang)._main._index/components/home-notifications-panel.tsx
 #: app/routes/($lang)._main.notifications/components/notification-list-contents.tsx
@@ -5723,6 +5723,10 @@ msgctxt "Select images"
 msgid "画像を選んでください"
 msgstr "เลือกรูปภาพ"
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+msgid "画像から生成（1日5回）・大きいサイズ"
+msgstr "สร้างจากรูปภาพ (วันละ 5 ครั้ง) และขนาดใหญ่"
+
 #: app/lib/server-error-messages.ts
 msgctxt "server-error"
 msgid "タグのフォロー解除に失敗しました。"
@@ -7696,6 +7700,12 @@ msgstr "น่ารักจัง♪"
 msgid "日"
 msgstr "วัน"
 
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#. placeholder {1}: IMAGE_EDIT_DAILY_LIMIT.FREE
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "画像から生成と部分修正は、ライトでは合わせて1日{0}回まで、無料では部分修正だけ1日{1}回まで使えます。次の0時（日本時間）に回数が戻ります。スタンダード以上は回数の制限がありません。"
+msgstr "แพ็กเกจ Lite ใช้สร้างจากรูปภาพและแก้ไขบางส่วนรวมกันได้วันละ {0} ครั้ง ส่วนแบบฟรีใช้ได้เฉพาะแก้ไขบางส่วน วันละ {1} ครั้ง จำนวนจะรีเซ็ตตอนเที่ยงคืนตามเวลาญี่ปุ่น แพ็กเกจ Standard ขึ้นไปไม่จำกัดครั้ง"
+
 #: app/routes/($lang).video-generation._index/components/studio/studio-new-form.tsx
 msgid "シーンをつなげる"
 msgstr "เชื่อมฉาก"
@@ -7958,6 +7968,10 @@ msgstr "หยุดรับคำขอ"
 #: app/routes/($lang)._main.users.$user._index/components/user-action-other.tsx
 msgid "お互いの表示や反応を強く制限したい場合はこちらです。相手の作品やプロフィールを見かけにくくなり、いいね・コメントなどの交流も制限されます。"
 msgstr "ใช้เพื่อจำกัดการแสดงผลและการตอบสนองระหว่างกันอย่างเข้มงวด ผลงานและโปรไฟล์ของอีกฝ่ายจะมองเห็นได้ยากขึ้น และการโต้ตอบเช่นถูกใจหรือความคิดเห็นจะถูกจำกัด"
+
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "回数制限なし"
+msgstr "ไม่จำกัดครั้ง"
 
 #: app/routes/($lang).generation_.studio/components/studio-layer-panel.tsx
 msgid "この素材を公開"
@@ -10029,6 +10043,12 @@ msgstr "ลบบัญชี"
 msgid "AI判定を再依頼"
 msgstr "ขอตรวจสอบ AI อีกครั้ง"
 
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#. placeholder {1}: IMAGE_EDIT_DAILY_LIMIT.FREE
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+#~ msgid "画像から生成と部分修正は、合わせてライトが1日{0}回、無料が1日{1}回までです。明日の0時（日本時間）にまた使えます。スタンダード以上は回数の制限がありません。"
+#~ msgstr ""
+
 #: app/components/work/work-promotion.tsx
 msgid "{userName}さんの宣伝作品です"
 msgstr "ผลงานโปรโมตโดย {userName}"
@@ -12044,6 +12064,10 @@ msgctxt "meta"
 msgid "いいね"
 msgstr "ถูกใจ"
 
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "AI画像修正（言葉で描き直す）"
+msgstr "ปรับแต่งรูปภาพ AI (วาดใหม่ด้วยคำพูด)"
+
 #: app/routes/($lang).generation_.studio/components/studio-layer-detail.tsx
 msgid "弱い"
 msgstr "อ่อน"
@@ -13041,6 +13065,10 @@ msgstr "ใช้งานฟรีหรือไม่?"
 #: app/routes/($lang).settings.account.withdrawal/components/account-leave-flow.tsx
 msgid "アカウントの一時停止について"
 msgstr "เกี่ยวกับการระงับบัญชีชั่วคราว"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "構図だけ引き継いで続ける"
+msgstr "ทำต่อโดยคงเฉพาะองค์ประกอบ"
 
 #: app/components/model-library/model-library.tsx
 #: app/components/user-models/user-model-browser.tsx
@@ -26216,6 +26244,10 @@ msgstr "ถูกใจมากที่สุด"
 msgid "{0}枚にモザイクをかけています"
 msgstr "ใส่โมเสกในรูปภาพ {0} รูป"
 
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "画像から生成・部分修正（1日{imageEditDailyLimit}回まで）"
+msgstr "สร้างจากรูปภาพและแก้ไขบางส่วน (วันละไม่เกิน {imageEditDailyLimit} ครั้ง)"
+
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価をリクエストしました。結果をお待ちください。"
 msgstr "ส่งคำขอคะแนน AI แล้ว โปรดรอผลการประเมิน"
@@ -29073,6 +29105,10 @@ msgstr "ค้นหาผลงานตามแท็กได้ นอก�
 msgid "/help の詳しいガイドを見る"
 msgstr "ดูคำแนะนำโดยละเอียดใน /help"
 
+#: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
+msgid "画像から生成の回数制限なし"
+msgstr "สร้างจากรูปภาพได้ไม่จำกัดครั้ง"
+
 #: app/routes/($lang)._main.plus._index/components/plus-form.tsx
 msgid "現在、あなたは「{currentPassName}」をご利用中です。"
 msgstr "ขณะนี้คุณกำลังใช้แพ็กเกจ “{currentPassName}”"
@@ -29396,6 +29432,10 @@ msgstr "จำนวนที่สร้างพร้อมกันได้
 #: app/routes/($lang).video-generation._index/components/video-generation-page.tsx
 msgid "削除できませんでした"
 msgstr "ไม่สามารถลบได้"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "今日の「画像から生成」は上限まで使いました"
+msgstr "วันนี้ใช้ \"สร้างจากรูปภาพ\" ครบจำนวนแล้ว"
 
 #: app/lib/prompt-keyword-labels.ts
 msgctxt "prompt-keyword"
@@ -30112,6 +30152,10 @@ msgstr "โหลดข้อมูล 3D ไม่สำเร็จ โปร�
 #: app/lib/generation-sampler.ts
 msgid "細かいが少し時間がかかる"
 msgstr "ละเอียดแต่ใช้เวลาสักหน่อย"
+
+#: app/routes/($lang).generation._index/components/submission-view/generation-submit-view.tsx
+msgid "選んだ画像の輪郭や配置を参考にした生成なら、今日もこのまま作れます。顔や色は引き継ぎません。"
+msgstr "วันนี้ยังสร้างต่อได้โดยใช้เส้นขอบและการจัดวางของภาพที่เลือกเป็นตัวอ้างอิง แต่จะไม่คงใบหน้าและสี"
 
 #: app/routes/($lang)._main.posts.$post.image.edit._index/components/ai-evaluation-section.tsx
 msgid "AI評価をリクエスト"
@@ -34213,8 +34257,8 @@ msgid "タグ"
 msgstr "แท็ก"
 
 #: app/routes/($lang).generation._index/components/submission-view/generation-plan-upgrade-dialog.tsx
-msgid "画像から生成・大きいサイズ"
-msgstr "สร้างจากรูปภาพ · ขนาดที่ใหญ่กว่า"
+#~ msgid "画像から生成・大きいサイズ"
+#~ msgstr "สร้างจากรูปภาพ · ขนาดที่ใหญ่กว่า"
 
 #: app/routes/($lang)._main.posts.$post._index/components/work-comment-response.tsx
 msgid "ミュートしているユーザの返信です"
@@ -34712,6 +34756,11 @@ msgstr "อ่านแล้ว"
 #: app/routes/($lang)._main.models._index/route.tsx
 msgid "モデル（LoRA・チェックポイント）"
 msgstr "โมเดล (LoRA & checkpoints)"
+
+#. placeholder {0}: IMAGE_EDIT_DAILY_LIMIT.LITE
+#: app/routes/($lang).generation._index/components/config-view/generation-config-i2i.tsx
+msgid "ライトは、部分修正と合わせて1日{0}回まで使えます（日本時間の0時に戻ります）。"
+msgstr "แพ็กเกจ Lite ใช้ได้วันละ {0} ครั้ง รวมการแก้ไขบางส่วน (รีเซ็ตเที่ยงคืนตามเวลาญี่ปุ่น)"
 
 #: app/utils/theme-meta.ts
 msgctxt "meta"
@@ -38036,6 +38085,11 @@ msgstr "ประหยัด {0} เหรียญ"
 #: app/routes/($lang).generation._index/components/config-view/generation-config-face-fix.tsx
 msgid "オン: 顔を描き直して仕上げます"
 msgstr "เปิด: วาดใบหน้าใหม่เพื่อเก็บรายละเอียด"
+
+#. placeholder {0}: spec.imageEditDailyLimit
+#: app/routes/($lang)._main.plus._index/components/plus-comparison-table.tsx
+msgid "1日{0}回まで"
+msgstr "วันละไม่เกิน {0} ครั้ง"
 
 #: app/routes/($lang)._main.guideline/components/guideline-article.tsx
 msgid "作品投稿に関するルール"
@@ -48318,6 +48372,10 @@ msgstr "ใช้ร่วมกับ:"
 #: app/routes/($lang)._main.new.image/components/post-form-item-title-caption.tsx
 msgid "自動生成（タグ含む）"
 msgstr "สร้างอัตโนมัติ (รวมแท็ก)"
+
+#: app/routes/($lang)._main.plus._index/utils/to-pass-features.ts
+msgid "画像から生成・部分修正（回数制限なし）・AI画像修正"
+msgstr "สร้างจากรูปภาพและแก้ไขบางส่วน (ไม่จำกัดครั้ง) และปรับแต่งรูปภาพ AI"
 
 #: app/routes/($lang).settings.creator-rewards/components/creator-rewards-page.tsx
 msgid "所得税（源泉徴収）"

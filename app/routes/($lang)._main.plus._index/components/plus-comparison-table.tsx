@@ -113,7 +113,12 @@ export function PlusComparisonTable() {
     },
     {
       label: tl`画像から生成（1回1枚）`,
-      value: (spec) => spec.imageToImage,
+      value: (spec) =>
+        !spec.imageToImage
+          ? false
+          : spec.imageEditDailyLimit === null
+            ? tl`回数制限なし`
+            : tl`1日${spec.imageEditDailyLimit}回まで`,
     },
     {
       label: tl`AI画像修正`,

@@ -18,6 +18,7 @@ import { useNavigate } from "~/lib/app/locale-router"
 import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import { getOriginalErrorMessage } from "~/lib/server-error-messages"
 import { cn } from "~/lib/utils"
+import { IMAGE_EDIT_DAILY_LIMIT } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { AiImageEditSuggestionDialog } from "~/routes/($lang).generation._index/components/submission-view/ai-image-edit-suggestion-dialog"
 import { GeminiImageModificationDialog } from "~/routes/($lang).generation._index/components/submission-view/gemini-image-modification-dialog"
 import { GenerationCoinShortageDialog } from "~/routes/($lang).generation._index/components/submission-view/generation-coin-shortage-dialog"
@@ -204,13 +205,45 @@ export function GenerationSubmissionView(props: Props) {
     },
   )
 
+  const getSelectedModelName = () =>
+    toDitCheckModelName({
+      officialModelName: context.imageModels.find(
+        (model) => model.id === context.config.modelId,
+      )?.name,
+      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
+    })
+
   const {
     createTask,
     isCreatingTask,
     createFluxTask,
     createGeminiTask,
     createReservedTask,
-  } = useGenerationTaskMutations({ isDesktop, setIsCoinShortageOpen })
+  } = useGenerationTaskMutations({
+    isDesktop,
+    setIsCoinShortageOpen,
+    // 枚数はページを開いたときの値なので、途中で使い切った人は送ってから分かる
+    onVerifyRequired: () => openVerificationModal(),
+    onImageEditLimit: () =>
+      openGenerationPlanUpgrade({
+        requiredPlan: "STANDARD",
+        title: tl`今日の「画像から生成」は上限まで使いました`,
+        description: tl`画像から生成と部分修正は、ライトでは合わせて1日${IMAGE_EDIT_DAILY_LIMIT.LITE}回まで、無料では部分修正だけ1日${IMAGE_EDIT_DAILY_LIMIT.FREE}回まで使えます。次の0時（日本時間）に回数が戻ります。スタンダード以上は回数の制限がありません。`,
+        source: "image_edit_limit",
+        freeAlternative:
+          context.config.i2iImageBase64 !== "" &&
+          isControlNetSupportedModel({
+            modelType: context.config.modelType,
+            modelName: getSelectedModelName(),
+          })
+            ? {
+                label: tl`構図だけ引き継いで続ける`,
+                description: tl`選んだ画像の輪郭や配置を参考にした生成なら、今日もこのまま作れます。顔や色は引き継ぎません。`,
+                onSelect: () => onUseImageAsComposition(),
+              }
+            : undefined,
+      }),
+  })
 
   const { data: lineUserId } = useQuery(viewerLineUserIdQuery, {
     skip: authContext.isLoading || authContext.isNotLoggedIn,
@@ -431,12 +464,7 @@ export function GenerationSubmissionView(props: Props) {
       details: { generationType },
     })
 
-    const selectedModelName = toDitCheckModelName({
-      officialModelName: context.imageModels.find(
-        (model) => model.id === context.config.modelId,
-      )?.name,
-      userCheckpointBaseModel: userModelSelection.checkpoint?.baseModel,
-    })
+    const selectedModelName = getSelectedModelName()
 
     const submitBlock = findGenerationSubmitBlock({
       config: context.config,

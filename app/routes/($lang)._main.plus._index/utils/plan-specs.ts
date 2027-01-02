@@ -64,6 +64,17 @@ const LORA_TRAINING_FREE_PER_MONTH = {
 
 export const LORA_TRAINING_PAID_PLAN_COINS = 450
 
+/**
+ * 画像から生成・部分修正（img2img・インペイント）を合わせた 1 日の回数。日本時間の 0 時に戻る
+ * aipictors-system の create-image-generation-task.ts の dailyImageEditLimit と同じ。null は制限なし
+ */
+export const IMAGE_EDIT_DAILY_LIMIT = {
+  FREE: 3,
+  LITE: 5,
+  STANDARD: null,
+  PREMIUM: null,
+} as const
+
 const configKey = {
   FREE: "free",
   LITE: "lite",
@@ -140,6 +151,10 @@ export function getPlanSpec(plan: PlanKey) {
      */
     modelSlots: USER_MODEL_PLAN_LIMITS[plan],
     imageToImage: isPaid,
+    /**
+     * 画像から生成・部分修正を合わせた 1 日の回数（null は制限なし）
+     */
+    imageEditDailyLimit: IMAGE_EDIT_DAILY_LIMIT[plan],
     nanoBanana: isPaid,
     geminiWeeklyImages: GEMINI_WEEKLY_IMAGES[plan],
     nanoBanana2: isStandardOrAbove,

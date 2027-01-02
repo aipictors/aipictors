@@ -4,6 +4,7 @@ import { CrossPlatformTooltip } from "~/components/cross-platform-tooltip"
 import { Button } from "~/components/ui/button"
 import { Slider } from "~/components/ui/slider"
 import { Link } from "~/lib/app/locale-router"
+import { IMAGE_EDIT_DAILY_LIMIT } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { AiImageEditCard } from "~/routes/($lang).generation._index/components/config-view/ai-image-edit-card"
 import { useGenerationContext } from "~/routes/($lang).generation._index/hooks/use-generation-context"
 import { useUserModelSelection } from "~/routes/($lang).generation._index/hooks/use-user-model-selection"
@@ -97,6 +98,12 @@ export function GenerationConfigI2i(props: {
           </div>
         </div>
       )}
+      {context.currentPass?.type === "LITE" &&
+        context.config.modelType !== "GEMINI" && (
+          <p className="text-muted-foreground text-xs">
+            {t`ライトは、部分修正と合わせて1日${IMAGE_EDIT_DAILY_LIMIT.LITE}回まで使えます（日本時間の0時に戻ります）。`}
+          </p>
+        )}
       {/* 保存から戻した画像（IndexedDB から後で読み込む）も見えるように、画像の有無が変わったら作り直して初期表示に渡す */}
       <CropImageField
         key={context.config.i2iImageBase64 === "" ? "empty" : "image"}

@@ -4,6 +4,7 @@ import type { IntrospectionEnum } from "~/lib/introspection-enum"
 import {
   getPlanSpec,
   type PlanSpec,
+  IMAGE_EDIT_DAILY_LIMIT,
 } from "~/routes/($lang)._main.plus._index/utils/plan-specs"
 import { toRetentionPeriodLabel } from "~/routes/($lang).generation._index/utils/generation-retention"
 
@@ -58,10 +59,12 @@ export function toPassFeatures(
       loraTrainingFreePerMonth,
     } = spec
     const videoFreePerMonth = spec.videoGeneration.freePerMonth
+    const imageEditDailyLimit = IMAGE_EDIT_DAILY_LIMIT.LITE
     return [
       ...toBaseFeatures(spec, i18n),
       i18n._(msg`無料の方より先に生成（混んでいるとき）`),
-      i18n._(msg`画像から生成（img2img・部分修正）・AI画像修正`),
+      i18n._(msg`画像から生成・部分修正（1日${imageEditDailyLimit}回まで）`),
+      i18n._(msg`AI画像修正（言葉で描き直す）`),
       i18n._(
         msg`Gemini Nano Banana（フリーコインで週${geminiWeeklyImages}枚まで）`,
       ),
@@ -94,7 +97,7 @@ export function toPassFeatures(
       i18n._(msg`最優先で生成（ライト・無料の方より先）`),
       i18n._(msg`高速生成モード⚡️`),
       i18n._(msg`予約生成機能`),
-      i18n._(msg`画像から生成（img2img・部分修正）・AI画像修正`),
+      i18n._(msg`画像から生成・部分修正（回数制限なし）・AI画像修正`),
       i18n._(
         msg`Gemini Nano Banana / Nano Banana 2（フリーコインで週${geminiWeeklyImages}枚まで）`,
       ),
